@@ -1,0 +1,101 @@
+{
+  "project": "ngay_que_dai_chien",
+  "variant": "pilot",
+  "status": "PENDING_TRACK_LOCK",
+  "legal_policy": {
+    "approved_sources": [
+      "YouTube Audio Library (Content ID cleared; credit CC-BY tracks in description)",
+      "Mixkit Free License (commercial allowed; verify not marked Restricted)",
+      "Pixabay Content License (commercial allowed; must store download URL + license certificate)",
+      "Freesound (CC0 or CC-BY ONLY; REJECT CC-BY-NC)"
+    ],
+    "forbidden": [
+      "Sample video tracks (RWBY, Wadaiko Matsuriza, Combat Gods OST)",
+      "CC-BY-NC / Non-Commercial licenses",
+      "Redistributing raw audio files in Git repo"
+    ],
+    "loudnorm_target": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -1.5,
+      "lra": 11.0
+    },
+    "gate_rule": "MUST fill verified URL, license_type, and license_proof for every active track BEFORE final pilot render for QA/TechLead review."
+  },
+  "tracks": [
+    {
+      "slot": "bgm_taiko_intro",
+      "role": "bgm",
+      "shots": ["S01", "S02", "S03", "S04"],
+      "style": "Taiko war drums / desert percussion buildup",
+      "source": "TBD",
+      "title": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "attribution_required": false,
+      "attribution_text": "",
+      "license_proof": "TBD",
+      "gain_db": -3.0
+    },
+    {
+      "slot": "bgm_taiko_metal_climax",
+      "role": "bgm",
+      "shots": ["S05", "S06", "S07"],
+      "style": "High-energy rock/metal drums & guitar riff transition",
+      "source": "TBD",
+      "title": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "attribution_required": false,
+      "attribution_text": "",
+      "license_proof": "TBD",
+      "gain_db": -2.0
+    }
+  ],
+  "sfx": [
+    {
+      "slot": "sfx_wind_desert",
+      "shots": ["S01", "S02"],
+      "description": "Desert wind ambience",
+      "source": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "license_proof": "TBD"
+    },
+    {
+      "slot": "sfx_whoosh_strike",
+      "shots": ["S02", "S03", "S04", "S06"],
+      "description": "Fast martial arts whoosh + punch/kick impact",
+      "source": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "license_proof": "TBD"
+    },
+    {
+      "slot": "sfx_ground_crack",
+      "shots": ["S03"],
+      "description": "Heavy ground slam and stone cracking",
+      "source": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "license_proof": "TBD"
+    },
+    {
+      "slot": "sfx_pillar_collapse",
+      "shots": ["S04", "S05"],
+      "description": "Large stone pillar crumbling and crashing rumble",
+      "source": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "license_proof": "TBD"
+    },
+    {
+      "slot": "sfx_shockwave_boom",
+      "shots": ["S07"],
+      "description": "Final clash shockwave boom + clean cutoff",
+      "source": "TBD",
+      "url": "TBD",
+      "license_type": "TBD",
+      "license_proof": "TBD"
+    }
+  ]
+}

@@ -41,3 +41,10 @@
 - **Changelog evaluation (`#412` / `#411`, keep current pins):**
   - `vieneu==3.7.1` vs `3.8.5` (19/11/2026): **keep `3.7.1` as B1 baseline** (no SDK changelog, author has updated weights in-place without notes; preset voices 23 -> 25 by 3.8.3). When running live B1, test `3.8.5` in a separate venv side-by-side before upgrading.
   - `movie-narrator==1.4.2` vs `1.7.0` (16/09/2026): **keep `1.4.2` for B2 Day-1** (`1.7.0` is internal refactor with zero behavior change, `CONTRACT_VERSION=(1,3,0)`; `1.5.x` features don't affect 60s VPS B2; `1.6.0` release notes unverified — check `CHANGELOG.md` before any post-Day-1 upgrade).
+
+## 5. Architecture Decision (`#424` — Zero Gemini API, Muse-Driven B2 & B3)
+- **B2 (`movie-narrator` CLI audit & split):** Verified `movie-narrator==1.4.2` wheel (`cli.py` + `pipeline/`): `mn create` does **not** accept `--script` (that flag only exists on debug command `mn align`), and `preflight.py` / `research.py` / `script.py` / `translate.py` all call `get_llm_client`. Therefore **B2 is decoupled from `movie-narrator`**:
+  - **New B2 flow:** `B1c` (Wikipedia/Wikidata `factcheck_json`) -> AGY posts Hub task to `research` Muse using `prompts/script_review_60s.md` -> `research` returns structured Vietnamese 60s JSON script (`hook`, `beats[]`, `full_script`, `cta`) -> `B1` local TTS (KorvaTTS / VieNeu) -> `B1b` PhoWhisper timestamps (`.ass`) -> thin `movie_life` layer + `ffmpeg` (+ `still-motion`/B4 visuals) renders final video.
+  - `movie-narrator` is demoted to an optional reference tool only (off MVP critical path; zero AGPL-3.0 coupling).
+- **B3 (Highlight selection — Option 3a chosen):** Replaced PeakCut (which requires BYOK LLM key *and* lacks Vietnamese STT out of the box) with **PhoWhisper local transcript (`B1b`) -> Hub task to `research` Muse** to pick top-3 highlight timestamp windows (`[{start_sec, end_sec, hook_title, reason}]`) -> `ffmpeg` cuts 3 vertical 9:16 Shorts + burns `.ass` subtitles.
+- **`GEMINI_API_KEY` dropped:** No longer required for B2 or B3; removed from Quyet's `#387` checklist (remains optional in `infra/vps/docker-compose.yml` only if running legacy reference tools).

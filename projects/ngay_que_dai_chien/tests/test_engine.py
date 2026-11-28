@@ -187,9 +187,13 @@ class AudioTest(unittest.TestCase):
         plan = audio_mod.load_audio_plan(
             os.path.join(PROJECT, "audio_plan.json"))
         self.assertEqual(audio_mod.validate_audio_plan(plan), [])
-        self.assertEqual(plan["status"], "PENDING_TRACK_LOCK")
+        self.assertEqual(plan["status"], "TRACKS_LOCKED")
         self.assertEqual(len(plan["tracks"]), 2)
         self.assertEqual(len(plan["sfx"]), 5)
+        for slot in plan["tracks"] + plan["sfx"]:
+            self.assertNotEqual(slot.get("url"), "TBD", slot["slot"])
+            self.assertNotEqual(slot.get("license_type"), "TBD", slot["slot"])
+            self.assertNotEqual(slot.get("license_proof"), "TBD", slot["slot"])
 
     def test_missing_tracks_gate(self):
         plan = audio_mod.load_audio_plan(
@@ -217,6 +221,25 @@ class AudioTest(unittest.TestCase):
         self.assertNotIn("[0:a]", filt)      # input 0 is rawvideo pipe
         self.assertIn("[1:a]", filt)
         self.assertIn("[7:a]", filt)
+        self.assertIn("aloop=loop=-1", filt)
+        self.assertIn("afade=t=out:st=33.500:d=1.500", filt)
+
+    def test_real_mix_short_track_uses_acrossfade(self):
+        plan = audio_mod.load_audio_plan(
+            os.path.join(PROJECT, "audio_plan.json"))
+        sb = load_sb()
+        tone_short = audio_mod.build_synth_mix(sb, 15.0, start_sec=0.0)
+        with tempfile.TemporaryDirectory() as d:
+            for slot in plan["tracks"] + plan["sfx"]:
+                audio_mod.write_wav(
+                    os.path.join(d, slot["slot"] + ".wav"), tone_short)
+            _files, filt, n = audio_mod.real_mix_inputs(plan, d, sb)
+        self.assertEqual(n, 7)
+        # Climax slot is 40s (35..75s) with 15s input + 0.1s crossfade -> 3 copies
+        self.assertEqual(len(_files), 9)  # 7 slots + 2 extra climax copies
+        self.assertIn("acrossfade=d=0.100", filt)
+        self.assertIn("atrim=0:40.000", filt)
+        self.assertIn("afade=t=out:st=38.500:d=1.500", filt)
 
     def test_synth_mix_shape(self):
         sb = load_sb()

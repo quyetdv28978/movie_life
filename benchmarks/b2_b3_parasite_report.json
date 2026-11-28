@@ -1,0 +1,114 @@
+{
+  "episode_id": "ep_parasite_60s",
+  "episode": "Parasite (Ký Sinh Trùng, 2019)",
+  "source_task": 429,
+  "factcheck_status": "verified_ok",
+  "audio_source": "voices/korva-tts/parasite_60s_khanh_vy.wav",
+  "audio_duration_sec": 49.0,
+  "caption_source": "script_beats_scaled_wer_fallback",
+  "caption_count": 6,
+  "b1_tts": {
+    "stage": "b1_korva_tts",
+    "provider": "korva-tts",
+    "voice": "khanh_vy",
+    "wav_path": "voices/korva-tts/parasite_60s_khanh_vy.wav",
+    "bytes": 4321946,
+    "load_sec": 42.22,
+    "synth_sec": 119.75,
+    "audio_duration_sec": 49.0,
+    "rtf": 2.444,
+    "peak_rss_mb": 849.9,
+    "text_words": 169,
+    "status": "ok"
+  },
+  "b1b_stt": {
+    "stage": "b1b_phowhisper",
+    "tier": "small",
+    "model_id": "qbsmlabs/PhoWhisper-small",
+    "compute_type": "int8",
+    "status": "ok",
+    "audio_duration_sec": 49.0,
+    "elapsed_sec": 255.81,
+    "rtf": 5.221,
+    "wer": 0.8994,
+    "peak_rss_mb": 2118.4,
+    "transcript": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasai cho thấy nó sâu như vực thẳm nằm thi den non bong yoon ho kể chuyện nhà kim chim chui vào nhà park bằng những lời nói dối khéo léo ki woo làm gia sư khi dung dả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bong không biến người nghèo thành anh hùng cũng không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cửa nhau thể nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nh cơn mưa lớn mưa ngập căn hầm nhà kim nhưng tiệc sinh nhật nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng can rồi làm lịch sử với bốn oscar gồm phim hay nhất parasai không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không bạn đứng về phía nhà nào bình luận bên dưới. thế thế. thế là một chiếc thẻo dài tổ từ thế mà các nhà sản lãng thoát tác đỏ ra nhiều chỗ thảo luật mà làm chủ tải quốc để chế chiếu chế tốt thì chủ thế thi tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế t tế t tế t tế t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t"
+  },
+  "status": "ok",
+  "stages": [
+    {
+      "stage": "visual_bed",
+      "status": "ok",
+      "duration_sec": 8.849,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/visual_bed/result.json",
+      "summary": {
+        "bed_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/visual_bed/bed_10s.mp4",
+        "bytes": 3871235
+      },
+      "error": null
+    },
+    {
+      "stage": "b2_render",
+      "status": "ok",
+      "duration_sec": 62.191,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_render/result.json",
+      "summary": {
+        "stage": "b2_render",
+        "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_episode_60s.mp4",
+        "bytes": 24384856,
+        "duration_sec": 49.73,
+        "resolution": "1920x1080",
+        "elapsed_sec": 62.16
+      },
+      "error": null
+    },
+    {
+      "stage": "b3_shorts",
+      "status": "ok",
+      "duration_sec": 32.729,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/result.json",
+      "summary": {
+        "count": 3,
+        "shorts": [
+          {
+            "index": 1,
+            "start_sec": 0.0,
+            "end_sec": 8.0,
+            "hook_title": "Hai nhà, một con dốc",
+            "reason": "Hook tương phản giàu–nghèo ngay 5 giây đầu, giữ người xem Shorts; phủ beat 1 + đầu beat 2.",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_01.mp4",
+            "bytes": 1864555,
+            "duration_sec": 8.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 11.39
+          },
+          {
+            "index": 2,
+            "start_sec": 33.0,
+            "end_sec": 47.0,
+            "hook_title": "Mưa ngập hầm, tiệc vẫn nắng",
+            "reason": "Cảnh tương phản mạnh nhất phim, hình ảnh chia đôi dễ viral dạng Shorts 9:16; phủ cuối beat 4 + beat 5.",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_02.mp4",
+            "bytes": 3286328,
+            "duration_sec": 14.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 18.2
+          },
+          {
+            "index": 3,
+            "start_sec": 47.0,
+            "end_sec": 49.0,
+            "hook_title": "Bốn Oscar và câu hỏi cuối",
+            "reason": "Uy tín giải thưởng + câu hỏi mở kéo bình luận và follow; phủ beat 6 + CTA.",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_03.mp4",
+            "bytes": 472253,
+            "duration_sec": 2.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 3.14
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "episode_id": "ep_parasite_60s",
+  "source_task": 429,
+  "episode": "Parasite (Ký Sinh Trùng, 2019)",
+  "director": "Bong Joon-ho",
+  "word_count_script": 158,
+  "word_count_with_cta": 169,
+  "factcheck_verification": {
+    "status": "verified_ok",
+    "vps_files_present": [
+      "benchmarks/b1c_factcheck_report.json",
+      "prompts/script_review_60s.md"
+    ],
+    "primary_sources": [
+      "benchmarks/b1c_factcheck_report.json (Q61448040, TMDB 496243, IMDb tt6751668)",
+      "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+      "https://vi.wikipedia.org/wiki/K%C3%BD_sinh_tr%C3%B9ng_(phim_2019)",
+      "https://www.wikidata.org/wiki/Q61448040"
+    ],
+    "claims_checked": {
+      "year_2019_and_director_bong_joon_ho": "PASS (desc_vi: phim điện ảnh Hàn Quốc ra mắt năm 2019; Wikidata Q61448040: Bong Joon-ho)",
+      "kim_semi_basement_vs_park_wealthy": "PASS (Wikipedia Plot: semi-basement flat banjiha vs wealthy Park family)",
+      "roles_ki_woo_and_ki_jung": "PASS (Wikipedia Plot: Ki-woo English tutor; Ki-jung poses as Jessica, art therapist)",
+      "flood_and_birthday_party": "PASS (Wikipedia Plot: torrential rain floods Kim flat; next day impromptu garden birthday party for Da-song)",
+      "cannes_palme_dor_2019": "PASS (Wikipedia Accolades: won Palme d'Or at 2019 Cannes Film Festival)",
+      "four_oscars_including_best_picture": "PASS (Wikipedia Accolades: 92nd Academy Awards — Best Picture, Best Director, Best Original Screenplay, Best International Feature Film)"
+    },
+    "script_modifications": "none (all facts verified; CTA appended to TTS narration so highlight #3 covers beat 6 + CTA)"
+  },
+  "hook": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao.",
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 5,
+      "narration": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao.",
+      "visual_cue": "Màn hình chia đôi: căn bán hầm tối của nhà Kim đối diện biệt thự hiện đại nhà Park trên đồi; chữ overlay 'BÁN HẦM vs BIỆT THỰ'."
+    },
+    {
+      "t_start": 5,
+      "t_end": 19,
+      "narration": "Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo.",
+      "visual_cue": "Ảnh con dốc giữa hai khu phố; poster phim + chữ overlay 'BONG JOON-HO • 2019'."
+    },
+    {
+      "t_start": 19,
+      "t_end": 27,
+      "narration": "Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác.",
+      "visual_cue": "Still trailer: Ki-woo dạy kèm; Ki-jung dạy vẽ; sơ đồ 4 thành viên nhà Kim thay nhau vào nhà Park (đồ họa tự vẽ)."
+    },
+    {
+      "t_start": 27,
+      "t_end": 40,
+      "narration": "Bong không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn.",
+      "visual_cue": "Motif cầu thang lên/xuống (still trailer); chữ overlay 'KHÔNG ANH HÙNG — KHÔNG KẺ ÁC'; mây mưa kéo đến."
+    },
+    {
+      "t_start": 40,
+      "t_end": 47,
+      "narration": "Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Park vẫn diễn ra dưới nắng đẹp.",
+      "visual_cue": "Màn hình chia đôi: nước ngập căn hầm vs tiệc sinh nhật ngoài vườn dưới nắng; chữ overlay 'CÙNG MỘT CƠN MƯA'."
+    },
+    {
+      "t_start": 47,
+      "t_end": 60,
+      "narration": "Phim thắng Cành cọ vàng Cannes, rồi làm lịch sử với bốn Oscar, gồm Phim hay nhất. Parasite không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
+      "visual_cue": "Đồ họa tự làm: Cành cọ vàng Cannes 2019 + 4 tượng vàng Oscar (chữ, không dùng ảnh cúp có bản quyền); end card với câu hỏi mở."
+    }
+  ],
+  "full_script": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao. Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo. Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác. Bong không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn. Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Park vẫn diễn ra dưới nắng đẹp. Phim thắng Cành cọ vàng Cannes, rồi làm lịch sử với bốn Oscar, gồm Phim hay nhất. Parasite không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
+  "cta": "Bạn đứng về phía nhà nào? Bình luận bên dưới nhé.",
+  "highlights": [
+    {
+      "start_sec": 0,
+      "end_sec": 8,
+      "hook_title": "Hai nhà, một con dốc",
+      "reason": "Hook tương phản giàu–nghèo ngay 5 giây đầu, giữ người xem Shorts; phủ beat 1 + đầu beat 2."
+    },
+    {
+      "start_sec": 33,
+      "end_sec": 47,
+      "hook_title": "Mưa ngập hầm, tiệc vẫn nắng",
+      "reason": "Cảnh tương phản mạnh nhất phim, hình ảnh chia đôi dễ viral dạng Shorts 9:16; phủ cuối beat 4 + beat 5."
+    },
+    {
+      "start_sec": 47,
+      "end_sec": 60,
+      "hook_title": "Bốn Oscar và câu hỏi cuối",
+      "reason": "Uy tín giải thưởng + câu hỏi mở kéo bình luận và follow; phủ beat 6 + CTA."
+    }
+  ]
+}

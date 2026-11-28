@@ -1,0 +1,35 @@
+{
+  "stage": "b1b_phowhisper",
+  "tier": "small",
+  "model_id": "qbsmlabs/PhoWhisper-small",
+  "compute_type": "int8",
+  "status": "ok",
+  "audio_duration_sec": 49.0,
+  "elapsed_sec": 255.81,
+  "rtf": 5.221,
+  "wer": 0.8994,
+  "peak_rss_mb": 2118.4,
+  "transcript": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasai cho thấy nó sâu như vực thẳm nằm thi den non bong yoon ho kể chuyện nhà kim chim chui vào nhà park bằng những lời nói dối khéo léo ki woo làm gia sư khi dung dả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bong không biến người nghèo thành anh hùng cũng không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cửa nhau thể nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nh cơn mưa lớn mưa ngập căn hầm nhà kim nhưng tiệc sinh nhật nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng can rồi làm lịch sử với bốn oscar gồm phim hay nhất parasai không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không bạn đứng về phía nhà nào bình luận bên dưới. thế thế. thế là một chiếc thẻo dài tổ từ thế mà các nhà sản lãng thoát tác đỏ ra nhiều chỗ thảo luật mà làm chủ tải quốc để chế chiếu chế tốt thì chủ thế thi tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế t tế t tế t tế t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t",
+  "segments": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 29.98,
+      "text": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasai cho thấy nó sâu như vực thẳm nằm thi den non bong yoon ho kể chuyện nhà kim chim chui vào nhà park bằng những lời nói dối khéo léo ki woo làm gia sư khi dung dả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bong không biến người nghèo thành anh hùng cũng không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cửa nhau thể nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nh"
+    },
+    {
+      "start_sec": 29.98,
+      "end_sec": 48.54,
+      "text": "cơn mưa lớn mưa ngập căn hầm nhà kim nhưng tiệc sinh nhật nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng can rồi làm lịch sử với bốn oscar gồm phim hay nhất parasai không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không bạn đứng về phía nhà nào bình luận bên dưới."
+    },
+    {
+      "start_sec": 48.54,
+      "end_sec": 48.74,
+      "text": "thế thế."
+    },
+    {
+      "start_sec": 48.74,
+      "end_sec": 48.98,
+      "text": "thế là một chiếc thẻo dài tổ từ thế mà các nhà sản lãng thoát tác đỏ ra nhiều chỗ thảo luật mà làm chủ tải quốc để chế chiếu chế tốt thì chủ thế thi tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế t tế t tế t tế t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t"
+    }
+  ]
+}

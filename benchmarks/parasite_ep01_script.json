@@ -33,40 +33,59 @@
       "t_start": 0,
       "t_end": 5,
       "narration": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao.",
-      "visual_cue": "Màn hình chia đôi: căn bán hầm tối của nhà Kim đối diện biệt thự hiện đại nhà Park trên đồi; chữ overlay 'BÁN HẦM vs BIỆT THỰ'."
+      "narration_display": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao.",
+      "narration_tts": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao.",
+      "visual_cue": "Màn hình chia đôi: căn bán hầm tối của nhà Kim đối diện biệt thự hiện đại nhà Park trên đồi; chữ overlay 'BÁN HẦM vs BIỆT THỰ'.",
+      "visual_prompt": "Cinematic wide shot, a steep hillside street in Seoul dividing two worlds: a modest semi-basement house with small barred windows at the bottom, a vast modern glass-and-concrete mansion with manicured garden at the top, golden late-afternoon light, rain-washed pavement, muted teal and warm amber palette, photorealistic film still style, no people, no text"
     },
     {
       "t_start": 5,
       "t_end": 19,
       "narration": "Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo.",
-      "visual_cue": "Ảnh con dốc giữa hai khu phố; poster phim + chữ overlay 'BONG JOON-HO • 2019'."
+      "narration_display": "Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo.",
+      "narration_tts": "Khoảng cách giữa họ chỉ là một con dốc, nhưng Pa-ra-sai cho thấy nó sâu như vực thẳm. Năm hai nghìn không trăm mười chín, Bông Giun Hô kể chuyện nhà Kim chui vào nhà Pác bằng những lời nói dối khéo léo.",
+      "visual_cue": "Ảnh con dốc giữa hai khu phố; poster phim + chữ overlay 'BONG JOON-HO • 2019'.",
+      "visual_prompt": "Interior of a cramped semi-basement apartment in Seoul, low wooden table, a single small window near the ceiling showing street level and rain-wet pavement outside, dim warm tungsten light, cluttered shelves, cinematic realism, no text"
     },
     {
       "t_start": 19,
       "t_end": 27,
       "narration": "Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác.",
-      "visual_cue": "Still trailer: Ki-woo dạy kèm; Ki-jung dạy vẽ; sơ đồ 4 thành viên nhà Kim thay nhau vào nhà Park (đồ họa tự vẽ)."
+      "narration_display": "Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác.",
+      "narration_tts": "Ki-u làm gia sư, Ki-giung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác.",
+      "visual_cue": "Still trailer: Ki-woo dạy kèm; Ki-jung dạy vẽ; sơ đồ 4 thành viên nhà Kim thay nhau vào nhà Park (đồ họa tự vẽ).",
+      "visual_prompt": "A young man in plain clothes standing at the stone gate of a luxurious modern glass mansion, holding a folder, manicured green lawn and minimalist architecture behind him, bright daylight, cinematic composition, no text"
     },
     {
       "t_start": 27,
       "t_end": 40,
       "narration": "Bong không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn.",
-      "visual_cue": "Motif cầu thang lên/xuống (still trailer); chữ overlay 'KHÔNG ANH HÙNG — KHÔNG KẺ ÁC'; mây mưa kéo đến."
+      "narration_display": "Bong không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn.",
+      "narration_tts": "Bông không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn.",
+      "visual_cue": "Motif cầu thang lên/xuống (still trailer); chữ overlay 'KHÔNG ANH HÙNG — KHÔNG KẺ ÁC'; mây mưa kéo đến.",
+      "visual_prompt": "Torrential night rain pouring down long steep concrete stairs into a narrow Seoul alley and semi-basement doorway, glowing streetlamp reflections on wet stone, storm clouds and lightning flash, cinematic dramatic atmosphere, no text"
     },
     {
       "t_start": 40,
       "t_end": 47,
       "narration": "Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Park vẫn diễn ra dưới nắng đẹp.",
-      "visual_cue": "Màn hình chia đôi: nước ngập căn hầm vs tiệc sinh nhật ngoài vườn dưới nắng; chữ overlay 'CÙNG MỘT CƠN MƯA'."
+      "narration_display": "Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Park vẫn diễn ra dưới nắng đẹp.",
+      "narration_tts": "Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Pác vẫn diễn ra dưới nắng đẹp.",
+      "visual_cue": "Màn hình chia đôi: nước ngập căn hầm vs tiệc sinh nhật ngoài vườn dưới nắng; chữ overlay 'CÙNG MỘT CƠN MƯA'.",
+      "visual_prompt": "Sunny garden birthday party at a modern minimalist mansion, white canopy tent and long banquet table on a lush green lawn, warm bright sunlight, cheerful atmosphere, cinematic wide shot, no text"
     },
     {
       "t_start": 47,
       "t_end": 60,
       "narration": "Phim thắng Cành cọ vàng Cannes, rồi làm lịch sử với bốn Oscar, gồm Phim hay nhất. Parasite không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
-      "visual_cue": "Đồ họa tự làm: Cành cọ vàng Cannes 2019 + 4 tượng vàng Oscar (chữ, không dùng ảnh cúp có bản quyền); end card với câu hỏi mở."
+      "narration_display": "Phim thắng Cành cọ vàng Cannes, rồi làm lịch sử với bốn Oscar, gồm Phim hay nhất. Parasite không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
+      "narration_tts": "Phim thắng Cành cọ vàng Can-nơ, rồi làm lịch sử với bốn Ốt-ca, gồm Phim hay nhất. Pa-ra-sai không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
+      "visual_cue": "Đồ họa tự làm: Cành cọ vàng Cannes 2019 + 4 tượng vàng Oscar (chữ, không dùng ảnh cúp có bản quyền); end card với câu hỏi mở.",
+      "visual_prompt": "A generic golden film award trophy on a dark pedestal under a single spotlight, four small golden stars glowing beside it, deep black background with subtle golden bokeh, elegant, cinematic, no text"
     }
   ],
   "full_script": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao. Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo. Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác. Bong không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn. Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Park vẫn diễn ra dưới nắng đẹp. Phim thắng Cành cọ vàng Cannes, rồi làm lịch sử với bốn Oscar, gồm Phim hay nhất. Parasite không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không?",
+  "full_script_tts": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao. Khoảng cách giữa họ chỉ là một con dốc, nhưng Pa-ra-sai cho thấy nó sâu như vực thẳm. Năm hai nghìn không trăm mười chín, Bông Giun Hô kể chuyện nhà Kim chui vào nhà Pác bằng những lời nói dối khéo léo. Ki-u làm gia sư, Ki-giung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác. Bông không biến người nghèo thành anh hùng, cũng không biến người giàu thành kẻ ác. Ông chỉ đặt hai nhà đối diện nhau qua cầu thang, mùi cơ thể, và một cơn mưa lớn. Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật nhà Pác vẫn diễn ra dưới nắng đẹp. Phim thắng Cành cọ vàng Can-nơ, rồi làm lịch sử với bốn Ốt-ca, gồm Phim hay nhất. Pa-ra-sai không cho đáp án, nó chỉ hỏi: nếu đổi chỗ cho nhau, liệu ta có khác họ không? Bạn đứng về phía nhà nào? Bình luận bên dưới nhé.",
   "cta": "Bạn đứng về phía nhà nào? Bình luận bên dưới nhé.",
   "highlights": [
     {

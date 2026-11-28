@@ -11,7 +11,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from movie_life.factcheck import evaluate_tmdb_coverage, probe_tmdb_vi_coverage
 from movie_life.orchestrator import EpisodeOrchestrator, JobQueue
-from movie_life.render import format_ass_time, render_b2_episode, render_b3_shorts, write_ass_subtitles
+from movie_life.render import (
+    format_ass_time,
+    render_b2_episode,
+    render_b3_shorts,
+    self_review_render,
+    split_captions,
+    write_ass_subtitles,
+)
+from movie_life.text_norm import assert_no_raw_digits, int_to_vi_words, normalize_vi_numbers
 from movie_life.tools.movie_narrator import (
     DEFAULT_GEMINI_MODEL,
     GEMINI_OPENAI_BASE_URL,
@@ -185,6 +193,108 @@ class TestMVP(unittest.TestCase):
 
             with self.assertRaises(ValueError):
                 render_b3_shorts(td_path / "ep.mp4", [{"start_sec": 2.0, "end_sec": 1.0}], td_path / "bad")
+
+    def test_text_norm_and_parasite_tts_guard(self) -> None:
+        self.assertEqual(int_to_vi_words(2019), "hai nghìn không trăm mười chín")
+        self.assertEqual(int_to_vi_words(2020), "hai nghìn không trăm hai mươi")
+        self.assertEqual(int_to_vi_words(105), "một trăm linh năm")
+        self.assertEqual(int_to_vi_words(21), "hai mươi mốt")
+        self.assertEqual(int_to_vi_words(25), "hai mươi lăm")
+        self.assertEqual(
+            normalize_vi_numbers("Năm 2019, ngày 20/2 đạt 50% với 4 giải."),
+            "Năm hai nghìn không trăm mười chín, ngày hai mươi tháng hai đạt năm mươi phần trăm với bốn giải.",
+        )
+        assert_no_raw_digits(normalize_vi_numbers("Năm 2019 thắng 4 giải"))
+        with self.assertRaises(ValueError):
+            assert_no_raw_digits("Năm 2019")
+
+        import json
+
+        script_path = Path(__file__).resolve().parents[1] / "benchmarks/parasite_ep01_script.json"
+        spec = json.loads(script_path.read_text(encoding="utf-8"))
+        assert_no_raw_digits(spec["full_script_tts"])
+        for b in spec["beats"]:
+            assert_no_raw_digits(b["narration_tts"])
+
+    def test_split_captions_wrapstyle_and_self_review(self) -> None:
+        import math
+        import struct
+        import subprocess
+        import unicodedata
+        import wave
+
+        # NFD Vietnamese string must be NFC-normalized before counting chars and never split mid-word
+        long_vi = unicodedata.normalize(
+            "NFD",
+            "Khoảng cách giữa họ chỉ là một con dốc, nhưng Parasite cho thấy nó sâu như vực thẳm. "
+            "Năm 2019, Bong Joon-ho kể chuyện nhà Kim chui vào nhà Park bằng những lời nói dối khéo léo.",
+        )
+        cues_16x9 = split_captions([{"start_sec": 5.0, "end_sec": 19.0, "text": long_vi}], max_chars_per_line=42, max_lines=2)
+        self.assertGreaterEqual(len(cues_16x9), 2)
+        self.assertEqual(cues_16x9[0]["start_sec"], 5.0)
+        self.assertEqual(cues_16x9[-1]["end_sec"], 19.0)
+        for c in cues_16x9:
+            lines = c["text"].split("\n")
+            self.assertLessEqual(len(lines), 2)
+            for ln in lines:
+                self.assertLessEqual(len(unicodedata.normalize("NFC", ln)), 42)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            ass_16x9 = write_ass_subtitles(
+                [{"start_sec": 0.0, "end_sec": 2.0, "text": long_vi, "style": "Default"}],
+                td_path / "ep.ass",
+                play_res=(1920, 1080),
+            )
+            txt_16x9 = ass_16x9.read_text(encoding="utf-8")
+            self.assertIn("WrapStyle: 0", txt_16x9)
+            self.assertIn(",48,", txt_16x9)
+            self.assertIn(",120,120,70,1", txt_16x9)
+
+            ass_9x16 = write_ass_subtitles(
+                [{"start_sec": 0.0, "end_sec": 2.0, "text": long_vi, "style": "Default"}],
+                td_path / "short.ass",
+                play_res=(1080, 1920),
+            )
+            txt_9x16 = ass_9x16.read_text(encoding="utf-8")
+            self.assertIn("WrapStyle: 0", txt_9x16)
+            self.assertIn(",54,", txt_9x16)
+            self.assertIn(",80,80,340,1", txt_9x16)
+
+            # Render a 2s clip with a real 440Hz sine tone so audio volume check passes
+            vid = td_path / "bg.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=15:d=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            wav = td_path / "tone.wav"
+            with wave.open(str(wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+                samples = [int(12000 * math.sin(2 * math.pi * 440 * i / 16000)) for i in range(32000)]
+                wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+
+            out_mp4 = td_path / "ep.mp4"
+            render_b2_episode(vid, wav, out_mp4, ass_path=ass_16x9)
+            rev = self_review_render(
+                out_mp4,
+                expected_resolution="1920x1080",
+                expected_duration_sec=2.0,
+                ass_path=ass_16x9,
+                review_frames_dir=td_path / "frames",
+                fail_on_error=True,
+            )
+            self.assertEqual(rev["status"], "pass")
+            self.assertGreaterEqual(len(rev["keyframes"]), 1)
+
+            # Fail-closed check: wrong resolution must raise RuntimeError
+            with self.assertRaises(RuntimeError):
+                self_review_render(out_mp4, expected_resolution="1080x1920", fail_on_error=True)
 
 
 if __name__ == "__main__":

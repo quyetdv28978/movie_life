@@ -1,11 +1,14 @@
-"""Thin ffmpeg rendering layer for B2 (60s episode) and B3 (3x 9:16 Shorts) — Zero-Gemini MVP."""
+"""Thin ffmpeg rendering layer for B2 (60s episode), B3 (3x 9:16 Shorts), B4 Ken Burns bed, and post-render self-review."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
+import tempfile
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -24,8 +27,84 @@ def format_ass_time(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
+def _parse_ass_time(ts: str) -> float:
+    h, m, s = ts.strip().split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
 def _escape_ass_text(text: str) -> str:
     return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
+
+
+def _wrap_words_nfc(text: str, max_chars_per_line: int) -> list[str]:
+    """Wrap NFC-normalized text on word boundaries so each line fits max_chars_per_line."""
+    norm = unicodedata.normalize("NFC", text.strip())
+    words = norm.split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = words[0]
+    for w in words[1:]:
+        candidate = f"{cur} {w}"
+        if len(candidate) <= max_chars_per_line:
+            cur = candidate
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    return lines
+
+
+def split_captions(
+    segments: list[dict[str, Any]],
+    max_chars_per_line: int = 42,
+    max_lines: int = 2,
+) -> list[dict[str, Any]]:
+    """Split long beats into <=max_lines cues using NFC char length and word boundaries."""
+    if max_chars_per_line < 10 or max_lines < 1:
+        raise ValueError("Invalid max_chars_per_line or max_lines")
+
+    out: list[dict[str, Any]] = []
+    for seg in segments:
+        raw_text = unicodedata.normalize("NFC", str(seg.get("text", "")).strip())
+        if not raw_text:
+            continue
+        start_sec = float(seg["start_sec"])
+        end_sec = float(seg["end_sec"])
+        style = str(seg.get("style", "Default"))
+
+        lines = _wrap_words_nfc(raw_text, max_chars_per_line)
+        chunks = [
+            "\n".join(lines[i : i + max_lines])
+            for i in range(0, len(lines), max_lines)
+        ]
+        if len(chunks) == 1 or end_sec <= start_sec:
+            out.append(
+                {
+                    "start_sec": round(start_sec, 2),
+                    "end_sec": round(end_sec, 2),
+                    "text": chunks[0],
+                    "style": style,
+                }
+            )
+            continue
+
+        weights = [max(1, len(c.replace("\n", ""))) for c in chunks]
+        total_weight = sum(weights)
+        dur = end_sec - start_sec
+        cur_t = start_sec
+        for idx, (chunk, w) in enumerate(zip(chunks, weights)):
+            next_t = end_sec if idx == len(chunks) - 1 else cur_t + dur * (w / total_weight)
+            out.append(
+                {
+                    "start_sec": round(cur_t, 2),
+                    "end_sec": round(next_t, 2),
+                    "text": chunk,
+                    "style": style,
+                }
+            )
+            cur_t = next_t
+    return out
 
 
 def write_ass_subtitles(
@@ -33,34 +112,49 @@ def write_ass_subtitles(
     out_ass: Path,
     play_res: tuple[int, int] = (1080, 1920),
     font_name: str = DEFAULT_FONT,
+    auto_split: bool = True,
+    max_chars_per_line: int | None = None,
+    max_lines: int = 2,
 ) -> Path:
-    """Write a clean V4+ ASS subtitle file from [{start_sec, end_sec, text, style?}] segments."""
+    """Write a clean V4+ ASS subtitle file (WrapStyle 0) from [{start_sec, end_sec, text, style?}] segments."""
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     w, h = play_res
-    base_size = 64 if w < h else 54
-    hook_size = 76 if w < h else 64
-    margin_v = 340 if w < h else 80
+    is_vertical = w < h
+    # Agreed specs (#470/#473): 16:9 Fontsize 48, MarginL/R 120, MarginV 70; 9:16 Fontsize 54, MarginL/R 80, MarginV 340
+    base_size = 54 if is_vertical else 48
+    hook_size = 64 if is_vertical else 56
+    margin_lr = 80 if is_vertical else 120
+    margin_v = 340 if is_vertical else 70
+    hook_margin_v = 400 if is_vertical else 110
+    chars_limit = max_chars_per_line if max_chars_per_line is not None else (26 if is_vertical else 42)
+
+    final_segs = (
+        split_captions(segments, max_chars_per_line=chars_limit, max_lines=max_lines)
+        if auto_split
+        else segments
+    )
+
     header = (
         "[Script Info]\n"
         "Title: movie_life Subtitles\n"
         "ScriptType: v4.00+\n"
         f"PlayResX: {w}\n"
         f"PlayResY: {h}\n"
-        "WrapStyle: 2\n"
+        "WrapStyle: 0\n"
         "ScaledBorderAndShadow: yes\n\n"
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Default,{font_name},{base_size},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
-        f"-1,0,0,0,100,100,0,0,1,4,2,2,70,70,{margin_v},1\n"
+        f"-1,0,0,0,100,100,0,0,1,4,2,2,{margin_lr},{margin_lr},{margin_v},1\n"
         f"Style: HookBold,{font_name},{hook_size},&H0018C5F5,&H000000FF,&H00000000,&H90000000,"
-        f"-1,0,0,0,100,100,0,0,1,5,3,5,70,70,{margin_v + 60},1\n\n"
+        f"-1,0,0,0,100,100,0,0,1,5,3,5,{margin_lr},{margin_lr},{hook_margin_v},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     lines = [header]
-    for seg in segments:
+    for seg in final_segs:
         start = format_ass_time(float(seg["start_sec"]))
         end = format_ass_time(float(seg["end_sec"]))
         style = str(seg.get("style", "Default"))
@@ -95,8 +189,342 @@ def probe_media_duration(path: Path) -> float | None:
         return None
 
 
+def probe_media_streams(path: Path) -> dict[str, Any]:
+    """Return structured ffprobe info for video + audio streams and container."""
+    res = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels:format=duration,size",
+            "-of",
+            "json",
+            str(path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    data = json.loads(res.stdout)
+    streams = data.get("streams") or []
+    v_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
+    a_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    fmt = data.get("format") or {}
+    return {
+        "duration_sec": round(float(fmt["duration"]), 2) if "duration" in fmt else None,
+        "bytes": int(fmt["size"]) if "size" in fmt else path.stat().st_size,
+        "video": v_stream,
+        "audio": a_stream,
+    }
+
+
 def _escape_ffmpeg_filter_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
+
+
+def build_b4_visual_bed(
+    image_paths: list[Path],
+    beat_durations: list[float],
+    out_mp4: Path,
+    width: int = 1920,
+    height: int = 1080,
+    fps: int = 30,
+    preset: str = "veryfast",
+    temp_scale_factor: int = 2,
+) -> dict[str, Any]:
+    """Render Ken Burns clips from B4 beat images (still-motion, fallback ffmpeg zoompan) and concat."""
+    if not image_paths or len(image_paths) != len(beat_durations):
+        raise ValueError("image_paths and beat_durations must be non-empty and same length")
+
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.monotonic()
+    engine = "still-motion"
+    try:
+        from still_motion import KenBurns, RenderConfig  # type: ignore[import-not-found]
+    except ImportError:
+        KenBurns = None  # type: ignore[assignment]
+        RenderConfig = None  # type: ignore[assignment]
+        engine = "ffmpeg-zoompan"
+
+    motion_presets = [
+        (1.0, 1.18, (0.5, 0.5), (0.56, 0.44)),
+        (1.15, 1.0, (0.45, 0.5), (0.55, 0.5)),
+        (1.0, 1.16, (0.52, 0.48), (0.46, 0.52)),
+        (1.14, 1.0, (0.5, 0.45), (0.5, 0.55)),
+    ]
+
+    with tempfile.TemporaryDirectory(prefix="b4_bed_") as td:
+        td_path = Path(td)
+        clip_paths: list[Path] = []
+        for idx, (img_path, dur) in enumerate(zip(image_paths, beat_durations)):
+            dur_s = max(1.0, float(dur))
+            clip_out = td_path / f"beat_{idx + 1:02d}.mp4"
+            if KenBurns is not None and RenderConfig is not None:
+                z0, z1, f0, f1 = motion_presets[idx % len(motion_presets)]
+                clip = KenBurns(
+                    image=str(img_path),
+                    duration=dur_s,
+                    zoom_start=z0,
+                    zoom_end=z1,
+                    focus=f0,
+                    focus_end=f1,
+                    easing="ease-in-out",
+                )
+                cfg = RenderConfig(
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    temp_scale_factor=temp_scale_factor,
+                    video_codec="libx264",
+                    pixel_format="yuv420p",
+                    crf=22,
+                    preset=preset,
+                )
+                clip.render(str(clip_out), config=cfg)
+            else:
+                frames = max(1, int(round(dur_s * fps)))
+                zoom_expr = f"1+0.15*on/{frames}" if idx % 2 == 0 else f"1.15-0.15*on/{frames}"
+                vf = (
+                    f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+                    f"crop={width * 2}:{height * 2},"
+                    f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                    f"d={frames}:s={width}x{height}:fps={fps}"
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-v",
+                        "error",
+                        "-loop",
+                        "1",
+                        "-i",
+                        str(img_path),
+                        "-t",
+                        f"{dur_s:.3f}",
+                        "-vf",
+                        vf,
+                        "-c:v",
+                        "libx264",
+                        "-preset",
+                        preset,
+                        "-crf",
+                        "22",
+                        "-pix_fmt",
+                        "yuv420p",
+                        str(clip_out),
+                    ],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+            clip_paths.append(clip_out)
+
+        concat_txt = td_path / "concat.txt"
+        concat_txt.write_text(
+            "".join(f"file '{p.as_posix()}'\n" for p in clip_paths),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_txt),
+                "-c",
+                "copy",
+                "-movflags",
+                "+faststart",
+                str(out_mp4),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+    return {
+        "stage": "b4_visual_bed",
+        "engine": engine,
+        "beat_count": len(image_paths),
+        "bed_mp4": str(out_mp4),
+        "bytes": out_mp4.stat().st_size,
+        "duration_sec": probe_media_duration(out_mp4),
+        "resolution": f"{width}x{height}",
+        "elapsed_sec": round(time.monotonic() - t0, 2),
+    }
+
+
+def _parse_ass_dialogues(ass_path: Path) -> tuple[str | None, list[dict[str, Any]]]:
+    wrap_style: str | None = None
+    dialogues: list[dict[str, Any]] = []
+    for raw_line in ass_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line.startswith("WrapStyle:"):
+            wrap_style = line.split(":", 1)[1].strip()
+        elif line.startswith("Dialogue:"):
+            parts = line.split(",", 9)
+            if len(parts) < 10:
+                continue
+            start_s = _parse_ass_time(parts[1])
+            end_s = _parse_ass_time(parts[2])
+            style = parts[3].strip()
+            text = re.sub(r"\{[^}]*\}", "", parts[9])
+            dialogues.append({"start_sec": start_s, "end_sec": end_s, "style": style, "text": text})
+    return wrap_style, dialogues
+
+
+def _probe_audio_volume(mp4_path: Path) -> dict[str, float | None]:
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", str(mp4_path), "-af", "volumedetect", "-f", "null", "-"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    mean_m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", proc.stderr)
+    max_m = re.search(r"max_volume:\s*([-\d.]+)\s*dB", proc.stderr)
+    return {
+        "mean_volume_db": float(mean_m.group(1)) if mean_m else None,
+        "max_volume_db": float(max_m.group(1)) if max_m else None,
+    }
+
+
+def self_review_render(
+    mp4_path: Path,
+    expected_resolution: str,
+    expected_duration_sec: float | None = None,
+    ass_path: Path | None = None,
+    max_chars_per_line: int | None = None,
+    max_lines: int = 2,
+    review_frames_dir: Path | None = None,
+    check_audio_non_silent: bool = True,
+    fail_on_error: bool = True,
+) -> dict[str, Any]:
+    """Post-render self-review gate: ffprobe + audio volume + ASS checks + mid-cue keyframe extraction."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not mp4_path.exists() or mp4_path.stat().st_size < 1000:
+        errors.append(f"Output MP4 missing or too small: {mp4_path}")
+        report = {"status": "fail", "mp4": str(mp4_path), "errors": errors, "warnings": warnings}
+        if fail_on_error:
+            raise RuntimeError(f"Post-render self-review FAILED for {mp4_path.name}: {errors}")
+        return report
+
+    probe = probe_media_streams(mp4_path)
+    v = probe.get("video")
+    a = probe.get("audio")
+    dur = probe.get("duration_sec")
+
+    if not v:
+        errors.append("Missing video stream")
+    else:
+        actual_res = f"{v.get('width')}x{v.get('height')}"
+        if actual_res != expected_resolution:
+            errors.append(f"Resolution mismatch: got {actual_res}, expected {expected_resolution}")
+        if v.get("codec_name") != "h264":
+            warnings.append(f"Unexpected video codec: {v.get('codec_name')}")
+
+    if not a:
+        errors.append("Missing audio stream")
+
+    if dur is None or dur <= 0:
+        errors.append(f"Invalid duration: {dur}")
+    elif expected_duration_sec is not None and abs(dur - expected_duration_sec) > 2.5:
+        errors.append(f"Duration mismatch: got {dur}s, expected ~{expected_duration_sec}s")
+
+    audio_vol = _probe_audio_volume(mp4_path) if a else {"mean_volume_db": None, "max_volume_db": None}
+    if check_audio_non_silent and a:
+        mean_db = audio_vol.get("mean_volume_db")
+        max_db = audio_vol.get("max_volume_db")
+        if mean_db is None or max_db is None or max_db < -45.0 or mean_db < -60.0:
+            errors.append(f"Audio appears silent or invalid: {audio_vol}")
+
+    sub_check: dict[str, Any] = {"checked": False}
+    sample_timestamps: list[float] = []
+    if ass_path is not None:
+        if not ass_path.exists():
+            errors.append(f"ASS subtitle file missing: {ass_path}")
+        else:
+            wrap_style, dialogues = _parse_ass_dialogues(ass_path)
+            exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
+            char_limit = max_chars_per_line if max_chars_per_line is not None else (28 if exp_w < exp_h else 44)
+            bad_lines: list[dict[str, Any]] = []
+            if wrap_style != "0":
+                errors.append(f"ASS WrapStyle must be 0, got {wrap_style!r}")
+            if not dialogues:
+                errors.append("ASS file has 0 Dialogue events")
+            for idx, d in enumerate(dialogues, start=1):
+                sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
+                if len(sub_lines) > max_lines:
+                    bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
+                for ln in sub_lines:
+                    if len(ln) > char_limit:
+                        bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+            if bad_lines:
+                errors.append(f"ASS cues exceed line/char limits: {bad_lines[:5]}")
+            sub_check = {
+                "checked": True,
+                "wrap_style": wrap_style,
+                "cue_count": len(dialogues),
+                "char_limit": char_limit,
+                "violations": bad_lines,
+            }
+            # Pick midpoints of the top-5 longest cues (sorted chronologically) for keyframe inspection
+            ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]
+            sample_timestamps = sorted(round((d["start_sec"] + d["end_sec"]) / 2.0, 2) for d in ranked)
+
+    keyframes: list[dict[str, Any]] = []
+    if review_frames_dir is not None and dur and dur > 0:
+        review_frames_dir.mkdir(parents=True, exist_ok=True)
+        if not sample_timestamps:
+            sample_timestamps = [round(dur * f, 2) for f in (0.15, 0.35, 0.55, 0.75, 0.9)]
+        for idx, ts in enumerate(sample_timestamps, start=1):
+            clamped_ts = min(max(0.05, ts), max(0.05, dur - 0.1))
+            frame_png = review_frames_dir / f"{mp4_path.stem}_frame_{idx:02d}_{clamped_ts:.2f}s.png"
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-ss",
+                    f"{clamped_ts:.2f}",
+                    "-i",
+                    str(mp4_path),
+                    "-frames:v",
+                    "1",
+                    str(frame_png),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            fbytes = frame_png.stat().st_size if frame_png.exists() else 0
+            if fbytes < 1000:
+                errors.append(f"Extracted keyframe too small/corrupt: {frame_png}")
+            keyframes.append({"timestamp_sec": clamped_ts, "file": str(frame_png), "bytes": fbytes})
+
+    status = "pass" if not errors else "fail"
+    report = {
+        "status": status,
+        "mp4": str(mp4_path),
+        "probe": probe,
+        "audio_volume": audio_vol,
+        "subtitle_check": sub_check,
+        "keyframes": keyframes,
+        "errors": errors,
+        "warnings": warnings,
+    }
+    if status != "pass" and fail_on_error:
+        raise RuntimeError(f"Post-render self-review FAILED for {mp4_path.name}: {errors}")
+    return report
 
 
 def render_b2_episode(
@@ -168,7 +596,7 @@ def render_b3_shorts(
     out_dir: Path,
     caption_segments: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """B3 thin-layer render: cut vertical 9:16 Shorts from Muse highlight windows + burn ASS."""
+    """B3 thin-layer render: cut vertical 9:16 Shorts from a clean master MP4 + burn 9:16 ASS."""
     out_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     for idx, item in enumerate(highlights, start=1):
@@ -251,6 +679,7 @@ def render_b3_shorts(
                 "hook_title": hook_title,
                 "reason": item.get("reason", ""),
                 "out_mp4": str(out_mp4),
+                "ass_file": str(ass_file) if short_segs else None,
                 "bytes": out_mp4.stat().st_size,
                 "duration_sec": probe_media_duration(out_mp4),
                 "resolution": "1080x1920",
@@ -277,15 +706,32 @@ def main() -> None:
     p_b3.add_argument("--out-dir", type=Path, required=True)
     p_b3.add_argument("--captions", type=Path, default=None)
 
+    p_rev = sub.add_parser("review", help="Run post-render self-review on an MP4")
+    p_rev.add_argument("--mp4", type=Path, required=True)
+    p_rev.add_argument("--resolution", default="1920x1080")
+    p_rev.add_argument("--ass", type=Path, default=None)
+    p_rev.add_argument("--frames-dir", type=Path, default=None)
+
     args = parser.parse_args()
     if args.cmd == "b2":
         res = render_b2_episode(args.video, args.audio, args.out, args.ass, args.vertical)
         print(json.dumps(res, ensure_ascii=False, indent=2))
-    else:
+    elif args.cmd == "b3":
         highlights = json.loads(args.highlights.read_text(encoding="utf-8"))
         captions = json.loads(args.captions.read_text(encoding="utf-8")) if args.captions else None
         res = render_b3_shorts(args.source, highlights, args.out_dir, captions)
         print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        res = self_review_render(
+            args.mp4,
+            expected_resolution=args.resolution,
+            ass_path=args.ass,
+            review_frames_dir=args.frames_dir,
+            fail_on_error=False,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        if res["status"] != "pass":
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

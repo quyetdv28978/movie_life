@@ -1,0 +1,52 @@
+{
+  "stage": "b4_fastsd_dreamshaper",
+  "model_id": "IDKiro/sdxs-512-dreamshaper",
+  "license": "OpenRAIL++",
+  "load_sec": 170.98,
+  "peak_rss_mb": 2480.4,
+  "images": [
+    {
+      "beat": 1,
+      "file": "/out/ep_parasite_60s/b4_images/beat_01.png",
+      "bytes": 453273,
+      "latency_sec": 8.87,
+      "prompt": "Cinematic wide shot, a steep hillside street in Seoul dividing two worlds: a modest semi-basement house with small barred windows at the bottom, a vast modern glass-and-concrete mansion with manicured garden at the top, golden late-afternoon light, rain-washed pavement, muted teal and warm amber palette, photorealistic film still style, no people, no text"
+    },
+    {
+      "beat": 2,
+      "file": "/out/ep_parasite_60s/b4_images/beat_02.png",
+      "bytes": 339742,
+      "latency_sec": 8.27,
+      "prompt": "Interior of a cramped semi-basement apartment in Seoul, low wooden table, a single small window near the ceiling showing street level and rain-wet pavement outside, dim warm tungsten light, cluttered shelves, cinematic realism, no text"
+    },
+    {
+      "beat": 3,
+      "file": "/out/ep_parasite_60s/b4_images/beat_03.png",
+      "bytes": 421774,
+      "latency_sec": 8.01,
+      "prompt": "A young man in plain clothes standing at the stone gate of a luxurious modern glass mansion, holding a folder, manicured green lawn and minimalist architecture behind him, bright daylight, cinematic composition, no text"
+    },
+    {
+      "beat": 4,
+      "file": "/out/ep_parasite_60s/b4_images/beat_04.png",
+      "bytes": 342280,
+      "latency_sec": 8.02,
+      "prompt": "Torrential night rain pouring down long steep concrete stairs into a narrow Seoul alley and semi-basement doorway, glowing streetlamp reflections on wet stone, storm clouds and lightning flash, cinematic dramatic atmosphere, no text"
+    },
+    {
+      "beat": 5,
+      "file": "/out/ep_parasite_60s/b4_images/beat_05.png",
+      "bytes": 482145,
+      "latency_sec": 8.18,
+      "prompt": "Sunny garden birthday party at a modern minimalist mansion, white canopy tent and long banquet table on a lush green lawn, warm bright sunlight, cheerful atmosphere, cinematic wide shot, no text"
+    },
+    {
+      "beat": 6,
+      "file": "/out/ep_parasite_60s/b4_images/beat_06.png",
+      "bytes": 213449,
+      "latency_sec": 7.87,
+      "prompt": "A generic golden film award trophy on a dark pedestal under a single spotlight, four small golden stars glowing beside it, deep black background with subtle golden bokeh, elegant, cinematic, no text"
+    }
+  ],
+  "status": "ok"
+}

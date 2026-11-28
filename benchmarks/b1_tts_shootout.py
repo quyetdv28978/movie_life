@@ -10,9 +10,12 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import resource
 import subprocess
 import time
+import unicodedata
+import wave
 from pathlib import Path
 
 SAMPLE_SCRIPT_VI = (
@@ -55,7 +58,20 @@ LICENSE_NOTES = {
 }
 
 
+def _voice_slug(voice: str) -> str:
+    norm = unicodedata.normalize("NFKD", voice).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "_", norm.lower()).strip("_") or "default"
+
+
 def probe_duration_sec(audio_path: Path) -> float | None:
+    if audio_path.suffix.lower() == ".wav":
+        try:
+            with wave.open(str(audio_path), "rb") as wf:
+                rate = wf.getframerate()
+                if rate > 0:
+                    return round(wf.getnframes() / rate, 2)
+        except (wave.Error, OSError):
+            pass
     cmd = [
         "ffprobe",
         "-v",
@@ -66,7 +82,10 @@ def probe_duration_sec(audio_path: Path) -> float | None:
         "default=noprint_wrappers=1:nokey=1",
         str(audio_path),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    except FileNotFoundError:
+        return None
     if proc.returncode != 0:
         return None
     try:
@@ -142,6 +161,92 @@ def render_zerotts(out_dir: Path, voice: str = "maichi") -> dict[str, object]:
     }
 
 
+def render_korva(out_dir: Path, voice: str = "khanh_vy") -> dict[str, object]:
+    try:
+        from korvatts import TTS  # type: ignore[import-not-found]
+    except ImportError:
+        return {
+            "provider": "korva-tts",
+            "voice": voice,
+            "status": "requires_docker_onnx_container",
+            "instructions": (
+                "Run inside B0b Docker container on VPS host: "
+                "./run-job.sh b1_korva py312-job bash -lc "
+                "\"pip install -q korvatts && python /repo/benchmarks/b1_tts_shootout.py --provider korva --voices-dir /repo/voices\""
+            ),
+            **LICENSE_NOTES["korva-tts"],
+        }
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"sample_60s_{_voice_slug(voice)}.wav"
+    t_load = time.monotonic()
+    tts = TTS()
+    load_sec = round(time.monotonic() - t_load, 2)
+    t0 = time.monotonic()
+    wav, _ = tts.synthesize(SAMPLE_SCRIPT_VI, voice=voice, lang="vi")
+    tts.save_audio(wav, str(out_path))
+    synth_sec = round(time.monotonic() - t0, 2)
+    dur_sec = probe_duration_sec(out_path)
+    rtf = round(synth_sec / dur_sec, 3) if dur_sec else None
+    rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
+    return {
+        "provider": "korva-tts",
+        "voice": voice,
+        "file": str(out_path),
+        "bytes": out_path.stat().st_size,
+        "load_sec": load_sec,
+        "synth_sec": synth_sec,
+        "audio_duration_sec": dur_sec,
+        "rtf": rtf,
+        "peak_rss_mb": rss_mb,
+        "status": "ok",
+        **LICENSE_NOTES["korva-tts"],
+    }
+
+
+def render_vieneu(out_dir: Path, voice: str = "Minh Quân") -> dict[str, object]:
+    try:
+        from vieneu import Vieneu  # type: ignore[import-not-found]
+    except ImportError:
+        return {
+            "provider": "vieneu-v3-turbo",
+            "voice": voice,
+            "status": "requires_docker_onnx_container",
+            "instructions": (
+                "Run inside B0b Docker container on VPS host: "
+                "./run-job.sh b1_vieneu py312-job bash -lc "
+                "\"pip install -q vieneu==3.7.1 && python /repo/benchmarks/b1_tts_shootout.py --provider vieneu --voices-dir /repo/voices\""
+            ),
+            **LICENSE_NOTES["vieneu-v3-turbo"],
+        }
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"sample_60s_{_voice_slug(voice)}.wav"
+    t_load = time.monotonic()
+    tts = Vieneu()
+    load_sec = round(time.monotonic() - t_load, 2)
+    t0 = time.monotonic()
+    audio = tts.infer(SAMPLE_SCRIPT_VI, voice=voice)
+    tts.save(audio, str(out_path))
+    synth_sec = round(time.monotonic() - t0, 2)
+    dur_sec = probe_duration_sec(out_path)
+    rtf = round(synth_sec / dur_sec, 3) if dur_sec else None
+    rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
+    return {
+        "provider": "vieneu-v3-turbo",
+        "voice": voice,
+        "file": str(out_path),
+        "bytes": out_path.stat().st_size,
+        "load_sec": load_sec,
+        "synth_sec": synth_sec,
+        "audio_duration_sec": dur_sec,
+        "rtf": rtf,
+        "peak_rss_mb": rss_mb,
+        "status": "ok",
+        **LICENSE_NOTES["vieneu-v3-turbo"],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="B1 TTS Shootout benchmark")
     parser.add_argument(
@@ -150,7 +255,7 @@ def main() -> None:
         default="edge",
         help="TTS engine to render (korva/vieneu/zerotts must run inside B0b Docker container)",
     )
-    parser.add_argument("--voice", default="maichi", help="Preset voice name (used by zerotts)")
+    parser.add_argument("--voice", default=None, help="Preset voice name (provider default if omitted)")
     parser.add_argument("--voices-dir", type=Path, default=Path("voices"))
     args = parser.parse_args()
 
@@ -162,22 +267,12 @@ def main() -> None:
         edge_dir = args.voices_dir / "edge-tts"
         results.append(asyncio.run(render_edge_tts(edge_dir, "vi-VN-HoaiMyNeural", "sample_60s_hoaimy.mp3")))
         results.append(asyncio.run(render_edge_tts(edge_dir, "vi-VN-NamMinhNeural", "sample_60s_namminh.mp3")))
+    elif args.provider == "korva":
+        results.append(render_korva(args.voices_dir / "korva-tts", voice=args.voice or "khanh_vy"))
+    elif args.provider == "vieneu":
+        results.append(render_vieneu(args.voices_dir / "vieneu-v3-turbo", voice=args.voice or "Minh Quân"))
     elif args.provider == "zerotts":
-        results.append(render_zerotts(args.voices_dir / "zerotts", voice=args.voice))
-    else:
-        # KorvaTTS / VieNeu v3 Turbo run via ONNX inside B0b Docker container (py312-job).
-        key = "korva-tts" if args.provider == "korva" else "vieneu-v3-turbo"
-        results.append(
-            {
-                "provider": key,
-                "status": "requires_docker_onnx_container",
-                "instructions": (
-                    f"Run inside B0b Docker container on VPS host (./infra/vps/run-job.sh b1_tts py312-job ...) "
-                    f"with {LICENSE_NOTES[key]['repo']} installed via ONNX Runtime."
-                ),
-                **LICENSE_NOTES[key],
-            }
-        )
+        results.append(render_zerotts(args.voices_dir / "zerotts", voice=args.voice or "maichi"))
 
     report_path = args.voices_dir / f"shootout_{args.provider}.json"
     report_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

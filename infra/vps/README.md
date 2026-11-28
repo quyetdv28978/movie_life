@@ -20,7 +20,8 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 ./run-job.sh --dry-run ep01 py312-job
 
 # B1 TTS shootout (KorvaTTS / VieNeu v3 Turbo / ZeroTTS inside isolated container)
-./run-job.sh b1_tts py312-job bash -lc "pip install -q onnxruntime huggingface_hub soundfile && python /repo/benchmarks/b1_tts_shootout.py --provider korva"
+./run-job.sh b1_korva py312-job bash -lc "pip install -q korvatts && python /repo/benchmarks/b1_tts_shootout.py --provider korva --voices-dir /repo/voices"
+./run-job.sh b1_vieneu py312-job bash -lc "pip install -q vieneu==3.7.1 && python /repo/benchmarks/b1_tts_shootout.py --provider vieneu --voices-dir /repo/voices"
 ./run-job.sh b1_zerotts py312-job bash -lc "pip install -q zerotts && python /repo/benchmarks/b1_tts_shootout.py --provider zerotts --voice maichi --voices-dir /repo/voices"
 
 # B1b PhoWhisper STT benchmark (small -> medium -> large int8)

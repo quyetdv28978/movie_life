@@ -108,6 +108,26 @@ class TestMVP(unittest.TestCase):
         )
         self.assertIn("zerotts", b1_tts_shootout.LICENSE_NOTES)
         self.assertIn("MIT", b1_tts_shootout.LICENSE_NOTES["zerotts"]["license"])
+        self.assertEqual(b1_tts_shootout._voice_slug("Minh Quân"), "minh_quan")
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            # Without korvatts/vieneu installed on host, both return clean Docker instructions
+            k = b1_tts_shootout.render_korva(td_path)
+            v = b1_tts_shootout.render_vieneu(td_path)
+            self.assertEqual(k["status"], "requires_docker_onnx_container")
+            self.assertIn("korvatts", str(k["instructions"]))
+            self.assertEqual(v["status"], "requires_docker_onnx_container")
+            self.assertIn("vieneu==3.7.1", str(v["instructions"]))
+            # WAV duration fallback works without ffprobe
+            import wave
+
+            wav_path = td_path / "t.wav"
+            with wave.open(str(wav_path), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+                wf.writeframes(b"\x00\x00" * 16000)
+            self.assertEqual(b1_tts_shootout.probe_duration_sec(wav_path), 1.0)
         self.assertEqual(b4_fastsd_cpu.DEFAULT_MODEL_ID, "IDKiro/sdxs-512-dreamshaper")
         self.assertEqual(b4_fastsd_cpu.LICENSE_AUDIT["recommended_model"], "IDKiro/sdxs-512-dreamshaper")
         self.assertIn("sd-turbo", b4_fastsd_cpu.LICENSE_AUDIT["avoid_for_monetized"])

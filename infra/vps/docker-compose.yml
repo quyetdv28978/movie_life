@@ -23,6 +23,18 @@ services:
       - TMDB_API_KEY=${TMDB_API_KEY:-}
       - EPISODE_ID=${EPISODE_ID:-default}
 
+  # Ngay Que Dai Chien pilot render (2D skeletal engine, #570).
+  # Image built from projects/ngay_que_dai_chien/Dockerfile (ffmpeg +
+  # libcairo2 + fonts + pycairo/Pillow/numpy). Run via
+  # projects/ngay_que_dai_chien/render_pilot.sh (1 command for AGY).
+  pilot-render:
+    <<: *job-limits
+    build:
+      context: ../..
+      dockerfile: projects/ngay_que_dai_chien/Dockerfile
+    environment:
+      - EPISODE_ID=${EPISODE_ID:-default}
+
   # B2a/B2b: zcbacxc/movie-narrator (AGPL-3.0 kept strictly outside movie_life repo)
   movie-narrator:
     <<: *job-limits

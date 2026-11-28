@@ -1,0 +1,7 @@
+# Runtime deps for the Ngay Que Dai Chien pilot engine.
+# Pinned to the versions smoke-tested locally (Python 3.12).
+# Installed inside the B0b Docker image (Dockerfile); the repo core stays
+# stdlib-only (see root pyproject.toml).
+pycairo==1.29.2
+Pillow==10.2.0
+numpy==1.26.4

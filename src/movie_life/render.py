@@ -13,9 +13,28 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from movie_life.text_norm import normalize_vi_numbers
+from movie_life.text_norm import VI_COMPOUND_WORDS, normalize_vi_numbers
 
 DEFAULT_FONT = "DejaVu Sans"
+_MIN_CUE_CHARS = 10
+_COMPOUND_SET: frozenset[str] = frozenset(unicodedata.normalize("NFC", w).lower() for w in VI_COMPOUND_WORDS)
+_MAX_COMPOUND_WORDS: int = max((len(w.split()) for w in _COMPOUND_SET), default=1)
+_CLAUSE_STARTERS: frozenset[str] = frozenset(
+    {
+        "rồi", "nhưng", "và", "thì", "cũng", "nếu", "liệu", "mà", "nên", "vì",
+        "tuy", "dù", "hoặc", "khi", "còn", "vẫn", "bằng", "để", "như", "gồm", "với",
+    }
+)
+_DANGLING_END_WORDS: frozenset[str] = frozenset(
+    {
+        "của", "và", "nhưng", "rồi", "bằng", "với", "cho", "về", "đến", "tới",
+        "qua", "vào", "trong", "trên", "dưới", "một", "những", "các", "là",
+        "thì", "mà", "nếu", "khi", "vì", "nên", "cũng", "vẫn", "để", "như",
+        "hay", "hoặc", "liệu", "giả", "làm",
+    }
+)
+_SENTENCE_END_CHARS = ".!?…"
+_CLAUSE_END_CHARS = ",;:—–-"
 
 
 def format_ass_time(seconds: float) -> str:
@@ -39,23 +58,160 @@ def _escape_ass_text(text: str) -> str:
     return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
 
 
-def _wrap_words_nfc(text: str, max_chars_per_line: int) -> list[str]:
-    """Wrap NFC-normalized text on word boundaries so each line fits max_chars_per_line."""
+def _strip_edge_punct(token: str) -> str:
+    return re.sub(r"^[^\w]+|[^\w]+$", "", token, flags=re.UNICODE)
+
+
+def _strip_punct_for_len(text: str) -> str:
+    cleaned = re.sub(r"[^\w\s]", "", unicodedata.normalize("NFC", text), flags=re.UNICODE)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _count_tokens(text: str) -> int:
+    return len(re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text), flags=re.UNICODE))
+
+
+def _is_orphan_cue(text: str) -> bool:
+    return _count_tokens(text) <= 1 or len(_strip_punct_for_len(text)) < _MIN_CUE_CHARS
+
+
+def _group_atomic_units(text: str) -> list[str]:
+    """Group protected Vietnamese compound words into atomic units so wrapping never splits them."""
     norm = unicodedata.normalize("NFC", text.strip())
     words = norm.split()
     if not words:
         return []
+    units: list[str] = []
+    i = 0
+    n = len(words)
+    while i < n:
+        matched = 1
+        max_k = min(_MAX_COMPOUND_WORDS, n - i)
+        for k in range(max_k, 1, -1):
+            span = words[i : i + k]
+            # Never bridge across internal punctuation
+            if any(re.search(r"[.!?,;:…—–]$", w) for w in span[:-1]):
+                continue
+            key = " ".join(_strip_edge_punct(w).lower() for w in span)
+            if key in _COMPOUND_SET:
+                matched = k
+                break
+        units.append(" ".join(words[i : i + matched]))
+        i += matched
+    return units
+
+
+def _wrap_words_nfc(text: str, max_chars_per_line: int) -> list[str]:
+    """Wrap NFC-normalized text on atomic word/compound boundaries so each line fits max_chars_per_line."""
+    units = _group_atomic_units(text)
+    if not units:
+        return []
     lines: list[str] = []
-    cur = words[0]
-    for w in words[1:]:
-        candidate = f"{cur} {w}"
+    cur = units[0]
+    for u in units[1:]:
+        candidate = f"{cur} {u}"
         if len(candidate) <= max_chars_per_line:
             cur = candidate
         else:
             lines.append(cur)
-            cur = w
+            cur = u
     lines.append(cur)
     return lines
+
+
+def _split_long_clause(text: str, max_chars_per_line: int, max_lines: int) -> list[str]:
+    """Recursively split an over-capacity clause at a conjunction or balanced non-dangling atomic boundary."""
+    if len(_wrap_words_nfc(text, max_chars_per_line)) <= max_lines:
+        return [text]
+    units = _group_atomic_units(text)
+    if len(units) < 2:
+        return [text]
+
+    total_len = len(text)
+    best_conj: tuple[float, int] | None = None
+    best_bal: tuple[float, int] | None = None
+    for idx in range(1, len(units)):
+        left = " ".join(units[:idx])
+        right = " ".join(units[idx:])
+        if _is_orphan_cue(left) or _is_orphan_cue(right):
+            continue
+        first_right = _strip_edge_punct(units[idx].split()[0]).lower()
+        last_left = _strip_edge_punct(units[idx - 1].split()[-1]).lower()
+        dist = abs(len(left) - total_len / 2.0)
+        if first_right in _CLAUSE_STARTERS:
+            if best_conj is None or dist < best_conj[0]:
+                best_conj = (dist, idx)
+        elif last_left not in _DANGLING_END_WORDS:
+            if best_bal is None or dist < best_bal[0]:
+                best_bal = (dist, idx)
+
+    chosen = best_conj[1] if best_conj is not None else (best_bal[1] if best_bal is not None else None)
+    if chosen is None:
+        lines = _wrap_words_nfc(text, max_chars_per_line)
+        return [" ".join(lines[i : i + max_lines]) for i in range(0, len(lines), max_lines)]
+
+    left = " ".join(units[:chosen])
+    right = " ".join(units[chosen:])
+    return _split_long_clause(left, max_chars_per_line, max_lines) + _split_long_clause(
+        right, max_chars_per_line, max_lines
+    )
+
+
+def _chunk_text_by_clauses(text: str, max_chars_per_line: int, max_lines: int) -> list[str]:
+    """Chunk text by sentence/clause boundaries first, respecting compound words and merging orphan cues."""
+    norm = re.sub(r"\s+", " ", unicodedata.normalize("NFC", text.strip()))
+    if not norm:
+        return []
+    if len(_wrap_words_nfc(norm, max_chars_per_line)) <= max_lines:
+        return ["\n".join(_wrap_words_nfc(norm, max_chars_per_line))]
+
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", norm) if s.strip()]
+    raw_chunks: list[str] = []
+    for sent in sentences:
+        if len(_wrap_words_nfc(sent, max_chars_per_line)) <= max_lines:
+            raw_chunks.append(sent)
+            continue
+        clauses = [c.strip() for c in re.split(r"(?<=[,;:—–])\s+", sent) if c.strip()]
+        # Merge orphan clauses (<10 chars or 1 token) with neighbor inside the same sentence
+        merged_clauses: list[str] = []
+        i = 0
+        while i < len(clauses):
+            cl = clauses[i]
+            if _is_orphan_cue(cl):
+                if merged_clauses:
+                    merged_clauses[-1] = f"{merged_clauses[-1]} {cl}"
+                elif i + 1 < len(clauses):
+                    clauses[i + 1] = f"{cl} {clauses[i + 1]}"
+                else:
+                    merged_clauses.append(cl)
+            else:
+                merged_clauses.append(cl)
+            i += 1
+        # Greedily pack adjacent clauses of the same sentence if they fit cleanly into 1 cue
+        packed: list[str] = []
+        for cl in merged_clauses:
+            if packed and len(_wrap_words_nfc(f"{packed[-1]} {cl}", max_chars_per_line)) <= max_lines:
+                packed[-1] = f"{packed[-1]} {cl}"
+            else:
+                packed.append(cl)
+        for cl in packed:
+            raw_chunks.extend(_split_long_clause(cl, max_chars_per_line, max_lines))
+
+    # Final orphan-cue merge pass across the beat (prefer previous cue, else next)
+    final_plain: list[str] = []
+    for idx, ch in enumerate(raw_chunks):
+        if _is_orphan_cue(ch) and final_plain:
+            combined = f"{final_plain[-1]} {ch}"
+            if len(_wrap_words_nfc(combined, max_chars_per_line)) <= max_lines:
+                final_plain[-1] = combined
+            else:
+                final_plain[-1:] = _split_long_clause(combined, max_chars_per_line, max_lines)
+        elif _is_orphan_cue(ch) and idx + 1 < len(raw_chunks):
+            raw_chunks[idx + 1] = f"{ch} {raw_chunks[idx + 1]}"
+        else:
+            final_plain.append(ch)
+
+    return ["\n".join(_wrap_words_nfc(ch, max_chars_per_line)) for ch in final_plain if ch.strip()]
 
 
 def split_captions(
@@ -63,7 +219,7 @@ def split_captions(
     max_chars_per_line: int = 42,
     max_lines: int = 2,
 ) -> list[dict[str, Any]]:
-    """Split long beats into <=max_lines cues using NFC char length and word boundaries."""
+    """Split long beats into <=max_lines cues using clause boundaries, NFC char length, and atomic compounds."""
     if max_chars_per_line < 10 or max_lines < 1:
         raise ValueError("Invalid max_chars_per_line or max_lines")
 
@@ -76,11 +232,7 @@ def split_captions(
         end_sec = float(seg["end_sec"])
         style = str(seg.get("style", "Default"))
 
-        lines = _wrap_words_nfc(raw_text, max_chars_per_line)
-        chunks = [
-            "\n".join(lines[i : i + max_lines])
-            for i in range(0, len(lines), max_lines)
-        ]
+        chunks = _chunk_text_by_clauses(raw_text, max_chars_per_line, max_lines)
         if len(chunks) == 1 or end_sec <= start_sec:
             out.append(
                 {
@@ -186,24 +338,22 @@ def align_captions_with_stt(
     cues: list[dict[str, Any]] = []
     for b_idx, b in enumerate(beats):
         text = str(b.get("narration_display") or b["narration"]).strip()
-        lines = _wrap_words_nfc(text, max_chars_per_line)
-        for i in range(0, len(lines), max_lines):
+        for chunk in _chunk_text_by_clauses(text, max_chars_per_line, max_lines):
             cues.append(
                 {
                     "beat_idx": b_idx,
-                    "style": "HookBold" if b_idx == 0 else "Default",
-                    "text": "\n".join(lines[i : i + max_lines]),
+                    "style": "Default",
+                    "text": chunk,
                 }
             )
     cta = str(script_spec.get("cta") or "").strip()
     if cta and (not cues or cta not in cues[-1]["text"]):
-        lines = _wrap_words_nfc(cta, max_chars_per_line)
-        for i in range(0, len(lines), max_lines):
+        for chunk in _chunk_text_by_clauses(cta, max_chars_per_line, max_lines):
             cues.append(
                 {
                     "beat_idx": len(beats),
                     "style": "Default",
-                    "text": "\n".join(lines[i : i + max_lines]),
+                    "text": chunk,
                 }
             )
 
@@ -585,6 +735,8 @@ def self_review_render(
             if not dialogues:
                 errors.append("ASS file has 0 Dialogue events")
             prev_end_by_style: dict[str, float] = {}
+            prev_default_plain: str | None = None
+            wrap_check_limit = max(10, char_limit - 2)
             for idx, d in enumerate(dialogues, start=1):
                 st = d["style"]
                 if st in prev_end_by_style and d["start_sec"] < prev_end_by_style[st] - 0.05:
@@ -598,8 +750,50 @@ def self_review_render(
                 for ln in sub_lines:
                     if len(ln) > char_limit:
                         bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+
+                plain = " ".join(ln for ln in sub_lines if ln).strip()
+                if st != "HookBold":
+                    tok_count = _count_tokens(plain)
+                    clean_len = len(_strip_punct_for_len(plain))
+                    if tok_count <= 1:
+                        bad_lines.append({"cue": idx, "reason": f"orphan cue ({tok_count} token)", "text": plain})
+                    elif clean_len < _MIN_CUE_CHARS:
+                        bad_lines.append(
+                            {"cue": idx, "reason": f"short cue ({clean_len} chars < {_MIN_CUE_CHARS})", "text": plain}
+                        )
+                    if prev_default_plain is not None and plain:
+                        prev_ends_clean = prev_default_plain[-1] in (_SENTENCE_END_CHARS + _CLAUSE_END_CHARS)
+                        prev_words = prev_default_plain.split()
+                        cur_words = plain.split()
+                        last_w = _strip_edge_punct(prev_words[-1]).lower() if prev_words else ""
+                        first_w = _strip_edge_punct(cur_words[0]).lower() if cur_words else ""
+                        if not prev_ends_clean and first_w not in _CLAUSE_STARTERS:
+                            mid_reason: str | None = None
+                            if f"{last_w} {first_w}" in _COMPOUND_SET:
+                                mid_reason = f"split compound word '{last_w} {first_w}'"
+                            elif last_w in _DANGLING_END_WORDS:
+                                mid_reason = f"mid-sentence cut after dangling word '{last_w}'"
+                            elif re.search(r"[.!?…]\s+\S", prev_default_plain):
+                                mid_reason = "mid-sentence cut ignoring sentence boundary in previous cue"
+                            else:
+                                # Check if previous cue had a usable clause boundary (>=10 chars prefix)
+                                cl_parts = re.split(r"(?<=[,;:—–])\s+", prev_default_plain)
+                                if len(cl_parts) > 1 and not _is_orphan_cue(cl_parts[0]):
+                                    mid_reason = "mid-sentence cut ignoring clause boundary in previous cue"
+                                elif len(_wrap_words_nfc(f"{prev_default_plain} {plain}", wrap_check_limit)) <= max_lines:
+                                    mid_reason = "mid-sentence cut without clause boundary"
+                            if mid_reason:
+                                bad_lines.append(
+                                    {
+                                        "cue": idx,
+                                        "reason": mid_reason,
+                                        "prev": prev_default_plain,
+                                        "text": plain,
+                                    }
+                                )
+                    prev_default_plain = plain
             if bad_lines:
-                errors.append(f"ASS cues exceed line/char limits: {bad_lines[:5]}")
+                errors.append(f"ASS cues failed quality/layout checks: {bad_lines[:5]}")
             sub_check = {
                 "checked": True,
                 "wrap_style": wrap_style,

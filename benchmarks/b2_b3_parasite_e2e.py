@@ -43,10 +43,10 @@ def build_captions(script_spec: dict, audio_dur: float | None) -> tuple[list[dic
         {
             "start_sec": round(float(b["t_start"]) * scale, 2),
             "end_sec": round(float(b["t_end"]) * scale, 2),
-            "style": "HookBold" if idx == 0 else "Default",
+            "style": "Default",
             "text": str(b.get("narration_display") or b["narration"]).strip(),
         }
-        for idx, b in enumerate(beats)
+        for b in beats
     ]
     cta = str(script_spec.get("cta") or "").strip()
     if cta and captions and cta not in captions[-1]["text"]:
@@ -79,9 +79,19 @@ def scale_highlights(
         s0 = round(float(item["start_sec"]) * scale, 2)
         s1 = round(float(item["end_sec"]) * scale, 2)
         if aligned_cues:
-            # Snap start/end to nearest cue boundaries so no Short cuts mid-cue or crams a long cue
-            starts = [c["start_sec"] for c in aligned_cues]
-            ends = [c["end_sec"] for c in aligned_cues]
+            # Snap start/end to nearest sentence-boundary cues (fallback: any cue) so no Short cuts mid-sentence
+            sent_starts = [
+                aligned_cues[i]["start_sec"]
+                for i in range(len(aligned_cues))
+                if i == 0 or aligned_cues[i - 1]["text"].rstrip()[-1:] in ".!?…"
+            ]
+            sent_ends = [
+                c["end_sec"]
+                for c in aligned_cues
+                if c["text"].rstrip()[-1:] in ".!?…"
+            ]
+            starts = sent_starts or [c["start_sec"] for c in aligned_cues]
+            ends = sent_ends or [c["end_sec"] for c in aligned_cues]
             if float(item["start_sec"]) <= 0.0:
                 s0 = 0.0
             else:

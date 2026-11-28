@@ -352,6 +352,155 @@ class TestMVP(unittest.TestCase):
         self.assertEqual(cues[1]["end_sec"], 3.8)
         self.assertIn("Bình luận", cues[1]["text"])
         self.assertEqual(beat_windows, [(0.0, 2.6)])
+        # All narration cues (including beat 0) must use Default style, never HookBold
+        self.assertTrue(all(c["style"] == "Default" for c in cues))
+
+    def test_clause_chunking_compound_words_and_orphan_merge(self) -> None:
+        from movie_life.render import _wrap_words_nfc, align_captions_with_stt
+
+        # 1. Compound word 'mỹ thuật' must never be split across lines or cues
+        beat3 = "Ki-woo làm gia sư, Ki-jung giả làm giáo viên mỹ thuật, rồi cả nhà thay nhau chiếm chỗ người khác."
+        wrapped = _wrap_words_nfc(beat3, 26)
+        for ln in wrapped:
+            self.assertFalse(ln.endswith(" mỹ"), f"Compound word split at line end: {wrapped}")
+            self.assertFalse(ln.startswith("thuật"), f"Compound word split at line start: {wrapped}")
+        cues3 = split_captions([{"start_sec": 20.0, "end_sec": 26.0, "text": beat3}], max_chars_per_line=26, max_lines=2)
+        for c in cues3:
+            plain = c["text"].replace("\n", " ")
+            self.assertFalse(plain.endswith(" mỹ"), f"Compound word split across cues: {cues3}")
+            self.assertFalse(plain.startswith("thuật"), f"Compound word split across cues: {cues3}")
+
+        # 2. Beat 1 must split at comma without creating orphan 'cao.' cue
+        beat1 = "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao."
+        cues1 = split_captions([{"start_sec": 0.0, "end_sec": 3.8, "text": beat1}], max_chars_per_line=26, max_lines=2)
+        self.assertEqual(len(cues1), 2)
+        self.assertTrue(cues1[0]["text"].replace("\n", " ").endswith("tầng hầm,"))
+        self.assertEqual(cues1[1]["text"], "một nhà sống trên đồi cao.")
+
+        # 3. Beat 5 must not cut mid-phrase between 'của' and 'Da-song'
+        beat5 = "Mưa ngập căn hầm nhà Kim, nhưng tiệc sinh nhật của Da-song nhà Park vẫn diễn ra dưới nắng đẹp."
+        cues5 = split_captions([{"start_sec": 37.0, "end_sec": 42.2, "text": beat5}], max_chars_per_line=26, max_lines=2)
+        for c in cues5:
+            plain = c["text"].replace("\n", " ")
+            self.assertFalse(plain.endswith(" của"), f"Dangling 'của' at cue end: {cues5}")
+
+        # 4. Orphan merge preserves min start / max end STT timing and beat 0 uses Default (white)
+        spec = {
+            "beats": [
+                {"t_start": 0, "t_end": 3, "narration_display": "Một nhà sống dưới tầng hầm, một nhà sống trên đồi cao."},
+            ]
+        }
+        words = [
+            {"start": i * 0.25, "end": (i + 1) * 0.25, "word": w}
+            for i, w in enumerate(["một", "nhà", "sống", "dưới", "tầng", "hầm", "một", "nhà", "sống", "trên", "đồi", "cao"])
+        ]
+        aligned, _ = align_captions_with_stt(spec, words, max_chars_per_line=26, max_lines=2, audio_dur=3.0)
+        self.assertEqual(len(aligned), 2)
+        self.assertEqual(aligned[0]["style"], "Default")
+        self.assertEqual(aligned[1]["style"], "Default")
+        self.assertEqual(aligned[0]["start_sec"], 0.0)
+        self.assertEqual(aligned[-1]["end_sec"], 3.0)
+
+    def test_self_review_subtitle_quality_guards(self) -> None:
+        import math
+        import struct
+        import subprocess
+        import wave
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            vid = td_path / "bg.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=15:d=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            wav = td_path / "tone.wav"
+            with wave.open(str(wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+                samples = [int(12000 * math.sin(2 * math.pi * 440 * i / 16000)) for i in range(32000)]
+                wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+            out_mp4 = td_path / "ep.mp4"
+            render_b2_episode(vid, wav, out_mp4, ass_path=None, vertical=True)
+
+            header = (
+                "[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
+                "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+            )
+
+            # Case 1: 1-token orphan cue ('cao.') must FAIL
+            ass_orphan = td_path / "orphan.ass"
+            ass_orphan.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.20,Default,,0,0,0,,Một nhà sống trên đồi\n"
+                + "Dialogue: 0,0:00:01.20,0:00:02.00,Default,,0,0,0,,cao.\n",
+                encoding="utf-8",
+            )
+            rev_orphan = self_review_render(
+                out_mp4, expected_resolution="1080x1920", ass_path=ass_orphan, fail_on_error=False
+            )
+            self.assertEqual(rev_orphan["status"], "fail")
+            self.assertTrue(any("orphan cue" in str(v) for v in rev_orphan["subtitle_check"]["violations"]))
+
+            # Case 2: short cue < 10 chars (2 tokens) must FAIL
+            ass_short = td_path / "short.ass"
+            ass_short.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Phim này hay lắm.\n"
+                + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Rất hay.\n",
+                encoding="utf-8",
+            )
+            rev_short = self_review_render(
+                out_mp4, expected_resolution="1080x1920", ass_path=ass_short, fail_on_error=False
+            )
+            self.assertEqual(rev_short["status"], "fail")
+            self.assertTrue(any("< 10" in str(v) for v in rev_short["subtitle_check"]["violations"]))
+
+            # Case 3a: mid-sentence cut splitting compound word ('mỹ' / 'thuật') must FAIL
+            ass_mid_compound = td_path / "mid_compound.ass"
+            ass_mid_compound.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Ki-jung giả làm giáo viên mỹ\n"
+                + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,thuật, rồi cả nhà vào theo.\n",
+                encoding="utf-8",
+            )
+            rev_comp = self_review_render(
+                out_mp4, expected_resolution="1080x1920", ass_path=ass_mid_compound, fail_on_error=False
+            )
+            self.assertEqual(rev_comp["status"], "fail")
+            self.assertTrue(any("mỹ thuật" in str(v) for v in rev_comp["subtitle_check"]["violations"]))
+
+            # Case 3b: mid-sentence cut after dangling preposition ('của' / 'Da-song') must FAIL
+            ass_mid_dangling = td_path / "mid_dangling.ass"
+            ass_mid_dangling.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Mưa ngập hầm,\\Nnhưng tiệc sinh nhật của\n"
+                + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Da-song vẫn diễn ra nắng đẹp.\n",
+                encoding="utf-8",
+            )
+            rev_dang = self_review_render(
+                out_mp4, expected_resolution="1080x1920", ass_path=ass_mid_dangling, fail_on_error=False
+            )
+            self.assertEqual(rev_dang["status"], "fail")
+            self.assertTrue(any("dangling word 'của'" in str(v) for v in rev_dang["subtitle_check"]["violations"]))
+
+            # Case 4: clean clause-split cues must PASS
+            ass_good = td_path / "good.ass"
+            ass_good.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Một nhà sống dưới\\Ntầng hầm,\n"
+                + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,một nhà sống trên đồi cao.\n",
+                encoding="utf-8",
+            )
+            rev_good = self_review_render(
+                out_mp4, expected_resolution="1080x1920", ass_path=ass_good, fail_on_error=True
+            )
+            self.assertEqual(rev_good["status"], "pass")
 
 
 if __name__ == "__main__":

@@ -4,25 +4,18 @@
 | Stage | Status | Measured Result / Artifacts |
 |---|---|---|
 | **B0b** VPS Isolation | Done (scaffold verified) | `infra/vps/` (`docker-compose.yml`, `run-job.sh`, `sync-and-clean.sh`): `--cpus=2.5`, `mem_limit=4g`, `concurrency=1` (`flock`), `>=14GB` disk guard (`43GB` free verified via `--dry-run`), auto-cleanup, `rclone` offload. Tools on VPS: `yt-dlp 2026.11.23`, `rclone v1.76.0`, `uv 0.13.5`, `python3.12.15`, `ffmpeg`. Zero PyTorch/Whisper/ONNX on host. |
-| **B1** TTS Shootout (Baseline) | Edge-TTS done; Korva/VieNeu ready for Docker host | Rendered 60s Vietnamese review script (with English movie/person names *Inception*, *Christopher Nolan*, *Dom Cobb*, *Leonardo DiCaprio*, *Hans Zimmer*) -> `voices/edge-tts/sample_60s_hoaimy.mp3` (**59.69s**, synth **71.83s**, RTF **1.203**, 350 KB) & `sample_60s_namminh.mp3` (**59.86s**, synth **57.01s**, RTF **0.952**, 351 KB). License verified: KorvaTTS (`dogenthq/KorvaTTS`) = **Apache-2.0**, VieNeu v3 Turbo (`pnnbao-ump/VieNeu-TTS-v3-Turbo`) = **Apache-2.0** (v4 proprietary), Edge-TTS = unofficial/non-commercial baseline only. |
+| **B1** TTS Shootout | **LIVE PASS** (KorvaTTS & VieNeu v3 Turbo + Edge baseline) | Rendered 60s Vietnamese *Inception* review script (`voices/sample_script_60s.txt`, with English names *Inception*, *Christopher Nolan*, *Dom Cobb*, *Leonardo DiCaprio*, *Hans Zimmer*):<br>- **KorvaTTS** (`khanh_vy`, Apache-2.0, ONNX CPU ~99M): **63.20s** audio, load 39.99s, synth **195.30s**, RTF **3.090**, peak RSS **959.3 MB** (`voices/korva-tts/sample_60s_khanh_vy.wav`, 5.57 MB).<br>- **VieNeu v3 Turbo** (`vieneu==3.7.1`, `Minh Quân`, Apache-2.0, ONNX CPU 48kHz): **54.28s** audio, load 58.04s, synth **203.35s**, RTF **3.746**, peak RSS **2732.9 MB** (`voices/vieneu-v3-turbo/sample_60s_minh_quan.wav`, 5.21 MB).<br>- **Edge-TTS** (unofficial/non-commercial baseline only): `HoaiMy` 59.69s (RTF 1.203), `NamMinh` 59.86s (RTF 0.952).<br>-> **KorvaTTS uses 2.85× less RAM and is faster on VPS CPU**; Quyet listens to both WAVs to pick the channel's primary voice. Reports: `voices/shootout_korva.json`, `voices/shootout_vieneu.json`, `voices/shootout_edge.json`. |
+| **B1b** PhoWhisper STT (`faster-whisper` CT2 `int8`) | **LIVE PASS** (`small` & `medium`; `medium` locked) | Benchmarked on `voices/edge-tts/sample_60s_hoaimy.mp3` (59.69s) inside B0b container (`--cpus=2.5`, `mem_limit=4g`):<br>- **PhoWhisper-small** (`qbsmlabs/PhoWhisper-small`, `int8`): elapsed **359.43s**, RTF **6.022**, WER **0.6395** (63.95% — too noisy), peak RSS **2227.8 MB**.<br>- **PhoWhisper-medium** (`qbsmlabs/PhoWhisper-medium`, `int8`): elapsed **484.27s**, RTF **8.113**, WER **0.1803** (18.03%; residual errors mainly English loanwords like *Inception*/*Christopher Nolan*), peak RSS **4071.2 MB** (hits 4 GB cap -> `large` skipped to avoid OOM).<br>-> **`PhoWhisper-medium` int8 is locked as VPS B1b pick** (with B1c entity glossary post-processing for English movie/person names). Report: `benchmarks/b1b_phowhisper_report.json`. |
 | **B1c** Fact-Check | Wikipedia + Wikidata live PASS; TMDB needs key | 5/5 movies (*Inception*, *Parasite*, *Interstellar*, *The Shawshank Redemption*, *Spirited Away*) resolved QID + IMDb + TMDB IDs + English extracts; 4/5 have `label_vi` on Wikidata (`The Shawshank Redemption` missing `vi`). Full output in `benchmarks/b1c_factcheck_report.json`. |
 | **B2b** `MN_TTS_PROVIDER` check | Research verified + wrapper built | `zcbacxc/movie-narrator` (AGPL-3.0, **not forked**) supports `MN_TTS_PROVIDER` (`edge`, `openai`, `mimo` + plugin). Wrapper `src/movie_life/tools/movie_narrator.py` supports plugging KorvaTTS/VieNeu via `MN_TTS_PROVIDER=openai` + local OpenAI-compatible `/v1/audio/speech` shim without touching AGPL source. |
 | **Item 7** Thin Repo Layer | Done & 4/4 unit tests PASS | `src/movie_life/` (SQLite FIFO `JobQueue`, `EpisodeOrchestrator` with per-stage artifacts + JSONL logs, `factcheck.py`, `tools/movie_narrator.py`), `prompts/`, `templates/` (stickman, `.ass` subtitles, thumbnail, audio bed), `docs/` (publish checklist, post-publish metrics tracker), `tests/test_mvp.py`. |
 
-## 2. Blocked Items & What Is Needed
-1. **Docker Daemon on VPS Host (`/var/run/docker.sock` not mounted inside `hermes` container):**
-   - Blocks live execution of **B1 (KorvaTTS, VieNeu v3 Turbo ONNX CPU)**, **B1b (PhoWhisper small/medium/large int8)**, **B2a/B2b (`movie-narrator` container)**, and **B3 (PeakCut vs MoneyPrinterTurbo)**.
-   - Unblock: run the commands in `infra/vps/README.md` directly on the VPS host (outside `hermes`), or mount Docker runner access.
-2. **`GEMINI_API_KEY` not accessible from VPS:**
-   - Repo `git@github.com:quyetdv28978/movie_life.git` was completely empty on clone (key is likely stored as a GitHub Actions Secret, which cannot be read from VPS).
-   - Unblock: place `GEMINI_API_KEY` in `infra/vps/.env` (`chmod 600`) on VPS host.
-3. **`TMDB_API_KEY` not set:**
-   - Blocks live `/3/movie/{id}?language=vi-VN` 5-movie check in B1c (currently defaults safely to `en-US + LLM translate/summarize`).
-   - Unblock: add `TMDB_API_KEY` to `infra/vps/.env` and re-run `benchmarks/b1c_factcheck_probe.py`.
-4. **`rclone` remote not configured (`rclone listremotes` empty):**
-   - Unblock: run `rclone config` once on VPS host to create `gdrive` or `r2`.
-5. **Source movie clip for official B2/B3 video:**
-   - `benchmarks/b3_shorts_compare.py --make-test-clip` generates a clean synthetic clip for pipeline smoke-testing; Quyet needs to supply real source footage for official transformative review videos.
+## 2. Environment Status & Remaining Optional Items
+1. **Docker Daemon + Compose (RESOLVED):** `/var/run/docker.sock` mounted; Docker `29.1.3` verified live for B1 & B1b runs.
+2. **`rclone` remote (RESOLVED):** `infra/vps/rclone.conf` (`chmod 600`, gitignored) configured with `gdrive:` remote + `infra/vps/.env` (`RCLONE_REMOTE`, `RCLONE_CONFIG`).
+3. **`GEMINI_API_KEY` (DROPPED — `#425`/`#427`):** No longer needed for B2 or B3 under the Zero-Gemini Muse-driven architecture.
+4. **`TMDB_API_KEY` (optional):** Only needed if Vietnamese TMDB `/3/movie/{id}?language=vi-VN` lookup is desired in B1c (currently defaults cleanly to Wikipedia/Wikidata `en-US` + Muse Vietnamese scriptwriting).
+5. **Source movie clip for official B2/B3 video:** `benchmarks/b3_shorts_compare.py --make-test-clip` / `still-motion` provide clean copyright-safe clips for pipeline smoke-testing; Quyet supplies real source footage for official transformative review videos.
 
 ## 3. Supplement Trial (`#384`) — 3 New Candidates + STT Note
 | Candidate | Status | Measured Result / License & Blocker |

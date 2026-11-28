@@ -5,13 +5,14 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 ## Pre-installed on VPS (`/opt/data/.local/bin`)
 - `yt-dlp`, `rclone`, `uv`, `python3.12`, `ffmpeg` (NO PyTorch/Whisper/ONNX on host)
 
-## One-time setup on VPS host (outside `hermes` container)
+## One-time setup on VPS host
 1. Verify Docker + Compose plugin: `docker info && docker compose version`
-2. Configure storage remote: `rclone config` (create `gdrive` or `r2`)
-3. Create `.env` (`chmod 600`):
+2. Configure storage remote (`infra/vps/rclone.conf`, `chmod 600`, gitignored): `rclone config` (create `gdrive` or `r2`)
+3. Create `.env` (`chmod 600`, gitignored):
    ```bash
-   GEMINI_API_KEY=...
-   TMDB_API_KEY=...
+   RCLONE_REMOTE=gdrive:movie_life/out
+   RCLONE_CONFIG=/opt/data/workspace/movie_life/infra/vps/rclone.conf
+   # Optional: TMDB_API_KEY=... (GEMINI_API_KEY is NOT required under #425/#427 zero-Gemini architecture)
    ```
 
 ## Example runs (VPS host)

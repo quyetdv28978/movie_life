@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+rclone.conf
 infra/vps/work/
 infra/vps/out/
 artifacts/

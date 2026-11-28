@@ -1,0 +1,26 @@
+[
+  {
+    "tier": "small",
+    "model_id": "qbsmlabs/PhoWhisper-small",
+    "compute_type": "int8",
+    "status": "ok",
+    "audio_duration_sec": 59.69,
+    "elapsed_sec": 359.43,
+    "rtf": 6.022,
+    "wer": 0.6395,
+    "peak_rss_mb": 2227.8,
+    "transcript_preview": "nếu bạn chỉ có một giấc mơ kéo dài năm phút nhưng bên trong đó lại trôi qua cả chục năm bạn có dám bước vào không.inher ti no của đạo diễn christo phan nô lang không chỉ là một bộ phim hành động khoa học viễn tưởng mà là một bài toán tâm lý"
+  },
+  {
+    "tier": "medium",
+    "model_id": "qbsmlabs/PhoWhisper-medium",
+    "compute_type": "int8",
+    "status": "ok",
+    "audio_duration_sec": 59.69,
+    "elapsed_sec": 484.27,
+    "rtf": 8.113,
+    "wer": 0.1803,
+    "peak_rss_mb": 4071.2,
+    "transcript_preview": "nếu bạn chỉ có một giấc mơ kéo dài năm phút nhưng bên trong đó lại trôi qua cả chục năm bạn có dám bước vào không in sereno của đạo diễn kristo phê nô lan không chỉ là một bộ phim hành động khoa học viễn tưởng mà là một bài toán tâm lý cực "
+  }
+]

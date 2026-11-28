@@ -14,6 +14,13 @@ if [[ ! "$EPISODE_ID" =~ ^[a-zA-Z0-9._-]+$ ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Load local .env (RCLONE_REMOTE, RCLONE_CONFIG) if present and not already set
+if [[ -f "$SCRIPT_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$SCRIPT_DIR/.env"
+  set +a
+fi
 OUT_EP="$SCRIPT_DIR/out/$EPISODE_ID"
 WORK_EP="$SCRIPT_DIR/work/$EPISODE_ID"
 REMOTE="${RCLONE_REMOTE:-}"

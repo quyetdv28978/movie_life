@@ -1,0 +1,17 @@
+[
+  {
+    "provider": "korva-tts",
+    "voice": "khanh_vy",
+    "file": "/repo/voices/korva-tts/sample_60s_khanh_vy.wav",
+    "bytes": 5574376,
+    "load_sec": 39.99,
+    "synth_sec": 195.3,
+    "audio_duration_sec": 63.2,
+    "rtf": 3.09,
+    "peak_rss_mb": 959.3,
+    "status": "ok",
+    "license": "Apache-2.0 (commercial/monetized OK)",
+    "repo": "dogenthq/KorvaTTS",
+    "runtime": "ONNX Runtime CPU (~99M params)"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "provider": "vieneu-v3-turbo",
+    "voice": "Minh Quân",
+    "file": "/repo/voices/vieneu-v3-turbo/sample_60s_minh_quan.wav",
+    "bytes": 5210924,
+    "load_sec": 58.04,
+    "synth_sec": 203.35,
+    "audio_duration_sec": 54.28,
+    "rtf": 3.746,
+    "peak_rss_mb": 2732.9,
+    "status": "ok",
+    "license": "Apache-2.0 (v3 Turbo open; commercial/monetized OK; note v4 is proprietary)",
+    "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "runtime": "ONNX Runtime CPU (48kHz, torch-free)"
+  }
+]

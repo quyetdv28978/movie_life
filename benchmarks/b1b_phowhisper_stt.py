@@ -8,6 +8,7 @@ Logs WER (when reference transcript provided), RTF, elapsed time, and peak RSS R
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import resource
 import time
@@ -45,14 +46,23 @@ def word_error_rate(ref: str, hyp: str) -> float:
     return round(dp[len(r)][len(h)] / len(r), 4)
 
 
-def run_benchmark(audio_path: Path, ref_text: str | None, out_json: Path) -> None:
+def run_benchmark(
+    audio_path: Path,
+    ref_text: str | None,
+    out_json: Path,
+    tiers: set[str] | None = None,
+) -> None:
     from faster_whisper import WhisperModel  # type: ignore[import-not-found]
 
+    out_json.parent.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, object]] = []
     for label, model_id in MODELS:
+        if tiers is not None and label not in tiers:
+            continue
         # large int8 uses ~3 GB RAM; only run after small and medium succeed
         if label == "large" and any(r.get("status") != "ok" for r in rows):
             rows.append({"tier": label, "model_id": model_id, "status": "skipped", "reason": "prior tier failed"})
+            out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
             continue
         t0 = time.monotonic()
         try:
@@ -78,6 +88,7 @@ def run_benchmark(audio_path: Path, ref_text: str | None, out_json: Path) -> Non
                 }
             )
             del model
+            gc.collect()
         except Exception as exc:  # noqa: BLE001
             rows.append(
                 {
@@ -88,9 +99,10 @@ def run_benchmark(audio_path: Path, ref_text: str | None, out_json: Path) -> Non
                     "peak_rss_mb": peak_rss_mb(),
                 }
             )
+        # Flush after each tier so OOM on large preserves small/medium results
+        out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
 
-    out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(rows, ensure_ascii=False, indent=2))
 
 
@@ -99,9 +111,11 @@ def main() -> None:
     parser.add_argument("--audio", type=Path, required=True, help="Path to ~2 min Vietnamese audio")
     parser.add_argument("--ref", type=Path, default=None, help="Optional reference transcript .txt")
     parser.add_argument("--out", type=Path, default=Path("benchmarks/b1b_phowhisper_report.json"))
+    parser.add_argument("--tiers", default="small,medium,large", help="Comma-separated tiers to run")
     args = parser.parse_args()
     ref_text = args.ref.read_text(encoding="utf-8").strip() if args.ref and args.ref.exists() else None
-    run_benchmark(args.audio, ref_text, args.out)
+    tiers = {t.strip() for t in args.tiers.split(",") if t.strip()}
+    run_benchmark(args.audio, ref_text, args.out, tiers=tiers)
 
 
 if __name__ == "__main__":

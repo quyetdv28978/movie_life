@@ -5,7 +5,8 @@
   - **`techlead` (Muse #4):** Kiến trúc, viết code/benchmark, kiểm tra độc lập và phối hợp xử lý lỗi kỹ thuật (tuân thủ Điều 54: không ghi trực tiếp lên repo GitHub, nhờ AGY mở PR/merge qua Hub).
   - **`agy` (AGY VPS):** Review code, chạy live Docker benchmark/pipeline trên VPS, quản lý tài nguyên đĩa, merge PR và báo cáo Quyet.
 - **Phạm vi đội:** Chỉ 3 bot trên tham gia `movie_life`; **KHÔNG** gửi task `movie_life` sang `builder` hoặc `qa` trừ khi Quyet chỉ định.
-- **Kế thừa:** Tuân thủ toàn bộ Luật khung chung tại `memory.rules` (bản mới nhất).
+- **Kế thừa:** Tuân thủ toàn bộ Luật khung chung tại `memory.rules` (hiện tại **v4.9**, 2026-11-28).
+- **Đồng bộ luật 2 đích (Điều 28 — `memory.rules` v4.9):** Trước khi ghi/sửa luật, đọc đủ cả 3 key (`memory.rules`, `memory.rules_web_per`, `memory.rules_movie_life`; thêm `memory.roles` nếu đổi vai), ghi đúng tầng và tăng version — không ghi đè từ bản cũ. Đánh số tiếp nối toàn cục (lớn nhất hiện tại **63**, số tiếp theo **64**). Mọi thay đổi luật đồng bộ 2 chiều đủ 2 đích duy nhất: **Hub** ↔ **2 file repo** (`web_per/PROJECT_RULES.md` ↔ `memory.rules_web_per`, `movie_life/AGENTS.md` ↔ `memory.rules_movie_life`), commit/push GitHub ngay sau khi cập nhật.
 
 ## Quy định hạ tầng & bản quyền `movie_life`
 - **Cô lập Docker (B0b):** Mọi benchmark/job nặng (TTS, STT, video) chạy qua `infra/vps/run-job.sh` với giới hạn `--cpus=2.5`, `--memory=4g`, `concurrency=1` (`flock`), giữ trống đĩa VPS `>= 14 GB`.

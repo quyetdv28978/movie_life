@@ -17,7 +17,15 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../../infra/vps"
 
+AUDIO_ARGS=(--audio-dir /work/ngay_que_dai_chien/audio_assets)
+for arg in "$@"; do
+  if [[ "$arg" == "--synth-audio" || "$arg" == "--audio-dir" ]]; then
+    AUDIO_ARGS=()
+    break
+  fi
+done
+
 ./run-job.sh ngay_que_dai_chien pilot-render \
   --out /out/ngay_que_dai_chien/pilot_ngay_que_dai_chien.mp4 \
-  --audio-dir /work/ngay_que_dai_chien/audio_assets \
+  "${AUDIO_ARGS[@]}" \
   "$@"

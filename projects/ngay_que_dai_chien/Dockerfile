@@ -13,10 +13,17 @@ RUN apt-get update \
         fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gcc \
+        pkg-config \
+        libcairo2-dev \
+    && pip install --no-cache-dir --retries 5 --timeout 60 \
         pycairo==1.29.2 \
         Pillow==10.2.0 \
-        numpy==1.26.4
+        numpy==1.26.4 \
+    && apt-get purge -y --auto-remove gcc pkg-config libcairo2-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /work
 

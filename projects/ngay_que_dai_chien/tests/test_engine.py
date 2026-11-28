@@ -212,6 +212,9 @@ class AudioTest(unittest.TestCase):
         self.assertIn("amix=inputs=7", filt)
         self.assertIn("loudnorm=I=-14:TP=-1.5:LRA=11", filt)
         self.assertIn("adelay=35000", filt)  # climax bgm starts at S05 (35s)
+        self.assertNotIn("[0:a]", filt)      # input 0 is rawvideo pipe
+        self.assertIn("[1:a]", filt)
+        self.assertIn("[7:a]", filt)
 
     def test_synth_mix_shape(self):
         sb = load_sb()
@@ -273,6 +276,27 @@ class SmokeRenderTest(unittest.TestCase):
             passed, checks = render_mod.check_pilot(
                 out, expect_width=640, expect_height=360, expect_fps=30,
                 expect_duration=2.0, expect_audio=True, dur_tol=0.3)
+            for (name, ok, detail) in checks:
+                self.assertTrue(ok, f"{name}: {detail}")
+            self.assertTrue(passed)
+
+    def test_smoke_render_real_audio_dir(self):
+        sb = load_sb()
+        plan = audio_mod.load_audio_plan(
+            os.path.join(PROJECT, "audio_plan.json"))
+        tone = audio_mod.build_synth_mix(sb, 1.0, start_sec=0.0)
+        with tempfile.TemporaryDirectory() as d:
+            for slot in plan["tracks"] + plan["sfx"]:
+                audio_mod.write_wav(
+                    os.path.join(d, slot["slot"] + ".wav"), tone)
+            out = os.path.join(d, "real_mix.mp4")
+            result = render_mod.render_video(
+                sb, out, start=0.0, end=1.0, width=320, height=180,
+                fps=30, audio_dir=d, audio_plan=plan, preset="veryfast")
+            self.assertEqual(result["frames"], 30)
+            passed, checks = render_mod.check_pilot(
+                out, expect_width=320, expect_height=180, expect_fps=30,
+                expect_duration=1.0, expect_audio=True, dur_tol=0.3)
             for (name, ok, detail) in checks:
                 self.assertTrue(ok, f"{name}: {detail}")
             self.assertTrue(passed)

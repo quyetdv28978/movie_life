@@ -9,6 +9,7 @@ H.264 yuv420p, AAC stereo, loudnorm -14 LUFS / -1.5 dBTP.
 
 from __future__ import annotations
 
+from fractions import Fraction
 import io
 import json
 import os
@@ -129,7 +130,7 @@ def probe_video(path):
         "video_codec": video["codec_name"] if video else None,
         "width": video["width"] if video else None,
         "height": video["height"] if video else None,
-        "fps": (eval(video["avg_frame_rate"]) if video
+        "fps": (float(Fraction(video["avg_frame_rate"])) if video
                 and video.get("avg_frame_rate") else None),
         "pix_fmt": video.get("pix_fmt") if video else None,
         "audio_codec": audio_s["codec_name"] if audio_s else None,

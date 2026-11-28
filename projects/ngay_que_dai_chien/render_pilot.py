@@ -78,8 +78,9 @@ def main(argv=None):
         print("building synthetic smoke-test mix ...")
         mix = audio_mod.build_synth_mix(sb, end - args.start,
                                         start_sec=args.start)
-        audio_wav = os.path.join(
-            os.path.dirname(os.path.abspath(args.out)), "_synth_mix.wav")
+        out_dir = os.path.dirname(os.path.abspath(args.out))
+        os.makedirs(out_dir, exist_ok=True)
+        audio_wav = os.path.join(out_dir, "_synth_mix.wav")
         audio_mod.write_wav(audio_wav, mix)
         print(f"  synth mix: {audio_wav} ({end - args.start:.1f}s)")
     if args.audio_dir:

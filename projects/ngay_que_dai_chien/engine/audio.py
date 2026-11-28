@@ -256,16 +256,18 @@ def real_mix_inputs(plan, audio_dir, storyboard):
         start, end = shot_range(slot)
         files.append(find_audio_file(audio_dir, slot["slot"]))
         gain = slot.get("gain_db", 0.0)
+        inp = idx + 1  # input 0 is the ffmpeg rawvideo pipe
         chains.append(
-            f"[{idx}:a]atrim=0:{end - start:.3f},"
+            f"[{inp}:a]atrim=0:{end - start:.3f},"
             f"volume={gain:.1f}dB,"
             f"adelay={int(start * 1000)}:all=1[a{idx}]")
         idx += 1
     for slot in plan["sfx"]:
         start, _end = shot_range(slot)
         files.append(find_audio_file(audio_dir, slot["slot"]))
+        inp = idx + 1
         chains.append(
-            f"[{idx}:a]adelay={int(start * 1000)}:all=1[a{idx}]")
+            f"[{inp}:a]adelay={int(start * 1000)}:all=1[a{idx}]")
         idx += 1
     labels = "".join(f"[a{i}]" for i in range(idx))
     amix = (f"{labels}amix=inputs={idx}:normalize=0,"

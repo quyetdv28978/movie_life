@@ -58,3 +58,10 @@ services:
     image: evil0ctal/douyin_tiktok_download_api:latest
     ports:
       - "127.0.0.1:8088:80"
+
+  # B4 CPU Image Gen: FastSD CPU (OpenVINO SDXS-512 / LCM, 2-4GB RAM, no GPU)
+  fastsdcpu:
+    <<: *job-limits
+    image: python:3.12-slim
+    ports:
+      - "127.0.0.1:8000:8000"

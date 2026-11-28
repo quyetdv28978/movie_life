@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B1 TTS Shootout: Edge-TTS (baseline) vs KorvaTTS vs VieNeu v3 Turbo on CPU.
+"""B1 TTS Shootout: Edge-TTS (baseline) vs KorvaTTS vs VieNeu v3 Turbo vs ZeroTTS on CPU.
 
 Renders the exact same ~60s Vietnamese movie review script (including English movie/character
 names and long sentences) into voices/ and records synthesis latency, duration, RTF, and license.
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import resource
 import subprocess
 import time
 from pathlib import Path
@@ -45,6 +46,11 @@ LICENSE_NOTES = {
         "license": "Apache-2.0 (v3 Turbo open; commercial/monetized OK; note v4 is proprietary)",
         "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
         "runtime": "ONNX Runtime CPU (48kHz, torch-free)",
+    },
+    "zerotts": {
+        "license": "MIT (code + weights; MOSS codec Apache-2.0; commercial/monetized OK)",
+        "repo": "zeroweight-ai/ZeroTTS",
+        "runtime": "ONNX Runtime CPU (202M params, 48kHz, fp32 ~900MB, 8 preset voices; cloning encoder not public)",
     },
 }
 
@@ -93,14 +99,58 @@ async def render_edge_tts(out_dir: Path, voice: str, filename: str) -> dict[str,
     }
 
 
+def render_zerotts(out_dir: Path, voice: str = "maichi") -> dict[str, object]:
+    try:
+        from zerotts import ZeroTTS  # type: ignore[import-not-found]
+    except ImportError:
+        return {
+            "provider": "zerotts",
+            "voice": voice,
+            "status": "requires_docker_onnx_container",
+            "instructions": (
+                "Run inside B0b Docker container on VPS host: "
+                "./infra/vps/run-job.sh b1_zerotts py312-job bash -lc "
+                "\"pip install -q zerotts && python /repo/benchmarks/b1_tts_shootout.py --provider zerotts --voices-dir /repo/voices\""
+            ),
+            **LICENSE_NOTES["zerotts"],
+        }
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"sample_60s_{voice}.wav"
+    t_load = time.monotonic()
+    tts = ZeroTTS.from_pretrained("zeroweight-ai/ZeroTTS")
+    load_sec = round(time.monotonic() - t_load, 2)
+    t0 = time.monotonic()
+    audio = tts.synthesize(SAMPLE_SCRIPT_VI, voice=voice)
+    tts.save_audio(audio, str(out_path))
+    synth_sec = round(time.monotonic() - t0, 2)
+    dur_sec = probe_duration_sec(out_path)
+    rtf = round(synth_sec / dur_sec, 3) if dur_sec else None
+    rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
+    return {
+        "provider": "zerotts",
+        "voice": voice,
+        "file": str(out_path),
+        "bytes": out_path.stat().st_size,
+        "load_sec": load_sec,
+        "synth_sec": synth_sec,
+        "audio_duration_sec": dur_sec,
+        "rtf": rtf,
+        "peak_rss_mb": rss_mb,
+        "status": "ok",
+        **LICENSE_NOTES["zerotts"],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="B1 TTS Shootout benchmark")
     parser.add_argument(
         "--provider",
-        choices=["edge", "korva", "vieneu"],
+        choices=["edge", "korva", "vieneu", "zerotts"],
         default="edge",
-        help="TTS engine to render (korva/vieneu must run inside B0b Docker container)",
+        help="TTS engine to render (korva/vieneu/zerotts must run inside B0b Docker container)",
     )
+    parser.add_argument("--voice", default="maichi", help="Preset voice name (used by zerotts)")
     parser.add_argument("--voices-dir", type=Path, default=Path("voices"))
     args = parser.parse_args()
 
@@ -112,6 +162,8 @@ def main() -> None:
         edge_dir = args.voices_dir / "edge-tts"
         results.append(asyncio.run(render_edge_tts(edge_dir, "vi-VN-HoaiMyNeural", "sample_60s_hoaimy.mp3")))
         results.append(asyncio.run(render_edge_tts(edge_dir, "vi-VN-NamMinhNeural", "sample_60s_namminh.mp3")))
+    elif args.provider == "zerotts":
+        results.append(render_zerotts(args.voices_dir / "zerotts", voice=args.voice))
     else:
         # KorvaTTS / VieNeu v3 Turbo run via ONNX inside B0b Docker container (py312-job).
         key = "korva-tts" if args.provider == "korva" else "vieneu-v3-turbo"

@@ -19,11 +19,16 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 # Dry-run lock + disk guard check
 ./run-job.sh --dry-run ep01 py312-job
 
-# B1 TTS shootout (KorvaTTS / VieNeu v3 Turbo inside isolated container)
+# B1 TTS shootout (KorvaTTS / VieNeu v3 Turbo / ZeroTTS inside isolated container)
 ./run-job.sh b1_tts py312-job bash -lc "pip install -q onnxruntime huggingface_hub soundfile && python /repo/benchmarks/b1_tts_shootout.py --provider korva"
+./run-job.sh b1_zerotts py312-job bash -lc "pip install -q zerotts && python /repo/benchmarks/b1_tts_shootout.py --provider zerotts --voice maichi --voices-dir /repo/voices"
 
 # B1b PhoWhisper STT benchmark (small -> medium -> large int8)
 ./run-job.sh b1b_stt py312-job bash -lc "pip install -q faster-whisper jiwer psutil && python /repo/benchmarks/b1b_phowhisper_stt.py --audio /repo/voices/edge-tts/sample_60s_hoaimy.mp3"
+
+# B4 CPU Visuals: still-motion (pure CPU + ffmpeg, no Docker required) & FastSD CPU (OpenVINO in Docker)
+uv run --python 3.12 --with still-motion python ../../benchmarks/b4_still_motion.py
+./run-job.sh b4_fastsd fastsdcpu bash -lc "apt-get update -qq && apt-get install -y -qq git && git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsd && cd /tmp/fastsd && pip install -q -r requirements.txt && python src/app.py --api"
 
 # Offload & clean
 RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh ep01

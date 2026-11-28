@@ -90,6 +90,17 @@ class TestMVP(unittest.TestCase):
         dry = run_movie_narrator(cfg, dry_run=True)
         self.assertTrue(dry["dry_run"])
 
+    def test_supplement_benchmarks_metadata(self) -> None:
+        bench_dir = Path(__file__).resolve().parents[1] / "benchmarks"
+        sys.path.insert(0, str(bench_dir))
+        import b1_tts_shootout  # type: ignore[import-not-found]
+        import b4_fastsd_cpu  # type: ignore[import-not-found]
+
+        self.assertIn("zerotts", b1_tts_shootout.LICENSE_NOTES)
+        self.assertIn("MIT", b1_tts_shootout.LICENSE_NOTES["zerotts"]["license"])
+        self.assertEqual(b4_fastsd_cpu.LICENSE_AUDIT["recommended_model"], "IDKiro/sdxs-512-dreamshaper")
+        self.assertIn("sd-turbo", b4_fastsd_cpu.LICENSE_AUDIT["avoid_for_monetized"])
+
 
 if __name__ == "__main__":
     unittest.main()

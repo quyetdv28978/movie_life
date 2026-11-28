@@ -1,0 +1,26 @@
+{
+  "tool": "still-motion",
+  "license": "MIT",
+  "runtime": "Pure CPU + ffmpeg (no PyTorch/ONNX)",
+  "status": "ok",
+  "render_sec": 52.99,
+  "author_claim_sec": 4.0,
+  "meets_author_claim": false,
+  "child_peak_rss_mb": 789.7,
+  "config": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.0,
+    "preset": "medium",
+    "temp_scale_factor": 4
+  },
+  "output_meta": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264",
+    "duration_sec": 5.0,
+    "bytes": 1318127
+  }
+}

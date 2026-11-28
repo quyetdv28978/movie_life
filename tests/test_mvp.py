@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from movie_life.factcheck import evaluate_tmdb_coverage, probe_tmdb_vi_coverage
 from movie_life.orchestrator import EpisodeOrchestrator, JobQueue
+from movie_life.render import format_ass_time, render_b2_episode, render_b3_shorts, write_ass_subtitles
 from movie_life.tools.movie_narrator import (
     DEFAULT_GEMINI_MODEL,
     GEMINI_OPENAI_BASE_URL,
@@ -135,6 +136,55 @@ class TestMVP(unittest.TestCase):
             b4_fastsd_cpu.run_fastsd_trial("http://127.0.0.1:8000", Path("/tmp"), model_id="IDKiro/sdxs-512-0.9")
         self.assertEqual(b4_still_motion.VPS_DEFAULT_PRESET, "veryfast")
         self.assertEqual(b4_still_motion.VPS_DEFAULT_TEMP_SCALE_FACTOR, 2)
+
+    def test_render_b2_b3_and_ass(self) -> None:
+        self.assertEqual(format_ass_time(0.0), "0:00:00.00")
+        self.assertEqual(format_ass_time(65.432), "0:01:05.43")
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            ass_path = write_ass_subtitles(
+                [{"start_sec": 0, "end_sec": 2, "text": "Xin chào Inception", "style": "HookBold"}],
+                td_path / "sub.ass",
+                play_res=(1920, 1080),
+            )
+            ass_text = ass_path.read_text(encoding="utf-8")
+            self.assertIn("Dialogue: 0,0:00:00.00,0:00:02.00,HookBold", ass_text)
+
+            # Generate tiny 3s test clip + 2s wav and verify B2 + B3 end-to-end
+            import subprocess
+            import wave
+
+            vid = td_path / "bg.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=15:d=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            wav = td_path / "voice.wav"
+            with wave.open(str(wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+                wf.writeframes(b"\x00\x00" * 32000)
+
+            b2 = render_b2_episode(vid, wav, td_path / "ep.mp4", ass_path=ass_path)
+            self.assertGreater(b2["bytes"], 1000)
+            self.assertEqual(b2["resolution"], "1920x1080")
+
+            b3 = render_b3_shorts(
+                td_path / "ep.mp4",
+                [{"start_sec": 0.0, "end_sec": 1.5, "hook_title": "Hook 1"}],
+                td_path / "shorts",
+            )
+            self.assertEqual(len(b3), 1)
+            self.assertEqual(b3[0]["resolution"], "1080x1920")
+            self.assertGreater(b3[0]["bytes"], 1000)
+
+            with self.assertRaises(ValueError):
+                render_b3_shorts(td_path / "ep.mp4", [{"start_sec": 2.0, "end_sec": 1.0}], td_path / "bad")
 
 
 if __name__ == "__main__":

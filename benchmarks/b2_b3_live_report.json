@@ -1,0 +1,81 @@
+{
+  "episode_id": "ep_inception_smoke",
+  "audio_source": "voices/korva-tts/sample_60s_khanh_vy.wav",
+  "status": "ok",
+  "stages": [
+    {
+      "stage": "visual_bed",
+      "status": "ok",
+      "duration_sec": 8.837,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/visual_bed/result.json",
+      "summary": {
+        "bed_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/visual_bed/bed_10s.mp4",
+        "bytes": 3871235
+      },
+      "error": null
+    },
+    {
+      "stage": "b2_render",
+      "status": "ok",
+      "duration_sec": 77.496,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b2_render/result.json",
+      "summary": {
+        "stage": "b2_render",
+        "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b2_episode_60s.mp4",
+        "bytes": 31176018,
+        "duration_sec": 63.87,
+        "resolution": "1920x1080",
+        "elapsed_sec": 77.46
+      },
+      "error": null
+    },
+    {
+      "stage": "b3_shorts",
+      "status": "ok",
+      "duration_sec": 64.934,
+      "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b3_shorts/result.json",
+      "summary": {
+        "count": 3,
+        "shorts": [
+          {
+            "index": 1,
+            "start_sec": 0.0,
+            "end_sec": 18.0,
+            "hook_title": "Giấc mơ 5 phút = 10 năm?",
+            "reason": "Opening hook + Inception premise",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b3_shorts/short_01.mp4",
+            "bytes": 4167092,
+            "duration_sec": 18.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 21.87
+          },
+          {
+            "index": 2,
+            "start_sec": 30.0,
+            "end_sec": 45.0,
+            "hook_title": "Bí mật nhạc nền Hans Zimmer",
+            "reason": "Standout trivia beat on time dilation score",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b3_shorts/short_02.mp4",
+            "bytes": 3491206,
+            "duration_sec": 15.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 19.35
+          },
+          {
+            "index": 3,
+            "start_sec": 45.0,
+            "end_sec": 63.0,
+            "hook_title": "Cảnh cuối: Thực hay Limbo?",
+            "reason": "Emotional payoff + comment CTA",
+            "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_inception_smoke/b3_shorts/short_03.mp4",
+            "bytes": 4233051,
+            "duration_sec": 18.0,
+            "resolution": "1080x1920",
+            "elapsed_sec": 23.72
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

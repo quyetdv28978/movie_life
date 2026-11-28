@@ -1,7 +1,7 @@
 {
   "project": "ngay_que_dai_chien",
   "variant": "pilot",
-  "status": "PENDING_TRACK_LOCK",
+  "status": "TRACKS_LOCKED",
   "legal_policy": {
     "approved_sources": [
       "YouTube Audio Library (Content ID cleared; credit CC-BY tracks in description)",
@@ -27,28 +27,33 @@
       "role": "bgm",
       "shots": ["S01", "S02", "S03", "S04"],
       "style": "Taiko war drums / desert percussion buildup",
-      "source": "TBD",
-      "title": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
+      "source": "Freesound",
+      "title": "cinematic_drum_loop_shellshock_143 (harrisonlace)",
+      "url": "https://freesound.org/people/harrisonlace/sounds/871671/",
+      "license_type": "CC0 1.0 Universal",
       "attribution_required": false,
       "attribution_text": "",
-      "license_proof": "TBD",
-      "gain_db": -3.0
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — 3-party verified (Research #605, TechLead #612, AGY #612); preview: https://cdn.freesound.org/previews/871/871671_9839964-hq.mp3",
+      "gain_db": -3.0,
+      "loop": false,
+      "fade_out_sec": 1.5
     },
     {
       "slot": "bgm_taiko_metal_climax",
       "role": "bgm",
       "shots": ["S05", "S06", "S07"],
       "style": "High-energy rock/metal drums & guitar riff transition",
-      "source": "TBD",
-      "title": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
+      "source": "Freesound",
+      "title": "Intense Battle Loop.wav (furbyguy)",
+      "url": "https://freesound.org/people/furbyguy/sounds/331869/",
+      "license_type": "CC0 1.0 Universal",
       "attribution_required": false,
       "attribution_text": "",
-      "license_proof": "TBD",
-      "gain_db": -2.0
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — 3-party verified (Research #605, TechLead #612, AGY #612); preview: https://cdn.freesound.org/previews/331/331869_5829171-hq.mp3",
+      "gain_db": -5.5,
+      "loop": true,
+      "crossfade_sec": 0.1,
+      "fade_out_sec": 1.5
     }
   ],
   "sfx": [
@@ -56,46 +61,56 @@
       "slot": "sfx_wind_desert",
       "shots": ["S01", "S02"],
       "description": "Desert wind ambience",
-      "source": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
-      "license_proof": "TBD"
+      "source": "Freesound",
+      "title": "desert_wind.wav (DarkShroom)",
+      "url": "https://freesound.org/people/DarkShroom/sounds/645305/",
+      "license_type": "CC0 1.0 Universal",
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — preview: https://cdn.freesound.org/previews/645/645305_3139426-hq.mp3",
+      "gain_db": -4.0,
+      "loop": true,
+      "crossfade_sec": 1.0,
+      "fade_out_sec": 1.0
     },
     {
       "slot": "sfx_whoosh_strike",
       "shots": ["S02", "S03", "S04", "S06"],
       "description": "Fast martial arts whoosh + punch/kick impact",
-      "source": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
-      "license_proof": "TBD"
+      "source": "Freesound",
+      "title": "face punch.aif (makemebad)",
+      "url": "https://freesound.org/people/makemebad/sounds/95735/",
+      "license_type": "CC0 1.0 Universal",
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — preview: https://cdn.freesound.org/previews/95/95735_638338-hq.mp3"
     },
     {
       "slot": "sfx_ground_crack",
       "shots": ["S03"],
       "description": "Heavy ground slam and stone cracking",
-      "source": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
-      "license_proof": "TBD"
+      "source": "Freesound",
+      "title": "quake and break.wav (cheetahzbrain)",
+      "url": "https://freesound.org/people/cheetahzbrain/sounds/431859/",
+      "license_type": "CC0 1.0 Universal",
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — preview: https://cdn.freesound.org/previews/431/431859_4434681-hq.mp3",
+      "gain_db": -6.0
     },
     {
       "slot": "sfx_pillar_collapse",
       "shots": ["S04", "S05"],
       "description": "Large stone pillar crumbling and crashing rumble",
-      "source": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
-      "license_proof": "TBD"
+      "source": "Freesound",
+      "title": "Bricks/Stones/Rocks/Gravel Falling (iwanPlays)",
+      "url": "https://freesound.org/people/iwanPlays/sounds/567249/",
+      "license_type": "CC0 1.0 Universal",
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — preview: https://cdn.freesound.org/previews/567/567249_7108319-hq.mp3"
     },
     {
       "slot": "sfx_shockwave_boom",
       "shots": ["S07"],
       "description": "Final clash shockwave boom + clean cutoff",
-      "source": "TBD",
-      "url": "TBD",
-      "license_type": "TBD",
-      "license_proof": "TBD"
+      "source": "Freesound",
+      "title": "Sound Design Elements Impact SFX PS 019 (AudioPapkin)",
+      "url": "https://freesound.org/people/AudioPapkin/sounds/755056/",
+      "license_type": "CC0 1.0 Universal",
+      "license_proof": "https://creativecommons.org/publicdomain/zero/1.0/ — preview: https://cdn.freesound.org/previews/755/755056_8698658-hq.mp3"
     }
   ]
 }

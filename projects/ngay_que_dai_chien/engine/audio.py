@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import subprocess
 import wave
 
 import numpy as np
@@ -225,16 +226,81 @@ def build_synth_mix(storyboard, duration_sec, start_sec=0.0, sr=SR):
     return mix.astype(np.float32)
 
 
-def real_mix_inputs(plan, audio_dir, storyboard):
+def probe_audio_duration(path):
+    """Return audio duration in seconds via ffprobe, or None if unavailable."""
+    if not path or not os.path.exists(path) or os.path.getsize(path) == 0:
+        return None
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", path],
+            stderr=subprocess.DEVNULL, text=True).strip()
+        dur = float(out)
+        return dur if dur > 0 else None
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+
+def _build_slot_filter(inp_indices, idx, slot, start, end, track_dur, is_bgm):
+    """Build ffmpeg filter chain(s) for one BGM or SFX slot -> [a{idx}]."""
+    slot_dur = max(0.0, end - start)
+    want_loop = bool(slot.get("loop")) or (
+        is_bgm and track_dur is not None and 0 < track_dur < slot_dur)
+    cf = float(slot.get("crossfade_sec", 0.0))
+    fade_out = float(slot.get("fade_out_sec", 0.0))
+    gain = float(slot.get("gain_db", 0.0))
+
+    norm = f"aresample={SR},aformat=channel_layouts=stereo"
+    tail = []
+    if is_bgm or want_loop:
+        tail.append(f"atrim=0:{slot_dur:.3f}")
+        tail.append("asetpts=PTS-STARTPTS")
+        if fade_out > 0 and slot_dur > 0:
+            fd = min(fade_out, slot_dur)
+            tail.append(f"afade=t=out:st={max(0.0, slot_dur - fd):.3f}:d={fd:.3f}")
+    if is_bgm or gain != 0.0:
+        tail.append(f"volume={gain:.1f}dB")
+    tail.append(f"adelay={int(round(start * 1000))}:all=1")
+    tail_str = ",".join(tail)
+
+    if len(inp_indices) > 1:
+        # Separate -i streams avoid FFmpeg 7.x asplit+acrossfade EOF truncation.
+        cf_clamped = min(cf, track_dur / 4.0)
+        parts = [f"[{inp}:a]{norm}[l{idx}_{k}]"
+                 for k, inp in enumerate(inp_indices)]
+        prev = f"[l{idx}_0]"
+        for k in range(1, len(inp_indices)):
+            nxt = f"[l{idx}_{k}]"
+            if k == len(inp_indices) - 1:
+                parts.append(
+                    f"{prev}{nxt}acrossfade=d={cf_clamped:.3f}:c1=tri:c2=tri,"
+                    f"{tail_str}[a{idx}]")
+            else:
+                mid = f"[lx{idx}_{k}]"
+                parts.append(
+                    f"{prev}{nxt}acrossfade=d={cf_clamped:.3f}:c1=tri:c2=tri{mid}")
+                prev = mid
+        return parts
+
+    head = [norm]
+    if want_loop and (track_dur is None or track_dur < slot_dur):
+        head.append("aloop=loop=-1:size=2147483647")
+    return [f"[{inp_indices[0]}:a]{','.join(head)},{tail_str}[a{idx}]"]
+
+
+def real_mix_inputs(plan, audio_dir, storyboard, input_offset=1):
     """Build the ffmpeg inputs + filter for the real licensed mix.
 
-    Returns (input_files, filter_complex, n_inputs). Raises FileNotFoundError
+    Returns (input_files, filter_complex, n_slots). Raises FileNotFoundError
     listing missing slots (the gate) instead of rendering a muted pilot.
 
-    Layout: BGM slots are trimmed to their shot range (first shot start ->
-    last shot end) and delayed to that start; SFX slots are one-shots placed
-    at their first shot's start. Every input gets its plan gain, then all are
-    mixed with amix and normalized with loudnorm (-14 LUFS / -1.5 dBTP).
+    Layout: BGM and looping slots are looped (via acrossfade over repeated -i
+    inputs when crossfade_sec > 0 and source duration is shorter than the slot,
+    or aloop otherwise), trimmed to their shot range (first shot start -> last
+    shot end), faded out if configured, and delayed to that start. One-shot SFX
+    are placed at their first shot's start. Every input gets its plan gain,
+    then all are mixed with amix and normalized with loudnorm (-14 LUFS / -1.5
+    dBTP).
     """
     missing = missing_real_tracks(plan, audio_dir)
     if missing:
@@ -252,24 +318,43 @@ def real_mix_inputs(plan, audio_dir, storyboard):
     files = []
     chains = []
     idx = 0
-    for slot in plan["tracks"]:
-        start, end = shot_range(slot)
-        files.append(find_audio_file(audio_dir, slot["slot"]))
-        gain = slot.get("gain_db", 0.0)
-        inp = idx + 1  # input 0 is the ffmpeg rawvideo pipe
-        chains.append(
-            f"[{inp}:a]atrim=0:{end - start:.3f},"
-            f"volume={gain:.1f}dB,"
-            f"adelay={int(start * 1000)}:all=1[a{idx}]")
-        idx += 1
-    for slot in plan["sfx"]:
-        start, _end = shot_range(slot)
-        files.append(find_audio_file(audio_dir, slot["slot"]))
-        inp = idx + 1
-        chains.append(
-            f"[{inp}:a]adelay={int(start * 1000)}:all=1[a{idx}]")
-        idx += 1
+    next_inp = input_offset
+    for is_bgm, group in ((True, plan["tracks"]), (False, plan["sfx"])):
+        for slot in group:
+            start, end = shot_range(slot)
+            slot_dur = max(0.0, end - start)
+            path = find_audio_file(audio_dir, slot["slot"])
+            track_dur = probe_audio_duration(path)
+            want_loop = bool(slot.get("loop")) or (
+                is_bgm and track_dur is not None and 0 < track_dur < slot_dur)
+            cf = float(slot.get("crossfade_sec", 0.0))
+            if want_loop and cf > 0 and track_dur is not None and 0 < track_dur < slot_dur:
+                cf_clamped = min(cf, track_dur / 4.0)
+                step = max(0.01, track_dur - cf_clamped)
+                copies = max(2, math.ceil((slot_dur - cf_clamped) / step))
+            else:
+                copies = 1
+            inp_indices = list(range(next_inp, next_inp + copies))
+            next_inp += copies
+            files.extend([path] * copies)
+            chains.extend(_build_slot_filter(
+                inp_indices, idx, slot, start, end, track_dur, is_bgm))
+            idx += 1
     labels = "".join(f"[a{i}]" for i in range(idx))
     amix = (f"{labels}amix=inputs={idx}:normalize=0,"
-            f"loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+            f"{LOUDNORM_FILTER}[aout]")
     return files, ";".join(chains + [amix]), idx
+
+
+def render_real_mix(plan, audio_dir, storyboard, out_path):
+    """Render the standalone real-track mix (-14 LUFS / -1.5 dBTP) to out_path."""
+    files, filt, _n = real_mix_inputs(plan, audio_dir, storyboard, input_offset=0)
+    duration = float(storyboard["target_duration_sec"])
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for f in files:
+        cmd += ["-i", f]
+    cmd += ["-filter_complex", filt, "-map", "[aout]",
+            "-ar", str(SR), "-ac", "2", "-t", f"{duration:.3f}", out_path]
+    subprocess.run(cmd, check=True)
+    return out_path

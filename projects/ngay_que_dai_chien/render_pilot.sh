@@ -18,14 +18,18 @@ set -euo pipefail
 cd "$(dirname "$0")/../../infra/vps"
 
 AUDIO_ARGS=(--audio-dir /work/ngay_que_dai_chien/audio_assets)
+OVERLAY_ARGS=(--overlays-dir /tmp/ngay_que_overlays --generate-overlays)
 for arg in "$@"; do
   if [[ "$arg" == "--synth-audio" || "$arg" == "--audio-dir" ]]; then
     AUDIO_ARGS=()
-    break
+  fi
+  if [[ "$arg" == "--overlays-dir" ]]; then
+    OVERLAY_ARGS=()
   fi
 done
 
 ./run-job.sh ngay_que_dai_chien pilot-render \
   --out /out/ngay_que_dai_chien/pilot_ngay_que_dai_chien.mp4 \
   "${AUDIO_ARGS[@]}" \
+  "${OVERLAY_ARGS[@]}" \
   "$@"

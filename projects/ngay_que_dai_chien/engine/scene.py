@@ -7,8 +7,11 @@ deterministic: the same frame index always produces identical pixels.
 
 from __future__ import annotations
 
+import json
 import math
+import os
 import random
+import re
 
 import cairo
 
@@ -19,6 +22,123 @@ WORLD_W = 1920.0
 WORLD_H = 1080.0
 HORIZON_Y = 640.0
 GROUND_Y = choreo.GROUND_Y
+_FRAME_PNG_RE = re.compile(r"^frame_(\d+)\.png$", re.IGNORECASE)
+_OVERLAY_LOADER_CACHE: dict[str, "OverlayLoader"] = {}
+
+
+class OverlayLoader:
+    """Cached directory/manifest index for hand-drawn PNG RGBA overlays.
+
+    Scans ``overlays_dir`` once on init (either a single shot directory or a
+    parent directory containing ``<shot_id>/`` subdirectories) and maps
+    absolute ``frame_index -> (png_path, replace_flash)`` so ``draw_frame``
+    never touches the filesystem for frames without overlays.
+    """
+
+    def __init__(self, overlays_dir: str | os.PathLike[str]):
+        self.root = os.fspath(overlays_dir)
+        self._entries: dict[int, tuple[str, bool]] = {}
+        self.manifests: dict[str, dict] = {}
+        if os.path.isdir(self.root):
+            self._scan(self.root)
+
+    def _scan(self, root: str) -> None:
+        has_direct = os.path.isfile(os.path.join(root, "manifest.json")) or any(
+            _FRAME_PNG_RE.match(name) for name in os.listdir(root)
+        )
+        if has_direct:
+            self._load_shot_dir(root)
+        for name in sorted(os.listdir(root)):
+            sub = os.path.join(root, name)
+            if os.path.isdir(sub):
+                self._load_shot_dir(sub)
+
+    def _load_shot_dir(self, shot_dir: str) -> None:
+        manifest_path = os.path.join(shot_dir, "manifest.json")
+        manifest: dict = {}
+        if os.path.isfile(manifest_path):
+            with open(manifest_path, "r", encoding="utf-8") as fh:
+                manifest = json.load(fh)
+            shot_id = str(manifest.get("shot_id") or os.path.basename(shot_dir))
+            self.manifests[shot_id] = manifest
+
+        start_frame = int(manifest.get("start_frame", 0))
+        relative = str(manifest.get("frame_indexing", "absolute")).lower() == "relative"
+        default_replace = bool(manifest.get("default_replace_flash", False))
+        replace_set = {
+            (start_frame + int(i) if relative else int(i))
+            for i in manifest.get("replace_flash_frames", [])
+        }
+
+        frames_map = manifest.get("frames", {})
+        if isinstance(frames_map, dict):
+            for key, meta in frames_map.items():
+                raw_idx = int(key)
+                abs_idx = start_frame + raw_idx if relative else raw_idx
+                if isinstance(meta, dict):
+                    fname = meta.get("file") or f"frame_{raw_idx:05d}.png"
+                    rep = bool(meta.get("replace_flash", default_replace or abs_idx in replace_set))
+                elif isinstance(meta, str):
+                    fname = meta
+                    rep = default_replace or abs_idx in replace_set
+                else:
+                    continue
+                path = os.path.join(shot_dir, fname)
+                if os.path.isfile(path):
+                    self._entries[abs_idx] = (path, rep)
+
+        # Auto-discover frame_NNNNN.png dropped by artists even if not listed in manifest.frames.
+        for name in sorted(os.listdir(shot_dir)):
+            m = _FRAME_PNG_RE.match(name)
+            if not m:
+                continue
+            raw_idx = int(m.group(1))
+            abs_idx = start_frame + raw_idx if relative else raw_idx
+            if abs_idx not in self._entries:
+                path = os.path.join(shot_dir, name)
+                if os.path.isfile(path):
+                    self._entries[abs_idx] = (path, default_replace or abs_idx in replace_set)
+
+    def get(self, frame_index: int) -> tuple[str, bool] | None:
+        return self._entries.get(frame_index)
+
+    def __len__(self) -> int:
+        return len(self._entries)
+
+
+def _resolve_overlays(overlays) -> OverlayLoader | None:
+    if overlays is None:
+        return None
+    if isinstance(overlays, OverlayLoader):
+        return overlays
+    key = os.path.abspath(os.fspath(overlays))
+    loader = _OVERLAY_LOADER_CACHE.get(key)
+    if loader is None:
+        loader = OverlayLoader(key)
+        _OVERLAY_LOADER_CACHE[key] = loader
+    return loader
+
+
+def _draw_overlay(ctx, overlays, frame_index: int) -> bool:
+    """Composite matching PNG RGBA overlay onto ctx. Returns replace_flash."""
+    loader = _resolve_overlays(overlays)
+    if loader is None:
+        return False
+    entry = loader.get(frame_index)
+    if entry is None:
+        return False
+    path, replace_flash = entry
+    surf = cairo.ImageSurface.create_from_png(path)
+    sw, sh = surf.get_width(), surf.get_height()
+    if sw <= 0 or sh <= 0:
+        return False
+    ctx.save()
+    if sw != int(WORLD_W) or sh != int(WORLD_H):
+        ctx.scale(WORLD_W / sw, WORLD_H / sh)
+    ctx.set_source_surface(surf, 0, 0)
+    ctx.paint()
+    ctx.restore()
+    return replace_flash
 
 
 def _hex_to_rgb(hexstr):
@@ -333,7 +453,7 @@ def _draw_shockwave(ctx, progress):
 # Frame entry point
 # ---------------------------------------------------------------------------
 
-def draw_frame(ctx, sb, state, width, height, frame_index):
+def draw_frame(ctx, sb, state, width, height, frame_index, overlays=None):
     """Draw one frame. ``ctx`` is a cairo context for a width x height surface."""
     scale = width / WORLD_W
     ctx.save()
@@ -372,8 +492,10 @@ def draw_frame(ctx, sb, state, width, height, frame_index):
     _draw_dust(ctx, state, frame_index)
     _draw_shockwave(ctx, state.shockwave)
 
-    # Impact flash (white overlay).
-    if state.flash > 0.0:
+    replace_flash = _draw_overlay(ctx, overlays, frame_index)
+
+    # Impact flash (white overlay), skipped when an impact overlay replaces it.
+    if state.flash > 0.0 and not replace_flash:
         ctx.rectangle(0, 0, WORLD_W, WORLD_H)
         ctx.set_source_rgba(1, 1, 1, 0.72 * state.flash)
         ctx.fill()

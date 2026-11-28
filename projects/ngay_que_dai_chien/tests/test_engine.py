@@ -25,8 +25,10 @@ sys.path.insert(0, PROJECT)
 
 from engine import audio as audio_mod
 from engine import choreography as choreo
+from engine import handdrawn_fx
 from engine import rig
 from engine import render as render_mod
+from engine import scene as scene_mod
 
 try:
     import cairo  # noqa: F401
@@ -258,6 +260,104 @@ class SceneTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_CAIRO, "pycairo not installed")
+class OverlayTest(unittest.TestCase):
+    def test_s07_manifest_committed_matches_generator(self):
+        manifest_path = os.path.join(PROJECT, "overlays", "S07", "manifest.json")
+        self.assertTrue(os.path.isfile(manifest_path))
+        with open(manifest_path, "r", encoding="utf-8") as fh:
+            on_disk = json.load(fh)
+        expected = handdrawn_fx.build_s07_manifest()
+        self.assertEqual(on_disk, expected)
+        self.assertEqual(on_disk["start_frame"], 1920)
+        self.assertEqual(on_disk["end_frame"], 2085)
+        self.assertEqual(len(on_disk["frames"]), 18)
+
+    def test_generate_s07_overlays_deterministic(self):
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
+            m1 = handdrawn_fx.generate_s07_overlays(d1, width=320, height=180, seed=2026)
+            m2 = handdrawn_fx.generate_s07_overlays(d2, width=320, height=180, seed=2026)
+            self.assertEqual(m1, m2)
+            for meta in m1["frames"].values():
+                p1 = os.path.join(d1, meta["file"])
+                p2 = os.path.join(d2, meta["file"])
+                self.assertTrue(os.path.isfile(p1))
+                with open(p1, "rb") as f1, open(p2, "rb") as f2:
+                    self.assertEqual(f1.read(), f2.read())
+
+    def test_overlay_loader_absolute_and_relative_indexing(self):
+        with tempfile.TemporaryDirectory() as root:
+            s07_dir = os.path.join(root, "S07")
+            handdrawn_fx.generate_s07_overlays(s07_dir, width=160, height=90, seed=7)
+            loader = scene_mod.OverlayLoader(root)
+            self.assertEqual(len(loader), 18)
+            entry_smear = loader.get(1946)
+            entry_impact = loader.get(1950)
+            self.assertIsNotNone(entry_smear)
+            self.assertFalse(entry_smear[1])
+            self.assertIsNotNone(entry_impact)
+            self.assertTrue(entry_impact[1])
+            self.assertIsNone(loader.get(1930))
+
+        # Relative indexing with start_frame + auto-discovery of PNG not listed in frames.
+        with tempfile.TemporaryDirectory() as shot_dir:
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 36)
+            surf.write_to_png(os.path.join(shot_dir, "frame_00005.png"))
+            with open(os.path.join(shot_dir, "manifest.json"), "w", encoding="utf-8") as fh:
+                json.dump({
+                    "shot_id": "S07",
+                    "start_frame": 1920,
+                    "frame_indexing": "relative",
+                    "replace_flash_frames": [5],
+                }, fh)
+            loader = scene_mod.OverlayLoader(shot_dir)
+            entry = loader.get(1925)
+            self.assertIsNotNone(entry)
+            self.assertTrue(entry[1])
+
+    def test_overlay_composite_changes_pixels_and_replace_flash(self):
+        from PIL import Image
+        import io as _io
+
+        sb = load_sb()
+        # Frame 1950 (t=65.0s) is S07 impact where state.flash == 1.0.
+        base_png = render_mod.render_frames_to_png(sb, 65.0, 320, 180)
+        with tempfile.TemporaryDirectory() as d_rep, tempfile.TemporaryDirectory() as d_keep:
+            for d, rep in ((d_rep, True), (d_keep, False)):
+                surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 320, 180)
+                ctx = cairo.Context(surf)
+                ctx.set_source_rgba(0.02, 0.02, 0.02, 1.0)
+                ctx.rectangle(0, 0, 320, 180)
+                ctx.fill()
+                surf.write_to_png(os.path.join(d, "frame_01950.png"))
+                with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as fh:
+                    json.dump({
+                        "shot_id": "S07",
+                        "frames": {"1950": {"file": "frame_01950.png", "replace_flash": rep}},
+                    }, fh)
+
+            png_rep = render_mod.render_frames_to_png(sb, 65.0, 320, 180, overlays_dir=d_rep)
+            png_keep = render_mod.render_frames_to_png(sb, 65.0, 320, 180, overlays_dir=d_keep)
+
+            self.assertNotEqual(png_rep, base_png)
+            self.assertNotEqual(png_rep, png_keep)
+            mean_rep = sum(Image.open(_io.BytesIO(png_rep)).convert("L").getdata()) / (320 * 180)
+            mean_keep = sum(Image.open(_io.BytesIO(png_keep)).convert("L").getdata()) / (320 * 180)
+            # replace_flash=True stays dark (~5); replace_flash=False is washed bright by 0.72 white flash (~185).
+            self.assertLess(mean_rep, 20.0)
+            self.assertGreater(mean_keep, 140.0)
+
+    def test_overlay_fallback_identical_when_no_frame_match(self):
+        sb = load_sb()
+        base_png = render_mod.render_frames_to_png(sb, 64.5, 320, 180)
+        with tempfile.TemporaryDirectory() as d_s07, tempfile.TemporaryDirectory() as d_empty:
+            handdrawn_fx.generate_s07_overlays(d_s07, width=320, height=180)
+            png_s07 = render_mod.render_frames_to_png(sb, 64.5, 320, 180, overlays_dir=d_s07)
+            png_empty = render_mod.render_frames_to_png(sb, 64.5, 320, 180, overlays_dir=d_empty)
+            self.assertEqual(png_s07, base_png)
+            self.assertEqual(png_empty, base_png)
+
+
+@unittest.skipUnless(HAS_CAIRO, "pycairo not installed")
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
                      "ffmpeg/ffprobe not installed")
 class SmokeRenderTest(unittest.TestCase):
@@ -296,6 +396,28 @@ class SmokeRenderTest(unittest.TestCase):
             self.assertEqual(result["frames"], 30)
             passed, checks = render_mod.check_pilot(
                 out, expect_width=320, expect_height=180, expect_fps=30,
+                expect_duration=1.0, expect_audio=True, dur_tol=0.3)
+            for (name, ok, detail) in checks:
+                self.assertTrue(ok, f"{name}: {detail}")
+            self.assertTrue(passed)
+
+    def test_smoke_render_s07_with_overlays(self):
+        sb = load_sb()
+        with tempfile.TemporaryDirectory() as d:
+            ov_dir = os.path.join(d, "overlays", "S07")
+            handdrawn_fx.generate_s07_overlays(ov_dir, width=480, height=270, seed=2026)
+            out = os.path.join(d, "s07_smoke.mp4")
+            mix = audio_mod.build_synth_mix(sb, 1.0, start_sec=64.8)
+            wav = os.path.join(d, "mix.wav")
+            audio_mod.write_wav(wav, mix)
+            result = render_mod.render_video(
+                sb, out, start=64.8, end=65.8, width=480, height=270,
+                fps=30, audio_wav=wav, preset="veryfast",
+                overlays_dir=os.path.join(d, "overlays"))
+            self.assertEqual(result["frames"], 30)
+            self.assertTrue(os.path.exists(out))
+            passed, checks = render_mod.check_pilot(
+                out, expect_width=480, expect_height=270, expect_fps=30,
                 expect_duration=1.0, expect_audio=True, dur_tol=0.3)
             for (name, ok, detail) in checks:
                 self.assertTrue(ok, f"{name}: {detail}")

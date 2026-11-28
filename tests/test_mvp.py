@@ -94,9 +94,18 @@ class TestMVP(unittest.TestCase):
         bench_dir = Path(__file__).resolve().parents[1] / "benchmarks"
         sys.path.insert(0, str(bench_dir))
         import b1_tts_shootout  # type: ignore[import-not-found]
+        import b1b_phowhisper_stt  # type: ignore[import-not-found]
         import b4_fastsd_cpu  # type: ignore[import-not-found]
         import b4_still_motion  # type: ignore[import-not-found]
 
+        self.assertEqual(
+            dict(b1b_phowhisper_stt.MODELS),
+            {
+                "small": "qbsmlabs/PhoWhisper-small",
+                "medium": "qbsmlabs/PhoWhisper-medium",
+                "large": "kiendt/PhoWhisper-large-ct2",
+            },
+        )
         self.assertIn("zerotts", b1_tts_shootout.LICENSE_NOTES)
         self.assertIn("MIT", b1_tts_shootout.LICENSE_NOTES["zerotts"]["license"])
         self.assertEqual(b4_fastsd_cpu.DEFAULT_MODEL_ID, "IDKiro/sdxs-512-dreamshaper")

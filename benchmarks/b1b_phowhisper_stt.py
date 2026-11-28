@@ -13,9 +13,12 @@ import resource
 import time
 from pathlib import Path
 
+# faster-whisper only loads CTranslate2 models (with model.bin), not raw vinai/PhoWhisper-*.
+# Verified CT2 repos: qbsmlabs/PhoWhisper-{small,medium,large} (BSD-3-Clause),
+# kiendt/PhoWhisper-large-ct2 (MIT), backup qnaug/phowhisper-large-ctranslate2 (Apache-2.0).
 MODELS = [
-    ("small", "vinai/PhoWhisper-small"),
-    ("medium", "vinai/PhoWhisper-medium"),
+    ("small", "qbsmlabs/PhoWhisper-small"),
+    ("medium", "qbsmlabs/PhoWhisper-medium"),
     ("large", "kiendt/PhoWhisper-large-ct2"),
 ]
 
@@ -47,10 +50,14 @@ def run_benchmark(audio_path: Path, ref_text: str | None, out_json: Path) -> Non
 
     rows: list[dict[str, object]] = []
     for label, model_id in MODELS:
+        # large int8 uses ~3 GB RAM; only run after small and medium succeed
+        if label == "large" and any(r.get("status") != "ok" for r in rows):
+            rows.append({"tier": label, "model_id": model_id, "status": "skipped", "reason": "prior tier failed"})
+            continue
         t0 = time.monotonic()
         try:
             model = WhisperModel(model_id, device="cpu", compute_type="int8")
-            segments, info = model.transcribe(str(audio_path), language="vi", beam_size=5)
+            segments, info = model.transcribe(str(audio_path), language="vi", beam_size=5, word_timestamps=True)
             text = " ".join(seg.text.strip() for seg in segments).strip()
             elapsed = round(time.monotonic() - t0, 2)
             audio_dur = round(float(getattr(info, "duration", 0.0)), 2)

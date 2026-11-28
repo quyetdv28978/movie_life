@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""B1b STT Benchmark: PhoWhisper (small -> medium -> large int8) via faster-whisper on CPU.
+
+MUST run inside B0b Docker container (--cpus=2.5 --memory=4g), never directly on VPS host.
+Logs WER (when reference transcript provided), RTF, elapsed time, and peak RSS RAM (MB).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import resource
+import time
+from pathlib import Path
+
+MODELS = [
+    ("small", "vinai/PhoWhisper-small"),
+    ("medium", "vinai/PhoWhisper-medium"),
+    ("large", "kiendt/PhoWhisper-large-ct2"),
+]
+
+
+def peak_rss_mb() -> float:
+    # ru_maxrss is in KB on Linux
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
+
+
+def word_error_rate(ref: str, hyp: str) -> float:
+    r = ref.lower().split()
+    h = hyp.lower().split()
+    if not r:
+        return 0.0
+    dp = [[0] * (len(h) + 1) for _ in range(len(r) + 1)]
+    for i in range(len(r) + 1):
+        dp[i][0] = i
+    for j in range(len(h) + 1):
+        dp[0][j] = j
+    for i in range(1, len(r) + 1):
+        for j in range(1, len(h) + 1):
+            cost = 0 if r[i - 1] == h[j - 1] else 1
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
+    return round(dp[len(r)][len(h)] / len(r), 4)
+
+
+def run_benchmark(audio_path: Path, ref_text: str | None, out_json: Path) -> None:
+    from faster_whisper import WhisperModel  # type: ignore[import-not-found]
+
+    rows: list[dict[str, object]] = []
+    for label, model_id in MODELS:
+        t0 = time.monotonic()
+        try:
+            model = WhisperModel(model_id, device="cpu", compute_type="int8")
+            segments, info = model.transcribe(str(audio_path), language="vi", beam_size=5)
+            text = " ".join(seg.text.strip() for seg in segments).strip()
+            elapsed = round(time.monotonic() - t0, 2)
+            audio_dur = round(float(getattr(info, "duration", 0.0)), 2)
+            rtf = round(elapsed / audio_dur, 3) if audio_dur else None
+            wer = word_error_rate(ref_text, text) if ref_text else None
+            rows.append(
+                {
+                    "tier": label,
+                    "model_id": model_id,
+                    "compute_type": "int8",
+                    "status": "ok",
+                    "audio_duration_sec": audio_dur,
+                    "elapsed_sec": elapsed,
+                    "rtf": rtf,
+                    "wer": wer,
+                    "peak_rss_mb": peak_rss_mb(),
+                    "transcript_preview": text[:240],
+                }
+            )
+            del model
+        except Exception as exc:  # noqa: BLE001
+            rows.append(
+                {
+                    "tier": label,
+                    "model_id": model_id,
+                    "status": "failed",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "peak_rss_mb": peak_rss_mb(),
+                }
+            )
+
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(rows, ensure_ascii=False, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="B1b PhoWhisper int8 CPU benchmark")
+    parser.add_argument("--audio", type=Path, required=True, help="Path to ~2 min Vietnamese audio")
+    parser.add_argument("--ref", type=Path, default=None, help="Optional reference transcript .txt")
+    parser.add_argument("--out", type=Path, default=Path("benchmarks/b1b_phowhisper_report.json"))
+    args = parser.parse_args()
+    ref_text = args.ref.read_text(encoding="utf-8").strip() if args.ref and args.ref.exists() else None
+    run_benchmark(args.audio, ref_text, args.out)
+
+
+if __name__ == "__main__":
+    main()

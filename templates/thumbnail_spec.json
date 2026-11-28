@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "channel": "movie_life",
+  "formats": {
+    "long_16x9": { "width": 1280, "height": 720 },
+    "shorts_9x16": { "width": 1080, "height": 1920 }
+  },
+  "composition": {
+    "max_words": 4,
+    "font": "Noto Sans ExtraBold",
+    "text_color": "#FFFFFF",
+    "highlight_color": "#F5C518",
+    "stroke_px": 10,
+    "safe_margin_pct": 8,
+    "subject": "stickman_reaction_left + clean_illustrated_backdrop_right",
+    "avoid": ["movie_poster_raw_copy", "small_unreadable_text", "cluttered_badges"]
+  }
+}

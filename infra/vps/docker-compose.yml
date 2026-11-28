@@ -1,0 +1,60 @@
+# On-demand Docker jobs for movie_life (VPS B0b isolation)
+# NEVER run 24/7. Always invoke via ./run-job.sh (concurrency=1, auto-cleanup).
+
+x-job-limits: &job-limits
+  cpus: 2.5
+  mem_limit: 4g
+  memswap_limit: 5g
+  restart: "no"
+  profiles: ["job"]
+  working_dir: /work
+  volumes:
+    - ./work:/work
+    - ./out:/out
+    - ../../:/repo
+
+services:
+  # B1 (KorvaTTS / VieNeu v3 Turbo ONNX CPU) & B1b (PhoWhisper faster-whisper int8)
+  py312-job:
+    <<: *job-limits
+    image: python:3.12-slim
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - TMDB_API_KEY=${TMDB_API_KEY:-}
+      - EPISODE_ID=${EPISODE_ID:-default}
+
+  # B2a/B2b: zcbacxc/movie-narrator (AGPL-3.0 kept strictly outside movie_life repo)
+  movie-narrator:
+    <<: *job-limits
+    image: python:3.12-slim
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+      - OPENAI_MODEL=gemini-2.0-flash
+      - MN_TTS_PROVIDER=${MN_TTS_PROVIDER:-edge}
+      - MN_TTS_BASE_URL=${MN_TTS_BASE_URL:-}
+      - EPISODE_ID=${EPISODE_ID:-default}
+
+  # B3a: PeakCut (short videos 5-15m only, STT small/base int8, concurrency=1)
+  peakcut:
+    <<: *job-limits
+    image: python:3.12-slim
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - EPISODE_ID=${EPISODE_ID:-default}
+
+  # B3b: MoneyPrinterTurbo (3 Shorts comparison, concurrency=1)
+  moneyprinter:
+    <<: *job-limits
+    image: python:3.12-slim
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - EPISODE_ID=${EPISODE_ID:-default}
+
+  # On-demand CN video downloader test (Douyin_TikTok_Download_API)
+  dl-cn:
+    <<: *job-limits
+    image: evil0ctal/douyin_tiktok_download_api:latest
+    ports:
+      - "127.0.0.1:8088:80"

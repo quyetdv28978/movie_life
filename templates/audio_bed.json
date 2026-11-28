@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "voiceover_target_lufs": -14.0,
+  "music_bed_ducking_db": -22.0,
+  "sfx_peak_dbfs": -6.0,
+  "license_policy": "royalty_free_commercial_only (YouTube Audio Library / Pixabay / CC0)",
+  "tracks": {
+    "suspense_bed": "assets/audio/bed_suspense_cc0.wav",
+    "emotional_bed": "assets/audio/bed_piano_cc0.wav",
+    "whoosh_sfx": "assets/audio/sfx_whoosh_cc0.wav",
+    "hit_sfx": "assets/audio/sfx_hit_cc0.wav"
+  }
+}

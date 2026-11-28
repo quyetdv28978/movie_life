@@ -1,0 +1,2 @@
+episode_id,platform,format,published_at,checkpoint,views,swiped_away_pct,retention_3s_pct,avg_view_pct,ctr_pct,likes,comments,copyright_status,tts_engine,notes
+ep01_example,youtube,shorts,2026-12-01,24h,0,0,0,0,0,0,0,clean,korva_or_vieneu,Replace with real unlisted/public test data

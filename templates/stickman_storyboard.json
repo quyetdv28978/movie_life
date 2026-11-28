@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "channel": "movie_life",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "copyright_gate": {
+    "default_visual": "original_stickman_and_licensed_stock",
+    "film_footage_max_clip_sec": 3.5,
+    "require_transformative_commentary": true
+  },
+  "palette": {
+    "bg_dark": "#0F1117",
+    "bg_card": "#1A1E29",
+    "accent_gold": "#F5C518",
+    "accent_red": "#E50914",
+    "ink_white": "#F4F6FA"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "t_start": 0.0,
+      "t_end": 3.5,
+      "layout": "stickman_closeup_shock",
+      "motion": "zoom_in_1.0_to_1.08",
+      "caption_style": "HookBold"
+    },
+    {
+      "id": "setup",
+      "t_start": 3.5,
+      "t_end": 18.0,
+      "layout": "split_top_visual_bottom_stickman",
+      "motion": "pan_slow",
+      "caption_style": "Default"
+    },
+    {
+      "id": "analysis",
+      "t_start": 18.0,
+      "t_end": 48.0,
+      "layout": "stickman_whiteboard_diagram",
+      "motion": "slide_cut",
+      "caption_style": "Default"
+    },
+    {
+      "id": "cta",
+      "t_start": 48.0,
+      "t_end": 60.0,
+      "layout": "stickman_pointing_comments",
+      "motion": "subtle_bounce",
+      "caption_style": "HookBold"
+    }
+  ]
+}

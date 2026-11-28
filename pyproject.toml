@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movie-life"
+version = "0.1.0"
+description = "Thin orchestrator, fact-check, prompts, templates, and VPS B0b isolation for movie_life."
+requires-python = ">=3.10"
+# Host/core uses Python stdlib only. Heavy ML deps (ONNX/PyTorch/Whisper) run strictly inside B0b Docker containers.
+dependencies = []
+
+[project.optional-dependencies]
+edge-tts = ["edge-tts>=7.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

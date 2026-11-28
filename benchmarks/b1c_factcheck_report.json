@@ -1,0 +1,78 @@
+{
+  "primary_sources": "Wikipedia + Wikidata",
+  "movies_checked": 5,
+  "wikipedia_wikidata": [
+    {
+      "wiki_title": "Inception",
+      "qid": "Q25188",
+      "label_vi": "Kẻ trộm giấc mơ",
+      "desc_vi": "phim điện ảnh Anh – Mỹ ra mắt năm 2010",
+      "imdb_ids": [
+        "tt1375666"
+      ],
+      "tmdb_ids": [
+        "27205"
+      ],
+      "extract_len": 549
+    },
+    {
+      "wiki_title": "Parasite (2019 film)",
+      "qid": "Q61448040",
+      "label_vi": "Ký sinh trùng",
+      "desc_vi": "phim điện ảnh Hàn Quốc ra mắt năm 2019",
+      "imdb_ids": [
+        "tt6751668"
+      ],
+      "tmdb_ids": [
+        "496243"
+      ],
+      "extract_len": 345
+    },
+    {
+      "wiki_title": "Interstellar (film)",
+      "qid": "Q13417189",
+      "label_vi": "Interstellar",
+      "desc_vi": "Bộ phim khoa học viễn tưởng sử thi năm 2014 do Christopher Nolan đạo diễn và sản xuất",
+      "imdb_ids": [
+        "tt0816692"
+      ],
+      "tmdb_ids": [
+        "157336"
+      ],
+      "extract_len": 473
+    },
+    {
+      "wiki_title": "The Shawshank Redemption",
+      "qid": "Q172241",
+      "label_vi": null,
+      "desc_vi": null,
+      "imdb_ids": [
+        "tt0111161"
+      ],
+      "tmdb_ids": [
+        "278"
+      ],
+      "extract_len": 648
+    },
+    {
+      "wiki_title": "Spirited Away",
+      "qid": "Q155653",
+      "label_vi": "Vùng đất linh hồn",
+      "desc_vi": "phim điện ảnh hoạt hình của Nhật Bản (2001)",
+      "imdb_ids": [
+        "tt0245429"
+      ],
+      "tmdb_ids": [
+        "129"
+      ],
+      "extract_len": 644
+    }
+  ],
+  "tmdb_vi_probe": {
+    "status": "blocked_missing_key",
+    "message": "TMDB_API_KEY is not set; cannot call /3/movie/{id}?language=vi-VN.",
+    "checked": 0,
+    "vi_non_empty": 0,
+    "recommended_strategy": "en-US + LLM translate/summarize (until TMDB_API_KEY verified)"
+  }
+}

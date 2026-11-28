@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: movie-life
+Version: 0.1.0
+Summary: Thin orchestrator, fact-check, prompts, templates, and VPS B0b isolation for movie_life.
+Requires-Python: >=3.10
+Provides-Extra: edge-tts
+Requires-Dist: edge-tts>=7.0.0; extra == "edge-tts"

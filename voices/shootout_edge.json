@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "file": "voices/edge-tts/sample_60s_hoaimy.mp3",
+    "bytes": 358128,
+    "synth_sec": 71.83,
+    "audio_duration_sec": 59.69,
+    "rtf": 1.203,
+    "status": "ok",
+    "license": "Unofficial MS Edge endpoint (NOT cleared for commercial YouTube monetization)",
+    "role": "baseline_only"
+  },
+  {
+    "provider": "edge-tts",
+    "voice": "vi-VN-NamMinhNeural",
+    "file": "voices/edge-tts/sample_60s_namminh.mp3",
+    "bytes": 359136,
+    "synth_sec": 57.01,
+    "audio_duration_sec": 59.86,
+    "rtf": 0.952,
+    "status": "ok",
+    "license": "Unofficial MS Edge endpoint (NOT cleared for commercial YouTube monetization)",
+    "role": "baseline_only"
+  }
+]

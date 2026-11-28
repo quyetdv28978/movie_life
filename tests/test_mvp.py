@@ -1,0 +1,95 @@
+"""Unit tests for movie_life thin orchestration layer, fact-check, and movie-narrator wrapper."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from movie_life.factcheck import evaluate_tmdb_coverage, probe_tmdb_vi_coverage
+from movie_life.orchestrator import EpisodeOrchestrator, JobQueue
+from movie_life.tools.movie_narrator import (
+    DEFAULT_GEMINI_MODEL,
+    GEMINI_OPENAI_BASE_URL,
+    MovieNarratorConfig,
+    build_command,
+    build_env,
+    run_movie_narrator,
+)
+
+
+class TestMVP(unittest.TestCase):
+    def test_job_queue_fifo_and_status(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            q = JobQueue(Path(td) / "jobs.db")
+            j1 = q.enqueue("ep01", {"movie": "Inception"})
+            j2 = q.enqueue("ep02", {"movie": "Parasite"})
+            claimed = q.claim_next()
+            self.assertIsNotNone(claimed)
+            assert claimed is not None
+            self.assertEqual(claimed["id"], j1)
+            self.assertEqual(claimed["episode_id"], "ep01")
+            q.finish(j1, "done")
+            claimed2 = q.claim_next()
+            assert claimed2 is not None
+            self.assertEqual(claimed2["id"], j2)
+
+    def test_orchestrator_saves_artifacts_and_stops_on_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            orch = EpisodeOrchestrator(Path(td) / "artifacts")
+
+            def s1(stage_dir: Path, ctx: dict) -> dict:
+                (stage_dir / "note.txt").write_text("ok", encoding="utf-8")
+                return {"title": "Inception"}
+
+            def s2(stage_dir: Path, ctx: dict) -> dict:
+                raise ValueError("boom")
+
+            def s3(stage_dir: Path, ctx: dict) -> dict:
+                return {"should_not_run": True}
+
+            res = orch.run_episode("ep01", [("factcheck", s1), ("script", s2), ("tts", s3)])
+            self.assertEqual([r.status for r in res], ["ok", "failed"])
+            self.assertTrue((Path(td) / "artifacts" / "ep01" / "factcheck" / "result.json").exists())
+            self.assertTrue((Path(td) / "artifacts" / "ep01" / "pipeline.jsonl").exists())
+            self.assertTrue((Path(td) / "artifacts" / "ep01" / "manifest.json").exists())
+
+    def test_tmdb_vi_threshold_rule(self) -> None:
+        # 3/5 < 4/5 -> must fall back to en-US + LLM translate/summarize
+        items_low = [{"has_vi_overview": i < 3} for i in range(5)]
+        low = evaluate_tmdb_coverage(items_low)
+        self.assertEqual(low["recommended_strategy"], "en-US + LLM translate/summarize")
+
+        # 4/5 >= 4/5 -> vi-VN direct
+        items_ok = [{"has_vi_overview": i < 4} for i in range(5)]
+        ok = evaluate_tmdb_coverage(items_ok)
+        self.assertEqual(ok["recommended_strategy"], "vi-VN direct")
+
+        # Missing key returns blocked_missing_key cleanly
+        blocked = probe_tmdb_vi_coverage([27205], api_key="")
+        self.assertEqual(blocked["status"], "blocked_missing_key")
+
+    def test_movie_narrator_wrapper_env_and_dry_run(self) -> None:
+        cfg = MovieNarratorConfig(
+            video_path=Path("/work/input.mp4"),
+            output_dir=Path("/out/ep01"),
+            tts_provider="openai",
+            tts_base_url="http://127.0.0.1:8090/v1",
+        )
+        env = build_env(cfg, base_env={"GEMINI_API_KEY": "test-key"})
+        self.assertEqual(env["OPENAI_API_KEY"], "test-key")
+        self.assertEqual(env["OPENAI_BASE_URL"], GEMINI_OPENAI_BASE_URL)
+        self.assertEqual(env["OPENAI_MODEL"], DEFAULT_GEMINI_MODEL)
+        self.assertEqual(env["MN_TTS_PROVIDER"], "openai")
+        self.assertEqual(env["MN_TTS_BASE_URL"], "http://127.0.0.1:8090/v1")
+        cmd = build_command(cfg)
+        self.assertIn("--duration", cmd)
+        dry = run_movie_narrator(cfg, dry_run=True)
+        self.assertTrue(dry["dry_run"])
+
+
+if __name__ == "__main__":
+    unittest.main()

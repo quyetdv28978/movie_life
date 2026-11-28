@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+infra/vps/work/
+infra/vps/out/
+artifacts/
+*.tmp

@@ -527,6 +527,15 @@ def self_review_render(
     return report
 
 
+def _loudnorm_args(media_path: Path) -> list[str]:
+    """Apply EBU R128 loudnorm (-14 LUFS, -1.5 dBTP) only when input has non-silent audio (avoids FFmpeg 9 NaN on pure silence)."""
+    vol = _probe_audio_volume(media_path)
+    max_db = vol.get("max_volume_db")
+    if max_db is None or max_db <= -80.0:
+        return []
+    return ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100"]
+
+
 def render_b2_episode(
     video_in: Path,
     audio_in: Path,
@@ -568,6 +577,7 @@ def render_b2_episode(
         "23",
         "-pix_fmt",
         "yuv420p",
+        *_loudnorm_args(audio_in),
         "-c:a",
         "aac",
         "-b:a",
@@ -661,6 +671,7 @@ def render_b3_shorts(
             "23",
             "-pix_fmt",
             "yuv420p",
+            *_loudnorm_args(source_mp4),
             "-c:a",
             "aac",
             "-b:a",

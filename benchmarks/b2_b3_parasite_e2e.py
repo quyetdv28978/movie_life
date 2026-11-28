@@ -33,7 +33,7 @@ from movie_life.text_norm import assert_no_raw_digits, normalize_vi_numbers
 
 
 def build_captions(script_spec: dict, audio_dur: float | None) -> tuple[list[dict], str]:
-    """Always build captions from script narration_display (ground truth), scaled to actual TTS duration."""
+    """Always build captions from script narration_display + CTA (ground truth), scaled to actual TTS duration."""
     beats = script_spec["beats"]
     nominal_end = max(float(b["t_end"]) for b in beats) or 60.0
     scale = (audio_dur / nominal_end) if (audio_dur and nominal_end) else 1.0
@@ -46,6 +46,18 @@ def build_captions(script_spec: dict, audio_dur: float | None) -> tuple[list[dic
         }
         for idx, b in enumerate(beats)
     ]
+    cta = str(script_spec.get("cta") or "").strip()
+    if cta and captions and cta not in captions[-1]["text"]:
+        # Reserve tail of final beat proportionally by word count so CTA is never omitted in .ass
+        last = captions[-1]
+        last_w = max(1, len(last["text"].split()))
+        cta_w = max(1, len(cta.split()))
+        span = max(0.5, last["end_sec"] - last["start_sec"])
+        cta_dur = max(1.5, round(span * (cta_w / (last_w + cta_w)), 2))
+        split_at = round(max(last["start_sec"] + 0.5, last["end_sec"] - cta_dur), 2)
+        end_at = last["end_sec"]
+        last["end_sec"] = split_at
+        captions.append({"start_sec": split_at, "end_sec": end_at, "style": "Default", "text": cta})
     return captions, "script_narration_display_scaled"
 
 
@@ -102,8 +114,10 @@ def main() -> None:
     if missing_imgs:
         raise FileNotFoundError(f"Missing B4 beat images (run FastSD DreamShaper first): {missing_imgs}")
 
-    # Match each beat clip duration to the scaled caption timing (+0.5s tail buffer on last beat)
-    beat_durations = [max(1.0, round(c["end_sec"] - c["start_sec"], 2)) for c in captions]
+    # Match each beat clip duration to the scaled beat timing (+0.5s tail buffer on last beat, covering CTA)
+    nominal_end = max(float(b["t_end"]) for b in beats) or 60.0
+    beat_scale = (audio_dur / nominal_end) if (audio_dur and nominal_end) else 1.0
+    beat_durations = [max(1.0, round((float(b["t_end"]) - float(b["t_start"])) * beat_scale, 2)) for b in beats]
     beat_durations[-1] = round(beat_durations[-1] + 0.5, 2)
 
     ep_out = args.out_root / args.episode_id

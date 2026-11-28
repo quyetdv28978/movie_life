@@ -22,22 +22,35 @@ SAMPLE_PROMPTS = [
     "dramatic stylized movie review background, rainy neon city street at night, cinematic atmosphere, no text",
 ]
 
+DEFAULT_MODEL_ID = "IDKiro/sdxs-512-dreamshaper"
+BANNED_MODELS = frozenset({"IDKiro/sdxs-512-0.9"})
+
 LICENSE_AUDIT = {
     "tool_repo": "rupeshs/fastsdcpu",
     "tool_license": "MIT",
-    "recommended_model": "IDKiro/sdxs-512-dreamshaper",
-    "recommended_model_license": "OpenRAIL++ (distilled from Lykon/dreamshaper-8-lcm OpenRAIL-M; verify model card before commercial monetization)",
-    "avoid_for_monetized": "IDKiro/sdxs-512-0.9 (distilled from stabilityai/sd-turbo, whose Stability AI Non-Commercial Research License restricts commercial use)",
+    "recommended_model": DEFAULT_MODEL_ID,
+    "recommended_model_license": "OpenRAIL++ (Teacher DM = dreamshaper-8-lcm, Offline DM = dreamshaper-8; community build recommended by author)",
+    "avoid_for_monetized": "IDKiro/sdxs-512-0.9 (BANNED for monetized video: Teacher DM = stabilityai/sd-turbo, Stability AI Non-Commercial Research License)",
 }
 
 
-def run_fastsd_trial(api_url: str, out_dir: Path, steps: int = 1, width: int = 512, height: int = 512) -> dict[str, object]:
+def run_fastsd_trial(
+    api_url: str,
+    out_dir: Path,
+    model_id: str = DEFAULT_MODEL_ID,
+    steps: int = 1,
+    width: int = 512,
+    height: int = 512,
+) -> dict[str, object]:
+    if model_id in BANNED_MODELS:
+        raise ValueError(f"Model {model_id!r} is banned for monetized video (SD Turbo Non-Commercial Research License). Use {DEFAULT_MODEL_ID!r}.")
     out_dir.mkdir(parents=True, exist_ok=True)
     items: list[dict[str, object]] = []
     for idx, prompt in enumerate(SAMPLE_PROMPTS, start=1):
         payload = json.dumps(
             {
                 "prompt": prompt,
+                "lcm_model_id": model_id,
                 "inference_steps": steps,
                 "image_width": width,
                 "image_height": height,
@@ -91,6 +104,7 @@ def run_fastsd_trial(api_url: str, out_dir: Path, steps: int = 1, width: int = 5
         "tool": "fastsdcpu",
         "status": "ok",
         "api_url": api_url,
+        "model_id": model_id,
         "steps": steps,
         "resolution": f"{width}x{height}",
         "results": items,
@@ -101,12 +115,13 @@ def run_fastsd_trial(api_url: str, out_dir: Path, steps: int = 1, width: int = 5
 def main() -> None:
     parser = argparse.ArgumentParser(description="B4 FastSD CPU benchmark client")
     parser.add_argument("--api-url", default="http://127.0.0.1:8000")
+    parser.add_argument("--model-id", default=DEFAULT_MODEL_ID)
     parser.add_argument("--out-dir", type=Path, default=Path("infra/vps/out/fastsd_trial"))
     parser.add_argument("--steps", type=int, default=1)
     parser.add_argument("--report", type=Path, default=Path("benchmarks/b4_fastsd_cpu_report.json"))
     args = parser.parse_args()
 
-    result = run_fastsd_trial(args.api_url, args.out_dir, steps=args.steps)
+    result = run_fastsd_trial(args.api_url, args.out_dir, model_id=args.model_id, steps=args.steps)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

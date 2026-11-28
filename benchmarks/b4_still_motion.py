@@ -61,13 +61,17 @@ def make_test_image(out_path: Path, width: int = 1920, height: int = 1080) -> No
     subprocess.run(cmd, check=True)
 
 
+VPS_DEFAULT_PRESET = "veryfast"
+VPS_DEFAULT_TEMP_SCALE_FACTOR = 2
+
+
 def run_trial(
     duration: float = 5.0,
     width: int = 1920,
     height: int = 1080,
     fps: int = 30,
-    preset: str = "medium",
-    temp_scale_factor: int = 4,
+    preset: str = VPS_DEFAULT_PRESET,
+    temp_scale_factor: int = VPS_DEFAULT_TEMP_SCALE_FACTOR,
     keep_output: Path | None = None,
 ) -> dict[str, object]:
     try:
@@ -137,8 +141,8 @@ def run_trial(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="B4 still-motion Ken Burns CPU benchmark")
-    parser.add_argument("--preset", default="medium")
-    parser.add_argument("--temp-scale-factor", type=int, default=4)
+    parser.add_argument("--preset", default=VPS_DEFAULT_PRESET)
+    parser.add_argument("--temp-scale-factor", type=int, default=VPS_DEFAULT_TEMP_SCALE_FACTOR)
     parser.add_argument("--report", type=Path, default=Path("benchmarks/b4_still_motion_report.json"))
     parser.add_argument("--keep-output", type=Path, default=None)
     args = parser.parse_args()

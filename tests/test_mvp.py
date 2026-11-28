@@ -95,11 +95,17 @@ class TestMVP(unittest.TestCase):
         sys.path.insert(0, str(bench_dir))
         import b1_tts_shootout  # type: ignore[import-not-found]
         import b4_fastsd_cpu  # type: ignore[import-not-found]
+        import b4_still_motion  # type: ignore[import-not-found]
 
         self.assertIn("zerotts", b1_tts_shootout.LICENSE_NOTES)
         self.assertIn("MIT", b1_tts_shootout.LICENSE_NOTES["zerotts"]["license"])
+        self.assertEqual(b4_fastsd_cpu.DEFAULT_MODEL_ID, "IDKiro/sdxs-512-dreamshaper")
         self.assertEqual(b4_fastsd_cpu.LICENSE_AUDIT["recommended_model"], "IDKiro/sdxs-512-dreamshaper")
         self.assertIn("sd-turbo", b4_fastsd_cpu.LICENSE_AUDIT["avoid_for_monetized"])
+        with self.assertRaises(ValueError):
+            b4_fastsd_cpu.run_fastsd_trial("http://127.0.0.1:8000", Path("/tmp"), model_id="IDKiro/sdxs-512-0.9")
+        self.assertEqual(b4_still_motion.VPS_DEFAULT_PRESET, "veryfast")
+        self.assertEqual(b4_still_motion.VPS_DEFAULT_TEMP_SCALE_FACTOR, 2)
 
 
 if __name__ == "__main__":

@@ -23,13 +23,15 @@ from . import choreography as choreo
 from . import scene
 
 
-def render_frames_to_png(sb, t, width, height):
+def render_frames_to_png(sb, t, width, height, overlays_dir=None):
     """Render a single frame at time t to PNG bytes (debug / tests)."""
     state = choreo.frame_state(sb, t)
     frame_index = int(round(t * sb.get("fps", 30)))
+    overlays = scene.OverlayLoader(overlays_dir) if overlays_dir else None
     surface = cairo.ImageSurface(cairo.FORMAT_RGB24, width, height)
     ctx = cairo.Context(surface)
-    scene.draw_frame(ctx, sb, state, width, height, frame_index)
+    scene.draw_frame(ctx, sb, state, width, height, frame_index,
+                     overlays=overlays)
     buf = io.BytesIO()
     surface.write_to_png(buf)
     return buf.getvalue()
@@ -37,7 +39,8 @@ def render_frames_to_png(sb, t, width, height):
 
 def render_video(sb, out_path, start=0.0, end=None, width=1920, height=1080,
                  fps=30, audio_wav=None, audio_dir=None, audio_plan=None,
-                 crf=18, preset="medium", log_every=60, progress=None):
+                 crf=18, preset="medium", log_every=60, progress=None,
+                 overlays_dir=None):
     """Render [start, end) seconds of the storyboard to out_path.
 
     Exactly one audio source: ``audio_wav`` (pre-mixed wav, e.g. synth) or
@@ -85,6 +88,7 @@ def render_video(sb, out_path, start=0.0, end=None, width=1920, height=1080,
         cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     cmd += ["-t", f"{duration:.3f}", out_path]
 
+    overlays = scene.OverlayLoader(overlays_dir) if overlays_dir else None
     n_frames = int(round(duration * fps))
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
@@ -95,7 +99,7 @@ def render_video(sb, out_path, start=0.0, end=None, width=1920, height=1080,
             surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
             ctx = cairo.Context(surface)
             scene.draw_frame(ctx, sb, state, width, height,
-                             int(round(t * fps)))
+                             int(round(t * fps)), overlays=overlays)
             proc.stdin.write(surface.get_data())
             if progress is not None and (i % log_every == 0 or i == n_frames - 1):
                 progress(i + 1, n_frames, time.time() - t0)

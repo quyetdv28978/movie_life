@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine import audio as audio_mod
 from engine import choreography as choreo
+from engine import handdrawn_fx
 from engine import render as render_mod
 
 
@@ -51,6 +52,10 @@ def main(argv=None):
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--preset", default="medium")
+    ap.add_argument("--overlays-dir", default=None,
+                    help="Directory with hand-drawn PNG RGBA overlays (shot subdirs or single shot dir)")
+    ap.add_argument("--generate-overlays", action="store_true",
+                    help="Generate deterministic procedural hand-drawn overlays (S07) into --overlays-dir before rendering")
     ap.add_argument("--frame-png", default=None,
                     help="Also dump one PNG frame at --start time (debug)")
     ap.add_argument("--check", action="store_true",
@@ -99,9 +104,20 @@ def main(argv=None):
                   "(Research/AGY). Refusing to render a muted pilot.")
             return 3
 
+    overlays_dir = args.overlays_dir or None
+    if args.generate_overlays:
+        if not overlays_dir:
+            overlays_dir = os.path.join(
+                os.path.dirname(os.path.abspath(args.out)), "_overlays")
+        s07_dir = (overlays_dir if os.path.basename(os.path.normpath(overlays_dir)).upper() == "S07"
+                   else os.path.join(overlays_dir, "S07"))
+        generated = handdrawn_fx.generate_s07_overlays(s07_dir)
+        print(f"generated {len(generated['frames'])} S07 hand-drawn overlays -> {s07_dir}")
+
     if args.frame_png:
         png = render_mod.render_frames_to_png(
-            sb, args.start, args.width, args.height)
+            sb, args.start, args.width, args.height,
+            overlays_dir=overlays_dir)
         with open(args.frame_png, "wb") as fh:
             fh.write(png)
         print(f"debug frame at {args.start}s -> {args.frame_png} "
@@ -121,7 +137,7 @@ def main(argv=None):
             width=args.width, height=args.height, fps=args.fps,
             audio_wav=audio_wav, audio_dir=args.audio_dir,
             audio_plan=audio_plan, crf=args.crf, preset=args.preset,
-            progress=progress)
+            progress=progress, overlays_dir=overlays_dir)
     except FileNotFoundError as exc:
         print(f"AUDIO GATE: {exc}")
         return 3

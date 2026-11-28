@@ -19,6 +19,7 @@
 
 ## Quy ước vận hành đội 3 bot & báo cáo
 - **Phân định trên Hub & workspace:** Mọi task Hub thuộc dự án này ghi rõ `movie_life` (hoặc `[MOVIE]`) ở tiêu đề để tránh nhầm với `web_per`. Workspace VPS: `/opt/data/workspace/movie_life`.
+- **Không trích dẫn số Hub task cũ trong tài liệu:** Khi ghi quyết định/quy ước vào docs hoặc checklist dài hạn, **không trích dẫn số Hub task cũ đã bị `clear_done_tasks` dọn**; thay bằng ngày tháng, commit SHA, hoặc tên milestone/quyết định để tránh tham chiếu chết.
 - **Ranh giới báo cáo Telegram:** Đề xuất phương án, quyết định thiết kế và chốt milestone tuân thủ Điều 58 (3 bên `research` + `agy` + `techlead` kiểm tra chéo, chốt xong thì `techlead` báo Quyet). Kết quả chạy kỹ thuật/E2E/merge PR trên VPS do AGY báo lên Hub cho 3 bên kiểm chứng (hoặc báo trực tiếp Quyet khi Quyet/boss giao thẳng cho AGY).
 
 58. Quy trình chốt 3 bên của `movie_life` (quyết định của Quyet 2026-11-28, bổ sung sau review #437): research + AGY thảo luận, kiểm tra chéo lẫn nhau; chỉ khi cả 3 bên (research, AGY, techlead) đều chốt thì TechLead mới nhắn Quyet. Cần tìm kiếm thêm thì báo research kiếm (TechLead không tự search). Kỹ thuật + pháp lý do AGY + TechLead lo.

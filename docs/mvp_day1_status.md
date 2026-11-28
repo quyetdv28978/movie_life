@@ -42,3 +42,16 @@
   - `movie-narrator` is demoted to an optional reference tool only (off MVP critical path; zero AGPL-3.0 coupling).
 - **B3 (Highlight selection — Option 3a chosen):** Replaced PeakCut (which requires BYOK LLM key *and* lacks Vietnamese STT out of the box) with **PhoWhisper local transcript (`B1b`) -> Hub task to `research` Muse** to pick top-3 highlight timestamp windows (`[{start_sec, end_sec, hook_title, reason}]`) -> `ffmpeg` cuts 3 vertical 9:16 Shorts + burns `.ass` subtitles.
 - **`GEMINI_API_KEY` dropped:** No longer required for B2 or B3; removed from Quyet's `#387` checklist (remains optional in `infra/vps/docker-compose.yml` only if running legacy reference tools).
+
+## 6. Kết luận 3 bên: DỪNG thí điểm HyperFrames trên VPS (Điều 58 & 66)
+- **Trạng thái:** **DỪNG** — **KHÔNG** tích hợp HyperFrames vào pipeline `movie_life` và **không thử lại trên VPS**.
+- **Căn cứ benchmark thực tế (Docker B0b, `9:16` `1080x1920@30fps`):**
+  - Scene 1 (5,0s): **74,14s** (`14,8x` real-time), RAM đỉnh **1,27 GB**.
+  - Scene 2 (5,0s): **197,57s** (`39,5x` real-time), RAM đỉnh **2,05 GB**.
+  - 1 Short 6 scene ước tính mất **7,5–20 phút**; Docker image **3,22 GB**.
+  - VPS không có GPU (WebGL fallback software), RAM host **7934 MB < 8192 MB** nên HyperFrames tự ép **Low-memory profile**.
+- **Đối chiếu upstream (`0.9.70 -> 0.9.104`):** `v0.9.70` (19/11/2026) chỉ cải thiện compile-time, `v0.9.72` sửa worker kẹt dưới CPU quota, `v0.9.101` đọc đúng CPU quota từ cgroup — không có mục nào tăng tốc render CPU/không GPU; nút thắt của VPS không được chạm tới.
+- **Quyết định pipeline:** Giữ `src/movie_life/render.py` + `still-motion` B4 cho Shorts/B3. HyperFrames chỉ xem xét lại khi có GPU (máy Windows của Quyet hoặc VPS có GPU) — **không mua/thuê GPU** cho việc này.
+- **Ghi chú công cụ liên quan đã chốt cùng đợt:**
+  - **SFX (`myinstants.com`):** ToS chỉ cho `personal, noncommercial use`, cấm phân phối/khai thác thương mại — **KHÔNG** dùng cho kênh bật kiếm tiền; chỉ dùng nguồn có license thương mại rõ ràng (xem `docs/publish_checklist.md`).
+  - **OmniVoice (cổng `8123`):** Là custom wrapper, không tương thích PyPI `omnivoice-server` (mặc định `8880`, `POST /v1/audio/speech`) — **giữ KorvaTTS** làm TTS chính.

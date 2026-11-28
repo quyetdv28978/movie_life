@@ -296,6 +296,63 @@ class TestMVP(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self_review_render(out_mp4, expected_resolution="1080x1920", fail_on_error=True)
 
+            # Fail-closed check: PlayRes mismatch must fail
+            with self.assertRaises(RuntimeError):
+                self_review_render(out_mp4, expected_resolution="1920x1080", ass_path=ass_9x16, fail_on_error=True)
+
+            # Fail-closed check: overlapping same-style cues must fail
+            overlap_ass = td_path / "overlap.ass"
+            overlap_ass.write_text(
+                "[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n"
+                "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+                "Dialogue: 0,0:00:00.00,0:00:01.50,Default,,0,0,0,,Câu một.\n"
+                "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Câu hai.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(RuntimeError):
+                self_review_render(out_mp4, expected_resolution="1920x1080", ass_path=overlap_ass, fail_on_error=True)
+
+    def test_text_norm_merged_features(self) -> None:
+        from movie_life.text_norm import normalize_numbers
+
+        self.assertEqual(normalize_numbers("Gọi 0901 234 567"), "Gọi không chín không một hai ba bốn năm sáu bảy")
+        self.assertEqual(normalize_numbers("Lúc 20:30"), "Lúc hai mươi giờ ba mươi phút")
+        self.assertEqual(normalize_numbers("Giá 100.000₫ và $19.99"), "Giá một trăm nghìn đồng và mười chín phẩy chín mươi chín đô la")
+        self.assertEqual(normalize_numbers("B2 và COVID-19 năm 2019"), "B2 và COVID-19 năm hai nghìn không trăm mười chín")
+
+    def test_align_captions_with_stt(self) -> None:
+        from movie_life.render import align_captions_with_stt
+
+        script_spec = {
+            "beats": [
+                {"t_start": 0, "t_end": 5, "narration_display": "Năm 2019 phim hay."},
+            ],
+            "cta": "Bình luận nhé.",
+        }
+        stt_words = [
+            {"start": 0.0, "end": 0.3, "word": "năm"},
+            {"start": 0.3, "end": 0.6, "word": "hai"},
+            {"start": 0.6, "end": 0.9, "word": "nghìn"},
+            {"start": 0.9, "end": 1.1, "word": "không"},
+            {"start": 1.1, "end": 1.3, "word": "trăm"},
+            {"start": 1.3, "end": 1.6, "word": "mười"},
+            {"start": 1.6, "end": 1.9, "word": "chín"},
+            {"start": 1.9, "end": 2.2, "word": "phim"},
+            {"start": 2.2, "end": 2.6, "word": "hay"},
+            {"start": 2.8, "end": 3.1, "word": "bình"},
+            {"start": 3.1, "end": 3.4, "word": "luận"},
+            {"start": 3.4, "end": 3.8, "word": "nhé"},
+        ]
+        cues, beat_windows = align_captions_with_stt(script_spec, stt_words, audio_dur=3.8)
+        self.assertEqual(len(cues), 2)
+        self.assertEqual(cues[0]["start_sec"], 0.0)
+        self.assertEqual(cues[0]["end_sec"], 2.6)
+        self.assertIn("2019", cues[0]["text"])
+        self.assertEqual(cues[1]["start_sec"], 2.8)
+        self.assertEqual(cues[1]["end_sec"], 3.8)
+        self.assertIn("Bình luận", cues[1]["text"])
+        self.assertEqual(beat_windows, [(0.0, 2.6)])
+
 
 if __name__ == "__main__":
     unittest.main()

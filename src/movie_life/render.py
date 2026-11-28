@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import subprocess
@@ -11,6 +12,8 @@ import time
 import unicodedata
 from pathlib import Path
 from typing import Any
+
+from movie_life.text_norm import normalize_vi_numbers
 
 DEFAULT_FONT = "DejaVu Sans"
 
@@ -164,6 +167,112 @@ def write_ass_subtitles(
         lines.append(f"Dialogue: 0,{start},{end},{style},,0,0,0,,{text}\n")
     out_ass.write_text("".join(lines), encoding="utf-8")
     return out_ass
+
+
+def _align_norm_tokens(text: str) -> list[str]:
+    norm = normalize_vi_numbers(unicodedata.normalize("NFC", text)).lower().replace("-", " ")
+    return re.findall(r"[^\W_]+", norm, flags=re.UNICODE)
+
+
+def align_captions_with_stt(
+    script_spec: dict[str, Any],
+    stt_words: list[dict[str, Any]],
+    max_chars_per_line: int = 42,
+    max_lines: int = 2,
+    audio_dur: float | None = None,
+) -> tuple[list[dict[str, Any]], list[tuple[float, float]]]:
+    """Align script narration_display cues (+ CTA) to real STT word timestamps."""
+    beats = script_spec["beats"]
+    cues: list[dict[str, Any]] = []
+    for b_idx, b in enumerate(beats):
+        text = str(b.get("narration_display") or b["narration"]).strip()
+        lines = _wrap_words_nfc(text, max_chars_per_line)
+        for i in range(0, len(lines), max_lines):
+            cues.append(
+                {
+                    "beat_idx": b_idx,
+                    "style": "HookBold" if b_idx == 0 else "Default",
+                    "text": "\n".join(lines[i : i + max_lines]),
+                }
+            )
+    cta = str(script_spec.get("cta") or "").strip()
+    if cta and (not cues or cta not in cues[-1]["text"]):
+        lines = _wrap_words_nfc(cta, max_chars_per_line)
+        for i in range(0, len(lines), max_lines):
+            cues.append(
+                {
+                    "beat_idx": len(beats),
+                    "style": "Default",
+                    "text": "\n".join(lines[i : i + max_lines]),
+                }
+            )
+
+    ref_toks: list[str] = []
+    tok_to_cue: list[int] = []
+    for c_idx, c in enumerate(cues):
+        for t in _align_norm_tokens(c["text"]):
+            ref_toks.append(t)
+            tok_to_cue.append(c_idx)
+
+    stt_toks: list[str] = []
+    stt_idx_map: list[int] = []
+    for s_idx, w in enumerate(stt_words):
+        for t in _align_norm_tokens(str(w.get("word", ""))):
+            stt_toks.append(t)
+            stt_idx_map.append(s_idx)
+
+    if not ref_toks or not stt_toks:
+        raise ValueError("Cannot align empty script or STT word list")
+
+    max_end = audio_dur or float(stt_words[-1]["end"])
+    sm = difflib.SequenceMatcher(None, ref_toks, stt_toks, autojunk=False)
+    tok_times: list[tuple[float, float] | None] = [None] * len(ref_toks)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                w = stt_words[stt_idx_map[j1 + k]]
+                tok_times[i1 + k] = (float(w["start"]), float(w["end"]))
+        elif tag == "replace":
+            s_start = float(stt_words[stt_idx_map[j1]]["start"])
+            s_end = float(stt_words[stt_idx_map[j2 - 1]]["end"])
+            n = i2 - i1
+            for k in range(n):
+                a = s_start + (s_end - s_start) * (k / n)
+                b = s_start + (s_end - s_start) * ((k + 1) / n)
+                tok_times[i1 + k] = (a, b)
+
+    for i, val in enumerate(tok_times):
+        if val is None:
+            prev_e = next((tok_times[p][1] for p in range(i - 1, -1, -1) if tok_times[p]), 0.0)
+            next_s = next((tok_times[p][0] for p in range(i + 1, len(tok_times)) if tok_times[p]), max_end)
+            tok_times[i] = (prev_e, max(prev_e, next_s))
+
+    aligned: list[dict[str, Any]] = []
+    prev_end = 0.0
+    for c_idx, c in enumerate(cues):
+        idxs = [i for i, ci in enumerate(tok_to_cue) if ci == c_idx]
+        s0 = max(prev_end, round(tok_times[idxs[0]][0], 2))  # type: ignore[index]
+        s1 = max(round(s0 + 0.2, 2), round(tok_times[idxs[-1]][1], 2))  # type: ignore[index]
+        aligned.append(
+            {
+                "beat_idx": c["beat_idx"],
+                "start_sec": s0,
+                "end_sec": s1,
+                "style": c["style"],
+                "text": c["text"],
+            }
+        )
+        prev_end = s1
+
+    beat_windows: list[tuple[float, float]] = []
+    for b_idx in range(len(beats)):
+        b_cues = [c for c in aligned if c["beat_idx"] == b_idx]
+        if b_cues:
+            beat_windows.append((b_cues[0]["start_sec"], b_cues[-1]["end_sec"]))
+        else:
+            prev = beat_windows[-1][1] if beat_windows else 0.0
+            beat_windows.append((prev, prev + 1.0))
+    return aligned, beat_windows
 
 
 def probe_media_duration(path: Path) -> float | None:
@@ -361,13 +470,25 @@ def build_b4_visual_bed(
     }
 
 
-def _parse_ass_dialogues(ass_path: Path) -> tuple[str | None, list[dict[str, Any]]]:
+def _parse_ass_dialogues(ass_path: Path) -> tuple[str | None, list[dict[str, Any]], tuple[int, int] | None]:
     wrap_style: str | None = None
+    play_res_x: int | None = None
+    play_res_y: int | None = None
     dialogues: list[dict[str, Any]] = []
     for raw_line in ass_path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if line.startswith("WrapStyle:"):
             wrap_style = line.split(":", 1)[1].strip()
+        elif line.startswith("PlayResX:"):
+            try:
+                play_res_x = int(line.split(":", 1)[1].strip())
+            except ValueError:
+                pass
+        elif line.startswith("PlayResY:"):
+            try:
+                play_res_y = int(line.split(":", 1)[1].strip())
+            except ValueError:
+                pass
         elif line.startswith("Dialogue:"):
             parts = line.split(",", 9)
             if len(parts) < 10:
@@ -377,7 +498,8 @@ def _parse_ass_dialogues(ass_path: Path) -> tuple[str | None, list[dict[str, Any
             style = parts[3].strip()
             text = re.sub(r"\{[^}]*\}", "", parts[9])
             dialogues.append({"start_sec": start_s, "end_sec": end_s, "style": style, "text": text})
-    return wrap_style, dialogues
+    play_res = (play_res_x, play_res_y) if (play_res_x is not None and play_res_y is not None) else None
+    return wrap_style, dialogues, play_res
 
 
 def _probe_audio_volume(mp4_path: Path) -> dict[str, float | None]:
@@ -452,15 +574,24 @@ def self_review_render(
         if not ass_path.exists():
             errors.append(f"ASS subtitle file missing: {ass_path}")
         else:
-            wrap_style, dialogues = _parse_ass_dialogues(ass_path)
+            wrap_style, dialogues, play_res = _parse_ass_dialogues(ass_path)
             exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
             char_limit = max_chars_per_line if max_chars_per_line is not None else (28 if exp_w < exp_h else 44)
             bad_lines: list[dict[str, Any]] = []
             if wrap_style != "0":
                 errors.append(f"ASS WrapStyle must be 0, got {wrap_style!r}")
+            if play_res is not None and play_res != (exp_w, exp_h):
+                errors.append(f"ASS PlayRes mismatch: got {play_res[0]}x{play_res[1]}, expected {expected_resolution}")
             if not dialogues:
                 errors.append("ASS file has 0 Dialogue events")
+            prev_end_by_style: dict[str, float] = {}
             for idx, d in enumerate(dialogues, start=1):
+                st = d["style"]
+                if st in prev_end_by_style and d["start_sec"] < prev_end_by_style[st] - 0.05:
+                    errors.append(
+                        f"ASS cue overlap ({st}) at cue {idx}: {d['start_sec']}s < prev end {prev_end_by_style[st]}s"
+                    )
+                prev_end_by_style[st] = max(prev_end_by_style.get(st, 0.0), d["end_sec"])
                 sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
                 if len(sub_lines) > max_lines:
                     bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
@@ -472,6 +603,7 @@ def self_review_render(
             sub_check = {
                 "checked": True,
                 "wrap_style": wrap_style,
+                "play_res": f"{play_res[0]}x{play_res[1]}" if play_res else None,
                 "cue_count": len(dialogues),
                 "char_limit": char_limit,
                 "violations": bad_lines,
@@ -527,12 +659,49 @@ def self_review_render(
     return report
 
 
-def _loudnorm_args(media_path: Path) -> list[str]:
-    """Apply EBU R128 loudnorm (-14 LUFS, -1.5 dBTP) only when input has non-silent audio (avoids FFmpeg 9 NaN on pure silence)."""
+def _loudnorm_args(
+    media_path: Path,
+    start_sec: float | None = None,
+    duration: float | None = None,
+) -> list[str]:
+    """Apply 2-pass EBU R128 loudnorm (-14 LUFS, -1.5 dBTP) when input has non-silent audio."""
     vol = _probe_audio_volume(media_path)
     max_db = vol.get("max_volume_db")
     if max_db is None or max_db <= -80.0:
         return []
+    probe_cmd = ["ffmpeg", "-hide_banner"]
+    if start_sec is not None:
+        probe_cmd += ["-ss", str(start_sec)]
+    if duration is not None:
+        probe_cmd += ["-t", str(duration)]
+    probe_cmd += [
+        "-i",
+        str(media_path),
+        "-af",
+        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+        "-f",
+        "null",
+        "-",
+    ]
+    res = subprocess.run(probe_cmd, capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", res.stderr, flags=re.DOTALL)
+    if m:
+        try:
+            stats = json.loads(m.group(0))
+            in_i = float(stats["input_i"])
+            in_tp = float(stats["input_tp"])
+            in_lra = float(stats["input_lra"])
+            in_th = float(stats["input_thresh"])
+            offset = float(stats.get("target_offset", 0.0))
+            if in_i > -70.0:
+                af = (
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={in_i}:measured_TP={in_tp}"
+                    f":measured_LRA={in_lra}:measured_thresh={in_th}:offset={offset}:linear=true,"
+                    "aresample=44100"
+                )
+                return ["-af", af]
+        except (ValueError, KeyError, json.JSONDecodeError):
+            pass
     return ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100"]
 
 
@@ -629,14 +798,19 @@ def render_b3_shorts(
                 }
             )
         for seg in caption_segments or []:
-            s0 = max(float(seg["start_sec"]), start_sec)
-            s1 = min(float(seg["end_sec"]), end_sec)
-            if s1 > s0:
+            seg_s = float(seg["start_sec"])
+            seg_e = float(seg["end_sec"])
+            s0 = max(seg_s, start_sec)
+            s1 = min(seg_e, end_sec)
+            overlap = s1 - s0
+            seg_dur = max(0.01, seg_e - seg_s)
+            # Drop tiny edge slivers (<0.35s and <50% of cue) so long cues never cram into a short slice
+            if overlap > 0 and (overlap >= 0.35 or overlap / seg_dur >= 0.5):
                 short_segs.append(
                     {
                         "start_sec": round(s0 - start_sec, 2),
                         "end_sec": round(s1 - start_sec, 2),
-                        "text": seg["text"],
+                        "text": seg["text"].replace("\n", " "),
                         "style": "Default",
                     }
                 )
@@ -671,7 +845,7 @@ def render_b3_shorts(
             "23",
             "-pix_fmt",
             "yuv420p",
-            *_loudnorm_args(source_mp4),
+            *_loudnorm_args(source_mp4, start_sec=start_sec, duration=duration),
             "-c:a",
             "aac",
             "-b:a",

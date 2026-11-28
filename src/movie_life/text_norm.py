@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 _DIGITS = ("không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín")
-_SCALES = ("", "nghìn", "triệu", "tỷ")
+_SCALES = ("", "nghìn", "triệu", "tỷ", "nghìn tỷ")
 
 
 def _read_three_digits(n: int, full_hundreds: bool) -> str:
@@ -84,6 +84,27 @@ def _replace_percent(m: re.Match[str]) -> str:
     return f"{_number_token_to_vi(raw)} phần trăm"
 
 
+def _replace_phone(m: re.Match[str]) -> str:
+    digits = re.sub(r"\D", "", m.group(0))
+    if digits.startswith("84") and len(digits) == 11:
+        digits = "0" + digits[2:]
+    if len(digits) in (10, 11) and digits.startswith("0"):
+        return " ".join(_DIGITS[int(ch)] for ch in digits)
+    return int_to_vi_words(int(digits))
+
+
+def _replace_time(m: re.Match[str]) -> str:
+    h, mm = int(m.group(1)), int(m.group(2))
+    return f"{int_to_vi_words(h)} giờ {int_to_vi_words(mm)} phút"
+
+
+def _replace_money(m: re.Match[str]) -> str:
+    text = m.group(0)
+    currency = "đồng" if "₫" in text else "đô la"
+    num = re.sub(r"[$₫\s]", "", text)
+    return f"{_number_token_to_vi(num)} {currency}"
+
+
 def _number_token_to_vi(token: str) -> str:
     # Handle thousands-grouped integers like 1.000 or 2,500 vs decimals like 3.5 or 3,5
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", token):
@@ -91,14 +112,19 @@ def _number_token_to_vi(token: str) -> str:
     if "." in token or "," in token:
         sep = "." if "." in token else ","
         whole, frac = token.split(sep, 1)
-        frac_words = " ".join(_DIGITS[int(ch)] for ch in frac)
+        if len(frac) > 1 and frac.startswith("0"):
+            frac_words = " ".join(_DIGITS[int(ch)] for ch in frac)
+        else:
+            frac_words = int_to_vi_words(int(frac))
         return f"{int_to_vi_words(int(whole))} phẩy {frac_words}"
     return int_to_vi_words(int(token))
 
 
 def normalize_vi_numbers(text: str) -> str:
-    """Normalize dates, percentages, decimals, and integers in Vietnamese text into spoken words."""
+    """Normalize dates, VN phones, times, currencies, percentages, decimals, and integers into Vietnamese words."""
     out = unicodedata.normalize("NFC", text)
+    # VN phone numbers (0xxx xxx xxx / +84 xxx xxx xxx)
+    out = re.sub(r"(?<!\w)(?:\+84[\s.-]?|0)\d{2,3}[\s.-]?\d{3}[\s.-]?\d{3,4}(?!\w)", _replace_phone, out)
     # Full dates DD/MM/YYYY or DD-MM-YYYY
     out = re.sub(
         r"(?P<kw>ngày\s+)?\b(?P<d>\d{1,2})[/\-](?P<m>\d{1,2})[/\-](?P<y>\d{4})\b",
@@ -113,11 +139,18 @@ def normalize_vi_numbers(text: str) -> str:
         out,
         flags=re.IGNORECASE,
     )
+    # Clock times HH:MM
+    out = re.sub(r"\b(\d{1,2}):(\d{2})\b", _replace_time, out)
+    # Currencies (100.000₫ / $19.99)
+    out = re.sub(r"(?:\d[\d.,]*\s*₫|\$\s*\d[\d.,]*)", _replace_money, out)
     # Percentages e.g. 50%, 3.5%
     out = re.sub(r"\b(\d+(?:[.,]\d+)?)\s*%", _replace_percent, out)
-    # Remaining numbers (years, counts, decimals)
-    out = re.sub(r"\b\d+(?:[.,]\d+)*\b", lambda m: _number_token_to_vi(m.group(0)), out)
+    # Remaining standalone numbers (do not touch alphanumeric codes like 'B2' or 'COVID-19')
+    out = re.sub(r"(?<![\w-])\d+(?:[.,]\d+)*(?!\w)", lambda m: _number_token_to_vi(m.group(0)), out)
     return re.sub(r"\s{2,}", " ", out).strip()
+
+
+normalize_numbers = normalize_vi_numbers
 
 
 def assert_no_raw_digits(text: str) -> None:

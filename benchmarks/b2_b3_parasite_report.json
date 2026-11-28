@@ -4,21 +4,21 @@
   "source_task": 429,
   "factcheck_status": "verified_ok",
   "audio_source": "voices/korva-tts/parasite_60s_khanh_vy.wav",
-  "audio_duration_sec": 49.46,
-  "caption_source": "script_narration_display_scaled",
-  "caption_count": 6,
+  "audio_duration_sec": 61.91,
+  "caption_source": "phowhisper_medium_word_aligned",
+  "caption_count": 22,
   "b1_tts": {
     "stage": "b1_korva_tts",
     "provider": "korva-tts",
     "voice": "khanh_vy",
     "wav_path": "voices/korva-tts/parasite_60s_khanh_vy.wav",
-    "bytes": 4362708,
-    "load_sec": 36.86,
-    "synth_sec": 126.0,
-    "audio_duration_sec": 49.46,
-    "rtf": 2.548,
-    "peak_rss_mb": 851.1,
-    "text_words": 175,
+    "bytes": 5460786,
+    "load_sec": 42.74,
+    "synth_sec": 159.33,
+    "audio_duration_sec": 61.91,
+    "rtf": 2.574,
+    "peak_rss_mb": 858.9,
+    "text_words": 216,
     "normalized_tts_guard": "pass_zero_digits",
     "status": "ok"
   },
@@ -27,56 +27,56 @@
     {
       "stage": "b4_visual_bed",
       "status": "ok",
-      "duration_sec": 197.565,
+      "duration_sec": 72.851,
       "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b4_visual_bed/result.json",
       "summary": {
         "stage": "b4_visual_bed",
-        "engine": "still-motion",
-        "beat_count": 6,
+        "engine": "ffmpeg-zoompan",
+        "beat_count": 7,
         "bed_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b4_visual_bed/bed_b4_kenburns.mp4",
-        "bytes": 5200860,
-        "duration_sec": 49.97,
-        "resolution": "1920x1080",
-        "elapsed_sec": 197.57
+        "bytes": 5167588,
+        "duration_sec": 62.43,
+        "resolution": "1080x1920",
+        "elapsed_sec": 72.85
       },
       "error": null
     },
     {
       "stage": "b2_master_clean",
       "status": "ok",
-      "duration_sec": 57.903,
+      "duration_sec": 67.531,
       "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_master_clean/result.json",
       "summary": {
         "stage": "b2_render",
         "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_master_clean.mp4",
-        "bytes": 6124392,
-        "duration_sec": 50.07,
-        "resolution": "1920x1080",
-        "elapsed_sec": 57.85
+        "bytes": 6383660,
+        "duration_sec": 62.7,
+        "resolution": "1080x1920",
+        "elapsed_sec": 66.08
       },
       "error": null
     },
     {
       "stage": "b2_render",
       "status": "ok",
-      "duration_sec": 63.889,
+      "duration_sec": 73.55,
       "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_render/result.json",
       "summary": {
         "stage": "b2_render",
         "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_episode_60s.mp4",
-        "bytes": 6663561,
-        "duration_sec": 49.93,
-        "resolution": "1920x1080",
-        "elapsed_sec": 63.82,
+        "bytes": 6850034,
+        "duration_sec": 62.7,
+        "resolution": "1080x1920",
+        "elapsed_sec": 72.04,
         "ass_file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_render/episode.ass",
-        "sha256": "f9ff9da1330fa72dacb0762d238f5b35bfdc7b794c5bb5dd8843ca6b2ddff3ea"
+        "sha256": "3cb8dcb743081cbca99059f358642022de92880ac4fda838e8e5a3804a818ea9"
       },
       "error": null
     },
     {
       "stage": "b3_shorts",
       "status": "ok",
-      "duration_sec": 44.192,
+      "duration_sec": 73.283,
       "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/result.json",
       "summary": {
         "count": 3,
@@ -84,44 +84,44 @@
           {
             "index": 1,
             "start_sec": 0.0,
-            "end_sec": 6.59,
+            "end_sec": 6.32,
             "hook_title": "Hai nhà, một con dốc",
             "reason": "Hook tương phản giàu–nghèo ngay 5 giây đầu, giữ người xem Shorts; phủ beat 1 + đầu beat 2.",
             "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_01.mp4",
             "ass_file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_01.ass",
-            "bytes": 1302454,
-            "duration_sec": 6.6,
+            "bytes": 829820,
+            "duration_sec": 6.4,
             "resolution": "1080x1920",
-            "elapsed_sec": 10.81,
-            "sha256": "b09b9653a2e497d2436f1bcf8211b04509b47f5508041148dbd0879985d952fe"
+            "elapsed_sec": 8.2,
+            "sha256": "0354967e4e5b5e8687a16f2dff70a38e83315c0c1963967e91ae60b0abe87257"
           },
           {
             "index": 2,
-            "start_sec": 27.2,
-            "end_sec": 38.74,
+            "start_sec": 35.66,
+            "end_sec": 42.26,
             "hook_title": "Mưa ngập hầm, tiệc vẫn nắng",
-            "reason": "Cảnh tương phản mạnh nhất phim, hình ảnh chia đôi dễ viral dạng Shorts 9:16; phủ cuối beat 4 + beat 5.",
+            "reason": "Cảnh tương phản mạnh nhất phim, hình ảnh chia đôi dễ viral dạng Shorts 9:16; phủ cuối beat 4 + beat 5 (2 ảnh 5a/5b).",
             "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_02.mp4",
             "ass_file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_02.ass",
-            "bytes": 2035111,
-            "duration_sec": 11.57,
+            "bytes": 1159448,
+            "duration_sec": 6.6,
             "resolution": "1080x1920",
-            "elapsed_sec": 19.25,
-            "sha256": "03e2d196af03bf372009f0ed8a79123aa3018ba57c4d385e515b09216ee79d44"
+            "elapsed_sec": 10.52,
+            "sha256": "f6144756fa23e67633f6b48d32658892995c617cd406971bb492826ea53f8cf8"
           },
           {
             "index": 3,
-            "start_sec": 38.74,
-            "end_sec": 49.46,
+            "start_sec": 42.26,
+            "end_sec": 61.91,
             "hook_title": "Bốn Oscar và câu hỏi cuối",
             "reason": "Uy tín giải thưởng + câu hỏi mở kéo bình luận và follow; phủ beat 6 + CTA.",
             "out_mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_03.mp4",
             "ass_file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_03.ass",
-            "bytes": 1218316,
-            "duration_sec": 10.77,
+            "bytes": 1572270,
+            "duration_sec": 19.67,
             "resolution": "1080x1920",
-            "elapsed_sec": 14.1,
-            "sha256": "772027f3ddc30ce58f560b90da88bf6fa2fd06681472578e1bcbd957fe2f9b65"
+            "elapsed_sec": 18.58,
+            "sha256": "d4610d5e420f135f20df8afdbf01a4652d16db8da8c649a52f74148abb6df0c5"
           }
         ]
       },
@@ -130,7 +130,7 @@
     {
       "stage": "self_review",
       "status": "ok",
-      "duration_sec": 38.508,
+      "duration_sec": 29.899,
       "artifact_path": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/self_review/result.json",
       "summary": {
         "status": "pass",
@@ -138,13 +138,13 @@
           "status": "pass",
           "mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b2_episode_60s.mp4",
           "probe": {
-            "duration_sec": 49.93,
-            "bytes": 6663561,
+            "duration_sec": 62.7,
+            "bytes": 6850034,
             "video": {
               "codec_name": "h264",
               "codec_type": "video",
-              "width": 1920,
-              "height": 1080,
+              "width": 1080,
+              "height": 1920,
               "r_frame_rate": "30/1"
             },
             "audio": {
@@ -156,41 +156,42 @@
             }
           },
           "audio_volume": {
-            "mean_volume_db": -17.1,
-            "max_volume_db": -0.5
+            "mean_volume_db": -14.2,
+            "max_volume_db": -0.8
           },
           "subtitle_check": {
             "checked": true,
             "wrap_style": "0",
-            "cue_count": 12,
-            "char_limit": 44,
+            "play_res": "1080x1920",
+            "cue_count": 22,
+            "char_limit": 28,
             "violations": []
           },
           "keyframes": [
             {
-              "timestamp_sec": 12.04,
-              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_16x9/b2_episode_60s_frame_01_12.04s.png",
-              "bytes": 1203022
+              "timestamp_sec": 12.61,
+              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_9x16/b2_episode_60s_frame_01_12.61s.png",
+              "bytes": 893017
             },
             {
-              "timestamp_sec": 18.44,
-              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_16x9/b2_episode_60s_frame_02_18.44s.png",
-              "bytes": 1536033
+              "timestamp_sec": 18.76,
+              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_9x16/b2_episode_60s_frame_02_18.76s.png",
+              "bytes": 987669
             },
             {
-              "timestamp_sec": 30.21,
-              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_16x9/b2_episode_60s_frame_03_30.21s.png",
-              "bytes": 1106440
+              "timestamp_sec": 34.0,
+              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_9x16/b2_episode_60s_frame_03_34.00s.png",
+              "bytes": 1074816
             },
             {
-              "timestamp_sec": 35.86,
-              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_16x9/b2_episode_60s_frame_04_35.86s.png",
-              "bytes": 1862632
+              "timestamp_sec": 38.33,
+              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_9x16/b2_episode_60s_frame_04_38.33s.png",
+              "bytes": 1072720
             },
             {
-              "timestamp_sec": 41.36,
-              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_16x9/b2_episode_60s_frame_05_41.36s.png",
-              "bytes": 757118
+              "timestamp_sec": 57.27,
+              "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/b2_9x16/b2_episode_60s_frame_05_57.27s.png",
+              "bytes": 738073
             }
           ],
           "errors": [],
@@ -201,8 +202,8 @@
             "status": "pass",
             "mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_01.mp4",
             "probe": {
-              "duration_sec": 6.6,
-              "bytes": 1302454,
+              "duration_sec": 6.4,
+              "bytes": 829820,
               "video": {
                 "codec_name": "h264",
                 "codec_type": "video",
@@ -219,41 +220,37 @@
               }
             },
             "audio_volume": {
-              "mean_volume_db": -17.4,
-              "max_volume_db": -0.6
+              "mean_volume_db": -14.7,
+              "max_volume_db": -1.1
             },
             "subtitle_check": {
               "checked": true,
               "wrap_style": "0",
-              "cue_count": 7,
+              "play_res": "1080x1920",
+              "cue_count": 4,
               "char_limit": 28,
               "violations": []
             },
             "keyframes": [
               {
-                "timestamp_sec": 1.9,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_01_1.90s.png",
-                "bytes": 1439473
+                "timestamp_sec": 1.4,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_01_1.40s.png",
+                "bytes": 1704645
               },
               {
-                "timestamp_sec": 4.44,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_02_4.44s.png",
-                "bytes": 720029
+                "timestamp_sec": 1.5,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_02_1.50s.png",
+                "bytes": 1654503
               },
               {
-                "timestamp_sec": 5.11,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_03_5.11s.png",
-                "bytes": 809517
+                "timestamp_sec": 3.3,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_03_3.30s.png",
+                "bytes": 1593500
               },
               {
-                "timestamp_sec": 5.83,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_04_5.83s.png",
-                "bytes": 841770
-              },
-              {
-                "timestamp_sec": 6.4,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_05_6.40s.png",
-                "bytes": 829667
+                "timestamp_sec": 5.06,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_01_9x16/short_01_frame_04_5.06s.png",
+                "bytes": 900750
               }
             ],
             "errors": [],
@@ -263,8 +260,8 @@
             "status": "pass",
             "mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_02.mp4",
             "probe": {
-              "duration_sec": 11.57,
-              "bytes": 2035111,
+              "duration_sec": 6.6,
+              "bytes": 1159448,
               "video": {
                 "codec_name": "h264",
                 "codec_type": "video",
@@ -281,41 +278,37 @@
               }
             },
             "audio_volume": {
-              "mean_volume_db": -16.4,
-              "max_volume_db": -0.7
+              "mean_volume_db": -14.3,
+              "max_volume_db": -0.4
             },
             "subtitle_check": {
               "checked": true,
               "wrap_style": "0",
-              "cue_count": 7,
+              "play_res": "1080x1920",
+              "cue_count": 4,
               "char_limit": 28,
               "violations": []
             },
             "keyframes": [
               {
-                "timestamp_sec": 0.86,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_01_0.86s.png",
-                "bytes": 920354
+                "timestamp_sec": 0.69,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_01_0.69s.png",
+                "bytes": 977719
               },
               {
-                "timestamp_sec": 2.54,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_02_2.54s.png",
-                "bytes": 972812
+                "timestamp_sec": 1.5,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_02_1.50s.png",
+                "bytes": 896705
               },
               {
-                "timestamp_sec": 4.28,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_03_4.28s.png",
-                "bytes": 947823
+                "timestamp_sec": 2.67,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_03_2.67s.png",
+                "bytes": 1042569
               },
               {
-                "timestamp_sec": 7.56,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_04_7.56s.png",
-                "bytes": 1313919
-              },
-              {
-                "timestamp_sec": 10.45,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_05_10.45s.png",
-                "bytes": 1203305
+                "timestamp_sec": 5.28,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_02_9x16/short_02_frame_04_5.28s.png",
+                "bytes": 1533061
               }
             ],
             "errors": [],
@@ -325,8 +318,8 @@
             "status": "pass",
             "mp4": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/b3_shorts/short_03.mp4",
             "probe": {
-              "duration_sec": 10.77,
-              "bytes": 1218316,
+              "duration_sec": 19.67,
+              "bytes": 1572270,
               "video": {
                 "codec_name": "h264",
                 "codec_type": "video",
@@ -343,41 +336,42 @@
               }
             },
             "audio_volume": {
-              "mean_volume_db": -17.0,
-              "max_volume_db": -0.9
+              "mean_volume_db": -14.3,
+              "max_volume_db": -2.1
             },
             "subtitle_check": {
               "checked": true,
               "wrap_style": "0",
-              "cue_count": 5,
+              "play_res": "1080x1920",
+              "cue_count": 7,
               "char_limit": 28,
               "violations": []
             },
             "keyframes": [
               {
-                "timestamp_sec": 1.5,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_01_1.50s.png",
-                "bytes": 785334
+                "timestamp_sec": 1.39,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_01_1.39s.png",
+                "bytes": 774380
               },
               {
-                "timestamp_sec": 1.52,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_02_1.52s.png",
-                "bytes": 802393
+                "timestamp_sec": 4.58,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_02_4.58s.png",
+                "bytes": 777668
               },
               {
-                "timestamp_sec": 4.6,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_03_4.60s.png",
-                "bytes": 822469
+                "timestamp_sec": 8.42,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_03_8.42s.png",
+                "bytes": 684047
               },
               {
-                "timestamp_sec": 7.78,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_04_7.78s.png",
-                "bytes": 859421
+                "timestamp_sec": 15.01,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_04_15.01s.png",
+                "bytes": 722822
               },
               {
-                "timestamp_sec": 10.06,
-                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_05_10.06s.png",
-                "bytes": 824687
+                "timestamp_sec": 18.22,
+                "file": "/opt/data/workspace/movie_life/infra/vps/out/ep_parasite_60s/review_frames/short_03_9x16/short_03_frame_05_18.22s.png",
+                "bytes": 696352
               }
             ],
             "errors": [],

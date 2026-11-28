@@ -1,35 +1,1144 @@
 {
   "stage": "b1b_phowhisper",
-  "tier": "small",
-  "model_id": "qbsmlabs/PhoWhisper-small",
+  "tier": "medium",
+  "model_id": "qbsmlabs/PhoWhisper-medium",
   "compute_type": "int8",
+  "beam_size": 1,
   "status": "ok",
-  "audio_duration_sec": 49.0,
-  "elapsed_sec": 255.81,
-  "rtf": 5.221,
-  "wer": 0.8994,
-  "peak_rss_mb": 2118.4,
-  "transcript": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasai cho thấy nó sâu như vực thẳm nằm thi den non bong yoon ho kể chuyện nhà kim chim chui vào nhà park bằng những lời nói dối khéo léo ki woo làm gia sư khi dung dả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bong không biến người nghèo thành anh hùng cũng không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cửa nhau thể nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nh cơn mưa lớn mưa ngập căn hầm nhà kim nhưng tiệc sinh nhật nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng can rồi làm lịch sử với bốn oscar gồm phim hay nhất parasai không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không bạn đứng về phía nhà nào bình luận bên dưới. thế thế. thế là một chiếc thẻo dài tổ từ thế mà các nhà sản lãng thoát tác đỏ ra nhiều chỗ thảo luật mà làm chủ tải quốc để chế chiếu chế tốt thì chủ thế thi tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế t tế t tế t tế t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t",
+  "audio_duration_sec": 61.91,
+  "elapsed_sec": 311.07,
+  "rtf": 5.025,
+  "wer": 0.1106,
+  "peak_rss_mb": 3897.6,
+  "word_count": 222,
+  "transcript": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasyte cho thấy nó sâu như vực thẳm năm hai nghìn không trăm mười chín bông jun hô kể chuyện nhà kim chui vào nhà park bằng những lời nói dối khéo léo ban ngày cả nhà gấp hộp bánh pizza kiếm sống qua ngày ban đêm họ ấp ủ kế hoạch đổi đời khi u làm gia sư khi dung giả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bông không biến người nghèo thành anh hùng cũng không buông xuống đường. không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cơn mưa lớn mưa ngập căn hầm nhạc kim nhưng tiệc sinh nhật của đa sông nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng canơ rồi làm lịch sử với bốn oscar gồm phim hay nhất parasyte không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không một bộ phim về khoảng cách giàu nghèo nhưng chạm tới bất kỳ ai từng mơ đổi đời bạn đứng về phía nam. bình luận bên dưới nhé.",
   "segments": [
     {
-      "start_sec": 0.0,
-      "end_sec": 29.98,
-      "text": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasai cho thấy nó sâu như vực thẳm nằm thi den non bong yoon ho kể chuyện nhà kim chim chui vào nhà park bằng những lời nói dối khéo léo ki woo làm gia sư khi dung dả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bong không biến người nghèo thành anh hùng cũng không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cửa nhau thể nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nhau nh"
+      "start": 0.0,
+      "end": 29.98,
+      "text": "một nhà sống dưới tầng hầm một nhà sống trên đồi cao khoảng cách giữa họ chỉ là một con dốc nhưng parasyte cho thấy nó sâu như vực thẳm năm hai nghìn không trăm mười chín bông jun hô kể chuyện nhà kim chui vào nhà park bằng những lời nói dối khéo léo ban ngày cả nhà gấp hộp bánh pizza kiếm sống qua ngày ban đêm họ ấp ủ kế hoạch đổi đời khi u làm gia sư khi dung giả làm giáo viên mỹ thuật rồi cả nhà thay nhau chiếm chỗ người khác bông không biến người nghèo thành anh hùng cũng không buông xuống đường."
     },
     {
-      "start_sec": 29.98,
-      "end_sec": 48.54,
-      "text": "cơn mưa lớn mưa ngập căn hầm nhà kim nhưng tiệc sinh nhật nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng can rồi làm lịch sử với bốn oscar gồm phim hay nhất parasai không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không bạn đứng về phía nhà nào bình luận bên dưới."
+      "start": 29.98,
+      "end": 59.96,
+      "text": "không biến người giàu thành kẻ ác ông chỉ đặt hai nhà đối diện nhau qua cầu thang mùi cơ thể và một cơn mưa lớn mưa ngập căn hầm nhạc kim nhưng tiệc sinh nhật của đa sông nhà park vẫn diễn ra dưới nắng đẹp phim thắng cành cọ vàng canơ rồi làm lịch sử với bốn oscar gồm phim hay nhất parasyte không cho đáp án nó chỉ hỏi nếu đổi chỗ cho nhau liệu ta có khác họ không một bộ phim về khoảng cách giàu nghèo nhưng chạm tới bất kỳ ai từng mơ đổi đời bạn đứng về phía nam."
     },
     {
-      "start_sec": 48.54,
-      "end_sec": 48.74,
-      "text": "thế thế."
+      "start": 60.64,
+      "end": 61.88,
+      "text": "bình luận bên dưới nhé."
+    }
+  ],
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.4,
+      "word": "một"
     },
     {
-      "start_sec": 48.74,
-      "end_sec": 48.98,
-      "text": "thế là một chiếc thẻo dài tổ từ thế mà các nhà sản lãng thoát tác đỏ ra nhiều chỗ thảo luật mà làm chủ tải quốc để chế chiếu chế tốt thì chủ thế thi tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế tế t tế t tế t tế t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t"
+      "start": 0.4,
+      "end": 0.6,
+      "word": "nhà"
+    },
+    {
+      "start": 0.6,
+      "end": 0.84,
+      "word": "sống"
+    },
+    {
+      "start": 0.84,
+      "end": 1.04,
+      "word": "dưới"
+    },
+    {
+      "start": 1.04,
+      "end": 1.28,
+      "word": "tầng"
+    },
+    {
+      "start": 1.28,
+      "end": 1.7,
+      "word": "hầm"
+    },
+    {
+      "start": 1.7,
+      "end": 2.0,
+      "word": "một"
+    },
+    {
+      "start": 2.0,
+      "end": 2.18,
+      "word": "nhà"
+    },
+    {
+      "start": 2.18,
+      "end": 2.4,
+      "word": "sống"
+    },
+    {
+      "start": 2.4,
+      "end": 2.6,
+      "word": "trên"
+    },
+    {
+      "start": 2.6,
+      "end": 2.8,
+      "word": "đồi"
+    },
+    {
+      "start": 2.8,
+      "end": 3.8,
+      "word": "cao"
+    },
+    {
+      "start": 3.8,
+      "end": 4.22,
+      "word": "khoảng"
+    },
+    {
+      "start": 4.22,
+      "end": 4.32,
+      "word": "cách"
+    },
+    {
+      "start": 4.32,
+      "end": 4.54,
+      "word": "giữa"
+    },
+    {
+      "start": 4.54,
+      "end": 4.8,
+      "word": "họ"
+    },
+    {
+      "start": 4.8,
+      "end": 4.98,
+      "word": "chỉ"
+    },
+    {
+      "start": 4.98,
+      "end": 5.16,
+      "word": "là"
+    },
+    {
+      "start": 5.16,
+      "end": 5.34,
+      "word": "một"
+    },
+    {
+      "start": 5.34,
+      "end": 5.52,
+      "word": "con"
+    },
+    {
+      "start": 5.52,
+      "end": 5.9,
+      "word": "dốc"
+    },
+    {
+      "start": 5.9,
+      "end": 6.32,
+      "word": "nhưng"
+    },
+    {
+      "start": 6.32,
+      "end": 7.0,
+      "word": "parasyte"
+    },
+    {
+      "start": 7.0,
+      "end": 7.32,
+      "word": "cho"
+    },
+    {
+      "start": 7.32,
+      "end": 7.68,
+      "word": "thấy"
+    },
+    {
+      "start": 7.68,
+      "end": 7.96,
+      "word": "nó"
+    },
+    {
+      "start": 7.96,
+      "end": 8.22,
+      "word": "sâu"
+    },
+    {
+      "start": 8.22,
+      "end": 8.4,
+      "word": "như"
+    },
+    {
+      "start": 8.4,
+      "end": 8.6,
+      "word": "vực"
+    },
+    {
+      "start": 8.6,
+      "end": 9.58,
+      "word": "thẳm"
+    },
+    {
+      "start": 9.58,
+      "end": 9.92,
+      "word": "năm"
+    },
+    {
+      "start": 9.92,
+      "end": 10.04,
+      "word": "hai"
+    },
+    {
+      "start": 10.04,
+      "end": 10.22,
+      "word": "nghìn"
+    },
+    {
+      "start": 10.22,
+      "end": 10.48,
+      "word": "không"
+    },
+    {
+      "start": 10.48,
+      "end": 10.5,
+      "word": "trăm"
+    },
+    {
+      "start": 10.5,
+      "end": 10.76,
+      "word": "mười"
+    },
+    {
+      "start": 10.76,
+      "end": 11.24,
+      "word": "chín"
+    },
+    {
+      "start": 11.24,
+      "end": 11.48,
+      "word": "bông"
+    },
+    {
+      "start": 11.48,
+      "end": 11.74,
+      "word": "jun"
+    },
+    {
+      "start": 11.74,
+      "end": 11.92,
+      "word": "hô"
+    },
+    {
+      "start": 11.92,
+      "end": 12.1,
+      "word": "kể"
+    },
+    {
+      "start": 12.1,
+      "end": 12.28,
+      "word": "chuyện"
+    },
+    {
+      "start": 12.28,
+      "end": 12.46,
+      "word": "nhà"
+    },
+    {
+      "start": 12.46,
+      "end": 12.7,
+      "word": "kim"
+    },
+    {
+      "start": 12.7,
+      "end": 12.9,
+      "word": "chui"
+    },
+    {
+      "start": 12.9,
+      "end": 13.06,
+      "word": "vào"
+    },
+    {
+      "start": 13.06,
+      "end": 13.32,
+      "word": "nhà"
+    },
+    {
+      "start": 13.32,
+      "end": 13.56,
+      "word": "park"
+    },
+    {
+      "start": 13.56,
+      "end": 13.98,
+      "word": "bằng"
+    },
+    {
+      "start": 13.98,
+      "end": 14.22,
+      "word": "những"
+    },
+    {
+      "start": 14.22,
+      "end": 14.42,
+      "word": "lời"
+    },
+    {
+      "start": 14.42,
+      "end": 14.58,
+      "word": "nói"
+    },
+    {
+      "start": 14.58,
+      "end": 14.76,
+      "word": "dối"
+    },
+    {
+      "start": 14.76,
+      "end": 15.04,
+      "word": "khéo"
+    },
+    {
+      "start": 15.04,
+      "end": 15.62,
+      "word": "léo"
+    },
+    {
+      "start": 15.62,
+      "end": 16.06,
+      "word": "ban"
+    },
+    {
+      "start": 16.06,
+      "end": 16.58,
+      "word": "ngày"
+    },
+    {
+      "start": 16.58,
+      "end": 16.86,
+      "word": "cả"
+    },
+    {
+      "start": 16.86,
+      "end": 17.04,
+      "word": "nhà"
+    },
+    {
+      "start": 17.04,
+      "end": 17.22,
+      "word": "gấp"
+    },
+    {
+      "start": 17.22,
+      "end": 17.42,
+      "word": "hộp"
+    },
+    {
+      "start": 17.42,
+      "end": 17.7,
+      "word": "bánh"
+    },
+    {
+      "start": 17.7,
+      "end": 17.98,
+      "word": "pizza"
+    },
+    {
+      "start": 17.98,
+      "end": 18.32,
+      "word": "kiếm"
+    },
+    {
+      "start": 18.32,
+      "end": 18.54,
+      "word": "sống"
+    },
+    {
+      "start": 18.54,
+      "end": 18.74,
+      "word": "qua"
+    },
+    {
+      "start": 18.74,
+      "end": 19.22,
+      "word": "ngày"
+    },
+    {
+      "start": 19.22,
+      "end": 19.56,
+      "word": "ban"
+    },
+    {
+      "start": 19.56,
+      "end": 19.7,
+      "word": "đêm"
+    },
+    {
+      "start": 19.7,
+      "end": 19.88,
+      "word": "họ"
+    },
+    {
+      "start": 19.88,
+      "end": 20.12,
+      "word": "ấp"
+    },
+    {
+      "start": 20.12,
+      "end": 20.3,
+      "word": "ủ"
+    },
+    {
+      "start": 20.3,
+      "end": 20.54,
+      "word": "kế"
+    },
+    {
+      "start": 20.54,
+      "end": 20.66,
+      "word": "hoạch"
+    },
+    {
+      "start": 20.66,
+      "end": 20.92,
+      "word": "đổi"
+    },
+    {
+      "start": 20.92,
+      "end": 21.72,
+      "word": "đời"
+    },
+    {
+      "start": 21.72,
+      "end": 22.02,
+      "word": "khi"
+    },
+    {
+      "start": 22.02,
+      "end": 22.12,
+      "word": "u"
+    },
+    {
+      "start": 22.12,
+      "end": 22.3,
+      "word": "làm"
+    },
+    {
+      "start": 22.3,
+      "end": 22.54,
+      "word": "gia"
+    },
+    {
+      "start": 22.54,
+      "end": 23.12,
+      "word": "sư"
+    },
+    {
+      "start": 23.12,
+      "end": 23.44,
+      "word": "khi"
+    },
+    {
+      "start": 23.44,
+      "end": 23.68,
+      "word": "dung"
+    },
+    {
+      "start": 23.68,
+      "end": 23.88,
+      "word": "giả"
+    },
+    {
+      "start": 23.88,
+      "end": 24.06,
+      "word": "làm"
+    },
+    {
+      "start": 24.06,
+      "end": 24.28,
+      "word": "giáo"
+    },
+    {
+      "start": 24.28,
+      "end": 24.42,
+      "word": "viên"
+    },
+    {
+      "start": 24.42,
+      "end": 24.62,
+      "word": "mỹ"
+    },
+    {
+      "start": 24.62,
+      "end": 25.22,
+      "word": "thuật"
+    },
+    {
+      "start": 25.22,
+      "end": 25.5,
+      "word": "rồi"
+    },
+    {
+      "start": 25.5,
+      "end": 25.7,
+      "word": "cả"
+    },
+    {
+      "start": 25.7,
+      "end": 25.86,
+      "word": "nhà"
+    },
+    {
+      "start": 25.86,
+      "end": 26.04,
+      "word": "thay"
+    },
+    {
+      "start": 26.04,
+      "end": 26.26,
+      "word": "nhau"
+    },
+    {
+      "start": 26.26,
+      "end": 26.54,
+      "word": "chiếm"
+    },
+    {
+      "start": 26.54,
+      "end": 26.64,
+      "word": "chỗ"
+    },
+    {
+      "start": 26.64,
+      "end": 26.82,
+      "word": "người"
+    },
+    {
+      "start": 26.82,
+      "end": 27.62,
+      "word": "khác"
+    },
+    {
+      "start": 27.62,
+      "end": 27.98,
+      "word": "bông"
+    },
+    {
+      "start": 27.98,
+      "end": 28.2,
+      "word": "không"
+    },
+    {
+      "start": 28.2,
+      "end": 28.34,
+      "word": "biến"
+    },
+    {
+      "start": 28.34,
+      "end": 28.54,
+      "word": "người"
+    },
+    {
+      "start": 28.54,
+      "end": 28.76,
+      "word": "nghèo"
+    },
+    {
+      "start": 28.76,
+      "end": 28.94,
+      "word": "thành"
+    },
+    {
+      "start": 28.94,
+      "end": 29.14,
+      "word": "anh"
+    },
+    {
+      "start": 29.14,
+      "end": 29.62,
+      "word": "hùng"
+    },
+    {
+      "start": 29.62,
+      "end": 29.9,
+      "word": "cũng"
+    },
+    {
+      "start": 29.9,
+      "end": 29.98,
+      "word": "không"
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "buông"
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "xuống"
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "đường."
+    },
+    {
+      "start": 29.98,
+      "end": 30.06,
+      "word": "không"
+    },
+    {
+      "start": 30.06,
+      "end": 30.26,
+      "word": "biến"
+    },
+    {
+      "start": 30.26,
+      "end": 30.48,
+      "word": "người"
+    },
+    {
+      "start": 30.48,
+      "end": 30.66,
+      "word": "giàu"
+    },
+    {
+      "start": 30.66,
+      "end": 30.9,
+      "word": "thành"
+    },
+    {
+      "start": 30.9,
+      "end": 31.12,
+      "word": "kẻ"
+    },
+    {
+      "start": 31.12,
+      "end": 31.64,
+      "word": "ác"
+    },
+    {
+      "start": 31.64,
+      "end": 31.98,
+      "word": "ông"
+    },
+    {
+      "start": 31.98,
+      "end": 32.18,
+      "word": "chỉ"
+    },
+    {
+      "start": 32.18,
+      "end": 32.34,
+      "word": "đặt"
+    },
+    {
+      "start": 32.34,
+      "end": 32.6,
+      "word": "hai"
+    },
+    {
+      "start": 32.6,
+      "end": 32.86,
+      "word": "nhà"
+    },
+    {
+      "start": 32.86,
+      "end": 33.1,
+      "word": "đối"
+    },
+    {
+      "start": 33.1,
+      "end": 33.22,
+      "word": "diện"
+    },
+    {
+      "start": 33.22,
+      "end": 33.48,
+      "word": "nhau"
+    },
+    {
+      "start": 33.48,
+      "end": 33.68,
+      "word": "qua"
+    },
+    {
+      "start": 33.68,
+      "end": 33.94,
+      "word": "cầu"
+    },
+    {
+      "start": 33.94,
+      "end": 34.42,
+      "word": "thang"
+    },
+    {
+      "start": 34.42,
+      "end": 34.74,
+      "word": "mùi"
+    },
+    {
+      "start": 34.74,
+      "end": 35.0,
+      "word": "cơ"
+    },
+    {
+      "start": 35.0,
+      "end": 35.34,
+      "word": "thể"
+    },
+    {
+      "start": 35.34,
+      "end": 35.66,
+      "word": "và"
+    },
+    {
+      "start": 35.66,
+      "end": 35.86,
+      "word": "một"
+    },
+    {
+      "start": 35.86,
+      "end": 36.06,
+      "word": "cơn"
+    },
+    {
+      "start": 36.06,
+      "end": 36.22,
+      "word": "mưa"
+    },
+    {
+      "start": 36.22,
+      "end": 37.04,
+      "word": "lớn"
+    },
+    {
+      "start": 37.04,
+      "end": 37.32,
+      "word": "mưa"
+    },
+    {
+      "start": 37.32,
+      "end": 37.52,
+      "word": "ngập"
+    },
+    {
+      "start": 37.52,
+      "end": 37.78,
+      "word": "căn"
+    },
+    {
+      "start": 37.78,
+      "end": 37.9,
+      "word": "hầm"
+    },
+    {
+      "start": 37.9,
+      "end": 38.18,
+      "word": "nhạc"
+    },
+    {
+      "start": 38.18,
+      "end": 38.54,
+      "word": "kim"
+    },
+    {
+      "start": 38.54,
+      "end": 38.88,
+      "word": "nhưng"
+    },
+    {
+      "start": 38.88,
+      "end": 39.04,
+      "word": "tiệc"
+    },
+    {
+      "start": 39.04,
+      "end": 39.34,
+      "word": "sinh"
+    },
+    {
+      "start": 39.34,
+      "end": 39.44,
+      "word": "nhật"
+    },
+    {
+      "start": 39.44,
+      "end": 39.62,
+      "word": "của"
+    },
+    {
+      "start": 39.62,
+      "end": 39.82,
+      "word": "đa"
+    },
+    {
+      "start": 39.82,
+      "end": 39.94,
+      "word": "sông"
+    },
+    {
+      "start": 39.94,
+      "end": 40.18,
+      "word": "nhà"
+    },
+    {
+      "start": 40.18,
+      "end": 40.46,
+      "word": "park"
+    },
+    {
+      "start": 40.46,
+      "end": 40.76,
+      "word": "vẫn"
+    },
+    {
+      "start": 40.76,
+      "end": 41.04,
+      "word": "diễn"
+    },
+    {
+      "start": 41.04,
+      "end": 41.16,
+      "word": "ra"
+    },
+    {
+      "start": 41.16,
+      "end": 41.34,
+      "word": "dưới"
+    },
+    {
+      "start": 41.34,
+      "end": 41.52,
+      "word": "nắng"
+    },
+    {
+      "start": 41.52,
+      "end": 42.26,
+      "word": "đẹp"
+    },
+    {
+      "start": 42.26,
+      "end": 42.52,
+      "word": "phim"
+    },
+    {
+      "start": 42.52,
+      "end": 42.9,
+      "word": "thắng"
+    },
+    {
+      "start": 42.9,
+      "end": 43.18,
+      "word": "cành"
+    },
+    {
+      "start": 43.18,
+      "end": 43.32,
+      "word": "cọ"
+    },
+    {
+      "start": 43.32,
+      "end": 43.66,
+      "word": "vàng"
+    },
+    {
+      "start": 43.66,
+      "end": 44.16,
+      "word": "canơ"
+    },
+    {
+      "start": 44.16,
+      "end": 44.52,
+      "word": "rồi"
+    },
+    {
+      "start": 44.52,
+      "end": 44.64,
+      "word": "làm"
+    },
+    {
+      "start": 44.64,
+      "end": 44.86,
+      "word": "lịch"
+    },
+    {
+      "start": 44.86,
+      "end": 45.04,
+      "word": "sử"
+    },
+    {
+      "start": 45.04,
+      "end": 45.2,
+      "word": "với"
+    },
+    {
+      "start": 45.2,
+      "end": 45.4,
+      "word": "bốn"
+    },
+    {
+      "start": 45.4,
+      "end": 46.14,
+      "word": "oscar"
+    },
+    {
+      "start": 46.14,
+      "end": 46.5,
+      "word": "gồm"
+    },
+    {
+      "start": 46.5,
+      "end": 46.86,
+      "word": "phim"
+    },
+    {
+      "start": 46.86,
+      "end": 47.06,
+      "word": "hay"
+    },
+    {
+      "start": 47.06,
+      "end": 47.52,
+      "word": "nhất"
+    },
+    {
+      "start": 47.52,
+      "end": 48.42,
+      "word": "parasyte"
+    },
+    {
+      "start": 48.42,
+      "end": 48.64,
+      "word": "không"
+    },
+    {
+      "start": 48.64,
+      "end": 48.8,
+      "word": "cho"
+    },
+    {
+      "start": 48.8,
+      "end": 49.1,
+      "word": "đáp"
+    },
+    {
+      "start": 49.1,
+      "end": 49.66,
+      "word": "án"
+    },
+    {
+      "start": 49.66,
+      "end": 49.98,
+      "word": "nó"
+    },
+    {
+      "start": 49.98,
+      "end": 50.28,
+      "word": "chỉ"
+    },
+    {
+      "start": 50.28,
+      "end": 51.02,
+      "word": "hỏi"
+    },
+    {
+      "start": 51.02,
+      "end": 51.4,
+      "word": "nếu"
+    },
+    {
+      "start": 51.4,
+      "end": 51.6,
+      "word": "đổi"
+    },
+    {
+      "start": 51.6,
+      "end": 51.74,
+      "word": "chỗ"
+    },
+    {
+      "start": 51.74,
+      "end": 51.94,
+      "word": "cho"
+    },
+    {
+      "start": 51.94,
+      "end": 52.4,
+      "word": "nhau"
+    },
+    {
+      "start": 52.4,
+      "end": 52.72,
+      "word": "liệu"
+    },
+    {
+      "start": 52.72,
+      "end": 52.88,
+      "word": "ta"
+    },
+    {
+      "start": 52.88,
+      "end": 53.02,
+      "word": "có"
+    },
+    {
+      "start": 53.02,
+      "end": 53.18,
+      "word": "khác"
+    },
+    {
+      "start": 53.18,
+      "end": 53.36,
+      "word": "họ"
+    },
+    {
+      "start": 53.36,
+      "end": 54.12,
+      "word": "không"
+    },
+    {
+      "start": 54.12,
+      "end": 54.52,
+      "word": "một"
+    },
+    {
+      "start": 54.52,
+      "end": 54.72,
+      "word": "bộ"
+    },
+    {
+      "start": 54.72,
+      "end": 54.88,
+      "word": "phim"
+    },
+    {
+      "start": 54.88,
+      "end": 55.06,
+      "word": "về"
+    },
+    {
+      "start": 55.06,
+      "end": 55.32,
+      "word": "khoảng"
+    },
+    {
+      "start": 55.32,
+      "end": 55.46,
+      "word": "cách"
+    },
+    {
+      "start": 55.46,
+      "end": 55.72,
+      "word": "giàu"
+    },
+    {
+      "start": 55.72,
+      "end": 56.26,
+      "word": "nghèo"
+    },
+    {
+      "start": 56.26,
+      "end": 56.6,
+      "word": "nhưng"
+    },
+    {
+      "start": 56.6,
+      "end": 56.84,
+      "word": "chạm"
+    },
+    {
+      "start": 56.84,
+      "end": 57.04,
+      "word": "tới"
+    },
+    {
+      "start": 57.04,
+      "end": 57.32,
+      "word": "bất"
+    },
+    {
+      "start": 57.32,
+      "end": 57.48,
+      "word": "kỳ"
+    },
+    {
+      "start": 57.48,
+      "end": 57.7,
+      "word": "ai"
+    },
+    {
+      "start": 57.7,
+      "end": 57.92,
+      "word": "từng"
+    },
+    {
+      "start": 57.92,
+      "end": 58.14,
+      "word": "mơ"
+    },
+    {
+      "start": 58.14,
+      "end": 58.32,
+      "word": "đổi"
+    },
+    {
+      "start": 58.32,
+      "end": 59.08,
+      "word": "đời"
+    },
+    {
+      "start": 59.08,
+      "end": 59.48,
+      "word": "bạn"
+    },
+    {
+      "start": 59.48,
+      "end": 59.7,
+      "word": "đứng"
+    },
+    {
+      "start": 59.7,
+      "end": 59.86,
+      "word": "về"
+    },
+    {
+      "start": 59.86,
+      "end": 59.96,
+      "word": "phía"
+    },
+    {
+      "start": 59.96,
+      "end": 59.96,
+      "word": "nam."
+    },
+    {
+      "start": 60.64,
+      "end": 61.08,
+      "word": "bình"
+    },
+    {
+      "start": 61.08,
+      "end": 61.26,
+      "word": "luận"
+    },
+    {
+      "start": 61.26,
+      "end": 61.5,
+      "word": "bên"
+    },
+    {
+      "start": 61.5,
+      "end": 61.66,
+      "word": "dưới"
+    },
+    {
+      "start": 61.66,
+      "end": 61.88,
+      "word": "nhé."
     }
   ]
 }

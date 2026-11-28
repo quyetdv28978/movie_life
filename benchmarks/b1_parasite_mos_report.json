@@ -1,0 +1,11 @@
+{
+  "stage": "b1_mos_dnsmos",
+  "metric": "DNSMOS_P835 (fallback per QA #488)",
+  "wav_path": "voices/korva-tts/parasite_60s_khanh_vy.wav",
+  "scores": {
+    "ovrl_mos": 3.3757,
+    "sig_mos": 3.5886,
+    "bak_mos": 4.1938,
+    "p808_mos": 3.6131
+  }
+}

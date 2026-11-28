@@ -6,7 +6,13 @@ Chạy đủ checklist này trước khi chuyển video từ `Unlisted` sang `Pu
 - [ ] Hình ảnh mặc định là stickman / minh họa gốc / stock có bản quyền sạch (CC0 / thương mại).
 - [ ] Nếu có clip phim: mỗi đoạn ngắn <= 3.5 giây, không giữ audio gốc kéo dài, luôn đi kèm bình luận phân tích (transformative).
 - [ ] Giọng đọc TTS dùng model có license thương mại sạch (KorvaTTS Apache-2.0 / VieNeu v3 Turbo Apache-2.0 — **KHÔNG** dùng Edge-TTS cho video bật kiếm tiền).
-- [ ] Nhạc nền & SFX từ YouTube Audio Library / CC0, lưu nguồn vào `artifacts/<ep>/credits.txt`.
+- [ ] Nhạc nền & SFX từ nguồn có license thương mại rõ ràng (YouTube Audio Library / CC0), lưu nguồn vào `artifacts/<ep>/credits.txt` (**KHÔNG** dùng `myinstants.com` vì ToS chỉ cho `personal, noncommercial use`, cấm phân phối/khai thác thương mại).
+- [ ] **Nếu có dùng MiniMax H3 (đã kiểm chứng `LICENSE` ngày 02/08/2026):**
+  - **Applicable Territory (Vùng áp dụng):** Toàn cầu **trừ Mỹ, EU, Anh (UK), và Hàn Quốc**.
+  - **Điều V.4 + A.1:** Cấm dùng hoặc hiển thị cả **Works** lẫn **Output** ngoài Applicable Territory — **KHÔNG** dùng H3 cho video/kênh phát hành công khai nhắm tới Mỹ/EU/Anh/Hàn Quốc hoặc phân phối toàn cầu không giới hạn vùng.
+  - **Điều A.12:** Bắt buộc ghi chú AI (AI disclosure) khi phát hành công khai.
+  - **Điều IV.1:** Doanh thu > 20 triệu USD/năm cần xin phép bằng văn bản.
+  - **Điều IV.2:** Hiển thị `'MiniMax H3'` trên sản phẩm thương mại.
 
 ## 2. Độ Chính Xác Nội Dung (Fact-Check)
 - [ ] Đã chạy `factcheck_plot` đối chiếu Wikipedia + Wikidata (+ TMDB nếu có).

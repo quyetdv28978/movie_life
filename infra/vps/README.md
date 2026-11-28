@@ -29,6 +29,7 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 ./run-job.sh b1b_stt py312-job bash -lc "pip install -q faster-whisper jiwer psutil && python /repo/benchmarks/b1b_phowhisper_stt.py --audio /repo/voices/edge-tts/sample_60s_hoaimy.mp3"
 
 # B4 CPU Visuals: still-motion (pure CPU + ffmpeg, no Docker required) & FastSD CPU (OpenVINO in Docker)
+# NOTE (3-party decision): Do NOT install or retry HyperFrames on this non-GPU VPS (14.8x-39.5x real-time, WebGL software fallback, 3.22 GB image). Keep render.py + still-motion B4.
 uv run --python 3.12 --with still-motion python ../../benchmarks/b4_still_motion.py
 ./run-job.sh b4_fastsd fastsdcpu bash -lc "apt-get update -qq && apt-get install -y -qq git && git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsd && cd /tmp/fastsd && pip install -q -r requirements.txt && python src/app.py --api"
 

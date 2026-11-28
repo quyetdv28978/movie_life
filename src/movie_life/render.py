@@ -17,6 +17,19 @@ from movie_life.text_norm import VI_COMPOUND_WORDS, normalize_vi_numbers
 
 DEFAULT_FONT = "DejaVu Sans"
 _MIN_CUE_CHARS = 10
+# EBU R128 delivery targets (YouTube): -14 LUFS, true peak <= -1.0 dBTP.
+# Trial #625 measured a B2 file at -0.7 dBTP after loudnorm TP=-1.5: the AAC
+# encoder adds its own overshoot on top of loudnorm's ceiling, so the ceiling
+# alone cannot guarantee the delivery target. Fix (#627): start the ceiling
+# at -2.0 dBTP (headroom for the observed ~+0.8 dB overshoot) AND measure the
+# encoded file, re-rendering with a lowered ceiling until the measured true
+# peak is within target (+0.1 dB tolerance) — see _run_with_tp_guard.
+TARGET_INTEGRATED_LUFS = -14.0
+TARGET_TRUE_PEAK_DBTP = -1.0
+TARGET_LRA = 11.0
+INITIAL_TP_CEILING_DBTP = -2.0
+TP_TOLERANCE_DB = 0.1
+MAX_TP_ROUNDS = 3
 _COMPOUND_SET: frozenset[str] = frozenset(unicodedata.normalize("NFC", w).lower() for w in VI_COMPOUND_WORDS)
 _MAX_COMPOUND_WORDS: int = max((len(w.split()) for w in _COMPOUND_SET), default=1)
 _CLAUSE_STARTERS: frozenset[str] = frozenset(
@@ -853,16 +866,12 @@ def self_review_render(
     return report
 
 
-def _loudnorm_args(
+def _probe_loudnorm_stats(
     media_path: Path,
     start_sec: float | None = None,
     duration: float | None = None,
-) -> list[str]:
-    """Apply 2-pass EBU R128 loudnorm (-14 LUFS, -1.5 dBTP) when input has non-silent audio."""
-    vol = _probe_audio_volume(media_path)
-    max_db = vol.get("max_volume_db")
-    if max_db is None or max_db <= -80.0:
-        return []
+) -> dict[str, float] | None:
+    """First loudnorm pass: measure input I/TP/LRA/threshold/offset (or None if unusable)."""
     probe_cmd = ["ffmpeg", "-hide_banner"]
     if start_sec is not None:
         probe_cmd += ["-ss", str(start_sec)]
@@ -872,31 +881,132 @@ def _loudnorm_args(
         "-i",
         str(media_path),
         "-af",
-        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+        f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={INITIAL_TP_CEILING_DBTP:g}:LRA={TARGET_LRA:g}:print_format=json",
         "-f",
         "null",
         "-",
     ]
     res = subprocess.run(probe_cmd, capture_output=True, text=True)
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", res.stderr, flags=re.DOTALL)
-    if m:
-        try:
-            stats = json.loads(m.group(0))
-            in_i = float(stats["input_i"])
-            in_tp = float(stats["input_tp"])
-            in_lra = float(stats["input_lra"])
-            in_th = float(stats["input_thresh"])
-            offset = float(stats.get("target_offset", 0.0))
-            if in_i > -70.0:
-                af = (
-                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={in_i}:measured_TP={in_tp}"
-                    f":measured_LRA={in_lra}:measured_thresh={in_th}:offset={offset}:linear=true,"
-                    "aresample=44100"
-                )
-                return ["-af", af]
-        except (ValueError, KeyError, json.JSONDecodeError):
-            pass
-    return ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100"]
+    if not m:
+        return None
+    try:
+        stats = json.loads(m.group(0))
+        out = {
+            "input_i": float(stats["input_i"]),
+            "input_tp": float(stats["input_tp"]),
+            "input_lra": float(stats["input_lra"]),
+            "input_thresh": float(stats["input_thresh"]),
+            "target_offset": float(stats.get("target_offset", 0.0)),
+        }
+    except (ValueError, KeyError, json.JSONDecodeError):
+        return None
+    if out["input_i"] <= -70.0:
+        return None
+    return out
+
+
+def _loudnorm_filter(stats: dict[str, float] | None, tp_ceiling: float) -> str:
+    """Second-pass loudnorm filter at the given true-peak ceiling (linear, measured)."""
+    if stats is None:
+        return (
+            f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={tp_ceiling:g}:LRA={TARGET_LRA:g},"
+            "aresample=44100"
+        )
+    return (
+        f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={tp_ceiling:g}:LRA={TARGET_LRA:g}"
+        f":measured_I={stats['input_i']}:measured_TP={stats['input_tp']}"
+        f":measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}"
+        f":offset={stats['target_offset']}:linear=true,"
+        "aresample=44100"
+    )
+
+
+def _loudnorm_args(
+    media_path: Path,
+    start_sec: float | None = None,
+    duration: float | None = None,
+    tp_ceiling: float = INITIAL_TP_CEILING_DBTP,
+) -> list[str]:
+    """Apply 2-pass EBU R128 loudnorm (-14 LUFS, TP ceiling, LRA 11) when input has non-silent audio."""
+    vol = _probe_audio_volume(media_path)
+    max_db = vol.get("max_volume_db")
+    if max_db is None or max_db <= -80.0:
+        return []
+    return ["-af", _loudnorm_filter(_probe_loudnorm_stats(media_path, start_sec, duration), tp_ceiling)]
+
+
+def _measure_loudness(media_path: Path) -> dict[str, float]:
+    """Measure a rendered file's integrated loudness / true peak / LRA ({} when unmeasurable).
+
+    Same loudnorm measure pass check.py uses, so the numbers here and in the
+    delivery check agree.
+    """
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-nostdin", "-i", str(media_path), "-vn",
+            "-af",
+            f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={TARGET_TRUE_PEAK_DBTP:g}:LRA={TARGET_LRA:g}:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", proc.stderr, flags=re.DOTALL)
+    if not m:
+        return {}
+    try:
+        d = json.loads(m.group(0))
+        return {"lufs": float(d["input_i"]), "tp": float(d["input_tp"]), "lra": float(d["input_lra"])}
+    except (ValueError, KeyError, json.JSONDecodeError):
+        return {}
+
+
+def _run_with_tp_guard(
+    build_cmd: Any,
+    out_mp4: Path,
+    loudnorm_applied: bool = True,
+) -> dict[str, Any]:
+    """Run a render command, then verify the encoded file's true peak.
+
+    loudnorm's ceiling holds on the float samples it outputs, but the lossy
+    AAC encoder adds its own overshoot (trial #625: TP=-1.5 in, -0.7 dBTP out),
+    so a fixed ceiling alone cannot guarantee the -1.0 dBTP delivery target.
+    When the measured true peak exceeds the target (+0.1 dB tolerance),
+    re-render with the ceiling lowered by the measured excess + 0.2 dB margin
+    — the retry loop loudness.py (ffmpeg-skill v4.26.1) uses — up to
+    MAX_TP_ROUNDS extra rounds. Returns loudness fields merged into the
+    caller's result dict; ``true_peak_status`` is "fail" when the target is
+    still missed after all rounds (the check.py wrapper gate then FAILs it).
+    """
+    ceiling = INITIAL_TP_CEILING_DBTP
+    rounds = 0
+    measured: dict[str, float] = {}
+    while True:
+        subprocess.run(build_cmd(ceiling), check=True, capture_output=True, text=True)
+        if not loudnorm_applied:
+            break
+        measured = _measure_loudness(out_mp4)
+        tp = measured.get("tp")
+        # Aim for the strict -1.0 dBTP target; the +0.1 dB tolerance is only
+        # the final acceptance (matching check.py), not the retry threshold.
+        if tp is None or tp <= TARGET_TRUE_PEAK_DBTP:
+            break
+        if rounds >= MAX_TP_ROUNDS:
+            break
+        ceiling = round(ceiling - (tp - TARGET_TRUE_PEAK_DBTP) - 0.2, 2)
+        rounds += 1
+    status = "pass"
+    if loudnorm_applied:
+        tp = measured.get("tp")
+        if tp is None or tp > TARGET_TRUE_PEAK_DBTP + TP_TOLERANCE_DB:
+            status = "fail"
+    return {
+        "loudness_lufs": measured.get("lufs"),
+        "true_peak_dbtp": measured.get("tp"),
+        "tp_rounds": rounds,
+        "true_peak_status": status,
+    }
 
 
 def render_b2_episode(
@@ -917,41 +1027,52 @@ def render_b2_episode(
     if ass_path is not None:
         vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_path)}'")
 
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-stream_loop",
-        "-1",
-        "-i",
-        str(video_in),
-        "-i",
-        str(audio_in),
-        "-map",
-        "0:v:0",
-        "-map",
-        "1:a:0",
-        "-vf",
-        ",".join(vf_parts),
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "23",
-        "-pix_fmt",
-        "yuv420p",
-        *_loudnorm_args(audio_in),
-        "-c:a",
-        "aac",
-        "-b:a",
-        "128k",
-        "-shortest",
-        "-movflags",
-        "+faststart",
-        str(out_mp4),
-    ]
+    vol = _probe_audio_volume(audio_in)
+    max_db = vol.get("max_volume_db")
+    has_audio = max_db is not None and max_db > -80.0
+    stats = _probe_loudnorm_stats(audio_in) if has_audio else None
+
+    def build_cmd(tp_ceiling: float) -> list[str]:
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-stream_loop",
+            "-1",
+            "-i",
+            str(video_in),
+            "-i",
+            str(audio_in),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-vf",
+            ",".join(vf_parts),
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "23",
+            "-pix_fmt",
+            "yuv420p",
+        ]
+        if has_audio:
+            cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+        cmd += [
+            "-c:a",
+            "aac",
+            "-b:a",
+            "128k",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ]
+        return cmd
+
     t0 = time.monotonic()
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    loud = _run_with_tp_guard(build_cmd, out_mp4, loudnorm_applied=has_audio)
     elapsed = round(time.monotonic() - t0, 2)
     return {
         "stage": "b2_render",
@@ -960,6 +1081,7 @@ def render_b2_episode(
         "duration_sec": probe_media_duration(out_mp4),
         "resolution": f"{target_w}x{target_h}",
         "elapsed_sec": elapsed,
+        **loud,
     }
 
 
@@ -1020,36 +1142,48 @@ def render_b3_shorts(
             vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_file)}'")
 
         out_mp4 = out_dir / f"short_{idx:02d}.mp4"
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-ss",
-            str(start_sec),
-            "-t",
-            str(duration),
-            "-i",
-            str(source_mp4),
-            "-vf",
-            ",".join(vf_parts),
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "23",
-            "-pix_fmt",
-            "yuv420p",
-            *_loudnorm_args(source_mp4, start_sec=start_sec, duration=duration),
-            "-c:a",
-            "aac",
-            "-b:a",
-            "128k",
-            "-movflags",
-            "+faststart",
-            str(out_mp4),
-        ]
+
+        vol = _probe_audio_volume(source_mp4)
+        max_db = vol.get("max_volume_db")
+        has_audio = max_db is not None and max_db > -80.0
+        stats = _probe_loudnorm_stats(source_mp4, start_sec=start_sec, duration=duration) if has_audio else None
+
+        def build_cmd(tp_ceiling: float, _vf_parts=vf_parts, _start=start_sec, _dur=duration) -> list[str]:
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                str(_start),
+                "-t",
+                str(_dur),
+                "-i",
+                str(source_mp4),
+                "-vf",
+                ",".join(_vf_parts),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "23",
+                "-pix_fmt",
+                "yuv420p",
+            ]
+            if has_audio:
+                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+            cmd += [
+                "-c:a",
+                "aac",
+                "-b:a",
+                "128k",
+                "-movflags",
+                "+faststart",
+                str(out_mp4),
+            ]
+            return cmd
+
         t0 = time.monotonic()
-        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        loud = _run_with_tp_guard(build_cmd, out_mp4, loudnorm_applied=has_audio)
         results.append(
             {
                 "index": idx,
@@ -1063,6 +1197,7 @@ def render_b3_shorts(
                 "duration_sec": probe_media_duration(out_mp4),
                 "resolution": "1080x1920",
                 "elapsed_sec": round(time.monotonic() - t0, 2),
+                **loud,
             }
         )
     return results

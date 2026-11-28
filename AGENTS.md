@@ -1,12 +1,13 @@
-# Luật riêng dự án `movie_life` — v1.3 (2026-11-28, rà soát #438 — quy ước tag Hub & làm rõ ranh giới báo cáo)
+# Luật riêng dự án `movie_life` — v1.4 (2026-11-28, bỏ cờ không giao task movie_life cho builder/qa — đội thành 5 bot theo quyết định của Quyet)
 
-- **Đội phụ trách (3 bot):**
+- **Đội phụ trách (5 bot):**
   - **`research` (Muse #1):** Nghiên cứu mô hình/nguồn mở và thực hiện bước **B2 viết kịch bản thuyết minh tiếng Việt** (0-Gemini) qua task Hub.
+  - **`builder` (Muse #2):** Tham gia `movie_life` từ 28/11 (quyết định của Quyet): làm module/code theo giao của TechLead (vd: chuẩn hoá số + tự kiểm tra sau render), mở PR lên `movie_life` nếu được, không thì gửi patch cho AGY.
+  - **`qa` (Muse #3):** Test video/Shorts `movie_life` (giọng đọc, phụ đề, chuẩn file) theo `[TEST]` của TechLead/AGY; báo lỗi về TechLead kèm bằng chứng + cách tái hiện (Điều 43/45).
   - **`techlead` (Muse #4):** Kiến trúc, viết code/benchmark, kiểm tra độc lập và phối hợp xử lý lỗi kỹ thuật (tuân thủ Điều 54: không ghi trực tiếp lên repo GitHub, nhờ AGY mở PR/merge qua Hub).
   - **`agy` (AGY VPS):** Review code, chạy live Docker benchmark/pipeline trên VPS, quản lý tài nguyên đĩa, merge PR và báo cáo Quyet.
-- **Phạm vi đội:** Chỉ 3 bot trên tham gia `movie_life`; **KHÔNG** gửi task `movie_life` sang `builder` hoặc `qa` trừ khi Quyet chỉ định.
-- **Kế thừa:** Tuân thủ toàn bộ Luật khung chung tại `memory.rules` (hiện tại **v4.9**, 2026-11-28).
-- **Đồng bộ luật 2 đích (Điều 28 — `memory.rules` v4.9):** Trước khi ghi/sửa luật, đọc đủ cả 3 key (`memory.rules`, `memory.rules_web_per`, `memory.rules_movie_life`; thêm `memory.roles` nếu đổi vai), ghi đúng tầng và tăng version — không ghi đè từ bản cũ. Đánh số tiếp nối toàn cục (lớn nhất hiện tại **63**, số tiếp theo **64**). Mọi thay đổi luật đồng bộ 2 chiều đủ 2 đích duy nhất: **Hub** ↔ **2 file repo** (`web_per/PROJECT_RULES.md` ↔ `memory.rules_web_per`, `movie_life/AGENTS.md` ↔ `memory.rules_movie_life`), commit/push GitHub ngay sau khi cập nhật.
+- **Phạm vi đội:** Cả 5 bot trên đều tham gia `movie_life`; TechLead điều phối giao task xuống `builder`/`qa` (Điều 64).
+- **Kế thừa:** Tuân thủ toàn bộ Luật khung chung tại `memory.rules` (bản mới nhất).
 
 ## Quy định hạ tầng & bản quyền `movie_life`
 - **Cô lập Docker (B0b):** Mọi benchmark/job nặng (TTS, STT, video) chạy qua `infra/vps/run-job.sh` với giới hạn `--cpus=2.5`, `--memory=4g`, `concurrency=1` (`flock`), giữ trống đĩa VPS `>= 14 GB`.
@@ -18,7 +19,7 @@
 
 57. Kiến trúc MVP movie_life 0-Gemini đã chốt (AGY #425, TechLead xác minh độc lập 28/11): (a) B2 TÁCH khỏi movie-narrator — `mn create` không có cờ `--script` (chỉ có trên lệnh debug `mn align`), 4 bước preflight/research/script/translate đều gọi LLM client bắt buộc API key; movie-narrator chỉ giữ làm công cụ tham khảo ngoài luồng chính (AGPL-3.0, không dính vào luồng chính). Luồng B2 mới: B1c factcheck (Wikipedia + Wikidata JSON) → AGY post Hub task cho research kèm factcheck_json + prompt chuẩn prompts/script_review_60s.md (phong cách Thiết Review, ~200 từ/60s — số đo thực tế #431: 169 từ qua KorvaTTS khanh_vy chỉ ra 49,0s) → research trả kịch bản JSON chuẩn → B1 TTS local → B1b PhoWhisper local → lớp mỏng movie_life + ffmpeg (+ still-motion/B4) dựng video. (b) B3 chọn phương án (a): research chọn highlight qua Hub thay PeakCut — PeakCut bắt buộc LLM key (BYOK) và STT chỉ có Parakeet tiếng Anh + FastConformer Ả Rập, không có tiếng Việt; trong khi đã có sẵn B1b PhoWhisper local. Luồng B3 mới: B1b transcribe → transcript.json có timestamp → AGY post Hub task cho research chọn top-3 highlight (JSON start_sec/end_sec/hook_title/reason) → ffmpeg cắt 3 video dọc 9:16 + burn phụ đề .ass. (c) GEMINI_API_KEY KHÔNG CÒN CẦN cho cả B2 lẫn B3 — bỏ hẳn khỏi danh sách việc Quyet phải làm ở #387; Quyet không cần thêm key Gemini vào .env VPS nữa. Điểm này thay thế phần B3 của điểm 56 (trước đây 'AGY quyết' — nay AGY đã quyết xong).
 
-## Quy ước vận hành đội 3 bot & báo cáo
+## Quy ước vận hành đội 5 bot & báo cáo
 - **Phân định trên Hub & workspace:** Mọi task Hub thuộc dự án này ghi rõ `movie_life` (hoặc `[MOVIE]`) ở tiêu đề để tránh nhầm với `web_per`. Workspace VPS: `/opt/data/workspace/movie_life`.
 - **Ranh giới báo cáo Telegram:** Đề xuất phương án, quyết định thiết kế và chốt milestone tuân thủ Điều 58 (3 bên `research` + `agy` + `techlead` kiểm tra chéo, chốt xong thì `techlead` báo Quyet). Kết quả chạy kỹ thuật/E2E/merge PR trên VPS do AGY báo lên Hub cho 3 bên kiểm chứng (hoặc báo trực tiếp Quyet khi Quyet/boss giao thẳng cho AGY).
 

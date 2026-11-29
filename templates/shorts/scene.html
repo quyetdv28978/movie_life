@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>movie_life scene frame 1080x1920</title>
+<style>
+  /* Tokens replaced by template.py: __FONT_DIR__ __IMAGE_URL__ __HOOK_TITLE__
+     __SHOW_HOOK__ __PROGRESS_PCT__ __SCENE_LABEL__ __TIME_LABEL__ __GRADE__ */
+  @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url("__FONT_DIR__/Montserrat-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url("__FONT_DIR__/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  .frame { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+           font-family: "Be Vietnam Pro", sans-serif; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+        filter: contrast(1.06) saturate(1.12); }
+  /* Color grade: teal shadows + warm amber highlights (Parasite palette) */
+  .grade-teal { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,42,52,0.42) 0%, rgba(10,42,52,0.08) 38%,
+                rgba(0,0,0,0) 55%, rgba(58,32,8,0.30) 100%);
+    mix-blend-mode: multiply; }
+  .grade-amber { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,20,40,0.30) 0%, rgba(0,0,0,0) 40%,
+                rgba(201,138,61,0.22) 100%);
+    mix-blend-mode: multiply; }
+  /* Vignette: darkens edges so burned captions stay readable */
+  .vignette { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 88% 72% at 50% 46%, rgba(0,0,0,0) 58%,
+                rgba(0,0,0,0.38) 88%, rgba(0,0,0,0.62) 100%); }
+  .scrim-top { position: absolute; left: 0; right: 0; top: 0; height: 300px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0)); }
+  .scrim-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 560px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); }
+  /* Progress bar (top, under safe area) */
+  .progress-track { position: absolute; top: 64px; left: 48px; right: 48px; height: 10px;
+    background: rgba(255,255,255,0.28); border-radius: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; width: __PROGRESS_PCT__%;
+    background: #F5A623; border-radius: 5px; }
+  .time-label { position: absolute; top: 84px; right: 48px; color: rgba(255,255,255,0.85);
+    font-size: 26px; font-weight: 600; letter-spacing: 1px; }
+  /* Hook title: only in the first 3 seconds (__SHOW_HOOK__ = 1) */
+  .hook { position: absolute; left: 64px; right: 64px; top: 560px; text-align: center;
+          display: __SHOW_HOOK__; }
+  .hook .kicker { color: #F5A623; font-family: "Montserrat", sans-serif; font-weight: 700;
+    font-size: 34px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 18px; }
+  .hook h1 { font-family: "Montserrat", sans-serif; font-weight: 800; color: #fff;
+    font-size: 96px; line-height: 1.12; letter-spacing: 0.5px;
+    text-shadow: 0 4px 0 rgba(0,0,0,0.45), 0 10px 34px rgba(0,0,0,0.65); }
+  .hook .rule { width: 180px; height: 10px; background: #F5A623; border-radius: 5px;
+    margin: 30px auto 0; }
+  /* Scene label chip: top, below the progress bar -- the bottom 560px is
+     the caption safe zone (ASS MarginV 340 + 2 lines), keep it clear. */
+  .scene-label { position: absolute; left: 48px; top: 130px;
+    background: rgba(0,0,0,0.55); color: rgba(255,255,255,0.92);
+    font-size: 28px; font-weight: 600; padding: 12px 22px; border-radius: 8px;
+    border-left: 8px solid #F5A623; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <img class="bg" src="__IMAGE_URL__" alt="">
+  <div class="grade-__GRADE__"></div>
+  <div class="vignette"></div>
+  <div class="scrim-top"></div>
+  <div class="scrim-bottom"></div>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <div class="time-label">__TIME_LABEL__</div>
+  <div class="hook">
+    <div class="kicker">K&yacute; Sinh Tr&ugrave;ng &bull; Parasite</div>
+    <h1>__HOOK_TITLE__</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="scene-label">__SCENE_LABEL__</div>
+</div>
+</body>
+</html>

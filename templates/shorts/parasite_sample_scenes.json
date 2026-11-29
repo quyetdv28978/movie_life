@@ -1,0 +1,169 @@
+{
+  "episode_id": "ep_parasite_60s",
+  "audio": "voices/korva-tts/sample_60s_khanh_vy.wav",
+  "audio_dur_sec": 63.2,
+  "hook_title": "Hai nhà, một con dốc",
+  "note": "Sample scene list derived from parasite_ep01_script.json beats (scale 63.201/60). Images are sample: placeholders until real B4 FastSD images are supplied.",
+  "scenes": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 3.16,
+      "image": "sample:beat1",
+      "beat": "",
+      "label": "Bán hầm vs biệt thự",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 3.16,
+      "end_sec": 6.14,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 6.14,
+      "end_sec": 9.13,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 9.13,
+      "end_sec": 12.11,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 12.11,
+      "end_sec": 15.1,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 15.1,
+      "end_sec": 18.08,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 18.08,
+      "end_sec": 21.07,
+      "image": "sample:beat2",
+      "beat": "",
+      "label": "Gấp hộp pizza",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 21.07,
+      "end_sec": 24.23,
+      "image": "sample:beat3",
+      "beat": "",
+      "label": "Ki-woo làm gia sư",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 24.23,
+      "end_sec": 27.39,
+      "image": "sample:beat3",
+      "beat": "",
+      "label": "Ki-woo làm gia sư",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 27.39,
+      "end_sec": 30.9,
+      "image": "sample:beat4",
+      "beat": "",
+      "label": "Cơn mưa lớn",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 30.9,
+      "end_sec": 34.41,
+      "image": "sample:beat4",
+      "beat": "",
+      "label": "Cơn mưa lớn",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 34.41,
+      "end_sec": 37.92,
+      "image": "sample:beat4",
+      "beat": "",
+      "label": "Cơn mưa lớn",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 37.92,
+      "end_sec": 41.08,
+      "image": "sample:beat5a",
+      "beat": "",
+      "label": "Mưa ngập hầm",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 41.08,
+      "end_sec": 44.24,
+      "image": "sample:beat5a",
+      "beat": "",
+      "label": "Mưa ngập hầm",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 44.24,
+      "end_sec": 47.4,
+      "image": "sample:beat5b",
+      "beat": "",
+      "label": "Tiệc sinh nhật",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 47.4,
+      "end_sec": 50.56,
+      "image": "sample:beat5b",
+      "beat": "",
+      "label": "Tiệc sinh nhật",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 50.56,
+      "end_sec": 53.72,
+      "image": "sample:beat5b",
+      "beat": "",
+      "label": "Tiệc sinh nhật",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 53.72,
+      "end_sec": 56.88,
+      "image": "sample:beat5b",
+      "beat": "",
+      "label": "Tiệc sinh nhật",
+      "grade": "amber"
+    },
+    {
+      "start_sec": 56.88,
+      "end_sec": 60.04,
+      "image": "sample:beat5b",
+      "beat": "",
+      "label": "Tiệc sinh nhật",
+      "grade": "teal"
+    },
+    {
+      "start_sec": 60.04,
+      "end_sec": 63.2,
+      "image": "sample:cta",
+      "beat": "",
+      "label": "Câu hỏi cuối",
+      "grade": "amber"
+    }
+  ]
+}

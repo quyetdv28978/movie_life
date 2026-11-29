@@ -7,11 +7,15 @@ scene list + narration audio + narration_display + PhoWhisper-medium timing
 Pipeline
 --------
 1. Validate the scene list (pace 2.5-4.0 s/scene, contiguous from 0).
-2. Render one 1080x1920 HTML frame per scene (hook title in the first 3 s,
-   progress bar, vignette + color grade, Be Vietnam Pro / Montserrat Bold).
+2. Render two 1080x1920 HTML layers per scene: a background layer (image +
+   grade + vignette + scrims) and a UI layer (hook title in the first 3 s,
+   progress bar, time label, scene label) shot on a transparent background.
    Frame capture prefers Playwright when installed; otherwise it falls back
    to the headless Chromium ``--screenshot`` CLI (same HTML, same output).
-3. Turn each still into a Ken Burns clip (ffmpeg zoompan) and concat.
+3. Turn each background still into a Ken Burns clip (ffmpeg zoompan), then
+   composite the static UI layer on top (overlay AFTER zoompan) so the UI
+   never moves or crops (#826 fix: zooming the composited frame cut the
+   progress bar / time label at zoom > ~1.07), and concat the clips.
 4. Mix narration (KorvaTTS only -- never edge-tts) with an optional CC0
    music bed ducked under the voice, then loudnorm to -14 LUFS with the
    true-peak guard from render.py (same helpers as B2/B3).
@@ -263,7 +267,7 @@ def _find_chromium() -> str | None:
     return None
 
 
-def _screenshot_playwright(html_path: Path, png_path: Path) -> bool:
+def _screenshot_playwright(html_path: Path, png_path: Path, transparent: bool = False) -> bool:
     try:
         from playwright.sync_api import sync_playwright  # type: ignore[import-not-found]
     except ImportError:
@@ -273,29 +277,33 @@ def _screenshot_playwright(html_path: Path, png_path: Path) -> bool:
         page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
         page.goto(html_path.as_uri())
         page.wait_for_timeout(400)
-        page.screenshot(path=str(png_path))
+        page.screenshot(path=str(png_path), omit_background=transparent)
         browser.close()
     return True
 
 
-def _screenshot_chromium_cli(html_path: Path, png_path: Path) -> None:
+def _screenshot_chromium_cli(html_path: Path, png_path: Path, transparent: bool = False) -> None:
     chrome = _find_chromium()
     if not chrome:
         raise RuntimeError(
             "No Playwright and no Chromium binary found. Install Playwright "
             "(pip install playwright) or set CHROMIUM_BIN."
         )
+    cmd = [
+        chrome,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--hide-scrollbars",
+        f"--window-size={WIDTH},{HEIGHT}",
+        f"--screenshot={png_path}",
+    ]
+    if transparent:
+        # Transparent default background so the PNG keeps its alpha channel.
+        cmd.append("--default-background-color=00000000")
+    cmd.append(html_path.as_uri())
     subprocess.run(
-        [
-            chrome,
-            "--headless=new",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--hide-scrollbars",
-            f"--window-size={WIDTH},{HEIGHT}",
-            f"--screenshot={png_path}",
-            html_path.as_uri(),
-        ],
+        cmd,
         check=True,
         capture_output=True,
         text=True,
@@ -310,8 +318,17 @@ def render_scene_frame(
     frame_png: Path,
     html_template: Path = SCENE_HTML,
     fonts_dir: Path | None = None,
+    layer: str = "bg",
 ) -> Path:
-    """Render one 1080x1920 HTML frame for a scene (Playwright, else Chromium CLI)."""
+    """Render one 1080x1920 HTML layer for a scene (Playwright, else Chromium CLI).
+
+    ``layer="bg"``: background only (image + grade + vignette + scrims).
+    ``layer="ui"``: UI only (progress bar, time label, hook, scene label),
+    shot on a transparent background so it can be overlaid after zoompan.
+    """
+    if layer not in ("bg", "ui"):
+        raise ValueError(f"Unknown frame layer: {layer!r} (expected 'bg' or 'ui')")
+    transparent = layer == "ui"
     tpl = html_template.read_text(encoding="utf-8")
     fonts = (fonts_dir or TEMPLATE_DIR / "fonts").resolve()
     start = float(scene["start_sec"])
@@ -334,6 +351,9 @@ def render_scene_frame(
         .replace("__SCENE_LABEL__", label)
         .replace("__TIME_LABEL__", f"{start:.1f}s / {total_dur:.1f}s")
         .replace("__GRADE__", grade)
+        .replace("__BG_DISPLAY__", "none" if transparent else "block")
+        .replace("__UI_DISPLAY__", "block" if transparent else "none")
+        .replace("__BODY_BG__", "transparent" if transparent else "#000")
     )
     frame_png.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -342,8 +362,8 @@ def render_scene_frame(
         f.write(filled)
         tmp_html = Path(f.name)
     try:
-        if not _screenshot_playwright(tmp_html, frame_png):
-            _screenshot_chromium_cli(tmp_html, frame_png)
+        if not _screenshot_playwright(tmp_html, frame_png, transparent=transparent):
+            _screenshot_chromium_cli(tmp_html, frame_png, transparent=transparent)
     finally:
         tmp_html.unlink(missing_ok=True)
     if not frame_png.exists() or frame_png.stat().st_size < 1000:
@@ -401,22 +421,53 @@ def _scene_clip(
     duration: float,
     out_mp4: Path,
     zoom_in: bool,
+    ui_png: Path | None = None,
 ) -> None:
-    """One Ken Burns clip from a still (zoompan, alternating direction)."""
+    """One Ken Burns clip from a still (zoompan, alternating direction).
+
+    The zoom applies ONLY to the background still. When ``ui_png`` is given
+    (transparent UI layer: progress bar, time label, hook, scene label) it
+    is composited AFTER zoompan, so the UI stays pixel-static for the whole
+    scene (#826: zooming the composited frame cropped the progress bar and
+    time label whenever zoom exceeded ~1.07).
+    """
     frames = max(1, int(round(duration * FPS)))
     zoom_expr = f"1+0.15*on/{frames}" if zoom_in else f"1.15-0.15*on/{frames}"
-    vf = (
+    bg_vf = (
         f"scale={WIDTH * 2}:{HEIGHT * 2}:force_original_aspect_ratio=increase,"
         f"crop={WIDTH * 2}:{HEIGHT * 2},"
         f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
         f"d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
     )
+    if ui_png is None:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-loop", "1", "-i", str(still_png),
+                "-t", f"{duration:.3f}",
+                "-vf", bg_vf,
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                "-pix_fmt", "yuv420p",
+                str(out_mp4),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return
+    filter_complex = (
+        f"[0:v]{bg_vf}[bg];"
+        f"[1:v]fps={FPS},format=rgba[ui];"
+        f"[bg][ui]overlay=0:0:format=yuv420[v]"
+    )
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error",
             "-loop", "1", "-i", str(still_png),
+            "-loop", "1", "-i", str(ui_png),
+            "-filter_complex", filter_complex,
+            "-map", "[v]",
             "-t", f"{duration:.3f}",
-            "-vf", vf,
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
             "-pix_fmt", "yuv420p",
             str(out_mp4),
@@ -475,7 +526,8 @@ def render_template_video(
     wd.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
 
-    # 1. HTML frames (one per scene) + Ken Burns clips
+    # 1. HTML layers (bg + transparent UI) per scene, then Ken Burns clips
+    #    with the UI composited after zoompan (see _scene_clip).
     frames_dir = wd / "frames"
     clips_dir = wd / "clips"
     frames_dir.mkdir(exist_ok=True)
@@ -487,8 +539,11 @@ def render_template_video(
         scene2["image"] = str(still)
         png = frames_dir / f"scene_{idx + 1:02d}.png"
         render_scene_frame(scene2, total_dur, hook_title, png)
+        ui_png = frames_dir / f"scene_{idx + 1:02d}_ui.png"
+        render_scene_frame(scene2, total_dur, hook_title, ui_png, layer="ui")
         clip = clips_dir / f"scene_{idx + 1:02d}.mp4"
-        _scene_clip(png, float(scene["end_sec"]) - float(scene["start_sec"]), clip, zoom_in=(idx % 2 == 0))
+        _scene_clip(png, float(scene["end_sec"]) - float(scene["start_sec"]), clip,
+                    zoom_in=(idx % 2 == 0), ui_png=ui_png)
         clip_paths.append(clip)
 
     # 2. Concat clips (same codec params, stream copy)

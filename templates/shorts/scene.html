@@ -5,16 +5,23 @@
 <title>movie_life scene frame 1080x1920</title>
 <style>
   /* Tokens replaced by template.py: __FONT_DIR__ __IMAGE_URL__ __HOOK_TITLE__
-     __SHOW_HOOK__ __PROGRESS_PCT__ __SCENE_LABEL__ __TIME_LABEL__ __GRADE__ */
+     __SHOW_HOOK__ __PROGRESS_PCT__ __SCENE_LABEL__ __TIME_LABEL__ __GRADE__
+     __BG_DISPLAY__ __UI_DISPLAY__ __BODY_BG__ */
   @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-Regular.ttf"); font-weight: 400; }
   @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
   @font-face { font-family: "Be Vietnam Pro"; src: url("__FONT_DIR__/BeVietnamPro-Bold.ttf"); font-weight: 700; }
   @font-face { font-family: "Montserrat"; src: url("__FONT_DIR__/Montserrat-Bold.ttf"); font-weight: 700; }
   @font-face { font-family: "Montserrat"; src: url("__FONT_DIR__/Montserrat-ExtraBold.ttf"); font-weight: 800; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: __BODY_BG__; }
   .frame { position: relative; width: 1080px; height: 1920px; overflow: hidden;
            font-family: "Be Vietnam Pro", sans-serif; }
+  /* Two render layers (#826 fix): the background layer is Ken-Burns zoomed,
+     the UI layer is composited AFTER zoompan so it never moves or crops.
+     render_scene_frame(layer="bg") hides .ui-wrap; layer="ui" hides .bg-wrap
+     and shoots on a transparent background. */
+  .bg-wrap { position: absolute; inset: 0; display: __BG_DISPLAY__; }
+  .ui-wrap { position: absolute; inset: 0; display: __UI_DISPLAY__; }
   .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
         filter: contrast(1.06) saturate(1.12); }
   /* Color grade: teal shadows + warm amber highlights (Parasite palette) */
@@ -61,11 +68,14 @@
 </head>
 <body>
 <div class="frame">
+  <div class="bg-wrap">
   <img class="bg" src="__IMAGE_URL__" alt="">
   <div class="grade-__GRADE__"></div>
   <div class="vignette"></div>
   <div class="scrim-top"></div>
   <div class="scrim-bottom"></div>
+  </div>
+  <div class="ui-wrap">
   <div class="progress-track"><div class="progress-fill"></div></div>
   <div class="time-label">__TIME_LABEL__</div>
   <div class="hook">
@@ -74,6 +84,7 @@
     <div class="rule"></div>
   </div>
   <div class="scene-label">__SCENE_LABEL__</div>
+  </div>
 </div>
 </body>
 </html>

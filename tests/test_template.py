@@ -15,6 +15,7 @@ from movie_life.template import (  # noqa: E402
     MAX_SCENE_SEC,
     MIN_SCENE_SEC,
     TEMPLATE_DIR,
+    _scene_clip,
     build_captions_from_beats,
     render_scene_frame,
     split_beats_into_scenes,
@@ -23,7 +24,15 @@ from movie_life.template import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_SCENES = ROOT / "templates" / "shorts" / "parasite_sample_scenes.json"
-SCRIPT = Path("/home/hatch/workspace/repos/movie_life/benchmarks/parasite_ep01_script.json")
+SCRIPT = ROOT / "benchmarks" / "parasite_ep01_script.json"
+
+# Progress-bar fill colour (#F5A623) — sampled with a small tolerance for
+# antialiasing at the fill edge.
+AMBER = (245, 166, 35)
+
+
+def _is_amber(px: tuple[int, ...], tol: int = 16) -> bool:
+    return all(abs(int(a) - int(b)) <= tol for a, b in zip(px[:3], AMBER))
 
 
 class TestTemplate(unittest.TestCase):
@@ -91,7 +100,9 @@ class TestTemplate(unittest.TestCase):
         html_text = (TEMPLATE_DIR / "scene.html").read_text(encoding="utf-8")
         for token in ("__IMAGE_URL__", "__HOOK_TITLE__", "__SHOW_HOOK__",
                       "__PROGRESS_PCT__", "__SCENE_LABEL__", "__TIME_LABEL__",
-                      "__GRADE__", "__FONT_DIR__", "Montserrat", "Be Vietnam Pro",
+                      "__GRADE__", "__FONT_DIR__", "__BG_DISPLAY__",
+                      "__UI_DISPLAY__", "__BODY_BG__",
+                      "Montserrat", "Be Vietnam Pro",
                       "vignette", "progress-fill"):
             self.assertIn(token, html_text)
 
@@ -115,6 +126,81 @@ class TestTemplate(unittest.TestCase):
                 check=True, capture_output=True, text=True,
             )
             self.assertEqual(res.stdout.strip(), "1080,1920")
+
+    def test_render_ui_overlay_transparent(self) -> None:
+        """#826: UI layer is transparent outside UI elements (overlay-ready)."""
+        from PIL import Image
+
+        from movie_life.template import make_sample_image
+        data = json.loads(SAMPLE_SCENES.read_text(encoding="utf-8"))
+        # Scene 4 starts ~9.5s in, so the progress fill is visible (~15%).
+        scene = dict(data["scenes"][3])
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            still = make_sample_image("beat1", td_path / "beat1.png")
+            scene["image"] = str(still)
+            png = td_path / "ui.png"
+            render_scene_frame(scene, 63.2, data["hook_title"], png, layer="ui")
+            img = Image.open(png).convert("RGBA")
+            self.assertEqual(img.size, (1080, 1920))
+            # Corner: fully transparent (background layer hidden).
+            self.assertEqual(img.getpixel((10, 10))[3], 0)
+            self.assertEqual(img.getpixel((1070, 1910))[3], 0)
+            # Progress fill (track top 64px, height 10px; fill starts x=48):
+            # amber, opaque, at the same spot in every scene.
+            px = img.getpixel((100, 69))
+            self.assertEqual(px[3], 255, px)
+            self.assertTrue(_is_amber(px), px)
+            # Scene-label chip (left 48, top 130): present, with its designed
+            # translucent background rgba(0,0,0,0.55) -> alpha ~140.
+            chip_alpha = img.getpixel((60, 145))[3]
+            self.assertAlmostEqual(chip_alpha, 140, delta=10, msg=chip_alpha)
+
+    def test_scene_clip_keeps_ui_static_across_zoom(self) -> None:
+        """#826 regression: Ken Burns zoom must not move/crop the UI.
+
+        QA #821: on PR #9 the progress bar vanished in 17/63 sampled frames
+        because zoompan cropped the composited frame. With the UI composited
+        after zoompan, the amber fill and the scene-label chip must sit at
+        the exact same pixels in the first and last frames of the clip.
+        """
+        import subprocess
+
+        from PIL import Image
+
+        from movie_life.template import make_sample_image
+        data = json.loads(SAMPLE_SCENES.read_text(encoding="utf-8"))
+        scene = dict(data["scenes"][3])
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            still = make_sample_image("beat1", td_path / "beat1.png")
+            scene["image"] = str(still)
+            bg = td_path / "bg.png"
+            ui = td_path / "ui.png"
+            render_scene_frame(scene, 63.2, data["hook_title"], bg)
+            render_scene_frame(scene, 63.2, data["hook_title"], ui, layer="ui")
+            clip = td_path / "clip.mp4"
+            _scene_clip(bg, 3.0, clip, zoom_in=True, ui_png=ui)
+            frames = []
+            for t, name in ((0.2, "f_start.png"), (2.8, "f_end.png")):
+                out = td_path / name
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-ss", str(t),
+                     "-i", str(clip), "-frames:v", "1", str(out)],
+                    check=True, capture_output=True, text=True,
+                )
+                frames.append(Image.open(out).convert("RGB"))
+            for img in frames:
+                # Amber fill present at the same position in both frames.
+                self.assertTrue(_is_amber(img.getpixel((100, 69))),
+                                img.getpixel((100, 69)))
+                # Scene-label chip border (left edge, amber) also static.
+                self.assertTrue(_is_amber(img.getpixel((52, 145))),
+                                img.getpixel((52, 145)))
+                # Track area beyond the fill is NOT amber in either frame
+                # (bar does not drift right as the zoom grows).
+                self.assertFalse(_is_amber(img.getpixel((400, 69))),
+                                 img.getpixel((400, 69)))
 
 
 if __name__ == "__main__":

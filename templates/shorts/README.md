@@ -29,12 +29,14 @@ PYTHONPATH=src python3 -m movie_life.template \
 ## Pipeline
 
 1. `validate_scenes`: nhịp cảnh 2,5–4,0 s/cảnh, liên tục từ 0, không khe hở.
-2. Một frame HTML 1080x1920 cho mỗi cảnh (`scene.html`): ảnh nền + color
-   grade (teal/amber) + vignette + progress bar + tiêu đề hook trong 3 s đầu
-   (Montserrat ExtraBold) + nhãn cảnh. Chụp bằng Playwright nếu có, nếu không
-   dùng headless Chromium `--screenshot` (cùng HTML, cùng kết quả).
-3. Mỗi frame thành clip Ken Burns (ffmpeg zoompan, đổi chiều xen kẽ), nối
-   bằng concat demuxer.
+2. Hai lớp HTML 1080x1920 cho mỗi cảnh (`scene.html`): lớp nền (ảnh +
+   color grade + vignette + scrims) và lớp UI trong suốt (progress bar +
+   tiêu đề hook trong 3 s đầu + nhãn cảnh + time label). Chụp bằng
+   Playwright nếu có, nếu không dùng headless Chromium `--screenshot`
+   (cùng HTML, cùng kết quả).
+3. Mỗi ảnh nền thành clip Ken Burns (ffmpeg zoompan, đổi chiều xen kẽ),
+   rồi composite lớp UI tĩnh lên trên (overlay SAU zoompan) — UI không bao
+   giờ bị zoom cắt (#826), nối các clip bằng concat demuxer.
 4. Trộn narration + nhạc nền, loudnorm **-14 LUFS**, true peak ≤ **-1,0 dBTP**
    (guard đo lại file đã encode, cùng helper với `render.py` B2/B3).
 5. Burn phụ đề ASS từ `narration_display` (không bao giờ lấy text STT),

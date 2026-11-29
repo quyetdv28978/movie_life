@@ -70,3 +70,18 @@
     - `generate` track (`track_korva.wav`): **373s** (`6m13s`), **62.70s** (`2,765,114` bytes, `pcm_s16le 22050Hz mono`).
     - `mux` (`dubbed_korva.mp4`): **1.7s**, **62.70s** (`5,909,943` bytes, `h264 1080x1920` + `aac 22050Hz mono`).
   - **Kết luận production:** Bọc được KorvaTTS qua `/api/tts` để dùng làm đường production (giọng chính KorvaTTS + engine sync/fit/manifest/mux của `srt2speech`). Trên CPU VPS, mỗi lượt `generate` 7 cue tốn ~6–7 phút (RTF ~3.1x + `hybrid` re-synth cue tràn), nên production chỉ chạy 1 lượt `generate` và giữ `srt2speech` + Piper `vi_VN-vais1000-medium` cho bản nháp nhanh.
+
+## 8. Chốt 3 bên (`#760` / `#762` / `#764`) — Hủy sinh ảnh SDXL/FLUX, SANA-Video 2.0 & Qwen3-TTS local (2026-11-29)
+Theo kết luận 3 bên (Điều 58 + 66; `research` báo facts `#760`, AGY đề xuất `#762`, TechLead kiểm chứng độc lập và chốt `#764`):
+
+1. **B4 — HỦY quyết định `#560` (HẾT HIỆU LỰC):**
+   - **Lý do:** Tiền đề sai — máy Windows của Quyet chỉ có Intel UHD tích hợp, không có VRAM rời để chạy SDXL/FLUX local.
+   - **Phương án chính:** Ảnh stock Pexels/CC0 + FastSD DreamShaper (`IDKiro/sdxs-512-dreamshaper`) trên VPS CPU + `still-motion` (đã PASS live: `still-motion` **16,41s/clip 5s**; FastSD đã cấu hình DreamShaper, **cấm** model `IDKiro/sdxs-512-0.9`).
+   - **Vòng A/B SDXL/FLUX:** Tạm hoãn vô thời hạn — chỉ làm khi có GPU. Thuê GPU cloud theo giờ tốn chi phí nên **KHÔNG tự thuê**, phải hỏi Quyet trước khi có nhu cầu.
+2. **SANA-Video 2.0 — HỦY cài local:**
+   - Yêu cầu 16–24 GB VRAM (không khả thi trên hạ tầng hiện tại). Chỉ giữ demo Hugging Face làm B-roll nền (khớp quyết định 28/11: giữ lại, không đầu tư thêm).
+3. **Qwen3-TTS 1.7B — KHÔNG test trên máy Quyet:**
+   - **Production:** Giữ **KorvaTTS + `srt2speech`** trên VPS CPU (trial *Parasite* PASS, PR `#7` đã merge).
+   - **Benchmark (nếu cần):** Chỉ thử bản **0.6B** trên CPU VPS, không ưu tiên; **không thuê GPU** cho việc này.
+4. **Các kênh khác:** `iTube` / `iCast` / `iContent` không bị ảnh hưởng, tiếp tục chạy như cũ.
+5. **Checklist:** Đã rà soát `docs/publish_checklist.md` và repo `movie_life` — không còn bước cài SANA local hay SDXL/FLUX local nào trong checklist.

@@ -5,7 +5,7 @@ Chạy đủ checklist này trước khi chuyển video từ `Unlisted` sang `Pu
 ## 1. Cổng Bản Quyền & An Toàn Kiếm Tiền
 - [ ] Hình ảnh mặc định là stickman / minh họa gốc / stock có bản quyền sạch (CC0 / thương mại).
 - [ ] Nếu có clip phim: mỗi đoạn ngắn <= 3.5 giây, không giữ audio gốc kéo dài, luôn đi kèm bình luận phân tích (transformative).
-- [ ] Giọng đọc TTS dùng model có license thương mại sạch (KorvaTTS Apache-2.0 / VieNeu v3 Turbo Apache-2.0 — **KHÔNG** dùng Edge-TTS cho video bật kiếm tiền).
+- [ ] Giọng đọc TTS dùng model có license thương mại sạch (KorvaTTS Apache-2.0 / VieNeu v3 Turbo Apache-2.0 — **KHÔNG** dùng Edge-TTS cho video bật kiếm tiền). Nếu dùng `srt2speech` + Piper (`gopipertts`) cho nháp/B-roll, chỉ dùng `vi_VN-vais1000-medium` (CC BY 4.0); **CẤM** `vivos-x_low` (CC BY-NC-SA 4.0) và **KHÔNG** dùng `25hours_single-low` (Unknown).
 - [ ] Nhạc nền & SFX từ nguồn có license thương mại rõ ràng (YouTube Audio Library / CC0), lưu nguồn vào `artifacts/<ep>/credits.txt` (**KHÔNG** dùng `myinstants.com` vì ToS chỉ cho `personal, noncommercial use`, cấm phân phối/khai thác thương mại).
 - [ ] **Nếu có dùng MiniMax H3 (đã kiểm chứng `LICENSE` ngày 02/08/2026):**
   - **Applicable Territory (Vùng áp dụng):** Toàn cầu **trừ Mỹ, EU, Anh (UK), và Hàn Quốc**.

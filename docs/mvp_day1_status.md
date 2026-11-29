@@ -55,3 +55,18 @@
 - **Ghi chú công cụ liên quan đã chốt cùng đợt:**
   - **SFX (`myinstants.com`):** ToS chỉ cho `personal, noncommercial use`, cấm phân phối/khai thác thương mại — **KHÔNG** dùng cho kênh bật kiếm tiền; chỉ dùng nguồn có license thương mại rõ ràng (xem `docs/publish_checklist.md`).
   - **OmniVoice (cổng `8123`):** Là custom wrapper, không tương thích PyPI `omnivoice-server` (mặc định `8880`, `POST /v1/audio/speech`) — **giữ KorvaTTS** làm TTS chính.
+
+## 7. Vendor `srt2speech` v1.8.1 & Thử nghiệm bọc KorvaTTS qua API `gopipertts` (2026-11-29)
+- **Quyết định vai trò & bản quyền:**
+  - **Chấp nhận `srt2speech` v1.8.1** làm công cụ **PHỤ TRỢ** cho pipeline `movie_life` (bản nháp nhanh kiểm tra timing/sync, B-roll/dub thử, lớp sync/mux `hybrid`/`overflow`/`precise` + manifest + mux). **Không** thay thế giọng chính (vẫn là KorvaTTS / VieNeu).
+  - **Vendor & Pin (`src/movie_life/tools/srt2speech/`):** Pin cứng đúng **`1.8.1`**, kèm nguyên bản **`LICENSE` (MIT, `Copyright (c) 2026 nbr23`)** và `pyproject.toml` từ sdist (do PyPI JSON không ghi field `license` và upstream `github.com/nbr23/srt2speech` trả **404** nên không còn upstream theo dõi; `gopipertts` trả 200).
+  - **Quy định giọng Piper (`gopipertts`):** Chỉ dùng **`vi_VN-vais1000-medium`** (**CC BY 4.0**, dùng thương mại được). **CẤM `vivos-x_low`** (**CC BY-NC-SA 4.0**, phi thương mại) cho video kiếm tiền; **KHÔNG dùng `25hours_single-low`** (license **Unknown**).
+  - **Trial Piper Parasite (đã chốt):** **20.47s** trọn gói, **7/7** cue khớp, `dubbed.mp4` mux chuẩn.
+- **Thử nghiệm bọc KorvaTTS qua API `gopipertts` (`src/movie_life/tools/korva_gopiper_shim.py`):**
+  - **Kết quả:** **PASS** trong container Docker B0b (`python:3.12-slim`, `--cpus=2.5`, `--memory=4g`) với kịch bản *Parasite* 7 cue (`voice=khanh_vy`, `--strategy hybrid`, `--speed 1.0`).
+  - **Số đo thực tế:**
+    - Load model KorvaTTS trên shim: **39s** (cài gói container `130s`).
+    - `--chunk-by cue --chunks`: **401s** (`6m41s`), **7/7** cue xuất WAV + `manifest.json` (`2,695` bytes; `audio_ms` từng cue: `3547/3000`, `16212/17000`, `6411/6000`, `10557/10000`, `5862/6000`, `14964/15000`, `3271/3000`).
+    - `generate` track (`track_korva.wav`): **373s** (`6m13s`), **62.70s** (`2,765,114` bytes, `pcm_s16le 22050Hz mono`).
+    - `mux` (`dubbed_korva.mp4`): **1.7s**, **62.70s** (`5,909,943` bytes, `h264 1080x1920` + `aac 22050Hz mono`).
+  - **Kết luận production:** Bọc được KorvaTTS qua `/api/tts` để dùng làm đường production (giọng chính KorvaTTS + engine sync/fit/manifest/mux của `srt2speech`). Trên CPU VPS, mỗi lượt `generate` 7 cue tốn ~6–7 phút (RTF ~3.1x + `hybrid` re-synth cue tràn), nên production chỉ chạy 1 lượt `generate` và giữ `srt2speech` + Piper `vi_VN-vais1000-medium` cho bản nháp nhanh.

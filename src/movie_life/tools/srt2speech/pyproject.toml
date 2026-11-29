@@ -1,0 +1,65 @@
+[project]
+name = "srt2speech"
+version = "1.8.1"
+description = "Synthesize a timestamp-synced speech track from a subtitle file and mux it into video"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "pysubs2>=1.7",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "pydub>=0.25",
+    "rich>=13.7",
+    "audioop-lts>=0.2; python_version>='3.13'",
+]
+
+[[project.authors]]
+name = "nbr23"
+email = "max@23.tf"
+
+[project.urls]
+Homepage = "https://github.com/nbr23/srt2speech"
+Repository = "https://github.com/nbr23/srt2speech"
+
+[project.scripts]
+srt2speech = "srt2speech.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
+
+[[tool.uv.cache-keys]]
+file = "pyproject.toml"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*.py"
+
+[tool.ruff]
+line-length = 100
+src = [
+    "src",
+    "tests",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/srt2speech/cli.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

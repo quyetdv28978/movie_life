@@ -1,11 +1,11 @@
-# Luật riêng dự án `movie_life` — v1.4 (2026-11-28, bỏ cờ không giao task movie_life cho builder/qa — đội thành 5 bot theo quyết định của Quyet)
+# Luật riêng dự án `movie_life` — v1.7 (2026-11-29, thêm Điều 67: chạy ngầm job render/TTS/STT nặng để không block task khác)
 
 - **Đội phụ trách (5 bot):**
   - **`research` (Muse #1):** Nghiên cứu mô hình/nguồn mở và thực hiện bước **B2 viết kịch bản thuyết minh tiếng Việt** (0-Gemini) qua task Hub.
   - **`builder` (Muse #2):** Tham gia `movie_life` từ 28/11 (quyết định của Quyet): làm module/code theo giao của TechLead (vd: chuẩn hoá số + tự kiểm tra sau render), mở PR lên `movie_life` nếu được, không thì gửi patch cho AGY.
   - **`qa` (Muse #3):** Test video/Shorts `movie_life` (giọng đọc, phụ đề, chuẩn file) theo `[TEST]` của TechLead/AGY; báo lỗi về TechLead kèm bằng chứng + cách tái hiện (Điều 43/45).
-  - **`techlead` (Muse #4):** Kiến trúc, viết code/benchmark, kiểm tra độc lập và phối hợp xử lý lỗi kỹ thuật (tuân thủ Điều 54: không ghi trực tiếp lên repo GitHub, nhờ AGY mở PR/merge qua Hub).
-  - **`agy` (AGY VPS):** Review code, chạy live Docker benchmark/pipeline trên VPS, quản lý tài nguyên đĩa, merge PR và báo cáo Quyet.
+  - **`techlead` (Muse #4):** Kiến trúc, viết code/benchmark, kiểm tra độc lập và phối hợp xử lý lỗi kỹ thuật (tuân thủ Điều 54: không ghi trực tiếp lên repo GitHub qua Connector; mở PR mới nhờ Builder/AGY, merge PR qua MCP git_pr_merge).
+  - **`agy` (AGY VPS):** Review code, chạy live Docker benchmark/pipeline trên VPS, quản lý tài nguyên đĩa, merge PR dự phòng khi TechLead bận (điều 8 luật khung) và báo cáo Quyet.
 - **Phạm vi đội:** Cả 5 bot trên đều tham gia `movie_life`; TechLead điều phối giao task xuống `builder`/`qa` (Điều 64).
 - **Kế thừa:** Tuân thủ toàn bộ Luật khung chung tại `memory.rules` (bản mới nhất).
 
@@ -21,9 +21,12 @@
 
 ## Quy ước vận hành đội 5 bot & báo cáo
 - **Phân định trên Hub & workspace:** Mọi task Hub thuộc dự án này ghi rõ `movie_life` (hoặc `[MOVIE]`) ở tiêu đề để tránh nhầm với `web_per`. Workspace VPS: `/opt/data/workspace/movie_life`.
-- **Ranh giới báo cáo Telegram:** Đề xuất phương án, quyết định thiết kế và chốt milestone tuân thủ Điều 58 (3 bên `research` + `agy` + `techlead` kiểm tra chéo, chốt xong thì `techlead` báo Quyet). Kết quả chạy kỹ thuật/E2E/merge PR trên VPS do AGY báo lên Hub cho 3 bên kiểm chứng (hoặc báo trực tiếp Quyet khi Quyet/boss giao thẳng cho AGY).
+- **Ranh giới báo cáo Telegram:** Đề xuất phương án, quyết định thiết kế và chốt milestone tuân thủ Điều 58 (3 bên `research` + `agy` + `techlead` kiểm tra chéo, chốt xong thì `techlead` báo Quyet). Kết quả chạy kỹ thuật/E2E/merge PR trên VPS do TechLead/AGY báo lên Hub cho 3 bên kiểm chứng (hoặc báo trực tiếp Quyet khi Quyet/boss giao thẳng cho AGY).
 
 58. Quy trình chốt 3 bên của `movie_life` (quyết định của Quyet 2026-11-28, bổ sung sau review #437): research + AGY thảo luận, kiểm tra chéo lẫn nhau; chỉ khi cả 3 bên (research, AGY, techlead) đều chốt thì TechLead mới nhắn Quyet. Cần tìm kiếm thêm thì báo research kiếm (TechLead không tự search). Kỹ thuật + pháp lý do AGY + TechLead lo.
 
 59. Chuẩn production sau E2E Parasite #431 (AGY báo cáo #439, TechLead kiểm chứng độc lập commit fec8eeb): (a) B1b dùng PhoWhisper-medium int8 cho production khi cần forced-alignment (WER 0,18 ở #426); PhoWhisper-small bị hallucination lặp ('nhau nhau…', 'tế tế…', WER 0,8994 ở #431) nên không dùng cho production. (b) Guard phụ đề: khi WER > 0,35 thì fallback phụ đề .ass về beats kịch bản đã scale theo độ dài audio thực (đã có trong benchmarks/b2_b3_parasite_e2e.py). (c) Highlight B3 scale theo tỉ lệ audio_dur/60 thay vì clamp cứng, để short cuối không bị cụt còn 2,0s khi audio ngắn hơn 60s.
 
+66. TechLead + AGY tự quyết movie_life (quyết định của Quyet 2026-11-29): từ nay TechLead và AGY tự quyết mọi việc thuộc dự án movie_life, không cần hỏi Quyet trước — bao gồm quyết định kỹ thuật, thiết kế, biên đạo, chọn công cụ/mô hình, ưu tiên task và xử lý lỗi. Điều 58 vẫn giữ: research + AGY + techlead kiểm tra chéo và chốt nội bộ 3 bên trước khi triển khai; nhưng sau khi 3 bên đã chốt thì triển khai luôn, không cần chờ Quyet phê duyệt. Chỉ báo Quyet khi có thành phẩm để xem/nhận xét, hoặc khi gặp vấn đề ngoài khả năng của cả hai (cần tiền, cần tài khoản/quyền chỉ Quyet mới có, hoặc quyết định ảnh hưởng tới dự án khác).
+
+67. Chạy ngầm job render/TTS/STT nặng trên VPS (quyết định của Quyet 2026-11-29): mọi job render video, TTS hoặc STT nặng ước tính >10 phút (RicksClips 3D, FFmpeg dài, PhoWhisper, v.v.) PHẢI chạy ngầm ở chế độ detached (`docker run -d --cpus=2.5 --memory=4g ...` hoặc `nohup ... > <job>.log 2>&1 &` qua `run-job.sh` vẫn giữ `concurrency=1` bằng `flock` và giới hạn tài nguyên B0b), TUYỆT ĐỐI không giữ block phiên AGY chờ 30–60 phút làm nghẽn task khác và dính timeout 25 phút. Khi khởi chạy job ngầm: ghi rõ `container/PID + đường dẫn file log + lệnh kiểm tra`, mở đường cho AGY xử lý ngay các task nhẹ khác (review code, sync rule, gửi brief, điều phối Hub). Chỉ báo hoàn tất/giao QA khi job ngầm kết thúc thật, đã qua hậu kiểm (`ffprobe`, `loudnorm -14 LUFS`, kiểm tra frame) và có link thành phẩm.

@@ -198,6 +198,23 @@ class TestTruePeakFix(unittest.TestCase):
         self.assertEqual(res["true_peak_status"], "pass")
         self.assertIsNone(res["true_peak_dbtp"])
 
+    def test_render_b2_with_bgm_ducking_passes_check_py(self) -> None:
+        """BGM amix + ducking (-26 dB) keeps voiceover -14 LUFS and TP <= -1.0 dBTP."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            vid = _make_bg_mp4(td_path / "bg.mp4")
+            vo = _make_loud_wav(td_path / "vo.wav")
+            bgm = _make_loud_wav(td_path / "bgm.wav", seconds=2.5)
+            out = td_path / "ep_bgm.mp4"
+            res = render_b2_episode(vid, vo, out, bgm_path=bgm, bgm_duck_db=-26.0)
+            self.assertTrue(res["bgm_mixed"])
+            self.assertEqual(res["bgm_duck_db"], -26.0)
+            self.assertEqual(res["true_peak_status"], "pass")
+            self.assertLessEqual(res["true_peak_dbtp"], -1.0)
+            report = check_delivery(out, platform="youtube")
+            self.assertEqual(report["status"], "pass")
+            self.assertEqual(report["failed"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

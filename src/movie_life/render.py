@@ -1015,8 +1015,10 @@ def render_b2_episode(
     out_mp4: Path,
     ass_path: Path | None = None,
     vertical: bool = False,
+    bgm_path: Path | None = None,
+    bgm_duck_db: float = -26.0,
 ) -> dict[str, Any]:
-    """B2 thin-layer render: loop visual bed to match TTS audio length + burn optional ASS."""
+    """B2 thin-layer render: loop visual bed to match TTS audio length + optional BGM ducking + optional ASS."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     target_w, target_h = (1080, 1920) if vertical else (1920, 1080)
     vf_parts = [
@@ -1030,7 +1032,10 @@ def render_b2_episode(
     vol = _probe_audio_volume(audio_in)
     max_db = vol.get("max_volume_db")
     has_audio = max_db is not None and max_db > -80.0
-    stats = _probe_loudnorm_stats(audio_in) if has_audio else None
+    use_bgm = has_audio and bgm_path is not None
+    if use_bgm and not bgm_path.exists():
+        raise FileNotFoundError(f"BGM file not found: {bgm_path}")
+    stats = _probe_loudnorm_stats(audio_in) if (has_audio and not use_bgm) else None
 
     def build_cmd(tp_ceiling: float) -> list[str]:
         cmd = [
@@ -1042,10 +1047,30 @@ def render_b2_episode(
             str(video_in),
             "-i",
             str(audio_in),
-            "-map",
-            "0:v:0",
-            "-map",
-            "1:a:0",
+        ]
+        if use_bgm:
+            cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
+            ln_filter = _loudnorm_filter(None, tp_ceiling)
+            filter_complex = (
+                f"[1:a]aresample=44100[vo];"
+                f"[2:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
+                f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
+                f"[mix]{ln_filter}[aout]"
+            )
+            cmd += [
+                "-filter_complex",
+                filter_complex,
+                "-map",
+                "0:v:0",
+                "-map",
+                "[aout]",
+            ]
+        else:
+            cmd += ["-map", "0:v:0", "-map", "1:a:0"]
+            if has_audio:
+                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+
+        cmd += [
             "-vf",
             ",".join(vf_parts),
             "-c:v",
@@ -1056,10 +1081,6 @@ def render_b2_episode(
             "23",
             "-pix_fmt",
             "yuv420p",
-        ]
-        if has_audio:
-            cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
-        cmd += [
             "-c:a",
             "aac",
             "-b:a",
@@ -1080,6 +1101,8 @@ def render_b2_episode(
         "bytes": out_mp4.stat().st_size,
         "duration_sec": probe_media_duration(out_mp4),
         "resolution": f"{target_w}x{target_h}",
+        "bgm_mixed": use_bgm,
+        "bgm_duck_db": bgm_duck_db if use_bgm else None,
         "elapsed_sec": elapsed,
         **loud,
     }
@@ -1213,6 +1236,8 @@ def main() -> None:
     p_b2.add_argument("--out", type=Path, required=True)
     p_b2.add_argument("--ass", type=Path, default=None)
     p_b2.add_argument("--vertical", action="store_true")
+    p_b2.add_argument("--bgm", type=Path, default=None)
+    p_b2.add_argument("--bgm-duck-db", type=float, default=-26.0)
 
     p_b3 = sub.add_parser("b3", help="Cut 9:16 Shorts from source MP4 + highlights JSON")
     p_b3.add_argument("--source", type=Path, required=True)
@@ -1228,7 +1253,15 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.cmd == "b2":
-        res = render_b2_episode(args.video, args.audio, args.out, args.ass, args.vertical)
+        res = render_b2_episode(
+            args.video,
+            args.audio,
+            args.out,
+            args.ass,
+            args.vertical,
+            bgm_path=args.bgm,
+            bgm_duck_db=args.bgm_duck_db,
+        )
         print(json.dumps(res, ensure_ascii=False, indent=2))
     elif args.cmd == "b3":
         highlights = json.loads(args.highlights.read_text(encoding="utf-8"))

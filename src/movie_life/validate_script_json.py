@@ -31,6 +31,11 @@ Two schema variants are accepted (both exist in the repo):
     ``word_count_with_cta``.
   * 12m format (eleceed_12m): beats with ``id`` 1..N, ``beats_count``,
     ``total_duration_sec`` and ``cta_cue_display`` / ``cta_cue_tts``.
+    The real eleceed_12m file itself uses key ``beat`` (not ``id``),
+    ``word_count`` = TTS count with a separate ``word_count_display``,
+    ``full_script_display`` (not ``full_script``), and a ``cta_cue``
+    dict with display/TTS text but no timing — all four are accepted
+    as aliases / the untimed-CTA case (hub tasks #1513/#1514).
 
 CLI usage (exit code != 0 on failure, so Gate 1 blocks TTS)::
 
@@ -225,9 +230,11 @@ def validate_script_json(
         )
 
     # --- 3. Beat IDs 1..N (only when beats carry an id) -----------------
+    # Accepts 'id', 'beat_id' and 'beat' (the real eleceed_12m file uses
+    # key 'beat' 1..50; without this alias the check was silently skipped).
     ids = []
     for i, beat in enumerate(beats):
-        beat_id = beat.get("id", beat.get("beat_id"))
+        beat_id = beat.get("id", beat.get("beat_id", beat.get("beat")))
         if beat_id is not None:
             ids.append((i, beat_id))
     if ids:
@@ -295,7 +302,18 @@ def validate_script_json(
         else:
             cta_tts_text = tts
             cta_tts_words = count_words(tts)
-        start, end = _beat_timing(cta_cue, label, errors)
+        # A cta_cue dict WITHOUT timing keys is an untimed CTA (the real
+        # eleceed_12m file: dict {cta_cue_display, cta_cue_tts}, beat 50
+        # already ends at 720s). Only require t_start/t_end when the dict
+        # carries timing at all; a partially-timed dict still errors.
+        has_timing = any(
+            k in cta_cue
+            for k in ("t_start", "t_end", "start_sec", "end_sec", "start", "end")
+        )
+        if has_timing:
+            start, end = _beat_timing(cta_cue, label, errors)
+        else:
+            start = end = None
         if start is not None and end is not None:
             if end <= start:
                 errors.append(f"cta_cue: t_end ({end}) phải > t_start ({start})")
@@ -406,7 +424,10 @@ def validate_script_json(
     stats["word_count_tts"] = tts_sum
 
     # --- 6. Word counts ----------------------------------------------------
-    full_script = data.get("full_script")
+    # 'full_script_display' is the display-script alias used by the real
+    # eleceed_12m file (instead of 'full_script'); without it the
+    # full_script check was silently skipped.
+    full_script = data.get("full_script", data.get("full_script_display"))
     if isinstance(full_script, str):
         if count_words(full_script) != display_sum:
             errors.append(
@@ -436,7 +457,7 @@ def validate_script_json(
                 "full_script_tts khớp số từ nhưng khác chuỗi nối narration_tts "
                 "các beat (khoảng trắng/câu chữ)"
             )
-    for key in ("word_count_script", "word_count"):
+    for key in ("word_count_script",):
         if key in data:
             declared = data[key]
             if not isinstance(declared, int) or isinstance(declared, bool):
@@ -446,6 +467,37 @@ def validate_script_json(
                     f"{key}={declared} nhưng tổng narration_display "
                     f"các beat là {display_sum} từ"
                 )
+    # 'word_count' is the TTS count when 'word_count_display' is declared
+    # (real eleceed_12m: word_count=2033 TTS, word_count_display=2043
+    # display). Without word_count_display it keeps the legacy comparison
+    # against the display sum (parasite-era scripts have no plain
+    # 'word_count' key at all).
+    if "word_count" in data:
+        declared = data["word_count"]
+        if not isinstance(declared, int) or isinstance(declared, bool):
+            errors.append(f"'word_count' phải là số nguyên, nhận được {declared!r}")
+        else:
+            if "word_count_display" in data:
+                target, target_label = tts_sum, "narration_tts"
+            else:
+                target, target_label = display_sum, "narration_display"
+            if declared != target:
+                errors.append(
+                    f"word_count={declared} nhưng tổng {target_label} "
+                    f"các beat là {target} từ"
+                )
+    if "word_count_display" in data:
+        declared = data["word_count_display"]
+        if not isinstance(declared, int) or isinstance(declared, bool):
+            errors.append(
+                "'word_count_display' phải là số nguyên, "
+                f"nhận được {declared!r}"
+            )
+        elif declared != display_sum:
+            errors.append(
+                f"word_count_display={declared} nhưng tổng narration_display "
+                f"các beat là {display_sum} từ"
+            )
     if "word_count_tts" in data:
         declared = data["word_count_tts"]
         if not isinstance(declared, int) or isinstance(declared, bool):

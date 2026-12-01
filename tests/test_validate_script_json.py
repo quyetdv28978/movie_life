@@ -84,7 +84,101 @@ def _eleceed_style_script(n_beats=3, beat_secs=12):
     }
 
 
+def _real_eleceed_shape_script(n_beats=50):
+    """Synthetic script in the REAL eleceed_12m file shape (hub #1513/#1514):
+    beats use key 'beat' (not 'id'), cta_cue is a dict with display/TTS
+    text but NO timing, word_count is the TTS count with a separate
+    word_count_display, and the script text lives in 'full_script_display'.
+    Display and TTS word counts deliberately differ (13 vs 10 words/beat)
+    so a validator that mixes the two fields must fail."""
+    beats = []
+    words_display = []
+    words_tts = []
+    for i in range(1, n_beats + 1):
+        display = "Câu chuyện ở beat này kể về nhân vật chính và bạn bè."
+        tts = "Câu chuyện ở beat này kể về nhân vật chính."
+        start = (i - 1) * 14.4
+        end = 720.0 if i == n_beats else i * 14.4
+        beats.append({
+            "beat": i,
+            "t_start": start,
+            "t_end": end,
+            "narration_display": display,
+            "narration_tts": tts,
+            "visual_prompt": f"Cinematic shot for beat {i}, no text",
+        })
+        words_display.append(display)
+        words_tts.append(tts)
+    cta_display = "Bạn thích nhân vật nào nhất? Bình luận bên dưới nhé."
+    cta_tts = "Bạn thích nhân vật nào nhất? Bình luận bên dưới nhé."
+    return {
+        "episode_id": "eleceed_12m_real_shape",
+        "beats_count": n_beats,
+        "total_duration_sec": 720,
+        "beats": beats,
+        "full_script_display": " ".join(words_display),
+        "full_script_tts": " ".join(words_tts),
+        "word_count": sum(count_words(w) for w in words_tts),
+        "word_count_display": sum(count_words(w) for w in words_display),
+        "word_count_tts": sum(count_words(w) for w in words_tts),
+        "cta_cue": {"cta_cue_display": cta_display, "cta_cue_tts": cta_tts},
+        "tts_rules": {"no_raw_digits": True, "voice": "khanh_vy"},
+    }
+
+
 class TestValidateScriptJson(unittest.TestCase):
+    def test_valid_real_eleceed_shape(self):
+        """Regression for hub #1513/#1514: the real eleceed_12m shape
+        (key 'beat', untimed cta_cue dict, word_count=TTS +
+        word_count_display, full_script_display) must Gate 1 PASS."""
+        data = _real_eleceed_shape_script()
+        report = validate_script_json(data, expect_beats=50, expect_duration=720)
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.errors, [])
+        self.assertEqual(report.stats["beats"], 50)
+        self.assertEqual(report.stats["total_duration_sec"], 720)
+        self.assertTrue(report.stats["beat_ids_sequential"])
+        self.assertEqual(report.stats["word_count_display"], 650)
+        self.assertEqual(report.stats["word_count_tts"], 500)
+
+    def test_real_eleceed_shape_mismatches_still_fail(self):
+        """The aliases must not weaken the gate: each wrong field still FAILs."""
+        data = _real_eleceed_shape_script()
+        data["word_count"] = 650  # display count in the TTS field
+        self.assertFalse(validate_script_json(data).valid)
+
+        data = _real_eleceed_shape_script()
+        data["word_count_display"] = 999
+        report = validate_script_json(data)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("word_count_display" in e for e in report.errors))
+
+        data = _real_eleceed_shape_script()
+        data["beats"][1]["beat"] = 3  # ID gap via the 'beat' alias
+        report = validate_script_json(data)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("ID beat" in e for e in report.errors))
+
+        data = _real_eleceed_shape_script()
+        data["full_script_display"] = "chỉ vài từ"
+        self.assertFalse(validate_script_json(data).valid)
+
+        data = _real_eleceed_shape_script()
+        data["cta_cue"]["t_start"] = 720.0  # half-timed CTA dict
+        report = validate_script_json(data)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("t_start/t_end" in e for e in report.errors))
+
+    def test_word_count_legacy_without_display_field(self):
+        """Without word_count_display, plain word_count keeps comparing
+        against the display sum (parasite-era behaviour)."""
+        data = _real_eleceed_shape_script()
+        del data["word_count_display"]
+        data["word_count"] = 650  # display sum: legacy PASS
+        self.assertTrue(validate_script_json(data).valid, data)
+        data["word_count"] = 500  # TTS sum: legacy FAIL
+        self.assertFalse(validate_script_json(data).valid)
+
     def test_valid_eleceed_style(self):
         data = _eleceed_style_script()
         report = validate_script_json(data)
@@ -250,6 +344,18 @@ class TestValidateScriptCli(unittest.TestCase):
         else:
             path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         return path
+
+    def test_cli_pass_real_eleceed_shape(self):
+        """CLI on the real eleceed_12m shape (hub #1513/#1514) exits 0."""
+        with tempfile.TemporaryDirectory() as td:
+            script = self._write(td, "eleceed.json", _real_eleceed_shape_script())
+            report_path = Path(td) / "gate1_report.json"
+            rc = main([str(script), "--report", str(report_path),
+                       "--expect-beats", "50", "--expect-duration", "720"])
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertTrue(report["valid"])
+            self.assertTrue(report["stats"]["beat_ids_sequential"])
 
     def test_cli_pass_writes_gate1_report(self):
         with tempfile.TemporaryDirectory() as td:

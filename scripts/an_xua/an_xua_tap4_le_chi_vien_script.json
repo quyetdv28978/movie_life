@@ -1,0 +1,751 @@
+{
+  "title": "Lệ Chi Viên — Hai mươi hai năm minh oan: giọt máu còn lại",
+  "series": "Án xưa Việt Nam",
+  "episode": "Tập 4 — Lệ Chi Viên: Hai mươi hai năm minh oan (~10 phút)",
+  "ep_id": "an_xua_tap4_le_chi_vien",
+  "ref": "Task #1907 (Research brief CĐ0 tập 4, phương án B TechLead chốt #1899, trả #1899; giữ nguyên 41 beat thân bài v3 đã QA ĐẠT, chỉ bổ sung 5 beat cầu nối; file gốc v3: le_chi_vien_10m_2_script_v3.json, 41 beat, 1376 từ)",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Cuộc Sống Thực Sự Của Một Tiểu Thư Đại Việt Xưa | Chuyện Xưa Chill Dễ Ngủ (https://www.youtube.com/watch?v=1dBOvDA5Qtk)",
+    "format": "Video dài (~60 phút trở lên), kể theo trạm đời: 0:00 Chiếc gương đồng và những phận đời; 0:48 Ba cô gái trong khuê phòng; 3:15 Nề nếp gia phong nhà quan; 6:23 Những ngày chờ đợi tin vui; 10:28 Thầy đồ và những bài học; 21:09 Nghi lễ cưới hỏi truyền thống; 42:47 Tiếng trẻ thơ trong ngôi nhà mới; 53:32 Khi mái tóc đã điểm bạc",
+    "at_t881s": "t=881s (14:41) nằm trong chương 'Thầy đồ và những bài học' (10:28-21:09): kể chậm bằng chi tiết đời sống thường nhật, không cao trào, giọng đều ru ngủ",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; mở bằng hai đứa bé chào đời quanh đêm án rồi đi theo hai mươi hai năm của hai giọt máu; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
+    "structure": "Mở (hai đứa bé chào đời quanh đêm án) / Thân (các trạm đời theo trình tự thời gian: người mẹ mang thai -> đêm án và bản án -> những năm ẩn mình -> tháng bảy năm 1464 -> vì sao không truy cứu) / Kết (vườn vải ngày nay + chúc ngủ ngon)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1: mở bằng hai đứa bé, thân kể theo trình tự thời gian hai mươi hai năm, kết bằng vườn vải ngày nay + chúc ngủ ngon; tư liệu mới (phần 3 + phần 5) chiếm một nửa kịch bản, phần nhắc lại tập 1 (phần 2) giữ tối đa khoảng một phút",
+    "limitation": "Không lấy được transcript trực tiếp của video (YouTube chỉ trả description + chapter list); phân tích dựa trên description, danh sách chương và style guide Chuyện Xưa đã chốt trong workspace"
+  },
+  "duration_sec": 579,
+  "duration_target_s": 579,
+  "beat_duration_s": 15,
+  "target_word_count": "1876-2076",
+  "actual_word_count": 1997,
+  "word_count": 1997,
+  "beats_count": 46,
+  "qa_notes_applied": "41 beats, 15s/beat; không beat nào vượt 45 từ (tối đa 40 từ); số liệu chỉ dùng ngày âm lịch; giả thuyết/dã sử ghi rõ là giả thuyết, dã sử (chuyện Ngọc Dao được cưu mang chỉ là dã sử, Toàn thư không ghi); truyền thuyết rắn chỉ nhắc một beat, ghi rõ đã bị bác bỏ; Toàn thư về minh oan chỉ ghi một câu, không có chữ oan — Tán Trù bá, một trăm mẫu ruộng thờ, Đồng tri châu ghi rõ nguồn Cương mục; câu thơ Ức Trai là thơ vua do Phan Huy Chú ghi lại, không phải lời chiếu; sửa theo [FIX] Gate 1 #1658: giữ nguyên 100% lời kể đã duyệt #1645, chỉ chuẩn hóa tên trường schema. | Bổ sung #1907 (phương án B): 3 beat cầu nối đầu + 2 beat kết, tổng cộng thêm 621 từ; 41 beat gốc giữ nguyên nội dung. duration_sec tính theo tốc độ đo thực 169 từ ≈ 49 giây (KorvaTTS giọng Khánh Vy), không dùng khung danh nghĩa 15 giây/beat. Lưu ý cho research/editor: mỗi beat cầu nối dài ~120 từ, đọc thực tế ~35 giây, vượt khung 15 giây danh nghĩa — nếu cần, editor/AGY có thể tách mỗi beat cầu nối thành 2-3 beat 15 giây khi dựng, không sửa lời.",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo sử liệu (Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục) và nghiên cứu hiện đại, viết lại bằng lời văn mới cho nhịp kể chậm, nối tiếp tập 1 Lệ Chi Viên. Chuyện Ngô Thị Ngọc Dao được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, Toàn thư không ghi. Nguyên nhân cái chết của vua Lê Thái Tông đến nay chưa rõ; các giả thuyết về hung thủ được ghi rõ là giả thuyết, không phải kết luận. Truyền thuyết rắn báo oán chỉ nhắc lại với ghi chú đã bị bác bỏ. Bản tập 4 bổ sung 5 beat cầu nối theo brief #1907 (phương án B): nối tập 3 Lê Sát 1437 và gợi mở tập 5 Nguyễn Văn Thành 1816-1817; 41 beat thân bài giữ nguyên bản v3 đã QA ĐẠT.",
+  "sources": [
+    "Đại Việt sử ký toàn thư (bản dịch Viện Sử học)",
+    "Khâm định Việt sử thông giám cương mục, Chính biên quyển 17/19/20",
+    "Chu Thiên (1943) — truyền thuyết chùa Huy Văn (dã sử)",
+    "Phan Huy Chú — ghi lại câu thơ của vua Lê Thánh Tông",
+    "Giả thuyết Nguyễn Thị Anh chủ mưu: Phan Duy Kha, Lã Duy Lan, Đinh Công Vĩ",
+    "Wikipedia Vụ án Lệ Chi Viên / Lê Thánh Tông / Nguyễn Trãi; nghiencuulichsu.com; congthuong.vn; hanoimoi.vn; VOER Vụ án Lệ Chi Viên"
+  ],
+  "fact_check_sources": [
+    "Đại Việt sử ký toàn thư (bản dịch Viện Sử học)",
+    "Khâm định Việt sử thông giám cương mục, Chính biên quyển 17/19/20",
+    "Chu Thiên (1943) — truyền thuyết chùa Huy Văn (dã sử)",
+    "Phan Huy Chú — ghi lại câu thơ của vua Lê Thánh Tông",
+    "Giả thuyết Nguyễn Thị Anh chủ mưu: Phan Duy Kha, Lã Duy Lan, Đinh Công Vĩ",
+    "Wikipedia Vụ án Lệ Chi Viên / Lê Thánh Tông / Nguyễn Trãi; nghiencuulichsu.com; congthuong.vn; hanoimoi.vn; VOER Vụ án Lệ Chi Viên"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lệ Chi Viên",
+      "type": "địa danh",
+      "note": "đọc 'Lệ Chi Viên', nghĩa là vườn vải"
+    },
+    {
+      "name": "Nguyễn Trãi",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Trãi', hiệu Ức Trai"
+    },
+    {
+      "name": "Ức Trai",
+      "type": "hiệu",
+      "note": "đọc 'Ức Trai'"
+    },
+    {
+      "name": "Nguyễn Thị Lộ",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Thị Lộ', nhấn 'Lộ'"
+    },
+    {
+      "name": "Lê Thái Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thái Tông'"
+    },
+    {
+      "name": "Lê Tư Thành",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Tư Thành', sau là vua Lê Thánh Tông"
+    },
+    {
+      "name": "Lê Thánh Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thánh Tông'"
+    },
+    {
+      "name": "Ngô Thị Ngọc Dao",
+      "type": "nhân vật",
+      "note": "đọc 'Ngô Thị Ngọc Dao'"
+    },
+    {
+      "name": "Nguyễn Thị Anh",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Thị Anh'"
+    },
+    {
+      "name": "Phạm Thị Mẫn",
+      "type": "nhân vật",
+      "note": "đọc 'Phạm Thị Mẫn'"
+    },
+    {
+      "name": "Anh Vũ",
+      "type": "nhân vật",
+      "note": "đọc 'Anh Vũ'"
+    },
+    {
+      "name": "Phạm Anh Vũ",
+      "type": "nhân vật",
+      "note": "đọc 'Phạm Anh Vũ'"
+    },
+    {
+      "name": "Lê Đạt",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Đạt', học trò Nguyễn Trãi"
+    },
+    {
+      "name": "Lê Nhân Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Nhân Tông'"
+    },
+    {
+      "name": "Lê Nghi Dân",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Nghi Dân'"
+    },
+    {
+      "name": "Nguyễn Xí",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Xí'"
+    },
+    {
+      "name": "Đinh Liệt",
+      "type": "nhân vật",
+      "note": "đọc 'Đinh Liệt'"
+    },
+    {
+      "name": "Lê Tương Dực",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Tương Dực'"
+    },
+    {
+      "name": "Tán Trù bá",
+      "type": "tước",
+      "note": "đọc 'Tán Trù bá'"
+    },
+    {
+      "name": "Đồng tri châu",
+      "type": "chức",
+      "note": "đọc 'Đồng tri châu'"
+    },
+    {
+      "name": "Hương cống",
+      "type": "danh",
+      "note": "đọc 'Hương cống'"
+    },
+    {
+      "name": "Tế Văn hầu",
+      "type": "tước",
+      "note": "đọc 'Tế Văn hầu'"
+    },
+    {
+      "name": "Huy Văn",
+      "type": "địa danh",
+      "note": "đọc 'Huy Văn', làng/chùa Huy Văn"
+    },
+    {
+      "name": "Dự Quần",
+      "type": "địa danh",
+      "note": "đọc 'Dự Quần'"
+    },
+    {
+      "name": "Bồn Man",
+      "type": "địa danh",
+      "note": "đọc 'Bồn Man', xứ Bồn Man"
+    },
+    {
+      "name": "Đại Lai",
+      "type": "địa danh",
+      "note": "đọc 'Đại Lai', thôn Đại Lai"
+    },
+    {
+      "name": "Gia Bình",
+      "type": "địa danh",
+      "note": "đọc 'Gia Bình', huyện Gia Bình"
+    },
+    {
+      "name": "Bắc Ninh",
+      "type": "địa danh",
+      "note": "đọc 'Bắc Ninh', tỉnh Bắc Ninh"
+    },
+    {
+      "name": "Nhâm Tuất",
+      "type": "niên hiệu",
+      "note": "đọc 'Nhâm Tuất'"
+    },
+    {
+      "name": "Chu Thiên",
+      "type": "nhân vật",
+      "note": "đọc 'Chu Thiên', sách chép năm một nghìn chín trăm bốn mươi ba"
+    },
+    {
+      "name": "Phan Huy Chú",
+      "type": "nhân vật",
+      "note": "đọc 'Phan Huy Chú'"
+    },
+    {
+      "name": "Phan Duy Kha",
+      "type": "nhân vật",
+      "note": "đọc 'Phan Duy Kha'"
+    },
+    {
+      "name": "Lã Duy Lan",
+      "type": "nhân vật",
+      "note": "đọc 'Lã Duy Lan'"
+    },
+    {
+      "name": "Đinh Công Vĩ",
+      "type": "nhân vật",
+      "note": "đọc 'Đinh Công Vĩ'"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư",
+      "type": "sách",
+      "note": "đọc 'Đại Việt sử ký toàn thư'"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "type": "sách",
+      "note": "đọc 'Khâm định Việt sử thông giám cương mục', gọi tắt Cương mục"
+    },
+    {
+      "name": "Lê Sát",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Sát', quyền thần triều Lê sơ"
+    },
+    {
+      "name": "Lê Thái Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thái Tông', lên ngôi năm một nghìn bốn trăm ba mươi ba"
+    },
+    {
+      "name": "Nguyễn Văn Thành",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Văn Thành', Tổng trấn Bắc Thành"
+    },
+    {
+      "name": "Nguyễn Văn Thuyên",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Văn Thuyên', con trai Nguyễn Văn Thành"
+    },
+    {
+      "name": "Hoàng Việt luật lệ",
+      "type": "tác phẩm",
+      "note": "đọc 'Hoàng Việt luật lệ', bộ luật triều Nguyễn"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "research",
+  "brief_task_id": 1907,
+  "previous_episode": "an_xua_tap3_le_sat",
+  "compliance_notes": [
+    "Chỉ dùng ngày âm lịch; khoảng cách sinh — băng hà là mười ba ngày, không phải mười bốn ngày",
+    "Tru di ngày mười sáu tháng tám, mười hai ngày sau đêm án",
+    "Minh oan tháng bảy âm lịch năm 1464 theo Toàn thư, không dùng tháng tám; lên ngôi 1460 cách minh oan bốn năm, không phải lập tức",
+    "Toàn thư chỉ ghi một câu, không có chữ oan; Tán Trù bá, một trăm mẫu ruộng thờ, Đồng tri châu là do Cương mục ghi thêm",
+    "Câu thơ Ức Trai tâm thượng quang Khuê tảo là thơ vua do Phan Huy Chú ghi lại, không phải lời chiếu",
+    "Truyền thuyết rắn chỉ nhắc một beat, ghi rõ đã bị bác bỏ; không lặp ba giả thuyết tập một",
+    "Không dùng chi tiết 1453 (research chưa đối chiếu Toàn thư)",
+    "Chuyện Ngô Thị Ngọc Dao được Nguyễn Trãi — Thị Lộ cưu mang ghi rõ là dã sử, không có trong Toàn thư",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt",
+    "Phần 3 + phần 5 là tư liệu mới, chiếm hơn một nửa kịch bản; phần 2 tối đa khoảng một phút",
+    "Cầu nối #1907: không thêm góc mới, không sửa thân bài v3; veto #1804 vẫn giữ (không dùng góc 22 năm minh oan làm góc mới ở phần bổ sung).",
+    "Beat cầu nối nhắc Lê Sát 1437 và Nguyễn Văn Thành 1816-1817 đúng sự kiện đã kiểm chứng trong brief #1907; vụ Thành chỉ gợi mở, không kể lại."
+  ],
+  "narration_tts": "Trước khi đến đêm ở Lệ Chi Viên, ta phải quay lại năm một nghìn bốn trăm ba mươi bảy. Năm ấy, vua Lê Thái Tông hạ Lê Sát. Lê Sát là quyền thần từng cùng Thái Tổ dựng nghiệp Lam Sơn, từng giữ triều chính khi vua còn nhỏ. Thái Tông lên ngôi năm một nghìn bốn trăm ba mươi ba, khi mới mười một tuổi. Quyền thần lấn vua trẻ. Triều đình rối ren. Rồi một chiếu chỉ giáng xuống. Lê Sát bị ép phải tự sát. Triều thần im lặng. Vua trẻ lấy lại được triều chính, nhưng cái giá của một lần hạ thần cũng không nhỏ. Năm năm sau, chính nhà vua ấy lại băng hà, cũng đột ngột, cũng để lại một triều đình chưa kịp chuẩn bị. Ngày hai mươi bảy tháng bảy âm lịch, năm một nghìn bốn trăm bốn mươi hai, vua Thái Tông đi tuần miền Đông. Nguyễn Trãi ra đón vua ở chùa Côn Sơn. Vua dừng lại, trò chuyện, rồi tiếp tục đi. Bốn ngày sau, ngày mùng bốn tháng tám âm lịch, vua về Lệ Chi Viên. Đó là vườn vải ở xã Đại Lai, đất Gia Bình, Bắc Ninh ngày nay. Đêm ấy, vua thức suốt đêm với Nguyễn Thị Lộ. Rạng sáng, vua băng hà. Vua mới hai mươi tuổi, tính theo tuổi ta. Một vị vua trẻ, vừa hạ được quyền thần năm năm trước, bỗng dưng nằm xuống trong một đêm hè ở vườn vải. Triều đình bàng hoàng. Không ai ngờ đêm ấy lại mở ra một vụ án lớn nhất triều Lê sơ. Ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vua băng hà, án tru di tam tộc giáng xuống Nguyễn Trãi và Nguyễn Thị Lộ. Cả một dòng họ bị cuốn vào một đêm ở vườn vải. Sử chép vụ án ấy bằng những dòng ngắn ngủi, lạnh lùng. Nhưng đằng sau những dòng ấy còn nhiều điều chưa được nói hết. Ai là người có lợi nhất khi vua băng hà. Ai là người muốn Nguyễn Trãi phải chết. Và vì sao một vụ án lại treo lơ lửng nhiều năm sau đó, không ai dám nhắc. Đêm nay, ta kể lại từ đầu. Từ một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Có một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Hai mươi hai năm sau, chính đứa bé ấy rửa oan cho người đã cứu mẹ con nó. Đêm nay, ta kể về hai giọt máu còn lại của năm một nghìn bốn trăm bốn mươi hai. Một đứa lên ngôi vua. Một đứa được trả lại họ Nguyễn. Mùa hạ năm Nhâm Tuất, trong cung có một người đàn bà mang thai tên Ngô Thị Ngọc Dao. Bà được vua yêu thương, nên bị hoàng hậu Nguyễn Thị Anh ganh ghét, phải lánh khỏi cung trong lặng lẽ. Chuyện bà được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, sách Chu Thiên chép lại năm một nghìn chín trăm bốn mươi ba. Toàn thư không ghi chuyện này. Ngày hai mươi tháng bảy, tại làng Huy Văn, Ngọc Dao sinh một bé trai tên Lê Tư Thành, chào đời trong một mái chùa nghèo, giữa những lời cầu nguyện thầm lặng. Mười ba ngày sau, đêm mồng bốn tháng tám, vua Lê Thái Tông băng hà ở Lệ Chi Viên. Đứa bé vừa chào đời đã mồ côi cha, chưa biết mình là hoàng tử. Cùng lúc ấy, ở một nơi khác, một người đàn bà khác cũng đang chạy trốn. Bà Phạm Thị Mẫn, vợ thứ tư của Nguyễn Trãi, mang trong bụng đứa con của ông. Đứa bé ấy chào đời trong lúc mẹ trốn chạy, không có tên tuổi, không có quê quán. Người ta gọi nó là Anh Vũ, con của một người đang bị truy lùng. Đêm vua băng, triều đình rối loạn. Mười hai ngày sau, ngày mười sáu tháng tám, bản án tru di tam tộc giáng xuống nhà Nguyễn Trãi. Tập trước đã kể đêm ấy thật kỹ. Có người kể chuyện rắn thần báo oán trong đêm vua băng. Chuyện ấy đã bị bác bỏ, không có trong chính sử, và ta sẽ không kể lại nữa. Người ta cũng đặt ra nhiều giả thuyết về kẻ chủ mưu, có giả thuyết nhắc tên Nguyễn Thị Anh, của các ông Phan Duy Kha, Lã Duy Lan và Đinh Công Vĩ. Nhưng đó vẫn chỉ là giả thuyết. Sử sách không kết tội ai, và ta cũng không kết tội ai trong câu chuyện này. Sau bản án, hai đứa trẻ năm ấy mỗi đứa một ngả, và hai mươi hai năm bắt đầu từ đây. Anh Vũ lớn lên trong những ngày trốn chạy. Mẹ con bà Mẫn nương nhờ học trò Lê Đạt, rồi chạy vào xứ Bồn Man, nơi núi rừng che chở cho người không còn nhà. Ở xứ Bồn Man, mẹ con bà sống nhờ vào rừng núi và lòng tốt của người dân. Anh Vũ lớn lên giữa suối và nương rẫy, học bẫy cá, hái thuốc, nhớ quê qua lời mẹ. Sau nhiều năm lưu lạc, mẹ con bà trở về thôn Dự Quần. Anh Vũ đổi sang họ mẹ, thành Phạm Anh Vũ, sống như một đứa trẻ quê bình thường. Không ai ở Dự Quần biết cha nó là ai. Nó đi học, đi cày, lớn lên trong lặng lẽ, mang một cái tên không phải của cha mình. Trong khi đó, ở chùa Huy Văn, Tư Thành lớn lên giữa tiếng chuông và khói hương. Nó không biết mình là con vua, chỉ biết mình là đứa trẻ mồ côi được nhà chùa nuôi. Ngày ngày, Tư Thành quét sân chùa, gánh nước, học chữ cùng các sư. Nó lớn lên khỏe mạnh và hiếu học, như bao đứa trẻ quê khác. Tối đến, nó nghe các sư kể chuyện xưa. Hai đứa trẻ ấy không hề gặp nhau. Một đứa mang họ mẹ để sống sót. Một đứa lớn lên trong chùa, không biết ngai vàng đang chờ mình. Năm tháng trôi qua, triều đình thay vua liên tiếp. Lê Nhân Tông, rồi Lê Nghi Dân, những cái tên đến rồi đi, như mây bay qua mái chùa Huy Văn. Năm một nghìn bốn trăm sáu mươi, loạn Lê Nghi Dân nổ ra. Triều đình rối loạn, và những người trung thần nhớ đến đứa bé năm xưa ở chùa Huy Văn. Nguyễn Xí và Đinh Liệt rước Tư Thành lên ngôi. Đứa bé chào đời trong chùa năm ấy, nay thành vua Lê Thánh Tông. Những ngày đầu lên ngôi, vua trẻ lo dẹp loạn và ổn định triều đình. Việc minh oan cho Nguyễn Trãi phải chờ, vì ngôi vua còn chưa vững. Tư Thành lên ngôi năm một nghìn bốn trăm sáu mươi, nhưng phải bốn năm sau, đến năm một nghìn bốn trăm sáu mươi bốn, ngài mới minh oan cho Nguyễn Trãi. Bốn năm ấy không phải ngài quên. Một vị vua trẻ cần thời gian để vững ngôi, dẹp loạn, rồi mới dám lật lại một vụ án đã chôn vùi cả dòng họ. Trong bốn năm ấy, Phạm Anh Vũ vẫn là một người dân thường ở Dự Quần. Nó đỗ Hương cống bằng chính sức học của mình, chưa ai biết nó là con Nguyễn Trãi. Sử sách không ghi Anh Vũ nghĩ gì trong những năm ấy. Ta chỉ biết nó sống lặng lẽ, học hành chăm chỉ, như thể đang chờ một ngày được gọi đúng tên mình. Có lẽ nó vẫn nhớ lời mẹ dặn: sống cho tử tế, học cho giỏi, rồi sẽ có ngày tên cha được nhắc lại. Nó chờ ngày ấy, như người ta chờ nắng sau mưa. Và ngày ấy đến vào mùa thu năm một nghìn bốn trăm sáu mươi bốn, tháng bảy âm lịch, khi chiếu vua ban xuống, nhắc đến tên cha nó lần đầu tiên sau hai mươi hai năm. Đại Việt sử ký toàn thư chỉ ghi đúng một câu về việc này. Mùa thu, tháng bảy, ban cho Anh Vũ, con Nguyễn Trãi, chức quan huyện. Chỉ một câu, không có chữ oan. Sử quan thời ấy không viết rằng Nguyễn Trãi bị oan, chỉ lặng lẽ ghi việc con ông được làm quan. Nhưng một câu ấy đủ để cả nước hiểu, vì triều đình đã gọi đúng tên cha con họ. Sách Khâm định Việt sử thông giám cương mục, nhà Nguyễn soạn sau bốn trăm năm, ghi thêm nhiều chi tiết. Truy tặng Tán Trù bá, trả một trăm mẫu ruộng thờ, bổ Đồng tri châu. Những chi tiết ấy do Cương mục ghi, không phải Toàn thư chép. Ta phải nói rõ nguồn, để không nhầm lời soạn sau thành lời sử cùng thời. Có câu thơ rằng Ức Trai tâm thượng quang Khuê tảo. Đó là thơ của vua, do Phan Huy Chú ghi lại, không phải lời trong chiếu minh oan. Thơ là thơ, chiếu là chiếu. Vì sao vua minh oan mà không truy cứu ai? Có lẽ vì sau hai mươi hai năm, kẻ gây án đã không còn, và triều đình cần yên ổn hơn cần một phiên tòa nữa. Vua chọn cách trả lại danh dự, trả lại ruộng thờ, trả lại tên họ, thay vì mở lại vết thương cũ. Đó là cách một vị vua trẻ giữ yên đất nước. Từ đây, cái tên Nguyễn Trãi trở lại sách vở và lòng người. Con cháu ông được làm quan, được thờ cúng, không còn phải giấu họ mình nữa. Năm một nghìn năm trăm mười hai, vua Lê Tương Dực gia phong Nguyễn Trãi tước Tế Văn hầu. Từ đêm án năm một nghìn bốn trăm bốn mươi hai, đã tròn bảy mươi năm. Hôm nay, vườn vải Lệ Chi Viên vẫn còn ở thôn Đại Lai, huyện Gia Bình, tỉnh Bắc Ninh. Mùa vải chín, người ta vẫn đến, vẫn nhắc tên Nguyễn Trãi. Hai đứa trẻ năm một nghìn bốn trăm bốn mươi hai đã đi hết con đường của mình. Một đứa thành vua hiền. Một đứa được trả lại họ cha. Câu chuyện đêm nay xin dừng ở đây. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Vụ án Lệ Chi Viên khép lại ở năm một nghìn bốn trăm sáu mươi bốn. Nhưng câu chuyện về những vụ án chữ nghĩa thì chưa khép. Hơn ba trăm năm sau, sang triều Nguyễn, một vị công thần khác cũng chết vì một vụ án chữ nghĩa. Đó là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, làm Tổng trấn Bắc Thành, chủ biên bộ Hoàng Việt luật lệ. Năm một nghìn tám trăm mười sáu, một bài thơ của con trai ông, Nguyễn Văn Thuyên, bị dâng lên vua. Một bài thơ, một vụ án. Nguyễn Văn Thành chết năm một nghìn tám trăm mười bảy. Tập sau, ta sẽ kể vụ án ấy. Cũng một bài thơ. Cũng một công thần. Cũng một triều đình không tha. Từ năm một nghìn ba trăm hai mươi tám đến nay, ta đã đi qua bốn vụ án. Mỗi vụ một thời, một vua, một công thần. Nhưng điểm chung vẫn vậy. Quyền lực đổi thay. Lời nói ở lại. Và sử sách vẫn ghi. Đêm nay, câu chuyện xin dừng ở vườn vải Lệ Chi Viên. Nếu bạn còn thức, hãy thả lỏng, thở chậm. Tập sau, ta sang triều Nguyễn, gặp Nguyễn Văn Thành và bài thơ khiến một vị công thần phải chết. Chúc bạn ngủ ngon.",
+  "beats": [
+    {
+      "narration_display": "Trước khi đến đêm ở Lệ Chi Viên, ta phải quay lại năm một nghìn bốn trăm ba mươi bảy. Năm ấy, vua Lê Thái Tông hạ Lê Sát. Lê Sát là quyền thần từng cùng Thái Tổ dựng nghiệp Lam Sơn, từng giữ triều chính khi vua còn nhỏ. Thái Tông lên ngôi năm một nghìn bốn trăm ba mươi ba, khi mới mười một tuổi. Quyền thần lấn vua trẻ. Triều đình rối ren. Rồi một chiếu chỉ giáng xuống. Lê Sát bị ép phải tự sát. Triều thần im lặng. Vua trẻ lấy lại được triều chính, nhưng cái giá của một lần hạ thần cũng không nhỏ. Năm năm sau, chính nhà vua ấy lại băng hà, cũng đột ngột, cũng để lại một triều đình chưa kịp chuẩn bị.",
+      "narration_tts": "Trước khi đến đêm ở Lệ Chi Viên, ta phải quay lại năm một nghìn bốn trăm ba mươi bảy. Năm ấy, vua Lê Thái Tông hạ Lê Sát. Lê Sát là quyền thần từng cùng Thái Tổ dựng nghiệp Lam Sơn, từng giữ triều chính khi vua còn nhỏ. Thái Tông lên ngôi năm một nghìn bốn trăm ba mươi ba, khi mới mười một tuổi. Quyền thần lấn vua trẻ. Triều đình rối ren. Rồi một chiếu chỉ giáng xuống. Lê Sát bị ép phải tự sát. Triều thần im lặng. Vua trẻ lấy lại được triều chính, nhưng cái giá của một lần hạ thần cũng không nhỏ. Năm năm sau, chính nhà vua ấy lại băng hà, cũng đột ngột, cũng để lại một triều đình chưa kịp chuẩn bị.",
+      "section": "Cầu nối — Từ tập 3: năm 1437",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young king on a throne in a large empty palace hall, an old general kneeling far below, small figures in a vast space, no faces, no text",
+      "word_count": 134,
+      "bridge_added": true,
+      "beat": 1,
+      "start_sec": 0.0,
+      "end_sec": 38.85
+    },
+    {
+      "narration_display": "Ngày hai mươi bảy tháng bảy âm lịch, năm một nghìn bốn trăm bốn mươi hai, vua Thái Tông đi tuần miền Đông. Nguyễn Trãi ra đón vua ở chùa Côn Sơn. Vua dừng lại, trò chuyện, rồi tiếp tục đi. Bốn ngày sau, ngày mùng bốn tháng tám âm lịch, vua về Lệ Chi Viên. Đó là vườn vải ở xã Đại Lai, đất Gia Bình, Bắc Ninh ngày nay. Đêm ấy, vua thức suốt đêm với Nguyễn Thị Lộ. Rạng sáng, vua băng hà. Vua mới hai mươi tuổi, tính theo tuổi ta. Một vị vua trẻ, vừa hạ được quyền thần năm năm trước, bỗng dưng nằm xuống trong một đêm hè ở vườn vải. Triều đình bàng hoàng. Không ai ngờ đêm ấy lại mở ra một vụ án lớn nhất triều Lê sơ.",
+      "narration_tts": "Ngày hai mươi bảy tháng bảy âm lịch, năm một nghìn bốn trăm bốn mươi hai, vua Thái Tông đi tuần miền Đông. Nguyễn Trãi ra đón vua ở chùa Côn Sơn. Vua dừng lại, trò chuyện, rồi tiếp tục đi. Bốn ngày sau, ngày mùng bốn tháng tám âm lịch, vua về Lệ Chi Viên. Đó là vườn vải ở xã Đại Lai, đất Gia Bình, Bắc Ninh ngày nay. Đêm ấy, vua thức suốt đêm với Nguyễn Thị Lộ. Rạng sáng, vua băng hà. Vua mới hai mươi tuổi, tính theo tuổi ta. Một vị vua trẻ, vừa hạ được quyền thần năm năm trước, bỗng dưng nằm xuống trong một đêm hè ở vườn vải. Triều đình bàng hoàng. Không ai ngờ đêm ấy lại mở ra một vụ án lớn nhất triều Lê sơ.",
+      "section": "Cầu nối — Đêm ở Lệ Chi Viên",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet lychee garden at night, a small pagoda roof and a lantern-lit path among trees, mist, no faces, no text",
+      "word_count": 138,
+      "bridge_added": true,
+      "beat": 2,
+      "start_sec": 38.85,
+      "end_sec": 78.86
+    },
+    {
+      "narration_display": "Ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vua băng hà, án tru di tam tộc giáng xuống Nguyễn Trãi và Nguyễn Thị Lộ. Cả một dòng họ bị cuốn vào một đêm ở vườn vải. Sử chép vụ án ấy bằng những dòng ngắn ngủi, lạnh lùng. Nhưng đằng sau những dòng ấy còn nhiều điều chưa được nói hết. Ai là người có lợi nhất khi vua băng hà. Ai là người muốn Nguyễn Trãi phải chết. Và vì sao một vụ án lại treo lơ lửng nhiều năm sau đó, không ai dám nhắc. Đêm nay, ta kể lại từ đầu. Từ một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà.",
+      "narration_tts": "Ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vua băng hà, án tru di tam tộc giáng xuống Nguyễn Trãi và Nguyễn Thị Lộ. Cả một dòng họ bị cuốn vào một đêm ở vườn vải. Sử chép vụ án ấy bằng những dòng ngắn ngủi, lạnh lùng. Nhưng đằng sau những dòng ấy còn nhiều điều chưa được nói hết. Ai là người có lợi nhất khi vua băng hà. Ai là người muốn Nguyễn Trãi phải chết. Và vì sao một vụ án lại treo lơ lửng nhiều năm sau đó, không ai dám nhắc. Đêm nay, ta kể lại từ đầu. Từ một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà.",
+      "section": "Cầu nối — Mười hai ngày sau",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty courtyard of a mandarin residence at dawn, doors closed, a lone figure walking away in the distance, no faces, no text",
+      "word_count": 123,
+      "bridge_added": true,
+      "beat": 3,
+      "start_sec": 78.86,
+      "end_sec": 114.52
+    },
+    {
+      "beat": 4,
+      "section": "Hook",
+      "start_sec": 114.52,
+      "end_sec": 124.09,
+      "narration_display": "Có một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Hai mươi hai năm sau, chính đứa bé ấy rửa oan cho người đã cứu mẹ con nó.",
+      "narration_tts": "Có một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Hai mươi hai năm sau, chính đứa bé ấy rửa oan cho người đã cứu mẹ con nó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet Vietnamese village at dusk, a small pagoda roof among trees, soft mist, no faces, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 5,
+      "section": "Hook",
+      "start_sec": 124.09,
+      "end_sec": 133.08,
+      "narration_display": "Đêm nay, ta kể về hai giọt máu còn lại của năm một nghìn bốn trăm bốn mươi hai. Một đứa lên ngôi vua. Một đứa được trả lại họ Nguyễn.",
+      "narration_tts": "Đêm nay, ta kể về hai giọt máu còn lại của năm một nghìn bốn trăm bốn mươi hai. Một đứa lên ngôi vua. Một đứa được trả lại họ Nguyễn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two small boats drifting apart on a calm river at night, lantern light, no faces, no text",
+      "word_count": 31
+    },
+    {
+      "beat": 6,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 133.08,
+      "end_sec": 144.68,
+      "narration_display": "Mùa hạ năm Nhâm Tuất, trong cung có một người đàn bà mang thai tên Ngô Thị Ngọc Dao. Bà được vua yêu thương, nên bị hoàng hậu Nguyễn Thị Anh ganh ghét, phải lánh khỏi cung trong lặng lẽ.",
+      "narration_tts": "Mùa hạ năm Nhâm Tuất, trong cung có một người đàn bà mang thai tên Ngô Thị Ngọc Dao. Bà được vua yêu thương, nên bị hoàng hậu Nguyễn Thị Anh ganh ghét, phải lánh khỏi cung trong lặng lẽ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese palace garden in summer, a lone woman in ao dai walking slowly, no face close-up, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 7,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 144.68,
+      "end_sec": 156.27,
+      "narration_display": "Chuyện bà được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, sách Chu Thiên chép lại năm một nghìn chín trăm bốn mươi ba. Toàn thư không ghi chuyện này.",
+      "narration_tts": "Chuyện bà được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, sách Chu Thiên chép lại năm một nghìn chín trăm bốn mươi ba. Toàn thư không ghi chuyện này.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old pagoda courtyard, an elderly scholar couple welcoming a pregnant woman, no face close-up, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 8,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 156.27,
+      "end_sec": 165.84,
+      "narration_display": "Ngày hai mươi tháng bảy, tại làng Huy Văn, Ngọc Dao sinh một bé trai tên Lê Tư Thành, chào đời trong một mái chùa nghèo, giữa những lời cầu nguyện thầm lặng.",
+      "narration_tts": "Ngày hai mươi tháng bảy, tại làng Huy Văn, Ngọc Dao sinh một bé trai tên Lê Tư Thành, chào đời trong một mái chùa nghèo, giữa những lời cầu nguyện thầm lặng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a small village pagoda at dawn, villagers gathering outside, soft morning light, no face close-up, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 9,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 165.84,
+      "end_sec": 175.7,
+      "narration_display": "Mười ba ngày sau, đêm mồng bốn tháng tám, vua Lê Thái Tông băng hà ở Lệ Chi Viên. Đứa bé vừa chào đời đã mồ côi cha, chưa biết mình là hoàng tử.",
+      "narration_tts": "Mười ba ngày sau, đêm mồng bốn tháng tám, vua Lê Thái Tông băng hà ở Lệ Chi Viên. Đứa bé vừa chào đời đã mồ côi cha, chưa biết mình là hoàng tử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lychee garden at night under moonlight, still and silent, no faces, no text",
+      "word_count": 34
+    },
+    {
+      "beat": 10,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 175.7,
+      "end_sec": 185.27,
+      "narration_display": "Cùng lúc ấy, ở một nơi khác, một người đàn bà khác cũng đang chạy trốn. Bà Phạm Thị Mẫn, vợ thứ tư của Nguyễn Trãi, mang trong bụng đứa con của ông.",
+      "narration_tts": "Cùng lúc ấy, ở một nơi khác, một người đàn bà khác cũng đang chạy trốn. Bà Phạm Thị Mẫn, vợ thứ tư của Nguyễn Trãi, mang trong bụng đứa con của ông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a woman walking a forest path at dusk carrying a bundle, distant mountains, no face close-up, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 11,
+      "section": "Phần 1 — Người mẹ mang thai",
+      "start_sec": 185.27,
+      "end_sec": 194.84,
+      "narration_display": "Đứa bé ấy chào đời trong lúc mẹ trốn chạy, không có tên tuổi, không có quê quán. Người ta gọi nó là Anh Vũ, con của một người đang bị truy lùng.",
+      "narration_tts": "Đứa bé ấy chào đời trong lúc mẹ trốn chạy, không có tên tuổi, không có quê quán. Người ta gọi nó là Anh Vũ, con của một người đang bị truy lùng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a humble countryside hut at night, warm lamp light in the window, no faces, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 12,
+      "section": "Phần 2 — Đêm án và bản án",
+      "start_sec": 194.84,
+      "end_sec": 204.98,
+      "narration_display": "Đêm vua băng, triều đình rối loạn. Mười hai ngày sau, ngày mười sáu tháng tám, bản án tru di tam tộc giáng xuống nhà Nguyễn Trãi. Tập trước đã kể đêm ấy thật kỹ.",
+      "narration_tts": "Đêm vua băng, triều đình rối loạn. Mười hai ngày sau, ngày mười sáu tháng tám, bản án tru di tam tộc giáng xuống nhà Nguyễn Trãi. Tập trước đã kể đêm ấy thật kỹ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty ancient Vietnamese court hall, dark clouds outside, no faces, no text",
+      "word_count": 35
+    },
+    {
+      "beat": 13,
+      "section": "Phần 2 — Đêm án và bản án",
+      "start_sec": 204.98,
+      "end_sec": 213.68,
+      "narration_display": "Có người kể chuyện rắn thần báo oán trong đêm vua băng. Chuyện ấy đã bị bác bỏ, không có trong chính sử, và ta sẽ không kể lại nữa.",
+      "narration_tts": "Có người kể chuyện rắn thần báo oán trong đêm vua băng. Chuyện ấy đã bị bác bỏ, không có trong chính sử, và ta sẽ không kể lại nữa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a misty riverbank at night, reeds swaying, no faces, no text",
+      "word_count": 30
+    },
+    {
+      "beat": 14,
+      "section": "Phần 2 — Đêm án và bản án",
+      "start_sec": 213.68,
+      "end_sec": 225.28,
+      "narration_display": "Người ta cũng đặt ra nhiều giả thuyết về kẻ chủ mưu, có giả thuyết nhắc tên Nguyễn Thị Anh, của các ông Phan Duy Kha, Lã Duy Lan và Đinh Công Vĩ. Nhưng đó vẫn chỉ là giả thuyết.",
+      "narration_tts": "Người ta cũng đặt ra nhiều giả thuyết về kẻ chủ mưu, có giả thuyết nhắc tên Nguyễn Thị Anh, của các ông Phan Duy Kha, Lã Duy Lan và Đinh Công Vĩ. Nhưng đó vẫn chỉ là giả thuyết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: scholars in discussion in an old pavilion, seen from afar, no face close-up, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 15,
+      "section": "Phần 2 — Đêm án và bản án",
+      "start_sec": 225.28,
+      "end_sec": 236.3,
+      "narration_display": "Sử sách không kết tội ai, và ta cũng không kết tội ai trong câu chuyện này. Sau bản án, hai đứa trẻ năm ấy mỗi đứa một ngả, và hai mươi hai năm bắt đầu từ đây.",
+      "narration_tts": "Sử sách không kết tội ai, và ta cũng không kết tội ai trong câu chuyện này. Sau bản án, hai đứa trẻ năm ấy mỗi đứa một ngả, và hai mươi hai năm bắt đầu từ đây.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a forked dirt road between rice fields at sunset, no faces, no text",
+      "word_count": 38
+    },
+    {
+      "beat": 16,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 236.3,
+      "end_sec": 246.44,
+      "narration_display": "Anh Vũ lớn lên trong những ngày trốn chạy. Mẹ con bà Mẫn nương nhờ học trò Lê Đạt, rồi chạy vào xứ Bồn Man, nơi núi rừng che chở cho người không còn nhà.",
+      "narration_tts": "Anh Vũ lớn lên trong những ngày trốn chạy. Mẹ con bà Mẫn nương nhờ học trò Lê Đạt, rồi chạy vào xứ Bồn Man, nơi núi rừng che chở cho người không còn nhà.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a mother and child crossing misty mountains, seen from behind, no face close-up, no text",
+      "word_count": 35
+    },
+    {
+      "beat": 17,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 246.44,
+      "end_sec": 257.17,
+      "narration_display": "Ở xứ Bồn Man, mẹ con bà sống nhờ vào rừng núi và lòng tốt của người dân. Anh Vũ lớn lên giữa suối và nương rẫy, học bẫy cá, hái thuốc, nhớ quê qua lời mẹ.",
+      "narration_tts": "Ở xứ Bồn Man, mẹ con bà sống nhờ vào rừng núi và lòng tốt của người dân. Anh Vũ lớn lên giữa suối và nương rẫy, học bẫy cá, hái thuốc, nhớ quê qua lời mẹ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a remote mountain village with terraced fields and streams, morning mist, no faces, no text",
+      "word_count": 37
+    },
+    {
+      "beat": 18,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 257.17,
+      "end_sec": 266.16,
+      "narration_display": "Sau nhiều năm lưu lạc, mẹ con bà trở về thôn Dự Quần. Anh Vũ đổi sang họ mẹ, thành Phạm Anh Vũ, sống như một đứa trẻ quê bình thường.",
+      "narration_tts": "Sau nhiều năm lưu lạc, mẹ con bà trở về thôn Dự Quần. Anh Vũ đổi sang họ mẹ, thành Phạm Anh Vũ, sống như một đứa trẻ quê bình thường.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a peaceful Vietnamese village with thatched roofs and a small pond, no faces, no text",
+      "word_count": 31
+    },
+    {
+      "beat": 19,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 266.16,
+      "end_sec": 274.57,
+      "narration_display": "Không ai ở Dự Quần biết cha nó là ai. Nó đi học, đi cày, lớn lên trong lặng lẽ, mang một cái tên không phải của cha mình.",
+      "narration_tts": "Không ai ở Dự Quần biết cha nó là ai. Nó đi học, đi cày, lớn lên trong lặng lẽ, mang một cái tên không phải của cha mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a village schoolhouse at morning, children studying, seen from afar, no face close-up, no text",
+      "word_count": 29
+    },
+    {
+      "beat": 20,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 274.57,
+      "end_sec": 285.01,
+      "narration_display": "Trong khi đó, ở chùa Huy Văn, Tư Thành lớn lên giữa tiếng chuông và khói hương. Nó không biết mình là con vua, chỉ biết mình là đứa trẻ mồ côi được nhà chùa nuôi.",
+      "narration_tts": "Trong khi đó, ở chùa Huy Văn, Tư Thành lớn lên giữa tiếng chuông và khói hương. Nó không biết mình là con vua, chỉ biết mình là đứa trẻ mồ côi được nhà chùa nuôi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a pagoda bell tower at dusk, a young monk sweeping the yard, no face close-up, no text",
+      "word_count": 36
+    },
+    {
+      "beat": 21,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 285.01,
+      "end_sec": 295.73,
+      "narration_display": "Ngày ngày, Tư Thành quét sân chùa, gánh nước, học chữ cùng các sư. Nó lớn lên khỏe mạnh và hiếu học, như bao đứa trẻ quê khác. Tối đến, nó nghe các sư kể chuyện xưa.",
+      "narration_tts": "Ngày ngày, Tư Thành quét sân chùa, gánh nước, học chữ cùng các sư. Nó lớn lên khỏe mạnh và hiếu học, như bao đứa trẻ quê khác. Tối đến, nó nghe các sư kể chuyện xưa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young boy carrying water and sweeping a pagoda courtyard at dawn, no face close-up, no text",
+      "word_count": 37
+    },
+    {
+      "beat": 22,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 295.73,
+      "end_sec": 304.14,
+      "narration_display": "Hai đứa trẻ ấy không hề gặp nhau. Một đứa mang họ mẹ để sống sót. Một đứa lớn lên trong chùa, không biết ngai vàng đang chờ mình.",
+      "narration_tts": "Hai đứa trẻ ấy không hề gặp nhau. Một đứa mang họ mẹ để sống sót. Một đứa lớn lên trong chùa, không biết ngai vàng đang chờ mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two distant villages separated by a wide river, evening light, no faces, no text",
+      "word_count": 29
+    },
+    {
+      "beat": 23,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 304.14,
+      "end_sec": 313.13,
+      "narration_display": "Năm tháng trôi qua, triều đình thay vua liên tiếp. Lê Nhân Tông, rồi Lê Nghi Dân, những cái tên đến rồi đi, như mây bay qua mái chùa Huy Văn.",
+      "narration_tts": "Năm tháng trôi qua, triều đình thay vua liên tiếp. Lê Nhân Tông, rồi Lê Nghi Dân, những cái tên đến rồi đi, như mây bay qua mái chùa Huy Văn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: clouds drifting over an ancient citadel, time passing, no faces, no text",
+      "word_count": 31
+    },
+    {
+      "beat": 24,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 313.13,
+      "end_sec": 322.41,
+      "narration_display": "Năm một nghìn bốn trăm sáu mươi, loạn Lê Nghi Dân nổ ra. Triều đình rối loạn, và những người trung thần nhớ đến đứa bé năm xưa ở chùa Huy Văn.",
+      "narration_tts": "Năm một nghìn bốn trăm sáu mươi, loạn Lê Nghi Dân nổ ra. Triều đình rối loạn, và những người trung thần nhớ đến đứa bé năm xưa ở chùa Huy Văn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient citadel in turmoil at night, torches in the distance, no face close-up, no text",
+      "word_count": 32
+    },
+    {
+      "beat": 25,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 322.41,
+      "end_sec": 329.37,
+      "narration_display": "Nguyễn Xí và Đinh Liệt rước Tư Thành lên ngôi. Đứa bé chào đời trong chùa năm ấy, nay thành vua Lê Thánh Tông.",
+      "narration_tts": "Nguyễn Xí và Đinh Liệt rước Tư Thành lên ngôi. Đứa bé chào đời trong chùa năm ấy, nay thành vua Lê Thánh Tông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a royal procession arriving at a pagoda gate, seen from afar, no face close-up, no text",
+      "word_count": 24
+    },
+    {
+      "beat": 26,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 329.37,
+      "end_sec": 337.77,
+      "narration_display": "Những ngày đầu lên ngôi, vua trẻ lo dẹp loạn và ổn định triều đình. Việc minh oan cho Nguyễn Trãi phải chờ, vì ngôi vua còn chưa vững.",
+      "narration_tts": "Những ngày đầu lên ngôi, vua trẻ lo dẹp loạn và ổn định triều đình. Việc minh oan cho Nguyễn Trãi phải chờ, vì ngôi vua còn chưa vững.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young king reading memorials by candlelight in a quiet hall, no face close-up, no text",
+      "word_count": 29
+    },
+    {
+      "beat": 27,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 337.77,
+      "end_sec": 347.05,
+      "narration_display": "Tư Thành lên ngôi năm một nghìn bốn trăm sáu mươi, nhưng phải bốn năm sau, đến năm một nghìn bốn trăm sáu mươi bốn, ngài mới minh oan cho Nguyễn Trãi.",
+      "narration_tts": "Tư Thành lên ngôi năm một nghìn bốn trăm sáu mươi, nhưng phải bốn năm sau, đến năm một nghìn bốn trăm sáu mươi bốn, ngài mới minh oan cho Nguyễn Trãi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young king seated in a palace hall, seen from behind, no face close-up, no text",
+      "word_count": 32
+    },
+    {
+      "beat": 28,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 347.05,
+      "end_sec": 356.62,
+      "narration_display": "Bốn năm ấy không phải ngài quên. Một vị vua trẻ cần thời gian để vững ngôi, dẹp loạn, rồi mới dám lật lại một vụ án đã chôn vùi cả dòng họ.",
+      "narration_tts": "Bốn năm ấy không phải ngài quên. Một vị vua trẻ cần thời gian để vững ngôi, dẹp loạn, rồi mới dám lật lại một vụ án đã chôn vùi cả dòng họ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a king reading memorials by candlelight in a quiet hall, no face close-up, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 29,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 356.62,
+      "end_sec": 366.48,
+      "narration_display": "Trong bốn năm ấy, Phạm Anh Vũ vẫn là một người dân thường ở Dự Quần. Nó đỗ Hương cống bằng chính sức học của mình, chưa ai biết nó là con Nguyễn Trãi.",
+      "narration_tts": "Trong bốn năm ấy, Phạm Anh Vũ vẫn là một người dân thường ở Dự Quần. Nó đỗ Hương cống bằng chính sức học của mình, chưa ai biết nó là con Nguyễn Trãi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a rural examination hall, candidates writing, seen from afar, no face close-up, no text",
+      "word_count": 34
+    },
+    {
+      "beat": 30,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 366.48,
+      "end_sec": 376.34,
+      "narration_display": "Sử sách không ghi Anh Vũ nghĩ gì trong những năm ấy. Ta chỉ biết nó sống lặng lẽ, học hành chăm chỉ, như thể đang chờ một ngày được gọi đúng tên mình.",
+      "narration_tts": "Sử sách không ghi Anh Vũ nghĩ gì trong những năm ấy. Ta chỉ biết nó sống lặng lẽ, học hành chăm chỉ, như thể đang chờ một ngày được gọi đúng tên mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young man studying by lamplight in a village hut, night, no face close-up, no text",
+      "word_count": 34
+    },
+    {
+      "beat": 31,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 376.34,
+      "end_sec": 386.48,
+      "narration_display": "Có lẽ nó vẫn nhớ lời mẹ dặn: sống cho tử tế, học cho giỏi, rồi sẽ có ngày tên cha được nhắc lại. Nó chờ ngày ấy, như người ta chờ nắng sau mưa.",
+      "narration_tts": "Có lẽ nó vẫn nhớ lời mẹ dặn: sống cho tử tế, học cho giỏi, rồi sẽ có ngày tên cha được nhắc lại. Nó chờ ngày ấy, như người ta chờ nắng sau mưa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a young man standing at a village gate at dawn, looking toward the road, no face close-up, no text",
+      "word_count": 35
+    },
+    {
+      "beat": 32,
+      "section": "Phần 3 — Những năm ẩn mình",
+      "start_sec": 386.48,
+      "end_sec": 397.21,
+      "narration_display": "Và ngày ấy đến vào mùa thu năm một nghìn bốn trăm sáu mươi bốn, tháng bảy âm lịch, khi chiếu vua ban xuống, nhắc đến tên cha nó lần đầu tiên sau hai mươi hai năm.",
+      "narration_tts": "Và ngày ấy đến vào mùa thu năm một nghìn bốn trăm sáu mươi bốn, tháng bảy âm lịch, khi chiếu vua ban xuống, nhắc đến tên cha nó lần đầu tiên sau hai mươi hai năm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an imperial edict being carried through a village street at dawn, no face close-up, no text",
+      "word_count": 37
+    },
+    {
+      "beat": 33,
+      "section": "Phần 4 — Tháng bảy năm 1464",
+      "start_sec": 397.21,
+      "end_sec": 407.36,
+      "narration_display": "Đại Việt sử ký toàn thư chỉ ghi đúng một câu về việc này. Mùa thu, tháng bảy, ban cho Anh Vũ, con Nguyễn Trãi, chức quan huyện. Chỉ một câu, không có chữ oan.",
+      "narration_tts": "Đại Việt sử ký toàn thư chỉ ghi đúng một câu về việc này. Mùa thu, tháng bảy, ban cho Anh Vũ, con Nguyễn Trãi, chức quan huyện. Chỉ một câu, không có chữ oan.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an open ancient history book on a wooden desk, brush and inkstone beside it, no text in image",
+      "word_count": 35
+    },
+    {
+      "beat": 34,
+      "section": "Phần 4 — Tháng bảy năm 1464",
+      "start_sec": 407.36,
+      "end_sec": 418.96,
+      "narration_display": "Sử quan thời ấy không viết rằng Nguyễn Trãi bị oan, chỉ lặng lẽ ghi việc con ông được làm quan. Nhưng một câu ấy đủ để cả nước hiểu, vì triều đình đã gọi đúng tên cha con họ.",
+      "narration_tts": "Sử quan thời ấy không viết rằng Nguyễn Trãi bị oan, chỉ lặng lẽ ghi việc con ông được làm quan. Nhưng một câu ấy đủ để cả nước hiểu, vì triều đình đã gọi đúng tên cha con họ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lone historian writing by candlelight, seen from behind, no face close-up, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 35,
+      "section": "Phần 4 — Tháng bảy năm 1464",
+      "start_sec": 418.96,
+      "end_sec": 429.39,
+      "narration_display": "Sách Khâm định Việt sử thông giám cương mục, nhà Nguyễn soạn sau bốn trăm năm, ghi thêm nhiều chi tiết. Truy tặng Tán Trù bá, trả một trăm mẫu ruộng thờ, bổ Đồng tri châu.",
+      "narration_tts": "Sách Khâm định Việt sử thông giám cương mục, nhà Nguyễn soạn sau bốn trăm năm, ghi thêm nhiều chi tiết. Truy tặng Tán Trù bá, trả một trăm mẫu ruộng thờ, bổ Đồng tri châu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancestral shrine with offerings, rice fields behind, no faces, no text",
+      "word_count": 36
+    },
+    {
+      "beat": 36,
+      "section": "Phần 4 — Tháng bảy năm 1464",
+      "start_sec": 429.39,
+      "end_sec": 437.8,
+      "narration_display": "Những chi tiết ấy do Cương mục ghi, không phải Toàn thư chép. Ta phải nói rõ nguồn, để không nhầm lời soạn sau thành lời sử cùng thời.",
+      "narration_tts": "Những chi tiết ấy do Cương mục ghi, không phải Toàn thư chép. Ta phải nói rõ nguồn, để không nhầm lời soạn sau thành lời sử cùng thời.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two ancient books side by side on a table, one older and one newer, no text in image",
+      "word_count": 29
+    },
+    {
+      "beat": 37,
+      "section": "Phần 4 — Tháng bảy năm 1464",
+      "start_sec": 437.8,
+      "end_sec": 447.95,
+      "narration_display": "Có câu thơ rằng Ức Trai tâm thượng quang Khuê tảo. Đó là thơ của vua, do Phan Huy Chú ghi lại, không phải lời trong chiếu minh oan. Thơ là thơ, chiếu là chiếu.",
+      "narration_tts": "Có câu thơ rằng Ức Trai tâm thượng quang Khuê tảo. Đó là thơ của vua, do Phan Huy Chú ghi lại, không phải lời trong chiếu minh oan. Thơ là thơ, chiếu là chiếu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a poet writing verses under moonlight in a garden, no face close-up, no text",
+      "word_count": 35
+    },
+    {
+      "beat": 38,
+      "section": "Phần 5 — Vì sao không truy cứu và coda 1512",
+      "start_sec": 447.95,
+      "end_sec": 458.39,
+      "narration_display": "Vì sao vua minh oan mà không truy cứu ai? Có lẽ vì sau hai mươi hai năm, kẻ gây án đã không còn, và triều đình cần yên ổn hơn cần một phiên tòa nữa.",
+      "narration_tts": "Vì sao vua minh oan mà không truy cứu ai? Có lẽ vì sau hai mươi hai năm, kẻ gây án đã không còn, và triều đình cần yên ổn hơn cần một phiên tòa nữa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm court hall after a storm, light returning through windows, no faces, no text",
+      "word_count": 36
+    },
+    {
+      "beat": 39,
+      "section": "Phần 5 — Vì sao không truy cứu và coda 1512",
+      "start_sec": 458.39,
+      "end_sec": 467.95,
+      "narration_display": "Vua chọn cách trả lại danh dự, trả lại ruộng thờ, trả lại tên họ, thay vì mở lại vết thương cũ. Đó là cách một vị vua trẻ giữ yên đất nước.",
+      "narration_tts": "Vua chọn cách trả lại danh dự, trả lại ruộng thờ, trả lại tên họ, thay vì mở lại vết thương cũ. Đó là cách một vị vua trẻ giữ yên đất nước.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a village festival with people rebuilding a communal house, seen from afar, no face close-up, no text",
+      "word_count": 33
+    },
+    {
+      "beat": 40,
+      "section": "Phần 5 — Vì sao không truy cứu và coda 1512",
+      "start_sec": 467.95,
+      "end_sec": 476.36,
+      "narration_display": "Từ đây, cái tên Nguyễn Trãi trở lại sách vở và lòng người. Con cháu ông được làm quan, được thờ cúng, không còn phải giấu họ mình nữa.",
+      "narration_tts": "Từ đây, cái tên Nguyễn Trãi trở lại sách vở và lòng người. Con cháu ông được làm quan, được thờ cúng, không còn phải giấu họ mình nữa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old family shrine with incense smoke, descendants paying respects, no face close-up, no text",
+      "word_count": 29
+    },
+    {
+      "beat": 41,
+      "section": "Phần 5 — Vì sao không truy cứu và coda 1512",
+      "start_sec": 476.36,
+      "end_sec": 486.51,
+      "narration_display": "Năm một nghìn năm trăm mười hai, vua Lê Tương Dực gia phong Nguyễn Trãi tước Tế Văn hầu. Từ đêm án năm một nghìn bốn trăm bốn mươi hai, đã tròn bảy mươi năm.",
+      "narration_tts": "Năm một nghìn năm trăm mười hai, vua Lê Tương Dực gia phong Nguyễn Trãi tước Tế Văn hầu. Từ đêm án năm một nghìn bốn trăm bốn mươi hai, đã tròn bảy mươi năm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient stone stele in a temple garden, moss and soft light, no faces, no text",
+      "word_count": 35
+    },
+    {
+      "beat": 42,
+      "section": "Kết — Lệ Chi Viên ngày nay",
+      "start_sec": 486.51,
+      "end_sec": 495.5,
+      "narration_display": "Hôm nay, vườn vải Lệ Chi Viên vẫn còn ở thôn Đại Lai, huyện Gia Bình, tỉnh Bắc Ninh. Mùa vải chín, người ta vẫn đến, vẫn nhắc tên Nguyễn Trãi.",
+      "narration_tts": "Hôm nay, vườn vải Lệ Chi Viên vẫn còn ở thôn Đại Lai, huyện Gia Bình, tỉnh Bắc Ninh. Mùa vải chín, người ta vẫn đến, vẫn nhắc tên Nguyễn Trãi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lush lychee orchard in summer, red fruit among green leaves, a small path, no faces, no text",
+      "word_count": 31
+    },
+    {
+      "beat": 43,
+      "section": "Kết — Lệ Chi Viên ngày nay",
+      "start_sec": 495.5,
+      "end_sec": 504.2,
+      "narration_display": "Hai đứa trẻ năm một nghìn bốn trăm bốn mươi hai đã đi hết con đường của mình. Một đứa thành vua hiền. Một đứa được trả lại họ cha.",
+      "narration_tts": "Hai đứa trẻ năm một nghìn bốn trăm bốn mươi hai đã đi hết con đường của mình. Một đứa thành vua hiền. Một đứa được trả lại họ cha.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two roads converging at a village gate at sunset, no faces, no text",
+      "word_count": 30
+    },
+    {
+      "beat": 44,
+      "section": "Kết — Lệ Chi Viên ngày nay",
+      "start_sec": 504.2,
+      "end_sec": 513.47,
+      "narration_display": "Câu chuyện đêm nay xin dừng ở đây. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "narration_tts": "Câu chuyện đêm nay xin dừng ở đây. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet village under a starry sky, windows glowing warm, no faces, no text",
+      "word_count": 32
+    },
+    {
+      "narration_display": "Vụ án Lệ Chi Viên khép lại ở năm một nghìn bốn trăm sáu mươi bốn. Nhưng câu chuyện về những vụ án chữ nghĩa thì chưa khép. Hơn ba trăm năm sau, sang triều Nguyễn, một vị công thần khác cũng chết vì một vụ án chữ nghĩa. Đó là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, làm Tổng trấn Bắc Thành, chủ biên bộ Hoàng Việt luật lệ. Năm một nghìn tám trăm mười sáu, một bài thơ của con trai ông, Nguyễn Văn Thuyên, bị dâng lên vua. Một bài thơ, một vụ án. Nguyễn Văn Thành chết năm một nghìn tám trăm mười bảy. Tập sau, ta sẽ kể vụ án ấy. Cũng một bài thơ. Cũng một công thần. Cũng một triều đình không tha.",
+      "narration_tts": "Vụ án Lệ Chi Viên khép lại ở năm một nghìn bốn trăm sáu mươi bốn. Nhưng câu chuyện về những vụ án chữ nghĩa thì chưa khép. Hơn ba trăm năm sau, sang triều Nguyễn, một vị công thần khác cũng chết vì một vụ án chữ nghĩa. Đó là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, làm Tổng trấn Bắc Thành, chủ biên bộ Hoàng Việt luật lệ. Năm một nghìn tám trăm mười sáu, một bài thơ của con trai ông, Nguyễn Văn Thuyên, bị dâng lên vua. Một bài thơ, một vụ án. Nguyễn Văn Thành chết năm một nghìn tám trăm mười bảy. Tập sau, ta sẽ kể vụ án ấy. Cũng một bài thơ. Cũng một công thần. Cũng một triều đình không tha.",
+      "section": "Cầu nối — Hơn ba trăm năm sau",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old citadel wall at dusk, a scholar's brush and scroll on a wooden table in the foreground, distant rooftops, no faces, no text",
+      "word_count": 136,
+      "bridge_added": true,
+      "beat": 45,
+      "start_sec": 513.47,
+      "end_sec": 552.91
+    },
+    {
+      "narration_display": "Từ năm một nghìn ba trăm hai mươi tám đến nay, ta đã đi qua bốn vụ án. Mỗi vụ một thời, một vua, một công thần. Nhưng điểm chung vẫn vậy. Quyền lực đổi thay. Lời nói ở lại. Và sử sách vẫn ghi. Đêm nay, câu chuyện xin dừng ở vườn vải Lệ Chi Viên. Nếu bạn còn thức, hãy thả lỏng, thở chậm. Tập sau, ta sang triều Nguyễn, gặp Nguyễn Văn Thành và bài thơ khiến một vị công thần phải chết. Chúc bạn ngủ ngon.",
+      "narration_tts": "Từ năm một nghìn ba trăm hai mươi tám đến nay, ta đã đi qua bốn vụ án. Mỗi vụ một thời, một vua, một công thần. Nhưng điểm chung vẫn vậy. Quyền lực đổi thay. Lời nói ở lại. Và sử sách vẫn ghi. Đêm nay, câu chuyện xin dừng ở vườn vải Lệ Chi Viên. Nếu bạn còn thức, hãy thả lỏng, thở chậm. Tập sau, ta sang triều Nguyễn, gặp Nguyễn Văn Thành và bài thơ khiến một vị công thần phải chết. Chúc bạn ngủ ngon.",
+      "section": "Kết serial — Hẹn tập sau",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet village under a starry sky, windows glowing warm, a river winding into the distance, no faces, no text",
+      "word_count": 90,
+      "bridge_added": true,
+      "beat": 46,
+      "start_sec": 552.91,
+      "end_sec": 579.0
+    }
+  ],
+  "full_script": "Trước khi đến đêm ở Lệ Chi Viên, ta phải quay lại năm một nghìn bốn trăm ba mươi bảy. Năm ấy, vua Lê Thái Tông hạ Lê Sát. Lê Sát là quyền thần từng cùng Thái Tổ dựng nghiệp Lam Sơn, từng giữ triều chính khi vua còn nhỏ. Thái Tông lên ngôi năm một nghìn bốn trăm ba mươi ba, khi mới mười một tuổi. Quyền thần lấn vua trẻ. Triều đình rối ren. Rồi một chiếu chỉ giáng xuống. Lê Sát bị ép phải tự sát. Triều thần im lặng. Vua trẻ lấy lại được triều chính, nhưng cái giá của một lần hạ thần cũng không nhỏ. Năm năm sau, chính nhà vua ấy lại băng hà, cũng đột ngột, cũng để lại một triều đình chưa kịp chuẩn bị. Ngày hai mươi bảy tháng bảy âm lịch, năm một nghìn bốn trăm bốn mươi hai, vua Thái Tông đi tuần miền Đông. Nguyễn Trãi ra đón vua ở chùa Côn Sơn. Vua dừng lại, trò chuyện, rồi tiếp tục đi. Bốn ngày sau, ngày mùng bốn tháng tám âm lịch, vua về Lệ Chi Viên. Đó là vườn vải ở xã Đại Lai, đất Gia Bình, Bắc Ninh ngày nay. Đêm ấy, vua thức suốt đêm với Nguyễn Thị Lộ. Rạng sáng, vua băng hà. Vua mới hai mươi tuổi, tính theo tuổi ta. Một vị vua trẻ, vừa hạ được quyền thần năm năm trước, bỗng dưng nằm xuống trong một đêm hè ở vườn vải. Triều đình bàng hoàng. Không ai ngờ đêm ấy lại mở ra một vụ án lớn nhất triều Lê sơ. Ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vua băng hà, án tru di tam tộc giáng xuống Nguyễn Trãi và Nguyễn Thị Lộ. Cả một dòng họ bị cuốn vào một đêm ở vườn vải. Sử chép vụ án ấy bằng những dòng ngắn ngủi, lạnh lùng. Nhưng đằng sau những dòng ấy còn nhiều điều chưa được nói hết. Ai là người có lợi nhất khi vua băng hà. Ai là người muốn Nguyễn Trãi phải chết. Và vì sao một vụ án lại treo lơ lửng nhiều năm sau đó, không ai dám nhắc. Đêm nay, ta kể lại từ đầu. Từ một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Có một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Hai mươi hai năm sau, chính đứa bé ấy rửa oan cho người đã cứu mẹ con nó. Đêm nay, ta kể về hai giọt máu còn lại của năm một nghìn bốn trăm bốn mươi hai. Một đứa lên ngôi vua. Một đứa được trả lại họ Nguyễn. Mùa hạ năm Nhâm Tuất, trong cung có một người đàn bà mang thai tên Ngô Thị Ngọc Dao. Bà được vua yêu thương, nên bị hoàng hậu Nguyễn Thị Anh ganh ghét, phải lánh khỏi cung trong lặng lẽ. Chuyện bà được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, sách Chu Thiên chép lại năm một nghìn chín trăm bốn mươi ba. Toàn thư không ghi chuyện này. Ngày hai mươi tháng bảy, tại làng Huy Văn, Ngọc Dao sinh một bé trai tên Lê Tư Thành, chào đời trong một mái chùa nghèo, giữa những lời cầu nguyện thầm lặng. Mười ba ngày sau, đêm mồng bốn tháng tám, vua Lê Thái Tông băng hà ở Lệ Chi Viên. Đứa bé vừa chào đời đã mồ côi cha, chưa biết mình là hoàng tử. Cùng lúc ấy, ở một nơi khác, một người đàn bà khác cũng đang chạy trốn. Bà Phạm Thị Mẫn, vợ thứ tư của Nguyễn Trãi, mang trong bụng đứa con của ông. Đứa bé ấy chào đời trong lúc mẹ trốn chạy, không có tên tuổi, không có quê quán. Người ta gọi nó là Anh Vũ, con của một người đang bị truy lùng. Đêm vua băng, triều đình rối loạn. Mười hai ngày sau, ngày mười sáu tháng tám, bản án tru di tam tộc giáng xuống nhà Nguyễn Trãi. Tập trước đã kể đêm ấy thật kỹ. Có người kể chuyện rắn thần báo oán trong đêm vua băng. Chuyện ấy đã bị bác bỏ, không có trong chính sử, và ta sẽ không kể lại nữa. Người ta cũng đặt ra nhiều giả thuyết về kẻ chủ mưu, có giả thuyết nhắc tên Nguyễn Thị Anh, của các ông Phan Duy Kha, Lã Duy Lan và Đinh Công Vĩ. Nhưng đó vẫn chỉ là giả thuyết. Sử sách không kết tội ai, và ta cũng không kết tội ai trong câu chuyện này. Sau bản án, hai đứa trẻ năm ấy mỗi đứa một ngả, và hai mươi hai năm bắt đầu từ đây. Anh Vũ lớn lên trong những ngày trốn chạy. Mẹ con bà Mẫn nương nhờ học trò Lê Đạt, rồi chạy vào xứ Bồn Man, nơi núi rừng che chở cho người không còn nhà. Ở xứ Bồn Man, mẹ con bà sống nhờ vào rừng núi và lòng tốt của người dân. Anh Vũ lớn lên giữa suối và nương rẫy, học bẫy cá, hái thuốc, nhớ quê qua lời mẹ. Sau nhiều năm lưu lạc, mẹ con bà trở về thôn Dự Quần. Anh Vũ đổi sang họ mẹ, thành Phạm Anh Vũ, sống như một đứa trẻ quê bình thường. Không ai ở Dự Quần biết cha nó là ai. Nó đi học, đi cày, lớn lên trong lặng lẽ, mang một cái tên không phải của cha mình. Trong khi đó, ở chùa Huy Văn, Tư Thành lớn lên giữa tiếng chuông và khói hương. Nó không biết mình là con vua, chỉ biết mình là đứa trẻ mồ côi được nhà chùa nuôi. Ngày ngày, Tư Thành quét sân chùa, gánh nước, học chữ cùng các sư. Nó lớn lên khỏe mạnh và hiếu học, như bao đứa trẻ quê khác. Tối đến, nó nghe các sư kể chuyện xưa. Hai đứa trẻ ấy không hề gặp nhau. Một đứa mang họ mẹ để sống sót. Một đứa lớn lên trong chùa, không biết ngai vàng đang chờ mình. Năm tháng trôi qua, triều đình thay vua liên tiếp. Lê Nhân Tông, rồi Lê Nghi Dân, những cái tên đến rồi đi, như mây bay qua mái chùa Huy Văn. Năm một nghìn bốn trăm sáu mươi, loạn Lê Nghi Dân nổ ra. Triều đình rối loạn, và những người trung thần nhớ đến đứa bé năm xưa ở chùa Huy Văn. Nguyễn Xí và Đinh Liệt rước Tư Thành lên ngôi. Đứa bé chào đời trong chùa năm ấy, nay thành vua Lê Thánh Tông. Những ngày đầu lên ngôi, vua trẻ lo dẹp loạn và ổn định triều đình. Việc minh oan cho Nguyễn Trãi phải chờ, vì ngôi vua còn chưa vững. Tư Thành lên ngôi năm một nghìn bốn trăm sáu mươi, nhưng phải bốn năm sau, đến năm một nghìn bốn trăm sáu mươi bốn, ngài mới minh oan cho Nguyễn Trãi. Bốn năm ấy không phải ngài quên. Một vị vua trẻ cần thời gian để vững ngôi, dẹp loạn, rồi mới dám lật lại một vụ án đã chôn vùi cả dòng họ. Trong bốn năm ấy, Phạm Anh Vũ vẫn là một người dân thường ở Dự Quần. Nó đỗ Hương cống bằng chính sức học của mình, chưa ai biết nó là con Nguyễn Trãi. Sử sách không ghi Anh Vũ nghĩ gì trong những năm ấy. Ta chỉ biết nó sống lặng lẽ, học hành chăm chỉ, như thể đang chờ một ngày được gọi đúng tên mình. Có lẽ nó vẫn nhớ lời mẹ dặn: sống cho tử tế, học cho giỏi, rồi sẽ có ngày tên cha được nhắc lại. Nó chờ ngày ấy, như người ta chờ nắng sau mưa. Và ngày ấy đến vào mùa thu năm một nghìn bốn trăm sáu mươi bốn, tháng bảy âm lịch, khi chiếu vua ban xuống, nhắc đến tên cha nó lần đầu tiên sau hai mươi hai năm. Đại Việt sử ký toàn thư chỉ ghi đúng một câu về việc này. Mùa thu, tháng bảy, ban cho Anh Vũ, con Nguyễn Trãi, chức quan huyện. Chỉ một câu, không có chữ oan. Sử quan thời ấy không viết rằng Nguyễn Trãi bị oan, chỉ lặng lẽ ghi việc con ông được làm quan. Nhưng một câu ấy đủ để cả nước hiểu, vì triều đình đã gọi đúng tên cha con họ. Sách Khâm định Việt sử thông giám cương mục, nhà Nguyễn soạn sau bốn trăm năm, ghi thêm nhiều chi tiết. Truy tặng Tán Trù bá, trả một trăm mẫu ruộng thờ, bổ Đồng tri châu. Những chi tiết ấy do Cương mục ghi, không phải Toàn thư chép. Ta phải nói rõ nguồn, để không nhầm lời soạn sau thành lời sử cùng thời. Có câu thơ rằng Ức Trai tâm thượng quang Khuê tảo. Đó là thơ của vua, do Phan Huy Chú ghi lại, không phải lời trong chiếu minh oan. Thơ là thơ, chiếu là chiếu. Vì sao vua minh oan mà không truy cứu ai? Có lẽ vì sau hai mươi hai năm, kẻ gây án đã không còn, và triều đình cần yên ổn hơn cần một phiên tòa nữa. Vua chọn cách trả lại danh dự, trả lại ruộng thờ, trả lại tên họ, thay vì mở lại vết thương cũ. Đó là cách một vị vua trẻ giữ yên đất nước. Từ đây, cái tên Nguyễn Trãi trở lại sách vở và lòng người. Con cháu ông được làm quan, được thờ cúng, không còn phải giấu họ mình nữa. Năm một nghìn năm trăm mười hai, vua Lê Tương Dực gia phong Nguyễn Trãi tước Tế Văn hầu. Từ đêm án năm một nghìn bốn trăm bốn mươi hai, đã tròn bảy mươi năm. Hôm nay, vườn vải Lệ Chi Viên vẫn còn ở thôn Đại Lai, huyện Gia Bình, tỉnh Bắc Ninh. Mùa vải chín, người ta vẫn đến, vẫn nhắc tên Nguyễn Trãi. Hai đứa trẻ năm một nghìn bốn trăm bốn mươi hai đã đi hết con đường của mình. Một đứa thành vua hiền. Một đứa được trả lại họ cha. Câu chuyện đêm nay xin dừng ở đây. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Vụ án Lệ Chi Viên khép lại ở năm một nghìn bốn trăm sáu mươi bốn. Nhưng câu chuyện về những vụ án chữ nghĩa thì chưa khép. Hơn ba trăm năm sau, sang triều Nguyễn, một vị công thần khác cũng chết vì một vụ án chữ nghĩa. Đó là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, làm Tổng trấn Bắc Thành, chủ biên bộ Hoàng Việt luật lệ. Năm một nghìn tám trăm mười sáu, một bài thơ của con trai ông, Nguyễn Văn Thuyên, bị dâng lên vua. Một bài thơ, một vụ án. Nguyễn Văn Thành chết năm một nghìn tám trăm mười bảy. Tập sau, ta sẽ kể vụ án ấy. Cũng một bài thơ. Cũng một công thần. Cũng một triều đình không tha. Từ năm một nghìn ba trăm hai mươi tám đến nay, ta đã đi qua bốn vụ án. Mỗi vụ một thời, một vua, một công thần. Nhưng điểm chung vẫn vậy. Quyền lực đổi thay. Lời nói ở lại. Và sử sách vẫn ghi. Đêm nay, câu chuyện xin dừng ở vườn vải Lệ Chi Viên. Nếu bạn còn thức, hãy thả lỏng, thở chậm. Tập sau, ta sang triều Nguyễn, gặp Nguyễn Văn Thành và bài thơ khiến một vị công thần phải chết. Chúc bạn ngủ ngon.",
+  "full_script_tts": "Trước khi đến đêm ở Lệ Chi Viên, ta phải quay lại năm một nghìn bốn trăm ba mươi bảy. Năm ấy, vua Lê Thái Tông hạ Lê Sát. Lê Sát là quyền thần từng cùng Thái Tổ dựng nghiệp Lam Sơn, từng giữ triều chính khi vua còn nhỏ. Thái Tông lên ngôi năm một nghìn bốn trăm ba mươi ba, khi mới mười một tuổi. Quyền thần lấn vua trẻ. Triều đình rối ren. Rồi một chiếu chỉ giáng xuống. Lê Sát bị ép phải tự sát. Triều thần im lặng. Vua trẻ lấy lại được triều chính, nhưng cái giá của một lần hạ thần cũng không nhỏ. Năm năm sau, chính nhà vua ấy lại băng hà, cũng đột ngột, cũng để lại một triều đình chưa kịp chuẩn bị. Ngày hai mươi bảy tháng bảy âm lịch, năm một nghìn bốn trăm bốn mươi hai, vua Thái Tông đi tuần miền Đông. Nguyễn Trãi ra đón vua ở chùa Côn Sơn. Vua dừng lại, trò chuyện, rồi tiếp tục đi. Bốn ngày sau, ngày mùng bốn tháng tám âm lịch, vua về Lệ Chi Viên. Đó là vườn vải ở xã Đại Lai, đất Gia Bình, Bắc Ninh ngày nay. Đêm ấy, vua thức suốt đêm với Nguyễn Thị Lộ. Rạng sáng, vua băng hà. Vua mới hai mươi tuổi, tính theo tuổi ta. Một vị vua trẻ, vừa hạ được quyền thần năm năm trước, bỗng dưng nằm xuống trong một đêm hè ở vườn vải. Triều đình bàng hoàng. Không ai ngờ đêm ấy lại mở ra một vụ án lớn nhất triều Lê sơ. Ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vua băng hà, án tru di tam tộc giáng xuống Nguyễn Trãi và Nguyễn Thị Lộ. Cả một dòng họ bị cuốn vào một đêm ở vườn vải. Sử chép vụ án ấy bằng những dòng ngắn ngủi, lạnh lùng. Nhưng đằng sau những dòng ấy còn nhiều điều chưa được nói hết. Ai là người có lợi nhất khi vua băng hà. Ai là người muốn Nguyễn Trãi phải chết. Và vì sao một vụ án lại treo lơ lửng nhiều năm sau đó, không ai dám nhắc. Đêm nay, ta kể lại từ đầu. Từ một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Có một đứa bé chào đời chưa đầy nửa tháng trước đêm vua băng hà. Hai mươi hai năm sau, chính đứa bé ấy rửa oan cho người đã cứu mẹ con nó. Đêm nay, ta kể về hai giọt máu còn lại của năm một nghìn bốn trăm bốn mươi hai. Một đứa lên ngôi vua. Một đứa được trả lại họ Nguyễn. Mùa hạ năm Nhâm Tuất, trong cung có một người đàn bà mang thai tên Ngô Thị Ngọc Dao. Bà được vua yêu thương, nên bị hoàng hậu Nguyễn Thị Anh ganh ghét, phải lánh khỏi cung trong lặng lẽ. Chuyện bà được vợ chồng Nguyễn Trãi và Thị Lộ cưu mang chỉ là dã sử, truyền thuyết chùa Huy Văn, sách Chu Thiên chép lại năm một nghìn chín trăm bốn mươi ba. Toàn thư không ghi chuyện này. Ngày hai mươi tháng bảy, tại làng Huy Văn, Ngọc Dao sinh một bé trai tên Lê Tư Thành, chào đời trong một mái chùa nghèo, giữa những lời cầu nguyện thầm lặng. Mười ba ngày sau, đêm mồng bốn tháng tám, vua Lê Thái Tông băng hà ở Lệ Chi Viên. Đứa bé vừa chào đời đã mồ côi cha, chưa biết mình là hoàng tử. Cùng lúc ấy, ở một nơi khác, một người đàn bà khác cũng đang chạy trốn. Bà Phạm Thị Mẫn, vợ thứ tư của Nguyễn Trãi, mang trong bụng đứa con của ông. Đứa bé ấy chào đời trong lúc mẹ trốn chạy, không có tên tuổi, không có quê quán. Người ta gọi nó là Anh Vũ, con của một người đang bị truy lùng. Đêm vua băng, triều đình rối loạn. Mười hai ngày sau, ngày mười sáu tháng tám, bản án tru di tam tộc giáng xuống nhà Nguyễn Trãi. Tập trước đã kể đêm ấy thật kỹ. Có người kể chuyện rắn thần báo oán trong đêm vua băng. Chuyện ấy đã bị bác bỏ, không có trong chính sử, và ta sẽ không kể lại nữa. Người ta cũng đặt ra nhiều giả thuyết về kẻ chủ mưu, có giả thuyết nhắc tên Nguyễn Thị Anh, của các ông Phan Duy Kha, Lã Duy Lan và Đinh Công Vĩ. Nhưng đó vẫn chỉ là giả thuyết. Sử sách không kết tội ai, và ta cũng không kết tội ai trong câu chuyện này. Sau bản án, hai đứa trẻ năm ấy mỗi đứa một ngả, và hai mươi hai năm bắt đầu từ đây. Anh Vũ lớn lên trong những ngày trốn chạy. Mẹ con bà Mẫn nương nhờ học trò Lê Đạt, rồi chạy vào xứ Bồn Man, nơi núi rừng che chở cho người không còn nhà. Ở xứ Bồn Man, mẹ con bà sống nhờ vào rừng núi và lòng tốt của người dân. Anh Vũ lớn lên giữa suối và nương rẫy, học bẫy cá, hái thuốc, nhớ quê qua lời mẹ. Sau nhiều năm lưu lạc, mẹ con bà trở về thôn Dự Quần. Anh Vũ đổi sang họ mẹ, thành Phạm Anh Vũ, sống như một đứa trẻ quê bình thường. Không ai ở Dự Quần biết cha nó là ai. Nó đi học, đi cày, lớn lên trong lặng lẽ, mang một cái tên không phải của cha mình. Trong khi đó, ở chùa Huy Văn, Tư Thành lớn lên giữa tiếng chuông và khói hương. Nó không biết mình là con vua, chỉ biết mình là đứa trẻ mồ côi được nhà chùa nuôi. Ngày ngày, Tư Thành quét sân chùa, gánh nước, học chữ cùng các sư. Nó lớn lên khỏe mạnh và hiếu học, như bao đứa trẻ quê khác. Tối đến, nó nghe các sư kể chuyện xưa. Hai đứa trẻ ấy không hề gặp nhau. Một đứa mang họ mẹ để sống sót. Một đứa lớn lên trong chùa, không biết ngai vàng đang chờ mình. Năm tháng trôi qua, triều đình thay vua liên tiếp. Lê Nhân Tông, rồi Lê Nghi Dân, những cái tên đến rồi đi, như mây bay qua mái chùa Huy Văn. Năm một nghìn bốn trăm sáu mươi, loạn Lê Nghi Dân nổ ra. Triều đình rối loạn, và những người trung thần nhớ đến đứa bé năm xưa ở chùa Huy Văn. Nguyễn Xí và Đinh Liệt rước Tư Thành lên ngôi. Đứa bé chào đời trong chùa năm ấy, nay thành vua Lê Thánh Tông. Những ngày đầu lên ngôi, vua trẻ lo dẹp loạn và ổn định triều đình. Việc minh oan cho Nguyễn Trãi phải chờ, vì ngôi vua còn chưa vững. Tư Thành lên ngôi năm một nghìn bốn trăm sáu mươi, nhưng phải bốn năm sau, đến năm một nghìn bốn trăm sáu mươi bốn, ngài mới minh oan cho Nguyễn Trãi. Bốn năm ấy không phải ngài quên. Một vị vua trẻ cần thời gian để vững ngôi, dẹp loạn, rồi mới dám lật lại một vụ án đã chôn vùi cả dòng họ. Trong bốn năm ấy, Phạm Anh Vũ vẫn là một người dân thường ở Dự Quần. Nó đỗ Hương cống bằng chính sức học của mình, chưa ai biết nó là con Nguyễn Trãi. Sử sách không ghi Anh Vũ nghĩ gì trong những năm ấy. Ta chỉ biết nó sống lặng lẽ, học hành chăm chỉ, như thể đang chờ một ngày được gọi đúng tên mình. Có lẽ nó vẫn nhớ lời mẹ dặn: sống cho tử tế, học cho giỏi, rồi sẽ có ngày tên cha được nhắc lại. Nó chờ ngày ấy, như người ta chờ nắng sau mưa. Và ngày ấy đến vào mùa thu năm một nghìn bốn trăm sáu mươi bốn, tháng bảy âm lịch, khi chiếu vua ban xuống, nhắc đến tên cha nó lần đầu tiên sau hai mươi hai năm. Đại Việt sử ký toàn thư chỉ ghi đúng một câu về việc này. Mùa thu, tháng bảy, ban cho Anh Vũ, con Nguyễn Trãi, chức quan huyện. Chỉ một câu, không có chữ oan. Sử quan thời ấy không viết rằng Nguyễn Trãi bị oan, chỉ lặng lẽ ghi việc con ông được làm quan. Nhưng một câu ấy đủ để cả nước hiểu, vì triều đình đã gọi đúng tên cha con họ. Sách Khâm định Việt sử thông giám cương mục, nhà Nguyễn soạn sau bốn trăm năm, ghi thêm nhiều chi tiết. Truy tặng Tán Trù bá, trả một trăm mẫu ruộng thờ, bổ Đồng tri châu. Những chi tiết ấy do Cương mục ghi, không phải Toàn thư chép. Ta phải nói rõ nguồn, để không nhầm lời soạn sau thành lời sử cùng thời. Có câu thơ rằng Ức Trai tâm thượng quang Khuê tảo. Đó là thơ của vua, do Phan Huy Chú ghi lại, không phải lời trong chiếu minh oan. Thơ là thơ, chiếu là chiếu. Vì sao vua minh oan mà không truy cứu ai? Có lẽ vì sau hai mươi hai năm, kẻ gây án đã không còn, và triều đình cần yên ổn hơn cần một phiên tòa nữa. Vua chọn cách trả lại danh dự, trả lại ruộng thờ, trả lại tên họ, thay vì mở lại vết thương cũ. Đó là cách một vị vua trẻ giữ yên đất nước. Từ đây, cái tên Nguyễn Trãi trở lại sách vở và lòng người. Con cháu ông được làm quan, được thờ cúng, không còn phải giấu họ mình nữa. Năm một nghìn năm trăm mười hai, vua Lê Tương Dực gia phong Nguyễn Trãi tước Tế Văn hầu. Từ đêm án năm một nghìn bốn trăm bốn mươi hai, đã tròn bảy mươi năm. Hôm nay, vườn vải Lệ Chi Viên vẫn còn ở thôn Đại Lai, huyện Gia Bình, tỉnh Bắc Ninh. Mùa vải chín, người ta vẫn đến, vẫn nhắc tên Nguyễn Trãi. Hai đứa trẻ năm một nghìn bốn trăm bốn mươi hai đã đi hết con đường của mình. Một đứa thành vua hiền. Một đứa được trả lại họ cha. Câu chuyện đêm nay xin dừng ở đây. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Vụ án Lệ Chi Viên khép lại ở năm một nghìn bốn trăm sáu mươi bốn. Nhưng câu chuyện về những vụ án chữ nghĩa thì chưa khép. Hơn ba trăm năm sau, sang triều Nguyễn, một vị công thần khác cũng chết vì một vụ án chữ nghĩa. Đó là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, làm Tổng trấn Bắc Thành, chủ biên bộ Hoàng Việt luật lệ. Năm một nghìn tám trăm mười sáu, một bài thơ của con trai ông, Nguyễn Văn Thuyên, bị dâng lên vua. Một bài thơ, một vụ án. Nguyễn Văn Thành chết năm một nghìn tám trăm mười bảy. Tập sau, ta sẽ kể vụ án ấy. Cũng một bài thơ. Cũng một công thần. Cũng một triều đình không tha. Từ năm một nghìn ba trăm hai mươi tám đến nay, ta đã đi qua bốn vụ án. Mỗi vụ một thời, một vua, một công thần. Nhưng điểm chung vẫn vậy. Quyền lực đổi thay. Lời nói ở lại. Và sử sách vẫn ghi. Đêm nay, câu chuyện xin dừng ở vườn vải Lệ Chi Viên. Nếu bạn còn thức, hãy thả lỏng, thở chậm. Tập sau, ta sang triều Nguyễn, gặp Nguyễn Văn Thành và bài thơ khiến một vị công thần phải chết. Chúc bạn ngủ ngon.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon."
+  }
+}

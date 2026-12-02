@@ -33,6 +33,7 @@ from movie_life.render import (  # noqa: E402
     probe_media_duration,
     render_b2_episode,
     self_review_render,
+    validate_ass_layout,
     write_ass_subtitles,
 )
 
@@ -398,6 +399,11 @@ def run_long_episode_render(
             if t["text"]
         ]
         write_ass_subtitles(segs, ass_file, play_res=(width, height))
+        # Fail-fast (CĐ3, #2071): a cue >2 lines or a line >44 chars would
+        # otherwise fail only ~70 min later in self_review_render.
+        ass_violations = validate_ass_layout(ass_file, expected_resolution=f"{width}x{height}")
+        if ass_violations:
+            raise RuntimeError(f"ASS layout check FAILED for {ass_file.name}: {ass_violations[:5]}")
     else:
         ass_file = ass_path
 

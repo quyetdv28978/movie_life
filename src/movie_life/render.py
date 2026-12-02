@@ -142,6 +142,7 @@ def _split_long_clause(text: str, max_chars_per_line: int, max_lines: int) -> li
 
     total_len = len(text)
     best_conj: tuple[float, int] | None = None
+    best_clean: tuple[float, int] | None = None
     best_bal: tuple[float, int] | None = None
     for idx in range(1, len(units)):
         left = " ".join(units[:idx])
@@ -157,8 +158,21 @@ def _split_long_clause(text: str, max_chars_per_line: int, max_lines: int) -> li
         elif last_left not in _DANGLING_END_WORDS:
             if best_bal is None or dist < best_bal[0]:
                 best_bal = (dist, idx)
+        # Prefer a split where the left part ends at a sentence/clause
+        # boundary (#2071): a merely balanced split can leave the left cue
+        # ending mid-sentence while containing an earlier sentence boundary
+        # (e.g. 'Chưa hết. ... mua' | 'một chiếc...'), which trips
+        # self_review_render's mid-sentence-cut guard on the next cue.
+        if left and left[-1] in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS:
+            if best_clean is None or dist < best_clean[0]:
+                best_clean = (dist, idx)
 
-    chosen = best_conj[1] if best_conj is not None else (best_bal[1] if best_bal is not None else None)
+    if best_conj is not None:
+        chosen = best_conj[1]
+    elif best_clean is not None:
+        chosen = best_clean[1]
+    else:
+        chosen = best_bal[1] if best_bal is not None else None
     if chosen is None:
         lines = _wrap_words_nfc(text, max_chars_per_line)
         return [" ".join(lines[i : i + max_lines]) for i in range(0, len(lines), max_lines)]
@@ -222,7 +236,15 @@ def _chunk_text_by_clauses(text: str, max_chars_per_line: int, max_lines: int) -
         elif _is_orphan_cue(ch) and idx + 1 < len(raw_chunks):
             raw_chunks[idx + 1] = f"{ch} {raw_chunks[idx + 1]}"
         else:
-            final_plain.append(ch)
+            # Guard (#2071): a forward-merged orphan cue (or any other
+            # over-capacity chunk) must be re-checked here. Appending it
+            # unchecked created pilot1 cue #83: 'Chưa hết.' merged into a
+            # long sentence produced a 3-line cue [40, 42, 5] that only
+            # failed ~70 min later in self_review_render.
+            if len(_wrap_words_nfc(ch, max_chars_per_line)) <= max_lines:
+                final_plain.append(ch)
+            else:
+                final_plain.extend(_split_long_clause(ch, max_chars_per_line, max_lines))
 
     return ["\n".join(_wrap_words_nfc(ch, max_chars_per_line)) for ch in final_plain if ch.strip()]
 
@@ -838,6 +860,35 @@ def check_motion_smoothness(
         "windows": windows,
         "jitter_windows_count": len(jitter_windows),
     }
+
+
+def validate_ass_layout(
+    ass_path: Path,
+    expected_resolution: str = "1920x1080",
+    max_lines: int = 2,
+) -> list[dict[str, Any]]:
+    """Fail-fast ASS layout check (CĐ3): lines per cue and chars per line.
+
+    Same limits as the subtitle gate in self_review_render (44 chars/line
+    landscape, 28 vertical, at most max_lines lines per cue). Returns a list
+    of violations (empty = pass); raises FileNotFoundError if the file is
+    missing. Call this right after write_ass_subtitles so a bad .ass fails
+    in seconds instead of after the ~70-minute visual-bed render (#2071).
+    """
+    if not ass_path.exists():
+        raise FileNotFoundError(f"ASS subtitle file missing: {ass_path}")
+    _wrap_style, dialogues, _play_res = _parse_ass_dialogues(ass_path)
+    exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
+    char_limit = 28 if exp_w < exp_h else 44
+    violations: list[dict[str, Any]] = []
+    for idx, d in enumerate(dialogues, start=1):
+        sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
+        if len(sub_lines) > max_lines:
+            violations.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
+        for ln in sub_lines:
+            if len(ln) > char_limit:
+                violations.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+    return violations
 
 
 def self_review_render(

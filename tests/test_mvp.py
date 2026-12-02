@@ -401,6 +401,29 @@ class TestMVP(unittest.TestCase):
         self.assertEqual(aligned[0]["start_sec"], 0.0)
         self.assertEqual(aligned[-1]["end_sec"], 3.0)
 
+        # 5. Regression #2071: orphan cue at beat start ('Chưa hết.') merged
+        # forward into a long sentence must not create a 3-line cue
+        # (pilot1 cue #83 was 3 lines [40, 42, 5] at max_chars_per_line=42).
+        beat_orphan = "Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng."
+        cues_orphan = split_captions(
+            [{"start_sec": 0.0, "end_sec": 6.0, "text": beat_orphan}], max_chars_per_line=42, max_lines=2
+        )
+        self.assertTrue(cues_orphan)
+        joined = " ".join(c["text"].replace("\n", " ") for c in cues_orphan)
+        self.assertIn("Chưa hết.", joined)
+        self.assertIn("một nghìn bốn trăm đồng.", joined)
+        # The split must land on a sentence/clause boundary (after 'đó,'),
+        # not a merely balanced cut after 'mua' — the latter trips
+        # self_review_render's mid-sentence-cut guard on the next cue.
+        self.assertEqual(len(cues_orphan), 2)
+        self.assertTrue(cues_orphan[0]["text"].rstrip().endswith(","), f"First cue must end clean: {cues_orphan}")
+        self.assertIn("vợ chồng ông Khôi", cues_orphan[1]["text"])
+        for c in cues_orphan:
+            lines = c["text"].split("\n")
+            self.assertLessEqual(len(lines), 2, f"Cue exceeds 2 lines: {cues_orphan}")
+            for ln in lines:
+                self.assertLessEqual(len(ln), 42, f"Line exceeds 42 chars: {cues_orphan}")
+
     def test_self_review_subtitle_quality_guards(self) -> None:
         import math
         import struct
@@ -501,6 +524,50 @@ class TestMVP(unittest.TestCase):
                 out_mp4, expected_resolution="1080x1920", ass_path=ass_good, fail_on_error=True
             )
             self.assertEqual(rev_good["status"], "pass")
+
+    def test_validate_ass_layout_fail_fast(self) -> None:
+        """#2071: validate_ass_layout flags a 3-line cue / overlong line
+        without needing a rendered MP4 (fail-fast right after CĐ3)."""
+        from movie_life.render import validate_ass_layout
+
+        header = (
+            "[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            good = td_path / "good.ass"
+            good.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Một nhà sống dưới\\Ntầng hầm,\n"
+                + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,một nhà sống trên đồi cao.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_ass_layout(good, expected_resolution="1920x1080"), [])
+
+            # Exact pilot1 cue #83 shape: 3 lines [40, 42, 5] at 42 chars/line.
+            bad = td_path / "bad.ass"
+            bad.write_text(
+                header
+                + "Dialogue: 0,0:04:23.10,0:00:29.42,Default,,0,0,0,,"
+                + "Chưa hết. Ngay sau đó, vợ chồng ông Khôi\\Nmua một chiếc xuồng giá một nghìn bốn trăm\\Nđồng.\n",
+                encoding="utf-8",
+            )
+            violations = validate_ass_layout(bad, expected_resolution="1920x1080")
+            self.assertEqual(len(violations), 1)
+            self.assertEqual(violations[0]["cue"], 1)
+            self.assertIn("3 lines > 2", violations[0]["reason"])
+
+            overlong = td_path / "overlong.ass"
+            overlong.write_text(
+                header
+                + "Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,"
+                + "Một câu rất dài vượt quá bốn mươi bốn ký tự trên một dòng phụ đề.\n",
+                encoding="utf-8",
+            )
+            violations = validate_ass_layout(overlong, expected_resolution="1920x1080")
+            self.assertEqual(len(violations), 1)
+            self.assertIn("chars > 44", violations[0]["reason"])
 
 
 if __name__ == "__main__":

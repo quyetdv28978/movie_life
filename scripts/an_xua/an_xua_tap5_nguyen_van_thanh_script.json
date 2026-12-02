@@ -1,0 +1,592 @@
+{
+  "title": "Án xưa Việt Nam — Tập 5: Nguyễn Văn Thành (1816–1817)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Tập 5 — Nguyễn Văn Thành (1816–1817) (~10 phút)",
+  "ep_id": "an_xua_tap5_nguyen_van_thanh",
+  "ref": "Task #1903 (Research brief CĐ0 tập 5 BẢN SỬA ĐỔI theo quyết định TechLead #1891, trả #1887/#1881/#1891, fact-check xong; thay thế brief cũ #1901); schema theo tập 1-2 an_xua_tap1_tran_quoc_chan_script.json / an_xua_tap2_tran_nguyen_han_script.json",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial Án xưa Việt Nam (6 tập x ~10 phút, 1328-1868, cao trào Lệ Chi Viên ở tập 4); tập 5 là tập đầu tiên ở triều Nguyễn, mở cặp bài trùng Thành–Duyệt dẫn sang tập 6 kết serial",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Kẻ dâng thơ\" — kể qua điểm nhìn Lê Văn Duyệt; mở bằng hook bài thơ tám câu + kẻ dâng thơ, KHÔNG mở bằng góc \"vì một bài thơ\"; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
+    "structure": "Mở (hook: bài thơ tám câu và kẻ dâng thơ; định vị gần bốn trăm năm sau tập 4, sang triều Nguyễn) / Thân (các trạm đời theo trình tự thời gian: công thần số một triều Nguyễn -> hiềm khích Thành–Duyệt -> bài thơ tám câu -> bài thơ tới tay Duyệt -> mật tâu, thúc ép xét xử -> tháng 4/1816 mất chức -> 1817 chết trong ngục -> tờ bày tỏ) / Kết (minh oan 1868 + cầu nối Duyệt bị xử trên mộ ở tập 6)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1-2: mở bằng hook theo góc chốt của brief sửa đổi, thân kể theo trình tự thời gian, kết bằng minh oan 1868 + cầu nối rõ sang tập 6 (Duyệt dâng thơ -> Duyệt bị xử trên mộ); tờ bày tỏ chỉ 2 beat nhỏ ở cuối thân, không làm cao trào"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 1944,
+  "word_count": 1944,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; con trai chốt Nguyễn Văn Thuyên, không dùng Tuyên, không khẳng định phò mã, chỉ viết con trưởng; năm chết chốt 1817, 1816 chỉ là năm thu ấn mất chức; nắm vạt áo Nguyễn Văn Thành theo chính sử, tuyệt đối không dùng bản nắm áo vua; Duyệt mật tâu, thúc ép xét xử, không viết đích thân xét xử; tờ bày tỏ chỉ 2 beat nhỏ, không làm cao trào hay góc kể; không mở bằng góc vì một bài thơ; không đưa số view đối thủ vào kịch bản; không dùng giai thoại chén rượu trước trận / chuyện lập thái tử (research chưa xác minh). Đợt sửa #1913 (trả #1912): tên chốt Nguyễn Hựu Nghi; beat 15 bỏ chi tiết chưa xác minh; beat 26 sửa chiều lời nói (Thành nói với Hoàng Công Lý); beat 24 giam ở nhà quân Thị lang; beat 27 chết ngay hôm ấy ở nhà quan; full_script/full_script_tts tạo lại từ narration_tts các beat; không còn ký tự lỗi U+FFFD.",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo sử liệu (Đại Nam thực lục chính biên đệ nhất kỷ quyển 53, 55; Đại Nam chính biên liệt truyện sơ tập quyển 21) và brief fact-check #1903 của research (bản sửa đổi theo quyết định TechLead #1891), viết lại bằng lời văn mới cho nhịp kể chậm, tập 5 serial Án xưa Việt Nam. Các bộ sử do triều sau viết về triều trước nên có thiên kiến chính trị với các vụ mưu phản; kịch bản nêu sử chép như vậy. Hai câu thơ Hán trích theo bản research đối chiếu; lời can của Trần Văn Tuần, lời Thành nói với Hoàng Công Lý, lời vua Gia Long và di biểu trích theo brief fact-check của research. Tên Nguyễn Hựu Nghi theo Đại Nam thực lục; Đại Nam liệt truyện q.21 ghi biến thể 'Hữu Nghi'.",
+  "sources": [
+    "Đại Nam thực lục chính biên đệ nhất kỷ, quyển 53 (1816)",
+    "Đại Nam thực lục chính biên đệ nhất kỷ, quyển 55 (1817)",
+    "Đại Nam chính biên liệt truyện sơ tập, quyển 21",
+    "Brief CĐ0 #1903 của research (bản sửa đổi theo quyết định TechLead #1891, trả #1887/#1881/#1891, fact-check xong)"
+  ],
+  "fact_check_sources": [
+    "Đại Nam thực lục chính biên đệ nhất kỷ, quyển 53 (1816)",
+    "Đại Nam thực lục chính biên đệ nhất kỷ, quyển 55 (1817)",
+    "Đại Nam chính biên liệt truyện sơ tập, quyển 21",
+    "Brief CĐ0 #1903 của research (bản sửa đổi theo quyết định TechLead #1891, trả #1887/#1881/#1891, fact-check xong)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Nguyễn Văn Thành",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Văn Thành', nhân vật chính tập 5"
+    },
+    {
+      "name": "Nguyễn Văn Thuyên",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Văn Thuyên', con trưởng của Thành; không đọc 'Tuyên'"
+    },
+    {
+      "name": "Lê Văn Duyệt",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Văn Duyệt', Tả quân, kẻ dâng thơ; nhân vật chính tập 6"
+    },
+    {
+      "name": "Nguyễn Ánh",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Ánh', tức vua Gia Long"
+    },
+    {
+      "name": "Gia Long",
+      "type": "nhân vật",
+      "note": "đọc 'Gia Long', vua triều Nguyễn"
+    },
+    {
+      "name": "Tự Đức",
+      "type": "nhân vật",
+      "note": "đọc 'Tự Đức', vua triều Nguyễn, giải oan năm 1868"
+    },
+    {
+      "name": "Nguyễn Trương Hiệu",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Trương Hiệu', người giữ bài thơ làm bằng"
+    },
+    {
+      "name": "Nguyễn Hựu Nghi",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Hựu Nghi', Thiêm sự Hình bộ; Đại Nam liệt truyện q.21 ghi biến thể 'Hữu Nghi'"
+    },
+    {
+      "name": "Trần Văn Tuần",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Văn Tuần', Tham tri bộ Lại, người can Duyệt"
+    },
+    {
+      "name": "Hoàng Công Lý",
+      "type": "nhân vật",
+      "note": "đọc 'Hoàng Công Lý', Thống chế Thị trung; Thành nói với Lý câu 'Án đã xong rồi...' rồi về nhà quan uống thuốc độc"
+    },
+    {
+      "name": "Võ Xuân Cẩn",
+      "type": "nhân vật",
+      "note": "đọc 'Võ Xuân Cẩn', Đông các đại học sĩ, đệ tấu xin giải oan 1868"
+    },
+    {
+      "name": "Vũ Trinh",
+      "type": "nhân vật",
+      "note": "đọc 'Vũ Trinh', cùng soạn Hoàng Việt luật lệ"
+    },
+    {
+      "name": "Trần Hựu",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Hựu', cùng soạn Hoàng Việt luật lệ"
+    },
+    {
+      "name": "Nguyễn Văn Khuê",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Văn Khuê', bạn hay chữ xứ Thanh"
+    },
+    {
+      "name": "Nguyễn Đức Nhuận",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Đức Nhuận', bạn hay chữ xứ Thanh"
+    },
+    {
+      "name": "Tiêu Diễn",
+      "type": "nhân vật",
+      "note": "đọc 'Tiêu Diễn', nhân vật lịch sử Trung Hoa, kẻ tố cáo viện chuyện cướp ngôi"
+    },
+    {
+      "name": "Bắc Thành",
+      "type": "địa danh",
+      "note": "đọc 'Bắc Thành'"
+    },
+    {
+      "name": "Huế",
+      "type": "địa danh",
+      "note": "đọc 'Huế', kinh đô triều Nguyễn"
+    },
+    {
+      "name": "Quảng Đức",
+      "type": "địa danh",
+      "note": "đọc 'Quảng Đức', nơi Thành giao Hiệu và Thuyên tra hỏi"
+    },
+    {
+      "name": "Hoàng Việt luật lệ",
+      "type": "sử liệu",
+      "note": "đọc 'Hoàng Việt luật lệ', Luật Gia Long"
+    },
+    {
+      "name": "Miếu Trung Hưng Công Thần",
+      "type": "địa danh",
+      "note": "đọc 'miếu Trung Hưng Công Thần'"
+    },
+    {
+      "name": "Đại Nam thực lục",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Nam thực lục'"
+    },
+    {
+      "name": "Đại Nam liệt truyện",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Nam liệt truyện'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "research",
+  "brief_task_id": 1903,
+  "previous_episode": "Tập 4 — Lệ Chi Viên (1442), serial Án xưa Việt Nam; cầu nối: tập 4 kết 1442 triều Lê -> tập 5 mở 1816 triều Nguyễn, gần bốn trăm năm sau (beat 2 định vị thời gian)",
+  "compliance_notes": [
+    "Góc chính chốt theo quyết định TechLead #1891: Kẻ dâng thơ, kể qua điểm nhìn Lê Văn Duyệt; KHÔNG mở bằng góc vì một bài thơ, KHÔNG lấy beat tờ bày tỏ làm chủ đạo (tờ bày tỏ chỉ 2 beat nhỏ 31-32)",
+    "Con trai chốt Nguyễn Văn Thuyên; không dùng Tuyên; không khẳng định phò mã, chỉ viết con trưởng",
+    "Năm chết chốt 1817 (ĐNTTL q.55); 1816 chỉ là năm thu ấn, mất chức (q.53)",
+    "Nắm vạt áo Nguyễn Văn Thành theo chính sử (ĐNTTL qua Kinh tế Đô thị); tuyệt đối không dùng bản nắm áo vua (chỉ có trong Việt Nam sử lược)",
+    "Duyệt mật tâu, thúc ép xét xử; không viết đích thân xét xử (nói quá)",
+    "Minh oan 1868 xác minh được (sớ Võ Xuân Cẩn, Tự Đức cho lại chức tước, thờ ở miếu Trung Hưng Công Thần); 1868 cũng là năm phục nguyên hàm cho Lê Văn Duyệt",
+    "Không đưa số view đối thủ vào kịch bản (chưa xác minh)",
+    "Không dùng giai thoại chén rượu trước trận / chuyện lập thái tử (research chưa xác minh)",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; mọi năm và số viết thành chữ",
+    "40 beats x 15 giây = 600 giây, đúng schema tập 1-2 (tts_rules dạng list, cta_cue dạng object, có full_script/full_script_tts)",
+    "Tên chốt Nguyễn Hựu Nghi theo research #1913 (Đại Nam thực lục; đa số nguồn thứ cấp); biến thể Hữu Nghi chỉ có trong Đại Nam liệt truyện q.21, đã ghi vào disclaimer/glossary",
+    "Sửa theo research #1913 (trả #1912): beat 15 bỏ chi tiết chưa xác minh (thuộc hạ cũ/môn hạ), dùng 'Nguyễn Hựu Nghi vốn oán Thành'; beat 26 sửa chiều lời nói — chính Thành nói với Hoàng Công Lý rồi về nhà quan uống thuốc độc, không phải Lý nhắn lời vào ngục; beat 24 giam ở nhà quân Thị lang; beat 27 chết ngay hôm ấy ở nhà quan; beat 10 visual bỏ cụm 'poetry in classical characters'",
+    "Áp dụng cùng logic điểm 6 của #1913: beat 28/31/34 đổi 'chết trong ngục'/'nằm lại trong ngục' thành 'ở nhà quan' cho nhất quán; section beats 24-27 đổi 'Năm 1817, trong ngục' thành 'Năm 1817, bị giam'; visual beats 24/25/27 đổi từ nhà ngục sang nhà quan — research xác nhận khi duyệt lại",
+    "Lưu ý về mojibake: file local của writer không có ký tự U+FFFD (beat 13 narration_tts đã đúng 'Ông không giấu'); lỗi research thấy ở bản #1912 là lỗi truyền qua Hub, không có trong file gốc — bản gửi lại này kèm toàn văn file để đối chiếu"
+  ],
+  "narration_tts": "Có một bài thơ, chỉ tám câu. Người dâng nó lên vua không phải kẻ thù của ông. Mà là người đồng công cộng thể, cùng ông mở ra triều Nguyễn. Hai mươi năm hiềm khích, kết thúc bằng một bài thơ dâng lên. Đêm nay, ta kể câu chuyện ấy. Trước hết, ta định vị lại thời gian. Tập trước khép lại năm một nghìn bốn trăm bốn mươi hai, triều Lê. Giờ ta bước gần bốn trăm năm về sau, sang một triều đại khác. Triều Nguyễn, kinh đô Huế, năm một nghìn tám trăm mười sáu. Nhân vật đêm nay là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, theo Nguyễn Ánh từ những ngày lận đận nhất. Khi Nguyễn Ánh lên ngôi, Thành là khai quốc công thần, đứng hàng đầu triều Nguyễn. Một người văn võ kiêm toàn, thông kinh sử. Năm một nghìn tám trăm linh hai, Thành làm Tổng trấn Bắc Thành. Vua ban sắc ấn trong ngoài mười một trấn, cho ông quyền truất nhắc quan lại, xử quyết việc án. Một tay ông giữ cả miền Bắc, oai quyền bậc nhất triều đình. Năm một nghìn tám trăm mười, Thành về kinh làm Trung quân. Ông làm Tổng tài, cùng Vũ Trinh và Trần Hựu soạn Hoàng Việt luật lệ, bộ luật của triều Nguyễn. Người ta gọi đó là Luật Gia Long. Ông viết ra luật cho cả một triều đại. Nhưng trong triều có hai công thần, và giữa họ có một hiềm khích. Thành cậy mình nhiều tuổi, thông kinh sử, văn võ kiêm toàn. Ông coi thường Lê Văn Duyệt, cho rằng Duyệt xuất thân hoạn quan, ít học, lại từng ở dưới quyền mình. Duyệt thì nhớ dai. Hai người cùng mở triều Nguyễn, cùng gọi nhau là đồng công cộng thể. Nhưng một người coi thường, một người ghi nhớ. Sợi dây hiềm khích ấy kéo dài gần hai mươi năm, chờ một cơ hội để siết lại. Năm một nghìn tám trăm mười lăm, nhà Thành có chuyện vui. Con trưởng của ông, Nguyễn Văn Thuyên, đỗ hương cống. Một người cha công thần, một người con hay chữ. Cả nhà đang ở thời rực rỡ nhất, không ai ngờ sóng gió sắp tới. Thuyên làm một bài thơ, tặng hai người bạn hay chữ xứ Thanh là Nguyễn Văn Khuê và Nguyễn Đức Nhuận. Bài thơ chỉ có tám câu, viết để tặng bạn, không có ý gì khác. Nhưng chính tám câu ấy sắp thay đổi số phận cả một nhà. Hai câu cuối của bài thơ về sau bị suy diễn thành tội. Thuyên viết: Thử hồi nhược đắc sơn trung tể, tá ngã kinh luân chuyển hóa cơ. Nghĩa là phen này nếu gặp tể tướng trong núi, xin giúp ta xoay chuyển thời cơ. Chỉ vậy thôi, mà kẻ tố cáo đọc ra mưu phản. Thuyên nhờ Nguyễn Trương Hiệu chuyển giúp bài thơ. Hiệu giữ bài thơ lại làm bằng, đòi hối lộ mà không vừa ý. Bài thơ chưa tới tay người nhận, đã nằm trong tay một kẻ khác. Một bài thơ tặng bạn, qua tay một kẻ giữ làm bằng, bỗng thành một món hàng để mặc cả. Hiệu lẻn đợi Thành lui chầu, đứng bên đường nắm vạt áo Thành mà hỏi mãi. Sử chép rõ: Hiệu nắm vạt áo Nguyễn Văn Thành. Không phải nắm áo vua, như một bản kể sau này chép lệch. Chi tiết này chính sử ghi, ta kể đúng như sử. Thành bắt Hiệu và Thuyên, giao cho Quảng Đức tra hỏi, rồi tự mình vào chầu tâu lên vua. Ông không giấu, không chạy, không nhờ ai che chắn. Một vị công thần quen thẳng thắn, đối diện với sóng gió bằng cách tự mình nói ra trước. Nhưng Hiệu đã tố cáo trước với Thiêm sự Hình bộ Nguyễn Hựu Nghi. Hiệu nói Thuyên ngầm muốn nổi loạn, lấy hai câu thơ làm bằng. Một lời tố cáo, một bài thơ, một quan hình bộ. Cỗ máy xét xử bắt đầu chuyển động. Nguyễn Hựu Nghi vốn oán Thành từ trước. Hựu Nghi đem bài thơ cho Duyệt xem. Bài thơ đi một vòng: từ tay người con, qua tay kẻ tố cáo, tới tay người đã chờ nó ròng rã hai mươi năm. Chỉ một vòng đi ngắn ngủi, mà đủ đổi số phận một con người. Duyệt nắm lấy cơ hội. Hai mươi năm hiềm khích, giờ có một bài thơ đặt vào tay. Người dâng thơ lên vua không phải kẻ thù xa lạ, mà là người đồng công cộng thể, cùng ông mở triều Nguyễn. Đó mới là chỗ đau nhất của câu chuyện này. Duyệt mật tâu bài thơ lên vua, rồi thúc ép xét xử cha con Thành. Sử chép rõ hai chữ: mật tâu, thúc ép. Duyệt không đích thân xét xử, nhưng chính tay Duyệt đưa bài thơ lên, và chính Duyệt thúc cho vụ án chạy tới cùng. Tham tri bộ Lại Trần Văn Tuần can Duyệt. Ông nói: Trung quân với Tả quân là người đồng công cộng thể. Trung quân ngày nay như thế thì ông ngày sau thế nào. Duyệt nghe cũng hơi buồn, thôi không tức giận Thành nữa. Nhưng vụ án thì không dừng lại. Tháng tư năm một nghìn tám trăm mười sáu, chiếu chỉ giáng xuống. Thành bị thu ấn, mất chức, tịch thu ấn kiếm, về nhà riêng chờ xử lý. Người từng giữ ấn mười một trấn, giờ tay trắng ngồi trong nhà mình, chờ một bản án chưa biết ra sao. Thuyên bị bắt, bị tra tấn, rồi nhận vơ mưu phản. Một người con hay chữ, dưới đòn tra tấn, nhận một tội mình không làm. Lời nhận tội ấy không phải sự thật, mà là tiếng kêu của một người không chịu nổi đau đớn nữa. Đình thần thi nhau tố cáo. Người từng dưới quyền Thành, người từng nhận ơn Thành, giờ quay lưng. Khi một công thần ngã, triều đình không im lặng. Mỗi lời tố cáo là một nhát nữa vào người đã nằm xuống. Hai câu thơ bị đọc chệch thành tội phản. Kẻ tố cáo viện chuyện Tiêu Diễn cướp ngôi ngày xưa, gán vào hai câu thơ của Thuyên. Một bài thơ tặng bạn, qua miệng kẻ tố cáo, thành một âm mưu lật ngôi. Thơ không giết người, nhưng cách đọc thơ thì có. Một bài thơ, tám câu, và cả một đời công lao bỗng thành tội. Thành theo Nguyễn Ánh từ lận đận, giữ Bắc Thành, soạn luật cho triều Nguyễn. Tất cả những điều ấy, trước hai câu thơ, bỗng trở nên nhẹ như không. Năm một nghìn tám trăm mười bảy, Thành bị bắt giam. Một năm sau khi mất chức, ông bị giam ở nhà quân Thị lang. Người từng là Tổng trấn Bắc Thành, từng là Trung quân, giờ ngồi đó, chờ người ta hỏi một câu hỏi duy nhất. Người ta hỏi ông: Có làm phản không? Có muốn lật ngôi không? Thành đáp: Không. Chỉ một chữ, ngắn gọn, không van xin, không giải thích dài dòng. Một đời theo vua từ lận đận, ông trả lời bằng một chữ Không. Sau buổi xét hỏi, Thành trở về nhà quan, gặp Thống chế Thị trung Hoàng Công Lý. Thành nói với Lý: Án đã xong rồi, vua bắt bầy tôi chết, bầy tôi không chết không phải là trung. Nói xong, ông đi nằm hồi lâu, rồi uống thuốc độc. Ngay hôm ấy, Thành uống thuốc độc chết ở nhà quan. Không phải chém đầu, không phải lăng trì, mà là tự mình uống thuốc độc. Một khai quốc công thần triều Nguyễn, chết vì hai câu thơ của con trai mình. Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ. Thành không chết vì một trận đánh, không chết vì tội tham, không chết vì phản vua. Ông chết vì hai câu thơ bị đọc chệch, và vì một bài thơ có người dâng lên đúng lúc. Đó là điều khiến vụ án này khác mọi vụ án khác. Còn kẻ dâng thơ thì sao? Tả quân Lê Văn Duyệt vẫn ở đó, bên cạnh ngai vàng. Hiềm khích hai mươi năm đã xong, bằng một bài thơ. Nhưng câu chuyện của Duyệt chưa hết. Người dâng thơ lên, rồi sẽ có ngày thơ quay lại tìm mình. Sau khi Thành chết, lính nhặt được một tờ bày tỏ của ông, đem dâng lên vua. Chỉ một tờ giấy, viết trước lúc chết, nằm lại ở nhà quan. Vua Gia Long cầm đọc, và khóc. Vua nói: Văn Thành từ lúc nhỏ theo trẫm có công lao to. Vua nói tiếp: Nay nhất đán đến nỗi chết, trẫm không bảo hộ được ấy là trẫm kém đức. Trong tờ bày tỏ, Thành viết: Sớm rèn tối luyện dệt thành cái tội rất độc ác cho cha con thần, không biết kêu oan vào đâu, chỉ chết mà thôi. Năm mươi mốt năm sau, năm một nghìn tám trăm sáu mươi tám, thể theo lời đệ tấu của Đông các đại học sĩ Võ Xuân Cẩn, vua Tự Đức truy xét công trạng của Thành. Án được giải oan, chức tước được cho lại đúng như nguyên hàm. Thành được thờ ở miếu Trung Hưng Công Thần, con cháu được phong chức tước. Một người chết ở nhà quan năm một nghìn tám trăm mười bảy, năm mươi mốt năm sau được thờ trong miếu công thần. Công lao cuối cùng cũng được gọi đúng tên. Năm một nghìn tám trăm sáu mươi tám cũng là năm phục nguyên hàm cho Lê Văn Duyệt. Hai người, một năm, hai bản án được gỡ. Kẻ dâng thơ và người bị thơ giết, cuối cùng cùng được minh oan trong một năm. Nhưng câu chuyện chưa hết ở đó. Kẻ dâng bài thơ lên vua năm một nghìn tám trăm mười sáu là Lê Văn Duyệt. Người mật tâu, người thúc ép xét xử, người mở đầu cho cái chết của Thành. Hãy nhớ tên người ấy. Mười tám năm sau, chính Duyệt bị xử án. Không phải vì một bài thơ, mà là một bản án nặng hơn, xử trên chính ngôi mộ của mình. Người dâng thơ lên vua, rồi có ngày triều đình lôi ông ra xử án, dù ông đã chết ba năm. Một bài thơ dâng lên, một bản án quay lại. Thành chết vì thơ Duyệt dâng, Duyệt bị xử vì án Duyệt từng thúc ép. Vòng nhân quả của hai công thần khép lại ở tập sau, nơi kẻ dâng thơ nhận bản án của chính mình. Tập sau, ta kể Lê Văn Duyệt, tập kết của serial. Góc kể là Bản án trên ngôi mộ. Ông chết đã ba năm, triều đình vẫn lôi ông ra xử. Một cái kết cho sáu tập án xưa, từ năm một nghìn ba trăm hai mươi tám tới năm một nghìn tám trăm sáu mươi tám. Đêm đã khuya. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Hẹn gặp lại ở tập sau, tập kết của serial, với Lê Văn Duyệt.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Có một bài thơ, chỉ tám câu. Người dâng nó lên vua không phải kẻ thù của ông. Mà là người đồng công cộng thể, cùng ông mở ra triều Nguyễn. Hai mươi năm hiềm khích, kết thúc bằng một bài thơ dâng lên. Đêm nay, ta kể câu chuyện ấy.",
+      "narration_tts": "Có một bài thơ, chỉ tám câu. Người dâng nó lên vua không phải kẻ thù của ông. Mà là người đồng công cộng thể, cùng ông mở ra triều Nguyễn. Hai mươi năm hiềm khích, kết thúc bằng một bài thơ dâng lên. Đêm nay, ta kể câu chuyện ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a sealed letter with a poem on an old wooden desk, candlelight, a palace corridor fading into shadow",
+      "word_count": 51
+    },
+    {
+      "beat": 2,
+      "section": "Gần bốn trăm năm sau",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Trước hết, ta định vị lại thời gian. Tập trước khép lại năm một nghìn bốn trăm bốn mươi hai, triều Lê. Giờ ta bước gần bốn trăm năm về sau, sang một triều đại khác. Triều Nguyễn, kinh đô Huế, năm một nghìn tám trăm mười sáu.",
+      "narration_tts": "Trước hết, ta định vị lại thời gian. Tập trước khép lại năm một nghìn bốn trăm bốn mươi hai, triều Lê. Giờ ta bước gần bốn trăm năm về sau, sang một triều đại khác. Triều Nguyễn, kinh đô Huế, năm một nghìn tám trăm mười sáu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the ancient citadel of Hue at dusk, slow river, old rooftops, mist over the ramparts",
+      "word_count": 48
+    },
+    {
+      "beat": 3,
+      "section": "Công thần số một triều Nguyễn",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Nhân vật đêm nay là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, theo Nguyễn Ánh từ những ngày lận đận nhất. Khi Nguyễn Ánh lên ngôi, Thành là khai quốc công thần, đứng hàng đầu triều Nguyễn. Một người văn võ kiêm toàn, thông kinh sử.",
+      "narration_tts": "Nhân vật đêm nay là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, theo Nguyễn Ánh từ những ngày lận đận nhất. Khi Nguyễn Ánh lên ngôi, Thành là khai quốc công thần, đứng hàng đầu triều Nguyễn. Một người văn võ kiêm toàn, thông kinh sử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young scholar-official in old robes walking beside a weary lord on a dusty road, distant mountains",
+      "word_count": 52
+    },
+    {
+      "beat": 4,
+      "section": "Công thần số một triều Nguyễn",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Năm một nghìn tám trăm linh hai, Thành làm Tổng trấn Bắc Thành. Vua ban sắc ấn trong ngoài mười một trấn, cho ông quyền truất nhắc quan lại, xử quyết việc án. Một tay ông giữ cả miền Bắc, oai quyền bậc nhất triều đình.",
+      "narration_tts": "Năm một nghìn tám trăm linh hai, Thành làm Tổng trấn Bắc Thành. Vua ban sắc ấn trong ngoài mười một trấn, cho ông quyền truất nhắc quan lại, xử quyết việc án. Một tay ông giữ cả miền Bắc, oai quyền bậc nhất triều đình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a great northern citadel seen from above, red seal and scrolls on a lacquered table, banners in the wind",
+      "word_count": 46
+    },
+    {
+      "beat": 5,
+      "section": "Công thần số một triều Nguyễn",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Năm một nghìn tám trăm mười, Thành về kinh làm Trung quân. Ông làm Tổng tài, cùng Vũ Trinh và Trần Hựu soạn Hoàng Việt luật lệ, bộ luật của triều Nguyễn. Người ta gọi đó là Luật Gia Long. Ông viết ra luật cho cả một triều đại.",
+      "narration_tts": "Năm một nghìn tám trăm mười, Thành về kinh làm Trung quân. Ông làm Tổng tài, cùng Vũ Trinh và Trần Hựu soạn Hoàng Việt luật lệ, bộ luật của triều Nguyễn. Người ta gọi đó là Luật Gia Long. Ông viết ra luật cho cả một triều đại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: scribes copying law books by lamplight in a palace hall, stacks of bound volumes, brushes and ink stones",
+      "word_count": 49
+    },
+    {
+      "beat": 6,
+      "section": "Hai công thần, một hiềm khích",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Nhưng trong triều có hai công thần, và giữa họ có một hiềm khích. Thành cậy mình nhiều tuổi, thông kinh sử, văn võ kiêm toàn. Ông coi thường Lê Văn Duyệt, cho rằng Duyệt xuất thân hoạn quan, ít học, lại từng ở dưới quyền mình.",
+      "narration_tts": "Nhưng trong triều có hai công thần, và giữa họ có một hiềm khích. Thành cậy mình nhiều tuổi, thông kinh sử, văn võ kiêm toàn. Ông coi thường Lê Văn Duyệt, cho rằng Duyệt xuất thân hoạn quan, ít học, lại từng ở dưới quyền mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two senior mandarins standing apart in a vast palace courtyard, one turning away, cold distance between them",
+      "word_count": 47
+    },
+    {
+      "beat": 7,
+      "section": "Hai công thần, một hiềm khích",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Duyệt thì nhớ dai. Hai người cùng mở triều Nguyễn, cùng gọi nhau là đồng công cộng thể. Nhưng một người coi thường, một người ghi nhớ. Sợi dây hiềm khích ấy kéo dài gần hai mươi năm, chờ một cơ hội để siết lại.",
+      "narration_tts": "Duyệt thì nhớ dai. Hai người cùng mở triều Nguyễn, cùng gọi nhau là đồng công cộng thể. Nhưng một người coi thường, một người ghi nhớ. Sợi dây hiềm khích ấy kéo dài gần hai mươi năm, chờ một cơ hội để siết lại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lone figure in mandarin robes standing by a window at night, looking out over the dark palace roofs",
+      "word_count": 45
+    },
+    {
+      "beat": 8,
+      "section": "Bài thơ tám câu",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Năm một nghìn tám trăm mười lăm, nhà Thành có chuyện vui. Con trưởng của ông, Nguyễn Văn Thuyên, đỗ hương cống. Một người cha công thần, một người con hay chữ. Cả nhà đang ở thời rực rỡ nhất, không ai ngờ sóng gió sắp tới.",
+      "narration_tts": "Năm một nghìn tám trăm mười lăm, nhà Thành có chuyện vui. Con trưởng của ông, Nguyễn Văn Thuyên, đỗ hương cống. Một người cha công thần, một người con hay chữ. Cả nhà đang ở thời rực rỡ nhất, không ai ngờ sóng gió sắp tới.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a joyful family scene in a scholar house, a young man in new robes holding an exam scroll, warm lantern light",
+      "word_count": 47
+    },
+    {
+      "beat": 9,
+      "section": "Bài thơ tám câu",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Thuyên làm một bài thơ, tặng hai người bạn hay chữ xứ Thanh là Nguyễn Văn Khuê và Nguyễn Đức Nhuận. Bài thơ chỉ có tám câu, viết để tặng bạn, không có ý gì khác. Nhưng chính tám câu ấy sắp thay đổi số phận cả một nhà.",
+      "narration_tts": "Thuyên làm một bài thơ, tặng hai người bạn hay chữ xứ Thanh là Nguyễn Văn Khuê và Nguyễn Đức Nhuận. Bài thơ chỉ có tám câu, viết để tặng bạn, không có ý gì khác. Nhưng chính tám câu ấy sắp thay đổi số phận cả một nhà.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young poet writing with a brush at a small desk, paper, ink stone, a window opening onto green hills",
+      "word_count": 49
+    },
+    {
+      "beat": 10,
+      "section": "Bài thơ tám câu",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Hai câu cuối của bài thơ về sau bị suy diễn thành tội. Thuyên viết: Thử hồi nhược đắc sơn trung tể, tá ngã kinh luân chuyển hóa cơ. Nghĩa là phen này nếu gặp tể tướng trong núi, xin giúp ta xoay chuyển thời cơ. Chỉ vậy thôi, mà kẻ tố cáo đọc ra mưu phản.",
+      "narration_tts": "Hai câu cuối của bài thơ về sau bị suy diễn thành tội. Thuyên viết: Thử hồi nhược đắc sơn trung tể, tá ngã kinh luân chuyển hóa cơ. Nghĩa là phen này nếu gặp tể tướng trong núi, xin giúp ta xoay chuyển thời cơ. Chỉ vậy thôi, mà kẻ tố cáo đọc ra mưu phản.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a folded letter lying on a desk, a brush resting beside it, soft morning light",
+      "word_count": 57
+    },
+    {
+      "beat": 11,
+      "section": "Bài thơ tới tay Duyệt",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Thuyên nhờ Nguyễn Trương Hiệu chuyển giúp bài thơ. Hiệu giữ bài thơ lại làm bằng, đòi hối lộ mà không vừa ý. Bài thơ chưa tới tay người nhận, đã nằm trong tay một kẻ khác. Một bài thơ tặng bạn, qua tay một kẻ giữ làm bằng, bỗng thành một món hàng để mặc cả.",
+      "narration_tts": "Thuyên nhờ Nguyễn Trương Hiệu chuyển giúp bài thơ. Hiệu giữ bài thơ lại làm bằng, đòi hối lộ mà không vừa ý. Bài thơ chưa tới tay người nhận, đã nằm trong tay một kẻ khác. Một bài thơ tặng bạn, qua tay một kẻ giữ làm bằng, bỗng thành một món hàng để mặc cả.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a sealed poem letter held tightly in a hand, a shadowed alley beside a palace wall, dusk",
+      "word_count": 57
+    },
+    {
+      "beat": 12,
+      "section": "Bài thơ tới tay Duyệt",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Hiệu lẻn đợi Thành lui chầu, đứng bên đường nắm vạt áo Thành mà hỏi mãi. Sử chép rõ: Hiệu nắm vạt áo Nguyễn Văn Thành. Không phải nắm áo vua, như một bản kể sau này chép lệch. Chi tiết này chính sử ghi, ta kể đúng như sử.",
+      "narration_tts": "Hiệu lẻn đợi Thành lui chầu, đứng bên đường nắm vạt áo Thành mà hỏi mãi. Sử chép rõ: Hiệu nắm vạt áo Nguyễn Văn Thành. Không phải nắm áo vua, như một bản kể sau này chép lệch. Chi tiết này chính sử ghi, ta kể đúng như sử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a man in old robes grabbing the sleeve of a senior mandarin on a quiet road outside the palace gate",
+      "word_count": 50
+    },
+    {
+      "beat": 13,
+      "section": "Bài thơ tới tay Duyệt",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Thành bắt Hiệu và Thuyên, giao cho Quảng Đức tra hỏi, rồi tự mình vào chầu tâu lên vua. Ông không giấu, không chạy, không nhờ ai che chắn. Một vị công thần quen thẳng thắn, đối diện với sóng gió bằng cách tự mình nói ra trước.",
+      "narration_tts": "Thành bắt Hiệu và Thuyên, giao cho Quảng Đức tra hỏi, rồi tự mình vào chầu tâu lên vua. Ông không giấu, không chạy, không nhờ ai che chắn. Một vị công thần quen thẳng thắn, đối diện với sóng gió bằng cách tự mình nói ra trước.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a senior mandarin kneeling to report before the throne, guards and officials standing far behind, solemn hall",
+      "word_count": 48
+    },
+    {
+      "beat": 14,
+      "section": "Bài thơ tới tay Duyệt",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Nhưng Hiệu đã tố cáo trước với Thiêm sự Hình bộ Nguyễn Hựu Nghi. Hiệu nói Thuyên ngầm muốn nổi loạn, lấy hai câu thơ làm bằng. Một lời tố cáo, một bài thơ, một quan hình bộ. Cỗ máy xét xử bắt đầu chuyển động.",
+      "narration_tts": "Nhưng Hiệu đã tố cáo trước với Thiêm sự Hình bộ Nguyễn Hựu Nghi. Hiệu nói Thuyên ngầm muốn nổi loạn, lấy hai câu thơ làm bằng. Một lời tố cáo, một bài thơ, một quan hình bộ. Cỗ máy xét xử bắt đầu chuyển động.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a whispered accusation in a dark corridor of the ministry, a folded poem passed from hand to hand",
+      "word_count": 46
+    },
+    {
+      "beat": 15,
+      "section": "Bài thơ tới tay Duyệt",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Nguyễn Hựu Nghi vốn oán Thành từ trước. Hựu Nghi đem bài thơ cho Duyệt xem. Bài thơ đi một vòng: từ tay người con, qua tay kẻ tố cáo, tới tay người đã chờ nó ròng rã hai mươi năm. Chỉ một vòng đi ngắn ngủi, mà đủ đổi số phận một con người.",
+      "narration_tts": "Nguyễn Hựu Nghi vốn oán Thành từ trước. Hựu Nghi đem bài thơ cho Duyệt xem. Bài thơ đi một vòng: từ tay người con, qua tay kẻ tố cáo, tới tay người đã chờ nó ròng rã hai mươi năm. Chỉ một vòng đi ngắn ngủi, mà đủ đổi số phận một con người.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a poem letter carried across a palace courtyard at night, lantern light, long shadows on stone tiles",
+      "word_count": 55
+    },
+    {
+      "beat": 16,
+      "section": "Kẻ dâng thơ",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Duyệt nắm lấy cơ hội. Hai mươi năm hiềm khích, giờ có một bài thơ đặt vào tay. Người dâng thơ lên vua không phải kẻ thù xa lạ, mà là người đồng công cộng thể, cùng ông mở triều Nguyễn. Đó mới là chỗ đau nhất của câu chuyện này.",
+      "narration_tts": "Duyệt nắm lấy cơ hội. Hai mươi năm hiềm khích, giờ có một bài thơ đặt vào tay. Người dâng thơ lên vua không phải kẻ thù xa lạ, mà là người đồng công cộng thể, cùng ông mở triều Nguyễn. Đó mới là chỗ đau nhất của câu chuyện này.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a mandarin holding a folded letter, standing alone in a dark study, candle flame trembling",
+      "word_count": 51
+    },
+    {
+      "beat": 17,
+      "section": "Kẻ dâng thơ",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Duyệt mật tâu bài thơ lên vua, rồi thúc ép xét xử cha con Thành. Sử chép rõ hai chữ: mật tâu, thúc ép. Duyệt không đích thân xét xử, nhưng chính tay Duyệt đưa bài thơ lên, và chính Duyệt thúc cho vụ án chạy tới cùng.",
+      "narration_tts": "Duyệt mật tâu bài thơ lên vua, rồi thúc ép xét xử cha con Thành. Sử chép rõ hai chữ: mật tâu, thúc ép. Duyệt không đích thân xét xử, nhưng chính tay Duyệt đưa bài thơ lên, và chính Duyệt thúc cho vụ án chạy tới cùng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a secret memorial being presented to the throne at dawn, the hall silent, incense smoke rising",
+      "word_count": 48
+    },
+    {
+      "beat": 18,
+      "section": "Kẻ dâng thơ",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Tham tri bộ Lại Trần Văn Tuần can Duyệt. Ông nói: Trung quân với Tả quân là người đồng công cộng thể. Trung quân ngày nay như thế thì ông ngày sau thế nào. Duyệt nghe cũng hơi buồn, thôi không tức giận Thành nữa. Nhưng vụ án thì không dừng lại.",
+      "narration_tts": "Tham tri bộ Lại Trần Văn Tuần can Duyệt. Ông nói: Trung quân với Tả quân là người đồng công cộng thể. Trung quân ngày nay như thế thì ông ngày sau thế nào. Duyệt nghe cũng hơi buồn, thôi không tức giận Thành nữa. Nhưng vụ án thì không dừng lại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an elderly official speaking earnestly to another mandarin in a palace garden, bamboo and still water",
+      "word_count": 52
+    },
+    {
+      "beat": 19,
+      "section": "Tháng tư năm 1816",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Tháng tư năm một nghìn tám trăm mười sáu, chiếu chỉ giáng xuống. Thành bị thu ấn, mất chức, tịch thu ấn kiếm, về nhà riêng chờ xử lý. Người từng giữ ấn mười một trấn, giờ tay trắng ngồi trong nhà mình, chờ một bản án chưa biết ra sao.",
+      "narration_tts": "Tháng tư năm một nghìn tám trăm mười sáu, chiếu chỉ giáng xuống. Thành bị thu ấn, mất chức, tịch thu ấn kiếm, về nhà riêng chờ xử lý. Người từng giữ ấn mười một trấn, giờ tay trắng ngồi trong nhà mình, chờ một bản án chưa biết ra sao.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty official residence, a seal box taken away, a lone figure sitting in a bare hall, late afternoon",
+      "word_count": 51
+    },
+    {
+      "beat": 20,
+      "section": "Tháng tư năm 1816",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Thuyên bị bắt, bị tra tấn, rồi nhận vơ mưu phản. Một người con hay chữ, dưới đòn tra tấn, nhận một tội mình không làm. Lời nhận tội ấy không phải sự thật, mà là tiếng kêu của một người không chịu nổi đau đớn nữa.",
+      "narration_tts": "Thuyên bị bắt, bị tra tấn, rồi nhận vơ mưu phản. Một người con hay chữ, dưới đòn tra tấn, nhận một tội mình không làm. Lời nhận tội ấy không phải sự thật, mà là tiếng kêu của một người không chịu nổi đau đớn nữa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a cold prison cell, iron bars, a single shaft of light falling on the stone floor",
+      "word_count": 47
+    },
+    {
+      "beat": 21,
+      "section": "Tháng tư năm 1816",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Đình thần thi nhau tố cáo. Người từng dưới quyền Thành, người từng nhận ơn Thành, giờ quay lưng. Khi một công thần ngã, triều đình không im lặng. Mỗi lời tố cáo là một nhát nữa vào người đã nằm xuống.",
+      "narration_tts": "Đình thần thi nhau tố cáo. Người từng dưới quyền Thành, người từng nhận ơn Thành, giờ quay lưng. Khi một công thần ngã, triều đình không im lặng. Mỗi lời tố cáo là một nhát nữa vào người đã nằm xuống.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a crowd of officials in a great hall turning away, one empty seat in the middle, heavy silence",
+      "word_count": 42
+    },
+    {
+      "beat": 22,
+      "section": "Tháng tư năm 1816",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Hai câu thơ bị đọc chệch thành tội phản. Kẻ tố cáo viện chuyện Tiêu Diễn cướp ngôi ngày xưa, gán vào hai câu thơ của Thuyên. Một bài thơ tặng bạn, qua miệng kẻ tố cáo, thành một âm mưu lật ngôi. Thơ không giết người, nhưng cách đọc thơ thì có.",
+      "narration_tts": "Hai câu thơ bị đọc chệch thành tội phản. Kẻ tố cáo viện chuyện Tiêu Diễn cướp ngôi ngày xưa, gán vào hai câu thơ của Thuyên. Một bài thơ tặng bạn, qua miệng kẻ tố cáo, thành một âm mưu lật ngôi. Thơ không giết người, nhưng cách đọc thơ thì có.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old history book open on a desk, a brush pointing at a passage, shadows of palace pillars",
+      "word_count": 53
+    },
+    {
+      "beat": 23,
+      "section": "Tháng tư năm 1816",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Một bài thơ, tám câu, và cả một đời công lao bỗng thành tội. Thành theo Nguyễn Ánh từ lận đận, giữ Bắc Thành, soạn luật cho triều Nguyễn. Tất cả những điều ấy, trước hai câu thơ, bỗng trở nên nhẹ như không.",
+      "narration_tts": "Một bài thơ, tám câu, và cả một đời công lao bỗng thành tội. Thành theo Nguyễn Ánh từ lận đận, giữ Bắc Thành, soạn luật cho triều Nguyễn. Tất cả những điều ấy, trước hai câu thơ, bỗng trở nên nhẹ như không.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a single sheet of poetry drifting in the wind over a quiet courtyard, autumn leaves",
+      "word_count": 44
+    },
+    {
+      "beat": 24,
+      "section": "Năm 1817, bị giam",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Năm một nghìn tám trăm mười bảy, Thành bị bắt giam. Một năm sau khi mất chức, ông bị giam ở nhà quân Thị lang. Người từng là Tổng trấn Bắc Thành, từng là Trung quân, giờ ngồi đó, chờ người ta hỏi một câu hỏi duy nhất.",
+      "narration_tts": "Năm một nghìn tám trăm mười bảy, Thành bị bắt giam. Một năm sau khi mất chức, ông bị giam ở nhà quân Thị lang. Người từng là Tổng trấn Bắc Thành, từng là Trung quân, giờ ngồi đó, chờ người ta hỏi một câu hỏi duy nhất.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a mandarin's house at dusk, torches on the wall, a small figure led inside through the gate",
+      "word_count": 48
+    },
+    {
+      "beat": 25,
+      "section": "Năm 1817, bị giam",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Người ta hỏi ông: Có làm phản không? Có muốn lật ngôi không? Thành đáp: Không. Chỉ một chữ, ngắn gọn, không van xin, không giải thích dài dòng. Một đời theo vua từ lận đận, ông trả lời bằng một chữ Không.",
+      "narration_tts": "Người ta hỏi ông: Có làm phản không? Có muốn lật ngôi không? Thành đáp: Không. Chỉ một chữ, ngắn gọn, không van xin, không giải thích dài dòng. Một đời theo vua từ lận đận, ông trả lời bằng một chữ Không.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a detained mandarin sitting upright in a quiet room, calm, a shaft of light across the floor",
+      "word_count": 43
+    },
+    {
+      "beat": 26,
+      "section": "Năm 1817, bị giam",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Sau buổi xét hỏi, Thành trở về nhà quan, gặp Thống chế Thị trung Hoàng Công Lý. Thành nói với Lý: Án đã xong rồi, vua bắt bầy tôi chết, bầy tôi không chết không phải là trung. Nói xong, ông đi nằm hồi lâu, rồi uống thuốc độc.",
+      "narration_tts": "Sau buổi xét hỏi, Thành trở về nhà quan, gặp Thống chế Thị trung Hoàng Công Lý. Thành nói với Lý: Án đã xong rồi, vua bắt bầy tôi chết, bầy tôi không chết không phải là trung. Nói xong, ông đi nằm hồi lâu, rồi uống thuốc độc.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two mandarins talking in a quiet courtyard at dusk, one standing and one seated, a small cup on a wooden table, lantern light",
+      "word_count": 49
+    },
+    {
+      "beat": 27,
+      "section": "Năm 1817, bị giam",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Ngay hôm ấy, Thành uống thuốc độc chết ở nhà quan. Không phải chém đầu, không phải lăng trì, mà là tự mình uống thuốc độc. Một khai quốc công thần triều Nguyễn, chết vì hai câu thơ của con trai mình.",
+      "narration_tts": "Ngay hôm ấy, Thành uống thuốc độc chết ở nhà quan. Không phải chém đầu, không phải lăng trì, mà là tự mình uống thuốc độc. Một khai quốc công thần triều Nguyễn, chết vì hai câu thơ của con trai mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a small cup on a wooden table in a quiet mandarin's house, a candle burning low, morning light through a high window",
+      "word_count": 42
+    },
+    {
+      "beat": 28,
+      "section": "Năm 1817, trong ngục",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ.",
+      "narration_tts": "Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two empty chairs in a scholar house at dusk, a brush and an unfinished poem on the desk",
+      "word_count": 48
+    },
+    {
+      "beat": 29,
+      "section": "Sợi dây hiềm khích",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Thành không chết vì một trận đánh, không chết vì tội tham, không chết vì phản vua. Ông chết vì hai câu thơ bị đọc chệch, và vì một bài thơ có người dâng lên đúng lúc. Đó là điều khiến vụ án này khác mọi vụ án khác.",
+      "narration_tts": "Thành không chết vì một trận đánh, không chết vì tội tham, không chết vì phản vua. Ông chết vì hai câu thơ bị đọc chệch, và vì một bài thơ có người dâng lên đúng lúc. Đó là điều khiến vụ án này khác mọi vụ án khác.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet ancestral altar with incense smoke, a sword and a scroll laid side by side",
+      "word_count": 49
+    },
+    {
+      "beat": 30,
+      "section": "Sợi dây hiềm khích",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Còn kẻ dâng thơ thì sao? Tả quân Lê Văn Duyệt vẫn ở đó, bên cạnh ngai vàng. Hiềm khích hai mươi năm đã xong, bằng một bài thơ. Nhưng câu chuyện của Duyệt chưa hết. Người dâng thơ lên, rồi sẽ có ngày thơ quay lại tìm mình.",
+      "narration_tts": "Còn kẻ dâng thơ thì sao? Tả quân Lê Văn Duyệt vẫn ở đó, bên cạnh ngai vàng. Hiềm khích hai mươi năm đã xong, bằng một bài thơ. Nhưng câu chuyện của Duyệt chưa hết. Người dâng thơ lên, rồi sẽ có ngày thơ quay lại tìm mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a powerful mandarin standing on palace steps looking toward the throne hall, sunset behind the roofs",
+      "word_count": 49
+    },
+    {
+      "beat": 31,
+      "section": "Tờ bày tỏ",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Sau khi Thành chết, lính nhặt được một tờ bày tỏ của ông, đem dâng lên vua. Chỉ một tờ giấy, viết trước lúc chết, nằm lại ở nhà quan. Vua Gia Long cầm đọc, và khóc. Vua nói: Văn Thành từ lúc nhỏ theo trẫm có công lao to.",
+      "narration_tts": "Sau khi Thành chết, lính nhặt được một tờ bày tỏ của ông, đem dâng lên vua. Chỉ một tờ giấy, viết trước lúc chết, nằm lại ở nhà quan. Vua Gia Long cầm đọc, và khóc. Vua nói: Văn Thành từ lúc nhỏ theo trẫm có công lao to.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a folded farewell letter found on a prison floor, a soldier carrying it toward the palace at dawn",
+      "word_count": 50
+    },
+    {
+      "beat": 32,
+      "section": "Tờ bày tỏ",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Vua nói tiếp: Nay nhất đán đến nỗi chết, trẫm không bảo hộ được ấy là trẫm kém đức. Trong tờ bày tỏ, Thành viết: Sớm rèn tối luyện dệt thành cái tội rất độc ác cho cha con thần, không biết kêu oan vào đâu, chỉ chết mà thôi.",
+      "narration_tts": "Vua nói tiếp: Nay nhất đán đến nỗi chết, trẫm không bảo hộ được ấy là trẫm kém đức. Trong tờ bày tỏ, Thành viết: Sớm rèn tối luyện dệt thành cái tội rất độc ác cho cha con thần, không biết kêu oan vào đâu, chỉ chết mà thôi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the king alone in his study at night, holding a letter, tears, a candle nearly burnt out",
+      "word_count": 50
+    },
+    {
+      "beat": 33,
+      "section": "Minh oan 1868",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Năm mươi mốt năm sau, năm một nghìn tám trăm sáu mươi tám, thể theo lời đệ tấu của Đông các đại học sĩ Võ Xuân Cẩn, vua Tự Đức truy xét công trạng của Thành. Án được giải oan, chức tước được cho lại đúng như nguyên hàm.",
+      "narration_tts": "Năm mươi mốt năm sau, năm một nghìn tám trăm sáu mươi tám, thể theo lời đệ tấu của Đông các đại học sĩ Võ Xuân Cẩn, vua Tự Đức truy xét công trạng của Thành. Án được giải oan, chức tước được cho lại đúng như nguyên hàm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a royal edict being read in a bright hall, officials kneeling, morning sun through tall doors",
+      "word_count": 49
+    },
+    {
+      "beat": 34,
+      "section": "Minh oan 1868",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Thành được thờ ở miếu Trung Hưng Công Thần, con cháu được phong chức tước. Một người chết ở nhà quan năm một nghìn tám trăm mười bảy, năm mươi mốt năm sau được thờ trong miếu công thần. Công lao cuối cùng cũng được gọi đúng tên.",
+      "narration_tts": "Thành được thờ ở miếu Trung Hưng Công Thần, con cháu được phong chức tước. Một người chết ở nhà quan năm một nghìn tám trăm mười bảy, năm mươi mốt năm sau được thờ trong miếu công thần. Công lao cuối cùng cũng được gọi đúng tên.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet temple of meritorious officials, incense smoke, a name tablet among many, soft light",
+      "word_count": 48
+    },
+    {
+      "beat": 35,
+      "section": "Minh oan 1868",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Năm một nghìn tám trăm sáu mươi tám cũng là năm phục nguyên hàm cho Lê Văn Duyệt. Hai người, một năm, hai bản án được gỡ. Kẻ dâng thơ và người bị thơ giết, cuối cùng cùng được minh oan trong một năm.",
+      "narration_tts": "Năm một nghìn tám trăm sáu mươi tám cũng là năm phục nguyên hàm cho Lê Văn Duyệt. Hai người, một năm, hai bản án được gỡ. Kẻ dâng thơ và người bị thơ giết, cuối cùng cùng được minh oan trong một năm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two name tablets side by side in an old temple, incense smoke curling in the still air",
+      "word_count": 44
+    },
+    {
+      "beat": 36,
+      "section": "Cầu nối tập 6",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Nhưng câu chuyện chưa hết ở đó. Kẻ dâng bài thơ lên vua năm một nghìn tám trăm mười sáu là Lê Văn Duyệt. Người mật tâu, người thúc ép xét xử, người mở đầu cho cái chết của Thành. Hãy nhớ tên người ấy.",
+      "narration_tts": "Nhưng câu chuyện chưa hết ở đó. Kẻ dâng bài thơ lên vua năm một nghìn tám trăm mười sáu là Lê Văn Duyệt. Người mật tâu, người thúc ép xét xử, người mở đầu cho cái chết của Thành. Hãy nhớ tên người ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lone figure walking away down a long palace corridor, a letter still in his hand, dusk",
+      "word_count": 45
+    },
+    {
+      "beat": 37,
+      "section": "Cầu nối tập 6",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Mười tám năm sau, chính Duyệt bị xử án. Không phải vì một bài thơ, mà là một bản án nặng hơn, xử trên chính ngôi mộ của mình. Người dâng thơ lên vua, rồi có ngày triều đình lôi ông ra xử án, dù ông đã chết ba năm.",
+      "narration_tts": "Mười tám năm sau, chính Duyệt bị xử án. Không phải vì một bài thơ, mà là một bản án nặng hơn, xử trên chính ngôi mộ của mình. Người dâng thơ lên vua, rồi có ngày triều đình lôi ông ra xử án, dù ông đã chết ba năm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old tomb on a quiet hill, broken stone, storm clouds gathering, no people",
+      "word_count": 50
+    },
+    {
+      "beat": 38,
+      "section": "Cầu nối tập 6",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Một bài thơ dâng lên, một bản án quay lại. Thành chết vì thơ Duyệt dâng, Duyệt bị xử vì án Duyệt từng thúc ép. Vòng nhân quả của hai công thần khép lại ở tập sau, nơi kẻ dâng thơ nhận bản án của chính mình.",
+      "narration_tts": "Một bài thơ dâng lên, một bản án quay lại. Thành chết vì thơ Duyệt dâng, Duyệt bị xử vì án Duyệt từng thúc ép. Vòng nhân quả của hai công thần khép lại ở tập sau, nơi kẻ dâng thơ nhận bản án của chính mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a circle of still water in a temple pond, a fallen leaf, ripples spreading slowly",
+      "word_count": 47
+    },
+    {
+      "beat": 39,
+      "section": "Kết",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Tập sau, ta kể Lê Văn Duyệt, tập kết của serial. Góc kể là Bản án trên ngôi mộ. Ông chết đã ba năm, triều đình vẫn lôi ông ra xử. Một cái kết cho sáu tập án xưa, từ năm một nghìn ba trăm hai mươi tám tới năm một nghìn tám trăm sáu mươi tám.",
+      "narration_tts": "Tập sau, ta kể Lê Văn Duyệt, tập kết của serial. Góc kể là Bản án trên ngôi mộ. Ông chết đã ba năm, triều đình vẫn lôi ông ra xử. Một cái kết cho sáu tập án xưa, từ năm một nghìn ba trăm hai mươi tám tới năm một nghìn tám trăm sáu mươi tám.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the mausoleum of Le Van Duyet in Saigon at dawn, old trees, quiet river mist, a new day",
+      "word_count": 57
+    },
+    {
+      "beat": 40,
+      "section": "Kết",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Đêm đã khuya. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Hẹn gặp lại ở tập sau, tập kết của serial, với Lê Văn Duyệt.",
+      "narration_tts": "Đêm đã khuya. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Hẹn gặp lại ở tập sau, tập kết của serial, với Lê Văn Duyệt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet night sky over the old citadel, a single lantern glowing, stars, still water",
+      "word_count": 41
+    }
+  ],
+  "full_script": "Có một bài thơ, chỉ tám câu. Người dâng nó lên vua không phải kẻ thù của ông. Mà là người đồng công cộng thể, cùng ông mở ra triều Nguyễn. Hai mươi năm hiềm khích, kết thúc bằng một bài thơ dâng lên. Đêm nay, ta kể câu chuyện ấy. Trước hết, ta định vị lại thời gian. Tập trước khép lại năm một nghìn bốn trăm bốn mươi hai, triều Lê. Giờ ta bước gần bốn trăm năm về sau, sang một triều đại khác. Triều Nguyễn, kinh đô Huế, năm một nghìn tám trăm mười sáu. Nhân vật đêm nay là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, theo Nguyễn Ánh từ những ngày lận đận nhất. Khi Nguyễn Ánh lên ngôi, Thành là khai quốc công thần, đứng hàng đầu triều Nguyễn. Một người văn võ kiêm toàn, thông kinh sử. Năm một nghìn tám trăm linh hai, Thành làm Tổng trấn Bắc Thành. Vua ban sắc ấn trong ngoài mười một trấn, cho ông quyền truất nhắc quan lại, xử quyết việc án. Một tay ông giữ cả miền Bắc, oai quyền bậc nhất triều đình. Năm một nghìn tám trăm mười, Thành về kinh làm Trung quân. Ông làm Tổng tài, cùng Vũ Trinh và Trần Hựu soạn Hoàng Việt luật lệ, bộ luật của triều Nguyễn. Người ta gọi đó là Luật Gia Long. Ông viết ra luật cho cả một triều đại. Nhưng trong triều có hai công thần, và giữa họ có một hiềm khích. Thành cậy mình nhiều tuổi, thông kinh sử, văn võ kiêm toàn. Ông coi thường Lê Văn Duyệt, cho rằng Duyệt xuất thân hoạn quan, ít học, lại từng ở dưới quyền mình. Duyệt thì nhớ dai. Hai người cùng mở triều Nguyễn, cùng gọi nhau là đồng công cộng thể. Nhưng một người coi thường, một người ghi nhớ. Sợi dây hiềm khích ấy kéo dài gần hai mươi năm, chờ một cơ hội để siết lại. Năm một nghìn tám trăm mười lăm, nhà Thành có chuyện vui. Con trưởng của ông, Nguyễn Văn Thuyên, đỗ hương cống. Một người cha công thần, một người con hay chữ. Cả nhà đang ở thời rực rỡ nhất, không ai ngờ sóng gió sắp tới. Thuyên làm một bài thơ, tặng hai người bạn hay chữ xứ Thanh là Nguyễn Văn Khuê và Nguyễn Đức Nhuận. Bài thơ chỉ có tám câu, viết để tặng bạn, không có ý gì khác. Nhưng chính tám câu ấy sắp thay đổi số phận cả một nhà. Hai câu cuối của bài thơ về sau bị suy diễn thành tội. Thuyên viết: Thử hồi nhược đắc sơn trung tể, tá ngã kinh luân chuyển hóa cơ. Nghĩa là phen này nếu gặp tể tướng trong núi, xin giúp ta xoay chuyển thời cơ. Chỉ vậy thôi, mà kẻ tố cáo đọc ra mưu phản. Thuyên nhờ Nguyễn Trương Hiệu chuyển giúp bài thơ. Hiệu giữ bài thơ lại làm bằng, đòi hối lộ mà không vừa ý. Bài thơ chưa tới tay người nhận, đã nằm trong tay một kẻ khác. Một bài thơ tặng bạn, qua tay một kẻ giữ làm bằng, bỗng thành một món hàng để mặc cả. Hiệu lẻn đợi Thành lui chầu, đứng bên đường nắm vạt áo Thành mà hỏi mãi. Sử chép rõ: Hiệu nắm vạt áo Nguyễn Văn Thành. Không phải nắm áo vua, như một bản kể sau này chép lệch. Chi tiết này chính sử ghi, ta kể đúng như sử. Thành bắt Hiệu và Thuyên, giao cho Quảng Đức tra hỏi, rồi tự mình vào chầu tâu lên vua. Ông không giấu, không chạy, không nhờ ai che chắn. Một vị công thần quen thẳng thắn, đối diện với sóng gió bằng cách tự mình nói ra trước. Nhưng Hiệu đã tố cáo trước với Thiêm sự Hình bộ Nguyễn Hựu Nghi. Hiệu nói Thuyên ngầm muốn nổi loạn, lấy hai câu thơ làm bằng. Một lời tố cáo, một bài thơ, một quan hình bộ. Cỗ máy xét xử bắt đầu chuyển động. Nguyễn Hựu Nghi vốn oán Thành từ trước. Hựu Nghi đem bài thơ cho Duyệt xem. Bài thơ đi một vòng: từ tay người con, qua tay kẻ tố cáo, tới tay người đã chờ nó ròng rã hai mươi năm. Chỉ một vòng đi ngắn ngủi, mà đủ đổi số phận một con người. Duyệt nắm lấy cơ hội. Hai mươi năm hiềm khích, giờ có một bài thơ đặt vào tay. Người dâng thơ lên vua không phải kẻ thù xa lạ, mà là người đồng công cộng thể, cùng ông mở triều Nguyễn. Đó mới là chỗ đau nhất của câu chuyện này. Duyệt mật tâu bài thơ lên vua, rồi thúc ép xét xử cha con Thành. Sử chép rõ hai chữ: mật tâu, thúc ép. Duyệt không đích thân xét xử, nhưng chính tay Duyệt đưa bài thơ lên, và chính Duyệt thúc cho vụ án chạy tới cùng. Tham tri bộ Lại Trần Văn Tuần can Duyệt. Ông nói: Trung quân với Tả quân là người đồng công cộng thể. Trung quân ngày nay như thế thì ông ngày sau thế nào. Duyệt nghe cũng hơi buồn, thôi không tức giận Thành nữa. Nhưng vụ án thì không dừng lại. Tháng tư năm một nghìn tám trăm mười sáu, chiếu chỉ giáng xuống. Thành bị thu ấn, mất chức, tịch thu ấn kiếm, về nhà riêng chờ xử lý. Người từng giữ ấn mười một trấn, giờ tay trắng ngồi trong nhà mình, chờ một bản án chưa biết ra sao. Thuyên bị bắt, bị tra tấn, rồi nhận vơ mưu phản. Một người con hay chữ, dưới đòn tra tấn, nhận một tội mình không làm. Lời nhận tội ấy không phải sự thật, mà là tiếng kêu của một người không chịu nổi đau đớn nữa. Đình thần thi nhau tố cáo. Người từng dưới quyền Thành, người từng nhận ơn Thành, giờ quay lưng. Khi một công thần ngã, triều đình không im lặng. Mỗi lời tố cáo là một nhát nữa vào người đã nằm xuống. Hai câu thơ bị đọc chệch thành tội phản. Kẻ tố cáo viện chuyện Tiêu Diễn cướp ngôi ngày xưa, gán vào hai câu thơ của Thuyên. Một bài thơ tặng bạn, qua miệng kẻ tố cáo, thành một âm mưu lật ngôi. Thơ không giết người, nhưng cách đọc thơ thì có. Một bài thơ, tám câu, và cả một đời công lao bỗng thành tội. Thành theo Nguyễn Ánh từ lận đận, giữ Bắc Thành, soạn luật cho triều Nguyễn. Tất cả những điều ấy, trước hai câu thơ, bỗng trở nên nhẹ như không. Năm một nghìn tám trăm mười bảy, Thành bị bắt giam. Một năm sau khi mất chức, ông bị giam ở nhà quân Thị lang. Người từng là Tổng trấn Bắc Thành, từng là Trung quân, giờ ngồi đó, chờ người ta hỏi một câu hỏi duy nhất. Người ta hỏi ông: Có làm phản không? Có muốn lật ngôi không? Thành đáp: Không. Chỉ một chữ, ngắn gọn, không van xin, không giải thích dài dòng. Một đời theo vua từ lận đận, ông trả lời bằng một chữ Không. Sau buổi xét hỏi, Thành trở về nhà quan, gặp Thống chế Thị trung Hoàng Công Lý. Thành nói với Lý: Án đã xong rồi, vua bắt bầy tôi chết, bầy tôi không chết không phải là trung. Nói xong, ông đi nằm hồi lâu, rồi uống thuốc độc. Ngay hôm ấy, Thành uống thuốc độc chết ở nhà quan. Không phải chém đầu, không phải lăng trì, mà là tự mình uống thuốc độc. Một khai quốc công thần triều Nguyễn, chết vì hai câu thơ của con trai mình. Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ. Thành không chết vì một trận đánh, không chết vì tội tham, không chết vì phản vua. Ông chết vì hai câu thơ bị đọc chệch, và vì một bài thơ có người dâng lên đúng lúc. Đó là điều khiến vụ án này khác mọi vụ án khác. Còn kẻ dâng thơ thì sao? Tả quân Lê Văn Duyệt vẫn ở đó, bên cạnh ngai vàng. Hiềm khích hai mươi năm đã xong, bằng một bài thơ. Nhưng câu chuyện của Duyệt chưa hết. Người dâng thơ lên, rồi sẽ có ngày thơ quay lại tìm mình. Sau khi Thành chết, lính nhặt được một tờ bày tỏ của ông, đem dâng lên vua. Chỉ một tờ giấy, viết trước lúc chết, nằm lại ở nhà quan. Vua Gia Long cầm đọc, và khóc. Vua nói: Văn Thành từ lúc nhỏ theo trẫm có công lao to. Vua nói tiếp: Nay nhất đán đến nỗi chết, trẫm không bảo hộ được ấy là trẫm kém đức. Trong tờ bày tỏ, Thành viết: Sớm rèn tối luyện dệt thành cái tội rất độc ác cho cha con thần, không biết kêu oan vào đâu, chỉ chết mà thôi. Năm mươi mốt năm sau, năm một nghìn tám trăm sáu mươi tám, thể theo lời đệ tấu của Đông các đại học sĩ Võ Xuân Cẩn, vua Tự Đức truy xét công trạng của Thành. Án được giải oan, chức tước được cho lại đúng như nguyên hàm. Thành được thờ ở miếu Trung Hưng Công Thần, con cháu được phong chức tước. Một người chết ở nhà quan năm một nghìn tám trăm mười bảy, năm mươi mốt năm sau được thờ trong miếu công thần. Công lao cuối cùng cũng được gọi đúng tên. Năm một nghìn tám trăm sáu mươi tám cũng là năm phục nguyên hàm cho Lê Văn Duyệt. Hai người, một năm, hai bản án được gỡ. Kẻ dâng thơ và người bị thơ giết, cuối cùng cùng được minh oan trong một năm. Nhưng câu chuyện chưa hết ở đó. Kẻ dâng bài thơ lên vua năm một nghìn tám trăm mười sáu là Lê Văn Duyệt. Người mật tâu, người thúc ép xét xử, người mở đầu cho cái chết của Thành. Hãy nhớ tên người ấy. Mười tám năm sau, chính Duyệt bị xử án. Không phải vì một bài thơ, mà là một bản án nặng hơn, xử trên chính ngôi mộ của mình. Người dâng thơ lên vua, rồi có ngày triều đình lôi ông ra xử án, dù ông đã chết ba năm. Một bài thơ dâng lên, một bản án quay lại. Thành chết vì thơ Duyệt dâng, Duyệt bị xử vì án Duyệt từng thúc ép. Vòng nhân quả của hai công thần khép lại ở tập sau, nơi kẻ dâng thơ nhận bản án của chính mình. Tập sau, ta kể Lê Văn Duyệt, tập kết của serial. Góc kể là Bản án trên ngôi mộ. Ông chết đã ba năm, triều đình vẫn lôi ông ra xử. Một cái kết cho sáu tập án xưa, từ năm một nghìn ba trăm hai mươi tám tới năm một nghìn tám trăm sáu mươi tám. Đêm đã khuya. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Hẹn gặp lại ở tập sau, tập kết của serial, với Lê Văn Duyệt.",
+  "full_script_tts": "Có một bài thơ, chỉ tám câu. Người dâng nó lên vua không phải kẻ thù của ông. Mà là người đồng công cộng thể, cùng ông mở ra triều Nguyễn. Hai mươi năm hiềm khích, kết thúc bằng một bài thơ dâng lên. Đêm nay, ta kể câu chuyện ấy. Trước hết, ta định vị lại thời gian. Tập trước khép lại năm một nghìn bốn trăm bốn mươi hai, triều Lê. Giờ ta bước gần bốn trăm năm về sau, sang một triều đại khác. Triều Nguyễn, kinh đô Huế, năm một nghìn tám trăm mười sáu. Nhân vật đêm nay là Nguyễn Văn Thành. Ông sinh năm một nghìn bảy trăm năm mươi tám, theo Nguyễn Ánh từ những ngày lận đận nhất. Khi Nguyễn Ánh lên ngôi, Thành là khai quốc công thần, đứng hàng đầu triều Nguyễn. Một người văn võ kiêm toàn, thông kinh sử. Năm một nghìn tám trăm linh hai, Thành làm Tổng trấn Bắc Thành. Vua ban sắc ấn trong ngoài mười một trấn, cho ông quyền truất nhắc quan lại, xử quyết việc án. Một tay ông giữ cả miền Bắc, oai quyền bậc nhất triều đình. Năm một nghìn tám trăm mười, Thành về kinh làm Trung quân. Ông làm Tổng tài, cùng Vũ Trinh và Trần Hựu soạn Hoàng Việt luật lệ, bộ luật của triều Nguyễn. Người ta gọi đó là Luật Gia Long. Ông viết ra luật cho cả một triều đại. Nhưng trong triều có hai công thần, và giữa họ có một hiềm khích. Thành cậy mình nhiều tuổi, thông kinh sử, văn võ kiêm toàn. Ông coi thường Lê Văn Duyệt, cho rằng Duyệt xuất thân hoạn quan, ít học, lại từng ở dưới quyền mình. Duyệt thì nhớ dai. Hai người cùng mở triều Nguyễn, cùng gọi nhau là đồng công cộng thể. Nhưng một người coi thường, một người ghi nhớ. Sợi dây hiềm khích ấy kéo dài gần hai mươi năm, chờ một cơ hội để siết lại. Năm một nghìn tám trăm mười lăm, nhà Thành có chuyện vui. Con trưởng của ông, Nguyễn Văn Thuyên, đỗ hương cống. Một người cha công thần, một người con hay chữ. Cả nhà đang ở thời rực rỡ nhất, không ai ngờ sóng gió sắp tới. Thuyên làm một bài thơ, tặng hai người bạn hay chữ xứ Thanh là Nguyễn Văn Khuê và Nguyễn Đức Nhuận. Bài thơ chỉ có tám câu, viết để tặng bạn, không có ý gì khác. Nhưng chính tám câu ấy sắp thay đổi số phận cả một nhà. Hai câu cuối của bài thơ về sau bị suy diễn thành tội. Thuyên viết: Thử hồi nhược đắc sơn trung tể, tá ngã kinh luân chuyển hóa cơ. Nghĩa là phen này nếu gặp tể tướng trong núi, xin giúp ta xoay chuyển thời cơ. Chỉ vậy thôi, mà kẻ tố cáo đọc ra mưu phản. Thuyên nhờ Nguyễn Trương Hiệu chuyển giúp bài thơ. Hiệu giữ bài thơ lại làm bằng, đòi hối lộ mà không vừa ý. Bài thơ chưa tới tay người nhận, đã nằm trong tay một kẻ khác. Một bài thơ tặng bạn, qua tay một kẻ giữ làm bằng, bỗng thành một món hàng để mặc cả. Hiệu lẻn đợi Thành lui chầu, đứng bên đường nắm vạt áo Thành mà hỏi mãi. Sử chép rõ: Hiệu nắm vạt áo Nguyễn Văn Thành. Không phải nắm áo vua, như một bản kể sau này chép lệch. Chi tiết này chính sử ghi, ta kể đúng như sử. Thành bắt Hiệu và Thuyên, giao cho Quảng Đức tra hỏi, rồi tự mình vào chầu tâu lên vua. Ông không giấu, không chạy, không nhờ ai che chắn. Một vị công thần quen thẳng thắn, đối diện với sóng gió bằng cách tự mình nói ra trước. Nhưng Hiệu đã tố cáo trước với Thiêm sự Hình bộ Nguyễn Hựu Nghi. Hiệu nói Thuyên ngầm muốn nổi loạn, lấy hai câu thơ làm bằng. Một lời tố cáo, một bài thơ, một quan hình bộ. Cỗ máy xét xử bắt đầu chuyển động. Nguyễn Hựu Nghi vốn oán Thành từ trước. Hựu Nghi đem bài thơ cho Duyệt xem. Bài thơ đi một vòng: từ tay người con, qua tay kẻ tố cáo, tới tay người đã chờ nó ròng rã hai mươi năm. Chỉ một vòng đi ngắn ngủi, mà đủ đổi số phận một con người. Duyệt nắm lấy cơ hội. Hai mươi năm hiềm khích, giờ có một bài thơ đặt vào tay. Người dâng thơ lên vua không phải kẻ thù xa lạ, mà là người đồng công cộng thể, cùng ông mở triều Nguyễn. Đó mới là chỗ đau nhất của câu chuyện này. Duyệt mật tâu bài thơ lên vua, rồi thúc ép xét xử cha con Thành. Sử chép rõ hai chữ: mật tâu, thúc ép. Duyệt không đích thân xét xử, nhưng chính tay Duyệt đưa bài thơ lên, và chính Duyệt thúc cho vụ án chạy tới cùng. Tham tri bộ Lại Trần Văn Tuần can Duyệt. Ông nói: Trung quân với Tả quân là người đồng công cộng thể. Trung quân ngày nay như thế thì ông ngày sau thế nào. Duyệt nghe cũng hơi buồn, thôi không tức giận Thành nữa. Nhưng vụ án thì không dừng lại. Tháng tư năm một nghìn tám trăm mười sáu, chiếu chỉ giáng xuống. Thành bị thu ấn, mất chức, tịch thu ấn kiếm, về nhà riêng chờ xử lý. Người từng giữ ấn mười một trấn, giờ tay trắng ngồi trong nhà mình, chờ một bản án chưa biết ra sao. Thuyên bị bắt, bị tra tấn, rồi nhận vơ mưu phản. Một người con hay chữ, dưới đòn tra tấn, nhận một tội mình không làm. Lời nhận tội ấy không phải sự thật, mà là tiếng kêu của một người không chịu nổi đau đớn nữa. Đình thần thi nhau tố cáo. Người từng dưới quyền Thành, người từng nhận ơn Thành, giờ quay lưng. Khi một công thần ngã, triều đình không im lặng. Mỗi lời tố cáo là một nhát nữa vào người đã nằm xuống. Hai câu thơ bị đọc chệch thành tội phản. Kẻ tố cáo viện chuyện Tiêu Diễn cướp ngôi ngày xưa, gán vào hai câu thơ của Thuyên. Một bài thơ tặng bạn, qua miệng kẻ tố cáo, thành một âm mưu lật ngôi. Thơ không giết người, nhưng cách đọc thơ thì có. Một bài thơ, tám câu, và cả một đời công lao bỗng thành tội. Thành theo Nguyễn Ánh từ lận đận, giữ Bắc Thành, soạn luật cho triều Nguyễn. Tất cả những điều ấy, trước hai câu thơ, bỗng trở nên nhẹ như không. Năm một nghìn tám trăm mười bảy, Thành bị bắt giam. Một năm sau khi mất chức, ông bị giam ở nhà quân Thị lang. Người từng là Tổng trấn Bắc Thành, từng là Trung quân, giờ ngồi đó, chờ người ta hỏi một câu hỏi duy nhất. Người ta hỏi ông: Có làm phản không? Có muốn lật ngôi không? Thành đáp: Không. Chỉ một chữ, ngắn gọn, không van xin, không giải thích dài dòng. Một đời theo vua từ lận đận, ông trả lời bằng một chữ Không. Sau buổi xét hỏi, Thành trở về nhà quan, gặp Thống chế Thị trung Hoàng Công Lý. Thành nói với Lý: Án đã xong rồi, vua bắt bầy tôi chết, bầy tôi không chết không phải là trung. Nói xong, ông đi nằm hồi lâu, rồi uống thuốc độc. Ngay hôm ấy, Thành uống thuốc độc chết ở nhà quan. Không phải chém đầu, không phải lăng trì, mà là tự mình uống thuốc độc. Một khai quốc công thần triều Nguyễn, chết vì hai câu thơ của con trai mình. Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ. Thành không chết vì một trận đánh, không chết vì tội tham, không chết vì phản vua. Ông chết vì hai câu thơ bị đọc chệch, và vì một bài thơ có người dâng lên đúng lúc. Đó là điều khiến vụ án này khác mọi vụ án khác. Còn kẻ dâng thơ thì sao? Tả quân Lê Văn Duyệt vẫn ở đó, bên cạnh ngai vàng. Hiềm khích hai mươi năm đã xong, bằng một bài thơ. Nhưng câu chuyện của Duyệt chưa hết. Người dâng thơ lên, rồi sẽ có ngày thơ quay lại tìm mình. Sau khi Thành chết, lính nhặt được một tờ bày tỏ của ông, đem dâng lên vua. Chỉ một tờ giấy, viết trước lúc chết, nằm lại ở nhà quan. Vua Gia Long cầm đọc, và khóc. Vua nói: Văn Thành từ lúc nhỏ theo trẫm có công lao to. Vua nói tiếp: Nay nhất đán đến nỗi chết, trẫm không bảo hộ được ấy là trẫm kém đức. Trong tờ bày tỏ, Thành viết: Sớm rèn tối luyện dệt thành cái tội rất độc ác cho cha con thần, không biết kêu oan vào đâu, chỉ chết mà thôi. Năm mươi mốt năm sau, năm một nghìn tám trăm sáu mươi tám, thể theo lời đệ tấu của Đông các đại học sĩ Võ Xuân Cẩn, vua Tự Đức truy xét công trạng của Thành. Án được giải oan, chức tước được cho lại đúng như nguyên hàm. Thành được thờ ở miếu Trung Hưng Công Thần, con cháu được phong chức tước. Một người chết ở nhà quan năm một nghìn tám trăm mười bảy, năm mươi mốt năm sau được thờ trong miếu công thần. Công lao cuối cùng cũng được gọi đúng tên. Năm một nghìn tám trăm sáu mươi tám cũng là năm phục nguyên hàm cho Lê Văn Duyệt. Hai người, một năm, hai bản án được gỡ. Kẻ dâng thơ và người bị thơ giết, cuối cùng cùng được minh oan trong một năm. Nhưng câu chuyện chưa hết ở đó. Kẻ dâng bài thơ lên vua năm một nghìn tám trăm mười sáu là Lê Văn Duyệt. Người mật tâu, người thúc ép xét xử, người mở đầu cho cái chết của Thành. Hãy nhớ tên người ấy. Mười tám năm sau, chính Duyệt bị xử án. Không phải vì một bài thơ, mà là một bản án nặng hơn, xử trên chính ngôi mộ của mình. Người dâng thơ lên vua, rồi có ngày triều đình lôi ông ra xử án, dù ông đã chết ba năm. Một bài thơ dâng lên, một bản án quay lại. Thành chết vì thơ Duyệt dâng, Duyệt bị xử vì án Duyệt từng thúc ép. Vòng nhân quả của hai công thần khép lại ở tập sau, nơi kẻ dâng thơ nhận bản án của chính mình. Tập sau, ta kể Lê Văn Duyệt, tập kết của serial. Góc kể là Bản án trên ngôi mộ. Ông chết đã ba năm, triều đình vẫn lôi ông ra xử. Một cái kết cho sáu tập án xưa, từ năm một nghìn ba trăm hai mươi tám tới năm một nghìn tám trăm sáu mươi tám. Đêm đã khuya. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon. Hẹn gặp lại ở tập sau, tập kết của serial, với Lê Văn Duyệt.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Hẹn gặp lại ở tập sau, với Lê Văn Duyệt. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Hẹn gặp lại ở tập sau, với Lê Văn Duyệt. Chúc bạn ngủ ngon."
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "title": "Án xưa Việt Nam — Tập 3: Lê Sát (1437)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Tập 3 — Lê Sát (1437) (~10 phút)",
+  "ep_id": "an_xua_tap3_le_sat",
+  "ref": "Task #1909 (Research brief CĐ0 tập 3 GỬI LẠI toàn văn, thay thế #1897, trả #1904; góc \"Ba chiếu chỉ trong hai tháng\"; fact-check xong; schema theo tập 1-2 an_xua_tap1_tran_quoc_chan_script.json / an_xua_tap2_tran_nguyen_han_script.json)",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial Án xưa Việt Nam (6 tập x ~10 phút, 1328-1835, cao trào Lệ Chi Viên ở tập 4); tập 3 là tập duy nhất KHÔNG phải án oan — quyền thần ngã ngựa, vua trẻ giành lại quyền",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Ba chiếu chỉ trong hai tháng\" — kể theo trình tự ba chiếu chỉ tháng 6-7/1437; câu ngắn, nhịp đều, nêu cả công lẫn tội, không đóng khung nạn nhân hay minh oan",
+    "structure": "Mở (hook: tên khắc hàng thứ hai trên biển công thần; định vị tám năm sau tập 2) / Thân (các trạm đời theo trình tự thời gian: võ tướng Lam Sơn -> phò vua nhỏ -> chuyên quyền -> vua im lặng chờ thời -> chiếu 1 bãi chức -> nuôi thích khách -> chiếu 2 phế phi -> chiếu 3 kết tội) / Kết (Lê Ngân cũng bị ép tự tử cuối năm 1437 + truy phong 1484 + cầu nối vua Thái Tông băng hà ở Lệ Chi Viên 1442 sang tập 4)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1-2: mở bằng hook theo góc chốt của brief, thân kể theo trình tự thời gian và ba chiếu chỉ, kết bằng cầu nối rõ sang tập 4 (ghế phụ chính nuốt người -> Thái Tông băng hà ở Lệ Chi Viên 1442); tuyệt đối không đóng khung oan khuất hay minh oan"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 1934,
+  "word_count": 1934,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; góc chốt Ba chiếu chỉ trong hai tháng; KHÔNG đóng khung án oan hay minh oan — Lê Sát có tội thật (giết Lưu Nhân Chú, truất/bãi quan lại bịt miệng đình thần); vua Thái Tông dùng mười lăm tuổi (tuổi ta), KHÔNG dùng vua 14 tuổi; ba chiếu chỉ tháng 6-7/1437 (tính cả chiếu phế phi); Lê Ngân chết cuối năm 1437, KHÔNG chốt cứng tháng 11 hay tháng 12; truy phong 1484 Thái Bảo Cảnh Quốc Công; không đưa số view đối thủ vào kịch bản.",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo sử liệu (Đại Việt sử ký toàn thư, Bản kỷ quyển 11; Đại Việt thông sử của Lê Quý Đôn) và brief fact-check #1909 của research (bản gửi lại toàn văn, thay thế #1897, trả #1904), viết lại bằng lời văn mới cho nhịp kể chậm, tập 3 serial Án xưa Việt Nam. Các bộ sử do triều sau viết về triều trước nên có thiên kiến chính trị với các vụ chuyên quyền/mưu phản; kịch bản nêu sử chép như vậy.",
+  "sources": [
+    "Đại Việt sử ký toàn thư (ĐVSKTT), Bản kỷ quyển 11",
+    "Đại Việt thông sử (Lê Quý Đôn)",
+    "Brief CĐ0 #1909 của research (bản gửi lại toàn văn, thay thế #1897, trả #1904, fact-check xong)"
+  ],
+  "fact_check_sources": [
+    "Đại Việt sử ký toàn thư (ĐVSKTT), Bản kỷ quyển 11",
+    "Đại Việt thông sử (Lê Quý Đôn)",
+    "Brief CĐ0 #1909 của research (bản gửi lại toàn văn, thay thế #1897, trả #1904, fact-check xong)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lê Sát",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Sát', nhân vật chính tập 3"
+    },
+    {
+      "name": "Lê Lợi",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Lợi', vua Thái Tổ"
+    },
+    {
+      "name": "Lê Lai",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Lai', người chết thay Lê Lợi"
+    },
+    {
+      "name": "Lưu Nhân Chú",
+      "type": "nhân vật",
+      "note": "đọc 'Lưu Nhân Chú', công thần Lam Sơn"
+    },
+    {
+      "name": "Liễu Thăng",
+      "type": "nhân vật",
+      "note": "đọc 'Liễu Thăng', tướng nhà Minh"
+    },
+    {
+      "name": "Lê Thái Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thái Tông', tên húy Lê Nguyên Long"
+    },
+    {
+      "name": "Lê Nguyên Long",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Nguyên Long', tên húy của Lê Thái Tông"
+    },
+    {
+      "name": "Lê Thị Ngọc Dao",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thị Ngọc Dao', con gái Lê Sát, Nguyên phi"
+    },
+    {
+      "name": "Lê Nhật Lệ",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Nhật Lệ', con gái Lê Ngân, Huệ phi"
+    },
+    {
+      "name": "Lê Ngân",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Ngân', đại thần lên thay Lê Sát chấp chính"
+    },
+    {
+      "name": "Trịnh Khả",
+      "type": "nhân vật",
+      "note": "đọc 'Trịnh Khả', tướng bị Lê Sát truất, sau được triệu về kinh"
+    },
+    {
+      "name": "Bùi Ư Đài",
+      "type": "nhân vật",
+      "note": "đọc 'Bùi Ư Đài', quan bị Lê Sát bãi chức"
+    },
+    {
+      "name": "Bùi Cầm Hổ",
+      "type": "nhân vật",
+      "note": "đọc 'Bùi Cầm Hổ', gián quan bị đuổi ra biên thùy"
+    },
+    {
+      "name": "Cao Sư Đãng",
+      "type": "nhân vật",
+      "note": "đọc 'Cao Sư Đãng', thợ mộc bị Lê Sát xử tử"
+    },
+    {
+      "name": "Đặng Đắc",
+      "type": "nhân vật",
+      "note": "đọc 'Đặng Đắc', kẻ bày mưu cho Lê Sát"
+    },
+    {
+      "name": "Lê Thảo",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thảo', võ sĩ Lê Sát nuôi để mưu giết Lê Ngân"
+    },
+    {
+      "name": "Lê Khản",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Khản', võ sĩ Lê Sát nuôi để mưu giết Lê Ngân"
+    },
+    {
+      "name": "Lê Khắc Hài",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Khắc Hài', võ sĩ Lê Sát nuôi để mưu giết Lê Ngân"
+    },
+    {
+      "name": "Lê Thánh Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thánh Tông', truy phong Lê Sát năm 1484, minh oan Nguyễn Trãi năm 1464"
+    },
+    {
+      "name": "Nguyễn Thị Lộ",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Thị Lộ', nhân vật tập 4 Lệ Chi Viên"
+    },
+    {
+      "name": "Nguyễn Trãi",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Trãi', nhân vật chính tập 4 Lệ Chi Viên"
+    },
+    {
+      "name": "Lam Sơn",
+      "type": "địa danh",
+      "note": "đọc 'Lam Sơn', đất khởi nghĩa ở Thọ Xuân, Thanh Hóa"
+    },
+    {
+      "name": "Bỉ Ngũ",
+      "type": "địa danh",
+      "note": "đọc 'Bỉ Ngũ', làng quê Lê Sát"
+    },
+    {
+      "name": "Quan Du",
+      "type": "địa danh",
+      "note": "đọc 'Quan Du', nơi Lê Sát lập công năm 1420"
+    },
+    {
+      "name": "Khả Lưu",
+      "type": "địa danh",
+      "note": "đọc 'Khả Lưu', nơi Lê Sát đánh năm 1424"
+    },
+    {
+      "name": "Xương Giang",
+      "type": "địa danh",
+      "note": "đọc 'Xương Giang', trận 1427 chặn Liễu Thăng"
+    },
+    {
+      "name": "Chi Lăng",
+      "type": "địa danh",
+      "note": "đọc 'Chi Lăng', trận 1427 chặn Liễu Thăng"
+    },
+    {
+      "name": "Lệ Chi Viên",
+      "type": "địa danh",
+      "note": "đọc 'Lệ Chi Viên', vườn vải nơi vua Thái Tông băng hà năm 1442"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "research",
+  "brief_task_id": 1909,
+  "previous_episode": "Tập 2 — Trần Nguyên Hãn (1429), serial Án xưa Việt Nam; cầu nối: tập 2 kết 1429 thuyền lật sông Lô -> tập 3 mở 1437, tám năm sau, triều Lê đã yên (beat 2 định vị thời gian)",
+  "compliance_notes": [
+    "Góc chính chốt theo brief #1909: Ba chiếu chỉ trong hai tháng, kể theo trình tự ba chiếu chỉ tháng 6-7/1437",
+    "Đây KHÔNG phải án oan: Lê Sát có tội thật (giết Lưu Nhân Chú, truất Trịnh Khả, bãi Bùi Ư Đài, đuổi Bùi Cầm Hổ, xử tử Cao Sư Đãng); kịch bản không đóng khung oan khuất hay minh oan, kể theo hướng quyền thần ngã ngựa",
+    "Vua Thái Tông dùng mười lăm tuổi (tuổi ta) ở tháng 6-7/1437; KHÔNG dùng vua 14 tuổi làm góc chính",
+    "Ba chiếu chỉ: chiếu 1 tháng 6/1437 bãi hết chức tước; chiếu 2 tháng 7/1437 phế Nguyên phi Lê Thị Ngọc Dao, lập Huệ phi Lê Nhật Lệ; chiếu 3 tháng 7/1437 tội đáng chém, đặc ân miễn, chém Đặng Đắc, cuối tháng 7 ép tự tử bằng thuốc độc",
+    "Lê Ngân chết cuối năm 1437, KHÔNG chốt cứng tháng 11 hay tháng 12 (hai nguồn lệch nhau)",
+    "Truy phong 1484: bốn mươi bảy năm sau, Lê Thánh Tông truy phong Thái Bảo Cảnh Quốc Công",
+    "Cầu nối tập 4: ghế phụ chính nuốt người; năm năm sau Thái Tông băng hà ở Lệ Chi Viên 1442",
+    "Không đưa số view đối thủ vào kịch bản (research chưa xác minh)",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; narration_display == narration_tts ở mọi beat"
+  ],
+  "narration_tts": "Tên ông khắc ở hàng thứ hai trên tấm biển công thần. Chỉ sau Lê Lai, người đã chết thay Lê Lợi. Tám năm sau, chính vua bắt ông tự tử tại nhà. Đêm nay, ta kể câu chuyện của Lê Sát. Một công thần ngã ngựa, không phải vì oan khuất. Mà vì quyền lực đã quá lớn. Trước hết, ta định vị lại câu chuyện. Tập trước khép lại năm một nghìn bốn trăm hai mươi chín, thuyền lật trên sông Lô. Tám năm sau, triều Lê đã yên. Vua Thái Tổ mất, vua con mới mười một tuổi lên ngôi. Và bên cạnh ngai vàng nhỏ bé ấy, là một phụ chính đầy quyền lực. Lê Sát sinh ra ở làng Bỉ Ngũ, đất Lam Sơn, huyện Thọ Xuân, xứ Thanh Hóa. Ông theo Lê Lợi từ những ngày đầu khởi nghĩa, năm một nghìn bốn trăm mười tám. Khi ấy, nghĩa quân còn ít người, còn thiếu thốn. Ông ở lại, đánh hết trận này sang trận khác. Năm một nghìn bốn trăm hai mươi, ông lập công ở Quan Du. Bốn năm sau, ông đánh Khả Lưu. Đến năm một nghìn bốn trăm hai mươi bảy, ông cùng Lưu Nhân Chú chặn đánh Liễu Thăng ở Xương Giang, Chi Lăng. Đó là những trận đánh giữ lại vận nước. Năm một nghìn bốn trăm hai mươi tám, vua phong ông làm Kiểm hiệu Tư khấu, hiệu dài là Suy trung Tán trị Hiệp trung mưu quốc công thần. Một năm sau, tên ông được khắc lên tấm biển chín mươi ba khai quốc công thần. Hàng thứ hai, chỉ sau Lê Lai. Lê Lai là người đã chết thay Lê Lợi, nên tên ông ở hàng đầu. Lê Sát đứng ngay sau. Vinh quang ấy là thật, công lao ấy là thật. Nhưng vinh quang càng lớn, cái bóng của nó càng dài. Và câu chuyện đêm nay bắt đầu từ cái bóng ấy. Sau chiến thắng, triều Lê mới dựng nước. Người có công được phong thưởng, được trọng dụng. Lê Sát là một trong những người đứng đầu hàng ngũ ấy. Ông không chỉ là võ tướng. Ông sắp trở thành người giữ cả triều đình trong tay. Năm một nghìn bốn trăm ba mươi ba, vua phong Lê Sát làm Đại Tư đồ, nhận cố mệnh phò thái tử Lê Nguyên Long. Tháng tám cùng năm, Thái Tổ mất. Thái tử lên ngôi, hiệu là Lê Thái Tông. Khi ấy, vua mới mười một tuổi. Một đứa trẻ mười một tuổi ngồi trên ngai vàng. Việc triều đình rơi vào tay phụ chính. Lê Sát gả con gái, Lê Thị Ngọc Dao, vào cung làm Nguyên phi. Cha làm phụ chính, con làm Nguyên phi. Quyền lực tập trung về một nhà. Người ta nói, Lê Sát lo cho triều đình. Nhưng cũng có người nói, ông lo cho nhà mình. Sử chép lại, ông bắt đầu làm những việc khiến đình thần sợ hãi. Không ai dám nói, vì nói ra có thể mất chức, mất mạng. Quyền thần không tự nhiên mà thành. Nó lớn dần qua từng quyết định không ai dám cản. Và Lê Sát, từ một võ tướng được kính trọng, dần trở thành cái tên khiến cả triều đình phải nhìn trước ngó sau mỗi khi mở miệng. Việc đầu tiên sử chép, ông giết Lưu Nhân Chú. Đó là người từng cùng ông chặn đánh Liễu Thăng ở Xương Giang. Giết một công thần để ra oai. Từ đó, không ai còn dám xem thường lời ông nói. Rồi ông truất Trịnh Khả, một tướng có tiếng. Ông bãi chức Bùi Ư Đài, khiến đình thần không ai dám nói. Ông đuổi Bùi Cầm Hổ ra nơi biên thùy, để gián quan phải ngậm miệng. Từng người, từng người một, bị gạt ra khỏi triều đình. Có lần, thợ mộc Cao Sư Đãng phạm lỗi. Vua đã nghe lời can, muốn giảm án cho ông ta. Lê Sát vẫn xử tử. Lời vua nói ra, phụ chính không nghe. Đó là lúc ai cũng hiểu, quyền lực thật sự nằm ở đâu. Đại Việt thông sử của Lê Quý Đôn đánh giá ông xử lý quá khắt khe, làm bừa và không cân nhắc. Hình phạt tàn bạo khiến đình thần e sợ. Triều đình im lặng, không phải vì đồng lòng. Mà vì không ai dám lên tiếng. Sử chép, vua Thái Tông khi ấy đã lớn dần, đã có thể xét đoán mọi việc một cách sáng suốt. Nhưng Lê Sát vẫn tham quyền cố vị. Vua ghét Sát, sử viết rõ như vậy. Ghét, nhưng chưa thể làm gì. Ta cần nói rõ một điều. Đây không phải án oan. Lê Sát có tội thật. Ông giết người có công, ông bịt miệng đình thần, ông coi thường cả lời vua. Đêm nay, ta không kể chuyện minh oan. Ta kể chuyện một quyền thần ngã ngựa. Vua trẻ im lặng. Ngoài mặt, vua vẫn bao dung, vẫn để phụ chính lo việc nước. Trong lòng, vua chờ ngày đủ lớn để giành lại quyền. Năm tháng trôi qua, vua lớn lên từng ngày. Lê Sát thì vẫn giữ chặt quyền cũ. Trước khi ra tay, vua bàn bạc với cận thần. Vua triệu Trịnh Khả về kinh, giao giữ cấm binh để kiềm chế Lê Sát. Mọi việc làm trong lặng lẽ, không để lộ ra ngoài. Một ván cờ, đi từng nước một, không vội. Đến tháng sáu, tháng bảy năm một nghìn bốn trăm ba mươi bảy, vua đã mười lăm tuổi theo cách tính xưa. Mười ba tuổi theo cách tính nay, mười lăm tuổi theo tuổi ta. Đủ lớn để không cam chịu nữa. Vua bắt đầu xuống chiếu. Chiếu thứ nhất, tháng sáu năm một nghìn bốn trăm ba mươi bảy. Vua bãi hết chức tước của Lê Sát. Tội trạng kể trong chiếu rất dài. Chuyên quyền, ghen người tài, giết Lưu Nhân Chú để ra oai, truất Trịnh Khả để người ta phục. Chiếu còn kể, ông bãi chức Bùi Ư Đài khiến đình thần không ai dám nói, đuổi Bùi Cầm Hổ ra biên thùy để gián quan phải ngậm miệng. Nhưng vì ông là đại thần cố mệnh, có công với nhà nước, nên vua đặc cách khoan tha. Chỉ bãi chức tước, chưa lấy mạng. Cùng lúc, Trịnh Khả được triệu về kinh. Bùi Ư Đài được phục chức. Bùi Cầm Hổ được gọi về. Những người từng bị gạt ra, lần lượt trở lại triều đình. Cán cân quyền lực bắt đầu nghiêng. Nhưng câu chuyện chưa dừng lại ở đó. Bị bãi chức, Lê Sát không cam lòng. Ông nhìn quanh triều đình, thấy Lê Ngân lên thay mình chấp chính. Hận thù lớn dần. Ông quên mất, chính sự hận thù ấy sẽ đẩy ông từ bãi chức xuống chỗ chết. Sát ngầm nuôi võ sĩ trong nhà. Lê Thảo, Lê Khản, Lê Khắc Hài, ba cái tên sử còn ghi lại. Ông định mưu giết Lê Ngân, người vừa lấy mất chức của mình. Một âm mưu trong bóng tối, tưởng không ai hay biết. Nhưng việc bại lộ. Âm mưu giết người chưa thành đã bị phát giác. Từ chỗ chỉ bị bãi chức, Lê Sát nay mang thêm tội mưu sát đại thần. Vua có cớ để ra tay lần nữa. Và lần này, chiếu chỉ sẽ nặng hơn nhiều. Chiếu thứ hai, tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua phế Nguyên phi Lê Thị Ngọc Dao, con gái Lê Sát, xuống làm thường dân. Người con gái từng là Nguyên phi, nay trở về làm dân thường. Cùng chiếu ấy, vua lập Huệ phi Lê Nhật Lệ, con gái Lê Ngân. Một người xuống, một người lên. Quyền lực không chỉ đổi chủ ở triều đình, mà đổi cả trong hậu cung. Ai cũng nhìn thấy, nhà Lê Sát đã hết thời. Có người hỏi, vì sao vua tính cả chiếu phế phi vào ba chiếu chỉ. Vì nó là một nước cờ trong cùng ván cờ. Phế con gái ông, lập con gái kẻ thay ông. Đó không chỉ là chuyện hậu cung. Đó là tuyên bố, quyền lực đã đổi bên. Chiếu thứ ba, cũng trong tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua kết tội Lê Sát đáng phải giết, không thể dung thứ. Lẽ ra phải chém bêu đầu. Nhưng vua đặc ân miễn cho cái chết ấy. Chỉ chém Đặng Đắc, kẻ đã bày mưu cho Sát. Được miễn chém đầu, không có nghĩa là được sống. Cuối tháng bảy, vua hạ lệnh cho Lê Sát tự tử tại nhà bằng thuốc độc. Vợ con, điền sản đều bị tịch thu. Từ hàng thứ hai trên biển công thần, ông kết thúc đời mình trong chính ngôi nhà của mình. Hai tháng, ba chiếu chỉ. Tháng sáu bãi chức, tháng bảy phế phi, rồi kết tội, rồi tự tử. Nhanh đến mức người đời sau vẫn còn nhắc. Một quyền thần ngã ngựa, không phải vì oan khuất. Mà vì chính những việc ông đã làm. Sau khi Sát chết, Lê Ngân lên thay chấp chính, giữ những chức cao nhất trong triều. Nhưng cái ghế phụ chính ấy, dường như nuốt người ngồi lên nó. Chỉ vài tháng sau, cuối năm một nghìn bốn trăm ba mươi bảy, Lê Ngân cũng bị ép tự tử. Sử chép, có người tố Ngân thờ Phật Quan Âm trong nhà, cầu cho con gái Huệ phi được vua yêu hơn. Vua sai lục nhà, bắt được tượng Phật cùng vàng bạc vải lụa. Hôm sau Ngân vào chầu, cởi mũ tạ tội, vua không nghe, bắt tự tử, tịch thu gia sản. Hai nguồn sử lệch nhau về tháng Ngân chết, tháng mười một hay tháng mười hai. Ta chỉ nói cuối năm một nghìn bốn trăm ba mươi bảy, như research đã đối chiếu. Điều chắc chắn là, ghế phụ chính đã nuốt hai người trong cùng một năm. Bốn mươi bảy năm sau, năm một nghìn bốn trăm tám mươi tư, Lê Thánh Tông truy phong Lê Sát làm Thái bảo Cảnh quốc công. Công lao thuở Lam Sơn vẫn được ghi nhận. Nhưng truy phong không xóa được những việc ông đã làm khi chuyên quyền. Câu chuyện của Lê Sát khép lại, nhưng câu chuyện của vua trẻ thì chưa. Năm năm sau, năm một nghìn bốn trăm bốn mươi hai, chính vua Thái Tông băng hà ở Lệ Chi Viên. Cái chết của vua mở ra vụ án lớn nhất của cả serial. Tập sau, ta sẽ kể về đêm ấy ở vườn vải Lệ Chi Viên. Vua thức suốt đêm với Nguyễn Thị Lộ, rồi băng hà khi mới hai mươi tuổi theo cách tính xưa. Nguyễn Trãi và Thị Lộ bị tru di tam tộc. Hơn hai mươi năm sau, Lê Thánh Tông minh oan. Một quyền thần ngã ngựa, một vua trẻ giành lại quyền. Nhưng quyền lực giành lại được, có giữ được lâu không. Câu hỏi ấy, tập sau sẽ trả lời, bằng cái chết của chính vị vua trẻ này. Đêm nay, ta kể xong chuyện Lê Sát. Tên ông vẫn còn đó, hàng thứ hai trên tấm biển công thần. Còn bài học của ông, sử đã ghi lại. Quyền lực không có người cầm cương, sớm muộn cũng quay lại cắn chính chủ của nó.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Tên ông khắc ở hàng thứ hai trên tấm biển công thần. Chỉ sau Lê Lai, người đã chết thay Lê Lợi. Tám năm sau, chính vua bắt ông tự tử tại nhà. Đêm nay, ta kể câu chuyện của Lê Sát. Một công thần ngã ngựa, không phải vì oan khuất. Mà vì quyền lực đã quá lớn.",
+      "narration_tts": "Tên ông khắc ở hàng thứ hai trên tấm biển công thần. Chỉ sau Lê Lai, người đã chết thay Lê Lợi. Tám năm sau, chính vua bắt ông tự tử tại nhà. Đêm nay, ta kể câu chuyện của Lê Sát. Một công thần ngã ngựa, không phải vì oan khuất. Mà vì quyền lực đã quá lớn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old wooden honours board with rows of carved names in a dim temple hall, candlelight, a single nameplate catching the light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 59
+    },
+    {
+      "beat": 2,
+      "section": "Hook",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Trước hết, ta định vị lại câu chuyện. Tập trước khép lại năm một nghìn bốn trăm hai mươi chín, thuyền lật trên sông Lô. Tám năm sau, triều Lê đã yên. Vua Thái Tổ mất, vua con mới mười một tuổi lên ngôi. Và bên cạnh ngai vàng nhỏ bé ấy, là một phụ chính đầy quyền lực.",
+      "narration_tts": "Trước hết, ta định vị lại câu chuyện. Tập trước khép lại năm một nghìn bốn trăm hai mươi chín, thuyền lật trên sông Lô. Tám năm sau, triều Lê đã yên. Vua Thái Tổ mất, vua con mới mười một tuổi lên ngôi. Và bên cạnh ngai vàng nhỏ bé ấy, là một phụ chính đầy quyền lực.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet river at dawn with a small capsized boat drifting, distant mountains, mist, an empty throne room far away. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 59
+    },
+    {
+      "beat": 3,
+      "section": "Võ tướng Lam Sơn",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Lê Sát sinh ra ở làng Bỉ Ngũ, đất Lam Sơn, huyện Thọ Xuân, xứ Thanh Hóa. Ông theo Lê Lợi từ những ngày đầu khởi nghĩa, năm một nghìn bốn trăm mười tám. Khi ấy, nghĩa quân còn ít người, còn thiếu thốn. Ông ở lại, đánh hết trận này sang trận khác.",
+      "narration_tts": "Lê Sát sinh ra ở làng Bỉ Ngũ, đất Lam Sơn, huyện Thọ Xuân, xứ Thanh Hóa. Ông theo Lê Lợi từ những ngày đầu khởi nghĩa, năm một nghìn bốn trăm mười tám. Khi ấy, nghĩa quân còn ít người, còn thiếu thốn. Ông ở lại, đánh hết trận này sang trận khác.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a mountain village in Thanh Hoa at dusk, terraced fields, smoke from cooking fires, soldiers marching on a distant path. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 4,
+      "section": "Võ tướng Lam Sơn",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Năm một nghìn bốn trăm hai mươi, ông lập công ở Quan Du. Bốn năm sau, ông đánh Khả Lưu. Đến năm một nghìn bốn trăm hai mươi bảy, ông cùng Lưu Nhân Chú chặn đánh Liễu Thăng ở Xương Giang, Chi Lăng. Đó là những trận đánh giữ lại vận nước.",
+      "narration_tts": "Năm một nghìn bốn trăm hai mươi, ông lập công ở Quan Du. Bốn năm sau, ông đánh Khả Lưu. Đến năm một nghìn bốn trăm hai mươi bảy, ông cùng Lưu Nhân Chú chặn đánh Liễu Thăng ở Xương Giang, Chi Lăng. Đó là những trận đánh giữ lại vận nước.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a battlefield in a narrow mountain pass, banners and spears seen from afar, soldiers small against steep cliffs. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 5,
+      "section": "Võ tướng Lam Sơn",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Năm một nghìn bốn trăm hai mươi tám, vua phong ông làm Kiểm hiệu Tư khấu, hiệu dài là Suy trung Tán trị Hiệp trung mưu quốc công thần. Một năm sau, tên ông được khắc lên tấm biển chín mươi ba khai quốc công thần. Hàng thứ hai, chỉ sau Lê Lai.",
+      "narration_tts": "Năm một nghìn bốn trăm hai mươi tám, vua phong ông làm Kiểm hiệu Tư khấu, hiệu dài là Suy trung Tán trị Hiệp trung mưu quốc công thần. Một năm sau, tên ông được khắc lên tấm biển chín mươi ba khai quốc công thần. Hàng thứ hai, chỉ sau Lê Lai.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a craftsman carving names onto a large lacquered honours board in a temple workshop, gold leaf, incense smoke. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 6,
+      "section": "Võ tướng Lam Sơn",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Lê Lai là người đã chết thay Lê Lợi, nên tên ông ở hàng đầu. Lê Sát đứng ngay sau. Vinh quang ấy là thật, công lao ấy là thật. Nhưng vinh quang càng lớn, cái bóng của nó càng dài. Và câu chuyện đêm nay bắt đầu từ cái bóng ấy.",
+      "narration_tts": "Lê Lai là người đã chết thay Lê Lợi, nên tên ông ở hàng đầu. Lê Sát đứng ngay sau. Vinh quang ấy là thật, công lao ấy là thật. Nhưng vinh quang càng lớn, cái bóng của nó càng dài. Và câu chuyện đêm nay bắt đầu từ cái bóng ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two stone steles standing side by side in a temple courtyard, long shadows stretching across the stone floor. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 7,
+      "section": "Võ tướng Lam Sơn",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Sau chiến thắng, triều Lê mới dựng nước. Người có công được phong thưởng, được trọng dụng. Lê Sát là một trong những người đứng đầu hàng ngũ ấy. Ông không chỉ là võ tướng. Ông sắp trở thành người giữ cả triều đình trong tay.",
+      "narration_tts": "Sau chiến thắng, triều Lê mới dựng nước. Người có công được phong thưởng, được trọng dụng. Lê Sát là một trong những người đứng đầu hàng ngũ ấy. Ông không chỉ là võ tướng. Ông sắp trở thành người giữ cả triều đình trong tay.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the new royal citadel at sunrise, palace roofs and banners, courtiers walking toward the great hall. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 46
+    },
+    {
+      "beat": 8,
+      "section": "Phò vua nhỏ",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Năm một nghìn bốn trăm ba mươi ba, vua phong Lê Sát làm Đại Tư đồ, nhận cố mệnh phò thái tử Lê Nguyên Long. Tháng tám cùng năm, Thái Tổ mất. Thái tử lên ngôi, hiệu là Lê Thái Tông. Khi ấy, vua mới mười một tuổi.",
+      "narration_tts": "Năm một nghìn bốn trăm ba mươi ba, vua phong Lê Sát làm Đại Tư đồ, nhận cố mệnh phò thái tử Lê Nguyên Long. Tháng tám cùng năm, Thái Tổ mất. Thái tử lên ngôi, hiệu là Lê Thái Tông. Khi ấy, vua mới mười một tuổi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young prince in ceremonial robes standing before the throne, seen from behind, tall pillars and red lacquer. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 9,
+      "section": "Phò vua nhỏ",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Một đứa trẻ mười một tuổi ngồi trên ngai vàng. Việc triều đình rơi vào tay phụ chính. Lê Sát gả con gái, Lê Thị Ngọc Dao, vào cung làm Nguyên phi. Cha làm phụ chính, con làm Nguyên phi. Quyền lực tập trung về một nhà.",
+      "narration_tts": "Một đứa trẻ mười một tuổi ngồi trên ngai vàng. Việc triều đình rơi vào tay phụ chính. Lê Sát gả con gái, Lê Thị Ngọc Dao, vào cung làm Nguyên phi. Cha làm phụ chính, con làm Nguyên phi. Quyền lực tập trung về một nhà.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a palace corridor with a palanquin passing, silk curtains, a small figure of a girl walking between attendants. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 49
+    },
+    {
+      "beat": 10,
+      "section": "Phò vua nhỏ",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Người ta nói, Lê Sát lo cho triều đình. Nhưng cũng có người nói, ông lo cho nhà mình. Sử chép lại, ông bắt đầu làm những việc khiến đình thần sợ hãi. Không ai dám nói, vì nói ra có thể mất chức, mất mạng.",
+      "narration_tts": "Người ta nói, Lê Sát lo cho triều đình. Nhưng cũng có người nói, ông lo cho nhà mình. Sử chép lại, ông bắt đầu làm những việc khiến đình thần sợ hãi. Không ai dám nói, vì nói ra có thể mất chức, mất mạng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a silent court hall, officials standing in rows with heads bowed, one empty seat near the throne. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 46
+    },
+    {
+      "beat": 11,
+      "section": "Phò vua nhỏ",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Quyền thần không tự nhiên mà thành. Nó lớn dần qua từng quyết định không ai dám cản. Và Lê Sát, từ một võ tướng được kính trọng, dần trở thành cái tên khiến cả triều đình phải nhìn trước ngó sau mỗi khi mở miệng.",
+      "narration_tts": "Quyền thần không tự nhiên mà thành. Nó lớn dần qua từng quyết định không ai dám cản. Và Lê Sát, từ một võ tướng được kính trọng, dần trở thành cái tên khiến cả triều đình phải nhìn trước ngó sau mỗi khi mở miệng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a large shadow falling across the throne hall floor as the sun sets, officials whispering at the edges. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 46
+    },
+    {
+      "beat": 12,
+      "section": "Chuyên quyền",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Việc đầu tiên sử chép, ông giết Lưu Nhân Chú. Đó là người từng cùng ông chặn đánh Liễu Thăng ở Xương Giang. Giết một công thần để ra oai. Từ đó, không ai còn dám xem thường lời ông nói.",
+      "narration_tts": "Việc đầu tiên sử chép, ông giết Lưu Nhân Chú. Đó là người từng cùng ông chặn đánh Liễu Thăng ở Xương Giang. Giết một công thần để ra oai. Từ đó, không ai còn dám xem thường lời ông nói.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty chair at a military council, a sword resting on a table, banners hanging still in a dark tent. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 41
+    },
+    {
+      "beat": 13,
+      "section": "Chuyên quyền",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Rồi ông truất Trịnh Khả, một tướng có tiếng. Ông bãi chức Bùi Ư Đài, khiến đình thần không ai dám nói. Ông đuổi Bùi Cầm Hổ ra nơi biên thùy, để gián quan phải ngậm miệng. Từng người, từng người một, bị gạt ra khỏi triều đình.",
+      "narration_tts": "Rồi ông truất Trịnh Khả, một tướng có tiếng. Ông bãi chức Bùi Ư Đài, khiến đình thần không ai dám nói. Ông đuổi Bùi Cầm Hổ ra nơi biên thùy, để gián quan phải ngậm miệng. Từng người, từng người một, bị gạt ra khỏi triều đình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lonely road leading to a distant border fortress, a single traveller with a bundle walking away from the capital. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 14,
+      "section": "Chuyên quyền",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Có lần, thợ mộc Cao Sư Đãng phạm lỗi. Vua đã nghe lời can, muốn giảm án cho ông ta. Lê Sát vẫn xử tử. Lời vua nói ra, phụ chính không nghe. Đó là lúc ai cũng hiểu, quyền lực thật sự nằm ở đâu.",
+      "narration_tts": "Có lần, thợ mộc Cao Sư Đãng phạm lỗi. Vua đã nghe lời can, muốn giảm án cho ông ta. Lê Sát vẫn xử tử. Lời vua nói ra, phụ chính không nghe. Đó là lúc ai cũng hiểu, quyền lực thật sự nằm ở đâu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a carpenter's workshop with unfinished woodwork, tools laid down, a doorway opening onto an empty courtyard. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 46
+    },
+    {
+      "beat": 15,
+      "section": "Chuyên quyền",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Đại Việt thông sử của Lê Quý Đôn đánh giá ông xử lý quá khắt khe, làm bừa và không cân nhắc. Hình phạt tàn bạo khiến đình thần e sợ. Triều đình im lặng, không phải vì đồng lòng. Mà vì không ai dám lên tiếng.",
+      "narration_tts": "Đại Việt thông sử của Lê Quý Đôn đánh giá ông xử lý quá khắt khe, làm bừa và không cân nhắc. Hình phạt tàn bạo khiến đình thần e sợ. Triều đình im lặng, không phải vì đồng lòng. Mà vì không ai dám lên tiếng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old scholar writing by lamplight, scrolls piled on a desk, a brush paused above the paper. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 16,
+      "section": "Chuyên quyền",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Sử chép, vua Thái Tông khi ấy đã lớn dần, đã có thể xét đoán mọi việc một cách sáng suốt. Nhưng Lê Sát vẫn tham quyền cố vị. Vua ghét Sát, sử viết rõ như vậy. Ghét, nhưng chưa thể làm gì.",
+      "narration_tts": "Sử chép, vua Thái Tông khi ấy đã lớn dần, đã có thể xét đoán mọi việc một cách sáng suốt. Nhưng Lê Sát vẫn tham quyền cố vị. Vua ghét Sát, sử viết rõ như vậy. Ghét, nhưng chưa thể làm gì.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young king looking out from a palace balcony at night, the city below quiet, guards standing far behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 43
+    },
+    {
+      "beat": 17,
+      "section": "Chuyên quyền",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Ta cần nói rõ một điều. Đây không phải án oan. Lê Sát có tội thật. Ông giết người có công, ông bịt miệng đình thần, ông coi thường cả lời vua. Đêm nay, ta không kể chuyện minh oan. Ta kể chuyện một quyền thần ngã ngựa.",
+      "narration_tts": "Ta cần nói rõ một điều. Đây không phải án oan. Lê Sát có tội thật. Ông giết người có công, ông bịt miệng đình thần, ông coi thường cả lời vua. Đêm nay, ta không kể chuyện minh oan. Ta kể chuyện một quyền thần ngã ngựa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a pair of scales tipped heavily to one side in a dark hall, a candle burning low beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 18,
+      "section": "Vua im lặng chờ thời",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Vua trẻ im lặng. Ngoài mặt, vua vẫn bao dung, vẫn để phụ chính lo việc nước. Trong lòng, vua chờ ngày đủ lớn để giành lại quyền. Năm tháng trôi qua, vua lớn lên từng ngày. Lê Sát thì vẫn giữ chặt quyền cũ.",
+      "narration_tts": "Vua trẻ im lặng. Ngoài mặt, vua vẫn bao dung, vẫn để phụ chính lo việc nước. Trong lòng, vua chờ ngày đủ lớn để giành lại quyền. Năm tháng trôi qua, vua lớn lên từng ngày. Lê Sát thì vẫn giữ chặt quyền cũ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young king practising calligraphy alone at dawn, brush strokes steady, morning light through lattice windows. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 45
+    },
+    {
+      "beat": 19,
+      "section": "Vua im lặng chờ thời",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Trước khi ra tay, vua bàn bạc với cận thần. Vua triệu Trịnh Khả về kinh, giao giữ cấm binh để kiềm chế Lê Sát. Mọi việc làm trong lặng lẽ, không để lộ ra ngoài. Một ván cờ, đi từng nước một, không vội.",
+      "narration_tts": "Trước khi ra tay, vua bàn bạc với cận thần. Vua triệu Trịnh Khả về kinh, giao giữ cấm binh để kiềm chế Lê Sát. Mọi việc làm trong lặng lẽ, không để lộ ra ngoài. Một ván cờ, đi từng nước một, không vội.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet room where two figures play chess by candlelight, pieces arranged, the board seen from above. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 45
+    },
+    {
+      "beat": 20,
+      "section": "Vua im lặng chờ thời",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Đến tháng sáu, tháng bảy năm một nghìn bốn trăm ba mươi bảy, vua đã mười lăm tuổi theo cách tính xưa. Mười ba tuổi theo cách tính nay, mười lăm tuổi theo tuổi ta. Đủ lớn để không cam chịu nữa. Vua bắt đầu xuống chiếu.",
+      "narration_tts": "Đến tháng sáu, tháng bảy năm một nghìn bốn trăm ba mươi bảy, vua đã mười lăm tuổi theo cách tính xưa. Mười ba tuổi theo cách tính nay, mười lăm tuổi theo tuổi ta. Đủ lớn để không cam chịu nữa. Vua bắt đầu xuống chiếu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a royal seal being pressed onto a yellow edict, silk cloth, brush and inkstone on a lacquered table. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 21,
+      "section": "Chiếu thứ nhất",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Chiếu thứ nhất, tháng sáu năm một nghìn bốn trăm ba mươi bảy. Vua bãi hết chức tước của Lê Sát. Tội trạng kể trong chiếu rất dài. Chuyên quyền, ghen người tài, giết Lưu Nhân Chú để ra oai, truất Trịnh Khả để người ta phục.",
+      "narration_tts": "Chiếu thứ nhất, tháng sáu năm một nghìn bốn trăm ba mươi bảy. Vua bãi hết chức tước của Lê Sát. Tội trạng kể trong chiếu rất dài. Chuyên quyền, ghen người tài, giết Lưu Nhân Chú để ra oai, truất Trịnh Khả để người ta phục.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a court herald unrolling a yellow edict before assembled officials, the great hall silent. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 22,
+      "section": "Chiếu thứ nhất",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Chiếu còn kể, ông bãi chức Bùi Ư Đài khiến đình thần không ai dám nói, đuổi Bùi Cầm Hổ ra biên thùy để gián quan phải ngậm miệng. Nhưng vì ông là đại thần cố mệnh, có công với nhà nước, nên vua đặc cách khoan tha. Chỉ bãi chức tước, chưa lấy mạng.",
+      "narration_tts": "Chiếu còn kể, ông bãi chức Bùi Ư Đài khiến đình thần không ai dám nói, đuổi Bùi Cầm Hổ ra biên thùy để gián quan phải ngậm miệng. Nhưng vì ông là đại thần cố mệnh, có công với nhà nước, nên vua đặc cách khoan tha. Chỉ bãi chức tước, chưa lấy mạng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an official removing his hat and robe in a courtyard, placing them on a stone step, walking away. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 55
+    },
+    {
+      "beat": 23,
+      "section": "Chiếu thứ nhất",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Cùng lúc, Trịnh Khả được triệu về kinh. Bùi Ư Đài được phục chức. Bùi Cầm Hổ được gọi về. Những người từng bị gạt ra, lần lượt trở lại triều đình. Cán cân quyền lực bắt đầu nghiêng. Nhưng câu chuyện chưa dừng lại ở đó.",
+      "narration_tts": "Cùng lúc, Trịnh Khả được triệu về kinh. Bùi Ư Đài được phục chức. Bùi Cầm Hổ được gọi về. Những người từng bị gạt ra, lần lượt trở lại triều đình. Cán cân quyền lực bắt đầu nghiêng. Nhưng câu chuyện chưa dừng lại ở đó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: officials returning through the citadel gate at sunrise, banners rising again over the palace roofs. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 24,
+      "section": "Chiếu thứ nhất",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Bị bãi chức, Lê Sát không cam lòng. Ông nhìn quanh triều đình, thấy Lê Ngân lên thay mình chấp chính. Hận thù lớn dần. Ông quên mất, chính sự hận thù ấy sẽ đẩy ông từ bãi chức xuống chỗ chết.",
+      "narration_tts": "Bị bãi chức, Lê Sát không cam lòng. Ông nhìn quanh triều đình, thấy Lê Ngân lên thay mình chấp chính. Hận thù lớn dần. Ông quên mất, chính sự hận thù ấy sẽ đẩy ông từ bãi chức xuống chỗ chết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a man standing alone in a dark garden at night, fists clenched, a lantern flickering beside him. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 42
+    },
+    {
+      "beat": 25,
+      "section": "Nuôi thích khách",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Sát ngầm nuôi võ sĩ trong nhà. Lê Thảo, Lê Khản, Lê Khắc Hài, ba cái tên sử còn ghi lại. Ông định mưu giết Lê Ngân, người vừa lấy mất chức của mình. Một âm mưu trong bóng tối, tưởng không ai hay biết.",
+      "narration_tts": "Sát ngầm nuôi võ sĩ trong nhà. Lê Thảo, Lê Khản, Lê Khắc Hài, ba cái tên sử còn ghi lại. Ông định mưu giết Lê Ngân, người vừa lấy mất chức của mình. Một âm mưu trong bóng tối, tưởng không ai hay biết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: three shadowy figures gathering in a courtyard at night, blades hidden under cloaks, a dog sleeping by the gate. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 45
+    },
+    {
+      "beat": 26,
+      "section": "Nuôi thích khách",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Nhưng việc bại lộ. Âm mưu giết người chưa thành đã bị phát giác. Từ chỗ chỉ bị bãi chức, Lê Sát nay mang thêm tội mưu sát đại thần. Vua có cớ để ra tay lần nữa. Và lần này, chiếu chỉ sẽ nặng hơn nhiều.",
+      "narration_tts": "Nhưng việc bại lộ. Âm mưu giết người chưa thành đã bị phát giác. Từ chỗ chỉ bị bãi chức, Lê Sát nay mang thêm tội mưu sát đại thần. Vua có cớ để ra tay lần nữa. Và lần này, chiếu chỉ sẽ nặng hơn nhiều.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a sealed letter torn open on a desk, a broken wax seal, a messenger hurrying through a corridor. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 27,
+      "section": "Chiếu thứ hai",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Chiếu thứ hai, tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua phế Nguyên phi Lê Thị Ngọc Dao, con gái Lê Sát, xuống làm thường dân. Người con gái từng là Nguyên phi, nay trở về làm dân thường.",
+      "narration_tts": "Chiếu thứ hai, tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua phế Nguyên phi Lê Thị Ngọc Dao, con gái Lê Sát, xuống làm thường dân. Người con gái từng là Nguyên phi, nay trở về làm dân thường.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a woman in plain clothes leaving the palace through a side gate, her silk robe folded in her arms. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 44
+    },
+    {
+      "beat": 28,
+      "section": "Chiếu thứ hai",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Cùng chiếu ấy, vua lập Huệ phi Lê Nhật Lệ, con gái Lê Ngân. Một người xuống, một người lên. Quyền lực không chỉ đổi chủ ở triều đình, mà đổi cả trong hậu cung. Ai cũng nhìn thấy, nhà Lê Sát đã hết thời.",
+      "narration_tts": "Cùng chiếu ấy, vua lập Huệ phi Lê Nhật Lệ, con gái Lê Ngân. Một người xuống, một người lên. Quyền lực không chỉ đổi chủ ở triều đình, mà đổi cả trong hậu cung. Ai cũng nhìn thấy, nhà Lê Sát đã hết thời.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a new consort being led into the palace, attendants carrying silk, lanterns lit along the corridor. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 45
+    },
+    {
+      "beat": 29,
+      "section": "Chiếu thứ hai",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Có người hỏi, vì sao vua tính cả chiếu phế phi vào ba chiếu chỉ. Vì nó là một nước cờ trong cùng ván cờ. Phế con gái ông, lập con gái kẻ thay ông. Đó không chỉ là chuyện hậu cung. Đó là tuyên bố, quyền lực đã đổi bên.",
+      "narration_tts": "Có người hỏi, vì sao vua tính cả chiếu phế phi vào ba chiếu chỉ. Vì nó là một nước cờ trong cùng ván cờ. Phế con gái ông, lập con gái kẻ thay ông. Đó không chỉ là chuyện hậu cung. Đó là tuyên bố, quyền lực đã đổi bên.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two chess pieces on a board, one fallen and one standing, candlelight from the side. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 30,
+      "section": "Chiếu thứ ba",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Chiếu thứ ba, cũng trong tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua kết tội Lê Sát đáng phải giết, không thể dung thứ. Lẽ ra phải chém bêu đầu. Nhưng vua đặc ân miễn cho cái chết ấy. Chỉ chém Đặng Đắc, kẻ đã bày mưu cho Sát.",
+      "narration_tts": "Chiếu thứ ba, cũng trong tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua kết tội Lê Sát đáng phải giết, không thể dung thứ. Lẽ ra phải chém bêu đầu. Nhưng vua đặc ân miễn cho cái chết ấy. Chỉ chém Đặng Đắc, kẻ đã bày mưu cho Sát.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a judge's desk with a brush and a red seal, a sentence scroll unrolled, the hall empty and still. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 31,
+      "section": "Chiếu thứ ba",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Được miễn chém đầu, không có nghĩa là được sống. Cuối tháng bảy, vua hạ lệnh cho Lê Sát tự tử tại nhà bằng thuốc độc. Vợ con, điền sản đều bị tịch thu. Từ hàng thứ hai trên biển công thần, ông kết thúc đời mình trong chính ngôi nhà của mình.",
+      "narration_tts": "Được miễn chém đầu, không có nghĩa là được sống. Cuối tháng bảy, vua hạ lệnh cho Lê Sát tự tử tại nhà bằng thuốc độc. Vợ con, điền sản đều bị tịch thu. Từ hàng thứ hai trên biển công thần, ông kết thúc đời mình trong chính ngôi nhà của mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet old house at night, a single cup on a table, a candle guttering out, the garden overgrown. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 32,
+      "section": "Chiếu thứ ba",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Hai tháng, ba chiếu chỉ. Tháng sáu bãi chức, tháng bảy phế phi, rồi kết tội, rồi tự tử. Nhanh đến mức người đời sau vẫn còn nhắc. Một quyền thần ngã ngựa, không phải vì oan khuất. Mà vì chính những việc ông đã làm.",
+      "narration_tts": "Hai tháng, ba chiếu chỉ. Tháng sáu bãi chức, tháng bảy phế phi, rồi kết tội, rồi tự tử. Nhanh đến mức người đời sau vẫn còn nhắc. Một quyền thần ngã ngựa, không phải vì oan khuất. Mà vì chính những việc ông đã làm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: three yellow edicts laid side by side on a table, the last one still half unrolled, dust in the light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 46
+    },
+    {
+      "beat": 33,
+      "section": "Kết và cầu nối",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Sau khi Sát chết, Lê Ngân lên thay chấp chính, giữ những chức cao nhất trong triều. Nhưng cái ghế phụ chính ấy, dường như nuốt người ngồi lên nó. Chỉ vài tháng sau, cuối năm một nghìn bốn trăm ba mươi bảy, Lê Ngân cũng bị ép tự tử.",
+      "narration_tts": "Sau khi Sát chết, Lê Ngân lên thay chấp chính, giữ những chức cao nhất trong triều. Nhưng cái ghế phụ chính ấy, dường như nuốt người ngồi lên nó. Chỉ vài tháng sau, cuối năm một nghìn bốn trăm ba mươi bảy, Lê Ngân cũng bị ép tự tử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty high-backed chair in the throne hall, sunlight falling on it, no one sitting there. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 50
+    },
+    {
+      "beat": 34,
+      "section": "Kết và cầu nối",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Sử chép, có người tố Ngân thờ Phật Quan Âm trong nhà, cầu cho con gái Huệ phi được vua yêu hơn. Vua sai lục nhà, bắt được tượng Phật cùng vàng bạc vải lụa. Hôm sau Ngân vào chầu, cởi mũ tạ tội, vua không nghe, bắt tự tử, tịch thu gia sản.",
+      "narration_tts": "Sử chép, có người tố Ngân thờ Phật Quan Âm trong nhà, cầu cho con gái Huệ phi được vua yêu hơn. Vua sai lục nhà, bắt được tượng Phật cùng vàng bạc vải lụa. Hôm sau Ngân vào chầu, cởi mũ tạ tội, vua không nghe, bắt tự tử, tịch thu gia sản.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: soldiers searching a mansion courtyard, chests opened, silk and gold spilling onto the stone floor. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 35,
+      "section": "Kết và cầu nối",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Hai nguồn sử lệch nhau về tháng Ngân chết, tháng mười một hay tháng mười hai. Ta chỉ nói cuối năm một nghìn bốn trăm ba mươi bảy, như research đã đối chiếu. Điều chắc chắn là, ghế phụ chính đã nuốt hai người trong cùng một năm.",
+      "narration_tts": "Hai nguồn sử lệch nhau về tháng Ngân chết, tháng mười một hay tháng mười hai. Ta chỉ nói cuối năm một nghìn bốn trăm ba mươi bảy, như research đã đối chiếu. Điều chắc chắn là, ghế phụ chính đã nuốt hai người trong cùng một năm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old calendar page fluttering in the wind on a temple wall, winter light, bare branches. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 36,
+      "section": "Kết và cầu nối",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Bốn mươi bảy năm sau, năm một nghìn bốn trăm tám mươi tư, Lê Thánh Tông truy phong Lê Sát làm Thái bảo Cảnh quốc công. Công lao thuở Lam Sơn vẫn được ghi nhận. Nhưng truy phong không xóa được những việc ông đã làm khi chuyên quyền.",
+      "narration_tts": "Bốn mươi bảy năm sau, năm một nghìn bốn trăm tám mươi tư, Lê Thánh Tông truy phong Lê Sát làm Thái bảo Cảnh quốc công. Công lao thuở Lam Sơn vẫn được ghi nhận. Nhưng truy phong không xóa được những việc ông đã làm khi chuyên quyền.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a stone stele being raised in a temple courtyard decades later, workers and monks watching from afar. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 49
+    },
+    {
+      "beat": 37,
+      "section": "Kết và cầu nối",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Câu chuyện của Lê Sát khép lại, nhưng câu chuyện của vua trẻ thì chưa. Năm năm sau, năm một nghìn bốn trăm bốn mươi hai, chính vua Thái Tông băng hà ở Lệ Chi Viên. Cái chết của vua mở ra vụ án lớn nhất của cả serial.",
+      "narration_tts": "Câu chuyện của Lê Sát khép lại, nhưng câu chuyện của vua trẻ thì chưa. Năm năm sau, năm một nghìn bốn trăm bốn mươi hai, chính vua Thái Tông băng hà ở Lệ Chi Viên. Cái chết của vua mở ra vụ án lớn nhất của cả serial.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lychee garden in the mist at night, lanterns along a path, a royal palanquin waiting in the dark. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 49
+    },
+    {
+      "beat": 38,
+      "section": "Kết và cầu nối",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Tập sau, ta sẽ kể về đêm ấy ở vườn vải Lệ Chi Viên. Vua thức suốt đêm với Nguyễn Thị Lộ, rồi băng hà khi mới hai mươi tuổi theo cách tính xưa. Nguyễn Trãi và Thị Lộ bị tru di tam tộc. Hơn hai mươi năm sau, Lê Thánh Tông minh oan.",
+      "narration_tts": "Tập sau, ta sẽ kể về đêm ấy ở vườn vải Lệ Chi Viên. Vua thức suốt đêm với Nguyễn Thị Lộ, rồi băng hà khi mới hai mươi tuổi theo cách tính xưa. Nguyễn Trãi và Thị Lộ bị tru di tam tộc. Hơn hai mươi năm sau, Lê Thánh Tông minh oan.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a moonlit garden with a small pavilion, a woman's silhouette by the window, the night deep and still. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 39,
+      "section": "Kết và cầu nối",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Một quyền thần ngã ngựa, một vua trẻ giành lại quyền. Nhưng quyền lực giành lại được, có giữ được lâu không. Câu hỏi ấy, tập sau sẽ trả lời, bằng cái chết của chính vị vua trẻ này.",
+      "narration_tts": "Một quyền thần ngã ngựa, một vua trẻ giành lại quyền. Nhưng quyền lực giành lại được, có giữ được lâu không. Câu hỏi ấy, tập sau sẽ trả lời, bằng cái chết của chính vị vua trẻ này.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young king standing alone on a palace terrace at dusk, looking toward the eastern horizon. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 39
+    },
+    {
+      "beat": 40,
+      "section": "Kết và cầu nối",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Đêm nay, ta kể xong chuyện Lê Sát. Tên ông vẫn còn đó, hàng thứ hai trên tấm biển công thần. Còn bài học của ông, sử đã ghi lại. Quyền lực không có người cầm cương, sớm muộn cũng quay lại cắn chính chủ của nó.",
+      "narration_tts": "Đêm nay, ta kể xong chuyện Lê Sát. Tên ông vẫn còn đó, hàng thứ hai trên tấm biển công thần. Còn bài học của ông, sử đã ghi lại. Quyền lực không có người cầm cương, sớm muộn cũng quay lại cắn chính chủ của nó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old honours board in a quiet temple, incense smoke curling up, morning light through the doorway. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    }
+  ],
+  "full_script": "Tên ông khắc ở hàng thứ hai trên tấm biển công thần. Chỉ sau Lê Lai, người đã chết thay Lê Lợi. Tám năm sau, chính vua bắt ông tự tử tại nhà. Đêm nay, ta kể câu chuyện của Lê Sát. Một công thần ngã ngựa, không phải vì oan khuất. Mà vì quyền lực đã quá lớn. Trước hết, ta định vị lại câu chuyện. Tập trước khép lại năm một nghìn bốn trăm hai mươi chín, thuyền lật trên sông Lô. Tám năm sau, triều Lê đã yên. Vua Thái Tổ mất, vua con mới mười một tuổi lên ngôi. Và bên cạnh ngai vàng nhỏ bé ấy, là một phụ chính đầy quyền lực. Lê Sát sinh ra ở làng Bỉ Ngũ, đất Lam Sơn, huyện Thọ Xuân, xứ Thanh Hóa. Ông theo Lê Lợi từ những ngày đầu khởi nghĩa, năm một nghìn bốn trăm mười tám. Khi ấy, nghĩa quân còn ít người, còn thiếu thốn. Ông ở lại, đánh hết trận này sang trận khác. Năm một nghìn bốn trăm hai mươi, ông lập công ở Quan Du. Bốn năm sau, ông đánh Khả Lưu. Đến năm một nghìn bốn trăm hai mươi bảy, ông cùng Lưu Nhân Chú chặn đánh Liễu Thăng ở Xương Giang, Chi Lăng. Đó là những trận đánh giữ lại vận nước. Năm một nghìn bốn trăm hai mươi tám, vua phong ông làm Kiểm hiệu Tư khấu, hiệu dài là Suy trung Tán trị Hiệp trung mưu quốc công thần. Một năm sau, tên ông được khắc lên tấm biển chín mươi ba khai quốc công thần. Hàng thứ hai, chỉ sau Lê Lai. Lê Lai là người đã chết thay Lê Lợi, nên tên ông ở hàng đầu. Lê Sát đứng ngay sau. Vinh quang ấy là thật, công lao ấy là thật. Nhưng vinh quang càng lớn, cái bóng của nó càng dài. Và câu chuyện đêm nay bắt đầu từ cái bóng ấy. Sau chiến thắng, triều Lê mới dựng nước. Người có công được phong thưởng, được trọng dụng. Lê Sát là một trong những người đứng đầu hàng ngũ ấy. Ông không chỉ là võ tướng. Ông sắp trở thành người giữ cả triều đình trong tay. Năm một nghìn bốn trăm ba mươi ba, vua phong Lê Sát làm Đại Tư đồ, nhận cố mệnh phò thái tử Lê Nguyên Long. Tháng tám cùng năm, Thái Tổ mất. Thái tử lên ngôi, hiệu là Lê Thái Tông. Khi ấy, vua mới mười một tuổi. Một đứa trẻ mười một tuổi ngồi trên ngai vàng. Việc triều đình rơi vào tay phụ chính. Lê Sát gả con gái, Lê Thị Ngọc Dao, vào cung làm Nguyên phi. Cha làm phụ chính, con làm Nguyên phi. Quyền lực tập trung về một nhà. Người ta nói, Lê Sát lo cho triều đình. Nhưng cũng có người nói, ông lo cho nhà mình. Sử chép lại, ông bắt đầu làm những việc khiến đình thần sợ hãi. Không ai dám nói, vì nói ra có thể mất chức, mất mạng. Quyền thần không tự nhiên mà thành. Nó lớn dần qua từng quyết định không ai dám cản. Và Lê Sát, từ một võ tướng được kính trọng, dần trở thành cái tên khiến cả triều đình phải nhìn trước ngó sau mỗi khi mở miệng. Việc đầu tiên sử chép, ông giết Lưu Nhân Chú. Đó là người từng cùng ông chặn đánh Liễu Thăng ở Xương Giang. Giết một công thần để ra oai. Từ đó, không ai còn dám xem thường lời ông nói. Rồi ông truất Trịnh Khả, một tướng có tiếng. Ông bãi chức Bùi Ư Đài, khiến đình thần không ai dám nói. Ông đuổi Bùi Cầm Hổ ra nơi biên thùy, để gián quan phải ngậm miệng. Từng người, từng người một, bị gạt ra khỏi triều đình. Có lần, thợ mộc Cao Sư Đãng phạm lỗi. Vua đã nghe lời can, muốn giảm án cho ông ta. Lê Sát vẫn xử tử. Lời vua nói ra, phụ chính không nghe. Đó là lúc ai cũng hiểu, quyền lực thật sự nằm ở đâu. Đại Việt thông sử của Lê Quý Đôn đánh giá ông xử lý quá khắt khe, làm bừa và không cân nhắc. Hình phạt tàn bạo khiến đình thần e sợ. Triều đình im lặng, không phải vì đồng lòng. Mà vì không ai dám lên tiếng. Sử chép, vua Thái Tông khi ấy đã lớn dần, đã có thể xét đoán mọi việc một cách sáng suốt. Nhưng Lê Sát vẫn tham quyền cố vị. Vua ghét Sát, sử viết rõ như vậy. Ghét, nhưng chưa thể làm gì. Ta cần nói rõ một điều. Đây không phải án oan. Lê Sát có tội thật. Ông giết người có công, ông bịt miệng đình thần, ông coi thường cả lời vua. Đêm nay, ta không kể chuyện minh oan. Ta kể chuyện một quyền thần ngã ngựa. Vua trẻ im lặng. Ngoài mặt, vua vẫn bao dung, vẫn để phụ chính lo việc nước. Trong lòng, vua chờ ngày đủ lớn để giành lại quyền. Năm tháng trôi qua, vua lớn lên từng ngày. Lê Sát thì vẫn giữ chặt quyền cũ. Trước khi ra tay, vua bàn bạc với cận thần. Vua triệu Trịnh Khả về kinh, giao giữ cấm binh để kiềm chế Lê Sát. Mọi việc làm trong lặng lẽ, không để lộ ra ngoài. Một ván cờ, đi từng nước một, không vội. Đến tháng sáu, tháng bảy năm một nghìn bốn trăm ba mươi bảy, vua đã mười lăm tuổi theo cách tính xưa. Mười ba tuổi theo cách tính nay, mười lăm tuổi theo tuổi ta. Đủ lớn để không cam chịu nữa. Vua bắt đầu xuống chiếu. Chiếu thứ nhất, tháng sáu năm một nghìn bốn trăm ba mươi bảy. Vua bãi hết chức tước của Lê Sát. Tội trạng kể trong chiếu rất dài. Chuyên quyền, ghen người tài, giết Lưu Nhân Chú để ra oai, truất Trịnh Khả để người ta phục. Chiếu còn kể, ông bãi chức Bùi Ư Đài khiến đình thần không ai dám nói, đuổi Bùi Cầm Hổ ra biên thùy để gián quan phải ngậm miệng. Nhưng vì ông là đại thần cố mệnh, có công với nhà nước, nên vua đặc cách khoan tha. Chỉ bãi chức tước, chưa lấy mạng. Cùng lúc, Trịnh Khả được triệu về kinh. Bùi Ư Đài được phục chức. Bùi Cầm Hổ được gọi về. Những người từng bị gạt ra, lần lượt trở lại triều đình. Cán cân quyền lực bắt đầu nghiêng. Nhưng câu chuyện chưa dừng lại ở đó. Bị bãi chức, Lê Sát không cam lòng. Ông nhìn quanh triều đình, thấy Lê Ngân lên thay mình chấp chính. Hận thù lớn dần. Ông quên mất, chính sự hận thù ấy sẽ đẩy ông từ bãi chức xuống chỗ chết. Sát ngầm nuôi võ sĩ trong nhà. Lê Thảo, Lê Khản, Lê Khắc Hài, ba cái tên sử còn ghi lại. Ông định mưu giết Lê Ngân, người vừa lấy mất chức của mình. Một âm mưu trong bóng tối, tưởng không ai hay biết. Nhưng việc bại lộ. Âm mưu giết người chưa thành đã bị phát giác. Từ chỗ chỉ bị bãi chức, Lê Sát nay mang thêm tội mưu sát đại thần. Vua có cớ để ra tay lần nữa. Và lần này, chiếu chỉ sẽ nặng hơn nhiều. Chiếu thứ hai, tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua phế Nguyên phi Lê Thị Ngọc Dao, con gái Lê Sát, xuống làm thường dân. Người con gái từng là Nguyên phi, nay trở về làm dân thường. Cùng chiếu ấy, vua lập Huệ phi Lê Nhật Lệ, con gái Lê Ngân. Một người xuống, một người lên. Quyền lực không chỉ đổi chủ ở triều đình, mà đổi cả trong hậu cung. Ai cũng nhìn thấy, nhà Lê Sát đã hết thời. Có người hỏi, vì sao vua tính cả chiếu phế phi vào ba chiếu chỉ. Vì nó là một nước cờ trong cùng ván cờ. Phế con gái ông, lập con gái kẻ thay ông. Đó không chỉ là chuyện hậu cung. Đó là tuyên bố, quyền lực đã đổi bên. Chiếu thứ ba, cũng trong tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua kết tội Lê Sát đáng phải giết, không thể dung thứ. Lẽ ra phải chém bêu đầu. Nhưng vua đặc ân miễn cho cái chết ấy. Chỉ chém Đặng Đắc, kẻ đã bày mưu cho Sát. Được miễn chém đầu, không có nghĩa là được sống. Cuối tháng bảy, vua hạ lệnh cho Lê Sát tự tử tại nhà bằng thuốc độc. Vợ con, điền sản đều bị tịch thu. Từ hàng thứ hai trên biển công thần, ông kết thúc đời mình trong chính ngôi nhà của mình. Hai tháng, ba chiếu chỉ. Tháng sáu bãi chức, tháng bảy phế phi, rồi kết tội, rồi tự tử. Nhanh đến mức người đời sau vẫn còn nhắc. Một quyền thần ngã ngựa, không phải vì oan khuất. Mà vì chính những việc ông đã làm. Sau khi Sát chết, Lê Ngân lên thay chấp chính, giữ những chức cao nhất trong triều. Nhưng cái ghế phụ chính ấy, dường như nuốt người ngồi lên nó. Chỉ vài tháng sau, cuối năm một nghìn bốn trăm ba mươi bảy, Lê Ngân cũng bị ép tự tử. Sử chép, có người tố Ngân thờ Phật Quan Âm trong nhà, cầu cho con gái Huệ phi được vua yêu hơn. Vua sai lục nhà, bắt được tượng Phật cùng vàng bạc vải lụa. Hôm sau Ngân vào chầu, cởi mũ tạ tội, vua không nghe, bắt tự tử, tịch thu gia sản. Hai nguồn sử lệch nhau về tháng Ngân chết, tháng mười một hay tháng mười hai. Ta chỉ nói cuối năm một nghìn bốn trăm ba mươi bảy, như research đã đối chiếu. Điều chắc chắn là, ghế phụ chính đã nuốt hai người trong cùng một năm. Bốn mươi bảy năm sau, năm một nghìn bốn trăm tám mươi tư, Lê Thánh Tông truy phong Lê Sát làm Thái bảo Cảnh quốc công. Công lao thuở Lam Sơn vẫn được ghi nhận. Nhưng truy phong không xóa được những việc ông đã làm khi chuyên quyền. Câu chuyện của Lê Sát khép lại, nhưng câu chuyện của vua trẻ thì chưa. Năm năm sau, năm một nghìn bốn trăm bốn mươi hai, chính vua Thái Tông băng hà ở Lệ Chi Viên. Cái chết của vua mở ra vụ án lớn nhất của cả serial. Tập sau, ta sẽ kể về đêm ấy ở vườn vải Lệ Chi Viên. Vua thức suốt đêm với Nguyễn Thị Lộ, rồi băng hà khi mới hai mươi tuổi theo cách tính xưa. Nguyễn Trãi và Thị Lộ bị tru di tam tộc. Hơn hai mươi năm sau, Lê Thánh Tông minh oan. Một quyền thần ngã ngựa, một vua trẻ giành lại quyền. Nhưng quyền lực giành lại được, có giữ được lâu không. Câu hỏi ấy, tập sau sẽ trả lời, bằng cái chết của chính vị vua trẻ này. Đêm nay, ta kể xong chuyện Lê Sát. Tên ông vẫn còn đó, hàng thứ hai trên tấm biển công thần. Còn bài học của ông, sử đã ghi lại. Quyền lực không có người cầm cương, sớm muộn cũng quay lại cắn chính chủ của nó.",
+  "full_script_tts": "Tên ông khắc ở hàng thứ hai trên tấm biển công thần. Chỉ sau Lê Lai, người đã chết thay Lê Lợi. Tám năm sau, chính vua bắt ông tự tử tại nhà. Đêm nay, ta kể câu chuyện của Lê Sát. Một công thần ngã ngựa, không phải vì oan khuất. Mà vì quyền lực đã quá lớn. Trước hết, ta định vị lại câu chuyện. Tập trước khép lại năm một nghìn bốn trăm hai mươi chín, thuyền lật trên sông Lô. Tám năm sau, triều Lê đã yên. Vua Thái Tổ mất, vua con mới mười một tuổi lên ngôi. Và bên cạnh ngai vàng nhỏ bé ấy, là một phụ chính đầy quyền lực. Lê Sát sinh ra ở làng Bỉ Ngũ, đất Lam Sơn, huyện Thọ Xuân, xứ Thanh Hóa. Ông theo Lê Lợi từ những ngày đầu khởi nghĩa, năm một nghìn bốn trăm mười tám. Khi ấy, nghĩa quân còn ít người, còn thiếu thốn. Ông ở lại, đánh hết trận này sang trận khác. Năm một nghìn bốn trăm hai mươi, ông lập công ở Quan Du. Bốn năm sau, ông đánh Khả Lưu. Đến năm một nghìn bốn trăm hai mươi bảy, ông cùng Lưu Nhân Chú chặn đánh Liễu Thăng ở Xương Giang, Chi Lăng. Đó là những trận đánh giữ lại vận nước. Năm một nghìn bốn trăm hai mươi tám, vua phong ông làm Kiểm hiệu Tư khấu, hiệu dài là Suy trung Tán trị Hiệp trung mưu quốc công thần. Một năm sau, tên ông được khắc lên tấm biển chín mươi ba khai quốc công thần. Hàng thứ hai, chỉ sau Lê Lai. Lê Lai là người đã chết thay Lê Lợi, nên tên ông ở hàng đầu. Lê Sát đứng ngay sau. Vinh quang ấy là thật, công lao ấy là thật. Nhưng vinh quang càng lớn, cái bóng của nó càng dài. Và câu chuyện đêm nay bắt đầu từ cái bóng ấy. Sau chiến thắng, triều Lê mới dựng nước. Người có công được phong thưởng, được trọng dụng. Lê Sát là một trong những người đứng đầu hàng ngũ ấy. Ông không chỉ là võ tướng. Ông sắp trở thành người giữ cả triều đình trong tay. Năm một nghìn bốn trăm ba mươi ba, vua phong Lê Sát làm Đại Tư đồ, nhận cố mệnh phò thái tử Lê Nguyên Long. Tháng tám cùng năm, Thái Tổ mất. Thái tử lên ngôi, hiệu là Lê Thái Tông. Khi ấy, vua mới mười một tuổi. Một đứa trẻ mười một tuổi ngồi trên ngai vàng. Việc triều đình rơi vào tay phụ chính. Lê Sát gả con gái, Lê Thị Ngọc Dao, vào cung làm Nguyên phi. Cha làm phụ chính, con làm Nguyên phi. Quyền lực tập trung về một nhà. Người ta nói, Lê Sát lo cho triều đình. Nhưng cũng có người nói, ông lo cho nhà mình. Sử chép lại, ông bắt đầu làm những việc khiến đình thần sợ hãi. Không ai dám nói, vì nói ra có thể mất chức, mất mạng. Quyền thần không tự nhiên mà thành. Nó lớn dần qua từng quyết định không ai dám cản. Và Lê Sát, từ một võ tướng được kính trọng, dần trở thành cái tên khiến cả triều đình phải nhìn trước ngó sau mỗi khi mở miệng. Việc đầu tiên sử chép, ông giết Lưu Nhân Chú. Đó là người từng cùng ông chặn đánh Liễu Thăng ở Xương Giang. Giết một công thần để ra oai. Từ đó, không ai còn dám xem thường lời ông nói. Rồi ông truất Trịnh Khả, một tướng có tiếng. Ông bãi chức Bùi Ư Đài, khiến đình thần không ai dám nói. Ông đuổi Bùi Cầm Hổ ra nơi biên thùy, để gián quan phải ngậm miệng. Từng người, từng người một, bị gạt ra khỏi triều đình. Có lần, thợ mộc Cao Sư Đãng phạm lỗi. Vua đã nghe lời can, muốn giảm án cho ông ta. Lê Sát vẫn xử tử. Lời vua nói ra, phụ chính không nghe. Đó là lúc ai cũng hiểu, quyền lực thật sự nằm ở đâu. Đại Việt thông sử của Lê Quý Đôn đánh giá ông xử lý quá khắt khe, làm bừa và không cân nhắc. Hình phạt tàn bạo khiến đình thần e sợ. Triều đình im lặng, không phải vì đồng lòng. Mà vì không ai dám lên tiếng. Sử chép, vua Thái Tông khi ấy đã lớn dần, đã có thể xét đoán mọi việc một cách sáng suốt. Nhưng Lê Sát vẫn tham quyền cố vị. Vua ghét Sát, sử viết rõ như vậy. Ghét, nhưng chưa thể làm gì. Ta cần nói rõ một điều. Đây không phải án oan. Lê Sát có tội thật. Ông giết người có công, ông bịt miệng đình thần, ông coi thường cả lời vua. Đêm nay, ta không kể chuyện minh oan. Ta kể chuyện một quyền thần ngã ngựa. Vua trẻ im lặng. Ngoài mặt, vua vẫn bao dung, vẫn để phụ chính lo việc nước. Trong lòng, vua chờ ngày đủ lớn để giành lại quyền. Năm tháng trôi qua, vua lớn lên từng ngày. Lê Sát thì vẫn giữ chặt quyền cũ. Trước khi ra tay, vua bàn bạc với cận thần. Vua triệu Trịnh Khả về kinh, giao giữ cấm binh để kiềm chế Lê Sát. Mọi việc làm trong lặng lẽ, không để lộ ra ngoài. Một ván cờ, đi từng nước một, không vội. Đến tháng sáu, tháng bảy năm một nghìn bốn trăm ba mươi bảy, vua đã mười lăm tuổi theo cách tính xưa. Mười ba tuổi theo cách tính nay, mười lăm tuổi theo tuổi ta. Đủ lớn để không cam chịu nữa. Vua bắt đầu xuống chiếu. Chiếu thứ nhất, tháng sáu năm một nghìn bốn trăm ba mươi bảy. Vua bãi hết chức tước của Lê Sát. Tội trạng kể trong chiếu rất dài. Chuyên quyền, ghen người tài, giết Lưu Nhân Chú để ra oai, truất Trịnh Khả để người ta phục. Chiếu còn kể, ông bãi chức Bùi Ư Đài khiến đình thần không ai dám nói, đuổi Bùi Cầm Hổ ra biên thùy để gián quan phải ngậm miệng. Nhưng vì ông là đại thần cố mệnh, có công với nhà nước, nên vua đặc cách khoan tha. Chỉ bãi chức tước, chưa lấy mạng. Cùng lúc, Trịnh Khả được triệu về kinh. Bùi Ư Đài được phục chức. Bùi Cầm Hổ được gọi về. Những người từng bị gạt ra, lần lượt trở lại triều đình. Cán cân quyền lực bắt đầu nghiêng. Nhưng câu chuyện chưa dừng lại ở đó. Bị bãi chức, Lê Sát không cam lòng. Ông nhìn quanh triều đình, thấy Lê Ngân lên thay mình chấp chính. Hận thù lớn dần. Ông quên mất, chính sự hận thù ấy sẽ đẩy ông từ bãi chức xuống chỗ chết. Sát ngầm nuôi võ sĩ trong nhà. Lê Thảo, Lê Khản, Lê Khắc Hài, ba cái tên sử còn ghi lại. Ông định mưu giết Lê Ngân, người vừa lấy mất chức của mình. Một âm mưu trong bóng tối, tưởng không ai hay biết. Nhưng việc bại lộ. Âm mưu giết người chưa thành đã bị phát giác. Từ chỗ chỉ bị bãi chức, Lê Sát nay mang thêm tội mưu sát đại thần. Vua có cớ để ra tay lần nữa. Và lần này, chiếu chỉ sẽ nặng hơn nhiều. Chiếu thứ hai, tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua phế Nguyên phi Lê Thị Ngọc Dao, con gái Lê Sát, xuống làm thường dân. Người con gái từng là Nguyên phi, nay trở về làm dân thường. Cùng chiếu ấy, vua lập Huệ phi Lê Nhật Lệ, con gái Lê Ngân. Một người xuống, một người lên. Quyền lực không chỉ đổi chủ ở triều đình, mà đổi cả trong hậu cung. Ai cũng nhìn thấy, nhà Lê Sát đã hết thời. Có người hỏi, vì sao vua tính cả chiếu phế phi vào ba chiếu chỉ. Vì nó là một nước cờ trong cùng ván cờ. Phế con gái ông, lập con gái kẻ thay ông. Đó không chỉ là chuyện hậu cung. Đó là tuyên bố, quyền lực đã đổi bên. Chiếu thứ ba, cũng trong tháng bảy năm một nghìn bốn trăm ba mươi bảy. Vua kết tội Lê Sát đáng phải giết, không thể dung thứ. Lẽ ra phải chém bêu đầu. Nhưng vua đặc ân miễn cho cái chết ấy. Chỉ chém Đặng Đắc, kẻ đã bày mưu cho Sát. Được miễn chém đầu, không có nghĩa là được sống. Cuối tháng bảy, vua hạ lệnh cho Lê Sát tự tử tại nhà bằng thuốc độc. Vợ con, điền sản đều bị tịch thu. Từ hàng thứ hai trên biển công thần, ông kết thúc đời mình trong chính ngôi nhà của mình. Hai tháng, ba chiếu chỉ. Tháng sáu bãi chức, tháng bảy phế phi, rồi kết tội, rồi tự tử. Nhanh đến mức người đời sau vẫn còn nhắc. Một quyền thần ngã ngựa, không phải vì oan khuất. Mà vì chính những việc ông đã làm. Sau khi Sát chết, Lê Ngân lên thay chấp chính, giữ những chức cao nhất trong triều. Nhưng cái ghế phụ chính ấy, dường như nuốt người ngồi lên nó. Chỉ vài tháng sau, cuối năm một nghìn bốn trăm ba mươi bảy, Lê Ngân cũng bị ép tự tử. Sử chép, có người tố Ngân thờ Phật Quan Âm trong nhà, cầu cho con gái Huệ phi được vua yêu hơn. Vua sai lục nhà, bắt được tượng Phật cùng vàng bạc vải lụa. Hôm sau Ngân vào chầu, cởi mũ tạ tội, vua không nghe, bắt tự tử, tịch thu gia sản. Hai nguồn sử lệch nhau về tháng Ngân chết, tháng mười một hay tháng mười hai. Ta chỉ nói cuối năm một nghìn bốn trăm ba mươi bảy, như research đã đối chiếu. Điều chắc chắn là, ghế phụ chính đã nuốt hai người trong cùng một năm. Bốn mươi bảy năm sau, năm một nghìn bốn trăm tám mươi tư, Lê Thánh Tông truy phong Lê Sát làm Thái bảo Cảnh quốc công. Công lao thuở Lam Sơn vẫn được ghi nhận. Nhưng truy phong không xóa được những việc ông đã làm khi chuyên quyền. Câu chuyện của Lê Sát khép lại, nhưng câu chuyện của vua trẻ thì chưa. Năm năm sau, năm một nghìn bốn trăm bốn mươi hai, chính vua Thái Tông băng hà ở Lệ Chi Viên. Cái chết của vua mở ra vụ án lớn nhất của cả serial. Tập sau, ta sẽ kể về đêm ấy ở vườn vải Lệ Chi Viên. Vua thức suốt đêm với Nguyễn Thị Lộ, rồi băng hà khi mới hai mươi tuổi theo cách tính xưa. Nguyễn Trãi và Thị Lộ bị tru di tam tộc. Hơn hai mươi năm sau, Lê Thánh Tông minh oan. Một quyền thần ngã ngựa, một vua trẻ giành lại quyền. Nhưng quyền lực giành lại được, có giữ được lâu không. Câu hỏi ấy, tập sau sẽ trả lời, bằng cái chết của chính vị vua trẻ này. Đêm nay, ta kể xong chuyện Lê Sát. Tên ông vẫn còn đó, hàng thứ hai trên tấm biển công thần. Còn bài học của ông, sử đã ghi lại. Quyền lực không có người cầm cương, sớm muộn cũng quay lại cắn chính chủ của nó.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Hẹn gặp lại ở tập sau, với Lệ Chi Viên. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Hẹn gặp lại ở tập sau, với Lệ Chi Viên. Chúc bạn ngủ ngon."
+  }
+}

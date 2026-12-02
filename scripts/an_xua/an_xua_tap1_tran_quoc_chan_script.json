@@ -1,0 +1,545 @@
+{
+  "title": "Án xưa Việt Nam — Tập 1: Trần Quốc Chẩn (1328)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Tập 1 — Trần Quốc Chẩn (1328) (~10 phút)",
+  "ep_id": "an_xua_tap1_tran_quoc_chan",
+  "ref": "Task #1807 (Research brief CĐ0, trả #1802 của techlead, theo chốt #1800); hồ sơ nguồn an-xua-viet-nam_serial-research.md §3.1 + §5 (task #1772); schema theo kịch bản v3 Lệ Chi Viên le_chi_vien_10m_2_script_v3_fixed.json",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial Án xưa Việt Nam (6 tập x ~10 phút, 1328-1835, cao trào Lệ Chi Viên ở tập 4); tập 1 mở serial bằng một vụ oan đầu triều Trần",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; mở bằng hook gây sững sờ rồi kể theo trình tự thời gian; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
+    "structure": "Mở (hook: vua bỏ đói cha vợ trong chùa) / Thân (các trạm đời theo trình tự thời gian: trụ cột triều Trần -> ngôi thái tử bỏ trống -> một trăm lạng vàng -> giam chùa Tư Phúc -> hậu quả và sử gia phê phán) / Kết (hình ảnh áo nhúng nước + cầu nối sang tập 2 Trần Nguyên Hãn)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập Lệ Chi Viên: mở bằng hook, thân kể theo trình tự thời gian, kết bằng hình ảnh lặng + chúc ngủ ngon; cầu nối sang tập 2 theo brief #1807"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 1911,
+  "word_count": 1911,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; không nêu tên gia thần bị mua chuộc (nguồn mâu thuẫn Trần Nhạc/Trần Phẫu); số người liên đới viết hơn một trăm người; lời vu cáo kể theo sử chép, kèm ghi chú sử do triều sau viết về triều trước nên sử gia đời sau vẫn nghi ngờ; giả thuyết ghi rõ là giả thuyết; cầu nối tập 2 theo brief #1807.",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo sử liệu (Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục) và hồ sơ research §3.1 + §5, viết lại bằng lời văn mới cho nhịp kể chậm, mở đầu serial Án xưa Việt Nam. Cả hai bộ sử đều do triều sau viết về triều trước nên có thiên kiến chính trị với các vụ mưu phản; kịch bản nêu sử chép như vậy và ghi rõ sử gia đời sau nghi ngờ. Tên gia thần bị mua chuộc không nêu vì nguồn mâu thuẫn. Số người liên đới ghi hơn một trăm người; có nguồn nói con số cao hơn.",
+  "sources": [
+    "Đại Việt sử ký toàn thư (ĐVSKTT)",
+    "Khâm định Việt sử thông giám cương mục (KĐVSTGCM)",
+    "Hồ sơ research: an-xua-viet-nam_serial-research.md §3.1 + §5 (task #1772)",
+    "Brief CĐ0 #1807 của research (trả #1802 của techlead, theo chốt #1800)"
+  ],
+  "fact_check_sources": [
+    "Đại Việt sử ký toàn thư (ĐVSKTT)",
+    "Khâm định Việt sử thông giám cương mục (KĐVSTGCM)",
+    "Hồ sơ research: an-xua-viet-nam_serial-research.md §3.1 + §5 (task #1772)",
+    "Brief CĐ0 #1807 của research (trả #1802 của techlead, theo chốt #1800)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Trần Quốc Chẩn",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Quốc Chẩn', tước Huệ Vũ đại vương"
+    },
+    {
+      "name": "Huệ Vũ đại vương",
+      "type": "tước hiệu",
+      "note": "đọc 'Huệ Vũ đại vương'"
+    },
+    {
+      "name": "Trần Nhân Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nhân Tông', vua cha của Quốc Chẩn"
+    },
+    {
+      "name": "Trần Minh Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Minh Tông'"
+    },
+    {
+      "name": "Văn Hiến hầu",
+      "type": "nhân vật",
+      "note": "đọc 'Văn Hiến hầu', con Trần Nhật Duật"
+    },
+    {
+      "name": "Trần Nhật Duật",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nhật Duật'"
+    },
+    {
+      "name": "Trần Khắc Chung",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Khắc Chung'"
+    },
+    {
+      "name": "Hoàng tử Vượng",
+      "type": "nhân vật",
+      "note": "đọc 'hoàng tử Vượng'"
+    },
+    {
+      "name": "Anh Tư Nguyên phi",
+      "type": "nhân vật",
+      "note": "đọc 'Anh Tư Nguyên phi', họ Lê"
+    },
+    {
+      "name": "Chùa Tư Phúc",
+      "type": "địa danh",
+      "note": "đọc 'chùa Tư Phúc'"
+    },
+    {
+      "name": "Trần Nguyên Hãn",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nguyên Hãn', tập 2"
+    },
+    {
+      "name": "Sông Lô",
+      "type": "địa danh",
+      "note": "đọc 'sông Lô'"
+    },
+    {
+      "name": "Thăng Long",
+      "type": "địa danh",
+      "note": "đọc 'Thăng Long', kinh thành"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Việt sử ký toàn thư'"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "type": "sử liệu",
+      "note": "đọc 'Khâm định Việt sử thông giám cương mục'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "research",
+  "brief_task_id": 1807,
+  "previous_episode": "không có — tập mở đầu của serial Án xưa Việt Nam",
+  "compliance_notes": [
+    "Không nêu tên gia thần bị mua chuộc (nguồn mâu thuẫn Trần Nhạc/Trần Phẫu, research chưa chốt); chỉ viết gia thần của Quốc Chẩn; phần hậu quả kể không tên, gia thần phản chủ phải tội lăng trì",
+    "Số người liên đới viết hơn một trăm người; có nguồn nói con số cao hơn nhưng không chốt số cao hơn",
+    "Không bịa thêm chi tiết ngoài hồ sơ §3.1; chi tiết chưa có kết luận gắn nhãn nghi vấn/sử chép như vậy",
+    "Lời vu cáo mưu phản kể theo sử chép, kèm ghi chú cả hai bộ sử do triều sau viết về triều trước nên sử gia đời sau nghi ngờ",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; mọi năm và số viết thành chữ",
+    "Đủ 5 beat chính + hook + cầu nối sang tập 2 Trần Nguyên Hãn (1429, thuyền lật trên sông Lô)",
+    "40 beats x 15 giây = 600 giây, đúng schema v3 (tts_rules dạng list, cta_cue dạng object, có full_script/full_script_tts)"
+  ],
+  "narration_tts": "Một vị vua bỏ đói chính cha vợ của mình đến chết. Trong chùa. Đêm nay, ta kể câu chuyện ấy. Chuyện xảy ra vào tháng ba, năm một nghìn ba trăm hai mươi tám, ở kinh thành Thăng Long, triều Trần. Nghe như chuyện dã sử. Nhưng sử chép như vậy. Người chết tên là Trần Quốc Chẩn. Ông mang tước Huệ Vũ đại vương, là con trai của vua Trần Nhân Tông. Ông vừa là chú ruột, vừa là cha vợ của vua Trần Minh Tông. Trong triều, ai cũng coi ông là trụ cột, là chỗ dựa của nhà Trần. Quốc Chẩn không phải người ngoài. Ông là máu mủ của nhà vua, là bậc cha chú trong hoàng tộc. Suốt nhiều năm, ông đứng giữa triều đình như một cây cột lớn. Người ta tìm đến ông mỗi khi triều đình có việc khó. Con gái của Quốc Chẩn là hoàng hậu của vua Minh Tông. Nhờ vậy, ông vừa là bề tôi, vừa là nhạc phụ của vua. Một người vừa nắm quyền lớn, vừa là cha vợ của vua, thì địa vị trong triều không ai sánh được. Nhưng chính địa vị ấy lại là cái bẫy. Trong triều, người ta không chỉ nhìn ông bằng lòng kính trọng. Người ta còn nhìn ông bằng lòng e dè. Một vị đại vương quá lớn, đứng quá gần ngai vàng, thì sớm muộn cũng có người thấy chướng mắt. Và cái bẫy ấy khép lại vào mùa xuân năm một nghìn ba trăm hai mươi tám. Không phải bằng gươm giáo. Không phải bằng một trận đánh. Mà bằng một lời vu cáo, và một trăm lạng vàng. Một lời vu cáo mua bằng vàng, đủ để giết một vị đại vương. Trước khi kể đến một trăm lạng vàng ấy, ta phải kể về một ngôi báu bỏ trống. Vì chính ngôi báu ấy đã sinh ra lời vu cáo. Mọi chuyện bắt đầu từ việc vua Minh Tông chưa lập được thái tử. Vua Minh Tông lên ngôi đã mười lăm năm. Mười lăm năm ngồi trên ngai vàng, mà trong cung vẫn chưa có thái tử. Ngôi thái tử bỏ trống, thì lòng người trong triều cũng không yên. Ai cũng chờ xem vua sẽ chọn ai. Hoàng hậu là con gái của Quốc Chẩn. Bà chưa sinh được con trai. Trong cung, việc chưa có hoàng tử nối dõi không phải chuyện riêng của một gia đình. Đó là chuyện của cả triều đình, của cả vận nước. Quốc Chẩn chủ trương đợi. Đợi hoàng hậu sinh được con trai, rồi mới lập thái tử. Với ông, đó là lẽ phải. Hoàng hậu là chính thất, con trai của bà mới là người xứng đáng ngồi vào ngôi thái tử. Nhưng trong triều có một phe khác. Đứng đầu phe ấy là Văn Hiến hầu, con trai của Trần Nhật Duật. Phe này không muốn đợi. Họ muốn lập ngay hoàng tử Vượng, con của Anh Tư Nguyên phi họ Lê. Một bên muốn đợi hoàng hậu sinh con trai. Một bên muốn lập hoàng tử Vượng ngay. Hai bên giằng nhau, không bên nào chịu nhường. Ngôi thái tử chưa lập, mà triều đình đã chia làm hai phe, nhìn nhau bằng ánh mắt nghi kỵ. Quốc Chẩn đứng về phía đợi chờ. Với địa vị của ông, lời ông nói có sức nặng. Phe Văn Hiến hầu hiểu rằng, chừng nào Quốc Chẩn còn đó, thì hoàng tử Vượng còn chưa thể lên làm thái tử. Ông trở thành tảng đá chắn đường của họ. Người ta vẫn nói, tranh ngôi báu không có chuyện nhỏ. Một lời nói trong triều có thể thành một cái cớ. Một cái cớ có thể thành một bản án. Và lần này, cái cớ được mua bằng vàng. Và người ta chỉ cần một cái cớ. Tháng ba năm một nghìn ba trăm hai mươi tám, Văn Hiến hầu ra tay. Ông ta không cần gươm giáo. Ông ta chỉ cần một người hầu cận của Quốc Chẩn, và đặt vào tay người ấy một trăm lạng vàng. Một trăm lạng vàng để mua một lời nói dối. Người gia thần ấy nhận vàng, rồi quay lại vu cáo chủ của mình. Lời vu cáo chỉ có hai chữ, mà đủ để giết một con người: mưu phản. Sử chép rằng Quốc Chẩn mưu phản. Nhưng sử là do người đời sau chép lại. Cả hai bộ sử đều do triều sau viết về triều trước. Với những vụ mưu phản, sử gia đời sau vẫn nghi ngờ, vì lời buộc tội có lợi cho kẻ muốn giành ngôi thái tử. Vua Minh Tông tin lời vu cáo. Một lời vu cáo mua bằng vàng, mà vua lại tin. Có lẽ vì vua đang sốt ruột chuyện thái tử. Có lẽ vì người vu cáo là kẻ hầu cận bên cạnh Quốc Chẩn, nên lời nói nghe như lời của người trong nhà. Vua ra lệnh bắt Quốc Chẩn. Không xét hỏi công khai. Không đối chất. Một vị đại vương, trụ cột của triều Trần, bị bắt như một tội nhân, rồi bị giam trong chùa Tư Phúc. Chùa vốn là nơi thanh tịnh. Nay chùa trở thành nhà giam của một vị đại vương. Trước khi ra lệnh cuối cùng, vua hỏi ý Trần Khắc Chung. Nhưng Trần Khắc Chung lại cùng phe với Văn Hiến hầu. Hỏi một người cùng phe, thì câu trả lời đã biết trước. Vua hỏi, rồi vua nghe theo. Không còn ai bên vực Quốc Chẩn nữa. Lệnh của vua chỉ có hai chữ: tuyệt thực. Không cho ăn. Không cho uống. Một vị đại vương bị bỏ đói trong chùa, cho đến chết. Đó là bản án mà vua dành cho chính cha vợ của mình. Không gươm, không thuốc độc, chỉ có đói và khát. Quốc Chẩn bị giam trong chùa Tư Phúc, một mình. Không người hầu. Không người thăm. Chỉ có sự lặng lẽ, và những ngày dài không cơm, không nước. Ông chờ đợi, mà không biết mình đang chờ điều gì. Đói khát đến từng ngày, từng giờ. Tin dữ lan ra ngoài. Người trong triều nghe mà không dám nói. Ai cũng hiểu, một khi vua đã ra lệnh tuyệt thực, thì không ai dám mang cơm vào chùa. Mang cơm vào, tức là chống lại vua. Cả triều đình im lặng, nhìn một vị đại vương chết đói. Chỉ có một người dám vào. Đó là hoàng hậu, con gái của Quốc Chẩn. Bà là vợ của vua, cũng là con gái của người đang chết đói trong chùa. Bà không thể ngồi yên nhìn cha mình chết. Trong chùa, hoàng hậu không có gì để cho cha ăn. Không cơm, không nước. Bà lấy áo của mình nhúng vào nước, rồi vắt từng giọt cho cha uống. Từng giọt nước vắt từ áo, là tất cả những gì bà có thể cho cha lúc ấy. Quốc Chẩn chết trong chùa Tư Phúc, thọ bốn mươi bảy tuổi. Một vị đại vương, con trai của vua Nhân Tông, chú ruột và cha vợ của vua Minh Tông, chết đói trong chùa. Một cái chết lặng lẽ, không xứng với một đời trụ cột của triều Trần. Chưa hết. Sau cái chết của Quốc Chẩn, hơn một trăm người bị bắt liên đới. Có nguồn chép con số còn cao hơn, nhưng sử liệu chắc chắn nhất dừng ở hơn một trăm người. Một lời vu cáo, một trăm lạng vàng, mà hơn một trăm người phải trả giá. Hoàng hậu mất cha. Bà ở lại trong cung, mang nỗi đau của một người con. Về sau, bà chỉ sinh được công chúa. Ngôi thái tử mà bao người tranh giành, cuối cùng vẫn chưa có người ngồi vào. Quốc Chẩn đã chết, mà ngôi thái tử vẫn bỏ trống. Vua Minh Tông có được điều mình muốn không. Quốc Chẩn đã chết. Phe Văn Hiến hầu đã thắng một bước. Nhưng ngôi thái tử vẫn là câu hỏi chưa có lời đáp. Và cái giá của bước thắng ấy, vua sẽ phải trả bằng nhiều năm sau. Vài năm sau, sự thật mới lộ ra. Không phải từ triều đình. Không phải từ một vị quan thanh liêm. Mà từ một người đàn bà trong nhà của kẻ đã nhận vàng. Vợ của gia thần phản chủ đã lên tiếng tố cáo chuyện đút vàng. Lời tố cáo ấy lật lại cả vụ án. Một trăm lạng vàng không còn là tin đồn. Người gia thần phản chủ phải tội lăng trì. Cái chết của Quốc Chẩn, từ đó, được người đời sau gọi bằng đúng tên của nó: một vụ oan. Vua Minh Tông bị sử gia phê phán nặng nề sau vụ này. Sử chép rằng vua nghe lời vu cáo, bỏ đói cha vợ đến chết. Một vị vua để lòng nghi kỵ lấn át tình thân, thì sử sách không tha. Lời phê phán ấy theo vua đến tận đời sau. Nhưng ta phải nhớ một điều. Sử viết về vụ này là sử của triều sau. Triều sau viết về triều trước, thì chuyện mưu phản dễ bị tô đậm, dễ bị dùng làm bài học răn đe. Ta kể chuyện này như sử đã chép, mà vẫn giữ trong lòng một khoảng nghi ngờ. Câu hỏi còn lại là: nếu không có một trăm lạng vàng ấy, liệu Quốc Chẩn có chết không. Sử không trả lời câu hỏi ấy. Sử chỉ chép lại những gì đã xảy ra. Còn câu trả lời, mỗi người nghe tự giữ lấy trong lòng. Quốc Chẩn chết vì ngôi thái tử. Một ngôi báu bỏ trống mười lăm năm, mà không ai đủ kiên nhẫn để đợi. Vàng đã mua được một lời vu cáo. Lời vu cáo đã mua được một cái chết. Và cái chết ấy đã mua được gì cho kẻ ra tay. Đêm nay, ta đã kể xong chuyện của Trần Quốc Chẩn. Một vị đại vương chết đói trong chùa, vì một lời vu cáo mua bằng vàng. Chuyện ấy xảy ra cách đây gần bảy trăm năm, mà nghe vẫn như chuyện của ngày hôm qua. Trước khi ngủ, ta hãy nhớ lấy hình ảnh cuối cùng. Một người con gái nhúng áo vào nước, vắt từng giọt cho cha uống. Trong cả câu chuyện đầy vàng và quyền lực, đó là hình ảnh duy nhất còn lại tình người. Chuyện của Quốc Chẩn khép lại. Nhưng chuyện của nhà Trần thì chưa. Ngôi thái tử vẫn là vết thương chưa lành của triều đình. Một triều đại mạnh đến đâu, cũng có thể ngã vì một ngôi báu bỏ trống. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Chuyện ấy, ta sẽ kể vào tập sau. Còn đêm nay, ta dừng lại ở đây, bên câu chuyện của Trần Quốc Chẩn. Trần Quốc Chẩn chết vì ngôi thái tử. Một trăm năm sau, một người anh em của ông sẽ chết vì cùng một lý do: vua sợ công thần. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Một vị vua bỏ đói chính cha vợ của mình đến chết. Trong chùa. Đêm nay, ta kể câu chuyện ấy. Chuyện xảy ra vào tháng ba, năm một nghìn ba trăm hai mươi tám, ở kinh thành Thăng Long, triều Trần. Nghe như chuyện dã sử. Nhưng sử chép như vậy.",
+      "narration_tts": "Một vị vua bỏ đói chính cha vợ của mình đến chết. Trong chùa. Đêm nay, ta kể câu chuyện ấy. Chuyện xảy ra vào tháng ba, năm một nghìn ba trăm hai mươi tám, ở kinh thành Thăng Long, triều Trần. Nghe như chuyện dã sử. Nhưng sử chép như vậy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet ancient Vietnamese pagoda at dusk, mist over tiled roofs, a lone lantern, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 2,
+      "section": "Trụ cột triều Trần",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Người chết tên là Trần Quốc Chẩn. Ông mang tước Huệ Vũ đại vương, là con trai của vua Trần Nhân Tông. Ông vừa là chú ruột, vừa là cha vợ của vua Trần Minh Tông. Trong triều, ai cũng coi ông là trụ cột, là chỗ dựa của nhà Trần.",
+      "narration_tts": "Người chết tên là Trần Quốc Chẩn. Ông mang tước Huệ Vũ đại vương, là con trai của vua Trần Nhân Tông. Ông vừa là chú ruột, vừa là cha vợ của vua Trần Minh Tông. Trong triều, ai cũng coi ông là trụ cột, là chỗ dựa của nhà Trần.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a grand old Tran dynasty palace hall, wide view, empty throne in the distance, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 3,
+      "section": "Trụ cột triều Trần",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Quốc Chẩn không phải người ngoài. Ông là máu mủ của nhà vua, là bậc cha chú trong hoàng tộc. Suốt nhiều năm, ông đứng giữa triều đình như một cây cột lớn. Người ta tìm đến ông mỗi khi triều đình có việc khó.",
+      "narration_tts": "Quốc Chẩn không phải người ngoài. Ông là máu mủ của nhà vua, là bậc cha chú trong hoàng tộc. Suốt nhiều năm, ông đứng giữa triều đình như một cây cột lớn. Người ta tìm đến ông mỗi khi triều đình có việc khó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an elderly nobleman standing small in a vast palace courtyard, morning light, no faces, no text",
+      "word_count": 45
+    },
+    {
+      "beat": 4,
+      "section": "Trụ cột triều Trần",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Con gái của Quốc Chẩn là hoàng hậu của vua Minh Tông. Nhờ vậy, ông vừa là bề tôi, vừa là nhạc phụ của vua. Một người vừa nắm quyền lớn, vừa là cha vợ của vua, thì địa vị trong triều không ai sánh được.",
+      "narration_tts": "Con gái của Quốc Chẩn là hoàng hậu của vua Minh Tông. Nhờ vậy, ông vừa là bề tôi, vừa là nhạc phụ của vua. Một người vừa nắm quyền lớn, vừa là cha vợ của vua, thì địa vị trong triều không ai sánh được.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a royal couple in a palace garden seen from far away, warm dusk tones, no faces, no text",
+      "word_count": 46
+    },
+    {
+      "beat": 5,
+      "section": "Trụ cột triều Trần",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Nhưng chính địa vị ấy lại là cái bẫy. Trong triều, người ta không chỉ nhìn ông bằng lòng kính trọng. Người ta còn nhìn ông bằng lòng e dè. Một vị đại vương quá lớn, đứng quá gần ngai vàng, thì sớm muộn cũng có người thấy chướng mắt.",
+      "narration_tts": "Nhưng chính địa vị ấy lại là cái bẫy. Trong triều, người ta không chỉ nhìn ông bằng lòng kính trọng. Người ta còn nhìn ông bằng lòng e dè. Một vị đại vương quá lớn, đứng quá gần ngai vàng, thì sớm muộn cũng có người thấy chướng mắt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a tall pillar casting a long shadow across a palace floor at sunset, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 6,
+      "section": "Trụ cột triều Trần",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Và cái bẫy ấy khép lại vào mùa xuân năm một nghìn ba trăm hai mươi tám. Không phải bằng gươm giáo. Không phải bằng một trận đánh. Mà bằng một lời vu cáo, và một trăm lạng vàng. Một lời vu cáo mua bằng vàng, đủ để giết một vị đại vương.",
+      "narration_tts": "Và cái bẫy ấy khép lại vào mùa xuân năm một nghìn ba trăm hai mươi tám. Không phải bằng gươm giáo. Không phải bằng một trận đánh. Mà bằng một lời vu cáo, và một trăm lạng vàng. Một lời vu cáo mua bằng vàng, đủ để giết một vị đại vương.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: spring blossoms falling over a quiet palace courtyard, a small gold ingot on stone, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 7,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Trước khi kể đến một trăm lạng vàng ấy, ta phải kể về một ngôi báu bỏ trống. Vì chính ngôi báu ấy đã sinh ra lời vu cáo. Mọi chuyện bắt đầu từ việc vua Minh Tông chưa lập được thái tử.",
+      "narration_tts": "Trước khi kể đến một trăm lạng vàng ấy, ta phải kể về một ngôi báu bỏ trống. Vì chính ngôi báu ấy đã sinh ra lời vu cáo. Mọi chuyện bắt đầu từ việc vua Minh Tông chưa lập được thái tử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty throne in a vast silent hall, morning light through wooden doors, no faces, no text",
+      "word_count": 43
+    },
+    {
+      "beat": 8,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Vua Minh Tông lên ngôi đã mười lăm năm. Mười lăm năm ngồi trên ngai vàng, mà trong cung vẫn chưa có thái tử. Ngôi thái tử bỏ trống, thì lòng người trong triều cũng không yên. Ai cũng chờ xem vua sẽ chọn ai.",
+      "narration_tts": "Vua Minh Tông lên ngôi đã mười lăm năm. Mười lăm năm ngồi trên ngai vàng, mà trong cung vẫn chưa có thái tử. Ngôi thái tử bỏ trống, thì lòng người trong triều cũng không yên. Ai cũng chờ xem vua sẽ chọn ai.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a king seated far away on a throne, courtiers waiting in a long hall, no faces, no text",
+      "word_count": 45
+    },
+    {
+      "beat": 9,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Hoàng hậu là con gái của Quốc Chẩn. Bà chưa sinh được con trai. Trong cung, việc chưa có hoàng tử nối dõi không phải chuyện riêng của một gia đình. Đó là chuyện của cả triều đình, của cả vận nước.",
+      "narration_tts": "Hoàng hậu là con gái của Quốc Chẩn. Bà chưa sinh được con trai. Trong cung, việc chưa có hoàng tử nối dõi không phải chuyện riêng của một gia đình. Đó là chuyện của cả triều đình, của cả vận nước.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a queen alone in a palace chamber at night, a single candle, no faces, no text",
+      "word_count": 42
+    },
+    {
+      "beat": 10,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Quốc Chẩn chủ trương đợi. Đợi hoàng hậu sinh được con trai, rồi mới lập thái tử. Với ông, đó là lẽ phải. Hoàng hậu là chính thất, con trai của bà mới là người xứng đáng ngồi vào ngôi thái tử.",
+      "narration_tts": "Quốc Chẩn chủ trương đợi. Đợi hoàng hậu sinh được con trai, rồi mới lập thái tử. Với ông, đó là lẽ phải. Hoàng hậu là chính thất, con trai của bà mới là người xứng đáng ngồi vào ngôi thái tử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old nobleman waiting patiently by a palace window, rain outside, no faces, no text",
+      "word_count": 42
+    },
+    {
+      "beat": 11,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Nhưng trong triều có một phe khác. Đứng đầu phe ấy là Văn Hiến hầu, con trai của Trần Nhật Duật. Phe này không muốn đợi. Họ muốn lập ngay hoàng tử Vượng, con của Anh Tư Nguyên phi họ Lê.",
+      "narration_tts": "Nhưng trong triều có một phe khác. Đứng đầu phe ấy là Văn Hiến hầu, con trai của Trần Nhật Duật. Phe này không muốn đợi. Họ muốn lập ngay hoàng tử Vượng, con của Anh Tư Nguyên phi họ Lê.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two groups of courtiers facing each other across a palace hall, no faces, no text",
+      "word_count": 41
+    },
+    {
+      "beat": 12,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Một bên muốn đợi hoàng hậu sinh con trai. Một bên muốn lập hoàng tử Vượng ngay. Hai bên giằng nhau, không bên nào chịu nhường. Ngôi thái tử chưa lập, mà triều đình đã chia làm hai phe, nhìn nhau bằng ánh mắt nghi kỵ.",
+      "narration_tts": "Một bên muốn đợi hoàng hậu sinh con trai. Một bên muốn lập hoàng tử Vượng ngay. Hai bên giằng nhau, không bên nào chịu nhường. Ngôi thái tử chưa lập, mà triều đình đã chia làm hai phe, nhìn nhau bằng ánh mắt nghi kỵ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a divided court, two sides in shadow and light, tense stillness, no faces, no text",
+      "word_count": 46
+    },
+    {
+      "beat": 13,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Quốc Chẩn đứng về phía đợi chờ. Với địa vị của ông, lời ông nói có sức nặng. Phe Văn Hiến hầu hiểu rằng, chừng nào Quốc Chẩn còn đó, thì hoàng tử Vượng còn chưa thể lên làm thái tử. Ông trở thành tảng đá chắn đường của họ.",
+      "narration_tts": "Quốc Chẩn đứng về phía đợi chờ. Với địa vị của ông, lời ông nói có sức nặng. Phe Văn Hiến hầu hiểu rằng, chừng nào Quốc Chẩn còn đó, thì hoàng tử Vượng còn chưa thể lên làm thái tử. Ông trở thành tảng đá chắn đường của họ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a great stone standing in the middle of a path through an old garden, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 14,
+      "section": "Ngôi thái tử bỏ trống",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Người ta vẫn nói, tranh ngôi báu không có chuyện nhỏ. Một lời nói trong triều có thể thành một cái cớ. Một cái cớ có thể thành một bản án. Và lần này, cái cớ được mua bằng vàng. Và người ta chỉ cần một cái cớ.",
+      "narration_tts": "Người ta vẫn nói, tranh ngôi báu không có chuyện nhỏ. Một lời nói trong triều có thể thành một cái cớ. Một cái cớ có thể thành một bản án. Và lần này, cái cớ được mua bằng vàng. Và người ta chỉ cần một cái cớ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a whispered conversation between two courtiers in a dark palace corridor, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 15,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Tháng ba năm một nghìn ba trăm hai mươi tám, Văn Hiến hầu ra tay. Ông ta không cần gươm giáo. Ông ta chỉ cần một người hầu cận của Quốc Chẩn, và đặt vào tay người ấy một trăm lạng vàng.",
+      "narration_tts": "Tháng ba năm một nghìn ba trăm hai mươi tám, Văn Hiến hầu ra tay. Ông ta không cần gươm giáo. Ông ta chỉ cần một người hầu cận của Quốc Chẩn, và đặt vào tay người ấy một trăm lạng vàng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a hand offering gold in a shadowed corner of a palace, no faces, no text",
+      "word_count": 42
+    },
+    {
+      "beat": 16,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Một trăm lạng vàng để mua một lời nói dối. Người gia thần ấy nhận vàng, rồi quay lại vu cáo chủ của mình. Lời vu cáo chỉ có hai chữ, mà đủ để giết một con người: mưu phản.",
+      "narration_tts": "Một trăm lạng vàng để mua một lời nói dối. Người gia thần ấy nhận vàng, rồi quay lại vu cáo chủ của mình. Lời vu cáo chỉ có hai chữ, mà đủ để giết một con người: mưu phản.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: gold ingots glinting on a dark wooden table, a figure turning away, no faces, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 17,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Sử chép rằng Quốc Chẩn mưu phản. Nhưng sử là do người đời sau chép lại. Cả hai bộ sử đều do triều sau viết về triều trước. Với những vụ mưu phản, sử gia đời sau vẫn nghi ngờ, vì lời buộc tội có lợi cho kẻ muốn giành ngôi thái tử.",
+      "narration_tts": "Sử chép rằng Quốc Chẩn mưu phản. Nhưng sử là do người đời sau chép lại. Cả hai bộ sử đều do triều sau viết về triều trước. Với những vụ mưu phản, sử gia đời sau vẫn nghi ngờ, vì lời buộc tội có lợi cho kẻ muốn giành ngôi thái tử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: old chronicle books and brushes on a scholar desk, candlelight, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 18,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Vua Minh Tông tin lời vu cáo. Một lời vu cáo mua bằng vàng, mà vua lại tin. Có lẽ vì vua đang sốt ruột chuyện thái tử. Có lẽ vì người vu cáo là kẻ hầu cận bên cạnh Quốc Chẩn, nên lời nói nghe như lời của người trong nhà.",
+      "narration_tts": "Vua Minh Tông tin lời vu cáo. Một lời vu cáo mua bằng vàng, mà vua lại tin. Có lẽ vì vua đang sốt ruột chuyện thái tử. Có lẽ vì người vu cáo là kẻ hầu cận bên cạnh Quốc Chẩn, nên lời nói nghe như lời của người trong nhà.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a king listening in a throne hall, a small figure kneeling far below, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 19,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Vua ra lệnh bắt Quốc Chẩn. Không xét hỏi công khai. Không đối chất. Một vị đại vương, trụ cột của triều Trần, bị bắt như một tội nhân, rồi bị giam trong chùa Tư Phúc. Chùa vốn là nơi thanh tịnh. Nay chùa trở thành nhà giam của một vị đại vương.",
+      "narration_tts": "Vua ra lệnh bắt Quốc Chẩn. Không xét hỏi công khai. Không đối chất. Một vị đại vương, trụ cột của triều Trần, bị bắt như một tội nhân, rồi bị giam trong chùa Tư Phúc. Chùa vốn là nơi thanh tịnh. Nay chùa trở thành nhà giam của một vị đại vương.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: soldiers leading an old nobleman away from a palace toward a pagoda, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 20,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Trước khi ra lệnh cuối cùng, vua hỏi ý Trần Khắc Chung. Nhưng Trần Khắc Chung lại cùng phe với Văn Hiến hầu. Hỏi một người cùng phe, thì câu trả lời đã biết trước. Vua hỏi, rồi vua nghe theo. Không còn ai bên vực Quốc Chẩn nữa.",
+      "narration_tts": "Trước khi ra lệnh cuối cùng, vua hỏi ý Trần Khắc Chung. Nhưng Trần Khắc Chung lại cùng phe với Văn Hiến hầu. Hỏi một người cùng phe, thì câu trả lời đã biết trước. Vua hỏi, rồi vua nghe theo. Không còn ai bên vực Quốc Chẩn nữa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two courtiers whispering beside a throne, the king listening, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 21,
+      "section": "Một trăm lạng vàng",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Lệnh của vua chỉ có hai chữ: tuyệt thực. Không cho ăn. Không cho uống. Một vị đại vương bị bỏ đói trong chùa, cho đến chết. Đó là bản án mà vua dành cho chính cha vợ của mình. Không gươm, không thuốc độc, chỉ có đói và khát.",
+      "narration_tts": "Lệnh của vua chỉ có hai chữ: tuyệt thực. Không cho ăn. Không cho uống. Một vị đại vương bị bỏ đói trong chùa, cho đến chết. Đó là bản án mà vua dành cho chính cha vợ của mình. Không gươm, không thuốc độc, chỉ có đói và khát.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a sealed pagoda gate at night, no light within, cold moonlight, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 22,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Quốc Chẩn bị giam trong chùa Tư Phúc, một mình. Không người hầu. Không người thăm. Chỉ có sự lặng lẽ, và những ngày dài không cơm, không nước. Ông chờ đợi, mà không biết mình đang chờ điều gì. Đói khát đến từng ngày, từng giờ.",
+      "narration_tts": "Quốc Chẩn bị giam trong chùa Tư Phúc, một mình. Không người hầu. Không người thăm. Chỉ có sự lặng lẽ, và những ngày dài không cơm, không nước. Ông chờ đợi, mà không biết mình đang chờ điều gì. Đói khát đến từng ngày, từng giờ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old man alone in a bare pagoda cell, faint light through a small window, no faces, no text",
+      "word_count": 47
+    },
+    {
+      "beat": 23,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Tin dữ lan ra ngoài. Người trong triều nghe mà không dám nói. Ai cũng hiểu, một khi vua đã ra lệnh tuyệt thực, thì không ai dám mang cơm vào chùa. Mang cơm vào, tức là chống lại vua. Cả triều đình im lặng, nhìn một vị đại vương chết đói.",
+      "narration_tts": "Tin dữ lan ra ngoài. Người trong triều nghe mà không dám nói. Ai cũng hiểu, một khi vua đã ra lệnh tuyệt thực, thì không ai dám mang cơm vào chùa. Mang cơm vào, tức là chống lại vua. Cả triều đình im lặng, nhìn một vị đại vương chết đói.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: courtiers standing silent in a palace hall, heads bowed, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 24,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Chỉ có một người dám vào. Đó là hoàng hậu, con gái của Quốc Chẩn. Bà là vợ của vua, cũng là con gái của người đang chết đói trong chùa. Bà không thể ngồi yên nhìn cha mình chết.",
+      "narration_tts": "Chỉ có một người dám vào. Đó là hoàng hậu, con gái của Quốc Chẩn. Bà là vợ của vua, cũng là con gái của người đang chết đói trong chùa. Bà không thể ngồi yên nhìn cha mình chết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a queen walking alone toward a pagoda at dusk, seen from behind, no faces, no text",
+      "word_count": 40
+    },
+    {
+      "beat": 25,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Trong chùa, hoàng hậu không có gì để cho cha ăn. Không cơm, không nước. Bà lấy áo của mình nhúng vào nước, rồi vắt từng giọt cho cha uống. Từng giọt nước vắt từ áo, là tất cả những gì bà có thể cho cha lúc ấy.",
+      "narration_tts": "Trong chùa, hoàng hậu không có gì để cho cha ăn. Không cơm, không nước. Bà lấy áo của mình nhúng vào nước, rồi vắt từng giọt cho cha uống. Từng giọt nước vắt từ áo, là tất cả những gì bà có thể cho cha lúc ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a woman wringing water from a wet robe into a small bowl, dim pagoda light, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 26,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Quốc Chẩn chết trong chùa Tư Phúc, thọ bốn mươi bảy tuổi. Một vị đại vương, con trai của vua Nhân Tông, chú ruột và cha vợ của vua Minh Tông, chết đói trong chùa. Một cái chết lặng lẽ, không xứng với một đời trụ cột của triều Trần.",
+      "narration_tts": "Quốc Chẩn chết trong chùa Tư Phúc, thọ bốn mươi bảy tuổi. Một vị đại vương, con trai của vua Nhân Tông, chú ruột và cha vợ của vua Minh Tông, chết đói trong chùa. Một cái chết lặng lẽ, không xứng với một đời trụ cột của triều Trần.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty pagoda cell, a folded robe left behind, morning light, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 27,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Chưa hết. Sau cái chết của Quốc Chẩn, hơn một trăm người bị bắt liên đới. Có nguồn chép con số còn cao hơn, nhưng sử liệu chắc chắn nhất dừng ở hơn một trăm người. Một lời vu cáo, một trăm lạng vàng, mà hơn một trăm người phải trả giá.",
+      "narration_tts": "Chưa hết. Sau cái chết của Quốc Chẩn, hơn một trăm người bị bắt liên đới. Có nguồn chép con số còn cao hơn, nhưng sử liệu chắc chắn nhất dừng ở hơn một trăm người. Một lời vu cáo, một trăm lạng vàng, mà hơn một trăm người phải trả giá.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a long line of small figures walking away from a palace at dawn, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 28,
+      "section": "Giam chùa Tư Phúc",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Hoàng hậu mất cha. Bà ở lại trong cung, mang nỗi đau của một người con. Về sau, bà chỉ sinh được công chúa. Ngôi thái tử mà bao người tranh giành, cuối cùng vẫn chưa có người ngồi vào. Quốc Chẩn đã chết, mà ngôi thái tử vẫn bỏ trống.",
+      "narration_tts": "Hoàng hậu mất cha. Bà ở lại trong cung, mang nỗi đau của một người con. Về sau, bà chỉ sinh được công chúa. Ngôi thái tử mà bao người tranh giành, cuối cùng vẫn chưa có người ngồi vào. Quốc Chẩn đã chết, mà ngôi thái tử vẫn bỏ trống.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a queen alone in a vast empty palace chamber, rain on the roof, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 29,
+      "section": "Hậu quả",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Vua Minh Tông có được điều mình muốn không. Quốc Chẩn đã chết. Phe Văn Hiến hầu đã thắng một bước. Nhưng ngôi thái tử vẫn là câu hỏi chưa có lời đáp. Và cái giá của bước thắng ấy, vua sẽ phải trả bằng nhiều năm sau.",
+      "narration_tts": "Vua Minh Tông có được điều mình muốn không. Quốc Chẩn đã chết. Phe Văn Hiến hầu đã thắng một bước. Nhưng ngôi thái tử vẫn là câu hỏi chưa có lời đáp. Và cái giá của bước thắng ấy, vua sẽ phải trả bằng nhiều năm sau.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a king alone on a throne in an empty hall, evening light fading, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 30,
+      "section": "Hậu quả",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Vài năm sau, sự thật mới lộ ra. Không phải từ triều đình. Không phải từ một vị quan thanh liêm. Mà từ một người đàn bà trong nhà của kẻ đã nhận vàng. Vợ của gia thần phản chủ đã lên tiếng tố cáo chuyện đút vàng.",
+      "narration_tts": "Vài năm sau, sự thật mới lộ ra. Không phải từ triều đình. Không phải từ một vị quan thanh liêm. Mà từ một người đàn bà trong nhà của kẻ đã nhận vàng. Vợ của gia thần phản chủ đã lên tiếng tố cáo chuyện đút vàng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a woman speaking before officials in a palace hall, others listening, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 31,
+      "section": "Hậu quả",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Lời tố cáo ấy lật lại cả vụ án. Một trăm lạng vàng không còn là tin đồn. Người gia thần phản chủ phải tội lăng trì. Cái chết của Quốc Chẩn, từ đó, được người đời sau gọi bằng đúng tên của nó: một vụ oan.",
+      "narration_tts": "Lời tố cáo ấy lật lại cả vụ án. Một trăm lạng vàng không còn là tin đồn. Người gia thần phản chủ phải tội lăng trì. Cái chết của Quốc Chẩn, từ đó, được người đời sau gọi bằng đúng tên của nó: một vụ oan.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old scroll unrolling on a desk, brush and ink beside it, no faces, no text",
+      "word_count": 47
+    },
+    {
+      "beat": 32,
+      "section": "Hậu quả",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Vua Minh Tông bị sử gia phê phán nặng nề sau vụ này. Sử chép rằng vua nghe lời vu cáo, bỏ đói cha vợ đến chết. Một vị vua để lòng nghi kỵ lấn át tình thân, thì sử sách không tha. Lời phê phán ấy theo vua đến tận đời sau.",
+      "narration_tts": "Vua Minh Tông bị sử gia phê phán nặng nề sau vụ này. Sử chép rằng vua nghe lời vu cáo, bỏ đói cha vợ đến chết. Một vị vua để lòng nghi kỵ lấn át tình thân, thì sử sách không tha. Lời phê phán ấy theo vua đến tận đời sau.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a historian writing by candlelight, shelves of old books behind, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 33,
+      "section": "Hậu quả",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Nhưng ta phải nhớ một điều. Sử viết về vụ này là sử của triều sau. Triều sau viết về triều trước, thì chuyện mưu phản dễ bị tô đậm, dễ bị dùng làm bài học răn đe. Ta kể chuyện này như sử đã chép, mà vẫn giữ trong lòng một khoảng nghi ngờ.",
+      "narration_tts": "Nhưng ta phải nhớ một điều. Sử viết về vụ này là sử của triều sau. Triều sau viết về triều trước, thì chuyện mưu phản dễ bị tô đậm, dễ bị dùng làm bài học răn đe. Ta kể chuyện này như sử đã chép, mà vẫn giữ trong lòng một khoảng nghi ngờ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old scholar reading chronicles, thoughtful, warm lamp light, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 34,
+      "section": "Hậu quả",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Câu hỏi còn lại là: nếu không có một trăm lạng vàng ấy, liệu Quốc Chẩn có chết không. Sử không trả lời câu hỏi ấy. Sử chỉ chép lại những gì đã xảy ra. Còn câu trả lời, mỗi người nghe tự giữ lấy trong lòng.",
+      "narration_tts": "Câu hỏi còn lại là: nếu không có một trăm lạng vàng ấy, liệu Quốc Chẩn có chết không. Sử không trả lời câu hỏi ấy. Sử chỉ chép lại những gì đã xảy ra. Còn câu trả lời, mỗi người nghe tự giữ lấy trong lòng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet river at night, a single lantern floating, wide view, no faces, no text",
+      "word_count": 47
+    },
+    {
+      "beat": 35,
+      "section": "Hậu quả",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Quốc Chẩn chết vì ngôi thái tử. Một ngôi báu bỏ trống mười lăm năm, mà không ai đủ kiên nhẫn để đợi. Vàng đã mua được một lời vu cáo. Lời vu cáo đã mua được một cái chết. Và cái chết ấy đã mua được gì cho kẻ ra tay.",
+      "narration_tts": "Quốc Chẩn chết vì ngôi thái tử. Một ngôi báu bỏ trống mười lăm năm, mà không ai đủ kiên nhẫn để đợi. Vàng đã mua được một lời vu cáo. Lời vu cáo đã mua được một cái chết. Và cái chết ấy đã mua được gì cho kẻ ra tay.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: gold coins scattered on cold stone in an empty hall, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 36,
+      "section": "Kết",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Đêm nay, ta đã kể xong chuyện của Trần Quốc Chẩn. Một vị đại vương chết đói trong chùa, vì một lời vu cáo mua bằng vàng. Chuyện ấy xảy ra cách đây gần bảy trăm năm, mà nghe vẫn như chuyện của ngày hôm qua.",
+      "narration_tts": "Đêm nay, ta đã kể xong chuyện của Trần Quốc Chẩn. Một vị đại vương chết đói trong chùa, vì một lời vu cáo mua bằng vàng. Chuyện ấy xảy ra cách đây gần bảy trăm năm, mà nghe vẫn như chuyện của ngày hôm qua.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a pagoda at night under a calm sky, mist rising from the river, no faces, no text",
+      "word_count": 46
+    },
+    {
+      "beat": 37,
+      "section": "Kết",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Trước khi ngủ, ta hãy nhớ lấy hình ảnh cuối cùng. Một người con gái nhúng áo vào nước, vắt từng giọt cho cha uống. Trong cả câu chuyện đầy vàng và quyền lực, đó là hình ảnh duy nhất còn lại tình người.",
+      "narration_tts": "Trước khi ngủ, ta hãy nhớ lấy hình ảnh cuối cùng. Một người con gái nhúng áo vào nước, vắt từng giọt cho cha uống. Trong cả câu chuyện đầy vàng và quyền lực, đó là hình ảnh duy nhất còn lại tình người.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a wet robe hanging in a pagoda courtyard at dawn, soft light, no faces, no text",
+      "word_count": 44
+    },
+    {
+      "beat": 38,
+      "section": "Kết",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Chuyện của Quốc Chẩn khép lại. Nhưng chuyện của nhà Trần thì chưa. Ngôi thái tử vẫn là vết thương chưa lành của triều đình. Một triều đại mạnh đến đâu, cũng có thể ngã vì một ngôi báu bỏ trống.",
+      "narration_tts": "Chuyện của Quốc Chẩn khép lại. Nhưng chuyện của nhà Trần thì chưa. Ngôi thái tử vẫn là vết thương chưa lành của triều đình. Một triều đại mạnh đến đâu, cũng có thể ngã vì một ngôi báu bỏ trống.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: the Tran dynasty citadel walls at dusk, wide view, birds in the sky, no faces, no text",
+      "word_count": 41
+    },
+    {
+      "beat": 39,
+      "section": "Kết",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Chuyện ấy, ta sẽ kể vào tập sau. Còn đêm nay, ta dừng lại ở đây, bên câu chuyện của Trần Quốc Chẩn.",
+      "narration_tts": "Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Chuyện ấy, ta sẽ kể vào tập sau. Còn đêm nay, ta dừng lại ở đây, bên câu chuyện của Trần Quốc Chẩn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a small boat on a wide misty river at dawn, mountains far away, no faces, no text",
+      "word_count": 44
+    },
+    {
+      "beat": 40,
+      "section": "Kết",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Trần Quốc Chẩn chết vì ngôi thái tử. Một trăm năm sau, một người anh em của ông sẽ chết vì cùng một lý do: vua sợ công thần. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "narration_tts": "Trần Quốc Chẩn chết vì ngôi thái tử. Một trăm năm sau, một người anh em của ông sẽ chết vì cùng một lý do: vua sợ công thần. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm river at night under stars, a boat drifting slowly away, no faces, no text",
+      "word_count": 53
+    }
+  ],
+  "full_script": "Một vị vua bỏ đói chính cha vợ của mình đến chết. Trong chùa. Đêm nay, ta kể câu chuyện ấy. Chuyện xảy ra vào tháng ba, năm một nghìn ba trăm hai mươi tám, ở kinh thành Thăng Long, triều Trần. Nghe như chuyện dã sử. Nhưng sử chép như vậy. Người chết tên là Trần Quốc Chẩn. Ông mang tước Huệ Vũ đại vương, là con trai của vua Trần Nhân Tông. Ông vừa là chú ruột, vừa là cha vợ của vua Trần Minh Tông. Trong triều, ai cũng coi ông là trụ cột, là chỗ dựa của nhà Trần. Quốc Chẩn không phải người ngoài. Ông là máu mủ của nhà vua, là bậc cha chú trong hoàng tộc. Suốt nhiều năm, ông đứng giữa triều đình như một cây cột lớn. Người ta tìm đến ông mỗi khi triều đình có việc khó. Con gái của Quốc Chẩn là hoàng hậu của vua Minh Tông. Nhờ vậy, ông vừa là bề tôi, vừa là nhạc phụ của vua. Một người vừa nắm quyền lớn, vừa là cha vợ của vua, thì địa vị trong triều không ai sánh được. Nhưng chính địa vị ấy lại là cái bẫy. Trong triều, người ta không chỉ nhìn ông bằng lòng kính trọng. Người ta còn nhìn ông bằng lòng e dè. Một vị đại vương quá lớn, đứng quá gần ngai vàng, thì sớm muộn cũng có người thấy chướng mắt. Và cái bẫy ấy khép lại vào mùa xuân năm một nghìn ba trăm hai mươi tám. Không phải bằng gươm giáo. Không phải bằng một trận đánh. Mà bằng một lời vu cáo, và một trăm lạng vàng. Một lời vu cáo mua bằng vàng, đủ để giết một vị đại vương. Trước khi kể đến một trăm lạng vàng ấy, ta phải kể về một ngôi báu bỏ trống. Vì chính ngôi báu ấy đã sinh ra lời vu cáo. Mọi chuyện bắt đầu từ việc vua Minh Tông chưa lập được thái tử. Vua Minh Tông lên ngôi đã mười lăm năm. Mười lăm năm ngồi trên ngai vàng, mà trong cung vẫn chưa có thái tử. Ngôi thái tử bỏ trống, thì lòng người trong triều cũng không yên. Ai cũng chờ xem vua sẽ chọn ai. Hoàng hậu là con gái của Quốc Chẩn. Bà chưa sinh được con trai. Trong cung, việc chưa có hoàng tử nối dõi không phải chuyện riêng của một gia đình. Đó là chuyện của cả triều đình, của cả vận nước. Quốc Chẩn chủ trương đợi. Đợi hoàng hậu sinh được con trai, rồi mới lập thái tử. Với ông, đó là lẽ phải. Hoàng hậu là chính thất, con trai của bà mới là người xứng đáng ngồi vào ngôi thái tử. Nhưng trong triều có một phe khác. Đứng đầu phe ấy là Văn Hiến hầu, con trai của Trần Nhật Duật. Phe này không muốn đợi. Họ muốn lập ngay hoàng tử Vượng, con của Anh Tư Nguyên phi họ Lê. Một bên muốn đợi hoàng hậu sinh con trai. Một bên muốn lập hoàng tử Vượng ngay. Hai bên giằng nhau, không bên nào chịu nhường. Ngôi thái tử chưa lập, mà triều đình đã chia làm hai phe, nhìn nhau bằng ánh mắt nghi kỵ. Quốc Chẩn đứng về phía đợi chờ. Với địa vị của ông, lời ông nói có sức nặng. Phe Văn Hiến hầu hiểu rằng, chừng nào Quốc Chẩn còn đó, thì hoàng tử Vượng còn chưa thể lên làm thái tử. Ông trở thành tảng đá chắn đường của họ. Người ta vẫn nói, tranh ngôi báu không có chuyện nhỏ. Một lời nói trong triều có thể thành một cái cớ. Một cái cớ có thể thành một bản án. Và lần này, cái cớ được mua bằng vàng. Và người ta chỉ cần một cái cớ. Tháng ba năm một nghìn ba trăm hai mươi tám, Văn Hiến hầu ra tay. Ông ta không cần gươm giáo. Ông ta chỉ cần một người hầu cận của Quốc Chẩn, và đặt vào tay người ấy một trăm lạng vàng. Một trăm lạng vàng để mua một lời nói dối. Người gia thần ấy nhận vàng, rồi quay lại vu cáo chủ của mình. Lời vu cáo chỉ có hai chữ, mà đủ để giết một con người: mưu phản. Sử chép rằng Quốc Chẩn mưu phản. Nhưng sử là do người đời sau chép lại. Cả hai bộ sử đều do triều sau viết về triều trước. Với những vụ mưu phản, sử gia đời sau vẫn nghi ngờ, vì lời buộc tội có lợi cho kẻ muốn giành ngôi thái tử. Vua Minh Tông tin lời vu cáo. Một lời vu cáo mua bằng vàng, mà vua lại tin. Có lẽ vì vua đang sốt ruột chuyện thái tử. Có lẽ vì người vu cáo là kẻ hầu cận bên cạnh Quốc Chẩn, nên lời nói nghe như lời của người trong nhà. Vua ra lệnh bắt Quốc Chẩn. Không xét hỏi công khai. Không đối chất. Một vị đại vương, trụ cột của triều Trần, bị bắt như một tội nhân, rồi bị giam trong chùa Tư Phúc. Chùa vốn là nơi thanh tịnh. Nay chùa trở thành nhà giam của một vị đại vương. Trước khi ra lệnh cuối cùng, vua hỏi ý Trần Khắc Chung. Nhưng Trần Khắc Chung lại cùng phe với Văn Hiến hầu. Hỏi một người cùng phe, thì câu trả lời đã biết trước. Vua hỏi, rồi vua nghe theo. Không còn ai bên vực Quốc Chẩn nữa. Lệnh của vua chỉ có hai chữ: tuyệt thực. Không cho ăn. Không cho uống. Một vị đại vương bị bỏ đói trong chùa, cho đến chết. Đó là bản án mà vua dành cho chính cha vợ của mình. Không gươm, không thuốc độc, chỉ có đói và khát. Quốc Chẩn bị giam trong chùa Tư Phúc, một mình. Không người hầu. Không người thăm. Chỉ có sự lặng lẽ, và những ngày dài không cơm, không nước. Ông chờ đợi, mà không biết mình đang chờ điều gì. Đói khát đến từng ngày, từng giờ. Tin dữ lan ra ngoài. Người trong triều nghe mà không dám nói. Ai cũng hiểu, một khi vua đã ra lệnh tuyệt thực, thì không ai dám mang cơm vào chùa. Mang cơm vào, tức là chống lại vua. Cả triều đình im lặng, nhìn một vị đại vương chết đói. Chỉ có một người dám vào. Đó là hoàng hậu, con gái của Quốc Chẩn. Bà là vợ của vua, cũng là con gái của người đang chết đói trong chùa. Bà không thể ngồi yên nhìn cha mình chết. Trong chùa, hoàng hậu không có gì để cho cha ăn. Không cơm, không nước. Bà lấy áo của mình nhúng vào nước, rồi vắt từng giọt cho cha uống. Từng giọt nước vắt từ áo, là tất cả những gì bà có thể cho cha lúc ấy. Quốc Chẩn chết trong chùa Tư Phúc, thọ bốn mươi bảy tuổi. Một vị đại vương, con trai của vua Nhân Tông, chú ruột và cha vợ của vua Minh Tông, chết đói trong chùa. Một cái chết lặng lẽ, không xứng với một đời trụ cột của triều Trần. Chưa hết. Sau cái chết của Quốc Chẩn, hơn một trăm người bị bắt liên đới. Có nguồn chép con số còn cao hơn, nhưng sử liệu chắc chắn nhất dừng ở hơn một trăm người. Một lời vu cáo, một trăm lạng vàng, mà hơn một trăm người phải trả giá. Hoàng hậu mất cha. Bà ở lại trong cung, mang nỗi đau của một người con. Về sau, bà chỉ sinh được công chúa. Ngôi thái tử mà bao người tranh giành, cuối cùng vẫn chưa có người ngồi vào. Quốc Chẩn đã chết, mà ngôi thái tử vẫn bỏ trống. Vua Minh Tông có được điều mình muốn không. Quốc Chẩn đã chết. Phe Văn Hiến hầu đã thắng một bước. Nhưng ngôi thái tử vẫn là câu hỏi chưa có lời đáp. Và cái giá của bước thắng ấy, vua sẽ phải trả bằng nhiều năm sau. Vài năm sau, sự thật mới lộ ra. Không phải từ triều đình. Không phải từ một vị quan thanh liêm. Mà từ một người đàn bà trong nhà của kẻ đã nhận vàng. Vợ của gia thần phản chủ đã lên tiếng tố cáo chuyện đút vàng. Lời tố cáo ấy lật lại cả vụ án. Một trăm lạng vàng không còn là tin đồn. Người gia thần phản chủ phải tội lăng trì. Cái chết của Quốc Chẩn, từ đó, được người đời sau gọi bằng đúng tên của nó: một vụ oan. Vua Minh Tông bị sử gia phê phán nặng nề sau vụ này. Sử chép rằng vua nghe lời vu cáo, bỏ đói cha vợ đến chết. Một vị vua để lòng nghi kỵ lấn át tình thân, thì sử sách không tha. Lời phê phán ấy theo vua đến tận đời sau. Nhưng ta phải nhớ một điều. Sử viết về vụ này là sử của triều sau. Triều sau viết về triều trước, thì chuyện mưu phản dễ bị tô đậm, dễ bị dùng làm bài học răn đe. Ta kể chuyện này như sử đã chép, mà vẫn giữ trong lòng một khoảng nghi ngờ. Câu hỏi còn lại là: nếu không có một trăm lạng vàng ấy, liệu Quốc Chẩn có chết không. Sử không trả lời câu hỏi ấy. Sử chỉ chép lại những gì đã xảy ra. Còn câu trả lời, mỗi người nghe tự giữ lấy trong lòng. Quốc Chẩn chết vì ngôi thái tử. Một ngôi báu bỏ trống mười lăm năm, mà không ai đủ kiên nhẫn để đợi. Vàng đã mua được một lời vu cáo. Lời vu cáo đã mua được một cái chết. Và cái chết ấy đã mua được gì cho kẻ ra tay. Đêm nay, ta đã kể xong chuyện của Trần Quốc Chẩn. Một vị đại vương chết đói trong chùa, vì một lời vu cáo mua bằng vàng. Chuyện ấy xảy ra cách đây gần bảy trăm năm, mà nghe vẫn như chuyện của ngày hôm qua. Trước khi ngủ, ta hãy nhớ lấy hình ảnh cuối cùng. Một người con gái nhúng áo vào nước, vắt từng giọt cho cha uống. Trong cả câu chuyện đầy vàng và quyền lực, đó là hình ảnh duy nhất còn lại tình người. Chuyện của Quốc Chẩn khép lại. Nhưng chuyện của nhà Trần thì chưa. Ngôi thái tử vẫn là vết thương chưa lành của triều đình. Một triều đại mạnh đến đâu, cũng có thể ngã vì một ngôi báu bỏ trống. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Chuyện ấy, ta sẽ kể vào tập sau. Còn đêm nay, ta dừng lại ở đây, bên câu chuyện của Trần Quốc Chẩn. Trần Quốc Chẩn chết vì ngôi thái tử. Một trăm năm sau, một người anh em của ông sẽ chết vì cùng một lý do: vua sợ công thần. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "full_script_tts": "Một vị vua bỏ đói chính cha vợ của mình đến chết. Trong chùa. Đêm nay, ta kể câu chuyện ấy. Chuyện xảy ra vào tháng ba, năm một nghìn ba trăm hai mươi tám, ở kinh thành Thăng Long, triều Trần. Nghe như chuyện dã sử. Nhưng sử chép như vậy. Người chết tên là Trần Quốc Chẩn. Ông mang tước Huệ Vũ đại vương, là con trai của vua Trần Nhân Tông. Ông vừa là chú ruột, vừa là cha vợ của vua Trần Minh Tông. Trong triều, ai cũng coi ông là trụ cột, là chỗ dựa của nhà Trần. Quốc Chẩn không phải người ngoài. Ông là máu mủ của nhà vua, là bậc cha chú trong hoàng tộc. Suốt nhiều năm, ông đứng giữa triều đình như một cây cột lớn. Người ta tìm đến ông mỗi khi triều đình có việc khó. Con gái của Quốc Chẩn là hoàng hậu của vua Minh Tông. Nhờ vậy, ông vừa là bề tôi, vừa là nhạc phụ của vua. Một người vừa nắm quyền lớn, vừa là cha vợ của vua, thì địa vị trong triều không ai sánh được. Nhưng chính địa vị ấy lại là cái bẫy. Trong triều, người ta không chỉ nhìn ông bằng lòng kính trọng. Người ta còn nhìn ông bằng lòng e dè. Một vị đại vương quá lớn, đứng quá gần ngai vàng, thì sớm muộn cũng có người thấy chướng mắt. Và cái bẫy ấy khép lại vào mùa xuân năm một nghìn ba trăm hai mươi tám. Không phải bằng gươm giáo. Không phải bằng một trận đánh. Mà bằng một lời vu cáo, và một trăm lạng vàng. Một lời vu cáo mua bằng vàng, đủ để giết một vị đại vương. Trước khi kể đến một trăm lạng vàng ấy, ta phải kể về một ngôi báu bỏ trống. Vì chính ngôi báu ấy đã sinh ra lời vu cáo. Mọi chuyện bắt đầu từ việc vua Minh Tông chưa lập được thái tử. Vua Minh Tông lên ngôi đã mười lăm năm. Mười lăm năm ngồi trên ngai vàng, mà trong cung vẫn chưa có thái tử. Ngôi thái tử bỏ trống, thì lòng người trong triều cũng không yên. Ai cũng chờ xem vua sẽ chọn ai. Hoàng hậu là con gái của Quốc Chẩn. Bà chưa sinh được con trai. Trong cung, việc chưa có hoàng tử nối dõi không phải chuyện riêng của một gia đình. Đó là chuyện của cả triều đình, của cả vận nước. Quốc Chẩn chủ trương đợi. Đợi hoàng hậu sinh được con trai, rồi mới lập thái tử. Với ông, đó là lẽ phải. Hoàng hậu là chính thất, con trai của bà mới là người xứng đáng ngồi vào ngôi thái tử. Nhưng trong triều có một phe khác. Đứng đầu phe ấy là Văn Hiến hầu, con trai của Trần Nhật Duật. Phe này không muốn đợi. Họ muốn lập ngay hoàng tử Vượng, con của Anh Tư Nguyên phi họ Lê. Một bên muốn đợi hoàng hậu sinh con trai. Một bên muốn lập hoàng tử Vượng ngay. Hai bên giằng nhau, không bên nào chịu nhường. Ngôi thái tử chưa lập, mà triều đình đã chia làm hai phe, nhìn nhau bằng ánh mắt nghi kỵ. Quốc Chẩn đứng về phía đợi chờ. Với địa vị của ông, lời ông nói có sức nặng. Phe Văn Hiến hầu hiểu rằng, chừng nào Quốc Chẩn còn đó, thì hoàng tử Vượng còn chưa thể lên làm thái tử. Ông trở thành tảng đá chắn đường của họ. Người ta vẫn nói, tranh ngôi báu không có chuyện nhỏ. Một lời nói trong triều có thể thành một cái cớ. Một cái cớ có thể thành một bản án. Và lần này, cái cớ được mua bằng vàng. Và người ta chỉ cần một cái cớ. Tháng ba năm một nghìn ba trăm hai mươi tám, Văn Hiến hầu ra tay. Ông ta không cần gươm giáo. Ông ta chỉ cần một người hầu cận của Quốc Chẩn, và đặt vào tay người ấy một trăm lạng vàng. Một trăm lạng vàng để mua một lời nói dối. Người gia thần ấy nhận vàng, rồi quay lại vu cáo chủ của mình. Lời vu cáo chỉ có hai chữ, mà đủ để giết một con người: mưu phản. Sử chép rằng Quốc Chẩn mưu phản. Nhưng sử là do người đời sau chép lại. Cả hai bộ sử đều do triều sau viết về triều trước. Với những vụ mưu phản, sử gia đời sau vẫn nghi ngờ, vì lời buộc tội có lợi cho kẻ muốn giành ngôi thái tử. Vua Minh Tông tin lời vu cáo. Một lời vu cáo mua bằng vàng, mà vua lại tin. Có lẽ vì vua đang sốt ruột chuyện thái tử. Có lẽ vì người vu cáo là kẻ hầu cận bên cạnh Quốc Chẩn, nên lời nói nghe như lời của người trong nhà. Vua ra lệnh bắt Quốc Chẩn. Không xét hỏi công khai. Không đối chất. Một vị đại vương, trụ cột của triều Trần, bị bắt như một tội nhân, rồi bị giam trong chùa Tư Phúc. Chùa vốn là nơi thanh tịnh. Nay chùa trở thành nhà giam của một vị đại vương. Trước khi ra lệnh cuối cùng, vua hỏi ý Trần Khắc Chung. Nhưng Trần Khắc Chung lại cùng phe với Văn Hiến hầu. Hỏi một người cùng phe, thì câu trả lời đã biết trước. Vua hỏi, rồi vua nghe theo. Không còn ai bên vực Quốc Chẩn nữa. Lệnh của vua chỉ có hai chữ: tuyệt thực. Không cho ăn. Không cho uống. Một vị đại vương bị bỏ đói trong chùa, cho đến chết. Đó là bản án mà vua dành cho chính cha vợ của mình. Không gươm, không thuốc độc, chỉ có đói và khát. Quốc Chẩn bị giam trong chùa Tư Phúc, một mình. Không người hầu. Không người thăm. Chỉ có sự lặng lẽ, và những ngày dài không cơm, không nước. Ông chờ đợi, mà không biết mình đang chờ điều gì. Đói khát đến từng ngày, từng giờ. Tin dữ lan ra ngoài. Người trong triều nghe mà không dám nói. Ai cũng hiểu, một khi vua đã ra lệnh tuyệt thực, thì không ai dám mang cơm vào chùa. Mang cơm vào, tức là chống lại vua. Cả triều đình im lặng, nhìn một vị đại vương chết đói. Chỉ có một người dám vào. Đó là hoàng hậu, con gái của Quốc Chẩn. Bà là vợ của vua, cũng là con gái của người đang chết đói trong chùa. Bà không thể ngồi yên nhìn cha mình chết. Trong chùa, hoàng hậu không có gì để cho cha ăn. Không cơm, không nước. Bà lấy áo của mình nhúng vào nước, rồi vắt từng giọt cho cha uống. Từng giọt nước vắt từ áo, là tất cả những gì bà có thể cho cha lúc ấy. Quốc Chẩn chết trong chùa Tư Phúc, thọ bốn mươi bảy tuổi. Một vị đại vương, con trai của vua Nhân Tông, chú ruột và cha vợ của vua Minh Tông, chết đói trong chùa. Một cái chết lặng lẽ, không xứng với một đời trụ cột của triều Trần. Chưa hết. Sau cái chết của Quốc Chẩn, hơn một trăm người bị bắt liên đới. Có nguồn chép con số còn cao hơn, nhưng sử liệu chắc chắn nhất dừng ở hơn một trăm người. Một lời vu cáo, một trăm lạng vàng, mà hơn một trăm người phải trả giá. Hoàng hậu mất cha. Bà ở lại trong cung, mang nỗi đau của một người con. Về sau, bà chỉ sinh được công chúa. Ngôi thái tử mà bao người tranh giành, cuối cùng vẫn chưa có người ngồi vào. Quốc Chẩn đã chết, mà ngôi thái tử vẫn bỏ trống. Vua Minh Tông có được điều mình muốn không. Quốc Chẩn đã chết. Phe Văn Hiến hầu đã thắng một bước. Nhưng ngôi thái tử vẫn là câu hỏi chưa có lời đáp. Và cái giá của bước thắng ấy, vua sẽ phải trả bằng nhiều năm sau. Vài năm sau, sự thật mới lộ ra. Không phải từ triều đình. Không phải từ một vị quan thanh liêm. Mà từ một người đàn bà trong nhà của kẻ đã nhận vàng. Vợ của gia thần phản chủ đã lên tiếng tố cáo chuyện đút vàng. Lời tố cáo ấy lật lại cả vụ án. Một trăm lạng vàng không còn là tin đồn. Người gia thần phản chủ phải tội lăng trì. Cái chết của Quốc Chẩn, từ đó, được người đời sau gọi bằng đúng tên của nó: một vụ oan. Vua Minh Tông bị sử gia phê phán nặng nề sau vụ này. Sử chép rằng vua nghe lời vu cáo, bỏ đói cha vợ đến chết. Một vị vua để lòng nghi kỵ lấn át tình thân, thì sử sách không tha. Lời phê phán ấy theo vua đến tận đời sau. Nhưng ta phải nhớ một điều. Sử viết về vụ này là sử của triều sau. Triều sau viết về triều trước, thì chuyện mưu phản dễ bị tô đậm, dễ bị dùng làm bài học răn đe. Ta kể chuyện này như sử đã chép, mà vẫn giữ trong lòng một khoảng nghi ngờ. Câu hỏi còn lại là: nếu không có một trăm lạng vàng ấy, liệu Quốc Chẩn có chết không. Sử không trả lời câu hỏi ấy. Sử chỉ chép lại những gì đã xảy ra. Còn câu trả lời, mỗi người nghe tự giữ lấy trong lòng. Quốc Chẩn chết vì ngôi thái tử. Một ngôi báu bỏ trống mười lăm năm, mà không ai đủ kiên nhẫn để đợi. Vàng đã mua được một lời vu cáo. Lời vu cáo đã mua được một cái chết. Và cái chết ấy đã mua được gì cho kẻ ra tay. Đêm nay, ta đã kể xong chuyện của Trần Quốc Chẩn. Một vị đại vương chết đói trong chùa, vì một lời vu cáo mua bằng vàng. Chuyện ấy xảy ra cách đây gần bảy trăm năm, mà nghe vẫn như chuyện của ngày hôm qua. Trước khi ngủ, ta hãy nhớ lấy hình ảnh cuối cùng. Một người con gái nhúng áo vào nước, vắt từng giọt cho cha uống. Trong cả câu chuyện đầy vàng và quyền lực, đó là hình ảnh duy nhất còn lại tình người. Chuyện của Quốc Chẩn khép lại. Nhưng chuyện của nhà Trần thì chưa. Ngôi thái tử vẫn là vết thương chưa lành của triều đình. Một triều đại mạnh đến đâu, cũng có thể ngã vì một ngôi báu bỏ trống. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Chuyện ấy, ta sẽ kể vào tập sau. Còn đêm nay, ta dừng lại ở đây, bên câu chuyện của Trần Quốc Chẩn. Trần Quốc Chẩn chết vì ngôi thái tử. Một trăm năm sau, một người anh em của ông sẽ chết vì cùng một lý do: vua sợ công thần. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon."
+  }
+}

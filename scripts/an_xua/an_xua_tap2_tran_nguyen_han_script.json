@@ -1,0 +1,611 @@
+{
+  "title": "Án xưa Việt Nam — Tập 2: Trần Nguyên Hãn (1429)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Tập 2 — Trần Nguyên Hãn (1429) (~10 phút)",
+  "ep_id": "an_xua_tap2_tran_nguyen_han",
+  "ref": "Task #1835 (Research brief CĐ0 tập 2, trả #1833, fact-check xong); schema theo tập 1 an_xua_tap1_tran_quoc_chan_script.json",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial Án xưa Việt Nam (6 tập x ~10 phút, 1328-1835, cao trào Lệ Chi Viên ở tập 4); tập 2 kể vụ Trần Nguyên Hãn, nối tiếp lời hứa ở tập 1",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; mở bằng hook nối tập 1 rồi kể theo trình tự thời gian; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
+    "structure": "Mở (hook: thuyền lật trên sông Lô, nối tập 1) / Thân (các trạm đời theo trình tự thời gian: chim bồ câu tương truyền -> dòng dõi và Hội thề -> đánh giặc Minh -> câu nói Câu Tiễn -> về quê và bị tố -> thuyền lật -> hậu quả và minh oan muộn) / Kết (câu hỏi: vua tha cả đạo quân Minh, sao không tha một công thần?)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1: mở bằng hook nối tập 1, thân kể theo trình tự thời gian, kết bằng câu hỏi mở + chúc ngủ ngon; cầu nối tập 1 giữ đúng lời hứa ở beat 39-40 tập 1"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 2071,
+  "word_count": 2071,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; năm sinh chốt 1390, không dùng 1386; chim bồ câu chỉ kể dạng tương truyền; không chốt tên bến, chỉ viết sông Lô; mâu thuẫn nguồn về cái chết ghi trong 1 beat ngắn; không khẳng định oan tuyệt đối, ghi rõ sử gia đời sau tranh cãi; không viết Lê Thánh Tông truy phong Hãn; không đưa số view đối thủ vào kịch bản; không hứa tập sau là Phạm Văn Xảo. Beat 23 (research duyệt 02/12): bỏ số tuổi thái tử, chỉ viết thái tử còn nhỏ theo Toàn thư (chúa nhỏ) — Lê Nguyên Long sinh 22/12/1423 nên tháng 02/1429 mới 5 tuổi (7 tuổi ta), không phải 8 tuổi.",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo sử liệu (Đại Việt thông sử, Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục) và brief fact-check #1835 của research, viết lại bằng lời văn mới cho nhịp kể chậm, tập 2 serial Án xưa Việt Nam. Các bộ sử do triều sau viết về triều trước nên có thiên kiến chính trị với các vụ mưu phản; kịch bản nêu sử chép như vậy và ghi rõ sử gia đời sau nghi ngờ. Chuyện chim bồ câu chỉ là tương truyền, không phải chính sử. Vụ chết kể theo bản thuyền lật (tập 1 đã hứa), có ghi mâu thuẫn nguồn trong kịch bản.",
+  "sources": [
+    "Đại Việt thông sử (Truyện Trần Nguyên Hãn; Đế kỷ đệ nhất)",
+    "Đại Việt sử ký toàn thư (ĐVSKTT)",
+    "Khâm định Việt sử thông giám cương mục (KĐVSTGCM)",
+    "Brief CĐ0 #1835 của research (trả #1833, fact-check xong)"
+  ],
+  "fact_check_sources": [
+    "Đại Việt thông sử (Truyện Trần Nguyên Hãn; Đế kỷ đệ nhất)",
+    "Đại Việt sử ký toàn thư (ĐVSKTT)",
+    "Khâm định Việt sử thông giám cương mục (KĐVSTGCM)",
+    "Brief CĐ0 #1835 của research (trả #1833, fact-check xong)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Trần Nguyên Hãn",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nguyên Hãn', nhân vật chính tập 2"
+    },
+    {
+      "name": "Trần Nguyên Đán",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nguyên Đán', Tư đồ, ông nội của Hãn"
+    },
+    {
+      "name": "Trần Quang Khải",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Quang Khải', danh tướng nhà Trần, dòng dõi của Hãn"
+    },
+    {
+      "name": "Lê Lợi",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Lợi'"
+    },
+    {
+      "name": "Việt vương Câu Tiễn",
+      "type": "nhân vật",
+      "note": "đọc 'Việt vương Câu Tiễn'"
+    },
+    {
+      "name": "Phạm Lãi",
+      "type": "nhân vật",
+      "note": "đọc 'Phạm Lãi', mưu sĩ của Câu Tiễn"
+    },
+    {
+      "name": "Phạm Văn Xảo",
+      "type": "nhân vật",
+      "note": "đọc 'Phạm Văn Xảo', công thần đầu triều Lê"
+    },
+    {
+      "name": "Lê Sát",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Sát'"
+    },
+    {
+      "name": "Nguyễn Trãi",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Trãi'"
+    },
+    {
+      "name": "Lê Nhân Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Nhân Tông'"
+    },
+    {
+      "name": "Lê Thánh Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thánh Tông'"
+    },
+    {
+      "name": "Lê Quý Đôn",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Quý Đôn', sử gia"
+    },
+    {
+      "name": "Trần Quốc Vượng",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Quốc Vượng', sử gia"
+    },
+    {
+      "name": "Tạ Chí Đại Trường",
+      "type": "nhân vật",
+      "note": "đọc 'Tạ Chí Đại Trường', sử gia"
+    },
+    {
+      "name": "Sông Lô",
+      "type": "địa danh",
+      "note": "đọc 'sông Lô'"
+    },
+    {
+      "name": "Bố Chính",
+      "type": "địa danh",
+      "note": "đọc 'Bố Chính'"
+    },
+    {
+      "name": "Tân Bình",
+      "type": "địa danh",
+      "note": "đọc 'Tân Bình'"
+    },
+    {
+      "name": "Thuận Hóa",
+      "type": "địa danh",
+      "note": "đọc 'Thuận Hóa'"
+    },
+    {
+      "name": "Đông Bộ Đầu",
+      "type": "địa danh",
+      "note": "đọc 'Đông Bộ Đầu'"
+    },
+    {
+      "name": "Chi Lăng",
+      "type": "địa danh",
+      "note": "đọc 'Chi Lăng'"
+    },
+    {
+      "name": "Xương Giang",
+      "type": "địa danh",
+      "note": "đọc 'Xương Giang'"
+    },
+    {
+      "name": "Võ Ninh",
+      "type": "địa danh",
+      "note": "đọc 'Võ Ninh'"
+    },
+    {
+      "name": "Thăng Long",
+      "type": "địa danh",
+      "note": "đọc 'Thăng Long', kinh thành"
+    },
+    {
+      "name": "Hội thề Đông Quan",
+      "type": "sự kiện",
+      "note": "đọc 'Hội thề Đông Quan'"
+    },
+    {
+      "name": "Đại Việt thông sử",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Việt thông sử'"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Việt sử ký toàn thư'"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "type": "sử liệu",
+      "note": "đọc 'Khâm định Việt sử thông giám cương mục'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "research",
+  "brief_task_id": 1835,
+  "previous_episode": "Tập 1 — Trần Quốc Chẩn (1328), an_xua_tap1_tran_quoc_chan_script.json; cầu nối: tập 1 beat 39-40 hứa kể Trần Nguyên Hãn, thuyền lật trên sông Lô năm 1429",
+  "compliance_notes": [
+    "Năm sinh chốt 1390 (hội thảo 1988); không dùng 1386",
+    "Chim bồ câu chỉ kể dạng tương truyền, không kể như chính sử",
+    "Không chốt tên bến (nguồn lệch Đông Sơn/Sơn Đông/Đông Hồ); chỉ viết trên sông Lô, giữa dòng sông Lô",
+    "Mâu thuẫn nguồn về cái chết ghi trong 1 beat ngắn (Đế kỷ đệ nhất ghi tự sát; Bảo tàng kể tự trầm mình); bản chính là thuyền lật theo lời hứa tập 1",
+    "Không khẳng định oan tuyệt đối: ghi rõ sử gia đời sau tranh cãi (Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho là có tội; Toàn thư và Cương mục khẳng định bị vu cáo)",
+    "Không viết Lê Thánh Tông truy phong Trần Nguyên Hãn; chỉ nhà Mạc truy phong Tả tướng quốc, Trung liệt Đại vương",
+    "Năm Phạm Văn Xảo chết không chốt (nguồn lệch 1430/1431); chỉ viết sử chép lệch nhau về năm",
+    "Không viết cháu 6 đời Trần Quang Khải; chỉ viết dòng dõi Trần Quang Khải, cháu nội Tư đồ Trần Nguyên Đán",
+    "Không đưa số view đối thủ vào kịch bản (chưa xác minh)",
+    "Không hứa tập sau là Phạm Văn Xảo (techlead chốt thứ tự sau); chỉ hẹn một án xưa khác",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; mọi năm và số viết thành chữ",
+    "40 beats x 15 giây = 600 giây, đúng schema tập 1 (tts_rules dạng list, cta_cue dạng object, có full_script/full_script_tts)",
+    "Tuổi thái tử không chốt số: Toàn thư chỉ chép vua sợ chúa nhỏ; kịch bản viết thái tử còn nhỏ (Lê Nguyên Long sinh 22/12/1423)"
+  ],
+  "narration_tts": "Đêm trước, ta đã hứa kể về một người. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Ông là danh tướng của Lam Sơn, là công thần đầu triều Lê. Đêm nay, ta kể câu chuyện của ông. Trước khi kể, ta mở bằng một chuyện nhỏ. Người đời kể lại rằng Trần Nguyên Hãn nuôi chim bồ câu truyền tin. Ông từng buộc thư cầu cứu vào chân chim, gửi về cho Lê Lợi. Viện binh đến Võ Ninh kịp lúc, giải được vòng vây. Chỉ là tương truyền. Chim bồ câu bay về trong đêm yên. Lá thư nhỏ buộc ở chân chim. Người nhận thư đọc vội, rồi lên đường ngay. Đêm ấy, ở Võ Ninh, vòng vây được mở. Nhưng người đời vẫn kể, và Hãn được suy tôn là Thánh tổ của lực lượng truyền tin. Ta kể chuyện chim trước, vì nó hợp với con người ông. Hãn không ồn ào. Ông làm việc lặng lẽ, tính xa, rồi đi đúng lúc. Cả đời ông có hai lần như vậy. Một lần, chim bay về cứu Võ Ninh. Một lần, ông xin về hưu, và không bao giờ trở lại. Trần Nguyên Hãn sinh năm một nghìn ba trăm chín mươi. Ông là cháu nội của Tư đồ Trần Nguyên Đán, dòng dõi Trần Quang Khải. Ông sinh ra trong một nhà võ, lớn lên giữa thời loạn. Loạn giặc Minh kéo dài, và ông chọn theo Lê Lợi. Hội thề Đông Quan là lời thề của nghĩa quân Lam Sơn. Trong danh sách ấy, tên Hãn đứng thứ hai, ngay sau Lê Lợi. Thứ hạng ấy nói lên vị trí của ông. Ông là người đứng đầu hàng ngũ, cùng Lê Lợi dựng cờ khởi nghĩa. Nghĩa quân Lam Sơn khởi nghĩa trong gian khó. Quân ít, lương thiếu, đất hẹp. Hãn theo Lê Lợi từ những ngày đầu. Ông đánh trận bằng sự chắc chắn, không liều. Mỗi bước đi, ông tính kỹ đường lui. Cách đánh ấy giúp nghĩa quân sống sót qua những năm khốn khó. Danh tướng không chỉ thắng trận. Danh tướng còn giữ được lòng người. Hãn được quân sĩ tin, được Lê Lợi trọng. Ông không tranh công, không khoe khoang. Trong nghĩa quân, người ta nhắc đến ông bằng sự kính trọng lặng lẽ. Và sử sau này cũng nhắc ông như vậy. Năm một nghìn bốn trăm hai mươi lăm, Hãn đem một nghìn quân và một con voi đánh Bố Chính. Quân Minh giữ thành, thế mạnh. Ông đánh nhanh, chiếm được thành, rồi tiến xuống phía nam. Tân Bình và Thuận Hóa được giải phóng. Dân hai xứ thở phào. Chiến thắng ở Bố Chính mở đường cho nghĩa quân. Từ đó, quân Lam Sơn tiến dần ra bắc, thế ngày càng mạnh. Hãn không dừng lại. Ông hiểu giặc chưa lui thì chưa thể nghỉ. Mỗi trận thắng, ông càng được tin cậy, và càng đi gần đến đỉnh cao của đời mình. Ngày hai mươi hai tháng mười một, năm một nghìn bốn trăm hai mươi sáu, quân Lam Sơn thắng ở Đông Bộ Đầu. Trận ấy mở đường vào Thăng Long. Hãn góp công lớn trong trận đánh. Quân Minh rối loạn. Thế cờ đổi chiều, và nghĩa quân từ chỗ giữ đất chuyển sang chỗ đuổi giặc. Tháng chín, năm một nghìn bốn trăm hai mươi bảy, Hãn được phong Thái úy. Cùng năm ấy, ông hạ thành Xương Giang, chốt quan trọng của quân Minh ở phía bắc. Hạ được Xương Giang, đường tiếp viện của giặc bị cắt một đoạn dài. Quân Minh trong thành Thăng Long ngày càng bí. Rồi ông chặn đường lương của quân Minh ở Chi Lăng và Xương Giang. Đoàn lương bị chặn, quân Minh đói dần. Đánh giặc không chỉ đánh bằng gươm giáo. Chặn được lương, giặc tự yếu. Đó là cách đánh của một người tính xa. Quân Minh xin hòa, rồi rút về nước. Đất nước sạch bóng giặc sau nhiều năm kháng chiến. Công của Hãn được ghi nhận rõ ràng. Năm một nghìn bốn trăm hai mươi tám, ông được phong Tả tướng quốc. Đó là chức cao nhất trong triều. Đỉnh cao đến nhanh, và Hãn biết đỉnh cao cũng nguy hiểm. Ông đã thấy nhiều công thần chết vì vua nghi kỵ. Lịch sử xưa nay vẫn vậy. Người lập công lớn, khi thái bình, bỗng thành người đáng sợ. Hãn nhìn thấy điều ấy sớm hơn nhiều người khác. Năm một nghìn bốn trăm hai mươi chín, Hãn xin về hưu. Ông muốn rời triều đình, về quê sống yên. Lời xin ấy là thật lòng. Ông không ham quyền, không tiếc chức. Ông chỉ muốn sống nốt đời mình trong yên tĩnh, xa chốn quan trường đầy nghi kỵ. Trước khi về, Hãn nói riêng với người thân cận một câu. Ông nói: Nhà vua có tướng như Việt vương Câu Tiễn, cho nên, ta không thể yên hưởng vui sướng được. Câu nói ấy được Đại Việt thông sử ghi lại. Nó trở thành câu nói nổi tiếng nhất đời ông. Câu Tiễn là vua nước Việt thời xưa, có tướng cổ dài, mép quạ, tức là tướng chim. Ông diệt được nước Ngô, rồi giết công thần. Phạm Lãi nhìn ra điều ấy sớm, rời đi kịp lúc nên sống. Hãn biết chuyện ấy, và sợ mình không kịp như Phạm Lãi. Sử gia Trần Quốc Vượng sau này cũng dùng chính so sánh Phạm Lãi khi bàn về Hãn. Phạm Lãi rời Câu Tiễn kịp lúc nên sống. Hãn biết trước mà không rời được. Đó là xương sống của câu chuyện đêm nay. Biết trước, mà không thoát được. Vì sao Hãn không rời được? Ông đã xin về hưu, đã rời triều đình. Nhưng rời triều đình chưa phải là rời khỏi tầm mắt của vua. Ông về quê, nhưng quê ông vẫn trong nước của vua. Vua vẫn nhớ đến ông, ngày ngày, như nhớ một mối lo chưa dứt. Có người hỏi, vì sao Hãn không trốn đi xa như Phạm Lãi. Câu trả lời nằm trong thời của ông. Phạm Lãi sống thời chư hầu, đi đâu cũng có nước khác dung thân. Hãn sống thời đã thống nhất, đi đâu cũng là đất của vua Lê. Ông không còn chỗ để đi. Hãn về quê, xây nhà gạch hoa, đóng thuyền chở binh khí. Sử chép như vậy. Nhà gạch hoa là nhà của người giàu có, thuyền chở binh khí là thuyền của người chuẩn bị đánh nhau. Hay chỉ là thuyền của một tướng cũ giữ đồ nghề cũ? Sử không nói rõ. Nhưng có người đã nói thay. Người ta tố Hãn mưu phản. Tố rằng ông đóng thuyền, chứa binh khí, là để làm phản. Vua nghe lời tố ấy. Lê Lợi lúc ấy đã già yếu, thái tử còn nhỏ. Toàn thư chép vua sợ chúa nhỏ, nên nghi kỵ. Một lời tố, gặp đúng lúc vua đang sợ, thành một bản án. Ngày hai mươi sáu tháng hai, năm một nghìn bốn trăm hai mươi chín, chiếu bắt Hãn được ban ra. Ông không chống cự. Ông theo quan quân áp giải về kinh. Đường về kinh đi qua sông Lô. Trên con sông ấy, số phận của ông sẽ được định đoạt. Thuyền áp giải đi giữa dòng sông Lô. Hãn ngồi trên thuyền, nhìn nước trôi. Ông biết mình khó sống. Nhưng ông vẫn nói một lời khấn, như người gửi lại lời cuối cho trời đất. Lời khấn ấy, Đại Việt thông sử ghi lại đầy đủ, từng chữ một. Ông khấn rằng: Tôi với Hoàng thượng cùng mưu cứu nước, cứu dân, nay sự nghiệp lớn đã thành, Hoàng thượng nghe lời dèm mà hại tôi. Hoàng thiên biết xin soi xét cho. Lời khấn không oán trách nhiều. Chỉ là một lời gửi lên trời, xin trời làm chứng. Khấn xong, gió to nổi lên. Thuyền lật giữa dòng sông Lô. Bốn mươi hai lực sĩ trên thuyền chết đuối, cùng với Trần Nguyên Hãn. Chỉ hai gia đồng sống sót, bơi được vào bờ. Đó là bản sử chép chính, mà tập trước đã hứa với người nghe. Nhưng sử chép không chỉ một bản. Đế kỷ đệ nhất trong cùng bộ sử lại ghi ông tự sát. Bảo tàng Lịch sử kể lại là ông tự trầm mình. Ba bản, ba cách kể về cùng một cái chết. Kịch bản này theo bản thuyền lật, vì tập trước đã hứa như vậy. Đại Việt sử ký toàn thư không chép vụ chết này dưới đời Lê Lợi. Toàn thư chỉ có hai lời bàn về ông, một về công lao, một về cái chết. Sử chép rằng Lê Lợi già yếu, sợ chúa nhỏ, nên nghi kỵ. Đó là lời giải thích của sử. Chết rồi, Hãn vẫn chưa yên. Vợ con ông bị bắt về kinh. Gia sản bị tịch thu. Một công thần đầu triều, chỉ trong một ngày, thành tội nhân. Người nhà ông không được chôn cất ông tử tế. Cái chết trên sông chỉ là bắt đầu của một nỗi oan dài. Năm một nghìn bốn trăm năm mươi lăm, Lê Nhân Tông làm lễ đại xá. Nhân dịp ấy, triều đình trả lại ruộng đất cho nhà Hãn. Chỉ trả lại ruộng đất, không minh oan. Trả đất không phải là trả lại danh dự. Nhà Hãn nhận lại đất, nhưng tiếng oan vẫn còn đó. Đời Lê Thánh Tông, triều đình minh oan cho Lê Sát, cho Phạm Văn Xảo, cho Nguyễn Trãi. Nhưng không đả động gì tới Trần Nguyên Hãn. Tên ông vẫn nằm ngoài danh sách được minh oan. Người đời sau đọc đến đoạn ấy, thường dừng lại, và thở dài. Ít lâu sau, Phạm Văn Xảo cũng bị giết, sử chép lệch nhau về năm. Hai công thần đầu triều Lê, cùng bị vu phản, cùng chết theo lời sử. Xảo được minh oan đời Lê Thánh Tông. Hãn thì không. Cùng một án, hai số phận khác nhau. Sử không giải thích vì sao. Phải tới nhà Mạc, ông mới được truy phong Tả tướng quốc, Trung liệt Đại vương. Gần một trăm năm sau ngày thuyền lật, một triều đại khác mới trả lại cho ông chức tước cũ. Danh hiệu đến muộn, nhưng vẫn đến. Người đời sau nhớ ông bằng danh hiệu ấy. Nhưng Hãn có thật bị oan không? Sử gia đời sau vẫn tranh cãi. Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho rằng Hãn và Xảo thực sự có tội, Lê Lợi xử đúng pháp luật. Phía ngược lại, lời bàn Toàn thư và Cương mục khẳng định ông bị vu cáo. Kịch bản đêm nay không kết luận thay sử. Ta chỉ kể lại những gì sử chép, và ghi rõ chỗ nào sử gia còn nghi ngờ. Hãn có tội hay bị oan, người nghe tự ngẫm. Còn sử chỉ ghi lại một con thuyền lật trên sông Lô, vào một ngày tháng hai. Một đời danh tướng, kết thúc giữa dòng sông. Ông thắng giặc Minh, giữ được nước, rồi chết vì một lời tố. Phạm Lãi rời đi kịp lúc. Hãn thì không. Câu chuyện của ông, vì vậy, buồn hơn câu chuyện của Phạm Lãi. Và cũng đáng nhớ hơn. Đêm nay, ta khép lại câu chuyện của Trần Nguyên Hãn. Nhưng câu hỏi của ông vẫn còn đó, chưa ai trả lời. Vua tha cả đạo quân Minh, cho chúng về nước. Sao vua không tha một công thần? Câu hỏi ấy, sử để lại cho người đời sau. Vua tha cả đạo quân Minh, sao không tha một công thần? Câu hỏi ấy theo ta suốt tập này, và sẽ theo ta sang những tập sau. Vì án xưa không chỉ là chuyện của một người. Án xưa là chuyện của một thời. Đêm sau, ta kể tiếp một án xưa khác. Còn đêm nay, ta dừng lại ở đây, bên dòng sông Lô. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Đêm trước, ta đã hứa kể về một người. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Ông là danh tướng của Lam Sơn, là công thần đầu triều Lê. Đêm nay, ta kể câu chuyện của ông.",
+      "narration_tts": "Đêm trước, ta đã hứa kể về một người. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Ông là danh tướng của Lam Sơn, là công thần đầu triều Lê. Đêm nay, ta kể câu chuyện của ông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a small boat on a wide misty river at dawn, mountains far away, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 2,
+      "section": "Chim bồ câu (tương truyền)",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Trước khi kể, ta mở bằng một chuyện nhỏ. Người đời kể lại rằng Trần Nguyên Hãn nuôi chim bồ câu truyền tin. Ông từng buộc thư cầu cứu vào chân chim, gửi về cho Lê Lợi. Viện binh đến Võ Ninh kịp lúc, giải được vòng vây. Chỉ là tương truyền.",
+      "narration_tts": "Trước khi kể, ta mở bằng một chuyện nhỏ. Người đời kể lại rằng Trần Nguyên Hãn nuôi chim bồ câu truyền tin. Ông từng buộc thư cầu cứu vào chân chim, gửi về cho Lê Lợi. Viện binh đến Võ Ninh kịp lúc, giải được vòng vây. Chỉ là tương truyền.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a white dove flying over a quiet ancient village at dusk, soft light, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 3,
+      "section": "Chim bồ câu (tương truyền)",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Chim bồ câu bay về trong đêm yên. Lá thư nhỏ buộc ở chân chim. Người nhận thư đọc vội, rồi lên đường ngay. Đêm ấy, ở Võ Ninh, vòng vây được mở. Nhưng người đời vẫn kể, và Hãn được suy tôn là Thánh tổ của lực lượng truyền tin.",
+      "narration_tts": "Chim bồ câu bay về trong đêm yên. Lá thư nhỏ buộc ở chân chim. Người nhận thư đọc vội, rồi lên đường ngay. Đêm ấy, ở Võ Ninh, vòng vây được mở. Nhưng người đời vẫn kể, và Hãn được suy tôn là Thánh tổ của lực lượng truyền tin.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a messenger reading a small letter by lantern light in a wooden house, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 4,
+      "section": "Chim bồ câu (tương truyền)",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Ta kể chuyện chim trước, vì nó hợp với con người ông. Hãn không ồn ào. Ông làm việc lặng lẽ, tính xa, rồi đi đúng lúc. Cả đời ông có hai lần như vậy. Một lần, chim bay về cứu Võ Ninh. Một lần, ông xin về hưu, và không bao giờ trở lại.",
+      "narration_tts": "Ta kể chuyện chim trước, vì nó hợp với con người ông. Hãn không ồn ào. Ông làm việc lặng lẽ, tính xa, rồi đi đúng lúc. Cả đời ông có hai lần như vậy. Một lần, chim bay về cứu Võ Ninh. Một lần, ông xin về hưu, và không bao giờ trở lại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lone white dove perched on a bamboo branch above a sleeping village, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 5,
+      "section": "Dòng dõi và Hội thề",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Trần Nguyên Hãn sinh năm một nghìn ba trăm chín mươi. Ông là cháu nội của Tư đồ Trần Nguyên Đán, dòng dõi Trần Quang Khải. Ông sinh ra trong một nhà võ, lớn lên giữa thời loạn. Loạn giặc Minh kéo dài, và ông chọn theo Lê Lợi.",
+      "narration_tts": "Trần Nguyên Hãn sinh năm một nghìn ba trăm chín mươi. Ông là cháu nội của Tư đồ Trần Nguyên Đán, dòng dõi Trần Quang Khải. Ông sinh ra trong một nhà võ, lớn lên giữa thời loạn. Loạn giặc Minh kéo dài, và ông chọn theo Lê Lợi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old Vietnamese scholar family house with tiled roof, quiet courtyard, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 6,
+      "section": "Dòng dõi và Hội thề",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Hội thề Đông Quan là lời thề của nghĩa quân Lam Sơn. Trong danh sách ấy, tên Hãn đứng thứ hai, ngay sau Lê Lợi. Thứ hạng ấy nói lên vị trí của ông. Ông là người đứng đầu hàng ngũ, cùng Lê Lợi dựng cờ khởi nghĩa.",
+      "narration_tts": "Hội thề Đông Quan là lời thề của nghĩa quân Lam Sơn. Trong danh sách ấy, tên Hãn đứng thứ hai, ngay sau Lê Lợi. Thứ hạng ấy nói lên vị trí của ông. Ông là người đứng đầu hàng ngũ, cùng Lê Lợi dựng cờ khởi nghĩa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: soldiers swearing an oath under a large banyan tree at night, torches, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 7,
+      "section": "Dòng dõi và Hội thề",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Nghĩa quân Lam Sơn khởi nghĩa trong gian khó. Quân ít, lương thiếu, đất hẹp. Hãn theo Lê Lợi từ những ngày đầu. Ông đánh trận bằng sự chắc chắn, không liều. Mỗi bước đi, ông tính kỹ đường lui. Cách đánh ấy giúp nghĩa quân sống sót qua những năm khốn khó.",
+      "narration_tts": "Nghĩa quân Lam Sơn khởi nghĩa trong gian khó. Quân ít, lương thiếu, đất hẹp. Hãn theo Lê Lợi từ những ngày đầu. Ông đánh trận bằng sự chắc chắn, không liều. Mỗi bước đi, ông tính kỹ đường lui. Cách đánh ấy giúp nghĩa quân sống sót qua những năm khốn khó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a small rebel camp in misty mountains, tents and cooking smoke at dawn, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 8,
+      "section": "Dòng dõi và Hội thề",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Danh tướng không chỉ thắng trận. Danh tướng còn giữ được lòng người. Hãn được quân sĩ tin, được Lê Lợi trọng. Ông không tranh công, không khoe khoang. Trong nghĩa quân, người ta nhắc đến ông bằng sự kính trọng lặng lẽ. Và sử sau này cũng nhắc ông như vậy.",
+      "narration_tts": "Danh tướng không chỉ thắng trận. Danh tướng còn giữ được lòng người. Hãn được quân sĩ tin, được Lê Lợi trọng. Ông không tranh công, không khoe khoang. Trong nghĩa quân, người ta nhắc đến ông bằng sự kính trọng lặng lẽ. Và sử sau này cũng nhắc ông như vậy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm general standing on a hill overlooking his camp at sunset, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 9,
+      "section": "Đánh giặc Minh",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Năm một nghìn bốn trăm hai mươi lăm, Hãn đem một nghìn quân và một con voi đánh Bố Chính. Quân Minh giữ thành, thế mạnh. Ông đánh nhanh, chiếm được thành, rồi tiến xuống phía nam. Tân Bình và Thuận Hóa được giải phóng. Dân hai xứ thở phào.",
+      "narration_tts": "Năm một nghìn bốn trăm hai mươi lăm, Hãn đem một nghìn quân và một con voi đánh Bố Chính. Quân Minh giữ thành, thế mạnh. Ông đánh nhanh, chiếm được thành, rồi tiến xuống phía nam. Tân Bình và Thuận Hóa được giải phóng. Dân hai xứ thở phào.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an elephant and soldiers marching on an ancient road through rice fields, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 10,
+      "section": "Đánh giặc Minh",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Chiến thắng ở Bố Chính mở đường cho nghĩa quân. Từ đó, quân Lam Sơn tiến dần ra bắc, thế ngày càng mạnh. Hãn không dừng lại. Ông hiểu giặc chưa lui thì chưa thể nghỉ. Mỗi trận thắng, ông càng được tin cậy, và càng đi gần đến đỉnh cao của đời mình.",
+      "narration_tts": "Chiến thắng ở Bố Chính mở đường cho nghĩa quân. Từ đó, quân Lam Sơn tiến dần ra bắc, thế ngày càng mạnh. Hãn không dừng lại. Ông hiểu giặc chưa lui thì chưa thể nghỉ. Mỗi trận thắng, ông càng được tin cậy, và càng đi gần đến đỉnh cao của đời mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an army marching north along a river road at golden hour, no faces, no text",
+      "word_count": 54
+    },
+    {
+      "beat": 11,
+      "section": "Đánh giặc Minh",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Ngày hai mươi hai tháng mười một, năm một nghìn bốn trăm hai mươi sáu, quân Lam Sơn thắng ở Đông Bộ Đầu. Trận ấy mở đường vào Thăng Long. Hãn góp công lớn trong trận đánh. Quân Minh rối loạn. Thế cờ đổi chiều, và nghĩa quân từ chỗ giữ đất chuyển sang chỗ đuổi giặc.",
+      "narration_tts": "Ngày hai mươi hai tháng mười một, năm một nghìn bốn trăm hai mươi sáu, quân Lam Sơn thắng ở Đông Bộ Đầu. Trận ấy mở đường vào Thăng Long. Hãn góp công lớn trong trận đánh. Quân Minh rối loạn. Thế cờ đổi chiều, và nghĩa quân từ chỗ giữ đất chuyển sang chỗ đuổi giặc.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a historic battle on a riverbank, banners and mist, distant view, no faces, no text",
+      "word_count": 57
+    },
+    {
+      "beat": 12,
+      "section": "Đánh giặc Minh",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Tháng chín, năm một nghìn bốn trăm hai mươi bảy, Hãn được phong Thái úy. Cùng năm ấy, ông hạ thành Xương Giang, chốt quan trọng của quân Minh ở phía bắc. Hạ được Xương Giang, đường tiếp viện của giặc bị cắt một đoạn dài. Quân Minh trong thành Thăng Long ngày càng bí.",
+      "narration_tts": "Tháng chín, năm một nghìn bốn trăm hai mươi bảy, Hãn được phong Thái úy. Cùng năm ấy, ông hạ thành Xương Giang, chốt quan trọng của quân Minh ở phía bắc. Hạ được Xương Giang, đường tiếp viện của giặc bị cắt một đoạn dài. Quân Minh trong thành Thăng Long ngày càng bí.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient fortress on a hill above a river, smoke rising, wide view, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 13,
+      "section": "Đánh giặc Minh",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Rồi ông chặn đường lương của quân Minh ở Chi Lăng và Xương Giang. Đoàn lương bị chặn, quân Minh đói dần. Đánh giặc không chỉ đánh bằng gươm giáo. Chặn được lương, giặc tự yếu. Đó là cách đánh của một người tính xa.",
+      "narration_tts": "Rồi ông chặn đường lương của quân Minh ở Chi Lăng và Xương Giang. Đoàn lương bị chặn, quân Minh đói dần. Đánh giặc không chỉ đánh bằng gươm giáo. Chặn được lương, giặc tự yếu. Đó là cách đánh của một người tính xa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a narrow mountain pass with supply carts halted, fog and pine trees, no faces, no text",
+      "word_count": 45
+    },
+    {
+      "beat": 14,
+      "section": "Đánh giặc Minh",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Quân Minh xin hòa, rồi rút về nước. Đất nước sạch bóng giặc sau nhiều năm kháng chiến. Công của Hãn được ghi nhận rõ ràng. Năm một nghìn bốn trăm hai mươi tám, ông được phong Tả tướng quốc. Đó là chức cao nhất trong triều.",
+      "narration_tts": "Quân Minh xin hòa, rồi rút về nước. Đất nước sạch bóng giặc sau nhiều năm kháng chiến. Công của Hãn được ghi nhận rõ ràng. Năm một nghìn bốn trăm hai mươi tám, ông được phong Tả tướng quốc. Đó là chức cao nhất trong triều.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a peaceful river valley after battle, soldiers departing, calm sky, no faces, no text",
+      "word_count": 47
+    },
+    {
+      "beat": 15,
+      "section": "Xin về hưu",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Đỉnh cao đến nhanh, và Hãn biết đỉnh cao cũng nguy hiểm. Ông đã thấy nhiều công thần chết vì vua nghi kỵ. Lịch sử xưa nay vẫn vậy. Người lập công lớn, khi thái bình, bỗng thành người đáng sợ. Hãn nhìn thấy điều ấy sớm hơn nhiều người khác.",
+      "narration_tts": "Đỉnh cao đến nhanh, và Hãn biết đỉnh cao cũng nguy hiểm. Ông đã thấy nhiều công thần chết vì vua nghi kỵ. Lịch sử xưa nay vẫn vậy. Người lập công lớn, khi thái bình, bỗng thành người đáng sợ. Hãn nhìn thấy điều ấy sớm hơn nhiều người khác.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lone figure standing on a palace terrace looking at distant mountains, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 16,
+      "section": "Xin về hưu",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Năm một nghìn bốn trăm hai mươi chín, Hãn xin về hưu. Ông muốn rời triều đình, về quê sống yên. Lời xin ấy là thật lòng. Ông không ham quyền, không tiếc chức. Ông chỉ muốn sống nốt đời mình trong yên tĩnh, xa chốn quan trường đầy nghi kỵ.",
+      "narration_tts": "Năm một nghìn bốn trăm hai mươi chín, Hãn xin về hưu. Ông muốn rời triều đình, về quê sống yên. Lời xin ấy là thật lòng. Ông không ham quyền, không tiếc chức. Ông chỉ muốn sống nốt đời mình trong yên tĩnh, xa chốn quan trường đầy nghi kỵ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet countryside house with a tiled roof, garden and pond at dusk, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 17,
+      "section": "Câu nói Câu Tiễn",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Trước khi về, Hãn nói riêng với người thân cận một câu. Ông nói: Nhà vua có tướng như Việt vương Câu Tiễn, cho nên, ta không thể yên hưởng vui sướng được. Câu nói ấy được Đại Việt thông sử ghi lại. Nó trở thành câu nói nổi tiếng nhất đời ông.",
+      "narration_tts": "Trước khi về, Hãn nói riêng với người thân cận một câu. Ông nói: Nhà vua có tướng như Việt vương Câu Tiễn, cho nên, ta không thể yên hưởng vui sướng được. Câu nói ấy được Đại Việt thông sử ghi lại. Nó trở thành câu nói nổi tiếng nhất đời ông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two men talking quietly in a dim wooden house, one old general seated, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 18,
+      "section": "Câu nói Câu Tiễn",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Câu Tiễn là vua nước Việt thời xưa, có tướng cổ dài, mép quạ, tức là tướng chim. Ông diệt được nước Ngô, rồi giết công thần. Phạm Lãi nhìn ra điều ấy sớm, rời đi kịp lúc nên sống. Hãn biết chuyện ấy, và sợ mình không kịp như Phạm Lãi.",
+      "narration_tts": "Câu Tiễn là vua nước Việt thời xưa, có tướng cổ dài, mép quạ, tức là tướng chim. Ông diệt được nước Ngô, rồi giết công thần. Phạm Lãi nhìn ra điều ấy sớm, rời đi kịp lúc nên sống. Hãn biết chuyện ấy, và sợ mình không kịp như Phạm Lãi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient king in a palace hall, birds flying outside the window, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 19,
+      "section": "Câu nói Câu Tiễn",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Sử gia Trần Quốc Vượng sau này cũng dùng chính so sánh Phạm Lãi khi bàn về Hãn. Phạm Lãi rời Câu Tiễn kịp lúc nên sống. Hãn biết trước mà không rời được. Đó là xương sống của câu chuyện đêm nay. Biết trước, mà không thoát được.",
+      "narration_tts": "Sử gia Trần Quốc Vượng sau này cũng dùng chính so sánh Phạm Lãi khi bàn về Hãn. Phạm Lãi rời Câu Tiễn kịp lúc nên sống. Hãn biết trước mà không rời được. Đó là xương sống của câu chuyện đêm nay. Biết trước, mà không thoát được.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a scholar writing by candlelight in an old study, books and scrolls, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 20,
+      "section": "Câu nói Câu Tiễn",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Vì sao Hãn không rời được? Ông đã xin về hưu, đã rời triều đình. Nhưng rời triều đình chưa phải là rời khỏi tầm mắt của vua. Ông về quê, nhưng quê ông vẫn trong nước của vua. Vua vẫn nhớ đến ông, ngày ngày, như nhớ một mối lo chưa dứt.",
+      "narration_tts": "Vì sao Hãn không rời được? Ông đã xin về hưu, đã rời triều đình. Nhưng rời triều đình chưa phải là rời khỏi tầm mắt của vua. Ông về quê, nhưng quê ông vẫn trong nước của vua. Vua vẫn nhớ đến ông, ngày ngày, như nhớ một mối lo chưa dứt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a small boat drifting on a wide river, a man looking back at the shore, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 21,
+      "section": "Câu nói Câu Tiễn",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Có người hỏi, vì sao Hãn không trốn đi xa như Phạm Lãi. Câu trả lời nằm trong thời của ông. Phạm Lãi sống thời chư hầu, đi đâu cũng có nước khác dung thân. Hãn sống thời đã thống nhất, đi đâu cũng là đất của vua Lê. Ông không còn chỗ để đi.",
+      "narration_tts": "Có người hỏi, vì sao Hãn không trốn đi xa như Phạm Lãi. Câu trả lời nằm trong thời của ông. Phạm Lãi sống thời chư hầu, đi đâu cũng có nước khác dung thân. Hãn sống thời đã thống nhất, đi đâu cũng là đất của vua Lê. Ông không còn chỗ để đi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a map-like landscape of rivers and mountains under a pale moon, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 22,
+      "section": "Về quê và bị tố",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Hãn về quê, xây nhà gạch hoa, đóng thuyền chở binh khí. Sử chép như vậy. Nhà gạch hoa là nhà của người giàu có, thuyền chở binh khí là thuyền của người chuẩn bị đánh nhau. Hay chỉ là thuyền của một tướng cũ giữ đồ nghề cũ? Sử không nói rõ. Nhưng có người đã nói thay.",
+      "narration_tts": "Hãn về quê, xây nhà gạch hoa, đóng thuyền chở binh khí. Sử chép như vậy. Nhà gạch hoa là nhà của người giàu có, thuyền chở binh khí là thuyền của người chuẩn bị đánh nhau. Hay chỉ là thuyền của một tướng cũ giữ đồ nghề cũ? Sử không nói rõ. Nhưng có người đã nói thay.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a new brick house by a river, boats under construction on the bank, no faces, no text",
+      "word_count": 59
+    },
+    {
+      "beat": 23,
+      "section": "Về quê và bị tố",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Người ta tố Hãn mưu phản. Tố rằng ông đóng thuyền, chứa binh khí, là để làm phản. Vua nghe lời tố ấy. Lê Lợi lúc ấy đã già yếu, thái tử còn nhỏ. Toàn thư chép vua sợ chúa nhỏ, nên nghi kỵ. Một lời tố, gặp đúng lúc vua đang sợ, thành một bản án.",
+      "narration_tts": "Người ta tố Hãn mưu phản. Tố rằng ông đóng thuyền, chứa binh khí, là để làm phản. Vua nghe lời tố ấy. Lê Lợi lúc ấy đã già yếu, thái tử còn nhỏ. Toàn thư chép vua sợ chúa nhỏ, nên nghi kỵ. Một lời tố, gặp đúng lúc vua đang sợ, thành một bản án.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a court scene at night, a royal edict being read, distant figures, no faces, no text",
+      "word_count": 57
+    },
+    {
+      "beat": 24,
+      "section": "Về quê và bị tố",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Ngày hai mươi sáu tháng hai, năm một nghìn bốn trăm hai mươi chín, chiếu bắt Hãn được ban ra. Ông không chống cự. Ông theo quan quân áp giải về kinh. Đường về kinh đi qua sông Lô. Trên con sông ấy, số phận của ông sẽ được định đoạt.",
+      "narration_tts": "Ngày hai mươi sáu tháng hai, năm một nghìn bốn trăm hai mươi chín, chiếu bắt Hãn được ban ra. Ông không chống cự. Ông theo quan quân áp giải về kinh. Đường về kinh đi qua sông Lô. Trên con sông ấy, số phận của ông sẽ được định đoạt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: soldiers escorting a man along a river road at dawn, mist over water, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 25,
+      "section": "Thuyền lật trên sông Lô",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Thuyền áp giải đi giữa dòng sông Lô. Hãn ngồi trên thuyền, nhìn nước trôi. Ông biết mình khó sống. Nhưng ông vẫn nói một lời khấn, như người gửi lại lời cuối cho trời đất. Lời khấn ấy, Đại Việt thông sử ghi lại đầy đủ, từng chữ một.",
+      "narration_tts": "Thuyền áp giải đi giữa dòng sông Lô. Hãn ngồi trên thuyền, nhìn nước trôi. Ông biết mình khó sống. Nhưng ông vẫn nói một lời khấn, như người gửi lại lời cuối cho trời đất. Lời khấn ấy, Đại Việt thông sử ghi lại đầy đủ, từng chữ một.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a boat in the middle of a wide river, grey sky, calm water, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 26,
+      "section": "Thuyền lật trên sông Lô",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Ông khấn rằng: Tôi với Hoàng thượng cùng mưu cứu nước, cứu dân, nay sự nghiệp lớn đã thành, Hoàng thượng nghe lời dèm mà hại tôi. Hoàng thiên biết xin soi xét cho. Lời khấn không oán trách nhiều. Chỉ là một lời gửi lên trời, xin trời làm chứng.",
+      "narration_tts": "Ông khấn rằng: Tôi với Hoàng thượng cùng mưu cứu nước, cứu dân, nay sự nghiệp lớn đã thành, Hoàng thượng nghe lời dèm mà hại tôi. Hoàng thiên biết xin soi xét cho. Lời khấn không oán trách nhiều. Chỉ là một lời gửi lên trời, xin trời làm chứng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a man kneeling on a boat, hands raised to a stormy sky, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 27,
+      "section": "Thuyền lật trên sông Lô",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Khấn xong, gió to nổi lên. Thuyền lật giữa dòng sông Lô. Bốn mươi hai lực sĩ trên thuyền chết đuối, cùng với Trần Nguyên Hãn. Chỉ hai gia đồng sống sót, bơi được vào bờ. Đó là bản sử chép chính, mà tập trước đã hứa với người nghe.",
+      "narration_tts": "Khấn xong, gió to nổi lên. Thuyền lật giữa dòng sông Lô. Bốn mươi hai lực sĩ trên thuyền chết đuối, cùng với Trần Nguyên Hãn. Chỉ hai gia đồng sống sót, bơi được vào bờ. Đó là bản sử chép chính, mà tập trước đã hứa với người nghe.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a capsized boat on a stormy river, waves and dark clouds, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 28,
+      "section": "Thuyền lật trên sông Lô",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Nhưng sử chép không chỉ một bản. Đế kỷ đệ nhất trong cùng bộ sử lại ghi ông tự sát. Bảo tàng Lịch sử kể lại là ông tự trầm mình. Ba bản, ba cách kể về cùng một cái chết. Kịch bản này theo bản thuyền lật, vì tập trước đã hứa như vậy.",
+      "narration_tts": "Nhưng sử chép không chỉ một bản. Đế kỷ đệ nhất trong cùng bộ sử lại ghi ông tự sát. Bảo tàng Lịch sử kể lại là ông tự trầm mình. Ba bản, ba cách kể về cùng một cái chết. Kịch bản này theo bản thuyền lật, vì tập trước đã hứa như vậy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old chronicle book open on a wooden desk, candlelight, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 29,
+      "section": "Thuyền lật trên sông Lô",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Đại Việt sử ký toàn thư không chép vụ chết này dưới đời Lê Lợi. Toàn thư chỉ có hai lời bàn về ông, một về công lao, một về cái chết. Sử chép rằng Lê Lợi già yếu, sợ chúa nhỏ, nên nghi kỵ. Đó là lời giải thích của sử.",
+      "narration_tts": "Đại Việt sử ký toàn thư không chép vụ chết này dưới đời Lê Lợi. Toàn thư chỉ có hai lời bàn về ông, một về công lao, một về cái chết. Sử chép rằng Lê Lợi già yếu, sợ chúa nhỏ, nên nghi kỵ. Đó là lời giải thích của sử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: ancient history books stacked in a quiet library, soft light, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 30,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Chết rồi, Hãn vẫn chưa yên. Vợ con ông bị bắt về kinh. Gia sản bị tịch thu. Một công thần đầu triều, chỉ trong một ngày, thành tội nhân. Người nhà ông không được chôn cất ông tử tế. Cái chết trên sông chỉ là bắt đầu của một nỗi oan dài.",
+      "narration_tts": "Chết rồi, Hãn vẫn chưa yên. Vợ con ông bị bắt về kinh. Gia sản bị tịch thu. Một công thần đầu triều, chỉ trong một ngày, thành tội nhân. Người nhà ông không được chôn cất ông tử tế. Cái chết trên sông chỉ là bắt đầu của một nỗi oan dài.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty house with open doors, wind moving the curtains, dusk, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 31,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Năm một nghìn bốn trăm năm mươi lăm, Lê Nhân Tông làm lễ đại xá. Nhân dịp ấy, triều đình trả lại ruộng đất cho nhà Hãn. Chỉ trả lại ruộng đất, không minh oan. Trả đất không phải là trả lại danh dự. Nhà Hãn nhận lại đất, nhưng tiếng oan vẫn còn đó.",
+      "narration_tts": "Năm một nghìn bốn trăm năm mươi lăm, Lê Nhân Tông làm lễ đại xá. Nhân dịp ấy, triều đình trả lại ruộng đất cho nhà Hãn. Chỉ trả lại ruộng đất, không minh oan. Trả đất không phải là trả lại danh dự. Nhà Hãn nhận lại đất, nhưng tiếng oan vẫn còn đó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: rice fields at sunset, a village in the distance, peaceful and quiet, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 32,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Đời Lê Thánh Tông, triều đình minh oan cho Lê Sát, cho Phạm Văn Xảo, cho Nguyễn Trãi. Nhưng không đả động gì tới Trần Nguyên Hãn. Tên ông vẫn nằm ngoài danh sách được minh oan. Người đời sau đọc đến đoạn ấy, thường dừng lại, và thở dài.",
+      "narration_tts": "Đời Lê Thánh Tông, triều đình minh oan cho Lê Sát, cho Phạm Văn Xảo, cho Nguyễn Trãi. Nhưng không đả động gì tới Trần Nguyên Hãn. Tên ông vẫn nằm ngoài danh sách được minh oan. Người đời sau đọc đến đoạn ấy, thường dừng lại, và thở dài.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a royal court hall in the morning light, empty throne, silence, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 33,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Ít lâu sau, Phạm Văn Xảo cũng bị giết, sử chép lệch nhau về năm. Hai công thần đầu triều Lê, cùng bị vu phản, cùng chết theo lời sử. Xảo được minh oan đời Lê Thánh Tông. Hãn thì không. Cùng một án, hai số phận khác nhau. Sử không giải thích vì sao.",
+      "narration_tts": "Ít lâu sau, Phạm Văn Xảo cũng bị giết, sử chép lệch nhau về năm. Hai công thần đầu triều Lê, cùng bị vu phản, cùng chết theo lời sử. Xảo được minh oan đời Lê Thánh Tông. Hãn thì không. Cùng một án, hai số phận khác nhau. Sử không giải thích vì sao.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two old stone steles standing in a quiet field, grass and mist, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 34,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Phải tới nhà Mạc, ông mới được truy phong Tả tướng quốc, Trung liệt Đại vương. Gần một trăm năm sau ngày thuyền lật, một triều đại khác mới trả lại cho ông chức tước cũ. Danh hiệu đến muộn, nhưng vẫn đến. Người đời sau nhớ ông bằng danh hiệu ấy.",
+      "narration_tts": "Phải tới nhà Mạc, ông mới được truy phong Tả tướng quốc, Trung liệt Đại vương. Gần một trăm năm sau ngày thuyền lật, một triều đại khác mới trả lại cho ông chức tước cũ. Danh hiệu đến muộn, nhưng vẫn đến. Người đời sau nhớ ông bằng danh hiệu ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancestral shrine with incense smoke, mountains behind, evening, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 35,
+      "section": "Hậu quả và minh oan muộn",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Nhưng Hãn có thật bị oan không? Sử gia đời sau vẫn tranh cãi. Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho rằng Hãn và Xảo thực sự có tội, Lê Lợi xử đúng pháp luật. Phía ngược lại, lời bàn Toàn thư và Cương mục khẳng định ông bị vu cáo.",
+      "narration_tts": "Nhưng Hãn có thật bị oan không? Sử gia đời sau vẫn tranh cãi. Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho rằng Hãn và Xảo thực sự có tội, Lê Lợi xử đúng pháp luật. Phía ngược lại, lời bàn Toàn thư và Cương mục khẳng định ông bị vu cáo.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: scholars debating around a low table with scrolls, lamplight, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 36,
+      "section": "Sử chép như vậy",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Kịch bản đêm nay không kết luận thay sử. Ta chỉ kể lại những gì sử chép, và ghi rõ chỗ nào sử gia còn nghi ngờ. Hãn có tội hay bị oan, người nghe tự ngẫm. Còn sử chỉ ghi lại một con thuyền lật trên sông Lô, vào một ngày tháng hai.",
+      "narration_tts": "Kịch bản đêm nay không kết luận thay sử. Ta chỉ kể lại những gì sử chép, và ghi rõ chỗ nào sử gia còn nghi ngờ. Hãn có tội hay bị oan, người nghe tự ngẫm. Còn sử chỉ ghi lại một con thuyền lật trên sông Lô, vào một ngày tháng hai.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm river at dusk, a single boat drifting, birds in the sky, no faces, no text",
+      "word_count": 54
+    },
+    {
+      "beat": 37,
+      "section": "Sử chép như vậy",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Một đời danh tướng, kết thúc giữa dòng sông. Ông thắng giặc Minh, giữ được nước, rồi chết vì một lời tố. Phạm Lãi rời đi kịp lúc. Hãn thì không. Câu chuyện của ông, vì vậy, buồn hơn câu chuyện của Phạm Lãi. Và cũng đáng nhớ hơn.",
+      "narration_tts": "Một đời danh tướng, kết thúc giữa dòng sông. Ông thắng giặc Minh, giữ được nước, rồi chết vì một lời tố. Phạm Lãi rời đi kịp lúc. Hãn thì không. Câu chuyện của ông, vì vậy, buồn hơn câu chuyện của Phạm Lãi. Và cũng đáng nhớ hơn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a river flowing between dark mountains under a grey sky, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 38,
+      "section": "Sử chép như vậy",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Đêm nay, ta khép lại câu chuyện của Trần Nguyên Hãn. Nhưng câu hỏi của ông vẫn còn đó, chưa ai trả lời. Vua tha cả đạo quân Minh, cho chúng về nước. Sao vua không tha một công thần? Câu hỏi ấy, sử để lại cho người đời sau.",
+      "narration_tts": "Đêm nay, ta khép lại câu chuyện của Trần Nguyên Hãn. Nhưng câu hỏi của ông vẫn còn đó, chưa ai trả lời. Vua tha cả đạo quân Minh, cho chúng về nước. Sao vua không tha một công thần? Câu hỏi ấy, sử để lại cho người đời sau.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet riverbank at night, stars above, a boat resting on shore, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 39,
+      "section": "Kết",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Vua tha cả đạo quân Minh, sao không tha một công thần? Câu hỏi ấy theo ta suốt tập này, và sẽ theo ta sang những tập sau. Vì án xưa không chỉ là chuyện của một người. Án xưa là chuyện của một thời.",
+      "narration_tts": "Vua tha cả đạo quân Minh, sao không tha một công thần? Câu hỏi ấy theo ta suốt tập này, và sẽ theo ta sang những tập sau. Vì án xưa không chỉ là chuyện của một người. Án xưa là chuyện của một thời.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a wide river at night under stars, mountains far away, no faces, no text",
+      "word_count": 45
+    },
+    {
+      "beat": 40,
+      "section": "Kết",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Đêm sau, ta kể tiếp một án xưa khác. Còn đêm nay, ta dừng lại ở đây, bên dòng sông Lô. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "narration_tts": "Đêm sau, ta kể tiếp một án xưa khác. Còn đêm nay, ta dừng lại ở đây, bên dòng sông Lô. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm river at night under stars, a boat drifting slowly away, no faces, no text",
+      "word_count": 45
+    }
+  ],
+  "full_script": "Đêm trước, ta đã hứa kể về một người. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Ông là danh tướng của Lam Sơn, là công thần đầu triều Lê. Đêm nay, ta kể câu chuyện của ông. Trước khi kể, ta mở bằng một chuyện nhỏ. Người đời kể lại rằng Trần Nguyên Hãn nuôi chim bồ câu truyền tin. Ông từng buộc thư cầu cứu vào chân chim, gửi về cho Lê Lợi. Viện binh đến Võ Ninh kịp lúc, giải được vòng vây. Chỉ là tương truyền. Chim bồ câu bay về trong đêm yên. Lá thư nhỏ buộc ở chân chim. Người nhận thư đọc vội, rồi lên đường ngay. Đêm ấy, ở Võ Ninh, vòng vây được mở. Nhưng người đời vẫn kể, và Hãn được suy tôn là Thánh tổ của lực lượng truyền tin. Ta kể chuyện chim trước, vì nó hợp với con người ông. Hãn không ồn ào. Ông làm việc lặng lẽ, tính xa, rồi đi đúng lúc. Cả đời ông có hai lần như vậy. Một lần, chim bay về cứu Võ Ninh. Một lần, ông xin về hưu, và không bao giờ trở lại. Trần Nguyên Hãn sinh năm một nghìn ba trăm chín mươi. Ông là cháu nội của Tư đồ Trần Nguyên Đán, dòng dõi Trần Quang Khải. Ông sinh ra trong một nhà võ, lớn lên giữa thời loạn. Loạn giặc Minh kéo dài, và ông chọn theo Lê Lợi. Hội thề Đông Quan là lời thề của nghĩa quân Lam Sơn. Trong danh sách ấy, tên Hãn đứng thứ hai, ngay sau Lê Lợi. Thứ hạng ấy nói lên vị trí của ông. Ông là người đứng đầu hàng ngũ, cùng Lê Lợi dựng cờ khởi nghĩa. Nghĩa quân Lam Sơn khởi nghĩa trong gian khó. Quân ít, lương thiếu, đất hẹp. Hãn theo Lê Lợi từ những ngày đầu. Ông đánh trận bằng sự chắc chắn, không liều. Mỗi bước đi, ông tính kỹ đường lui. Cách đánh ấy giúp nghĩa quân sống sót qua những năm khốn khó. Danh tướng không chỉ thắng trận. Danh tướng còn giữ được lòng người. Hãn được quân sĩ tin, được Lê Lợi trọng. Ông không tranh công, không khoe khoang. Trong nghĩa quân, người ta nhắc đến ông bằng sự kính trọng lặng lẽ. Và sử sau này cũng nhắc ông như vậy. Năm một nghìn bốn trăm hai mươi lăm, Hãn đem một nghìn quân và một con voi đánh Bố Chính. Quân Minh giữ thành, thế mạnh. Ông đánh nhanh, chiếm được thành, rồi tiến xuống phía nam. Tân Bình và Thuận Hóa được giải phóng. Dân hai xứ thở phào. Chiến thắng ở Bố Chính mở đường cho nghĩa quân. Từ đó, quân Lam Sơn tiến dần ra bắc, thế ngày càng mạnh. Hãn không dừng lại. Ông hiểu giặc chưa lui thì chưa thể nghỉ. Mỗi trận thắng, ông càng được tin cậy, và càng đi gần đến đỉnh cao của đời mình. Ngày hai mươi hai tháng mười một, năm một nghìn bốn trăm hai mươi sáu, quân Lam Sơn thắng ở Đông Bộ Đầu. Trận ấy mở đường vào Thăng Long. Hãn góp công lớn trong trận đánh. Quân Minh rối loạn. Thế cờ đổi chiều, và nghĩa quân từ chỗ giữ đất chuyển sang chỗ đuổi giặc. Tháng chín, năm một nghìn bốn trăm hai mươi bảy, Hãn được phong Thái úy. Cùng năm ấy, ông hạ thành Xương Giang, chốt quan trọng của quân Minh ở phía bắc. Hạ được Xương Giang, đường tiếp viện của giặc bị cắt một đoạn dài. Quân Minh trong thành Thăng Long ngày càng bí. Rồi ông chặn đường lương của quân Minh ở Chi Lăng và Xương Giang. Đoàn lương bị chặn, quân Minh đói dần. Đánh giặc không chỉ đánh bằng gươm giáo. Chặn được lương, giặc tự yếu. Đó là cách đánh của một người tính xa. Quân Minh xin hòa, rồi rút về nước. Đất nước sạch bóng giặc sau nhiều năm kháng chiến. Công của Hãn được ghi nhận rõ ràng. Năm một nghìn bốn trăm hai mươi tám, ông được phong Tả tướng quốc. Đó là chức cao nhất trong triều. Đỉnh cao đến nhanh, và Hãn biết đỉnh cao cũng nguy hiểm. Ông đã thấy nhiều công thần chết vì vua nghi kỵ. Lịch sử xưa nay vẫn vậy. Người lập công lớn, khi thái bình, bỗng thành người đáng sợ. Hãn nhìn thấy điều ấy sớm hơn nhiều người khác. Năm một nghìn bốn trăm hai mươi chín, Hãn xin về hưu. Ông muốn rời triều đình, về quê sống yên. Lời xin ấy là thật lòng. Ông không ham quyền, không tiếc chức. Ông chỉ muốn sống nốt đời mình trong yên tĩnh, xa chốn quan trường đầy nghi kỵ. Trước khi về, Hãn nói riêng với người thân cận một câu. Ông nói: Nhà vua có tướng như Việt vương Câu Tiễn, cho nên, ta không thể yên hưởng vui sướng được. Câu nói ấy được Đại Việt thông sử ghi lại. Nó trở thành câu nói nổi tiếng nhất đời ông. Câu Tiễn là vua nước Việt thời xưa, có tướng cổ dài, mép quạ, tức là tướng chim. Ông diệt được nước Ngô, rồi giết công thần. Phạm Lãi nhìn ra điều ấy sớm, rời đi kịp lúc nên sống. Hãn biết chuyện ấy, và sợ mình không kịp như Phạm Lãi. Sử gia Trần Quốc Vượng sau này cũng dùng chính so sánh Phạm Lãi khi bàn về Hãn. Phạm Lãi rời Câu Tiễn kịp lúc nên sống. Hãn biết trước mà không rời được. Đó là xương sống của câu chuyện đêm nay. Biết trước, mà không thoát được. Vì sao Hãn không rời được? Ông đã xin về hưu, đã rời triều đình. Nhưng rời triều đình chưa phải là rời khỏi tầm mắt của vua. Ông về quê, nhưng quê ông vẫn trong nước của vua. Vua vẫn nhớ đến ông, ngày ngày, như nhớ một mối lo chưa dứt. Có người hỏi, vì sao Hãn không trốn đi xa như Phạm Lãi. Câu trả lời nằm trong thời của ông. Phạm Lãi sống thời chư hầu, đi đâu cũng có nước khác dung thân. Hãn sống thời đã thống nhất, đi đâu cũng là đất của vua Lê. Ông không còn chỗ để đi. Hãn về quê, xây nhà gạch hoa, đóng thuyền chở binh khí. Sử chép như vậy. Nhà gạch hoa là nhà của người giàu có, thuyền chở binh khí là thuyền của người chuẩn bị đánh nhau. Hay chỉ là thuyền của một tướng cũ giữ đồ nghề cũ? Sử không nói rõ. Nhưng có người đã nói thay. Người ta tố Hãn mưu phản. Tố rằng ông đóng thuyền, chứa binh khí, là để làm phản. Vua nghe lời tố ấy. Lê Lợi lúc ấy đã già yếu, thái tử còn nhỏ. Toàn thư chép vua sợ chúa nhỏ, nên nghi kỵ. Một lời tố, gặp đúng lúc vua đang sợ, thành một bản án. Ngày hai mươi sáu tháng hai, năm một nghìn bốn trăm hai mươi chín, chiếu bắt Hãn được ban ra. Ông không chống cự. Ông theo quan quân áp giải về kinh. Đường về kinh đi qua sông Lô. Trên con sông ấy, số phận của ông sẽ được định đoạt. Thuyền áp giải đi giữa dòng sông Lô. Hãn ngồi trên thuyền, nhìn nước trôi. Ông biết mình khó sống. Nhưng ông vẫn nói một lời khấn, như người gửi lại lời cuối cho trời đất. Lời khấn ấy, Đại Việt thông sử ghi lại đầy đủ, từng chữ một. Ông khấn rằng: Tôi với Hoàng thượng cùng mưu cứu nước, cứu dân, nay sự nghiệp lớn đã thành, Hoàng thượng nghe lời dèm mà hại tôi. Hoàng thiên biết xin soi xét cho. Lời khấn không oán trách nhiều. Chỉ là một lời gửi lên trời, xin trời làm chứng. Khấn xong, gió to nổi lên. Thuyền lật giữa dòng sông Lô. Bốn mươi hai lực sĩ trên thuyền chết đuối, cùng với Trần Nguyên Hãn. Chỉ hai gia đồng sống sót, bơi được vào bờ. Đó là bản sử chép chính, mà tập trước đã hứa với người nghe. Nhưng sử chép không chỉ một bản. Đế kỷ đệ nhất trong cùng bộ sử lại ghi ông tự sát. Bảo tàng Lịch sử kể lại là ông tự trầm mình. Ba bản, ba cách kể về cùng một cái chết. Kịch bản này theo bản thuyền lật, vì tập trước đã hứa như vậy. Đại Việt sử ký toàn thư không chép vụ chết này dưới đời Lê Lợi. Toàn thư chỉ có hai lời bàn về ông, một về công lao, một về cái chết. Sử chép rằng Lê Lợi già yếu, sợ chúa nhỏ, nên nghi kỵ. Đó là lời giải thích của sử. Chết rồi, Hãn vẫn chưa yên. Vợ con ông bị bắt về kinh. Gia sản bị tịch thu. Một công thần đầu triều, chỉ trong một ngày, thành tội nhân. Người nhà ông không được chôn cất ông tử tế. Cái chết trên sông chỉ là bắt đầu của một nỗi oan dài. Năm một nghìn bốn trăm năm mươi lăm, Lê Nhân Tông làm lễ đại xá. Nhân dịp ấy, triều đình trả lại ruộng đất cho nhà Hãn. Chỉ trả lại ruộng đất, không minh oan. Trả đất không phải là trả lại danh dự. Nhà Hãn nhận lại đất, nhưng tiếng oan vẫn còn đó. Đời Lê Thánh Tông, triều đình minh oan cho Lê Sát, cho Phạm Văn Xảo, cho Nguyễn Trãi. Nhưng không đả động gì tới Trần Nguyên Hãn. Tên ông vẫn nằm ngoài danh sách được minh oan. Người đời sau đọc đến đoạn ấy, thường dừng lại, và thở dài. Ít lâu sau, Phạm Văn Xảo cũng bị giết, sử chép lệch nhau về năm. Hai công thần đầu triều Lê, cùng bị vu phản, cùng chết theo lời sử. Xảo được minh oan đời Lê Thánh Tông. Hãn thì không. Cùng một án, hai số phận khác nhau. Sử không giải thích vì sao. Phải tới nhà Mạc, ông mới được truy phong Tả tướng quốc, Trung liệt Đại vương. Gần một trăm năm sau ngày thuyền lật, một triều đại khác mới trả lại cho ông chức tước cũ. Danh hiệu đến muộn, nhưng vẫn đến. Người đời sau nhớ ông bằng danh hiệu ấy. Nhưng Hãn có thật bị oan không? Sử gia đời sau vẫn tranh cãi. Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho rằng Hãn và Xảo thực sự có tội, Lê Lợi xử đúng pháp luật. Phía ngược lại, lời bàn Toàn thư và Cương mục khẳng định ông bị vu cáo. Kịch bản đêm nay không kết luận thay sử. Ta chỉ kể lại những gì sử chép, và ghi rõ chỗ nào sử gia còn nghi ngờ. Hãn có tội hay bị oan, người nghe tự ngẫm. Còn sử chỉ ghi lại một con thuyền lật trên sông Lô, vào một ngày tháng hai. Một đời danh tướng, kết thúc giữa dòng sông. Ông thắng giặc Minh, giữ được nước, rồi chết vì một lời tố. Phạm Lãi rời đi kịp lúc. Hãn thì không. Câu chuyện của ông, vì vậy, buồn hơn câu chuyện của Phạm Lãi. Và cũng đáng nhớ hơn. Đêm nay, ta khép lại câu chuyện của Trần Nguyên Hãn. Nhưng câu hỏi của ông vẫn còn đó, chưa ai trả lời. Vua tha cả đạo quân Minh, cho chúng về nước. Sao vua không tha một công thần? Câu hỏi ấy, sử để lại cho người đời sau. Vua tha cả đạo quân Minh, sao không tha một công thần? Câu hỏi ấy theo ta suốt tập này, và sẽ theo ta sang những tập sau. Vì án xưa không chỉ là chuyện của một người. Án xưa là chuyện của một thời. Đêm sau, ta kể tiếp một án xưa khác. Còn đêm nay, ta dừng lại ở đây, bên dòng sông Lô. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "full_script_tts": "Đêm trước, ta đã hứa kể về một người. Người ấy là Trần Nguyên Hãn. Năm một nghìn bốn trăm hai mươi chín, thuyền của ông lật trên sông Lô. Ông là danh tướng của Lam Sơn, là công thần đầu triều Lê. Đêm nay, ta kể câu chuyện của ông. Trước khi kể, ta mở bằng một chuyện nhỏ. Người đời kể lại rằng Trần Nguyên Hãn nuôi chim bồ câu truyền tin. Ông từng buộc thư cầu cứu vào chân chim, gửi về cho Lê Lợi. Viện binh đến Võ Ninh kịp lúc, giải được vòng vây. Chỉ là tương truyền. Chim bồ câu bay về trong đêm yên. Lá thư nhỏ buộc ở chân chim. Người nhận thư đọc vội, rồi lên đường ngay. Đêm ấy, ở Võ Ninh, vòng vây được mở. Nhưng người đời vẫn kể, và Hãn được suy tôn là Thánh tổ của lực lượng truyền tin. Ta kể chuyện chim trước, vì nó hợp với con người ông. Hãn không ồn ào. Ông làm việc lặng lẽ, tính xa, rồi đi đúng lúc. Cả đời ông có hai lần như vậy. Một lần, chim bay về cứu Võ Ninh. Một lần, ông xin về hưu, và không bao giờ trở lại. Trần Nguyên Hãn sinh năm một nghìn ba trăm chín mươi. Ông là cháu nội của Tư đồ Trần Nguyên Đán, dòng dõi Trần Quang Khải. Ông sinh ra trong một nhà võ, lớn lên giữa thời loạn. Loạn giặc Minh kéo dài, và ông chọn theo Lê Lợi. Hội thề Đông Quan là lời thề của nghĩa quân Lam Sơn. Trong danh sách ấy, tên Hãn đứng thứ hai, ngay sau Lê Lợi. Thứ hạng ấy nói lên vị trí của ông. Ông là người đứng đầu hàng ngũ, cùng Lê Lợi dựng cờ khởi nghĩa. Nghĩa quân Lam Sơn khởi nghĩa trong gian khó. Quân ít, lương thiếu, đất hẹp. Hãn theo Lê Lợi từ những ngày đầu. Ông đánh trận bằng sự chắc chắn, không liều. Mỗi bước đi, ông tính kỹ đường lui. Cách đánh ấy giúp nghĩa quân sống sót qua những năm khốn khó. Danh tướng không chỉ thắng trận. Danh tướng còn giữ được lòng người. Hãn được quân sĩ tin, được Lê Lợi trọng. Ông không tranh công, không khoe khoang. Trong nghĩa quân, người ta nhắc đến ông bằng sự kính trọng lặng lẽ. Và sử sau này cũng nhắc ông như vậy. Năm một nghìn bốn trăm hai mươi lăm, Hãn đem một nghìn quân và một con voi đánh Bố Chính. Quân Minh giữ thành, thế mạnh. Ông đánh nhanh, chiếm được thành, rồi tiến xuống phía nam. Tân Bình và Thuận Hóa được giải phóng. Dân hai xứ thở phào. Chiến thắng ở Bố Chính mở đường cho nghĩa quân. Từ đó, quân Lam Sơn tiến dần ra bắc, thế ngày càng mạnh. Hãn không dừng lại. Ông hiểu giặc chưa lui thì chưa thể nghỉ. Mỗi trận thắng, ông càng được tin cậy, và càng đi gần đến đỉnh cao của đời mình. Ngày hai mươi hai tháng mười một, năm một nghìn bốn trăm hai mươi sáu, quân Lam Sơn thắng ở Đông Bộ Đầu. Trận ấy mở đường vào Thăng Long. Hãn góp công lớn trong trận đánh. Quân Minh rối loạn. Thế cờ đổi chiều, và nghĩa quân từ chỗ giữ đất chuyển sang chỗ đuổi giặc. Tháng chín, năm một nghìn bốn trăm hai mươi bảy, Hãn được phong Thái úy. Cùng năm ấy, ông hạ thành Xương Giang, chốt quan trọng của quân Minh ở phía bắc. Hạ được Xương Giang, đường tiếp viện của giặc bị cắt một đoạn dài. Quân Minh trong thành Thăng Long ngày càng bí. Rồi ông chặn đường lương của quân Minh ở Chi Lăng và Xương Giang. Đoàn lương bị chặn, quân Minh đói dần. Đánh giặc không chỉ đánh bằng gươm giáo. Chặn được lương, giặc tự yếu. Đó là cách đánh của một người tính xa. Quân Minh xin hòa, rồi rút về nước. Đất nước sạch bóng giặc sau nhiều năm kháng chiến. Công của Hãn được ghi nhận rõ ràng. Năm một nghìn bốn trăm hai mươi tám, ông được phong Tả tướng quốc. Đó là chức cao nhất trong triều. Đỉnh cao đến nhanh, và Hãn biết đỉnh cao cũng nguy hiểm. Ông đã thấy nhiều công thần chết vì vua nghi kỵ. Lịch sử xưa nay vẫn vậy. Người lập công lớn, khi thái bình, bỗng thành người đáng sợ. Hãn nhìn thấy điều ấy sớm hơn nhiều người khác. Năm một nghìn bốn trăm hai mươi chín, Hãn xin về hưu. Ông muốn rời triều đình, về quê sống yên. Lời xin ấy là thật lòng. Ông không ham quyền, không tiếc chức. Ông chỉ muốn sống nốt đời mình trong yên tĩnh, xa chốn quan trường đầy nghi kỵ. Trước khi về, Hãn nói riêng với người thân cận một câu. Ông nói: Nhà vua có tướng như Việt vương Câu Tiễn, cho nên, ta không thể yên hưởng vui sướng được. Câu nói ấy được Đại Việt thông sử ghi lại. Nó trở thành câu nói nổi tiếng nhất đời ông. Câu Tiễn là vua nước Việt thời xưa, có tướng cổ dài, mép quạ, tức là tướng chim. Ông diệt được nước Ngô, rồi giết công thần. Phạm Lãi nhìn ra điều ấy sớm, rời đi kịp lúc nên sống. Hãn biết chuyện ấy, và sợ mình không kịp như Phạm Lãi. Sử gia Trần Quốc Vượng sau này cũng dùng chính so sánh Phạm Lãi khi bàn về Hãn. Phạm Lãi rời Câu Tiễn kịp lúc nên sống. Hãn biết trước mà không rời được. Đó là xương sống của câu chuyện đêm nay. Biết trước, mà không thoát được. Vì sao Hãn không rời được? Ông đã xin về hưu, đã rời triều đình. Nhưng rời triều đình chưa phải là rời khỏi tầm mắt của vua. Ông về quê, nhưng quê ông vẫn trong nước của vua. Vua vẫn nhớ đến ông, ngày ngày, như nhớ một mối lo chưa dứt. Có người hỏi, vì sao Hãn không trốn đi xa như Phạm Lãi. Câu trả lời nằm trong thời của ông. Phạm Lãi sống thời chư hầu, đi đâu cũng có nước khác dung thân. Hãn sống thời đã thống nhất, đi đâu cũng là đất của vua Lê. Ông không còn chỗ để đi. Hãn về quê, xây nhà gạch hoa, đóng thuyền chở binh khí. Sử chép như vậy. Nhà gạch hoa là nhà của người giàu có, thuyền chở binh khí là thuyền của người chuẩn bị đánh nhau. Hay chỉ là thuyền của một tướng cũ giữ đồ nghề cũ? Sử không nói rõ. Nhưng có người đã nói thay. Người ta tố Hãn mưu phản. Tố rằng ông đóng thuyền, chứa binh khí, là để làm phản. Vua nghe lời tố ấy. Lê Lợi lúc ấy đã già yếu, thái tử còn nhỏ. Toàn thư chép vua sợ chúa nhỏ, nên nghi kỵ. Một lời tố, gặp đúng lúc vua đang sợ, thành một bản án. Ngày hai mươi sáu tháng hai, năm một nghìn bốn trăm hai mươi chín, chiếu bắt Hãn được ban ra. Ông không chống cự. Ông theo quan quân áp giải về kinh. Đường về kinh đi qua sông Lô. Trên con sông ấy, số phận của ông sẽ được định đoạt. Thuyền áp giải đi giữa dòng sông Lô. Hãn ngồi trên thuyền, nhìn nước trôi. Ông biết mình khó sống. Nhưng ông vẫn nói một lời khấn, như người gửi lại lời cuối cho trời đất. Lời khấn ấy, Đại Việt thông sử ghi lại đầy đủ, từng chữ một. Ông khấn rằng: Tôi với Hoàng thượng cùng mưu cứu nước, cứu dân, nay sự nghiệp lớn đã thành, Hoàng thượng nghe lời dèm mà hại tôi. Hoàng thiên biết xin soi xét cho. Lời khấn không oán trách nhiều. Chỉ là một lời gửi lên trời, xin trời làm chứng. Khấn xong, gió to nổi lên. Thuyền lật giữa dòng sông Lô. Bốn mươi hai lực sĩ trên thuyền chết đuối, cùng với Trần Nguyên Hãn. Chỉ hai gia đồng sống sót, bơi được vào bờ. Đó là bản sử chép chính, mà tập trước đã hứa với người nghe. Nhưng sử chép không chỉ một bản. Đế kỷ đệ nhất trong cùng bộ sử lại ghi ông tự sát. Bảo tàng Lịch sử kể lại là ông tự trầm mình. Ba bản, ba cách kể về cùng một cái chết. Kịch bản này theo bản thuyền lật, vì tập trước đã hứa như vậy. Đại Việt sử ký toàn thư không chép vụ chết này dưới đời Lê Lợi. Toàn thư chỉ có hai lời bàn về ông, một về công lao, một về cái chết. Sử chép rằng Lê Lợi già yếu, sợ chúa nhỏ, nên nghi kỵ. Đó là lời giải thích của sử. Chết rồi, Hãn vẫn chưa yên. Vợ con ông bị bắt về kinh. Gia sản bị tịch thu. Một công thần đầu triều, chỉ trong một ngày, thành tội nhân. Người nhà ông không được chôn cất ông tử tế. Cái chết trên sông chỉ là bắt đầu của một nỗi oan dài. Năm một nghìn bốn trăm năm mươi lăm, Lê Nhân Tông làm lễ đại xá. Nhân dịp ấy, triều đình trả lại ruộng đất cho nhà Hãn. Chỉ trả lại ruộng đất, không minh oan. Trả đất không phải là trả lại danh dự. Nhà Hãn nhận lại đất, nhưng tiếng oan vẫn còn đó. Đời Lê Thánh Tông, triều đình minh oan cho Lê Sát, cho Phạm Văn Xảo, cho Nguyễn Trãi. Nhưng không đả động gì tới Trần Nguyên Hãn. Tên ông vẫn nằm ngoài danh sách được minh oan. Người đời sau đọc đến đoạn ấy, thường dừng lại, và thở dài. Ít lâu sau, Phạm Văn Xảo cũng bị giết, sử chép lệch nhau về năm. Hai công thần đầu triều Lê, cùng bị vu phản, cùng chết theo lời sử. Xảo được minh oan đời Lê Thánh Tông. Hãn thì không. Cùng một án, hai số phận khác nhau. Sử không giải thích vì sao. Phải tới nhà Mạc, ông mới được truy phong Tả tướng quốc, Trung liệt Đại vương. Gần một trăm năm sau ngày thuyền lật, một triều đại khác mới trả lại cho ông chức tước cũ. Danh hiệu đến muộn, nhưng vẫn đến. Người đời sau nhớ ông bằng danh hiệu ấy. Nhưng Hãn có thật bị oan không? Sử gia đời sau vẫn tranh cãi. Lê Quý Đôn, Trần Quốc Vượng, Tạ Chí Đại Trường cho rằng Hãn và Xảo thực sự có tội, Lê Lợi xử đúng pháp luật. Phía ngược lại, lời bàn Toàn thư và Cương mục khẳng định ông bị vu cáo. Kịch bản đêm nay không kết luận thay sử. Ta chỉ kể lại những gì sử chép, và ghi rõ chỗ nào sử gia còn nghi ngờ. Hãn có tội hay bị oan, người nghe tự ngẫm. Còn sử chỉ ghi lại một con thuyền lật trên sông Lô, vào một ngày tháng hai. Một đời danh tướng, kết thúc giữa dòng sông. Ông thắng giặc Minh, giữ được nước, rồi chết vì một lời tố. Phạm Lãi rời đi kịp lúc. Hãn thì không. Câu chuyện của ông, vì vậy, buồn hơn câu chuyện của Phạm Lãi. Và cũng đáng nhớ hơn. Đêm nay, ta khép lại câu chuyện của Trần Nguyên Hãn. Nhưng câu hỏi của ông vẫn còn đó, chưa ai trả lời. Vua tha cả đạo quân Minh, cho chúng về nước. Sao vua không tha một công thần? Câu hỏi ấy, sử để lại cho người đời sau. Vua tha cả đạo quân Minh, sao không tha một công thần? Câu hỏi ấy theo ta suốt tập này, và sẽ theo ta sang những tập sau. Vì án xưa không chỉ là chuyện của một người. Án xưa là chuyện của một thời. Đêm sau, ta kể tiếp một án xưa khác. Còn đêm nay, ta dừng lại ở đây, bên dòng sông Lô. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon."
+  }
+}

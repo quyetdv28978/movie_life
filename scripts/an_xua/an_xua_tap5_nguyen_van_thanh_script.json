@@ -9,7 +9,7 @@
     "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
     "format": "Serial Án xưa Việt Nam (6 tập x ~10 phút, 1328-1868, cao trào Lệ Chi Viên ở tập 4); tập 5 là tập đầu tiên ở triều Nguyễn, mở cặp bài trùng Thành–Duyệt dẫn sang tập 6 kết serial",
     "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Kẻ dâng thơ\" — kể qua điểm nhìn Lê Văn Duyệt; mở bằng hook bài thơ tám câu + kẻ dâng thơ, KHÔNG mở bằng góc \"vì một bài thơ\"; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
-    "structure": "Mở (hook: bài thơ tám câu và kẻ dâng thơ; định vị gần bốn trăm năm sau tập 4, sang triều Nguyễn) / Thân (các trạm đời theo trình tự thời gian: công thần số một triều Nguyễn -> hiềm khích Thành–Duyệt -> bài thơ tám câu -> bài thơ tới tay Duyệt -> mật tâu, thúc ép xét xử -> tháng 4/1816 mất chức -> 1817 chết trong ngục -> tờ bày tỏ) / Kết (minh oan 1868 + cầu nối Duyệt bị xử trên mộ ở tập 6)",
+    "structure": "Mở (hook: bài thơ tám câu và kẻ dâng thơ; định vị gần bốn trăm năm sau tập 4, sang triều Nguyễn) / Thân (các trạm đời theo trình tự thời gian: công thần số một triều Nguyễn -> hiềm khích Thành–Duyệt -> bài thơ tám câu -> bài thơ tới tay Duyệt -> mật tâu, thúc ép xét xử -> tháng 4/1816 mất chức -> 1817 chết ở nhà quan -> tờ bày tỏ) / Kết (minh oan 1868 + cầu nối Duyệt bị xử trên mộ ở tập 6)",
     "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
     "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
     "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1-2: mở bằng hook theo góc chốt của brief sửa đổi, thân kể theo trình tự thời gian, kết bằng minh oan 1868 + cầu nối rõ sang tập 6 (Duyệt dâng thơ -> Duyệt bị xử trên mộ); tờ bày tỏ chỉ 2 beat nhỏ ở cuối thân, không làm cao trào"
@@ -21,7 +21,7 @@
   "actual_word_count": 1944,
   "word_count": 1944,
   "beats_count": 40,
-  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; con trai chốt Nguyễn Văn Thuyên, không dùng Tuyên, không khẳng định phò mã, chỉ viết con trưởng; năm chết chốt 1817, 1816 chỉ là năm thu ấn mất chức; nắm vạt áo Nguyễn Văn Thành theo chính sử, tuyệt đối không dùng bản nắm áo vua; Duyệt mật tâu, thúc ép xét xử, không viết đích thân xét xử; tờ bày tỏ chỉ 2 beat nhỏ, không làm cao trào hay góc kể; không mở bằng góc vì một bài thơ; không đưa số view đối thủ vào kịch bản; không dùng giai thoại chén rượu trước trận / chuyện lập thái tử (research chưa xác minh). Đợt sửa #1913 (trả #1912): tên chốt Nguyễn Hựu Nghi; beat 15 bỏ chi tiết chưa xác minh; beat 26 sửa chiều lời nói (Thành nói với Hoàng Công Lý); beat 24 giam ở nhà quân Thị lang; beat 27 chết ngay hôm ấy ở nhà quan; full_script/full_script_tts tạo lại từ narration_tts các beat; không còn ký tự lỗi U+FFFD.",
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; con trai chốt Nguyễn Văn Thuyên, không dùng Tuyên, không khẳng định phò mã, chỉ viết con trưởng; năm chết chốt 1817, 1816 chỉ là năm thu ấn mất chức; nắm vạt áo Nguyễn Văn Thành theo chính sử, tuyệt đối không dùng bản nắm áo vua; Duyệt mật tâu, thúc ép xét xử, không viết đích thân xét xử; tờ bày tỏ chỉ 2 beat nhỏ, không làm cao trào hay góc kể; không mở bằng góc vì một bài thơ; không đưa số view đối thủ vào kịch bản; không dùng giai thoại chén rượu trước trận / chuyện lập thái tử (research chưa xác minh). Đợt sửa #1913 (trả #1912): tên chốt Nguyễn Hựu Nghi; beat 15 bỏ chi tiết chưa xác minh; beat 26 sửa chiều lời nói (Thành nói với Hoàng Công Lý); beat 24 giam ở nhà quân Thị lang; beat 27 chết ngay hôm ấy ở nhà quan; full_script/full_script_tts tạo lại từ narration_tts các beat; không còn ký tự lỗi U+FFFD. Đợt duyệt lại #1919 (trả #1913): research ĐẠT — 6 điểm đã sửa đúng; research sửa 2 metadata cho nhất quán (beat 28 section 'Năm 1817, trong ngục' -> 'Năm 1817, bị giam'; style_analysis.structure '1817 chết trong ngục' -> '1817 chết ở nhà quan'); narration không đổi.",
   "tts_rules": [
     "narration_tts thuần tiếng Việt có dấu",
     "cấm chữ số thô 0-9",
@@ -454,7 +454,7 @@
     },
     {
       "beat": 28,
-      "section": "Năm 1817, trong ngục",
+      "section": "Năm 1817, bị giam",
       "start_sec": 405,
       "end_sec": 420,
       "narration_display": "Con trai ông, Nguyễn Văn Thuyên, bị xử chém. Cha chết ở nhà quan, con chết dưới lưỡi gươm. Một nhà công thần, một bài thơ, hai cái chết. Triều Nguyễn mở ra bằng công lao của họ, và cũng khép lại một nhà bằng hai câu thơ.",

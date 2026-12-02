@@ -290,7 +290,14 @@ class TestMVP(unittest.TestCase):
                 fail_on_error=True,
             )
             self.assertEqual(rev["status"], "pass")
-            self.assertGreaterEqual(len(rev["keyframes"]), 1)
+            self.assertEqual(rev["fps"], 30)
+            self.assertEqual(rev["probe"]["fps"], 30)
+            self.assertIsInstance(rev["sub_max_chars"], int)
+            self.assertGreater(rev["sub_max_chars"], 0)
+            self.assertEqual(rev["subtitle_check"]["sub_max_chars"], rev["sub_max_chars"])
+            self.assertEqual(rev["review_frames_source"], "ass_top5_longest_cue_midpoints")
+            self.assertEqual(rev["review_frames"], rev["keyframes"])
+            self.assertGreaterEqual(len(rev["review_frames"]), 1)
 
             # Fail-closed check: wrong resolution must raise RuntimeError
             with self.assertRaises(RuntimeError):

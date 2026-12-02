@@ -482,10 +482,24 @@ def probe_media_streams(path: Path) -> dict[str, Any]:
     streams = data.get("streams") or []
     v_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
     a_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    fps: int | float | None = None
+    if v_stream and v_stream.get("r_frame_rate"):
+        parts = str(v_stream["r_frame_rate"]).split("/")
+        try:
+            num = float(parts[0])
+            den = float(parts[1]) if len(parts) > 1 else 1.0
+            if num > 0 and den > 0:
+                val = round(num / den, 3)
+                fps = int(val) if val.is_integer() else val
+        except (ValueError, ZeroDivisionError):
+            fps = None
+    if v_stream is not None:
+        v_stream["fps"] = fps
     fmt = data.get("format") or {}
     return {
         "duration_sec": round(float(fmt["duration"]), 2) if "duration" in fmt else None,
         "bytes": int(fmt["size"]) if "size" in fmt else path.stat().st_size,
+        "fps": fps,
         "video": v_stream,
         "audio": a_stream,
     }
@@ -852,7 +866,7 @@ def self_review_render(
     check_motion: bool = True,
     fail_on_error: bool = True,
 ) -> dict[str, Any]:
-    """Post-render self-review gate: ffprobe + audio volume + ASS checks + mid-cue keyframe extraction."""
+    """Post-render self-review gate: ffprobe + audio volume + ASS checks + mid-cue review-frame extraction."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -911,6 +925,7 @@ def self_review_render(
             prev_end_by_style: dict[str, float] = {}
             prev_default_plain: str | None = None
             wrap_check_limit = max(10, char_limit - 2)
+            max_line_chars = 0
             for idx, d in enumerate(dialogues, start=1):
                 st = d["style"]
                 if st in prev_end_by_style and d["start_sec"] < prev_end_by_style[st] - 0.05:
@@ -922,6 +937,8 @@ def self_review_render(
                 if len(sub_lines) > max_lines:
                     bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
                 for ln in sub_lines:
+                    if len(ln) > max_line_chars:
+                        max_line_chars = len(ln)
                     if len(ln) > char_limit:
                         bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
 
@@ -974,17 +991,22 @@ def self_review_render(
                 "play_res": f"{play_res[0]}x{play_res[1]}" if play_res else None,
                 "cue_count": len(dialogues),
                 "char_limit": char_limit,
+                "sub_max_chars": max_line_chars,
                 "violations": bad_lines,
             }
-            # Pick midpoints of the top-5 longest cues (sorted chronologically) for keyframe inspection
+            # Pick midpoints of the top-5 longest cues (sorted chronologically) for visual review-frame inspection
             ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]
             sample_timestamps = sorted(round((d["start_sec"] + d["end_sec"]) / 2.0, 2) for d in ranked)
 
-    keyframes: list[dict[str, Any]] = []
+    review_frames: list[dict[str, Any]] = []
+    review_frames_source: str | None = None
     if review_frames_dir is not None and dur and dur > 0:
         review_frames_dir.mkdir(parents=True, exist_ok=True)
-        if not sample_timestamps:
+        if sample_timestamps:
+            review_frames_source = "ass_top5_longest_cue_midpoints"
+        else:
             sample_timestamps = [round(dur * f, 2) for f in (0.15, 0.35, 0.55, 0.75, 0.9)]
+            review_frames_source = "duration_percentiles_15_35_55_75_90"
         for idx, ts in enumerate(sample_timestamps, start=1):
             clamped_ts = min(max(0.05, ts), max(0.05, dur - 0.1))
             frame_png = review_frames_dir / f"{mp4_path.stem}_frame_{idx:02d}_{clamped_ts:.2f}s.png"
@@ -1008,8 +1030,8 @@ def self_review_render(
             )
             fbytes = frame_png.stat().st_size if frame_png.exists() else 0
             if fbytes < 1000:
-                errors.append(f"Extracted keyframe too small/corrupt: {frame_png}")
-            keyframes.append({"timestamp_sec": clamped_ts, "file": str(frame_png), "bytes": fbytes})
+                errors.append(f"Extracted review frame too small/corrupt: {frame_png}")
+            review_frames.append({"timestamp_sec": clamped_ts, "file": str(frame_png), "bytes": fbytes})
 
     motion_check: dict[str, Any] = {"checked": False}
     if check_motion and v and dur and dur > 0:
@@ -1031,11 +1053,16 @@ def self_review_render(
     report = {
         "status": status,
         "mp4": str(mp4_path),
+        "fps": probe.get("fps"),
+        "sub_max_chars": sub_check.get("sub_max_chars"),
         "probe": probe,
         "audio_volume": audio_vol,
         "subtitle_check": sub_check,
         "motion_check": motion_check,
-        "keyframes": keyframes,
+        "review_frames": review_frames,
+        "review_frames_source": review_frames_source,
+        "review_frames_note": "Review frames extracted at subtitle midpoints (or duration percentiles), NOT H.264 IDR keyframe timestamps.",
+        "keyframes": review_frames,  # legacy alias for review_frames
         "errors": errors,
         "warnings": warnings,
     }

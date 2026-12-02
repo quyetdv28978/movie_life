@@ -1,0 +1,274 @@
+"""Tests for long-episode pipeline safety (#1292):
+1. korva_long_tts.py disk checkpoint/resume across mid-run SIGKILL.
+2. pre_normalize_audio() + render_b2_episode(audio_pre_normalized=True) single-pass video mux.
+3. benchmarks/render_long_episode.py generalized CLI end-to-end.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import wave
+from pathlib import Path
+
+from PIL import Image
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "benchmarks"))
+
+from movie_life.render import (  # noqa: E402
+    _measure_loudness,
+    check_motion_smoothness,
+    pre_normalize_audio,
+    render_b2_episode,
+)
+from render_long_episode import build_fast_visual_bed  # noqa: E402
+
+
+def _make_loud_wav(path: Path, seconds: float = 3.0, sr: int = 24000) -> Path:
+    random.seed(11)
+    n = int(seconds * sr)
+    samples = []
+    for i in range(n):
+        t = i / sr
+        tone = 0.4 * math.sin(2 * math.pi * 440 * t)
+        click = 0.85 if i % int(0.4 * sr) < 20 else 0.0
+        s = max(-0.98, min(0.98, tone + click))
+        samples.append(int(s * 32767))
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+    return path
+
+
+def _make_test_img(path: Path, color: tuple[int, int, int]) -> Path:
+    img = Image.new("RGB", (640, 360), color=color)
+    img.save(path, format="PNG")
+    return path
+
+
+class TestLongPipeline(unittest.TestCase):
+    def test_korva_tts_checkpoint_resume_after_kill(self) -> None:
+        """Kill korva_long_tts.py mid-run (SIGKILL), then re-run and verify resume from checkpoint."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            fake_pkg = td_path / "fake_site"
+            fake_pkg.mkdir()
+            calls_log = td_path / "synth_calls.log"
+            # Fake korvatts module: sleeps 0.35s per chunk so we can kill mid-run cleanly
+            (fake_pkg / "korvatts.py").write_text(
+                f"""import os, time, wave, struct, math
+from pathlib import Path
+CALLS = Path({str(calls_log)!r})
+class TTS:
+    def synthesize(self, text, voice="khanh_vy", lang="vi"):
+        with CALLS.open("a", encoding="utf-8") as f:
+            f.write(text + "\\n")
+        time.sleep(0.35)
+        sr = 24000
+        n = int(0.4 * sr)
+        samples = [int(0.2 * 32767 * math.sin(2 * math.pi * 330 * i / sr)) for i in range(n)]
+        return samples, sr
+    def save_audio(self, wav, path):
+        with wave.open(path, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24000)
+            wf.writeframes(struct.pack("<" + "h" * len(wav), *wav))
+""",
+                encoding="utf-8",
+            )
+
+            txt = td_path / "input.txt"
+            txt.write_text(
+                "Câu một ngắn gọn. Câu hai tiếp theo. Câu ba ở giữa. Câu bốn gần cuối. Câu năm kết thúc.",
+                encoding="utf-8",
+            )
+            out_wav = td_path / "out.wav"
+            ckpt_dir = td_path / "ckpt"
+            report_json = td_path / "report.json"
+
+            env = os.environ.copy()
+            env["PYTHONPATH"] = f"{fake_pkg}:{REPO / 'src'}"
+            cmd = [
+                sys.executable,
+                str(REPO / "benchmarks/korva_long_tts.py"),
+                "--text-file",
+                str(txt),
+                "--out-wav",
+                str(out_wav),
+                "--checkpoint-dir",
+                str(ckpt_dir),
+                "--report-json",
+                str(report_json),
+                "--max-chars",
+                "25",
+            ]
+
+            proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            # Wait until at least 2 chunks are checkpointed on disk, then SIGKILL
+            deadline = time.monotonic() + 10.0
+            while time.monotonic() < deadline:
+                done_chunks = list(ckpt_dir.glob("chunk_*.wav"))
+                if len(done_chunks) >= 2:
+                    break
+                time.sleep(0.1)
+            proc.send_signal(signal.SIGKILL)
+            proc.wait(timeout=5)
+
+            saved_before_resume = sorted(p.name for p in ckpt_dir.glob("chunk_*.wav"))
+            self.assertGreaterEqual(len(saved_before_resume), 2)
+            self.assertFalse(out_wav.exists())
+
+            # Re-run: must resume from saved checkpoints and only synthesize remaining chunks
+            res = subprocess.run(cmd, env=env, check=True, capture_output=True, text=True)
+            self.assertIn("RESUMED from checkpoint", res.stdout)
+            report = json.loads(report_json.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "ok")
+            self.assertGreaterEqual(report["resumed_chunks"], 2)
+            self.assertEqual(report["resumed_chunks"] + report["synthesized_chunks"], report["num_chunks"])
+            self.assertTrue(out_wav.exists())
+            self.assertGreater(report["audio_duration_sec"], 1.5)
+
+    def test_pre_normalize_and_single_pass_mux(self) -> None:
+        """pre_normalize_audio outputs -14 LUFS / TP <= -1.0 dBTP .m4a; render_b2_episode muxes with 0 TP retries."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            wav = _make_loud_wav(td_path / "hot.wav", seconds=3.0)
+            norm_m4a = td_path / "norm.m4a"
+            norm_res = pre_normalize_audio(wav, norm_m4a)
+            self.assertTrue(norm_m4a.exists())
+            self.assertEqual(norm_res["true_peak_status"], "pass")
+            self.assertLessEqual(norm_res["true_peak_dbtp"], -1.0)
+
+            bg_mp4 = td_path / "bg.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+                    "-i", "color=c=black:s=320x180:r=15:d=3",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(bg_mp4),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            out_mp4 = td_path / "ep.mp4"
+            res = render_b2_episode(bg_mp4, norm_m4a, out_mp4, audio_pre_normalized=True)
+            self.assertEqual(res["tp_rounds"], 0)
+            self.assertEqual(res["true_peak_status"], "pass")
+            self.assertTrue(res["audio_pre_normalized"])
+            m = _measure_loudness(out_mp4)
+            self.assertLessEqual(m["tp"], -1.0)
+
+    def test_render_long_episode_cli_e2e(self) -> None:
+        """Generalized render_long_episode.py CLI renders 4-beat script + audio + images to 1080p MP4."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            img_dir = td_path / "imgs"
+            img_dir.mkdir()
+            _make_test_img(img_dir / "img_01.png", (30, 60, 120))
+            _make_test_img(img_dir / "img_02.png", (120, 40, 60))
+            wav = _make_loud_wav(td_path / "narration.wav", seconds=4.0)
+            script = {
+                "title": "Test Long Episode",
+                "episode": "test_long_ep",
+                "beats": [
+                    {"beat": 1, "narration_display": "Beat 1 năm 2025.", "narration_tts": "Beat một năm hai nghìn không trăm hai mươi lăm.", "visual_prompt": "Original illustration, scene 1, no text."},
+                    {"beat": 2, "narration_display": "Beat 2 phân tích.", "narration_tts": "Beat hai phân tích.", "visual_prompt": "Original illustration, scene 2, no text."},
+                    {"beat": 3, "narration_display": "Beat 3 cao trào.", "narration_tts": "Beat ba cao trào.", "visual_prompt": "Original illustration, scene 3, no text."},
+                    {"beat": 4, "narration_display": "Đăng ký kênh nhé.", "narration_tts": "Đăng ký kênh nhé.", "visual_prompt": "Original illustration, scene 4, no text."},
+                ],
+            }
+            script_path = td_path / "script.json"
+            script_path.write_text(json.dumps(script, ensure_ascii=False), encoding="utf-8")
+            out_mp4 = td_path / "out.mp4"
+            work_dir = td_path / "work"
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO / "benchmarks/render_long_episode.py"),
+                    "--script-json", str(script_path),
+                    "--audio", str(wav),
+                    "--images-dir", str(img_dir),
+                    "--out-mp4", str(out_mp4),
+                    "--work-dir", str(work_dir),
+                    "--width", "640",
+                    "--height", "360",
+                    "--fps", "15",
+                    "--skip-self-review",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertTrue(out_mp4.exists())
+            rep = json.loads((work_dir / "render_report.json").read_text(encoding="utf-8"))
+            self.assertEqual(rep["beat_cuts_count"], 4)
+            self.assertEqual(rep["pre_normalize"]["true_peak_status"], "pass")
+            self.assertEqual(rep["render"]["true_peak_status"], "pass")
+
+    def test_pillow_subpixel_bed_smooth_and_jitter_detected(self) -> None:
+        """Pillow sub-pixel bed passes motion smoothness check; legacy zoompan jitter fails it."""
+        from PIL import ImageDraw
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            im = Image.new("RGB", (640, 426), color=(30, 35, 45))
+            dr = ImageDraw.Draw(im)
+            for x in range(0, 640, 8):
+                dr.line([(x, 0), (x, 426)], fill=((x * 7) % 180 + 40, (x * 5) % 160 + 40, 120), width=2)
+            for y in range(0, 426, 8):
+                dr.line([(0, y), (640, y)], fill=(120, (y * 7) % 180 + 40, (y * 3) % 160 + 40), width=2)
+            img_path = td_path / "textured.png"
+            im.save(img_path, format="PNG")
+
+            smooth_mp4 = td_path / "smooth.mp4"
+            bed_res = build_fast_visual_bed(
+                [img_path],
+                [4.0],
+                smooth_mp4,
+                width=640,
+                height=360,
+                fps=30,
+                static_last_beat=False,
+            )
+            self.assertEqual(bed_res["engine"], "pillow-subpixel-bicubic")
+            smooth_chk = check_motion_smoothness(smooth_mp4, width=640, height=360)
+            self.assertEqual(smooth_chk["status"], "pass", smooth_chk)
+            self.assertEqual(smooth_chk["jitter_windows_count"], 0)
+
+            # Replicate the old low-prescale zoompan stair-stepping jitter
+            jitter_mp4 = td_path / "jitter.mp4"
+            vf = (
+                "scale=747:420:force_original_aspect_ratio=increase,crop=747:420,"
+                "zoompan=z='1+0.12*on/120':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=120:s=640x360:fps=30"
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-i", str(img_path),
+                    "-t", "4.0", "-vf", vf,
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    str(jitter_mp4),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            jitter_chk = check_motion_smoothness(jitter_mp4, width=640, height=360)
+            self.assertEqual(jitter_chk["status"], "fail", jitter_chk)
+            self.assertGreaterEqual(jitter_chk["jitter_windows_count"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

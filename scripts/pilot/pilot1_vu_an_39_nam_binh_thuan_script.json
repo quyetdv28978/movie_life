@@ -1,0 +1,853 @@
+{
+ "title": "Pilot 1: Vụ án 39 năm Bình Thuận — Sau 45 năm, một dấu vân tay (1980–2026)",
+ "series": "Pilot — Kênh YouTube mới (Án xưa Việt Nam)",
+ "episode": "Pilot 1 — Vụ án 39 năm Bình Thuận (31/7/1980–01/2026) (~17,5 phút)",
+ "ep_id": "pilot1_vu_an_39_nam_binh_thuan",
+ "ref": "Task #1987 (research, hồ sơ toàn văn CĐ0, trả #1983 của agy) + task #1983 (agy giao viết CĐ0 Pilot 1, luồng v3); chốt 3 bên Điều 58 #1982; schema theo an_xua_tap6_le_van_duyet_script.json",
+ "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo hồ sơ research, không giật gân; nghi vấn ghi rõ là nghi vấn, tuyệt đối không kết tội; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+ "style_analysis": {
+  "video": "Kênh YouTube mới — video dài kể chậm theo trạm đời, giọng đều ru ngủ (pilot, 15–20 phút)",
+  "format": "Pilot 1 độc lập, không thuộc serial 6 tập; khung pilot đã chốt: 15–20 phút, 70 beats x 15s",
+  "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Vụ án 39 năm đã có bước ngoặt 2026\" — mở bằng dấu vân tay tháng 1/2026, quay ngược về 1980, kết bằng câu hỏi thời gian; câu ngắn, nhịp đều, không kết luận gắt",
+  "structure": "Mở (hook: dấu vân tay 2026 + disclaimer) / Thân (vụ án 1980 -> Khôi là ai -> dấu hiệu bất thường -> biến mất lần 1 -> biến mất lần 2 -> diễn biến 2021-2023 (xác định + đình chỉ vì hết thời hiệu + oan sai Võ Tê) -> diễn biến 2026 -> đề nghị phục hồi điều tra) / Kết (đối thủ và khoảng trống -> câu hỏi thời gian -> \"45 năm chờ một câu trả lời\" + CTA)",
+  "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+  "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+  "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng serial Án xưa: mở bằng hook theo góc chốt của research/agy, thân kể theo trình tự thời gian, kết bằng câu hỏi mở + CTA đăng ký + câu khép pilot; tuyệt đối không kết tội — Khôi/Sơn chỉ là nghi vấn, vân tay chỉ chứng minh một người dùng hai tên"
+ },
+ "duration_sec": 1050,
+ "duration_target_s": "900-1200",
+ "beat_duration_s": 15,
+ "target_word_count": "2900-3900",
+ "actual_word_count": 3356,
+ "word_count": 3356,
+ "beats_count": 70,
+ "qa_notes_applied": "70 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; tên người còn sống (Trương Đình Khôi/Lê Minh Sơn) chỉ dùng tên đã công khai trên báo chính thống, luôn gắn nghi vấn, tuyệt đối không kết tội; vân tay chỉ chứng minh một người dùng hai tên, không chứng minh hung thủ; disclaimer mở đầu; không mô tả máu me",
+ "tts_rules": [
+  "narration_tts thuần tiếng Việt có dấu",
+  "cấm chữ số thô 0-9",
+  "cấm %, / và viết tắt",
+  "mọi năm và số viết thành chữ",
+  "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+  "đọc chậm, ngắt câu theo dấu chấm"
+ ],
+ "disclaimer": "Thông tin tổng hợp từ báo chí chính thống (Tuổi Trẻ 13/08/2019, Dân Việt 16/01/2026); mọi tình tiết chưa có kết luận điều tra hay bản án của tòa đều chỉ là nghi vấn. Kịch bản kể lại theo hồ sơ research task #1987 (fact-check xong), viết lại bằng lời văn mới cho nhịp kể chậm, pilot 1 kênh YouTube mới. Giám định vân tay chỉ chứng minh Trương Đình Khôi và Lê Minh Sơn là cùng một người, không chứng minh ai là hung thủ.",
+ "sources": [
+  "Tuổi Trẻ 13/08/2019 — Vụ án 39 năm không tìm ra hung thủ: Người 2 lần 'biến mất' đầy bí ẩn (https://tuoitre.vn/vu-an-39-nam-khong-tim-ra-hung-thu-nguoi-2-lan-bien-mat-day-bi-an-20190813083735175.htm)",
+  "Dân Việt 16/01/2026 — Toàn cảnh và tình tiết mới trong kỳ án… 45 năm trước ở Bình Thuận, nay tỉnh Lâm Đồng (https://danviet.vn/toan-canh-va-tinh-tiet-moi-trong-ky-an-sat-hai-nguoi-cuop-vang-xay-ra-45-nam-truoc-o-binh-thuan-nay-tinh-lam-dong-d1395660.html)",
+  "Thông báo truy tìm số 206 (Công an Bình Thuận, 1999) — truy tìm Lê Minh Sơn",
+  "Hồ sơ research task #1987 (trả #1983 của agy; chốt 3 bên Điều 58 #1982; fact-check xong)",
+  "Video đối thủ kênh Lời Đồn Bí Ẩn (cuối 11/2026, nguồn duy nhất bài Tuổi Trẻ 2019)"
+ ],
+ "fact_check_sources": [
+  "Tuổi Trẻ 13/08/2019 (https://tuoitre.vn/vu-an-39-nam-khong-tim-ra-hung-thu-nguoi-2-lan-bien-mat-day-bi-an-20190813083735175.htm)",
+  "Dân Việt 16/01/2026 (https://danviet.vn/toan-canh-va-tinh-tiet-moi-trong-ky-an-sat-hai-nguoi-cuop-vang-xay-ra-45-nam-truoc-o-binh-thuan-nay-tinh-lam-dong-d1395660.html)"
+ ],
+ "proper_names_for_pronunciation_glossary": [
+  {
+   "name": "Phan Thị Khanh",
+   "type": "nhân vật",
+   "note": "đọc 'Phan Thị Khanh', nạn nhân, mất ngày 31/7/1980"
+  },
+  {
+   "name": "Trương Đình Khôi",
+   "type": "nhân vật",
+   "note": "đọc 'Trương Đình Khôi', NGHI VẤN, chưa có kết luận điều tra chính thức, tuyệt đối không kết tội"
+  },
+  {
+   "name": "Trương Đình Chi",
+   "type": "nhân vật",
+   "note": "đọc 'Trương Đình Chi', tên khác của Trương Đình Khôi"
+  },
+  {
+   "name": "Lê Minh Sơn",
+   "type": "nhân vật",
+   "note": "đọc 'Lê Minh Sơn', tên đổi của Trương Đình Khôi, NGHI VẤN"
+  },
+  {
+   "name": "Đỗ Thanh An",
+   "type": "nhân vật",
+   "note": "đọc 'Đỗ Thanh An', con trai nạn nhân, đề nghị phục hồi điều tra"
+  },
+  {
+   "name": "Võ Tê",
+   "type": "nhân vật",
+   "note": "đọc 'Võ Tê', người từng bị oan sai trong vụ án, mất năm 1994 trong thân phận bị can; gia đình được xin lỗi công khai 6/2022, bồi thường hơn 1,9 tỷ đồng 10/2023"
+  },
+  {
+   "name": "Hàm Tân",
+   "type": "địa danh",
+   "note": "đọc 'Hàm Tân', huyện ở Bình Thuận cũ, nay thuộc Lâm Đồng"
+  },
+  {
+   "name": "Tân Minh",
+   "type": "địa danh",
+   "note": "đọc 'Tân Minh', xã ở Hàm Tân"
+  },
+  {
+   "name": "Bình Thuận",
+   "type": "địa danh",
+   "note": "đọc 'Bình Thuận', tỉnh cũ, nay thuộc Lâm Đồng sau sáp nhập"
+  },
+  {
+   "name": "Lâm Đồng",
+   "type": "địa danh",
+   "note": "đọc 'Lâm Đồng', tỉnh thụ lý hồ sơ hiện nay"
+  },
+  {
+   "name": "Bình Định",
+   "type": "địa danh",
+   "note": "đọc 'Bình Định', nơi Khôi về nhà cha vợ và đổi tên"
+  },
+  {
+   "name": "Đồng Nai",
+   "type": "địa danh",
+   "note": "đọc 'Đồng Nai', nơi Khôi/Sơn đang trú (xã Xuân Thành)"
+  },
+  {
+   "name": "Xuân Thành",
+   "type": "địa danh",
+   "note": "đọc 'Xuân Thành', xã ở Đồng Nai"
+  },
+  {
+   "name": "Tuổi Trẻ",
+   "type": "báo",
+   "note": "đọc 'Tuổi Trẻ', nguồn 13/08/2019"
+  },
+  {
+   "name": "Dân Việt",
+   "type": "báo",
+   "note": "đọc 'Dân Việt', nguồn mới nhất 16/01/2026"
+  },
+  {
+   "name": "Lời Đồn Bí Ẩn",
+   "type": "kênh đối thủ",
+   "note": "đọc 'Lời Đồn Bí Ẩn', kênh đã ra video về vụ án cuối 11/2026"
+  }
+ ],
+ "language": "Tiếng Việt có dấu",
+ "brief_from": "research (#1987, hồ sơ toàn văn) + agy (#1983, giao viết CĐ0)",
+ "brief_task_id": 1987,
+ "previous_episode": "không có — pilot 1 độc lập, mở kênh YouTube mới",
+ "compliance_notes": [
+  "Góc chính chốt theo research #1987 + agy #1983 (Điều 58 #1982): 'Vụ án 39 năm đã có bước ngoặt 2026' — mở bằng dấu vân tay tháng 1/2026, quay ngược về 1980, kết bằng câu hỏi thời gian",
+  "Tên người còn sống (Trương Đình Khôi / Lê Minh Sơn): CHỈ dùng tên đã công khai trên báo chính thống; LUÔN gắn 'nghi vấn, chưa có kết luận điều tra chính thức'; TUYỆT ĐỐI KHÔNG kết tội (beats 12, 49-51, 67)",
+  "Bản sửa theo research #1990 (trả #1989, task #1990): bổ sung diễn biến 2021-2023 (xác định + thừa nhận theo hồ sơ Dân Việt 16/01/2026, đình chỉ vì hết thời hiệu, thực nghiệm hiện trường đầu 2022, xin lỗi công khai 6/2022, bồi thường oan sai hơn 1,9 tỷ đồng 10/2023, ông Võ Tê) và sửa 3 lỗi chi tiết (beat 6: nạn nhân 26 tuổi, đi rẫy về, cướp 1,6 lượng vàng; beat 15: vợ chồng Khôi không có nhà ở, ở nhờ nhà Phan Thanh; beat 38: bỏ câu gán cho Tuổi Trẻ kỳ 1); các câu 'chưa tìm ra hung thủ' đổi thành 'chưa có bản án của tòa / chưa có kết luận'; giữ 70 beats x 15s, Điều 58 vẫn giữ",
+  "Không nêu tên người liên quan nào chưa lên báo — chỉ nêu vai trò (điều tra viên, nhân chứng, gia đình, người làng)",
+  "Disclaimer mở đầu ở beat 2 + disclaimer đầy đủ ở trường disclaimer",
+  "Giám định vân tay CHỈ chứng minh Khôi = Sơn (một người dùng hai tên), KHÔNG chứng minh Khôi là hung thủ — nói rõ ở beats 47-49",
+  "Không mô tả máu me/rùng rợn — chỉ viết 'bà đã mất, trên người có nhiều vết chém' theo đúng hồ sơ",
+  "Khung pilot: 70 beats x 15s = 1050s (17,5 phút), trong khung 15-20 phút; tổng từ trong khung 2900-3900 của agy #1983 (research #1987 yêu cầu điều chỉnh từ khung serial 40 beats theo khung pilot đã chốt)",
+  "Số CMND hai tấm (260195903, 211660848) và ngày cấp (23/10/1978, 22/11/1995) lấy đúng hồ sơ research #1987; trong narration viết thành chữ từng chữ số, không chữ số thô",
+  "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; narration_display == narration_tts ở mọi beat",
+  "Đối thủ Lời Đồn Bí Ẩn: chỉ nêu đúng hồ sơ research (video cuối 11/2026, nguồn duy nhất Tuổi Trẻ 2019, tự ghi chú chưa có kết luận); không đưa số view (research chưa xác minh)"
+ ],
+ "narration_tts": "Sau bốn mươi lăm năm, một dấu vân tay đã nói lên điều mà ba mươi chín năm điều tra không nói được. Đêm nay, ta kể vụ án ở Bình Thuận, vụ án đến tận hôm nay vẫn chưa có kết luận. Trước khi bắt đầu, xin nói rõ một điều. Thông tin trong video này tổng hợp từ báo chí chính thống. Mọi tình tiết chưa có kết luận điều tra hay bản án của tòa, ta chỉ kể như nghi vấn, không kết tội bất cứ ai. Tháng một, năm hai nghìn không trăm hai mươi sáu, một tờ báo đăng tin mới về vụ án cũ. Viện kiểm sát nhân dân tỉnh Lâm Đồng xác nhận, dấu vân tay trên hai tấm chứng minh nhân dân khác tên nhau là của cùng một người. Một người, hai cái tên. Người ấy đã hai lần biến mất khỏi quê nhà. Lần đầu, ngay sau vụ án mạng năm một nghìn chín trăm tám mươi. Lần sau, sau mười hai năm sống dưới một cái tên khác. Để hiểu dấu vân tay ấy có nghĩa gì, ta phải quay về buổi chiều năm ấy. Chiều muộn ngày ba mươi mốt tháng bảy, năm một nghìn chín trăm tám mươi, ở huyện Hàm Tân, tỉnh Bình Thuận. Bà Phan Thị Khanh được người đi đường phát hiện nằm gần quốc lộ. Bà đã mất, trên người có nhiều vết chém. Bà Khanh khi ấy hai mươi sáu tuổi. Chiều hôm ấy, bà trên đường đi rẫy về thì bị sát hại, cướp đi một phẩy sáu lượng vàng. Chỉ biết chiều muộn ấy, con đường quốc lộ vắng người, và một vụ án mạng bắt đầu từ đó. Công an vào cuộc ngay. Hiện trường được khám nghiệm, nhân chứng được lấy lời khai, những người liên quan được gọi lên làm việc. Vụ án tưởng sẽ sớm có lời giải. Nhưng rồi, tháng này qua tháng khác, vụ án cứ chìm dần. Năm này qua năm khác, hồ sơ vẫn nằm đó. Người thân của bà Khanh chờ một câu trả lời. Làng xóm thì thầm với nhau về những điều họ thấy, họ nghe. Nhưng thì thầm không phải là chứng cứ, và vụ án vẫn chưa có kết luận. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ nhắc lại vụ án. Bài báo có một cái tên cho vụ án: vụ án ba mươi chín năm chưa có kết luận. Ba mươi chín năm, một vụ án mạng vẫn mở, không ai bị kết tội. Ba mươi chín năm là gần nửa đời người. Con trai nạn nhân đã từ một người đàn ông trẻ thành một người lớn tuổi. Những nhân chứng năm xưa cũng đã già. Thời gian, trong vụ án này, không đứng về phía ai cả. Vụ án có thể đã chìm hẳn, như nhiều vụ án cũ khác. Nhưng đầu năm hai nghìn không trăm hai mươi sáu, một diễn biến mới đã kéo nó trở lại. Trước khi đến diễn biến ấy, ta phải gặp người đàn ông gắn với hai lần biến mất. Người ấy tên là Trương Đình Khôi. Xin nhắc lại, đây chỉ là nghi vấn, chưa có bản án của tòa nào khẳng định ông là hung thủ. Ta kể về ông, vì chính cuộc đời ông mới là điều khiến vụ án này lạ lùng. Trương Đình Khôi sinh năm một nghìn chín trăm năm mươi sáu, ở thôn ba, xã Tân Minh, huyện Hàm Tân. Ông còn có tên khác là Trương Đình Chi. Ông là anh cọc chèo của cậu ruột con trai nạn nhân, tức là người quen trong họ nhà nạn nhân. Gia đình ông Khôi rất nghèo. Theo lời kể của nhân chứng và gia đình, toàn bộ tài sản nhà ông chỉ có ba mươi ki lô gam phân bón. Con ông bệnh mà nhà không có tiền mua thuốc. Nghèo đến mức ấy, ai trong làng cũng biết. Nghèo, nhưng ông Khôi không phải người vô danh trong làng. Ông có vợ, có con, nhưng về lại Tân Minh thì vợ chồng ông không có nhà ở, phải ở nhờ nhà em cọc chèo Phan Thanh, em ruột nạn nhân. Cuộc sống tuy chật vật, vẫn trôi qua bình thường. Sau vụ án mạng, điều tra viên bắt đầu rà soát những người quanh nạn nhân. Ông Khôi là một trong những người được gọi lên làm việc. Không phải vì ông bị kết tội, mà vì ông là người quen của gia đình nạn nhân. Buổi làm việc đầu tiên chưa có kết luận gì. Điều tra viên thu giữ chứng minh nhân dân của ông Khôi, rồi hẹn hôm sau làm việc tiếp. Một thủ tục bình thường trong điều tra. Nhưng hôm sau, ông Khôi đã không còn ở nhà. Đó là biến mất lần thứ nhất. Nhưng trước khi kể ông biến mất ra sao, ta phải dừng lại ở một chi tiết. Chi tiết ấy, theo lời kể của nhân chứng và gia đình, đã khiến nhiều người trong làng phải suy nghĩ. Hai ngày sau vụ án, vợ chồng ông Khôi đếm được ba trăm đồng tiền mặt trong nhà. Cùng với đó là hai chiếc cà rá và vàng nữ trang. Với một nhà nghèo đến mức con bệnh không tiền mua thuốc, số tiền ấy từ đâu ra? Ba trăm đồng, nghe qua thì không lớn. Nhưng hãy đặt nó cạnh thu nhập lúc bấy giờ. Lương một hiệu phó trường học lúc đó chỉ khoảng bốn mươi lăm đồng một tháng. Ba trăm đồng là hơn sáu tháng lương của một người làm hiệu phó. Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng. Một nghìn bốn trăm đồng, tức là hơn ba mươi tháng lương của một hiệu phó. Tiền ấy, từ đâu mà có? Những con số ấy, tự chúng, không kết tội ai. Tiền có thể do dành dụm, do vay mượn, do bán tài sản. Nhưng đặt cạnh thời điểm, chỉ hai ngày sau vụ án mạng, chúng trở thành câu hỏi mà điều tra viên không thể bỏ qua. Câu hỏi ấy, đến nay, vẫn chưa có lời đáp chính thức. Không có kết luận điều tra nào nói số tiền ấy liên quan đến vụ án. Ta kể lại con số, vì báo chí đã đăng con số ấy, và vì nó là một phần của hồ sơ. Người làng thì thầm. Người nhà nạn nhân thì đặt câu hỏi. Nhưng thì thầm và câu hỏi không phải là chứng cứ. Điều tra viên cần gặp lại ông Khôi, để nghe chính ông giải thích. Và đó là lúc ông biến mất. Hãy nhớ lại buổi làm việc đầu tiên. Chứng minh nhân dân của ông đã bị thu giữ. Hẹn hôm sau làm việc tiếp. Một người bình thường, có lẽ, sẽ ở nhà chờ. Ông Khôi thì không. Ông đưa cả gia đình bỏ trốn ngay trong đêm. Cả gia đình, cùng bỏ trốn. Không để lại lời nhắn, không hẹn ngày về. Từ một người được mời lên làm việc, ông trở thành người không còn ở địa phương. Vụ án, từ đây, rẽ sang một hướng khác. Theo báo Tuổi Trẻ, việc truy tìm ông Khôi sau đó đã không được Công an Bình Thuận thực hiện. Vì sao không truy tìm, bài báo không nói rõ. Chỉ biết, dấu vết của ông cứ thế nguội dần theo năm tháng. Một vụ án mạng, một người liên quan biến mất, mà việc truy tìm lại không được thực hiện. Nghe qua, khó mà tin được. Nhưng đó là điều báo chí đã ghi lại, theo lời kể của gia đình và hồ sơ cũ. Ta kể lại đúng như vậy. Gia đình nạn nhân chờ đợi. Họ chờ điều tra viên quay lại, chờ một giấy mời, chờ một tin tức. Nhưng tháng này qua tháng khác, không ai quay lại hỏi thêm về người đàn ông đã biến mất cùng cả nhà. Vụ án chìm dần vào im lặng, không có bản án, không có kết luận. Mười năm, rồi hai mươi năm. Ông Khôi như bốc hơi khỏi Hàm Tân. Không ai biết ông đi đâu, sống ra sao, còn sống hay đã mất. Cho đến một ngày, dấu vết của ông xuất hiện trở lại, ở một nơi rất xa quê. Đó là ở Bình Định, nhà cha vợ của ông. Sau nhiều năm bặt tin, ông Khôi trở về đó. Nhưng ông không trở về với cái tên cũ. Ông đã thay tên đổi họ, sống dưới một cái tên hoàn toàn khác. Tên mới của ông là Lê Minh Sơn. Trương Đình Khôi biến mất, Lê Minh Sơn xuất hiện. Một người, hai cái tên. Và từ đây, vụ án có thêm một lớp bí ẩn mới, kéo dài thêm nhiều năm nữa. Ông sống ở Bình Định với tên Lê Minh Sơn. Hàng xóm biết ông là Sơn, không ai biết ông từng là Khôi. Mười hai năm trôi qua trong cái tên mới, rồi một ngày, ông lại biến mất thêm lần nữa, cũng lặng lẽ như lần đầu, không lời từ biệt, không dấu vết rõ ràng. Đến năm một nghìn chín trăm chín mươi chín, Công an Bình Thuận ra thông báo truy tìm Lê Minh Sơn. Thông báo số hai trăm linh sáu. Cái tên Lê Minh Sơn, từ đó, chính thức nằm trong hồ sơ truy tìm của công an. Nhưng thông báo truy tìm không có nghĩa là đã tìm thấy. Năm này qua năm khác, Lê Minh Sơn vẫn bặt tin. Vụ án ba mươi chín năm, người hai lần biến mất, tất cả như chìm vào im lặng một lần nữa. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ kể lại toàn bộ câu chuyện. Người hai lần biến mất đầy bí ẩn, ba trăm đồng sau vụ án mạng. Bài báo khép lại bằng lời hẹn kỳ tới, để lại câu chuyện vẫn mở. Hai năm sau, theo hồ sơ vụ án mà báo Dân Việt đăng lại, cơ quan công an xác định hung thủ là Trương Đình Khôi, tức Lê Minh Sơn. Làm việc với cơ quan chức năng, ông này thừa nhận tội lỗi mình gây ra. Nhưng Công an Bình Thuận khẳng định vụ án đã hết thời hiệu, nên ra quyết định đình chỉ điều tra. Vụ án bị đình chỉ, nên đến nay chưa có bản án của tòa. Đầu năm hai nghìn không trăm hai mươi hai, ông Sơn bị áp giải về Bình Thuận để thực nghiệm lại hiện trường. Tháng sáu năm hai nghìn không trăm hai mươi hai, Công an và Viện kiểm sát Bình Thuận xin lỗi công khai gia đình ông Võ Tê, thừa nhận sai sót tố tụng. Tháng mười năm sau, Viện kiểm sát Bình Thuận bồi thường oan sai hơn một phẩy chín tỷ đồng cho gia đình ông. Ông Võ Tê là ai? Ông từng bị khởi tố trong vụ án này, bắt tạm giam năm tháng rồi trả tự do vì không có chứng cứ buộc tội, mà không có quyết định đình chỉ bị can. Ông mất năm một nghìn chín trăm chín mươi bốn, vẫn mang thân phận bị can. Nhưng câu chuyện thì chưa khép. Hai năm sau những diễn biến ấy, vào cuối năm hai nghìn không trăm hai mươi lăm, có người đã gõ cửa một ngôi nhà ở Đồng Nai. Người được tìm đến lần này mang tên Trương Đình Khôi, cũng là Lê Minh Sơn. Ông đang trú ở xã Xuân Thành, tỉnh Đồng Nai. Và lần này, cơ quan điều tra đã có trong tay một thứ mà ba mươi chín năm trước họ chưa có. Tháng mười hai, năm hai nghìn không trăm hai mươi lăm, Văn phòng Cơ quan cảnh sát điều tra tỉnh Lâm Đồng gửi giấy mời ông Trương Đình Khôi. Giấy mời gửi đến nơi ông đang trú tại Đồng Nai. Nhưng hôm hẹn, ông không có mặt. Theo báo Dân Việt, sức khỏe của ông lúc này rất yếu. Một người đàn ông sức khỏe rất yếu, không đến được buổi làm việc theo giấy mời. Câu chuyện, một lần nữa, dừng lại ngay trước cửa nhà ông. Nhưng lần này, cơ quan điều tra không về tay không. Viện kiểm sát nhân dân tỉnh Lâm Đồng đã xác nhận một kết quả giám định. Kết quả ấy, theo báo Dân Việt, là diễn biến mới nhất của vụ án. Giám định dấu vân tay. Dấu vân tay trên hai tấm chứng minh nhân dân, cấp cách nhau mười bảy năm, mang hai cái tên khác nhau. Một tấm cấp ngày hai mươi ba tháng mười, năm một nghìn chín trăm bảy mươi tám, tên Trương Đình Khôi. Tấm còn lại cấp ngày hai mươi hai tháng mười một, năm một nghìn chín trăm chín mươi lăm, tên Lê Minh Sơn. Hai tấm giấy, hai cái tên, hai thời điểm khác nhau. Và giám định kết luận, dấu vân tay trên hai tấm ấy là của cùng một người. Số chứng minh nhân dân, báo chí cũng đã đăng. Tấm của Khôi mang số hai sáu không một chín năm chín không ba. Tấm của Sơn mang số hai một một sáu sáu không tám bốn tám. Hai dãy số khác nhau, một dấu vân tay giống nhau. Một người dùng hai tên. Đó là điều giám định đã chứng minh. Và cũng chỉ có điều ấy là giám định chứng minh được. Xin nghe thật rõ câu này, vì nó là ranh giới quan trọng nhất của cả vụ án. Dấu vân tay chỉ chứng minh ông Khôi và ông Sơn là cùng một người. Dấu vân tay không chứng minh ông Khôi là hung thủ. Hai điều ấy khác nhau hoàn toàn, và kịch bản này phải nói rõ, để không ai hiểu lầm. Vì sao lại phải nhấn mạnh đến vậy? Vì trong những vụ án chưa có kết luận, một chi tiết đúng có thể bị hiểu thành một kết tội sai. Người dùng hai tên, chưa chắc đã là người gây án. Nghi vấn vẫn chỉ là nghi vấn. Đến đây, ta đã có bức tranh đầy đủ. Một vụ án mạng năm một nghìn chín trăm tám mươi, chưa có bản án của tòa. Một người quen của gia đình nạn nhân, biến mất hai lần, sống dưới hai cái tên. Và một dấu vân tay, bốn mươi lăm năm sau, nối hai cái tên ấy lại. Dấu vân tay không khép lại vụ án. Nó chỉ mở ra một cánh cửa mới. Cánh cửa ấy dẫn đến câu hỏi: sau bốn mươi lăm năm, liệu vụ án có còn kịp được làm sáng tỏ, trước khi những người biết chuyện không còn nữa? Đó cũng là câu hỏi mà con trai nạn nhân đang đặt ra. Ông Đỗ Thanh An, con trai bà Phan Thị Khanh, đã đề nghị cơ quan chức năng phục hồi điều tra vụ án. Tên ông đã xuất hiện trên báo chí, trong bài viết mới nhất của Dân Việt. Đề nghị phục hồi điều tra, nghĩa là vụ án có thể được mở lại. Hồ sơ cũ sẽ được lật lại, nhân chứng cũ sẽ được tìm lại, những câu hỏi cũ sẽ được hỏi lại. Nhưng mở lại một vụ án bốn mươi lăm năm tuổi không phải chuyện dễ. Công an tỉnh Lâm Đồng hiện đang xác minh. Theo báo Dân Việt, việc xác minh gặp trở ngại, vì nhiều người liên quan đã lớn tuổi. Người còn nhớ chuyện năm xưa, giờ đây, có người đã yếu, có người đã không còn. Có một chi tiết hành chính cần nói rõ. Bình Thuận cũ, nơi xảy ra vụ án, nay đã thuộc tỉnh Lâm Đồng sau khi sáp nhập tỉnh. Vì vậy, hồ sơ vụ án giờ nằm trong tay cơ quan chức năng tỉnh Lâm Đồng. Sáp nhập tỉnh đổi tên cơ quan thụ lý, nhưng không đổi bản chất vụ án. Vụ án vẫn là vụ án mạng năm một nghìn chín trăm tám mươi, vẫn chưa có bản án của tòa, vẫn chưa có kết luận. Chỉ có nơi giữ hồ sơ là đã khác. Thời gian là điều đáng sợ nhất trong vụ án này. Năm một nghìn chín trăm tám mươi, nhân chứng còn trẻ, còn nhớ rõ. Năm hai nghìn không trăm hai mươi sáu, họ đã lớn tuổi, trí nhớ mờ dần. Người đàn ông mang hai cái tên cũng vậy, sức khỏe ông rất yếu, theo lời báo chí. Và đó chính là sự gấp gáp của vụ án này. Không phải gấp vì có thêm chứng cứ mới, mà gấp vì thời gian đang cạn. Bốn mươi lăm năm chờ một câu trả lời, mà câu trả lời ấy, nếu có, phải đến trước khi những người cuối cùng còn nhớ chuyện năm xưa ra đi. Vụ án này không phải chưa từng được kể. Cuối tháng mười một, năm hai nghìn không trăm hai mươi sáu, kênh Lời Đồn Bí Ẩn đã ra video về vụ án. Video ấy cũng kể chuyện người hai lần biến mất, và ba trăm đồng sau vụ án mạng. Video của đối thủ làm theo nguồn duy nhất là bài báo Tuổi Trẻ năm hai nghìn không trăm mười chín. Họ dùng ảnh tư liệu thật và minh họa trí tuệ nhân tạo. Và chính họ cũng ghi chú, đến nay vụ án vẫn chưa có kết luận. Điểm yếu của video ấy là nó dừng lại ở năm hai nghìn không trăm mười chín. Nó chưa có diễn biến tháng một năm hai nghìn không trăm hai mươi sáu: dấu vân tay khớp hai chứng minh nhân dân, đề nghị phục hồi điều tra, giấy mời tháng mười hai năm trước. Khoảng trống ấy chính là chỗ video này đứng vào. Không kể lại vụ án từ đầu như đối thủ, mà mở bằng bước ngoặt năm hai nghìn không trăm hai mươi sáu, rồi mới quay ngược về năm một nghìn chín trăm tám mươi. Vụ án ba mươi chín năm, nay đã có bước ngoặt. Vậy là ta đã đi hết câu chuyện. Từ buổi chiều năm một nghìn chín trăm tám mươi ở Hàm Tân, qua hai lần biến mất, đến dấu vân tay tháng một năm hai nghìn không trăm hai mươi sáu. Một vụ án, bốn mươi lăm năm, vẫn chưa khép lại. Câu hỏi cuối cùng, ta xin để lại cho bạn. Với sức khỏe của nhân chứng hiện tại, liệu vụ án có kịp được phá, trước khi nhân chứng cuối cùng qua đời hay không? Hay nó sẽ mãi là một vụ án không có kết luận? Ta không kết tội ai trong câu chuyện này. Ông Trương Đình Khôi, hay Lê Minh Sơn, đến giờ vẫn chỉ là nghi vấn, chưa có bản án của tòa. Dấu vân tay nối hai cái tên, nhưng không nối ai với tội ác. Bốn mươi lăm năm chờ một câu trả lời. Có những vụ án, câu trả lời đến muộn, nhưng vẫn đến. Có những vụ án, câu trả lời không bao giờ đến. Vụ án Bình Thuận, đến giờ, vẫn đang chờ ở giữa hai khả năng ấy. Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe. Vụ án ba mươi chín năm Bình Thuận, xin dừng lại ở đây. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
+ "beats": [
+  {
+   "beat": 1,
+   "section": "Hook",
+   "start_sec": 0,
+   "end_sec": 15,
+   "narration_display": "Sau bốn mươi lăm năm, một dấu vân tay đã nói lên điều mà ba mươi chín năm điều tra không nói được. Đêm nay, ta kể vụ án ở Bình Thuận, vụ án đến tận hôm nay vẫn chưa có kết luận.",
+   "narration_tts": "Sau bốn mươi lăm năm, một dấu vân tay đã nói lên điều mà ba mươi chín năm điều tra không nói được. Đêm nay, ta kể vụ án ở Bình Thuận, vụ án đến tận hôm nay vẫn chưa có kết luận.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old fingerprint in ink on aged paper, a magnifying glass above it, warm candlelight, quiet archive room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 43
+  },
+  {
+   "beat": 2,
+   "section": "Hook",
+   "start_sec": 15,
+   "end_sec": 30,
+   "narration_display": "Trước khi bắt đầu, xin nói rõ một điều. Thông tin trong video này tổng hợp từ báo chí chính thống. Mọi tình tiết chưa có kết luận điều tra hay bản án của tòa, ta chỉ kể như nghi vấn, không kết tội bất cứ ai.",
+   "narration_tts": "Trước khi bắt đầu, xin nói rõ một điều. Thông tin trong video này tổng hợp từ báo chí chính thống. Mọi tình tiết chưa có kết luận điều tra hay bản án của tòa, ta chỉ kể như nghi vấn, không kết tội bất cứ ai.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet old desk with stacked newspapers and an ink brush, morning light through a wooden window. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 3,
+   "section": "Hook",
+   "start_sec": 30,
+   "end_sec": 45,
+   "narration_display": "Tháng một, năm hai nghìn không trăm hai mươi sáu, một tờ báo đăng tin mới về vụ án cũ. Viện kiểm sát nhân dân tỉnh Lâm Đồng xác nhận, dấu vân tay trên hai tấm chứng minh nhân dân khác tên nhau là của cùng một người. Một người, hai cái tên.",
+   "narration_tts": "Tháng một, năm hai nghìn không trăm hai mươi sáu, một tờ báo đăng tin mới về vụ án cũ. Viện kiểm sát nhân dân tỉnh Lâm Đồng xác nhận, dấu vân tay trên hai tấm chứng minh nhân dân khác tên nhau là của cùng một người. Một người, hai cái tên.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two old identity cards side by side on a wooden desk seen from above, ink fingerprint between them, soft light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 53
+  },
+  {
+   "beat": 4,
+   "section": "Hook",
+   "start_sec": 45,
+   "end_sec": 60,
+   "narration_display": "Người ấy đã hai lần biến mất khỏi quê nhà. Lần đầu, ngay sau vụ án mạng năm một nghìn chín trăm tám mươi. Lần sau, sau mười hai năm sống dưới một cái tên khác. Để hiểu dấu vân tay ấy có nghĩa gì, ta phải quay về buổi chiều năm ấy.",
+   "narration_tts": "Người ấy đã hai lần biến mất khỏi quê nhà. Lần đầu, ngay sau vụ án mạng năm một nghìn chín trăm tám mươi. Lần sau, sau mười hai năm sống dưới một cái tên khác. Để hiểu dấu vân tay ấy có nghĩa gì, ta phải quay về buổi chiều năm ấy.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a dusty rural road at dusk, an old bicycle leaning on a tree, distant rice fields, fading light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 53
+  },
+  {
+   "beat": 5,
+   "section": "Vụ án 1980",
+   "start_sec": 60,
+   "end_sec": 75,
+   "narration_display": "Chiều muộn ngày ba mươi mốt tháng bảy, năm một nghìn chín trăm tám mươi, ở huyện Hàm Tân, tỉnh Bình Thuận. Bà Phan Thị Khanh được người đi đường phát hiện nằm gần quốc lộ. Bà đã mất, trên người có nhiều vết chém.",
+   "narration_tts": "Chiều muộn ngày ba mươi mốt tháng bảy, năm một nghìn chín trăm tám mươi, ở huyện Hàm Tân, tỉnh Bình Thuận. Bà Phan Thị Khanh được người đi đường phát hiện nằm gần quốc lộ. Bà đã mất, trên người có nhiều vết chém.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet stretch of old national highway at dusk, empty road, low sun, distant trees, still and silent. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 6,
+   "section": "Vụ án 1980",
+   "start_sec": 75,
+   "end_sec": 90,
+   "narration_display": "Bà Khanh khi ấy hai mươi sáu tuổi. Chiều hôm ấy, bà trên đường đi rẫy về thì bị sát hại, cướp đi một phẩy sáu lượng vàng. Chỉ biết chiều muộn ấy, con đường quốc lộ vắng người, và một vụ án mạng bắt đầu từ đó.",
+   "narration_tts": "Bà Khanh khi ấy hai mươi sáu tuổi. Chiều hôm ấy, bà trên đường đi rẫy về thì bị sát hại, cướp đi một phẩy sáu lượng vàng. Chỉ biết chiều muộn ấy, con đường quốc lộ vắng người, và một vụ án mạng bắt đầu từ đó.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a small rural market stall at closing time, baskets and cloth, an empty wooden cart, evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 7,
+   "section": "Vụ án 1980",
+   "start_sec": 90,
+   "end_sec": 105,
+   "narration_display": "Công an vào cuộc ngay. Hiện trường được khám nghiệm, nhân chứng được lấy lời khai, những người liên quan được gọi lên làm việc. Vụ án tưởng sẽ sớm có lời giải. Nhưng rồi, tháng này qua tháng khác, vụ án cứ chìm dần.",
+   "narration_tts": "Công an vào cuộc ngay. Hiện trường được khám nghiệm, nhân chứng được lấy lời khai, những người liên quan được gọi lên làm việc. Vụ án tưởng sẽ sớm có lời giải. Nhưng rồi, tháng này qua tháng khác, vụ án cứ chìm dần.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old police office at night, a desk lamp, papers and a seal, a window with rain outside. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 8,
+   "section": "Vụ án 1980",
+   "start_sec": 105,
+   "end_sec": 120,
+   "narration_display": "Năm này qua năm khác, hồ sơ vẫn nằm đó. Người thân của bà Khanh chờ một câu trả lời. Làng xóm thì thầm với nhau về những điều họ thấy, họ nghe. Nhưng thì thầm không phải là chứng cứ, và vụ án vẫn chưa có kết luận.",
+   "narration_tts": "Năm này qua năm khác, hồ sơ vẫn nằm đó. Người thân của bà Khanh chờ một câu trả lời. Làng xóm thì thầm với nhau về những điều họ thấy, họ nghe. Nhưng thì thầm không phải là chứng cứ, và vụ án vẫn chưa có kết luận.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a stack of old case files tied with string on a shelf, dust in a beam of light, quiet archive room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 49
+  },
+  {
+   "beat": 9,
+   "section": "Vụ án 1980",
+   "start_sec": 120,
+   "end_sec": 135,
+   "narration_display": "Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ nhắc lại vụ án. Bài báo có một cái tên cho vụ án: vụ án ba mươi chín năm chưa có kết luận. Ba mươi chín năm, một vụ án mạng vẫn mở, không ai bị kết tội.",
+   "narration_tts": "Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ nhắc lại vụ án. Bài báo có một cái tên cho vụ án: vụ án ba mươi chín năm chưa có kết luận. Ba mươi chín năm, một vụ án mạng vẫn mở, không ai bị kết tội.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old newspaper on a wooden table, a cup of tea beside it, morning light, quiet house interior. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 49
+  },
+  {
+   "beat": 10,
+   "section": "Vụ án 1980",
+   "start_sec": 135,
+   "end_sec": 150,
+   "narration_display": "Ba mươi chín năm là gần nửa đời người. Con trai nạn nhân đã từ một người đàn ông trẻ thành một người lớn tuổi. Những nhân chứng năm xưa cũng đã già. Thời gian, trong vụ án này, không đứng về phía ai cả.",
+   "narration_tts": "Ba mươi chín năm là gần nửa đời người. Con trai nạn nhân đã từ một người đàn ông trẻ thành một người lớn tuổi. Những nhân chứng năm xưa cũng đã già. Thời gian, trong vụ án này, không đứng về phía ai cả.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old man standing by a roadside shrine at dusk, incense smoke rising, seen from behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 11,
+   "section": "Vụ án 1980",
+   "start_sec": 150,
+   "end_sec": 165,
+   "narration_display": "Vụ án có thể đã chìm hẳn, như nhiều vụ án cũ khác. Nhưng đầu năm hai nghìn không trăm hai mươi sáu, một diễn biến mới đã kéo nó trở lại. Trước khi đến diễn biến ấy, ta phải gặp người đàn ông gắn với hai lần biến mất.",
+   "narration_tts": "Vụ án có thể đã chìm hẳn, như nhiều vụ án cũ khác. Nhưng đầu năm hai nghìn không trăm hai mươi sáu, một diễn biến mới đã kéo nó trở lại. Trước khi đến diễn biến ấy, ta phải gặp người đàn ông gắn với hai lần biến mất.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a river at dawn with mist, a small wooden boat drifting, distant village roofs. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 50
+  },
+  {
+   "beat": 12,
+   "section": "Vụ án 1980",
+   "start_sec": 165,
+   "end_sec": 180,
+   "narration_display": "Người ấy tên là Trương Đình Khôi. Xin nhắc lại, đây chỉ là nghi vấn, chưa có bản án của tòa nào khẳng định ông là hung thủ. Ta kể về ông, vì chính cuộc đời ông mới là điều khiến vụ án này lạ lùng.",
+   "narration_tts": "Người ấy tên là Trương Đình Khôi. Xin nhắc lại, đây chỉ là nghi vấn, chưa có bản án của tòa nào khẳng định ông là hung thủ. Ta kể về ông, vì chính cuộc đời ông mới là điều khiến vụ án này lạ lùng.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a narrow village lane between old houses, a man walking away in the distance, late afternoon light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 46
+  },
+  {
+   "beat": 13,
+   "section": "Khôi là ai",
+   "start_sec": 180,
+   "end_sec": 195,
+   "narration_display": "Trương Đình Khôi sinh năm một nghìn chín trăm năm mươi sáu, ở thôn ba, xã Tân Minh, huyện Hàm Tân. Ông còn có tên khác là Trương Đình Chi. Ông là anh cọc chèo của cậu ruột con trai nạn nhân, tức là người quen trong họ nhà nạn nhân.",
+   "narration_tts": "Trương Đình Khôi sinh năm một nghìn chín trăm năm mươi sáu, ở thôn ba, xã Tân Minh, huyện Hàm Tân. Ông còn có tên khác là Trương Đình Chi. Ông là anh cọc chèo của cậu ruột con trai nạn nhân, tức là người quen trong họ nhà nạn nhân.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a poor rural hamlet at dusk, thatched roofs, a dirt path, cooking smoke rising. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 51
+  },
+  {
+   "beat": 14,
+   "section": "Khôi là ai",
+   "start_sec": 195,
+   "end_sec": 210,
+   "narration_display": "Gia đình ông Khôi rất nghèo. Theo lời kể của nhân chứng và gia đình, toàn bộ tài sản nhà ông chỉ có ba mươi ki lô gam phân bón. Con ông bệnh mà nhà không có tiền mua thuốc. Nghèo đến mức ấy, ai trong làng cũng biết.",
+   "narration_tts": "Gia đình ông Khôi rất nghèo. Theo lời kể của nhân chứng và gia đình, toàn bộ tài sản nhà ông chỉ có ba mươi ki lô gam phân bón. Con ông bệnh mà nhà không có tiền mua thuốc. Nghèo đến mức ấy, ai trong làng cũng biết.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a humble farmhouse interior, an empty rice jar, a sick child sleeping on a mat, dim lamplight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 49
+  },
+  {
+   "beat": 15,
+   "section": "Khôi là ai",
+   "start_sec": 210,
+   "end_sec": 225,
+   "narration_display": "Nghèo, nhưng ông Khôi không phải người vô danh trong làng. Ông có vợ, có con, nhưng về lại Tân Minh thì vợ chồng ông không có nhà ở, phải ở nhờ nhà em cọc chèo Phan Thanh, em ruột nạn nhân. Cuộc sống tuy chật vật, vẫn trôi qua bình thường.",
+   "narration_tts": "Nghèo, nhưng ông Khôi không phải người vô danh trong làng. Ông có vợ, có con, nhưng về lại Tân Minh thì vợ chồng ông không có nhà ở, phải ở nhờ nhà em cọc chèo Phan Thanh, em ruột nạn nhân. Cuộc sống tuy chật vật, vẫn trôi qua bình thường.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a village family eating a simple meal together by lamplight, quiet evening, wooden house. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 52
+  },
+  {
+   "beat": 16,
+   "section": "Khôi là ai",
+   "start_sec": 225,
+   "end_sec": 240,
+   "narration_display": "Sau vụ án mạng, điều tra viên bắt đầu rà soát những người quanh nạn nhân. Ông Khôi là một trong những người được gọi lên làm việc. Không phải vì ông bị kết tội, mà vì ông là người quen của gia đình nạn nhân.",
+   "narration_tts": "Sau vụ án mạng, điều tra viên bắt đầu rà soát những người quanh nạn nhân. Ông Khôi là một trong những người được gọi lên làm việc. Không phải vì ông bị kết tội, mà vì ông là người quen của gia đình nạn nhân.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an investigator taking notes at a wooden table, a villager sitting opposite, daylight through a window. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 46
+  },
+  {
+   "beat": 17,
+   "section": "Khôi là ai",
+   "start_sec": 240,
+   "end_sec": 255,
+   "narration_display": "Buổi làm việc đầu tiên chưa có kết luận gì. Điều tra viên thu giữ chứng minh nhân dân của ông Khôi, rồi hẹn hôm sau làm việc tiếp. Một thủ tục bình thường trong điều tra. Nhưng hôm sau, ông Khôi đã không còn ở nhà.",
+   "narration_tts": "Buổi làm việc đầu tiên chưa có kết luận gì. Điều tra viên thu giữ chứng minh nhân dân của ông Khôi, rồi hẹn hôm sau làm việc tiếp. Một thủ tục bình thường trong điều tra. Nhưng hôm sau, ông Khôi đã không còn ở nhà.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty chair at a wooden table, a folded paper left behind, morning light, silent room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 18,
+   "section": "Khôi là ai",
+   "start_sec": 255,
+   "end_sec": 270,
+   "narration_display": "Đó là biến mất lần thứ nhất. Nhưng trước khi kể ông biến mất ra sao, ta phải dừng lại ở một chi tiết. Chi tiết ấy, theo lời kể của nhân chứng và gia đình, đã khiến nhiều người trong làng phải suy nghĩ.",
+   "narration_tts": "Đó là biến mất lần thứ nhất. Nhưng trước khi kể ông biến mất ra sao, ta phải dừng lại ở một chi tiết. Chi tiết ấy, theo lời kể của nhân chứng và gia đình, đã khiến nhiều người trong làng phải suy nghĩ.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a village well at dusk, women whispering in the distance, long shadows on the dirt road. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 19,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 270,
+   "end_sec": 285,
+   "narration_display": "Hai ngày sau vụ án, vợ chồng ông Khôi đếm được ba trăm đồng tiền mặt trong nhà. Cùng với đó là hai chiếc cà rá và vàng nữ trang. Với một nhà nghèo đến mức con bệnh không tiền mua thuốc, số tiền ấy từ đâu ra?",
+   "narration_tts": "Hai ngày sau vụ án, vợ chồng ông Khôi đếm được ba trăm đồng tiền mặt trong nhà. Cùng với đó là hai chiếc cà rá và vàng nữ trang. Với một nhà nghèo đến mức con bệnh không tiền mua thuốc, số tiền ấy từ đâu ra?",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: hands counting old paper banknotes on a wooden table by lamplight, a small cloth bundle beside them. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 20,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 285,
+   "end_sec": 300,
+   "narration_display": "Ba trăm đồng, nghe qua thì không lớn. Nhưng hãy đặt nó cạnh thu nhập lúc bấy giờ. Lương một hiệu phó trường học lúc đó chỉ khoảng bốn mươi lăm đồng một tháng. Ba trăm đồng là hơn sáu tháng lương của một người làm hiệu phó.",
+   "narration_tts": "Ba trăm đồng, nghe qua thì không lớn. Nhưng hãy đặt nó cạnh thu nhập lúc bấy giờ. Lương một hiệu phó trường học lúc đó chỉ khoảng bốn mươi lăm đồng một tháng. Ba trăm đồng là hơn sáu tháng lương của một người làm hiệu phó.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old schoolhouse in a village, a teacher writing on a blackboard, children at wooden desks. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 21,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 300,
+   "end_sec": 315,
+   "narration_display": "Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng. Một nghìn bốn trăm đồng, tức là hơn ba mươi tháng lương của một hiệu phó. Tiền ấy, từ đâu mà có?",
+   "narration_tts": "Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng. Một nghìn bốn trăm đồng, tức là hơn ba mươi tháng lương của một hiệu phó. Tiền ấy, từ đâu mà có?",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a new wooden boat on a riverbank, a man inspecting it, morning light on the water. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 41
+  },
+  {
+   "beat": 22,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 315,
+   "end_sec": 330,
+   "narration_display": "Những con số ấy, tự chúng, không kết tội ai. Tiền có thể do dành dụm, do vay mượn, do bán tài sản. Nhưng đặt cạnh thời điểm, chỉ hai ngày sau vụ án mạng, chúng trở thành câu hỏi mà điều tra viên không thể bỏ qua.",
+   "narration_tts": "Những con số ấy, tự chúng, không kết tội ai. Tiền có thể do dành dụm, do vay mượn, do bán tài sản. Nhưng đặt cạnh thời điểm, chỉ hai ngày sau vụ án mạng, chúng trở thành câu hỏi mà điều tra viên không thể bỏ qua.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old ledger book open on a desk, ink brush beside it, a window with evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 23,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 330,
+   "end_sec": 345,
+   "narration_display": "Câu hỏi ấy, đến nay, vẫn chưa có lời đáp chính thức. Không có kết luận điều tra nào nói số tiền ấy liên quan đến vụ án. Ta kể lại con số, vì báo chí đã đăng con số ấy, và vì nó là một phần của hồ sơ.",
+   "narration_tts": "Câu hỏi ấy, đến nay, vẫn chưa có lời đáp chính thức. Không có kết luận điều tra nào nói số tiền ấy liên quan đến vụ án. Ta kể lại con số, vì báo chí đã đăng con số ấy, và vì nó là một phần của hồ sơ.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet village road at night, a single lamp glowing, a house with closed shutters. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 50
+  },
+  {
+   "beat": 24,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 345,
+   "end_sec": 360,
+   "narration_display": "Người làng thì thầm. Người nhà nạn nhân thì đặt câu hỏi. Nhưng thì thầm và câu hỏi không phải là chứng cứ. Điều tra viên cần gặp lại ông Khôi, để nghe chính ông giải thích. Và đó là lúc ông biến mất.",
+   "narration_tts": "Người làng thì thầm. Người nhà nạn nhân thì đặt câu hỏi. Nhưng thì thầm và câu hỏi không phải là chứng cứ. Điều tra viên cần gặp lại ông Khôi, để nghe chính ông giải thích. Và đó là lúc ông biến mất.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: villagers gathered in small groups under a banyan tree, talking quietly, dusk light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 44
+  },
+  {
+   "beat": 25,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 360,
+   "end_sec": 375,
+   "narration_display": "Hãy nhớ lại buổi làm việc đầu tiên. Chứng minh nhân dân của ông đã bị thu giữ. Hẹn hôm sau làm việc tiếp. Một người bình thường, có lẽ, sẽ ở nhà chờ. Ông Khôi thì không. Ông đưa cả gia đình bỏ trốn ngay trong đêm.",
+   "narration_tts": "Hãy nhớ lại buổi làm việc đầu tiên. Chứng minh nhân dân của ông đã bị thu giữ. Hẹn hôm sau làm việc tiếp. Một người bình thường, có lẽ, sẽ ở nhà chờ. Ông Khôi thì không. Ông đưa cả gia đình bỏ trốn ngay trong đêm.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a family leaving a house at night with bundles, a dirt road under moonlight, distant fields. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 26,
+   "section": "Dấu hiệu bất thường",
+   "start_sec": 375,
+   "end_sec": 390,
+   "narration_display": "Cả gia đình, cùng bỏ trốn. Không để lại lời nhắn, không hẹn ngày về. Từ một người được mời lên làm việc, ông trở thành người không còn ở địa phương. Vụ án, từ đây, rẽ sang một hướng khác.",
+   "narration_tts": "Cả gia đình, cùng bỏ trốn. Không để lại lời nhắn, không hẹn ngày về. Từ một người được mời lên làm việc, ông trở thành người không còn ở địa phương. Vụ án, từ đây, rẽ sang một hướng khác.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty house with open door at dawn, a cold stove, belongings gone, silence. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 41
+  },
+  {
+   "beat": 27,
+   "section": "Biến mất lần 1",
+   "start_sec": 390,
+   "end_sec": 405,
+   "narration_display": "Theo báo Tuổi Trẻ, việc truy tìm ông Khôi sau đó đã không được Công an Bình Thuận thực hiện. Vì sao không truy tìm, bài báo không nói rõ. Chỉ biết, dấu vết của ông cứ thế nguội dần theo năm tháng.",
+   "narration_tts": "Theo báo Tuổi Trẻ, việc truy tìm ông Khôi sau đó đã không được Công an Bình Thuận thực hiện. Vì sao không truy tìm, bài báo không nói rõ. Chỉ biết, dấu vết của ông cứ thế nguội dần theo năm tháng.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a dusty road leading away from a village into the hills, no travelers, late afternoon. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 43
+  },
+  {
+   "beat": 28,
+   "section": "Biến mất lần 1",
+   "start_sec": 405,
+   "end_sec": 420,
+   "narration_display": "Một vụ án mạng, một người liên quan biến mất, mà việc truy tìm lại không được thực hiện. Nghe qua, khó mà tin được. Nhưng đó là điều báo chí đã ghi lại, theo lời kể của gia đình và hồ sơ cũ. Ta kể lại đúng như vậy.",
+   "narration_tts": "Một vụ án mạng, một người liên quan biến mất, mà việc truy tìm lại không được thực hiện. Nghe qua, khó mà tin được. Nhưng đó là điều báo chí đã ghi lại, theo lời kể của gia đình và hồ sơ cũ. Ta kể lại đúng như vậy.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: old case files on a shelf gathering dust, a beam of light, a quiet archive room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 50
+  },
+  {
+   "beat": 29,
+   "section": "Biến mất lần 1",
+   "start_sec": 420,
+   "end_sec": 435,
+   "narration_display": "Gia đình nạn nhân chờ đợi. Họ chờ điều tra viên quay lại, chờ một giấy mời, chờ một tin tức. Nhưng tháng này qua tháng khác, không ai quay lại hỏi thêm về người đàn ông đã biến mất cùng cả nhà. Vụ án chìm dần vào im lặng, không có bản án, không có kết luận.",
+   "narration_tts": "Gia đình nạn nhân chờ đợi. Họ chờ điều tra viên quay lại, chờ một giấy mời, chờ một tin tức. Nhưng tháng này qua tháng khác, không ai quay lại hỏi thêm về người đàn ông đã biến mất cùng cả nhà. Vụ án chìm dần vào im lặng, không có bản án, không có kết luận.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old woman waiting by a village gate, looking down an empty road, evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 58
+  },
+  {
+   "beat": 30,
+   "section": "Biến mất lần 1",
+   "start_sec": 435,
+   "end_sec": 450,
+   "narration_display": "Mười năm, rồi hai mươi năm. Ông Khôi như bốc hơi khỏi Hàm Tân. Không ai biết ông đi đâu, sống ra sao, còn sống hay đã mất. Cho đến một ngày, dấu vết của ông xuất hiện trở lại, ở một nơi rất xa quê.",
+   "narration_tts": "Mười năm, rồi hai mươi năm. Ông Khôi như bốc hơi khỏi Hàm Tân. Không ai biết ông đi đâu, sống ra sao, còn sống hay đã mất. Cho đến một ngày, dấu vết của ông xuất hiện trở lại, ở một nơi rất xa quê.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a calendar pages turning in the wind, years passing, an old house fading into mist. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 46
+  },
+  {
+   "beat": 31,
+   "section": "Biến mất lần 1",
+   "start_sec": 450,
+   "end_sec": 465,
+   "narration_display": "Đó là ở Bình Định, nhà cha vợ của ông. Sau nhiều năm bặt tin, ông Khôi trở về đó. Nhưng ông không trở về với cái tên cũ. Ông đã thay tên đổi họ, sống dưới một cái tên hoàn toàn khác.",
+   "narration_tts": "Đó là ở Bình Định, nhà cha vợ của ông. Sau nhiều năm bặt tin, ông Khôi trở về đó. Nhưng ông không trở về với cái tên cũ. Ông đã thay tên đổi họ, sống dưới một cái tên hoàn toàn khác.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old house in Binh Dinh countryside, a man arriving at dusk, seen from behind, quiet yard. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 43
+  },
+  {
+   "beat": 32,
+   "section": "Biến mất lần 1",
+   "start_sec": 465,
+   "end_sec": 480,
+   "narration_display": "Tên mới của ông là Lê Minh Sơn. Trương Đình Khôi biến mất, Lê Minh Sơn xuất hiện. Một người, hai cái tên. Và từ đây, vụ án có thêm một lớp bí ẩn mới, kéo dài thêm nhiều năm nữa.",
+   "narration_tts": "Tên mới của ông là Lê Minh Sơn. Trương Đình Khôi biến mất, Lê Minh Sơn xuất hiện. Một người, hai cái tên. Và từ đây, vụ án có thêm một lớp bí ẩn mới, kéo dài thêm nhiều năm nữa.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two name seals stamped in red ink on old paper, side by side, candlelight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 41
+  },
+  {
+   "beat": 33,
+   "section": "Biến mất lần 2",
+   "start_sec": 480,
+   "end_sec": 495,
+   "narration_display": "Ông sống ở Bình Định với tên Lê Minh Sơn. Hàng xóm biết ông là Sơn, không ai biết ông từng là Khôi. Mười hai năm trôi qua trong cái tên mới, rồi một ngày, ông lại biến mất thêm lần nữa, cũng lặng lẽ như lần đầu, không lời từ biệt, không dấu vết rõ ràng.",
+   "narration_tts": "Ông sống ở Bình Định với tên Lê Minh Sơn. Hàng xóm biết ông là Sơn, không ai biết ông từng là Khôi. Mười hai năm trôi qua trong cái tên mới, rồi một ngày, ông lại biến mất thêm lần nữa, cũng lặng lẽ như lần đầu, không lời từ biệt, không dấu vết rõ ràng.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet village street in Binh Dinh, a house with closed gate, morning mist. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 57
+  },
+  {
+   "beat": 34,
+   "section": "Biến mất lần 2",
+   "start_sec": 495,
+   "end_sec": 510,
+   "narration_display": "Đến năm một nghìn chín trăm chín mươi chín, Công an Bình Thuận ra thông báo truy tìm Lê Minh Sơn. Thông báo số hai trăm linh sáu. Cái tên Lê Minh Sơn, từ đó, chính thức nằm trong hồ sơ truy tìm của công an.",
+   "narration_tts": "Đến năm một nghìn chín trăm chín mươi chín, Công an Bình Thuận ra thông báo truy tìm Lê Minh Sơn. Thông báo số hai trăm linh sáu. Cái tên Lê Minh Sơn, từ đó, chính thức nằm trong hồ sơ truy tìm của công an.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old wanted notice pinned on a wooden board, faded paper, a village square at dusk. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 46
+  },
+  {
+   "beat": 35,
+   "section": "Biến mất lần 2",
+   "start_sec": 510,
+   "end_sec": 525,
+   "narration_display": "Nhưng thông báo truy tìm không có nghĩa là đã tìm thấy. Năm này qua năm khác, Lê Minh Sơn vẫn bặt tin. Vụ án ba mươi chín năm, người hai lần biến mất, tất cả như chìm vào im lặng một lần nữa.",
+   "narration_tts": "Nhưng thông báo truy tìm không có nghĩa là đã tìm thấy. Năm này qua năm khác, Lê Minh Sơn vẫn bặt tin. Vụ án ba mươi chín năm, người hai lần biến mất, tất cả như chìm vào im lặng một lần nữa.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a bulletin board with old faded papers fluttering, an empty office, rain outside. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 44
+  },
+  {
+   "beat": 36,
+   "section": "Biến mất lần 2",
+   "start_sec": 525,
+   "end_sec": 540,
+   "narration_display": "Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ kể lại toàn bộ câu chuyện. Người hai lần biến mất đầy bí ẩn, ba trăm đồng sau vụ án mạng. Bài báo khép lại bằng lời hẹn kỳ tới, để lại câu chuyện vẫn mở.",
+   "narration_tts": "Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ kể lại toàn bộ câu chuyện. Người hai lần biến mất đầy bí ẩn, ba trăm đồng sau vụ án mạng. Bài báo khép lại bằng lời hẹn kỳ tới, để lại câu chuyện vẫn mở.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a stack of old newspapers, the top one open, a reading lamp, quiet night. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 37,
+   "section": "Diễn biến 2021-2023",
+   "start_sec": 540,
+   "end_sec": 555,
+   "narration_display": "Hai năm sau, theo hồ sơ vụ án mà báo Dân Việt đăng lại, cơ quan công an xác định hung thủ là Trương Đình Khôi, tức Lê Minh Sơn. Làm việc với cơ quan chức năng, ông này thừa nhận tội lỗi mình gây ra.",
+   "narration_tts": "Hai năm sau, theo hồ sơ vụ án mà báo Dân Việt đăng lại, cơ quan công an xác định hung thủ là Trương Đình Khôi, tức Lê Minh Sơn. Làm việc với cơ quan chức năng, ông này thừa nhận tội lỗi mình gây ra.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: old case files reopened on a desk, a stamp and a seal, morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 46
+  },
+  {
+   "beat": 38,
+   "section": "Diễn biến 2021-2023",
+   "start_sec": 555,
+   "end_sec": 570,
+   "narration_display": "Nhưng Công an Bình Thuận khẳng định vụ án đã hết thời hiệu, nên ra quyết định đình chỉ điều tra. Vụ án bị đình chỉ, nên đến nay chưa có bản án của tòa. Đầu năm hai nghìn không trăm hai mươi hai, ông Sơn bị áp giải về Bình Thuận để thực nghiệm lại hiện trường.",
+   "narration_tts": "Nhưng Công an Bình Thuận khẳng định vụ án đã hết thời hiệu, nên ra quyết định đình chỉ điều tra. Vụ án bị đình chỉ, nên đến nay chưa có bản án của tòa. Đầu năm hai nghìn không trăm hai mươi hai, ông Sơn bị áp giải về Bình Thuận để thực nghiệm lại hiện trường.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty courtroom corridor, a closed case file on a bench, quiet afternoon light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 58
+  },
+  {
+   "beat": 39,
+   "section": "Diễn biến 2021-2023",
+   "start_sec": 570,
+   "end_sec": 585,
+   "narration_display": "Tháng sáu năm hai nghìn không trăm hai mươi hai, Công an và Viện kiểm sát Bình Thuận xin lỗi công khai gia đình ông Võ Tê, thừa nhận sai sót tố tụng. Tháng mười năm sau, Viện kiểm sát Bình Thuận bồi thường oan sai hơn một phẩy chín tỷ đồng cho gia đình ông.",
+   "narration_tts": "Tháng sáu năm hai nghìn không trăm hai mươi hai, Công an và Viện kiểm sát Bình Thuận xin lỗi công khai gia đình ông Võ Tê, thừa nhận sai sót tố tụng. Tháng mười năm sau, Viện kiểm sát Bình Thuận bồi thường oan sai hơn một phẩy chín tỷ đồng cho gia đình ông.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a formal apology meeting in a government office, officials and a family seated, soft daylight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 56
+  },
+  {
+   "beat": 40,
+   "section": "Diễn biến 2021-2023",
+   "start_sec": 585,
+   "end_sec": 600,
+   "narration_display": "Ông Võ Tê là ai? Ông từng bị khởi tố trong vụ án này, bắt tạm giam năm tháng rồi trả tự do vì không có chứng cứ buộc tội, mà không có quyết định đình chỉ bị can. Ông mất năm một nghìn chín trăm chín mươi bốn, vẫn mang thân phận bị can.",
+   "narration_tts": "Ông Võ Tê là ai? Ông từng bị khởi tố trong vụ án này, bắt tạm giam năm tháng rồi trả tự do vì không có chứng cứ buộc tội, mà không có quyết định đình chỉ bị can. Ông mất năm một nghìn chín trăm chín mươi bốn, vẫn mang thân phận bị can.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old portrait photograph on a family altar, incense smoke, quiet house. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 55
+  },
+  {
+   "beat": 41,
+   "section": "Biến mất lần 2",
+   "start_sec": 600,
+   "end_sec": 615,
+   "narration_display": "Nhưng câu chuyện thì chưa khép. Hai năm sau những diễn biến ấy, vào cuối năm hai nghìn không trăm hai mươi lăm, có người đã gõ cửa một ngôi nhà ở Đồng Nai.",
+   "narration_tts": "Nhưng câu chuyện thì chưa khép. Hai năm sau những diễn biến ấy, vào cuối năm hai nghìn không trăm hai mươi lăm, có người đã gõ cửa một ngôi nhà ở Đồng Nai.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand knocking on an old wooden door, a house in Dong Nai countryside, morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 34
+  },
+  {
+   "beat": 42,
+   "section": "Biến mất lần 2",
+   "start_sec": 615,
+   "end_sec": 630,
+   "narration_display": "Người được tìm đến lần này mang tên Trương Đình Khôi, cũng là Lê Minh Sơn. Ông đang trú ở xã Xuân Thành, tỉnh Đồng Nai. Và lần này, cơ quan điều tra đã có trong tay một thứ mà ba mươi chín năm trước họ chưa có.",
+   "narration_tts": "Người được tìm đến lần này mang tên Trương Đình Khôi, cũng là Lê Minh Sơn. Ông đang trú ở xã Xuân Thành, tỉnh Đồng Nai. Và lần này, cơ quan điều tra đã có trong tay một thứ mà ba mươi chín năm trước họ chưa có.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a small house in Xuan Thanh commune, a dirt yard, an old man silhouette at the doorway. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 43,
+   "section": "Diễn biến 2026",
+   "start_sec": 630,
+   "end_sec": 645,
+   "narration_display": "Tháng mười hai, năm hai nghìn không trăm hai mươi lăm, Văn phòng Cơ quan cảnh sát điều tra tỉnh Lâm Đồng gửi giấy mời ông Trương Đình Khôi. Giấy mời gửi đến nơi ông đang trú tại Đồng Nai. Nhưng hôm hẹn, ông không có mặt.",
+   "narration_tts": "Tháng mười hai, năm hai nghìn không trăm hai mươi lăm, Văn phòng Cơ quan cảnh sát điều tra tỉnh Lâm Đồng gửi giấy mời ông Trương Đình Khôi. Giấy mời gửi đến nơi ông đang trú tại Đồng Nai. Nhưng hôm hẹn, ông không có mặt.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an official envelope on a wooden table, unopened, morning light through a window. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 44,
+   "section": "Diễn biến 2026",
+   "start_sec": 645,
+   "end_sec": 660,
+   "narration_display": "Theo báo Dân Việt, sức khỏe của ông lúc này rất yếu. Một người đàn ông sức khỏe rất yếu, không đến được buổi làm việc theo giấy mời. Câu chuyện, một lần nữa, dừng lại ngay trước cửa nhà ông.",
+   "narration_tts": "Theo báo Dân Việt, sức khỏe của ông lúc này rất yếu. Một người đàn ông sức khỏe rất yếu, không đến được buổi làm việc theo giấy mời. Câu chuyện, một lần nữa, dừng lại ngay trước cửa nhà ông.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old man resting on a wooden bed in a dim room, a small window with soft light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 41
+  },
+  {
+   "beat": 45,
+   "section": "Diễn biến 2026",
+   "start_sec": 660,
+   "end_sec": 675,
+   "narration_display": "Nhưng lần này, cơ quan điều tra không về tay không. Viện kiểm sát nhân dân tỉnh Lâm Đồng đã xác nhận một kết quả giám định. Kết quả ấy, theo báo Dân Việt, là diễn biến mới nhất của vụ án.",
+   "narration_tts": "Nhưng lần này, cơ quan điều tra không về tay không. Viện kiểm sát nhân dân tỉnh Lâm Đồng đã xác nhận một kết quả giám định. Kết quả ấy, theo báo Dân Việt, là diễn biến mới nhất của vụ án.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a laboratory desk with fingerprint cards under a lamp, ink pads, quiet room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 42
+  },
+  {
+   "beat": 46,
+   "section": "Diễn biến 2026",
+   "start_sec": 675,
+   "end_sec": 690,
+   "narration_display": "Giám định dấu vân tay. Dấu vân tay trên hai tấm chứng minh nhân dân, cấp cách nhau mười bảy năm, mang hai cái tên khác nhau. Một tấm cấp ngày hai mươi ba tháng mười, năm một nghìn chín trăm bảy mươi tám, tên Trương Đình Khôi.",
+   "narration_tts": "Giám định dấu vân tay. Dấu vân tay trên hai tấm chứng minh nhân dân, cấp cách nhau mười bảy năm, mang hai cái tên khác nhau. Một tấm cấp ngày hai mươi ba tháng mười, năm một nghìn chín trăm bảy mươi tám, tên Trương Đình Khôi.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two identity cards side by side, an ink fingerprint enlarged above them, soft light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 47,
+   "section": "Diễn biến 2026",
+   "start_sec": 690,
+   "end_sec": 705,
+   "narration_display": "Tấm còn lại cấp ngày hai mươi hai tháng mười một, năm một nghìn chín trăm chín mươi lăm, tên Lê Minh Sơn. Hai tấm giấy, hai cái tên, hai thời điểm khác nhau. Và giám định kết luận, dấu vân tay trên hai tấm ấy là của cùng một người.",
+   "narration_tts": "Tấm còn lại cấp ngày hai mươi hai tháng mười một, năm một nghìn chín trăm chín mươi lăm, tên Lê Minh Sơn. Hai tấm giấy, hai cái tên, hai thời điểm khác nhau. Và giám định kết luận, dấu vân tay trên hai tấm ấy là của cùng một người.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the same two cards, a red thread connecting them, an old desk, candlelight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 51
+  },
+  {
+   "beat": 48,
+   "section": "Diễn biến 2026",
+   "start_sec": 705,
+   "end_sec": 720,
+   "narration_display": "Số chứng minh nhân dân, báo chí cũng đã đăng. Tấm của Khôi mang số hai sáu không một chín năm chín không ba. Tấm của Sơn mang số hai một một sáu sáu không tám bốn tám. Hai dãy số khác nhau, một dấu vân tay giống nhau.",
+   "narration_tts": "Số chứng minh nhân dân, báo chí cũng đã đăng. Tấm của Khôi mang số hai sáu không một chín năm chín không ba. Tấm của Sơn mang số hai một một sáu sáu không tám bốn tám. Hai dãy số khác nhau, một dấu vân tay giống nhau.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: rows of old numbers on faded paper, a magnifying glass, warm lamplight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 49
+  },
+  {
+   "beat": 49,
+   "section": "Diễn biến 2026",
+   "start_sec": 720,
+   "end_sec": 735,
+   "narration_display": "Một người dùng hai tên. Đó là điều giám định đã chứng minh. Và cũng chỉ có điều ấy là giám định chứng minh được. Xin nghe thật rõ câu này, vì nó là ranh giới quan trọng nhất của cả vụ án.",
+   "narration_tts": "Một người dùng hai tên. Đó là điều giám định đã chứng minh. Và cũng chỉ có điều ấy là giám định chứng minh được. Xin nghe thật rõ câu này, vì nó là ranh giới quan trọng nhất của cả vụ án.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a single fingerprint in red ink on white paper, centered, quiet and stark. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 43
+  },
+  {
+   "beat": 50,
+   "section": "Diễn biến 2026",
+   "start_sec": 735,
+   "end_sec": 750,
+   "narration_display": "Dấu vân tay chỉ chứng minh ông Khôi và ông Sơn là cùng một người. Dấu vân tay không chứng minh ông Khôi là hung thủ. Hai điều ấy khác nhau hoàn toàn, và kịch bản này phải nói rõ, để không ai hiểu lầm.",
+   "narration_tts": "Dấu vân tay chỉ chứng minh ông Khôi và ông Sơn là cùng một người. Dấu vân tay không chứng minh ông Khôi là hung thủ. Hai điều ấy khác nhau hoàn toàn, và kịch bản này phải nói rõ, để không ai hiểu lầm.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a scale of justice in soft light, an old courthouse corridor, quiet and still. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 51,
+   "section": "Diễn biến 2026",
+   "start_sec": 750,
+   "end_sec": 765,
+   "narration_display": "Vì sao lại phải nhấn mạnh đến vậy? Vì trong những vụ án chưa có kết luận, một chi tiết đúng có thể bị hiểu thành một kết tội sai. Người dùng hai tên, chưa chắc đã là người gây án. Nghi vấn vẫn chỉ là nghi vấn.",
+   "narration_tts": "Vì sao lại phải nhấn mạnh đến vậy? Vì trong những vụ án chưa có kết luận, một chi tiết đúng có thể bị hiểu thành một kết tội sai. Người dùng hai tên, chưa chắc đã là người gây án. Nghi vấn vẫn chỉ là nghi vấn.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a candle flame in the dark, an old book open beside it, quiet night. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 48
+  },
+  {
+   "beat": 52,
+   "section": "Diễn biến 2026",
+   "start_sec": 765,
+   "end_sec": 780,
+   "narration_display": "Đến đây, ta đã có bức tranh đầy đủ. Một vụ án mạng năm một nghìn chín trăm tám mươi, chưa có bản án của tòa. Một người quen của gia đình nạn nhân, biến mất hai lần, sống dưới hai cái tên. Và một dấu vân tay, bốn mươi lăm năm sau, nối hai cái tên ấy lại.",
+   "narration_tts": "Đến đây, ta đã có bức tranh đầy đủ. Một vụ án mạng năm một nghìn chín trăm tám mươi, chưa có bản án của tòa. Một người quen của gia đình nạn nhân, biến mất hai lần, sống dưới hai cái tên. Và một dấu vân tay, bốn mươi lăm năm sau, nối hai cái tên ấy lại.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a wide view of a rural landscape at dawn, mist over fields, a road winding away. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 59
+  },
+  {
+   "beat": 53,
+   "section": "Diễn biến 2026",
+   "start_sec": 780,
+   "end_sec": 795,
+   "narration_display": "Dấu vân tay không khép lại vụ án. Nó chỉ mở ra một cánh cửa mới. Cánh cửa ấy dẫn đến câu hỏi: sau bốn mươi lăm năm, liệu vụ án có còn kịp được làm sáng tỏ, trước khi những người biết chuyện không còn nữa?",
+   "narration_tts": "Dấu vân tay không khép lại vụ án. Nó chỉ mở ra một cánh cửa mới. Cánh cửa ấy dẫn đến câu hỏi: sau bốn mươi lăm năm, liệu vụ án có còn kịp được làm sáng tỏ, trước khi những người biết chuyện không còn nữa?",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old wooden door opening to bright morning light, a path beyond, mist. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 54,
+   "section": "Diễn biến 2026",
+   "start_sec": 795,
+   "end_sec": 810,
+   "narration_display": "Đó cũng là câu hỏi mà con trai nạn nhân đang đặt ra. Ông Đỗ Thanh An, con trai bà Phan Thị Khanh, đã đề nghị cơ quan chức năng phục hồi điều tra vụ án. Tên ông đã xuất hiện trên báo chí, trong bài viết mới nhất của Dân Việt.",
+   "narration_tts": "Đó cũng là câu hỏi mà con trai nạn nhân đang đặt ra. Ông Đỗ Thanh An, con trai bà Phan Thị Khanh, đã đề nghị cơ quan chức năng phục hồi điều tra vụ án. Tên ông đã xuất hiện trên báo chí, trong bài viết mới nhất của Dân Việt.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old man sitting by a window, looking out at the road, afternoon light, quiet house. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 52
+  },
+  {
+   "beat": 55,
+   "section": "Diễn biến 2026",
+   "start_sec": 810,
+   "end_sec": 825,
+   "narration_display": "Đề nghị phục hồi điều tra, nghĩa là vụ án có thể được mở lại. Hồ sơ cũ sẽ được lật lại, nhân chứng cũ sẽ được tìm lại, những câu hỏi cũ sẽ được hỏi lại. Nhưng mở lại một vụ án bốn mươi lăm năm tuổi không phải chuyện dễ.",
+   "narration_tts": "Đề nghị phục hồi điều tra, nghĩa là vụ án có thể được mở lại. Hồ sơ cũ sẽ được lật lại, nhân chứng cũ sẽ được tìm lại, những câu hỏi cũ sẽ được hỏi lại. Nhưng mở lại một vụ án bốn mươi lăm năm tuổi không phải chuyện dễ.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: old case files being untied on a desk, dust rising in a beam of light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 52
+  },
+  {
+   "beat": 56,
+   "section": "Diễn biến 2026",
+   "start_sec": 825,
+   "end_sec": 840,
+   "narration_display": "Công an tỉnh Lâm Đồng hiện đang xác minh. Theo báo Dân Việt, việc xác minh gặp trở ngại, vì nhiều người liên quan đã lớn tuổi. Người còn nhớ chuyện năm xưa, giờ đây, có người đã yếu, có người đã không còn.",
+   "narration_tts": "Công an tỉnh Lâm Đồng hiện đang xác minh. Theo báo Dân Việt, việc xác minh gặp trở ngại, vì nhiều người liên quan đã lớn tuổi. Người còn nhớ chuyện năm xưa, giờ đây, có người đã yếu, có người đã không còn.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an investigator walking down a village lane, old houses on both sides, evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 44
+  },
+  {
+   "beat": 57,
+   "section": "Phục hồi điều tra",
+   "start_sec": 840,
+   "end_sec": 855,
+   "narration_display": "Có một chi tiết hành chính cần nói rõ. Bình Thuận cũ, nơi xảy ra vụ án, nay đã thuộc tỉnh Lâm Đồng sau khi sáp nhập tỉnh. Vì vậy, hồ sơ vụ án giờ nằm trong tay cơ quan chức năng tỉnh Lâm Đồng.",
+   "narration_tts": "Có một chi tiết hành chính cần nói rõ. Bình Thuận cũ, nơi xảy ra vụ án, nay đã thuộc tỉnh Lâm Đồng sau khi sáp nhập tỉnh. Vì vậy, hồ sơ vụ án giờ nằm trong tay cơ quan chức năng tỉnh Lâm Đồng.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a map of southern Vietnam on an old desk, a river and provincial borders, soft light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 45
+  },
+  {
+   "beat": 58,
+   "section": "Phục hồi điều tra",
+   "start_sec": 855,
+   "end_sec": 870,
+   "narration_display": "Sáp nhập tỉnh đổi tên cơ quan thụ lý, nhưng không đổi bản chất vụ án. Vụ án vẫn là vụ án mạng năm một nghìn chín trăm tám mươi, vẫn chưa có bản án của tòa, vẫn chưa có kết luận. Chỉ có nơi giữ hồ sơ là đã khác.",
+   "narration_tts": "Sáp nhập tỉnh đổi tên cơ quan thụ lý, nhưng không đổi bản chất vụ án. Vụ án vẫn là vụ án mạng năm một nghìn chín trăm tám mươi, vẫn chưa có bản án của tòa, vẫn chưa có kết luận. Chỉ có nơi giữ hồ sơ là đã khác.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a government office building at dusk, flag, quiet courtyard, evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 51
+  },
+  {
+   "beat": 59,
+   "section": "Phục hồi điều tra",
+   "start_sec": 870,
+   "end_sec": 885,
+   "narration_display": "Thời gian là điều đáng sợ nhất trong vụ án này. Năm một nghìn chín trăm tám mươi, nhân chứng còn trẻ, còn nhớ rõ. Năm hai nghìn không trăm hai mươi sáu, họ đã lớn tuổi, trí nhớ mờ dần. Người đàn ông mang hai cái tên cũng vậy, sức khỏe ông rất yếu, theo lời báo chí.",
+   "narration_tts": "Thời gian là điều đáng sợ nhất trong vụ án này. Năm một nghìn chín trăm tám mươi, nhân chứng còn trẻ, còn nhớ rõ. Năm hai nghìn không trăm hai mươi sáu, họ đã lớn tuổi, trí nhớ mờ dần. Người đàn ông mang hai cái tên cũng vậy, sức khỏe ông rất yếu, theo lời báo chí.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an hourglass with sand running, an old clock on the wall, dim room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 59
+  },
+  {
+   "beat": 60,
+   "section": "Phục hồi điều tra",
+   "start_sec": 885,
+   "end_sec": 900,
+   "narration_display": "Và đó chính là sự gấp gáp của vụ án này. Không phải gấp vì có thêm chứng cứ mới, mà gấp vì thời gian đang cạn. Bốn mươi lăm năm chờ một câu trả lời, mà câu trả lời ấy, nếu có, phải đến trước khi những người cuối cùng còn nhớ chuyện năm xưa ra đi.",
+   "narration_tts": "Và đó chính là sự gấp gáp của vụ án này. Không phải gấp vì có thêm chứng cứ mới, mà gấp vì thời gian đang cạn. Bốn mươi lăm năm chờ một câu trả lời, mà câu trả lời ấy, nếu có, phải đến trước khi những người cuối cùng còn nhớ chuyện năm xưa ra đi.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a candle burning low in a dark room, wax dripping, quiet night. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 58
+  },
+  {
+   "beat": 61,
+   "section": "Đối thủ và khoảng trống",
+   "start_sec": 900,
+   "end_sec": 915,
+   "narration_display": "Vụ án này không phải chưa từng được kể. Cuối tháng mười một, năm hai nghìn không trăm hai mươi sáu, kênh Lời Đồn Bí Ẩn đã ra video về vụ án. Video ấy cũng kể chuyện người hai lần biến mất, và ba trăm đồng sau vụ án mạng.",
+   "narration_tts": "Vụ án này không phải chưa từng được kể. Cuối tháng mười một, năm hai nghìn không trăm hai mươi sáu, kênh Lời Đồn Bí Ẩn đã ra video về vụ án. Video ấy cũng kể chuyện người hai lần biến mất, và ba trăm đồng sau vụ án mạng.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a small television screen glowing in a dark room, a family watching, evening. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 50
+  },
+  {
+   "beat": 62,
+   "section": "Đối thủ và khoảng trống",
+   "start_sec": 915,
+   "end_sec": 930,
+   "narration_display": "Video của đối thủ làm theo nguồn duy nhất là bài báo Tuổi Trẻ năm hai nghìn không trăm mười chín. Họ dùng ảnh tư liệu thật và minh họa trí tuệ nhân tạo. Và chính họ cũng ghi chú, đến nay vụ án vẫn chưa có kết luận.",
+   "narration_tts": "Video của đối thủ làm theo nguồn duy nhất là bài báo Tuổi Trẻ năm hai nghìn không trăm mười chín. Họ dùng ảnh tư liệu thật và minh họa trí tuệ nhân tạo. Và chính họ cũng ghi chú, đến nay vụ án vẫn chưa có kết luận.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old newspaper and a modern phone side by side on a table, lamplight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 49
+  },
+  {
+   "beat": 63,
+   "section": "Đối thủ và khoảng trống",
+   "start_sec": 930,
+   "end_sec": 945,
+   "narration_display": "Điểm yếu của video ấy là nó dừng lại ở năm hai nghìn không trăm mười chín. Nó chưa có diễn biến tháng một năm hai nghìn không trăm hai mươi sáu: dấu vân tay khớp hai chứng minh nhân dân, đề nghị phục hồi điều tra, giấy mời tháng mười hai năm trước.",
+   "narration_tts": "Điểm yếu của video ấy là nó dừng lại ở năm hai nghìn không trăm mười chín. Nó chưa có diễn biến tháng một năm hai nghìn không trăm hai mươi sáu: dấu vân tay khớp hai chứng minh nhân dân, đề nghị phục hồi điều tra, giấy mời tháng mười hai năm trước.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a fingerprint card beside a 2019 newspaper, a new paper on top, morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 54
+  },
+  {
+   "beat": 64,
+   "section": "Đối thủ và khoảng trống",
+   "start_sec": 945,
+   "end_sec": 960,
+   "narration_display": "Khoảng trống ấy chính là chỗ video này đứng vào. Không kể lại vụ án từ đầu như đối thủ, mà mở bằng bước ngoặt năm hai nghìn không trăm hai mươi sáu, rồi mới quay ngược về năm một nghìn chín trăm tám mươi. Vụ án ba mươi chín năm, nay đã có bước ngoặt.",
+   "narration_tts": "Khoảng trống ấy chính là chỗ video này đứng vào. Không kể lại vụ án từ đầu như đối thủ, mà mở bằng bước ngoặt năm hai nghìn không trăm hai mươi sáu, rồi mới quay ngược về năm một nghìn chín trăm tám mươi. Vụ án ba mươi chín năm, nay đã có bước ngoặt.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a river splitting into two streams at dawn, one old path and one new path, mist. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 56
+  },
+  {
+   "beat": 65,
+   "section": "Kết",
+   "start_sec": 960,
+   "end_sec": 975,
+   "narration_display": "Vậy là ta đã đi hết câu chuyện. Từ buổi chiều năm một nghìn chín trăm tám mươi ở Hàm Tân, qua hai lần biến mất, đến dấu vân tay tháng một năm hai nghìn không trăm hai mươi sáu. Một vụ án, bốn mươi lăm năm, vẫn chưa khép lại.",
+   "narration_tts": "Vậy là ta đã đi hết câu chuyện. Từ buổi chiều năm một nghìn chín trăm tám mươi ở Hàm Tân, qua hai lần biến mất, đến dấu vân tay tháng một năm hai nghìn không trăm hai mươi sáu. Một vụ án, bốn mươi lăm năm, vẫn chưa khép lại.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet highway at night, a single lamp, stars above, still and calm. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 51
+  },
+  {
+   "beat": 66,
+   "section": "Kết",
+   "start_sec": 975,
+   "end_sec": 990,
+   "narration_display": "Câu hỏi cuối cùng, ta xin để lại cho bạn. Với sức khỏe của nhân chứng hiện tại, liệu vụ án có kịp được phá, trước khi nhân chứng cuối cùng qua đời hay không? Hay nó sẽ mãi là một vụ án không có kết luận?",
+   "narration_tts": "Câu hỏi cuối cùng, ta xin để lại cho bạn. Với sức khỏe của nhân chứng hiện tại, liệu vụ án có kịp được phá, trước khi nhân chứng cuối cùng qua đời hay không? Hay nó sẽ mãi là một vụ án không có kết luận?",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old witness sitting by a window at dusk, looking at the road, quiet house. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 67,
+   "section": "Kết",
+   "start_sec": 990,
+   "end_sec": 1005,
+   "narration_display": "Ta không kết tội ai trong câu chuyện này. Ông Trương Đình Khôi, hay Lê Minh Sơn, đến giờ vẫn chỉ là nghi vấn, chưa có bản án của tòa. Dấu vân tay nối hai cái tên, nhưng không nối ai với tội ác.",
+   "narration_tts": "Ta không kết tội ai trong câu chuyện này. Ông Trương Đình Khôi, hay Lê Minh Sơn, đến giờ vẫn chỉ là nghi vấn, chưa có bản án của tòa. Dấu vân tay nối hai cái tên, nhưng không nối ai với tội ác.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a single fingerprint fading into mist, an empty road at dawn. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 44
+  },
+  {
+   "beat": 68,
+   "section": "Kết",
+   "start_sec": 1005,
+   "end_sec": 1020,
+   "narration_display": "Bốn mươi lăm năm chờ một câu trả lời. Có những vụ án, câu trả lời đến muộn, nhưng vẫn đến. Có những vụ án, câu trả lời không bao giờ đến. Vụ án Bình Thuận, đến giờ, vẫn đang chờ ở giữa hai khả năng ấy.",
+   "narration_tts": "Bốn mươi lăm năm chờ một câu trả lời. Có những vụ án, câu trả lời đến muộn, nhưng vẫn đến. Có những vụ án, câu trả lời không bao giờ đến. Vụ án Bình Thuận, đến giờ, vẫn đang chờ ở giữa hai khả năng ấy.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a roadside shrine at first light, incense smoke rising, the road stretching away. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 69,
+   "section": "Kết",
+   "start_sec": 1020,
+   "end_sec": 1035,
+   "narration_display": "Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe.",
+   "narration_tts": "Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet bedroom at night, a lamp glowing softly, a window with moonlight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 47
+  },
+  {
+   "beat": 70,
+   "section": "Kết",
+   "start_sec": 1035,
+   "end_sec": 1050,
+   "narration_display": "Vụ án ba mươi chín năm Bình Thuận, xin dừng lại ở đây. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
+   "narration_tts": "Vụ án ba mươi chín năm Bình Thuận, xin dừng lại ở đây. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
+   "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a peaceful village at night under moonlight, rooftops and trees, stars above. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition.",
+   "word_count": 27
+  }
+ ],
+ "full_script": "Sau bốn mươi lăm năm, một dấu vân tay đã nói lên điều mà ba mươi chín năm điều tra không nói được. Đêm nay, ta kể vụ án ở Bình Thuận, vụ án đến tận hôm nay vẫn chưa có kết luận. Trước khi bắt đầu, xin nói rõ một điều. Thông tin trong video này tổng hợp từ báo chí chính thống. Mọi tình tiết chưa có kết luận điều tra hay bản án của tòa, ta chỉ kể như nghi vấn, không kết tội bất cứ ai. Tháng một, năm hai nghìn không trăm hai mươi sáu, một tờ báo đăng tin mới về vụ án cũ. Viện kiểm sát nhân dân tỉnh Lâm Đồng xác nhận, dấu vân tay trên hai tấm chứng minh nhân dân khác tên nhau là của cùng một người. Một người, hai cái tên. Người ấy đã hai lần biến mất khỏi quê nhà. Lần đầu, ngay sau vụ án mạng năm một nghìn chín trăm tám mươi. Lần sau, sau mười hai năm sống dưới một cái tên khác. Để hiểu dấu vân tay ấy có nghĩa gì, ta phải quay về buổi chiều năm ấy. Chiều muộn ngày ba mươi mốt tháng bảy, năm một nghìn chín trăm tám mươi, ở huyện Hàm Tân, tỉnh Bình Thuận. Bà Phan Thị Khanh được người đi đường phát hiện nằm gần quốc lộ. Bà đã mất, trên người có nhiều vết chém. Bà Khanh khi ấy hai mươi sáu tuổi. Chiều hôm ấy, bà trên đường đi rẫy về thì bị sát hại, cướp đi một phẩy sáu lượng vàng. Chỉ biết chiều muộn ấy, con đường quốc lộ vắng người, và một vụ án mạng bắt đầu từ đó. Công an vào cuộc ngay. Hiện trường được khám nghiệm, nhân chứng được lấy lời khai, những người liên quan được gọi lên làm việc. Vụ án tưởng sẽ sớm có lời giải. Nhưng rồi, tháng này qua tháng khác, vụ án cứ chìm dần. Năm này qua năm khác, hồ sơ vẫn nằm đó. Người thân của bà Khanh chờ một câu trả lời. Làng xóm thì thầm với nhau về những điều họ thấy, họ nghe. Nhưng thì thầm không phải là chứng cứ, và vụ án vẫn chưa có kết luận. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ nhắc lại vụ án. Bài báo có một cái tên cho vụ án: vụ án ba mươi chín năm chưa có kết luận. Ba mươi chín năm, một vụ án mạng vẫn mở, không ai bị kết tội. Ba mươi chín năm là gần nửa đời người. Con trai nạn nhân đã từ một người đàn ông trẻ thành một người lớn tuổi. Những nhân chứng năm xưa cũng đã già. Thời gian, trong vụ án này, không đứng về phía ai cả. Vụ án có thể đã chìm hẳn, như nhiều vụ án cũ khác. Nhưng đầu năm hai nghìn không trăm hai mươi sáu, một diễn biến mới đã kéo nó trở lại. Trước khi đến diễn biến ấy, ta phải gặp người đàn ông gắn với hai lần biến mất. Người ấy tên là Trương Đình Khôi. Xin nhắc lại, đây chỉ là nghi vấn, chưa có bản án của tòa nào khẳng định ông là hung thủ. Ta kể về ông, vì chính cuộc đời ông mới là điều khiến vụ án này lạ lùng. Trương Đình Khôi sinh năm một nghìn chín trăm năm mươi sáu, ở thôn ba, xã Tân Minh, huyện Hàm Tân. Ông còn có tên khác là Trương Đình Chi. Ông là anh cọc chèo của cậu ruột con trai nạn nhân, tức là người quen trong họ nhà nạn nhân. Gia đình ông Khôi rất nghèo. Theo lời kể của nhân chứng và gia đình, toàn bộ tài sản nhà ông chỉ có ba mươi ki lô gam phân bón. Con ông bệnh mà nhà không có tiền mua thuốc. Nghèo đến mức ấy, ai trong làng cũng biết. Nghèo, nhưng ông Khôi không phải người vô danh trong làng. Ông có vợ, có con, nhưng về lại Tân Minh thì vợ chồng ông không có nhà ở, phải ở nhờ nhà em cọc chèo Phan Thanh, em ruột nạn nhân. Cuộc sống tuy chật vật, vẫn trôi qua bình thường. Sau vụ án mạng, điều tra viên bắt đầu rà soát những người quanh nạn nhân. Ông Khôi là một trong những người được gọi lên làm việc. Không phải vì ông bị kết tội, mà vì ông là người quen của gia đình nạn nhân. Buổi làm việc đầu tiên chưa có kết luận gì. Điều tra viên thu giữ chứng minh nhân dân của ông Khôi, rồi hẹn hôm sau làm việc tiếp. Một thủ tục bình thường trong điều tra. Nhưng hôm sau, ông Khôi đã không còn ở nhà. Đó là biến mất lần thứ nhất. Nhưng trước khi kể ông biến mất ra sao, ta phải dừng lại ở một chi tiết. Chi tiết ấy, theo lời kể của nhân chứng và gia đình, đã khiến nhiều người trong làng phải suy nghĩ. Hai ngày sau vụ án, vợ chồng ông Khôi đếm được ba trăm đồng tiền mặt trong nhà. Cùng với đó là hai chiếc cà rá và vàng nữ trang. Với một nhà nghèo đến mức con bệnh không tiền mua thuốc, số tiền ấy từ đâu ra? Ba trăm đồng, nghe qua thì không lớn. Nhưng hãy đặt nó cạnh thu nhập lúc bấy giờ. Lương một hiệu phó trường học lúc đó chỉ khoảng bốn mươi lăm đồng một tháng. Ba trăm đồng là hơn sáu tháng lương của một người làm hiệu phó. Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng. Một nghìn bốn trăm đồng, tức là hơn ba mươi tháng lương của một hiệu phó. Tiền ấy, từ đâu mà có? Những con số ấy, tự chúng, không kết tội ai. Tiền có thể do dành dụm, do vay mượn, do bán tài sản. Nhưng đặt cạnh thời điểm, chỉ hai ngày sau vụ án mạng, chúng trở thành câu hỏi mà điều tra viên không thể bỏ qua. Câu hỏi ấy, đến nay, vẫn chưa có lời đáp chính thức. Không có kết luận điều tra nào nói số tiền ấy liên quan đến vụ án. Ta kể lại con số, vì báo chí đã đăng con số ấy, và vì nó là một phần của hồ sơ. Người làng thì thầm. Người nhà nạn nhân thì đặt câu hỏi. Nhưng thì thầm và câu hỏi không phải là chứng cứ. Điều tra viên cần gặp lại ông Khôi, để nghe chính ông giải thích. Và đó là lúc ông biến mất. Hãy nhớ lại buổi làm việc đầu tiên. Chứng minh nhân dân của ông đã bị thu giữ. Hẹn hôm sau làm việc tiếp. Một người bình thường, có lẽ, sẽ ở nhà chờ. Ông Khôi thì không. Ông đưa cả gia đình bỏ trốn ngay trong đêm. Cả gia đình, cùng bỏ trốn. Không để lại lời nhắn, không hẹn ngày về. Từ một người được mời lên làm việc, ông trở thành người không còn ở địa phương. Vụ án, từ đây, rẽ sang một hướng khác. Theo báo Tuổi Trẻ, việc truy tìm ông Khôi sau đó đã không được Công an Bình Thuận thực hiện. Vì sao không truy tìm, bài báo không nói rõ. Chỉ biết, dấu vết của ông cứ thế nguội dần theo năm tháng. Một vụ án mạng, một người liên quan biến mất, mà việc truy tìm lại không được thực hiện. Nghe qua, khó mà tin được. Nhưng đó là điều báo chí đã ghi lại, theo lời kể của gia đình và hồ sơ cũ. Ta kể lại đúng như vậy. Gia đình nạn nhân chờ đợi. Họ chờ điều tra viên quay lại, chờ một giấy mời, chờ một tin tức. Nhưng tháng này qua tháng khác, không ai quay lại hỏi thêm về người đàn ông đã biến mất cùng cả nhà. Vụ án chìm dần vào im lặng, không có bản án, không có kết luận. Mười năm, rồi hai mươi năm. Ông Khôi như bốc hơi khỏi Hàm Tân. Không ai biết ông đi đâu, sống ra sao, còn sống hay đã mất. Cho đến một ngày, dấu vết của ông xuất hiện trở lại, ở một nơi rất xa quê. Đó là ở Bình Định, nhà cha vợ của ông. Sau nhiều năm bặt tin, ông Khôi trở về đó. Nhưng ông không trở về với cái tên cũ. Ông đã thay tên đổi họ, sống dưới một cái tên hoàn toàn khác. Tên mới của ông là Lê Minh Sơn. Trương Đình Khôi biến mất, Lê Minh Sơn xuất hiện. Một người, hai cái tên. Và từ đây, vụ án có thêm một lớp bí ẩn mới, kéo dài thêm nhiều năm nữa. Ông sống ở Bình Định với tên Lê Minh Sơn. Hàng xóm biết ông là Sơn, không ai biết ông từng là Khôi. Mười hai năm trôi qua trong cái tên mới, rồi một ngày, ông lại biến mất thêm lần nữa, cũng lặng lẽ như lần đầu, không lời từ biệt, không dấu vết rõ ràng. Đến năm một nghìn chín trăm chín mươi chín, Công an Bình Thuận ra thông báo truy tìm Lê Minh Sơn. Thông báo số hai trăm linh sáu. Cái tên Lê Minh Sơn, từ đó, chính thức nằm trong hồ sơ truy tìm của công an. Nhưng thông báo truy tìm không có nghĩa là đã tìm thấy. Năm này qua năm khác, Lê Minh Sơn vẫn bặt tin. Vụ án ba mươi chín năm, người hai lần biến mất, tất cả như chìm vào im lặng một lần nữa. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ kể lại toàn bộ câu chuyện. Người hai lần biến mất đầy bí ẩn, ba trăm đồng sau vụ án mạng. Bài báo khép lại bằng lời hẹn kỳ tới, để lại câu chuyện vẫn mở. Hai năm sau, theo hồ sơ vụ án mà báo Dân Việt đăng lại, cơ quan công an xác định hung thủ là Trương Đình Khôi, tức Lê Minh Sơn. Làm việc với cơ quan chức năng, ông này thừa nhận tội lỗi mình gây ra. Nhưng Công an Bình Thuận khẳng định vụ án đã hết thời hiệu, nên ra quyết định đình chỉ điều tra. Vụ án bị đình chỉ, nên đến nay chưa có bản án của tòa. Đầu năm hai nghìn không trăm hai mươi hai, ông Sơn bị áp giải về Bình Thuận để thực nghiệm lại hiện trường. Tháng sáu năm hai nghìn không trăm hai mươi hai, Công an và Viện kiểm sát Bình Thuận xin lỗi công khai gia đình ông Võ Tê, thừa nhận sai sót tố tụng. Tháng mười năm sau, Viện kiểm sát Bình Thuận bồi thường oan sai hơn một phẩy chín tỷ đồng cho gia đình ông. Ông Võ Tê là ai? Ông từng bị khởi tố trong vụ án này, bắt tạm giam năm tháng rồi trả tự do vì không có chứng cứ buộc tội, mà không có quyết định đình chỉ bị can. Ông mất năm một nghìn chín trăm chín mươi bốn, vẫn mang thân phận bị can. Nhưng câu chuyện thì chưa khép. Hai năm sau những diễn biến ấy, vào cuối năm hai nghìn không trăm hai mươi lăm, có người đã gõ cửa một ngôi nhà ở Đồng Nai. Người được tìm đến lần này mang tên Trương Đình Khôi, cũng là Lê Minh Sơn. Ông đang trú ở xã Xuân Thành, tỉnh Đồng Nai. Và lần này, cơ quan điều tra đã có trong tay một thứ mà ba mươi chín năm trước họ chưa có. Tháng mười hai, năm hai nghìn không trăm hai mươi lăm, Văn phòng Cơ quan cảnh sát điều tra tỉnh Lâm Đồng gửi giấy mời ông Trương Đình Khôi. Giấy mời gửi đến nơi ông đang trú tại Đồng Nai. Nhưng hôm hẹn, ông không có mặt. Theo báo Dân Việt, sức khỏe của ông lúc này rất yếu. Một người đàn ông sức khỏe rất yếu, không đến được buổi làm việc theo giấy mời. Câu chuyện, một lần nữa, dừng lại ngay trước cửa nhà ông. Nhưng lần này, cơ quan điều tra không về tay không. Viện kiểm sát nhân dân tỉnh Lâm Đồng đã xác nhận một kết quả giám định. Kết quả ấy, theo báo Dân Việt, là diễn biến mới nhất của vụ án. Giám định dấu vân tay. Dấu vân tay trên hai tấm chứng minh nhân dân, cấp cách nhau mười bảy năm, mang hai cái tên khác nhau. Một tấm cấp ngày hai mươi ba tháng mười, năm một nghìn chín trăm bảy mươi tám, tên Trương Đình Khôi. Tấm còn lại cấp ngày hai mươi hai tháng mười một, năm một nghìn chín trăm chín mươi lăm, tên Lê Minh Sơn. Hai tấm giấy, hai cái tên, hai thời điểm khác nhau. Và giám định kết luận, dấu vân tay trên hai tấm ấy là của cùng một người. Số chứng minh nhân dân, báo chí cũng đã đăng. Tấm của Khôi mang số hai sáu không một chín năm chín không ba. Tấm của Sơn mang số hai một một sáu sáu không tám bốn tám. Hai dãy số khác nhau, một dấu vân tay giống nhau. Một người dùng hai tên. Đó là điều giám định đã chứng minh. Và cũng chỉ có điều ấy là giám định chứng minh được. Xin nghe thật rõ câu này, vì nó là ranh giới quan trọng nhất của cả vụ án. Dấu vân tay chỉ chứng minh ông Khôi và ông Sơn là cùng một người. Dấu vân tay không chứng minh ông Khôi là hung thủ. Hai điều ấy khác nhau hoàn toàn, và kịch bản này phải nói rõ, để không ai hiểu lầm. Vì sao lại phải nhấn mạnh đến vậy? Vì trong những vụ án chưa có kết luận, một chi tiết đúng có thể bị hiểu thành một kết tội sai. Người dùng hai tên, chưa chắc đã là người gây án. Nghi vấn vẫn chỉ là nghi vấn. Đến đây, ta đã có bức tranh đầy đủ. Một vụ án mạng năm một nghìn chín trăm tám mươi, chưa có bản án của tòa. Một người quen của gia đình nạn nhân, biến mất hai lần, sống dưới hai cái tên. Và một dấu vân tay, bốn mươi lăm năm sau, nối hai cái tên ấy lại. Dấu vân tay không khép lại vụ án. Nó chỉ mở ra một cánh cửa mới. Cánh cửa ấy dẫn đến câu hỏi: sau bốn mươi lăm năm, liệu vụ án có còn kịp được làm sáng tỏ, trước khi những người biết chuyện không còn nữa? Đó cũng là câu hỏi mà con trai nạn nhân đang đặt ra. Ông Đỗ Thanh An, con trai bà Phan Thị Khanh, đã đề nghị cơ quan chức năng phục hồi điều tra vụ án. Tên ông đã xuất hiện trên báo chí, trong bài viết mới nhất của Dân Việt. Đề nghị phục hồi điều tra, nghĩa là vụ án có thể được mở lại. Hồ sơ cũ sẽ được lật lại, nhân chứng cũ sẽ được tìm lại, những câu hỏi cũ sẽ được hỏi lại. Nhưng mở lại một vụ án bốn mươi lăm năm tuổi không phải chuyện dễ. Công an tỉnh Lâm Đồng hiện đang xác minh. Theo báo Dân Việt, việc xác minh gặp trở ngại, vì nhiều người liên quan đã lớn tuổi. Người còn nhớ chuyện năm xưa, giờ đây, có người đã yếu, có người đã không còn. Có một chi tiết hành chính cần nói rõ. Bình Thuận cũ, nơi xảy ra vụ án, nay đã thuộc tỉnh Lâm Đồng sau khi sáp nhập tỉnh. Vì vậy, hồ sơ vụ án giờ nằm trong tay cơ quan chức năng tỉnh Lâm Đồng. Sáp nhập tỉnh đổi tên cơ quan thụ lý, nhưng không đổi bản chất vụ án. Vụ án vẫn là vụ án mạng năm một nghìn chín trăm tám mươi, vẫn chưa có bản án của tòa, vẫn chưa có kết luận. Chỉ có nơi giữ hồ sơ là đã khác. Thời gian là điều đáng sợ nhất trong vụ án này. Năm một nghìn chín trăm tám mươi, nhân chứng còn trẻ, còn nhớ rõ. Năm hai nghìn không trăm hai mươi sáu, họ đã lớn tuổi, trí nhớ mờ dần. Người đàn ông mang hai cái tên cũng vậy, sức khỏe ông rất yếu, theo lời báo chí. Và đó chính là sự gấp gáp của vụ án này. Không phải gấp vì có thêm chứng cứ mới, mà gấp vì thời gian đang cạn. Bốn mươi lăm năm chờ một câu trả lời, mà câu trả lời ấy, nếu có, phải đến trước khi những người cuối cùng còn nhớ chuyện năm xưa ra đi. Vụ án này không phải chưa từng được kể. Cuối tháng mười một, năm hai nghìn không trăm hai mươi sáu, kênh Lời Đồn Bí Ẩn đã ra video về vụ án. Video ấy cũng kể chuyện người hai lần biến mất, và ba trăm đồng sau vụ án mạng. Video của đối thủ làm theo nguồn duy nhất là bài báo Tuổi Trẻ năm hai nghìn không trăm mười chín. Họ dùng ảnh tư liệu thật và minh họa trí tuệ nhân tạo. Và chính họ cũng ghi chú, đến nay vụ án vẫn chưa có kết luận. Điểm yếu của video ấy là nó dừng lại ở năm hai nghìn không trăm mười chín. Nó chưa có diễn biến tháng một năm hai nghìn không trăm hai mươi sáu: dấu vân tay khớp hai chứng minh nhân dân, đề nghị phục hồi điều tra, giấy mời tháng mười hai năm trước. Khoảng trống ấy chính là chỗ video này đứng vào. Không kể lại vụ án từ đầu như đối thủ, mà mở bằng bước ngoặt năm hai nghìn không trăm hai mươi sáu, rồi mới quay ngược về năm một nghìn chín trăm tám mươi. Vụ án ba mươi chín năm, nay đã có bước ngoặt. Vậy là ta đã đi hết câu chuyện. Từ buổi chiều năm một nghìn chín trăm tám mươi ở Hàm Tân, qua hai lần biến mất, đến dấu vân tay tháng một năm hai nghìn không trăm hai mươi sáu. Một vụ án, bốn mươi lăm năm, vẫn chưa khép lại. Câu hỏi cuối cùng, ta xin để lại cho bạn. Với sức khỏe của nhân chứng hiện tại, liệu vụ án có kịp được phá, trước khi nhân chứng cuối cùng qua đời hay không? Hay nó sẽ mãi là một vụ án không có kết luận? Ta không kết tội ai trong câu chuyện này. Ông Trương Đình Khôi, hay Lê Minh Sơn, đến giờ vẫn chỉ là nghi vấn, chưa có bản án của tòa. Dấu vân tay nối hai cái tên, nhưng không nối ai với tội ác. Bốn mươi lăm năm chờ một câu trả lời. Có những vụ án, câu trả lời đến muộn, nhưng vẫn đến. Có những vụ án, câu trả lời không bao giờ đến. Vụ án Bình Thuận, đến giờ, vẫn đang chờ ở giữa hai khả năng ấy. Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe. Vụ án ba mươi chín năm Bình Thuận, xin dừng lại ở đây. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
+ "full_script_tts": "Sau bốn mươi lăm năm, một dấu vân tay đã nói lên điều mà ba mươi chín năm điều tra không nói được. Đêm nay, ta kể vụ án ở Bình Thuận, vụ án đến tận hôm nay vẫn chưa có kết luận. Trước khi bắt đầu, xin nói rõ một điều. Thông tin trong video này tổng hợp từ báo chí chính thống. Mọi tình tiết chưa có kết luận điều tra hay bản án của tòa, ta chỉ kể như nghi vấn, không kết tội bất cứ ai. Tháng một, năm hai nghìn không trăm hai mươi sáu, một tờ báo đăng tin mới về vụ án cũ. Viện kiểm sát nhân dân tỉnh Lâm Đồng xác nhận, dấu vân tay trên hai tấm chứng minh nhân dân khác tên nhau là của cùng một người. Một người, hai cái tên. Người ấy đã hai lần biến mất khỏi quê nhà. Lần đầu, ngay sau vụ án mạng năm một nghìn chín trăm tám mươi. Lần sau, sau mười hai năm sống dưới một cái tên khác. Để hiểu dấu vân tay ấy có nghĩa gì, ta phải quay về buổi chiều năm ấy. Chiều muộn ngày ba mươi mốt tháng bảy, năm một nghìn chín trăm tám mươi, ở huyện Hàm Tân, tỉnh Bình Thuận. Bà Phan Thị Khanh được người đi đường phát hiện nằm gần quốc lộ. Bà đã mất, trên người có nhiều vết chém. Bà Khanh khi ấy hai mươi sáu tuổi. Chiều hôm ấy, bà trên đường đi rẫy về thì bị sát hại, cướp đi một phẩy sáu lượng vàng. Chỉ biết chiều muộn ấy, con đường quốc lộ vắng người, và một vụ án mạng bắt đầu từ đó. Công an vào cuộc ngay. Hiện trường được khám nghiệm, nhân chứng được lấy lời khai, những người liên quan được gọi lên làm việc. Vụ án tưởng sẽ sớm có lời giải. Nhưng rồi, tháng này qua tháng khác, vụ án cứ chìm dần. Năm này qua năm khác, hồ sơ vẫn nằm đó. Người thân của bà Khanh chờ một câu trả lời. Làng xóm thì thầm với nhau về những điều họ thấy, họ nghe. Nhưng thì thầm không phải là chứng cứ, và vụ án vẫn chưa có kết luận. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ nhắc lại vụ án. Bài báo có một cái tên cho vụ án: vụ án ba mươi chín năm chưa có kết luận. Ba mươi chín năm, một vụ án mạng vẫn mở, không ai bị kết tội. Ba mươi chín năm là gần nửa đời người. Con trai nạn nhân đã từ một người đàn ông trẻ thành một người lớn tuổi. Những nhân chứng năm xưa cũng đã già. Thời gian, trong vụ án này, không đứng về phía ai cả. Vụ án có thể đã chìm hẳn, như nhiều vụ án cũ khác. Nhưng đầu năm hai nghìn không trăm hai mươi sáu, một diễn biến mới đã kéo nó trở lại. Trước khi đến diễn biến ấy, ta phải gặp người đàn ông gắn với hai lần biến mất. Người ấy tên là Trương Đình Khôi. Xin nhắc lại, đây chỉ là nghi vấn, chưa có bản án của tòa nào khẳng định ông là hung thủ. Ta kể về ông, vì chính cuộc đời ông mới là điều khiến vụ án này lạ lùng. Trương Đình Khôi sinh năm một nghìn chín trăm năm mươi sáu, ở thôn ba, xã Tân Minh, huyện Hàm Tân. Ông còn có tên khác là Trương Đình Chi. Ông là anh cọc chèo của cậu ruột con trai nạn nhân, tức là người quen trong họ nhà nạn nhân. Gia đình ông Khôi rất nghèo. Theo lời kể của nhân chứng và gia đình, toàn bộ tài sản nhà ông chỉ có ba mươi ki lô gam phân bón. Con ông bệnh mà nhà không có tiền mua thuốc. Nghèo đến mức ấy, ai trong làng cũng biết. Nghèo, nhưng ông Khôi không phải người vô danh trong làng. Ông có vợ, có con, nhưng về lại Tân Minh thì vợ chồng ông không có nhà ở, phải ở nhờ nhà em cọc chèo Phan Thanh, em ruột nạn nhân. Cuộc sống tuy chật vật, vẫn trôi qua bình thường. Sau vụ án mạng, điều tra viên bắt đầu rà soát những người quanh nạn nhân. Ông Khôi là một trong những người được gọi lên làm việc. Không phải vì ông bị kết tội, mà vì ông là người quen của gia đình nạn nhân. Buổi làm việc đầu tiên chưa có kết luận gì. Điều tra viên thu giữ chứng minh nhân dân của ông Khôi, rồi hẹn hôm sau làm việc tiếp. Một thủ tục bình thường trong điều tra. Nhưng hôm sau, ông Khôi đã không còn ở nhà. Đó là biến mất lần thứ nhất. Nhưng trước khi kể ông biến mất ra sao, ta phải dừng lại ở một chi tiết. Chi tiết ấy, theo lời kể của nhân chứng và gia đình, đã khiến nhiều người trong làng phải suy nghĩ. Hai ngày sau vụ án, vợ chồng ông Khôi đếm được ba trăm đồng tiền mặt trong nhà. Cùng với đó là hai chiếc cà rá và vàng nữ trang. Với một nhà nghèo đến mức con bệnh không tiền mua thuốc, số tiền ấy từ đâu ra? Ba trăm đồng, nghe qua thì không lớn. Nhưng hãy đặt nó cạnh thu nhập lúc bấy giờ. Lương một hiệu phó trường học lúc đó chỉ khoảng bốn mươi lăm đồng một tháng. Ba trăm đồng là hơn sáu tháng lương của một người làm hiệu phó. Chưa hết. Ngay sau đó, vợ chồng ông Khôi mua một chiếc xuồng giá một nghìn bốn trăm đồng. Một nghìn bốn trăm đồng, tức là hơn ba mươi tháng lương của một hiệu phó. Tiền ấy, từ đâu mà có? Những con số ấy, tự chúng, không kết tội ai. Tiền có thể do dành dụm, do vay mượn, do bán tài sản. Nhưng đặt cạnh thời điểm, chỉ hai ngày sau vụ án mạng, chúng trở thành câu hỏi mà điều tra viên không thể bỏ qua. Câu hỏi ấy, đến nay, vẫn chưa có lời đáp chính thức. Không có kết luận điều tra nào nói số tiền ấy liên quan đến vụ án. Ta kể lại con số, vì báo chí đã đăng con số ấy, và vì nó là một phần của hồ sơ. Người làng thì thầm. Người nhà nạn nhân thì đặt câu hỏi. Nhưng thì thầm và câu hỏi không phải là chứng cứ. Điều tra viên cần gặp lại ông Khôi, để nghe chính ông giải thích. Và đó là lúc ông biến mất. Hãy nhớ lại buổi làm việc đầu tiên. Chứng minh nhân dân của ông đã bị thu giữ. Hẹn hôm sau làm việc tiếp. Một người bình thường, có lẽ, sẽ ở nhà chờ. Ông Khôi thì không. Ông đưa cả gia đình bỏ trốn ngay trong đêm. Cả gia đình, cùng bỏ trốn. Không để lại lời nhắn, không hẹn ngày về. Từ một người được mời lên làm việc, ông trở thành người không còn ở địa phương. Vụ án, từ đây, rẽ sang một hướng khác. Theo báo Tuổi Trẻ, việc truy tìm ông Khôi sau đó đã không được Công an Bình Thuận thực hiện. Vì sao không truy tìm, bài báo không nói rõ. Chỉ biết, dấu vết của ông cứ thế nguội dần theo năm tháng. Một vụ án mạng, một người liên quan biến mất, mà việc truy tìm lại không được thực hiện. Nghe qua, khó mà tin được. Nhưng đó là điều báo chí đã ghi lại, theo lời kể của gia đình và hồ sơ cũ. Ta kể lại đúng như vậy. Gia đình nạn nhân chờ đợi. Họ chờ điều tra viên quay lại, chờ một giấy mời, chờ một tin tức. Nhưng tháng này qua tháng khác, không ai quay lại hỏi thêm về người đàn ông đã biến mất cùng cả nhà. Vụ án chìm dần vào im lặng, không có bản án, không có kết luận. Mười năm, rồi hai mươi năm. Ông Khôi như bốc hơi khỏi Hàm Tân. Không ai biết ông đi đâu, sống ra sao, còn sống hay đã mất. Cho đến một ngày, dấu vết của ông xuất hiện trở lại, ở một nơi rất xa quê. Đó là ở Bình Định, nhà cha vợ của ông. Sau nhiều năm bặt tin, ông Khôi trở về đó. Nhưng ông không trở về với cái tên cũ. Ông đã thay tên đổi họ, sống dưới một cái tên hoàn toàn khác. Tên mới của ông là Lê Minh Sơn. Trương Đình Khôi biến mất, Lê Minh Sơn xuất hiện. Một người, hai cái tên. Và từ đây, vụ án có thêm một lớp bí ẩn mới, kéo dài thêm nhiều năm nữa. Ông sống ở Bình Định với tên Lê Minh Sơn. Hàng xóm biết ông là Sơn, không ai biết ông từng là Khôi. Mười hai năm trôi qua trong cái tên mới, rồi một ngày, ông lại biến mất thêm lần nữa, cũng lặng lẽ như lần đầu, không lời từ biệt, không dấu vết rõ ràng. Đến năm một nghìn chín trăm chín mươi chín, Công an Bình Thuận ra thông báo truy tìm Lê Minh Sơn. Thông báo số hai trăm linh sáu. Cái tên Lê Minh Sơn, từ đó, chính thức nằm trong hồ sơ truy tìm của công an. Nhưng thông báo truy tìm không có nghĩa là đã tìm thấy. Năm này qua năm khác, Lê Minh Sơn vẫn bặt tin. Vụ án ba mươi chín năm, người hai lần biến mất, tất cả như chìm vào im lặng một lần nữa. Đến năm hai nghìn không trăm mười chín, báo Tuổi Trẻ kể lại toàn bộ câu chuyện. Người hai lần biến mất đầy bí ẩn, ba trăm đồng sau vụ án mạng. Bài báo khép lại bằng lời hẹn kỳ tới, để lại câu chuyện vẫn mở. Hai năm sau, theo hồ sơ vụ án mà báo Dân Việt đăng lại, cơ quan công an xác định hung thủ là Trương Đình Khôi, tức Lê Minh Sơn. Làm việc với cơ quan chức năng, ông này thừa nhận tội lỗi mình gây ra. Nhưng Công an Bình Thuận khẳng định vụ án đã hết thời hiệu, nên ra quyết định đình chỉ điều tra. Vụ án bị đình chỉ, nên đến nay chưa có bản án của tòa. Đầu năm hai nghìn không trăm hai mươi hai, ông Sơn bị áp giải về Bình Thuận để thực nghiệm lại hiện trường. Tháng sáu năm hai nghìn không trăm hai mươi hai, Công an và Viện kiểm sát Bình Thuận xin lỗi công khai gia đình ông Võ Tê, thừa nhận sai sót tố tụng. Tháng mười năm sau, Viện kiểm sát Bình Thuận bồi thường oan sai hơn một phẩy chín tỷ đồng cho gia đình ông. Ông Võ Tê là ai? Ông từng bị khởi tố trong vụ án này, bắt tạm giam năm tháng rồi trả tự do vì không có chứng cứ buộc tội, mà không có quyết định đình chỉ bị can. Ông mất năm một nghìn chín trăm chín mươi bốn, vẫn mang thân phận bị can. Nhưng câu chuyện thì chưa khép. Hai năm sau những diễn biến ấy, vào cuối năm hai nghìn không trăm hai mươi lăm, có người đã gõ cửa một ngôi nhà ở Đồng Nai. Người được tìm đến lần này mang tên Trương Đình Khôi, cũng là Lê Minh Sơn. Ông đang trú ở xã Xuân Thành, tỉnh Đồng Nai. Và lần này, cơ quan điều tra đã có trong tay một thứ mà ba mươi chín năm trước họ chưa có. Tháng mười hai, năm hai nghìn không trăm hai mươi lăm, Văn phòng Cơ quan cảnh sát điều tra tỉnh Lâm Đồng gửi giấy mời ông Trương Đình Khôi. Giấy mời gửi đến nơi ông đang trú tại Đồng Nai. Nhưng hôm hẹn, ông không có mặt. Theo báo Dân Việt, sức khỏe của ông lúc này rất yếu. Một người đàn ông sức khỏe rất yếu, không đến được buổi làm việc theo giấy mời. Câu chuyện, một lần nữa, dừng lại ngay trước cửa nhà ông. Nhưng lần này, cơ quan điều tra không về tay không. Viện kiểm sát nhân dân tỉnh Lâm Đồng đã xác nhận một kết quả giám định. Kết quả ấy, theo báo Dân Việt, là diễn biến mới nhất của vụ án. Giám định dấu vân tay. Dấu vân tay trên hai tấm chứng minh nhân dân, cấp cách nhau mười bảy năm, mang hai cái tên khác nhau. Một tấm cấp ngày hai mươi ba tháng mười, năm một nghìn chín trăm bảy mươi tám, tên Trương Đình Khôi. Tấm còn lại cấp ngày hai mươi hai tháng mười một, năm một nghìn chín trăm chín mươi lăm, tên Lê Minh Sơn. Hai tấm giấy, hai cái tên, hai thời điểm khác nhau. Và giám định kết luận, dấu vân tay trên hai tấm ấy là của cùng một người. Số chứng minh nhân dân, báo chí cũng đã đăng. Tấm của Khôi mang số hai sáu không một chín năm chín không ba. Tấm của Sơn mang số hai một một sáu sáu không tám bốn tám. Hai dãy số khác nhau, một dấu vân tay giống nhau. Một người dùng hai tên. Đó là điều giám định đã chứng minh. Và cũng chỉ có điều ấy là giám định chứng minh được. Xin nghe thật rõ câu này, vì nó là ranh giới quan trọng nhất của cả vụ án. Dấu vân tay chỉ chứng minh ông Khôi và ông Sơn là cùng một người. Dấu vân tay không chứng minh ông Khôi là hung thủ. Hai điều ấy khác nhau hoàn toàn, và kịch bản này phải nói rõ, để không ai hiểu lầm. Vì sao lại phải nhấn mạnh đến vậy? Vì trong những vụ án chưa có kết luận, một chi tiết đúng có thể bị hiểu thành một kết tội sai. Người dùng hai tên, chưa chắc đã là người gây án. Nghi vấn vẫn chỉ là nghi vấn. Đến đây, ta đã có bức tranh đầy đủ. Một vụ án mạng năm một nghìn chín trăm tám mươi, chưa có bản án của tòa. Một người quen của gia đình nạn nhân, biến mất hai lần, sống dưới hai cái tên. Và một dấu vân tay, bốn mươi lăm năm sau, nối hai cái tên ấy lại. Dấu vân tay không khép lại vụ án. Nó chỉ mở ra một cánh cửa mới. Cánh cửa ấy dẫn đến câu hỏi: sau bốn mươi lăm năm, liệu vụ án có còn kịp được làm sáng tỏ, trước khi những người biết chuyện không còn nữa? Đó cũng là câu hỏi mà con trai nạn nhân đang đặt ra. Ông Đỗ Thanh An, con trai bà Phan Thị Khanh, đã đề nghị cơ quan chức năng phục hồi điều tra vụ án. Tên ông đã xuất hiện trên báo chí, trong bài viết mới nhất của Dân Việt. Đề nghị phục hồi điều tra, nghĩa là vụ án có thể được mở lại. Hồ sơ cũ sẽ được lật lại, nhân chứng cũ sẽ được tìm lại, những câu hỏi cũ sẽ được hỏi lại. Nhưng mở lại một vụ án bốn mươi lăm năm tuổi không phải chuyện dễ. Công an tỉnh Lâm Đồng hiện đang xác minh. Theo báo Dân Việt, việc xác minh gặp trở ngại, vì nhiều người liên quan đã lớn tuổi. Người còn nhớ chuyện năm xưa, giờ đây, có người đã yếu, có người đã không còn. Có một chi tiết hành chính cần nói rõ. Bình Thuận cũ, nơi xảy ra vụ án, nay đã thuộc tỉnh Lâm Đồng sau khi sáp nhập tỉnh. Vì vậy, hồ sơ vụ án giờ nằm trong tay cơ quan chức năng tỉnh Lâm Đồng. Sáp nhập tỉnh đổi tên cơ quan thụ lý, nhưng không đổi bản chất vụ án. Vụ án vẫn là vụ án mạng năm một nghìn chín trăm tám mươi, vẫn chưa có bản án của tòa, vẫn chưa có kết luận. Chỉ có nơi giữ hồ sơ là đã khác. Thời gian là điều đáng sợ nhất trong vụ án này. Năm một nghìn chín trăm tám mươi, nhân chứng còn trẻ, còn nhớ rõ. Năm hai nghìn không trăm hai mươi sáu, họ đã lớn tuổi, trí nhớ mờ dần. Người đàn ông mang hai cái tên cũng vậy, sức khỏe ông rất yếu, theo lời báo chí. Và đó chính là sự gấp gáp của vụ án này. Không phải gấp vì có thêm chứng cứ mới, mà gấp vì thời gian đang cạn. Bốn mươi lăm năm chờ một câu trả lời, mà câu trả lời ấy, nếu có, phải đến trước khi những người cuối cùng còn nhớ chuyện năm xưa ra đi. Vụ án này không phải chưa từng được kể. Cuối tháng mười một, năm hai nghìn không trăm hai mươi sáu, kênh Lời Đồn Bí Ẩn đã ra video về vụ án. Video ấy cũng kể chuyện người hai lần biến mất, và ba trăm đồng sau vụ án mạng. Video của đối thủ làm theo nguồn duy nhất là bài báo Tuổi Trẻ năm hai nghìn không trăm mười chín. Họ dùng ảnh tư liệu thật và minh họa trí tuệ nhân tạo. Và chính họ cũng ghi chú, đến nay vụ án vẫn chưa có kết luận. Điểm yếu của video ấy là nó dừng lại ở năm hai nghìn không trăm mười chín. Nó chưa có diễn biến tháng một năm hai nghìn không trăm hai mươi sáu: dấu vân tay khớp hai chứng minh nhân dân, đề nghị phục hồi điều tra, giấy mời tháng mười hai năm trước. Khoảng trống ấy chính là chỗ video này đứng vào. Không kể lại vụ án từ đầu như đối thủ, mà mở bằng bước ngoặt năm hai nghìn không trăm hai mươi sáu, rồi mới quay ngược về năm một nghìn chín trăm tám mươi. Vụ án ba mươi chín năm, nay đã có bước ngoặt. Vậy là ta đã đi hết câu chuyện. Từ buổi chiều năm một nghìn chín trăm tám mươi ở Hàm Tân, qua hai lần biến mất, đến dấu vân tay tháng một năm hai nghìn không trăm hai mươi sáu. Một vụ án, bốn mươi lăm năm, vẫn chưa khép lại. Câu hỏi cuối cùng, ta xin để lại cho bạn. Với sức khỏe của nhân chứng hiện tại, liệu vụ án có kịp được phá, trước khi nhân chứng cuối cùng qua đời hay không? Hay nó sẽ mãi là một vụ án không có kết luận? Ta không kết tội ai trong câu chuyện này. Ông Trương Đình Khôi, hay Lê Minh Sơn, đến giờ vẫn chỉ là nghi vấn, chưa có bản án của tòa. Dấu vân tay nối hai cái tên, nhưng không nối ai với tội ác. Bốn mươi lăm năm chờ một câu trả lời. Có những vụ án, câu trả lời đến muộn, nhưng vẫn đến. Có những vụ án, câu trả lời không bao giờ đến. Vụ án Bình Thuận, đến giờ, vẫn đang chờ ở giữa hai khả năng ấy. Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe. Vụ án ba mươi chín năm Bình Thuận, xin dừng lại ở đây. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
+ "cta_cue": {
+  "cta_cue_display": "Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe.",
+  "cta_cue_tts": "Nếu bạn muốn nghe thêm những vụ án xưa như thế này, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác. Rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Cảm ơn bạn đã lắng nghe."
+ }
+}

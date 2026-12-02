@@ -31,6 +31,22 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 # Visuals: editor provides CĐ1 still images (B4 FastSD CPU removed per Điều 71)
 # NOTE (3-party decision): Do NOT install or retry HyperFrames on this non-GPU VPS (14.8x-39.5x real-time, WebGL software fallback, 3.22 GB image). Keep render.py + Pillow Ken Burns.
 
-# Offload & clean
-RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh ep01
+# Offload & clean (chuẩn thư mục Drive: Dự án / Tập / 4 thư mục con)
+RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh an_xua_tap3_... \
+  --project "Án xưa Việt Nam" \
+  --episode-dir "Tập 03 - <Tên tập>"
+
+# Kiểm tra phân loại trước khi đẩy (--dry-run, không sửa đĩa/Drive)
+RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh ep01 --project "Án xưa Việt Nam" --episode-dir "Tập 03 - Demo" --dry-run
+```
+
+## Cấu trúc thư mục Google Drive chuẩn (`gdrive:movie_life/out`)
+```
+gdrive:movie_life/out/
+└── <Tên dự án>/                       # VD: "Án xưa Việt Nam", "Lệ Chi Viên"
+    └── <Tên tập>/                     # VD: "Tập 01 - Trần Quốc Chẩn"
+        ├── 01_Video_MP4/              # File .mp4 thành phẩm (tập chính, shorts)
+        ├── 02_Phu_De/                 # File phụ đề (.ass, .srt, .vtt, bản dịch)
+        ├── 03_Kich_Ban_Code/          # Kịch bản (*_script.json), metadata, manifest, báo cáo JSON, script/code
+        └── 04_Anh_Review/             # thumbnails/, review_frames/, ảnh minh họa
 ```

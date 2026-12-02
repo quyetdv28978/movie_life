@@ -680,6 +680,166 @@ def _probe_audio_volume(mp4_path: Path) -> dict[str, float | None]:
     }
 
 
+def _compute_window_frame_mads(
+    mp4_path: Path,
+    start_sec: float,
+    window_sec: float,
+    crop_w: int,
+    crop_h: int,
+) -> list[float]:
+    """Decode a short center-cropped grayscale window and compute consecutive frame MADs."""
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-ss",
+        f"{start_sec:.2f}",
+        "-t",
+        f"{window_sec:.2f}",
+        "-i",
+        str(mp4_path),
+        "-vf",
+        f"crop={crop_w}:{crop_h}:(iw-{crop_w})/2:(ih-{crop_h})/2,format=gray",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "gray",
+        "-",
+    ]
+    res = subprocess.run(cmd, check=True, capture_output=True)
+    raw = res.stdout
+    frame_bytes = crop_w * crop_h
+    n_frames = len(raw) // frame_bytes
+    if n_frames < 2:
+        return []
+
+    try:
+        from PIL import Image, ImageChops, ImageStat  # type: ignore[import-not-found]
+    except ImportError:
+        Image = None  # type: ignore[assignment]
+        ImageChops = None  # type: ignore[assignment]
+        ImageStat = None  # type: ignore[assignment]
+
+    mads: list[float] = []
+    if Image is not None and ImageChops is not None and ImageStat is not None:
+        prev_im = Image.frombytes("L", (crop_w, crop_h), raw[:frame_bytes])
+        for i in range(1, n_frames):
+            cur_im = Image.frombytes("L", (crop_w, crop_h), raw[i * frame_bytes : (i + 1) * frame_bytes])
+            diff = ImageChops.difference(prev_im, cur_im)
+            mads.append(round(float(ImageStat.Stat(diff).mean[0]), 4))
+            prev_im = cur_im
+    else:
+        prev = raw[:frame_bytes]
+        inv = 1.0 / frame_bytes
+        for i in range(1, n_frames):
+            cur = raw[i * frame_bytes : (i + 1) * frame_bytes]
+            mads.append(round(sum(abs(a - b) for a, b in zip(prev, cur)) * inv, 4))
+            prev = cur
+    return mads
+
+
+def check_motion_smoothness(
+    mp4_path: Path,
+    duration_sec: float | None = None,
+    width: int | None = None,
+    height: int | None = None,
+    window_sec: float = 4.0,
+    crop_size: int = 256,
+) -> dict[str, Any]:
+    """Sample start/mid/late windows and detect zoompan stair-stepping jitter via frame-to-frame MAD."""
+    dur = duration_sec if duration_sec is not None else probe_media_duration(mp4_path)
+    if dur is None or dur < 0.8:
+        return {"checked": False, "status": "skipped", "reason": "duration_too_short", "windows": []}
+
+    cw = min(width or crop_size, crop_size)
+    ch = min(height or crop_size, crop_size)
+    cw = max(16, cw - (cw % 2))
+    ch = max(16, ch - (ch % 2))
+
+    if dur <= window_sec + 1.5:
+        starts = [0.0]
+        win_len = min(dur, window_sec)
+    else:
+        win_len = window_sec
+        candidates = [
+            round(min(1.0, dur * 0.05), 2),
+            round(max(0.0, dur * 0.50 - win_len / 2.0), 2),
+            round(max(0.0, min(dur - win_len - 0.5, dur * 0.85)), 2),
+        ]
+        starts = []
+        for s in candidates:
+            if not starts or s - starts[-1] >= win_len * 0.75:
+                starts.append(s)
+
+    windows: list[dict[str, Any]] = []
+    jitter_windows: list[dict[str, Any]] = []
+    for start_s in starts:
+        mads = _compute_window_frame_mads(mp4_path, start_s, win_len, cw, ch)
+        if len(mads) < 10:
+            continue
+        sm = sorted(mads)
+        n = len(sm)
+        med = sm[n // 2]
+        p90 = sm[int(0.90 * (n - 1))]
+        p95 = sm[int(0.95 * (n - 1))]
+        mx = sm[-1]
+        exact_dup = sum(1 for m in mads if m == 0.0)
+        exact_dup_ratio = round(exact_dup / n, 4)
+
+        is_static = p90 < 0.05
+        jump_3x_count = 0
+        jump_3x_ratio = 0.0
+        p90_p50_ratio = round(p90 / max(med, 0.05), 2) if not is_static else 1.0
+        jitter = False
+        reasons: list[str] = []
+
+        if not is_static:
+            jump_3x_count = sum(
+                1
+                for i in range(1, len(mads))
+                if mads[i] >= 2.0 and mads[i] >= 3.0 * max(mads[i - 1], 0.1)
+            )
+            jump_3x_ratio = round(jump_3x_count / max(1, len(mads) - 1), 4)
+            if jump_3x_count >= 5 and jump_3x_ratio >= 0.05:
+                jitter = True
+                reasons.append(f"periodic >=3x MAD jumps ({jump_3x_count}/{len(mads)-1} = {jump_3x_ratio:.1%})")
+            if p90 >= 1.0 and exact_dup >= 3 and exact_dup_ratio >= 0.05:
+                jitter = True
+                reasons.append(f"stuck exact-dup frames during motion ({exact_dup}/{n} = {exact_dup_ratio:.1%})")
+            if med >= 0.3 and p90 >= 3.0 and p90_p50_ratio >= 4.0 and jump_3x_count >= 4:
+                jitter = True
+                reasons.append(f"high p90/median MAD ratio ({p90_p50_ratio}x)")
+
+        win_info = {
+            "start_sec": start_s,
+            "frames_analyzed": n + 1,
+            "median_mad": round(med, 3),
+            "p90_mad": round(p90, 3),
+            "p95_mad": round(p95, 3),
+            "max_mad": round(mx, 3),
+            "p90_p50_ratio": p90_p50_ratio,
+            "exact_dup_frames": exact_dup,
+            "exact_dup_ratio": exact_dup_ratio,
+            "jump_3x_count": jump_3x_count,
+            "jump_3x_ratio": jump_3x_ratio,
+            "static": is_static,
+            "jitter_detected": jitter,
+            "reasons": reasons,
+        }
+        windows.append(win_info)
+        if jitter:
+            jitter_windows.append(win_info)
+
+    status = "fail" if jitter_windows else "pass"
+    return {
+        "checked": True,
+        "status": status,
+        "crop": f"{cw}x{ch}",
+        "windows": windows,
+        "jitter_windows_count": len(jitter_windows),
+    }
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -689,6 +849,7 @@ def self_review_render(
     max_lines: int = 2,
     review_frames_dir: Path | None = None,
     check_audio_non_silent: bool = True,
+    check_motion: bool = True,
     fail_on_error: bool = True,
 ) -> dict[str, Any]:
     """Post-render self-review gate: ffprobe + audio volume + ASS checks + mid-cue keyframe extraction."""
@@ -850,6 +1011,22 @@ def self_review_render(
                 errors.append(f"Extracted keyframe too small/corrupt: {frame_png}")
             keyframes.append({"timestamp_sec": clamped_ts, "file": str(frame_png), "bytes": fbytes})
 
+    motion_check: dict[str, Any] = {"checked": False}
+    if check_motion and v and dur and dur > 0:
+        motion_check = check_motion_smoothness(
+            mp4_path,
+            duration_sec=dur,
+            width=v.get("width"),
+            height=v.get("height"),
+        )
+        if motion_check.get("status") == "fail":
+            bad_wins = [w for w in motion_check.get("windows", []) if w.get("jitter_detected")]
+            errors.append(
+                "Motion jitter/stair-stepping detected in "
+                f"{len(bad_wins)}/{len(motion_check.get('windows', []))} sampled windows: "
+                + "; ".join(f"t={w['start_sec']}s ({', '.join(w['reasons'])})" for w in bad_wins)
+            )
+
     status = "pass" if not errors else "fail"
     report = {
         "status": status,
@@ -857,6 +1034,7 @@ def self_review_render(
         "probe": probe,
         "audio_volume": audio_vol,
         "subtitle_check": sub_check,
+        "motion_check": motion_check,
         "keyframes": keyframes,
         "errors": errors,
         "warnings": warnings,
@@ -1009,6 +1187,62 @@ def _run_with_tp_guard(
     }
 
 
+def pre_normalize_audio(
+    audio_in: Path,
+    out_audio: Path,
+    bgm_path: Path | None = None,
+    bgm_duck_db: float = -26.0,
+    audio_bitrate: str = "128k",
+) -> dict[str, Any]:
+    """Pre-normalize audio (and optional ducked BGM) to -14 LUFS / TP <= -1.0 dBTP AAC (.m4a).
+
+    Running the TP-guard retry loop on audio-only avoids re-encoding the full
+    video+audio stream if the AAC encoder overshoots -1.0 dBTP.
+    """
+    out_audio.parent.mkdir(parents=True, exist_ok=True)
+    vol = _probe_audio_volume(audio_in)
+    max_db = vol.get("max_volume_db")
+    has_audio = max_db is not None and max_db > -80.0
+    use_bgm = has_audio and bgm_path is not None
+    if use_bgm and not bgm_path.exists():
+        raise FileNotFoundError(f"BGM file not found: {bgm_path}")
+    stats = _probe_loudnorm_stats(audio_in) if (has_audio and not use_bgm) else None
+
+    def build_audio_cmd(tp_ceiling: float) -> list[str]:
+        cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(audio_in)]
+        if use_bgm:
+            cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
+            ln_filter = _loudnorm_filter(None, tp_ceiling)
+            filter_complex = (
+                f"[0:a]aresample=44100[vo];"
+                f"[1:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
+                f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
+                f"[mix]{ln_filter}[aout]"
+            )
+            cmd += ["-filter_complex", filter_complex, "-map", "[aout]"]
+        else:
+            cmd += ["-map", "0:a:0"]
+            if has_audio:
+                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+        cmd += ["-vn", "-c:a", "aac", "-b:a", audio_bitrate, "-movflags", "+faststart", str(out_audio)]
+        return cmd
+
+    t0 = time.monotonic()
+    loud = _run_with_tp_guard(build_audio_cmd, out_audio, loudnorm_applied=has_audio)
+    elapsed = round(time.monotonic() - t0, 2)
+    return {
+        "stage": "pre_normalize_audio",
+        "out_audio": str(out_audio),
+        "bytes": out_audio.stat().st_size,
+        "duration_sec": probe_media_duration(out_audio),
+        "has_audio": has_audio,
+        "bgm_mixed": use_bgm,
+        "bgm_duck_db": bgm_duck_db if use_bgm else None,
+        "elapsed_sec": elapsed,
+        **loud,
+    }
+
+
 def render_b2_episode(
     video_in: Path,
     audio_in: Path,
@@ -1017,8 +1251,14 @@ def render_b2_episode(
     vertical: bool = False,
     bgm_path: Path | None = None,
     bgm_duck_db: float = -26.0,
+    audio_pre_normalized: bool = False,
 ) -> dict[str, Any]:
-    """B2 thin-layer render: loop visual bed to match TTS audio length + optional BGM ducking + optional ASS."""
+    """B2 thin-layer render: loop visual bed to match TTS audio length + optional BGM ducking + optional ASS.
+
+    Pre-normalizes audio to -14 LUFS / TP <= -1.0 dBTP AAC before muxing (unless
+    ``audio_pre_normalized=True`` is passed with an already-normalized ``.m4a``),
+    so video is encoded only once even if the AAC encoder requires TP retries.
+    """
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     target_w, target_h = (1080, 1920) if vertical else (1920, 1080)
     vf_parts = [
@@ -1029,48 +1269,24 @@ def render_b2_episode(
     if ass_path is not None:
         vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_path)}'")
 
-    vol = _probe_audio_volume(audio_in)
-    max_db = vol.get("max_volume_db")
-    has_audio = max_db is not None and max_db > -80.0
-    use_bgm = has_audio and bgm_path is not None
-    if use_bgm and not bgm_path.exists():
-        raise FileNotFoundError(f"BGM file not found: {bgm_path}")
-    stats = _probe_loudnorm_stats(audio_in) if (has_audio and not use_bgm) else None
+    t0 = time.monotonic()
 
-    def build_cmd(tp_ceiling: float) -> list[str]:
+    def _mux_video_and_audio(mux_audio: Path, copy_audio: bool) -> None:
         cmd = [
             "ffmpeg",
             "-y",
+            "-v",
+            "error",
             "-stream_loop",
             "-1",
             "-i",
             str(video_in),
             "-i",
-            str(audio_in),
-        ]
-        if use_bgm:
-            cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
-            ln_filter = _loudnorm_filter(None, tp_ceiling)
-            filter_complex = (
-                f"[1:a]aresample=44100[vo];"
-                f"[2:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
-                f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
-                f"[mix]{ln_filter}[aout]"
-            )
-            cmd += [
-                "-filter_complex",
-                filter_complex,
-                "-map",
-                "0:v:0",
-                "-map",
-                "[aout]",
-            ]
-        else:
-            cmd += ["-map", "0:v:0", "-map", "1:a:0"]
-            if has_audio:
-                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
-
-        cmd += [
+            str(mux_audio),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
             "-vf",
             ",".join(vf_parts),
             "-c:v",
@@ -1082,18 +1298,44 @@ def render_b2_episode(
             "-pix_fmt",
             "yuv420p",
             "-c:a",
-            "aac",
-            "-b:a",
-            "128k",
-            "-shortest",
-            "-movflags",
-            "+faststart",
-            str(out_mp4),
+            "copy" if copy_audio else "aac",
         ]
-        return cmd
+        if not copy_audio:
+            cmd += ["-b:a", "128k"]
+        cmd += ["-shortest", "-movflags", "+faststart", str(out_mp4)]
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
 
-    t0 = time.monotonic()
-    loud = _run_with_tp_guard(build_cmd, out_mp4, loudnorm_applied=has_audio)
+    if audio_pre_normalized:
+        can_copy = audio_in.suffix.lower() in {".m4a", ".aac", ".mp4"}
+        _mux_video_and_audio(audio_in, copy_audio=can_copy)
+        measured = _measure_loudness(out_mp4)
+        tp = measured.get("tp")
+        status = "pass" if (tp is not None and tp <= TARGET_TRUE_PEAK_DBTP + TP_TOLERANCE_DB) else "fail"
+        loud = {
+            "loudness_lufs": measured.get("lufs"),
+            "true_peak_dbtp": tp,
+            "tp_rounds": 0,
+            "true_peak_status": status,
+        }
+        use_bgm = bgm_path is not None
+    else:
+        with tempfile.TemporaryDirectory(prefix="b2_prenorm_") as td:
+            norm_m4a = Path(td) / "audio_norm.m4a"
+            norm_res = pre_normalize_audio(
+                audio_in=audio_in,
+                out_audio=norm_m4a,
+                bgm_path=bgm_path,
+                bgm_duck_db=bgm_duck_db,
+            )
+            use_bgm = bool(norm_res["bgm_mixed"])
+            _mux_video_and_audio(norm_m4a, copy_audio=True)
+            loud = {
+                "loudness_lufs": norm_res.get("loudness_lufs"),
+                "true_peak_dbtp": norm_res.get("true_peak_dbtp"),
+                "tp_rounds": norm_res.get("tp_rounds", 0),
+                "true_peak_status": norm_res.get("true_peak_status", "pass"),
+            }
+
     elapsed = round(time.monotonic() - t0, 2)
     return {
         "stage": "b2_render",
@@ -1103,6 +1345,7 @@ def render_b2_episode(
         "resolution": f"{target_w}x{target_h}",
         "bgm_mixed": use_bgm,
         "bgm_duck_db": bgm_duck_db if use_bgm else None,
+        "audio_pre_normalized": True,
         "elapsed_sec": elapsed,
         **loud,
     }

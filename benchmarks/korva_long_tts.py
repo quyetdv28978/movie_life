@@ -10,14 +10,17 @@ Intended to run inside B0b Docker container (py312-job) via run-job.sh.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import resource
+import shutil
 import sys
-import tempfile
 import time
 import wave
 from pathlib import Path
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -109,6 +112,27 @@ def concat_wavs(wav_paths: list[Path], out_wav: Path, pause_ms: int = 180) -> fl
     return round(total_frames / framerate, 3)
 
 
+def _is_valid_wav(path: Path) -> float | None:
+    """Return duration in seconds if path is a non-empty valid WAV file, else None."""
+    if not path.exists() or path.stat().st_size <= 44:
+        return None
+    try:
+        with wave.open(str(path), "rb") as wf:
+            nframes = wf.getnframes()
+            framerate = wf.getframerate()
+            if nframes <= 0 or framerate <= 0:
+                return None
+            return round(nframes / framerate, 2)
+    except (wave.Error, OSError):
+        return None
+
+
+def _write_json_atomic(path: Path, data: Any) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def run_chunked_korva(
     text: str,
     out_wav: Path,
@@ -116,49 +140,117 @@ def run_chunked_korva(
     max_chars: int = 350,
     pause_ms: int = 180,
     report_json: Path | None = None,
+    checkpoint_dir: Path | None = None,
+    reset_checkpoint: bool = False,
+    clean_checkpoint: bool = False,
+    tts_factory: Callable[[], Any] | None = None,
 ) -> dict[str, object]:
-    from korvatts import TTS  # type: ignore[import-not-found]
-
     norm_text = normalize_vi_numbers(text)
     assert_no_raw_digits(norm_text)
     chunks = chunk_vietnamese_text(norm_text, max_chars=max_chars)
     if not chunks:
         raise ValueError("Input text produced 0 chunks")
 
-    t_load = time.monotonic()
-    tts = TTS()
-    load_sec = round(time.monotonic() - t_load, 2)
+    ckpt_dir = checkpoint_dir or (out_wav.parent / f".{out_wav.stem}_ckpt")
+    if reset_checkpoint and ckpt_dir.exists():
+        shutil.rmtree(ckpt_dir)
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
+    text_sha256 = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
+    manifest_path = ckpt_dir / "manifest.json"
+    expected_meta = {
+        "voice": voice,
+        "max_chars": max_chars,
+        "num_chunks": len(chunks),
+        "text_sha256": text_sha256,
+    }
+    if manifest_path.exists():
+        existing_meta = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for key, val in expected_meta.items():
+            if existing_meta.get(key) != val:
+                raise ValueError(
+                    f"Checkpoint mismatch on '{key}' in {ckpt_dir} "
+                    f"(expected {val!r}, found {existing_meta.get(key)!r}). "
+                    "Pass --reset-checkpoint or use a different --checkpoint-dir."
+                )
+    else:
+        _write_json_atomic(manifest_path, expected_meta)
+
+    tts: Any = None
+    load_sec = 0.0
 
     chunk_stats: list[dict[str, object]] = []
     t_total_synth = time.monotonic()
-    with tempfile.TemporaryDirectory() as td:
-        td_path = Path(td)
-        wav_paths: list[Path] = []
-        for idx, ch in enumerate(chunks, start=1):
-            t0 = time.monotonic()
-            wav, _ = tts.synthesize(ch, voice=voice, lang="vi")
-            chunk_wav = td_path / f"chunk_{idx:03d}.wav"
-            tts.save_audio(wav, str(chunk_wav))
-            synth_sec = round(time.monotonic() - t0, 2)
-            with wave.open(str(chunk_wav), "rb") as wf:
-                dur_sec = round(wf.getnframes() / wf.getframerate(), 2)
+    wav_paths: list[Path] = []
+    resumed_count = 0
+    synthesized_count = 0
+
+    for idx, ch in enumerate(chunks, start=1):
+        chunk_wav = ckpt_dir / f"chunk_{idx:04d}.wav"
+        existing_dur = _is_valid_wav(chunk_wav)
+        if existing_dur is not None:
             wav_paths.append(chunk_wav)
+            resumed_count += 1
             chunk_stats.append(
                 {
                     "index": idx,
                     "chars": len(ch),
                     "words": len(ch.split()),
-                    "synth_sec": synth_sec,
-                    "audio_sec": dur_sec,
-                    "rtf": round(synth_sec / dur_sec, 3) if dur_sec > 0 else None,
+                    "synth_sec": 0.0,
+                    "audio_sec": existing_dur,
+                    "rtf": 0.0,
+                    "resumed": True,
                 }
             )
             print(
-                f"[korva_long] chunk {idx}/{len(chunks)}: {len(ch)} chars -> {dur_sec}s audio in {synth_sec}s",
+                f"[korva_long] chunk {idx}/{len(chunks)}: RESUMED from checkpoint ({existing_dur}s)",
                 flush=True,
             )
+            continue
 
-        total_dur = concat_wavs(wav_paths, out_wav, pause_ms=pause_ms)
+        if tts is None:
+            t_load = time.monotonic()
+            if tts_factory is not None:
+                tts = tts_factory()
+            else:
+                from korvatts import TTS  # type: ignore[import-not-found]
+
+                tts = TTS()
+            load_sec = round(time.monotonic() - t_load, 2)
+
+        t0 = time.monotonic()
+        wav, _ = tts.synthesize(ch, voice=voice, lang="vi")
+        tmp_wav = ckpt_dir / f"chunk_{idx:04d}.tmp.wav"
+        tts.save_audio(wav, str(tmp_wav))
+        os.replace(tmp_wav, chunk_wav)
+        synth_sec = round(time.monotonic() - t0, 2)
+        dur_sec = _is_valid_wav(chunk_wav)
+        if dur_sec is None:
+            raise RuntimeError(f"Synthesized chunk {chunk_wav} is empty or invalid WAV")
+        wav_paths.append(chunk_wav)
+        synthesized_count += 1
+        chunk_stats.append(
+            {
+                "index": idx,
+                "chars": len(ch),
+                "words": len(ch.split()),
+                "synth_sec": synth_sec,
+                "audio_sec": dur_sec,
+                "rtf": round(synth_sec / dur_sec, 3) if dur_sec > 0 else None,
+                "resumed": False,
+            }
+        )
+        print(
+            f"[korva_long] chunk {idx}/{len(chunks)}: {len(ch)} chars -> {dur_sec}s audio in {synth_sec}s",
+            flush=True,
+        )
+
+    tmp_out = out_wav.with_suffix(".tmp.wav")
+    total_dur = concat_wavs(wav_paths, tmp_out, pause_ms=pause_ms)
+    os.replace(tmp_out, out_wav)
+
+    if clean_checkpoint and ckpt_dir.exists():
+        shutil.rmtree(ckpt_dir, ignore_errors=True)
 
     total_synth_sec = round(time.monotonic() - t_total_synth, 2)
     rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
@@ -166,9 +258,12 @@ def run_chunked_korva(
         "provider": "korva-tts",
         "voice": voice,
         "out_wav": str(out_wav),
+        "checkpoint_dir": str(ckpt_dir),
         "bytes": out_wav.stat().st_size,
         "total_words": len(norm_text.split()),
         "num_chunks": len(chunks),
+        "resumed_chunks": resumed_count,
+        "synthesized_chunks": synthesized_count,
         "max_chars": max_chars,
         "pause_ms": pause_ms,
         "load_sec": load_sec,
@@ -181,15 +276,18 @@ def run_chunked_korva(
     }
     if report_json is not None:
         report_json.parent.mkdir(parents=True, exist_ok=True)
-        report_json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        _write_json_atomic(report_json, report)
     return report
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Chunked KorvaTTS runner/benchmark")
+    parser = argparse.ArgumentParser(description="Chunked KorvaTTS runner/benchmark with disk checkpoint/resume")
     parser.add_argument("--text-file", type=Path, required=True)
     parser.add_argument("--out-wav", type=Path, required=True)
     parser.add_argument("--report-json", type=Path, default=None)
+    parser.add_argument("--checkpoint-dir", type=Path, default=None)
+    parser.add_argument("--reset-checkpoint", action="store_true")
+    parser.add_argument("--clean-checkpoint", action="store_true")
     parser.add_argument("--voice", default="khanh_vy")
     parser.add_argument("--max-chars", type=int, default=350)
     parser.add_argument("--pause-ms", type=int, default=180)
@@ -203,6 +301,9 @@ def main() -> None:
         max_chars=args.max_chars,
         pause_ms=args.pause_ms,
         report_json=args.report_json,
+        checkpoint_dir=args.checkpoint_dir,
+        reset_checkpoint=args.reset_checkpoint,
+        clean_checkpoint=args.clean_checkpoint,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "chunks"}, ensure_ascii=False, indent=2))
 

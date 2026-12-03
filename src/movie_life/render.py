@@ -1122,10 +1122,14 @@ def self_review_render(
     return report
 
 
+EN_COMPRESSOR_FILTER = "acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2"
+
+
 def _probe_loudnorm_stats(
     media_path: Path,
     start_sec: float | None = None,
     duration: float | None = None,
+    pre_filter: str | None = None,
 ) -> dict[str, float] | None:
     """First loudnorm pass: measure input I/TP/LRA/threshold/offset (or None if unusable)."""
     probe_cmd = ["ffmpeg", "-hide_banner"]
@@ -1133,11 +1137,15 @@ def _probe_loudnorm_stats(
         probe_cmd += ["-ss", str(start_sec)]
     if duration is not None:
         probe_cmd += ["-t", str(duration)]
+    ln_measure = (
+        f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={INITIAL_TP_CEILING_DBTP:g}:LRA={TARGET_LRA:g}:print_format=json"
+    )
+    af = f"{pre_filter},{ln_measure}" if pre_filter else ln_measure
     probe_cmd += [
         "-i",
         str(media_path),
         "-af",
-        f"loudnorm=I={TARGET_INTEGRATED_LUFS:g}:TP={INITIAL_TP_CEILING_DBTP:g}:LRA={TARGET_LRA:g}:print_format=json",
+        af,
         "-f",
         "null",
         "-",
@@ -1271,11 +1279,13 @@ def pre_normalize_audio(
     bgm_path: Path | None = None,
     bgm_duck_db: float = -26.0,
     audio_bitrate: str = "128k",
+    pre_filter: str | None = None,
 ) -> dict[str, Any]:
     """Pre-normalize audio (and optional ducked BGM) to -14 LUFS / TP <= -1.0 dBTP AAC (.m4a).
 
     Running the TP-guard retry loop on audio-only avoids re-encoding the full
     video+audio stream if the AAC encoder overshoots -1.0 dBTP.
+    Pass ``pre_filter=EN_COMPRESSOR_FILTER`` for high-crest-factor English voices.
     """
     out_audio.parent.mkdir(parents=True, exist_ok=True)
     vol = _probe_audio_volume(audio_in)
@@ -1284,15 +1294,16 @@ def pre_normalize_audio(
     use_bgm = has_audio and bgm_path is not None
     if use_bgm and not bgm_path.exists():
         raise FileNotFoundError(f"BGM file not found: {bgm_path}")
-    stats = _probe_loudnorm_stats(audio_in) if (has_audio and not use_bgm) else None
+    stats = _probe_loudnorm_stats(audio_in, pre_filter=pre_filter) if (has_audio and not use_bgm) else None
 
     def build_audio_cmd(tp_ceiling: float) -> list[str]:
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(audio_in)]
         if use_bgm:
             cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
             ln_filter = _loudnorm_filter(None, tp_ceiling)
+            vo_chain = f"{pre_filter},aresample=44100" if pre_filter else "aresample=44100"
             filter_complex = (
-                f"[0:a]aresample=44100[vo];"
+                f"[0:a]{vo_chain}[vo];"
                 f"[1:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
                 f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
                 f"[mix]{ln_filter}[aout]"
@@ -1301,7 +1312,8 @@ def pre_normalize_audio(
         else:
             cmd += ["-map", "0:a:0"]
             if has_audio:
-                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+                ln = _loudnorm_filter(stats, tp_ceiling)
+                cmd += ["-af", f"{pre_filter},{ln}" if pre_filter else ln]
         cmd += ["-vn", "-c:a", "aac", "-b:a", audio_bitrate, "-movflags", "+faststart", str(out_audio)]
         return cmd
 

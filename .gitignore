@@ -6,4 +6,5 @@ rclone.conf
 infra/vps/work/
 infra/vps/out/
 artifacts/
+models/
 *.tmp

@@ -1,0 +1,166 @@
+"""Unit & end-to-end smoke tests for channel intro/outro branding in CĐ4."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "benchmarks"))
+
+from movie_life.branding import (  # noqa: E402
+    build_intro_card,
+    build_outro_card,
+    detect_channel,
+    pad_audio_for_intro_outro,
+    resolve_channel_logo,
+    shift_ass_timestamps,
+)
+from movie_life.render import probe_media_duration  # noqa: E402
+from render_long_episode import parse_ass_cues, run_long_episode_render  # noqa: E402
+
+
+def _make_sine_wav(path: Path, duration_sec: float = 6.0) -> Path:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            f"sine=frequency=440:duration={duration_sec}:sample_rate=44100",
+            "-c:a",
+            "pcm_s16le",
+            str(path),
+        ],
+        check=True,
+    )
+    return path
+
+
+def test_detect_channel_auto_and_explicit():
+    assert detect_channel({"language": "English (en-GB)", "series": "pilot_en"}) == "the_nameless_dead"
+    assert detect_channel({"ep_id": "heist_en1_antwerp"}) == "the_nameless_dead"
+    assert detect_channel({"channel": "The Nameless Dead"}) == "the_nameless_dead"
+    assert detect_channel({"language": "vi", "series": "an_xua"}) == "dau_vet_xua"
+    assert detect_channel({"ep_id": "ngo_sach_tuan_1696"}) == "dau_vet_xua"
+    assert detect_channel({}, explicit_channel="tnd") == "the_nameless_dead"
+    assert detect_channel({}, explicit_channel="dvx") == "dau_vet_xua"
+
+
+def test_build_intro_and_outro_cards_both_channels(tmp_path: Path):
+    # Dấu Vết Xưa should pick up the extracted official logo in assets/branding/dau_vet_xua/
+    dvx_logo = resolve_channel_logo("dau_vet_xua")
+    assert dvx_logo is not None and dvx_logo.is_file()
+
+    dvx_intro = tmp_path / "dvx_intro.png"
+    dvx_outro = tmp_path / "dvx_outro.png"
+    meta_i = build_intro_card("dau_vet_xua", dvx_intro)
+    meta_o = build_outro_card("dau_vet_xua", dvx_outro, next_episode_title="Vụ án Lê Văn Thịnh 1096")
+    assert meta_i["used_official_logo"] is True
+    assert meta_o["used_official_logo"] is True
+    assert Image.open(dvx_intro).size == (1920, 1080)
+    assert Image.open(dvx_outro).size == (1920, 1080)
+
+    # The Nameless Dead: works cleanly with fallback emblem AND picks up dropped-in PNG
+    empty_branding = tmp_path / "empty_branding"
+    empty_branding.mkdir()
+    tnd_intro_fb = tmp_path / "tnd_intro_fb.png"
+    tnd_outro_fb = tmp_path / "tnd_outro_fb.png"
+    meta_fb = build_intro_card("the_nameless_dead", tnd_intro_fb, branding_dir=empty_branding)
+    build_outro_card("the_nameless_dead", tnd_outro_fb, branding_dir=empty_branding)
+    assert meta_fb["used_official_logo"] is False
+    assert Image.open(tnd_intro_fb).size == (1920, 1080)
+    assert Image.open(tnd_outro_fb).size == (1920, 1080)
+
+    # Drop a custom logo PNG into branding_dir/the_nameless_dead/
+    custom_dir = empty_branding / "the_nameless_dead"
+    custom_dir.mkdir()
+    custom_logo = custom_dir / "wax_seal_gold_key.png"
+    Image.new("RGBA", (800, 800), (120, 20, 30, 255)).save(custom_logo)
+    meta_custom = build_intro_card("the_nameless_dead", tmp_path / "tnd_intro_custom.png", branding_dir=empty_branding)
+    assert meta_custom["used_official_logo"] is True
+    assert meta_custom["logo_source"] == str(custom_logo)
+
+
+def test_pad_audio_and_shift_ass(tmp_path: Path):
+    src_wav = _make_sine_wav(tmp_path / "src.wav", duration_sec=3.0)
+    padded_wav = pad_audio_for_intro_outro(src_wav, tmp_path / "padded.wav", intro_sec=4.0, outro_sec=10.0)
+    dur = probe_media_duration(padded_wav)
+    assert dur is not None and abs(dur - 17.0) < 0.15
+
+    ass_in = tmp_path / "in.ass"
+    ass_in.write_text(
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        "Dialogue: 0,0:00:01.00,0:00:03.50,Default,,0,0,0,,Hello world\n",
+        encoding="utf-8",
+    )
+    ass_out = shift_ass_timestamps(ass_in, tmp_path / "out.ass", offset_sec=4.0)
+    text = ass_out.read_text(encoding="utf-8")
+    assert "0:00:05.00,0:00:07.50" in text
+
+
+def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
+    images_dir = tmp_path / "images"
+    images_dir.mkdir()
+    Image.new("RGB", (1280, 720), (35, 45, 65)).save(images_dir / "img_01.png")
+    Image.new("RGB", (1280, 720), (65, 40, 35)).save(images_dir / "img_02.png")
+
+    script_path = tmp_path / "sample_en_script.json"
+    script_path.write_text(
+        json.dumps(
+            {
+                "ep_id": "smoke_en_intro_outro",
+                "series": "pilot_en",
+                "language": "English (en-GB)",
+                "title": "Smoke Test Case",
+                "beats": [
+                    {"beat": 1, "duration_sec": 3.0, "narration_display": "In nineteen twenty five, a strange letter arrived."},
+                    {"beat": 2, "duration_sec": 3.0, "narration_display": "The archive kept the truth hidden for decades."},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    wav = _make_sine_wav(tmp_path / "voice.wav", duration_sec=6.0)
+    out_mp4 = tmp_path / "out" / "smoke_en.mp4"
+    report = run_long_episode_render(
+        script_json=script_path,
+        audio_path=wav,
+        images_dir=images_dir,
+        out_mp4=out_mp4,
+        work_dir=tmp_path / "work",
+        width=1920,
+        height=1080,
+        fps=24,
+        intro_sec=4.0,
+        outro_sec=12.0,
+        render_shorts=False,
+    )
+
+    assert report["branding"]["channel"] == "the_nameless_dead"
+    assert report["branding"]["enabled"] is True
+    assert report["branding"]["intro_sec"] == 4.0
+    assert report["branding"]["outro_sec"] == 12.0
+    assert report["self_review"]["status"] == "pass"
+
+    actual_dur = probe_media_duration(out_mp4)
+    assert actual_dur is not None and abs(actual_dur - 22.0) <= 1.0
+
+    # Loudness & True Peak compliance across whole video (including intro/outro)
+    tp = report["pre_normalize"].get("true_peak_dbtp")
+    lufs = report["pre_normalize"].get("loudness_lufs")
+    assert tp is not None and tp <= -0.9
+    assert lufs is not None and -16.0 <= lufs <= -12.0
+
+    # Subtitles shifted by +4.0s so intro has no subtitles
+    cues = parse_ass_cues(tmp_path / "work" / "smoke_en.ass")
+    assert cues and cues[0]["start_sec"] >= 3.95

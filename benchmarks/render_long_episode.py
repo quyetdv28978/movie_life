@@ -30,6 +30,15 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
+from movie_life.branding import (  # noqa: E402
+    DEFAULT_INTRO_SEC,
+    DEFAULT_OUTRO_SEC,
+    build_intro_card,
+    build_outro_card,
+    detect_channel,
+    pad_audio_for_intro_outro,
+    shift_ass_timestamps,
+)
 from movie_life.render import (  # noqa: E402
     pre_normalize_audio,
     probe_media_duration,
@@ -433,11 +442,15 @@ def build_fast_visual_bed(
     height: int = 1080,
     fps: int = 30,
     static_last_beat: bool = True,
+    static_beat_indices: set[int] | None = None,
 ) -> dict[str, Any]:
     """Sub-pixel smooth Ken Burns visual bed via Pillow BICUBIC + ease-in-out piped to ffmpeg rawvideo."""
     t0 = time.monotonic()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     target_ar = width / float(height)
+    static_indices: set[int] = set(static_beat_indices or ())
+    if static_last_beat and beat_images:
+        static_indices.add(len(beat_images) - 1)
 
     cmd = [
         "ffmpeg",
@@ -486,7 +499,7 @@ def build_fast_visual_bed(
                 cx = src_w / 2.0
                 cy = src_h / 2.0
 
-                if static_last_beat and idx == len(beat_images) - 1:
+                if idx in static_indices:
                     box = (cx - base_w / 2.0, cy - base_h / 2.0, cx + base_w / 2.0, cy + base_h / 2.0)
                     frame_bytes = im.resize((width, height), Image.Resampling.BICUBIC, box=box).tobytes()
                     for _ in range(frames):
@@ -572,6 +585,12 @@ def run_long_episode_render(
     render_shorts: bool | None = None,
     shorts_out_dir: Path | None = None,
     max_shorts: int = 2,
+    channel: str = "auto",
+    enable_intro_outro: bool = True,
+    intro_sec: float = DEFAULT_INTRO_SEC,
+    outro_sec: float = DEFAULT_OUTRO_SEC,
+    next_episode_title: str | None = None,
+    branding_dir: Path | None = None,
 ) -> dict[str, Any]:
     script = json.loads(script_json.read_text(encoding="utf-8"))
     beats = script.get("beats") or []
@@ -581,6 +600,10 @@ def run_long_episode_render(
     wdir = work_dir or (out_mp4.parent / f".{out_mp4.stem}_work")
     wdir.mkdir(parents=True, exist_ok=True)
 
+    channel_key = detect_channel(script, explicit_channel=channel)
+    effective_intro = max(0.0, float(intro_sec)) if enable_intro_outro else 0.0
+    effective_outro = max(0.0, float(outro_sec)) if enable_intro_outro else 0.0
+
     audio_dur = probe_media_duration(audio_path)
     timings = compute_beat_timings(beats, audio_dur, target_minutes=target_minutes)
     (wdir / "beat_timings.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -588,7 +611,8 @@ def run_long_episode_render(
     beat_map = json.loads(beat_map_json.read_text(encoding="utf-8")) if beat_map_json else None
     beat_images = resolve_beat_images(beats, images_dir, beat_map=beat_map)
 
-    if enable_cta:
+    # Legacy CTA overlay only applies when branded outro end-card is disabled
+    if enable_cta and not (enable_intro_outro and effective_outro > 0):
         title = cta_title or str(script.get("title") or "TẬP REVIEW HOÀN THÀNH")
         cta_png = build_endscreen_cta(
             beat_images[-1],
@@ -600,10 +624,51 @@ def run_long_episode_render(
         )
         beat_images[-1] = cta_png
 
+    intro_meta: dict[str, Any] | None = None
+    outro_meta: dict[str, Any] | None = None
+    bed_images = list(beat_images)
+    bed_durations = [float(t["duration_sec"]) for t in timings]
+    static_indices: set[int] = set()
+
+    if effective_intro > 0:
+        intro_png = wdir / "intro_card.png"
+        intro_meta = build_intro_card(
+            channel_key=channel_key,
+            out_png=intro_png,
+            width=width,
+            height=height,
+            branding_dir=branding_dir,
+        )
+        bed_images.insert(0, intro_png)
+        bed_durations.insert(0, effective_intro)
+        static_indices.add(0)
+
+    if effective_outro > 0:
+        outro_png = wdir / "outro_card.png"
+        resolved_next = next_episode_title or (str(script.get("next_episode_title") or "").strip() or None)
+        outro_meta = build_outro_card(
+            channel_key=channel_key,
+            out_png=outro_png,
+            next_episode_title=resolved_next,
+            width=width,
+            height=height,
+            branding_dir=branding_dir,
+        )
+        bed_images.append(outro_png)
+        bed_durations.append(effective_outro)
+        static_indices.add(len(bed_images) - 1)
+    elif enable_cta:
+        static_indices.add(len(bed_images) - 1)
+
     if ass_path is None:
         ass_file = wdir / f"{out_mp4.stem}.ass"
         segs = [
-            {"start_sec": t["start_sec"], "end_sec": t["end_sec"], "text": t["text"], "style": "Default"}
+            {
+                "start_sec": round(float(t["start_sec"]) + effective_intro, 3),
+                "end_sec": round(float(t["end_sec"]) + effective_intro, 3),
+                "text": t["text"],
+                "style": "Default",
+            }
             for t in timings
             if t["text"]
         ]
@@ -614,7 +679,11 @@ def run_long_episode_render(
         if ass_violations:
             raise RuntimeError(f"ASS layout check FAILED for {ass_file.name}: {ass_violations[:5]}")
     else:
-        ass_file = ass_path
+        if effective_intro > 0:
+            ass_file = wdir / f"{out_mp4.stem}_shifted.ass"
+            shift_ass_timestamps(ass_path, ass_file, effective_intro)
+        else:
+            ass_file = ass_path
 
     # Export .srt from .ass (keeping .ass as word-by-word source, #2457)
     srt_out_path: Path | None = None
@@ -628,28 +697,39 @@ def run_long_episode_render(
         srt_out_path = out_srt
         print(f"[sub] Exported SRT: {out_srt}", flush=True)
 
-    # Step 1: Pre-normalize audio (+ BGM ducking) to -14 LUFS / TP <= -1.0 dBTP AAC BEFORE muxing
+    # Step 1: Pad audio for intro/outro (if enabled) and pre-normalize full track
+    # (+ optional BGM ducking) to -14 LUFS / TP <= -1.0 dBTP AAC BEFORE muxing.
+    audio_for_norm = audio_path
+    if effective_intro > 0 or effective_outro > 0:
+        audio_for_norm = wdir / "audio_padded.wav"
+        pad_audio_for_intro_outro(
+            audio_in=audio_path,
+            out_wav=audio_for_norm,
+            intro_sec=effective_intro,
+            outro_sec=effective_outro,
+        )
+
     norm_m4a = wdir / "audio_norm.m4a"
     norm_report = pre_normalize_audio(
-        audio_in=audio_path,
+        audio_in=audio_for_norm,
         out_audio=norm_m4a,
         bgm_path=bgm_path,
         bgm_duck_db=bgm_duck_db,
     )
     print(f"[audio] Pre-normalized: {norm_report}", flush=True)
 
-    # Step 2: Build 1080p visual bed (pad final beat by 2.0s so video never ends before audio)
-    beat_durations = [float(t["duration_sec"]) for t in timings]
-    beat_durations[-1] += 2.0
+    # Step 2: Build 1080p visual bed (pad final segment slightly so video never ends before audio)
+    bed_durations[-1] += 1.0 if effective_outro > 0 else 2.0
     bed_mp4 = wdir / "visual_bed.mp4"
     bed_report = build_fast_visual_bed(
-        beat_images=beat_images,
-        beat_durations=beat_durations,
+        beat_images=bed_images,
+        beat_durations=bed_durations,
         out_mp4=bed_mp4,
         width=width,
         height=height,
         fps=fps,
-        static_last_beat=enable_cta,
+        static_last_beat=False,
+        static_beat_indices=static_indices,
     )
 
     # Step 3: Single-pass mux + ASS burn-in (audio_pre_normalized=True -> -c:a copy, zero video re-encode)
@@ -664,6 +744,7 @@ def run_long_episode_render(
         audio_pre_normalized=True,
     )
 
+    total_expected_dur = round(effective_intro + float(audio_dur) + effective_outro, 3)
     review_report: dict[str, Any] | None = None
     if not skip_self_review:
         review_dir = wdir / "review_frames"
@@ -671,7 +752,7 @@ def run_long_episode_render(
         review_report = self_review_render(
             out_mp4,
             expected_resolution=f"{width}x{height}",
-            expected_duration_sec=audio_dur,
+            expected_duration_sec=total_expected_dur,
             ass_path=ass_file,
             review_frames_dir=review_dir,
         )
@@ -686,6 +767,15 @@ def run_long_episode_render(
     shorts_report: list[dict[str, Any]] = []
     if should_render_shorts:
         highlights = resolve_shorts_highlights(script, timings, max_shorts=max_shorts)
+        if effective_intro > 0:
+            highlights = [
+                {
+                    **h,
+                    "start_sec": round(float(h["start_sec"]) + effective_intro, 3),
+                    "end_sec": round(float(h["end_sec"]) + effective_intro, 3),
+                }
+                for h in highlights
+            ]
         if highlights:
             clean_master = wdir / "clean_master.mp4"
             try:
@@ -716,6 +806,15 @@ def run_long_episode_render(
         "episode": script.get("episode", out_mp4.stem),
         "target_minutes": target_minutes,
         "audio_duration_sec": audio_dur,
+        "total_duration_sec": total_expected_dur,
+        "branding": {
+            "channel": channel_key,
+            "enabled": enable_intro_outro,
+            "intro_sec": effective_intro,
+            "outro_sec": effective_outro,
+            "intro_card": intro_meta,
+            "outro_card": outro_meta,
+        },
         "beat_cuts_count": len(beats),
         "avg_beat_sec": round(sum(float(t["duration_sec"]) for t in timings) / len(timings), 2),
         "max_beat_sec": max(float(t["duration_sec"]) for t in timings),
@@ -763,6 +862,16 @@ def main() -> None:
     )
     parser.add_argument("--shorts-out-dir", type=Path, default=None)
     parser.add_argument("--max-shorts", type=int, default=2)
+    parser.add_argument(
+        "--channel",
+        default="auto",
+        help="Kênh branding: auto | dau_vet_xua | the_nameless_dead (mặc định: auto từ script.json)",
+    )
+    parser.add_argument("--intro-sec", type=float, default=DEFAULT_INTRO_SEC, help="Thời lượng intro (mặc định 4.0s)")
+    parser.add_argument("--outro-sec", type=float, default=DEFAULT_OUTRO_SEC, help="Thời lượng outro (mặc định 12.0s)")
+    parser.add_argument("--no-intro-outro", action="store_true", help="Tắt intro/outro chuẩn của kênh")
+    parser.add_argument("--next-episode-title", default=None, help="Tiêu đề tập tiếp theo hiển thị trên outro card")
+    parser.add_argument("--branding-dir", type=Path, default=None, help="Thư mục chứa logo kênh (mặc định assets/branding)")
     args = parser.parse_args()
 
     render_shorts_opt: bool | None = None
@@ -793,6 +902,12 @@ def main() -> None:
         render_shorts=render_shorts_opt,
         shorts_out_dir=args.shorts_out_dir,
         max_shorts=args.max_shorts,
+        channel=args.channel,
+        enable_intro_outro=not args.no_intro_outro,
+        intro_sec=args.intro_sec,
+        outro_sec=args.outro_sec,
+        next_episode_title=args.next_episode_title,
+        branding_dir=args.branding_dir,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "self_review"}, ensure_ascii=False, indent=2))
 

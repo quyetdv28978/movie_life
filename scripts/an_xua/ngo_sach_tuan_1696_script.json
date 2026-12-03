@@ -1,0 +1,527 @@
+{
+  "title": "Án xưa Việt Nam — Serial 2, Tập 1: Ngô Sách Tuân (1696)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Serial 2 — Tập 1: Ngô Sách Tuân (1696) (~10 phút)",
+  "ep_id": "ngo_sach_tuan_1696",
+  "ref": "Task #2380 (scout) / #2404 [STALLED] (agy_watchdog) / hồ sơ kiểm chứng #2374 của research (task #2408) / tài liệu Gate 1 + Style Guide #2407 (agy); TechLead viết CĐ0 cứu #2380, writer-bg-2380 chết, chưa có file kịch bản nào",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và dã sử ghi rõ là giả thuyết, dã sử; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Chuyện Xưa Chill Dễ Ngủ — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial Án xưa Việt Nam, serial 2 tập 1, khoảng 10 phút, 40 beat x 15 giây",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; mở bằng hook gây sững sờ rồi kể theo trình tự thời gian; câu ngắn, nhịp đều, xen chi tiết sinh hoạt xưa",
+    "structure": "Mở (hook) / Thân (các trạm đời theo trình tự thời gian) / Kết (hình ảnh lặng + cầu nối tập sau + chúc ngủ ngon)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Kể vụ gian lận thi cử khoa Hương Bính Tý 1696 ở Thanh Hóa theo bản Cương mục; điểm đắt là Lê Hy vừa là người gửi gắm con gian lận vừa là người biên soạn ĐVSKTT tục biên; kết bằng lời phê Quốc sử quán"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 2075,
+  "word_count": 2075,
+  "word_count_display": 2075,
+  "word_count_tts": 2075,
+  "word_count_with_cta": 2099,
+  "beats_count": 40,
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9 (no digits)",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo chính sử Khâm định Việt sử thông giám cương mục và Đại Việt sử ký toàn thư; chi tiết nào là suy luận thì ghi rõ là suy luận, không bịa đặt sự kiện, không chốt những điểm nguồn chưa chốt.",
+  "sources": [
+    "Khâm định Việt sử thông giám cương mục (KĐVSTGCM), quyển 34, tờ 39",
+    "Đại Việt sử ký toàn thư (ĐVSKTT), Bản kỷ tục biên do Lê Hy biên soạn",
+    "https://thanhnien.vn/gian-lan-thi-cu-thoi-xua-xu-ly-the-nao-185844412.htm",
+    "https://znews.vn/znews-post862237.html",
+    "https://danviet.vn/nhung-vu-an-thi-cu-noi-tieng-trong-lich-su-va-cai-ket-bat-ngo-20200906101527288-d907301.html",
+    "https://www.ducluc.com/lich-su/gian-lan-thi-cu-nghin-nam"
+  ],
+  "fact_check_sources": [
+    "Hồ sơ kiểm chứng #2374 của research (task #2408, kiểm lại live ngày 03/12/2026): Thanh Niên, Znews, Dân Việt, Wikipedia, ducluc.com",
+    "https://thanhnien.vn/gian-lan-thi-cu-thoi-xua-xu-ly-the-nao-185844412.htm",
+    "https://znews.vn/znews-post862237.html",
+    "https://vi.wikipedia.org/wiki/L%C3%AA_Hy",
+    "https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_C%C4%83n"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Ngô Sách Tuân",
+      "type": "nhân vật",
+      "note": "đọc Ngô Sách Tuân, Phó chủ khảo trường thi Thanh Hóa"
+    },
+    {
+      "name": "Lê Hy",
+      "type": "nhân vật",
+      "note": "đọc Lê Hy, Tham tụng, hiệu Trạm Khê, người biên soạn ĐVSKTT tục biên"
+    },
+    {
+      "name": "Phan Tự Cường",
+      "type": "nhân vật",
+      "note": "đọc Phan Tự Cường, Tham chính Thanh Hóa, người tố cáo"
+    },
+    {
+      "name": "Ngô Hải",
+      "type": "nhân vật",
+      "note": "đọc Ngô Hải, Đề điệu trường thi, Phó đô ngự sử"
+    },
+    {
+      "name": "Trịnh Căn",
+      "type": "nhân vật",
+      "note": "đọc Trịnh Căn, chúa Trịnh, tước Định Nam vương"
+    },
+    {
+      "name": "Lê Thuyên",
+      "type": "nhân vật",
+      "note": "đọc Lê Thuyên, con trai Lê Hy"
+    },
+    {
+      "name": "Tô Hinh",
+      "type": "nhân vật",
+      "note": "đọc Tô Hinh, học trò Lê Hy"
+    },
+    {
+      "name": "Lê Văn Thịnh",
+      "type": "nhân vật",
+      "note": "đọc Lê Văn Thịnh, nhân vật tập sau của serial hai"
+    },
+    {
+      "name": "Thanh Hóa",
+      "type": "địa danh",
+      "note": "đọc Thanh Hóa, trường thi khoa Hương năm Bính Tý"
+    },
+    {
+      "name": "Tam Sơn",
+      "type": "địa danh",
+      "note": "đọc Tam Sơn, quê Ngô Sách Tuân"
+    },
+    {
+      "name": "Thạch Khê",
+      "type": "địa danh",
+      "note": "đọc Thạch Khê, quê Lê Hy"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "previous_episode": "không có — tập mở đầu của serial 2",
+  "compliance_notes": [
+    "Bám bản Cương mục qua Thanh Niên/Znews: người tố cáo là Phan Tự Cường, án giảo; không dùng bản Afamily",
+    "Không chốt tháng diễn ra khoa thi (các nguồn phụ lệch nhau)",
+    "Không bịa số view đối thủ (research xác nhận không lấy được)",
+    "Không nêu phán quyết về vụ điểm thi Tuyên Quang (khi bài ducluc.com đăng, vụ chưa có kết luận chính thức); chỉ dùng làm cầu nối",
+    "Không dùng Gemini trong pipeline movie_life; giọng đọc CĐ2 duy nhất KorvaTTS voice huu_dat"
+  ],
+  "narration_tts": "Một vị quan chấm thi lấy những bài thi đã bị đánh hỏng, đưa cho giám khảo, bảo họ phê cho đỗ. Ông từng đỗ tiến sĩ, làm quan trong triều. Cái giá phải trả là án giảo. Đêm nay, ta kể chuyện ấy, từ một khoa thi ở Thanh Hóa. Năm hai nghìn không trăm hai mươi sáu, một bài báo nối hai chuyện thi cử, một ở Tuyên Quang, một ở xứ Thanh. Khi ấy, vụ việc ở Tuyên Quang chưa có kết luận chính thức. Ta mượn cây cầu ấy để trở về năm một nghìn sáu trăm chín mươi sáu. Khoa thi Hương năm Bính Tý, niên hiệu Chính Hòa thứ mười bảy, trường thi ở Thanh Hóa. Bấy giờ, chúa Trịnh Căn, tước Định Nam vương, nắm quyền trong nước. Vua Lê ngồi trên ngai, việc triều phần nhiều do phủ chúa định đoạt. Tưởng như kỳ thi thường. Người giữ chức Phó chủ khảo trường thi là Ngô Sách Tuân. Ông sinh năm một nghìn sáu trăm bốn mươi tám, ở xã Tam Sơn, huyện Đông Ngàn. Nay, nơi ấy là Tam Sơn, thị xã Từ Sơn, tỉnh Bắc Ninh. Ông học giỏi, đỗ đạt sớm, đường quan rộng mở. Năm Bính Thìn, một nghìn sáu trăm bảy mươi sáu, đời vua Lê Hy Tông, Ngô Sách Tuân đỗ tiến sĩ, khi ấy ông hai mươi chín tuổi. Ông làm Hữu thị lang bộ Lại, coi việc quan lại trong triều. Ai cũng nghĩ ông sẽ đi xa. Nhưng đường quan không phải lúc nào cũng thẳng. Năm Giáp Tuất, một nghìn sáu trăm chín mươi tư, ông bị giáng làm Đô ngự sử. Chức vẫn cao, nhưng đã là một bước lùi. Từ đó, hiềm khích với người quyền cao hơn càng thêm sâu. Người ấy là Lê Hy, Tham tụng, chức tương đương Tể tướng. Ông sinh năm một nghìn sáu trăm bốn mươi sáu, hiệu Trạm Khê, quê Thạch Khê, huyện Đông Sơn, xứ Thanh. Ông đỗ đồng Tiến sĩ khoa Giáp Thìn, năm một nghìn sáu trăm sáu mươi tư, mới mười tám tuổi. Lê Hy làm Thượng thư bộ Binh, rồi Tham tụng, tước Lai Sơn bá, Tổng tài quốc sử. Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên, quyển mười chín, chép các năm một nghìn sáu trăm sáu mươi ba đến một nghìn sáu trăm bảy mươi lăm. Việc biên soạn ấy, ông viết tựa, và hoàn thành vào tháng mười một, năm Đinh Sửu, một nghìn sáu trăm chín mươi bảy. Một người viết sử, tay cầm bút chép chuyện triều đình, mà chính mình dính vào một vụ gian lận thi cử. Đó là nút thắt chuyện đêm nay. Trước đó, Ngô Sách Tuân từng tố cáo Lê Hy tư túi, gian lận, cầu cạnh cho con trai Lê Thuyên và học trò Tô Hinh được bổ nhiệm. Lời tố không đủ bằng chứng, nên không thành. Từ ấy, hai người mang hiềm khích, ngoài mặt giữ lễ, trong lòng vẫn nhớ. Trước khi lên đường đi Thanh Hóa, Ngô Sách Tuân đến gặp Lê Hy trong phủ chúa để chào từ biệt. Đó là lễ của quan lại khi nhận việc xa. Nhưng buổi gặp không chỉ có lời chào. Lê Hy có điều gửi gắm, nói nhẹ nhàng mà nặng như đá. Lê Hy nhờ khảo quan nâng đỡ cho con trai mình. Ông còn đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết. Khi chấm, quyển thi đều bị rọc phách, che tên, không nhận ra bài của ai. Biết hình dáng giấy mới biết đâu là bài cần nâng. Ngô Sách Tuân nhận lời. Vì sao ông nhận, sử không nói rõ. Có lẽ ông muốn xóa bỏ cựu hiềm, muốn lấy lòng người quyền cao. Có lẽ ông nghĩ đó là chuyện thường trong chốn quan trường. Nhưng một lời nhận ấy đã dẫn ông đi rất xa. Kỳ thi diễn ra, sĩ tử khắp xứ Thanh đổ về trường thi. Bài vở nộp lên, phách rọc kín, giám khảo chấm theo bài, không biết bài của ai. Triều đình làm vậy để giữ khoa thi công bằng. Nhưng công bằng ấy, lần này, đã có một kẽ hở từ trước khi thi. Kết quả chấm xong, con trai Lê Hy không đỗ. Bài của cậu đã bị đánh hỏng. Tin ấy đến tai Ngô Sách Tuân. Ông đứng trước hai lựa chọn. Một là để vậy, giữ phép nước. Hai là làm theo lời đã nhận, cứu bài thi hỏng thành bài thi đỗ. Ông chọn đường thứ hai. Ông lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Một bài đã hỏng, bỗng thành bài đỗ. Một nét bút của giám khảo, đổi số phận một người, và đổi cả số phận chính ông. Việc ấy không qua được mắt quan Đề điệu trường thi, Phó đô ngự sử Ngô Hải. Ông là chủ khảo, giữ kỷ cương trường thi. Ông phát hiện ra chuyện sửa bài, nhưng ông không tố giác. Dân Việt ghi, ông thề với Sách Tuân sẽ giấu kín chuyện này. Một lời thề giấu kín, giữ được bao lâu. Trong trường thi, người biết chuyện không chỉ có một người. Quan Tham chính Thanh Hóa là Phan Tự Cường phát giác ra vụ việc. Ông không im lặng, tâu lên chúa Trịnh chuyện sửa bài thi ở trường thi Thanh Hóa. Chúa Trịnh nghe tâu, triều đình giao các quan văn võ họp bàn. Một khoa thi, một trường thi, bỗng thành một vụ án triều đình. Người ta bàn tội Ngô Sách Tuân, tội những người biết mà giấu, và tội những người cầm bút phê bài theo lệnh ông. Án định xuống, nặng và rõ ràng. Ngô Sách Tuân bị khép tội giảo, phải thắt cổ mà chết. Một vị tiến sĩ, một Phó chủ khảo, kết thúc đời mình bằng sợi dây thắt cổ, vì mấy quyển thi hỏng ông đã bảo người ta phê cho đỗ. Ngô Hải, quan Đề điệu, biết chuyện mà giấu, bị bãi chức. Ông không sửa bài, nhưng ông im lặng, mà im lặng của người giữ kỷ cương cũng là tội. Các quan giám khảo và phúc khảo, những người cầm bút phê đỗ theo lời Sách Tuân, đều bị phạt. Người tố cáo, Phan Tự Cường, được thăng chức Thiêm đô ngự sử. Kẻ tố giác gian lận được thưởng, người gian lận bị trị. Nghe qua, phép nước có vẻ đã nghiêm. Nhưng chuyện chưa hết, vì còn hai cha con chưa bị xét tới. Tể tướng Lê Hy và con trai ông không bị khép tội. Người gửi gắm, người được hưởng lợi từ chuyện sửa bài, lại không phải chịu án. Họ chỉ mang tiếng xấu muôn đời. Sử ghi như vậy, ngắn gọn, mà nghe cay đắng, như một câu hỏi bỏ ngỏ. Quốc sử quán đời sau, khi chép vụ án này, để lại một lời phê dài. Sử thần viết rằng, Lê Hy làm Tể tướng một nước, thế mà gửi gắm con mình cho viên quan giữ việc chấm thi. Câu phê không giận dữ, chỉ đặt hai người lên cùng một bàn cân. Sử thần viết tiếp, Ngô Sách Tuân xu nịnh riêng bậc đại thần mà mình nhận lời ký thác. Đặt trong phép nước mà xét thì tội hai người như nhau. Vậy mà chỉ mình Ngô Sách Tuân bị trị, còn cha con Lê Hy không ai xét hỏi gì đến. Câu chốt của lời phê, người đời sau nhắc mãi, chỉ có một dòng ngắn. Còn gọi là phép nước làm sao được nữa. Một câu hỏi, không phải một lời kết tội. Sử thần không trả lời, để người đọc tự trả lời đời này sang đời khác. Vì sao chỉ một người phải chết, còn người kia chỉ mang tiếng xấu. Có lẽ vì quyền lực của Lê Hy quá lớn, lớn đến mức phép nước cũng phải né. Có lẽ triều đình cần một người chịu tội, để khoa thi có kết thúc. Sử không nói rõ, ta không nên đoán thay sử. Nhưng có một điều sử nói rất rõ, bằng tay người trong cuộc. Lê Hy là người biên soạn sử, tay cầm bút chép chuyện triều đình. Vậy mà chính ông gửi gắm con đi gian lận. Người viết sử, cuối cùng, thành nhân vật đáng phê phán trong chính bộ sử ấy. Đó là chỗ trớ trêu nhất của vụ án này. Kẻ chép sử không đứng ngoài sử. Ông đứng trong sử, với tham vọng, hiềm khích, và một đứa con cần nâng đỡ. Sử do Quốc sử quán đời sau ghi, mới dám phê phán ông thẳng thắn như vậy. Còn Ngô Sách Tuân, ông có đáng thương hay không. Ông từng tố cáo gian lận, rồi chính ông lại gian lận. Ông từng muốn lấy lòng người quyền cao, rồi chính lòng ấy đưa ông đến chỗ chết. Một con người, hai mặt, như nhiều người khác trong sử, không chỉ có một màu. Khoa thi Hương năm ấy, ở Thanh Hóa, cuối cùng vẫn có người đỗ, người hỏng như mọi khoa thi. Nhưng cái đỗ của con trai Lê Hy, từ đó, mang theo một vết nhơ. Còn cái chết của Ngô Sách Tuân mang theo một câu hỏi về phép nước, chưa ai trả lời trọn. Tam Sơn, quê Ngô Sách Tuân, vẫn còn đó, ở thị xã Từ Sơn, tỉnh Bắc Ninh. Thạch Khê, quê Lê Hy, vẫn còn đó, ở huyện Đông Sơn, xứ Thanh. Hai làng quê xa nhau, mà hai con người ấy đã gặp nhau trong một vụ án, rồi cùng đi vào sử. Những quyển thi năm ấy đã mục nát từ lâu, những tờ phách rọc tên đều đã thành bụi. Chỉ còn lời chép trong Cương mục, quyển ba mươi tư, tờ ba mươi chín, và lời phê của Quốc sử quán, nhắc người đời sau rằng phép nước giữ cho mọi người, không trừ ai. Câu chuyện này kể theo bản Cương mục, qua Thanh Niên và Znews, là như vậy. Người tố cáo là Phan Tự Cường, án là giảo, lời phê là còn gọi là phép nước làm sao được nữa. Những điều ấy đã kiểm chứng từng điểm, để đêm nay chỉ kể những gì có căn cứ. Thi cử vẫn là chuyện của cả nước, vì nó quyết định ai được làm quan, ai giữ vận nước. Cho nên, mỗi lần có chuyện thi cử, người ta lại nhớ đến những vụ án xưa. Vụ án năm một nghìn sáu trăm chín mươi sáu là vụ người ta nhớ lâu nhất. Tập sau, ta sẽ kể một vụ án khác, về Lê Văn Thịnh, một người học giỏi, đỗ đạt cao, rồi cũng vướng vào vòng xoáy quyền lực và phép nước. Câu chuyện ấy cũng bắt đầu từ một khoa thi, và cũng kết thúc bằng một câu hỏi chưa có lời đáp. Đêm đã khuya, câu chuyện về Ngô Sách Tuân đến lúc khép lại. Một khoa thi, một lời gửi gắm, một sợi dây thắt cổ, một lời phê còn vang đến hôm nay. Phép nước, suy cho cùng, không nằm trong sách vở, mà nằm trong cách người ta xử với nhau khi có quyền. Đêm đã khuya, ngoài kia yên tĩnh, chỉ còn tiếng kể chuyện nhỏ dần. Những người xưa đã ngủ yên trong sử, chỉ còn câu hỏi của họ vẫn thức, đợi người đời sau trả lời. Ta nên để câu hỏi ấy lại, và đi ngủ. Ngô Sách Tuân chết năm một nghìn sáu trăm chín mươi bảy, một năm sau khoa thi. Lê Hy mất năm một nghìn bảy trăm lẻ hai, mang tiếng xấu muôn đời. Hai con người, hai kết cục, mà sử chỉ ghi bằng vài dòng ngắn, để người đời sau tự ngẫm. Một câu chuyện xưa khép lại, mà câu hỏi của nó vẫn còn mở, cho người nghe đêm nay tự ngẫm. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Một vị quan chấm thi lấy những bài thi đã bị đánh hỏng, đưa cho giám khảo, bảo họ phê cho đỗ. Ông từng đỗ tiến sĩ, làm quan trong triều. Cái giá phải trả là án giảo. Đêm nay, ta kể chuyện ấy, từ một khoa thi ở Thanh Hóa.",
+      "narration_tts": "Một vị quan chấm thi lấy những bài thi đã bị đánh hỏng, đưa cho giám khảo, bảo họ phê cho đỗ. Ông từng đỗ tiến sĩ, làm quan trong triều. Cái giá phải trả là án giảo. Đêm nay, ta kể chuyện ấy, từ một khoa thi ở Thanh Hóa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet ancient Vietnamese examination hall at dawn, mist over tiled roofs, a lone lantern, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 2,
+      "section": "Hook",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Năm hai nghìn không trăm hai mươi sáu, một bài báo nối hai chuyện thi cử, một ở Tuyên Quang, một ở xứ Thanh. Khi ấy, vụ việc ở Tuyên Quang chưa có kết luận chính thức. Ta mượn cây cầu ấy để trở về năm một nghìn sáu trăm chín mươi sáu.",
+      "narration_tts": "Năm hai nghìn không trăm hai mươi sáu, một bài báo nối hai chuyện thi cử, một ở Tuyên Quang, một ở xứ Thanh. Khi ấy, vụ việc ở Tuyên Quang chưa có kết luận chính thức. Ta mượn cây cầu ấy để trở về năm một nghìn sáu trăm chín mươi sáu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old Vietnamese village road at dusk, a scholar walking with a paper lantern, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 3,
+      "section": "Bối cảnh",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Khoa thi Hương năm Bính Tý, niên hiệu Chính Hòa thứ mười bảy, trường thi ở Thanh Hóa. Bấy giờ, chúa Trịnh Căn, tước Định Nam vương, nắm quyền trong nước. Vua Lê ngồi trên ngai, việc triều phần nhiều do phủ chúa định đoạt. Tưởng như kỳ thi thường.",
+      "narration_tts": "Khoa thi Hương năm Bính Tý, niên hiệu Chính Hòa thứ mười bảy, trường thi ở Thanh Hóa. Bấy giờ, chúa Trịnh Căn, tước Định Nam vương, nắm quyền trong nước. Vua Lê ngồi trên ngai, việc triều phần nhiều do phủ chúa định đoạt. Tưởng như kỳ thi thường.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a grand ancient Vietnamese examination ground in Thanh Hoa, rows of small thatched cells, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 4,
+      "section": "Bối cảnh",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Người giữ chức Phó chủ khảo trường thi là Ngô Sách Tuân. Ông sinh năm một nghìn sáu trăm bốn mươi tám, ở xã Tam Sơn, huyện Đông Ngàn. Nay, nơi ấy là Tam Sơn, thị xã Từ Sơn, tỉnh Bắc Ninh. Ông học giỏi, đỗ đạt sớm, đường quan rộng mở.",
+      "narration_tts": "Người giữ chức Phó chủ khảo trường thi là Ngô Sách Tuân. Ông sinh năm một nghìn sáu trăm bốn mươi tám, ở xã Tam Sơn, huyện Đông Ngàn. Nay, nơi ấy là Tam Sơn, thị xã Từ Sơn, tỉnh Bắc Ninh. Ông học giỏi, đỗ đạt sớm, đường quan rộng mở.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a peaceful northern Vietnamese village with a communal house and banyan tree, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 5,
+      "section": "Bối cảnh",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Năm Bính Thìn, một nghìn sáu trăm bảy mươi sáu, đời vua Lê Hy Tông, Ngô Sách Tuân đỗ tiến sĩ, khi ấy ông hai mươi chín tuổi. Ông làm Hữu thị lang bộ Lại, coi việc quan lại trong triều. Ai cũng nghĩ ông sẽ đi xa.",
+      "narration_tts": "Năm Bính Thìn, một nghìn sáu trăm bảy mươi sáu, đời vua Lê Hy Tông, Ngô Sách Tuân đỗ tiến sĩ, khi ấy ông hai mươi chín tuổi. Ông làm Hữu thị lang bộ Lại, coi việc quan lại trong triều. Ai cũng nghĩ ông sẽ đi xa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese scholar in a quiet study, brush and paper on a wooden desk, no faces, no text",
+      "word_count": 48
+    },
+    {
+      "beat": 6,
+      "section": "Bối cảnh",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Nhưng đường quan không phải lúc nào cũng thẳng. Năm Giáp Tuất, một nghìn sáu trăm chín mươi tư, ông bị giáng làm Đô ngự sử. Chức vẫn cao, nhưng đã là một bước lùi. Từ đó, hiềm khích với người quyền cao hơn càng thêm sâu.",
+      "narration_tts": "Nhưng đường quan không phải lúc nào cũng thẳng. Năm Giáp Tuất, một nghìn sáu trăm chín mươi tư, ông bị giáng làm Đô ngự sử. Chức vẫn cao, nhưng đã là một bước lùi. Từ đó, hiềm khích với người quyền cao hơn càng thêm sâu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a dim ancient Vietnamese mandarin office, a seal and documents on a desk, no faces, no text",
+      "word_count": 47
+    },
+    {
+      "beat": 7,
+      "section": "Nhân vật",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Người ấy là Lê Hy, Tham tụng, chức tương đương Tể tướng. Ông sinh năm một nghìn sáu trăm bốn mươi sáu, hiệu Trạm Khê, quê Thạch Khê, huyện Đông Sơn, xứ Thanh. Ông đỗ đồng Tiến sĩ khoa Giáp Thìn, năm một nghìn sáu trăm sáu mươi tư, mới mười tám tuổi.",
+      "narration_tts": "Người ấy là Lê Hy, Tham tụng, chức tương đương Tể tướng. Ông sinh năm một nghìn sáu trăm bốn mươi sáu, hiệu Trạm Khê, quê Thạch Khê, huyện Đông Sơn, xứ Thanh. Ông đỗ đồng Tiến sĩ khoa Giáp Thìn, năm một nghìn sáu trăm sáu mươi tư, mới mười tám tuổi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a stately ancient Vietnamese mandarin residence with carved wooden doors, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 8,
+      "section": "Nhân vật",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Lê Hy làm Thượng thư bộ Binh, rồi Tham tụng, tước Lai Sơn bá, Tổng tài quốc sử. Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên, quyển mười chín, chép các năm một nghìn sáu trăm sáu mươi ba đến một nghìn sáu trăm bảy mươi lăm.",
+      "narration_tts": "Lê Hy làm Thượng thư bộ Binh, rồi Tham tụng, tước Lai Sơn bá, Tổng tài quốc sử. Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên, quyển mười chín, chép các năm một nghìn sáu trăm sáu mươi ba đến một nghìn sáu trăm bảy mươi lăm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese library with stacked old books and scrolls, warm candlelight, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 9,
+      "section": "Nhân vật",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Việc biên soạn ấy, ông viết tựa, và hoàn thành vào tháng mười một, năm Đinh Sửu, một nghìn sáu trăm chín mươi bảy. Một người viết sử, tay cầm bút chép chuyện triều đình, mà chính mình dính vào một vụ gian lận thi cử. Đó là nút thắt chuyện đêm nay.",
+      "narration_tts": "Việc biên soạn ấy, ông viết tựa, và hoàn thành vào tháng mười một, năm Đinh Sửu, một nghìn sáu trăm chín mươi bảy. Một người viết sử, tay cầm bút chép chuyện triều đình, mà chính mình dính vào một vụ gian lận thi cử. Đó là nút thắt chuyện đêm nay.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a scholar writing by candlelight in an old Vietnamese house, ink and brush, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 10,
+      "section": "Hiềm khích",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Trước đó, Ngô Sách Tuân từng tố cáo Lê Hy tư túi, gian lận, cầu cạnh cho con trai Lê Thuyên và học trò Tô Hinh được bổ nhiệm. Lời tố không đủ bằng chứng, nên không thành. Từ ấy, hai người mang hiềm khích, ngoài mặt giữ lễ, trong lòng vẫn nhớ.",
+      "narration_tts": "Trước đó, Ngô Sách Tuân từng tố cáo Lê Hy tư túi, gian lận, cầu cạnh cho con trai Lê Thuyên và học trò Tô Hinh được bổ nhiệm. Lời tố không đủ bằng chứng, nên không thành. Từ ấy, hai người mang hiềm khích, ngoài mặt giữ lễ, trong lòng vẫn nhớ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two ancient Vietnamese mandarins talking in a shadowed courtyard, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 11,
+      "section": "Gửi gắm",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Trước khi lên đường đi Thanh Hóa, Ngô Sách Tuân đến gặp Lê Hy trong phủ chúa để chào từ biệt. Đó là lễ của quan lại khi nhận việc xa. Nhưng buổi gặp không chỉ có lời chào. Lê Hy có điều gửi gắm, nói nhẹ nhàng mà nặng như đá.",
+      "narration_tts": "Trước khi lên đường đi Thanh Hóa, Ngô Sách Tuân đến gặp Lê Hy trong phủ chúa để chào từ biệt. Đó là lễ của quan lại khi nhận việc xa. Nhưng buổi gặp không chỉ có lời chào. Lê Hy có điều gửi gắm, nói nhẹ nhàng mà nặng như đá.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese lord palace gate at dusk, guards standing far away, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 12,
+      "section": "Gửi gắm",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Lê Hy nhờ khảo quan nâng đỡ cho con trai mình. Ông còn đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết. Khi chấm, quyển thi đều bị rọc phách, che tên, không nhận ra bài của ai. Biết hình dáng giấy mới biết đâu là bài cần nâng.",
+      "narration_tts": "Lê Hy nhờ khảo quan nâng đỡ cho con trai mình. Ông còn đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết. Khi chấm, quyển thi đều bị rọc phách, che tên, không nhận ra bài của ai. Biết hình dáng giấy mới biết đâu là bài cần nâng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: stacked sealed examination papers on a wooden table in an old hall, no faces, no text",
+      "word_count": 54
+    },
+    {
+      "beat": 13,
+      "section": "Gửi gắm",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Ngô Sách Tuân nhận lời. Vì sao ông nhận, sử không nói rõ. Có lẽ ông muốn xóa bỏ cựu hiềm, muốn lấy lòng người quyền cao. Có lẽ ông nghĩ đó là chuyện thường trong chốn quan trường. Nhưng một lời nhận ấy đã dẫn ông đi rất xa.",
+      "narration_tts": "Ngô Sách Tuân nhận lời. Vì sao ông nhận, sử không nói rõ. Có lẽ ông muốn xóa bỏ cựu hiềm, muốn lấy lòng người quyền cao. Có lẽ ông nghĩ đó là chuyện thường trong chốn quan trường. Nhưng một lời nhận ấy đã dẫn ông đi rất xa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lone scholar sitting quietly in a dark ancient room, a letter in hand, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 14,
+      "section": "Kỳ thi",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Kỳ thi diễn ra, sĩ tử khắp xứ Thanh đổ về trường thi. Bài vở nộp lên, phách rọc kín, giám khảo chấm theo bài, không biết bài của ai. Triều đình làm vậy để giữ khoa thi công bằng. Nhưng công bằng ấy, lần này, đã có một kẽ hở từ trước khi thi.",
+      "narration_tts": "Kỳ thi diễn ra, sĩ tử khắp xứ Thanh đổ về trường thi. Bài vở nộp lên, phách rọc kín, giám khảo chấm theo bài, không biết bài của ai. Triều đình làm vậy để giữ khoa thi công bằng. Nhưng công bằng ấy, lần này, đã có một kẽ hở từ trước khi thi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese examination field under a grey sky, empty cells in rows, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 15,
+      "section": "Kỳ thi",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Kết quả chấm xong, con trai Lê Hy không đỗ. Bài của cậu đã bị đánh hỏng. Tin ấy đến tai Ngô Sách Tuân. Ông đứng trước hai lựa chọn. Một là để vậy, giữ phép nước. Hai là làm theo lời đã nhận, cứu bài thi hỏng thành bài thi đỗ.",
+      "narration_tts": "Kết quả chấm xong, con trai Lê Hy không đỗ. Bài của cậu đã bị đánh hỏng. Tin ấy đến tai Ngô Sách Tuân. Ông đứng trước hai lựa chọn. Một là để vậy, giữ phép nước. Hai là làm theo lời đã nhận, cứu bài thi hỏng thành bài thi đỗ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: examination papers with red marks on a desk in an old Vietnamese hall, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 16,
+      "section": "Kỳ thi",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Ông chọn đường thứ hai. Ông lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Một bài đã hỏng, bỗng thành bài đỗ. Một nét bút của giám khảo, đổi số phận một người, và đổi cả số phận chính ông.",
+      "narration_tts": "Ông chọn đường thứ hai. Ông lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Một bài đã hỏng, bỗng thành bài đỗ. Một nét bút của giám khảo, đổi số phận một người, và đổi cả số phận chính ông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a brush marking a paper in an ancient Vietnamese examination hall, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 17,
+      "section": "Phát giác",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Việc ấy không qua được mắt quan Đề điệu trường thi, Phó đô ngự sử Ngô Hải. Ông là chủ khảo, giữ kỷ cương trường thi. Ông phát hiện ra chuyện sửa bài, nhưng ông không tố giác. Dân Việt ghi, ông thề với Sách Tuân sẽ giấu kín chuyện này.",
+      "narration_tts": "Việc ấy không qua được mắt quan Đề điệu trường thi, Phó đô ngự sử Ngô Hải. Ông là chủ khảo, giữ kỷ cương trường thi. Ông phát hiện ra chuyện sửa bài, nhưng ông không tố giác. Dân Việt ghi, ông thề với Sách Tuân sẽ giấu kín chuyện này.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese mandarin standing alone in a corridor, head bowed, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 18,
+      "section": "Phát giác",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Một lời thề giấu kín, giữ được bao lâu. Trong trường thi, người biết chuyện không chỉ có một người. Quan Tham chính Thanh Hóa là Phan Tự Cường phát giác ra vụ việc. Ông không im lặng, tâu lên chúa Trịnh chuyện sửa bài thi ở trường thi Thanh Hóa.",
+      "narration_tts": "Một lời thề giấu kín, giữ được bao lâu. Trong trường thi, người biết chuyện không chỉ có một người. Quan Tham chính Thanh Hóa là Phan Tự Cường phát giác ra vụ việc. Ông không im lặng, tâu lên chúa Trịnh chuyện sửa bài thi ở trường thi Thanh Hóa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a messenger on horseback on an old Vietnamese country road at dawn, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 19,
+      "section": "Phát giác",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Chúa Trịnh nghe tâu, triều đình giao các quan văn võ họp bàn. Một khoa thi, một trường thi, bỗng thành một vụ án triều đình. Người ta bàn tội Ngô Sách Tuân, tội những người biết mà giấu, và tội những người cầm bút phê bài theo lệnh ông.",
+      "narration_tts": "Chúa Trịnh nghe tâu, triều đình giao các quan văn võ họp bàn. Một khoa thi, một trường thi, bỗng thành một vụ án triều đình. Người ta bàn tội Ngô Sách Tuân, tội những người biết mà giấu, và tội những người cầm bút phê bài theo lệnh ông.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese royal court hall with officials gathered in rows, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 20,
+      "section": "Án phạt",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Án định xuống, nặng và rõ ràng. Ngô Sách Tuân bị khép tội giảo, phải thắt cổ mà chết. Một vị tiến sĩ, một Phó chủ khảo, kết thúc đời mình bằng sợi dây thắt cổ, vì mấy quyển thi hỏng ông đã bảo người ta phê cho đỗ.",
+      "narration_tts": "Án định xuống, nặng và rõ ràng. Ngô Sách Tuân bị khép tội giảo, phải thắt cổ mà chết. Một vị tiến sĩ, một Phó chủ khảo, kết thúc đời mình bằng sợi dây thắt cổ, vì mấy quyển thi hỏng ông đã bảo người ta phê cho đỗ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a dark ancient Vietnamese prison cell with a single beam of light, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 21,
+      "section": "Án phạt",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Ngô Hải, quan Đề điệu, biết chuyện mà giấu, bị bãi chức. Ông không sửa bài, nhưng ông im lặng, mà im lặng của người giữ kỷ cương cũng là tội. Các quan giám khảo và phúc khảo, những người cầm bút phê đỗ theo lời Sách Tuân, đều bị phạt.",
+      "narration_tts": "Ngô Hải, quan Đề điệu, biết chuyện mà giấu, bị bãi chức. Ông không sửa bài, nhưng ông im lặng, mà im lặng của người giữ kỷ cương cũng là tội. Các quan giám khảo và phúc khảo, những người cầm bút phê đỗ theo lời Sách Tuân, đều bị phạt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an empty mandarin office chair in a quiet ancient hall, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 22,
+      "section": "Án phạt",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Người tố cáo, Phan Tự Cường, được thăng chức Thiêm đô ngự sử. Kẻ tố giác gian lận được thưởng, người gian lận bị trị. Nghe qua, phép nước có vẻ đã nghiêm. Nhưng chuyện chưa hết, vì còn hai cha con chưa bị xét tới.",
+      "narration_tts": "Người tố cáo, Phan Tự Cường, được thăng chức Thiêm đô ngự sử. Kẻ tố giác gian lận được thưởng, người gian lận bị trị. Nghe qua, phép nước có vẻ đã nghiêm. Nhưng chuyện chưa hết, vì còn hai cha con chưa bị xét tới.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese official receiving a scroll in a courtyard, no faces, no text",
+      "word_count": 46
+    },
+    {
+      "beat": 23,
+      "section": "Án phạt",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Tể tướng Lê Hy và con trai ông không bị khép tội. Người gửi gắm, người được hưởng lợi từ chuyện sửa bài, lại không phải chịu án. Họ chỉ mang tiếng xấu muôn đời. Sử ghi như vậy, ngắn gọn, mà nghe cay đắng, như một câu hỏi bỏ ngỏ.",
+      "narration_tts": "Tể tướng Lê Hy và con trai ông không bị khép tội. Người gửi gắm, người được hưởng lợi từ chuyện sửa bài, lại không phải chịu án. Họ chỉ mang tiếng xấu muôn đời. Sử ghi như vậy, ngắn gọn, mà nghe cay đắng, như một câu hỏi bỏ ngỏ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lonely ancient Vietnamese house at night under a pale moon, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 24,
+      "section": "Lời phê",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Quốc sử quán đời sau, khi chép vụ án này, để lại một lời phê dài. Sử thần viết rằng, Lê Hy làm Tể tướng một nước, thế mà gửi gắm con mình cho viên quan giữ việc chấm thi. Câu phê không giận dữ, chỉ đặt hai người lên cùng một bàn cân.",
+      "narration_tts": "Quốc sử quán đời sau, khi chép vụ án này, để lại một lời phê dài. Sử thần viết rằng, Lê Hy làm Tể tướng một nước, thế mà gửi gắm con mình cho viên quan giữ việc chấm thi. Câu phê không giận dữ, chỉ đặt hai người lên cùng một bàn cân.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: old Vietnamese history books open on a wooden desk, a brush resting beside them, no faces, no text",
+      "word_count": 54
+    },
+    {
+      "beat": 25,
+      "section": "Lời phê",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Sử thần viết tiếp, Ngô Sách Tuân xu nịnh riêng bậc đại thần mà mình nhận lời ký thác. Đặt trong phép nước mà xét thì tội hai người như nhau. Vậy mà chỉ mình Ngô Sách Tuân bị trị, còn cha con Lê Hy không ai xét hỏi gì đến.",
+      "narration_tts": "Sử thần viết tiếp, Ngô Sách Tuân xu nịnh riêng bậc đại thần mà mình nhận lời ký thác. Đặt trong phép nước mà xét thì tội hai người như nhau. Vậy mà chỉ mình Ngô Sách Tuân bị trị, còn cha con Lê Hy không ai xét hỏi gì đến.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese scribe writing in a large ledger by lamplight, no faces, no text",
+      "word_count": 51
+    },
+    {
+      "beat": 26,
+      "section": "Lời phê",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Câu chốt của lời phê, người đời sau nhắc mãi, chỉ có một dòng ngắn. Còn gọi là phép nước làm sao được nữa. Một câu hỏi, không phải một lời kết tội. Sử thần không trả lời, để người đọc tự trả lời đời này sang đời khác.",
+      "narration_tts": "Câu chốt của lời phê, người đời sau nhắc mãi, chỉ có một dòng ngắn. Còn gọi là phép nước làm sao được nữa. Một câu hỏi, không phải một lời kết tội. Sử thần không trả lời, để người đọc tự trả lời đời này sang đời khác.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a still ancient Vietnamese temple courtyard at night, incense smoke rising, no faces, no text",
+      "word_count": 49
+    },
+    {
+      "beat": 27,
+      "section": "Suy ngẫm",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Vì sao chỉ một người phải chết, còn người kia chỉ mang tiếng xấu. Có lẽ vì quyền lực của Lê Hy quá lớn, lớn đến mức phép nước cũng phải né. Có lẽ triều đình cần một người chịu tội, để khoa thi có kết thúc. Sử không nói rõ, ta không nên đoán thay sử.",
+      "narration_tts": "Vì sao chỉ một người phải chết, còn người kia chỉ mang tiếng xấu. Có lẽ vì quyền lực của Lê Hy quá lớn, lớn đến mức phép nước cũng phải né. Có lẽ triều đình cần một người chịu tội, để khoa thi có kết thúc. Sử không nói rõ, ta không nên đoán thay sử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a misty ancient Vietnamese river at dawn, a small boat drifting, no faces, no text",
+      "word_count": 57
+    },
+    {
+      "beat": 28,
+      "section": "Suy ngẫm",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Nhưng có một điều sử nói rất rõ, bằng tay người trong cuộc. Lê Hy là người biên soạn sử, tay cầm bút chép chuyện triều đình. Vậy mà chính ông gửi gắm con đi gian lận. Người viết sử, cuối cùng, thành nhân vật đáng phê phán trong chính bộ sử ấy.",
+      "narration_tts": "Nhưng có một điều sử nói rất rõ, bằng tay người trong cuộc. Lê Hy là người biên soạn sử, tay cầm bút chép chuyện triều đình. Vậy mà chính ông gửi gắm con đi gian lận. Người viết sử, cuối cùng, thành nhân vật đáng phê phán trong chính bộ sử ấy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old Vietnamese scholar gazing at a distant mountain from a pavilion, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 29,
+      "section": "Suy ngẫm",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Đó là chỗ trớ trêu nhất của vụ án này. Kẻ chép sử không đứng ngoài sử. Ông đứng trong sử, với tham vọng, hiềm khích, và một đứa con cần nâng đỡ. Sử do Quốc sử quán đời sau ghi, mới dám phê phán ông thẳng thắn như vậy.",
+      "narration_tts": "Đó là chỗ trớ trêu nhất của vụ án này. Kẻ chép sử không đứng ngoài sử. Ông đứng trong sử, với tham vọng, hiềm khích, và một đứa con cần nâng đỡ. Sử do Quốc sử quán đời sau ghi, mới dám phê phán ông thẳng thắn như vậy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese historian writing by candlelight, scrolls piled high, no faces, no text",
+      "word_count": 50
+    },
+    {
+      "beat": 30,
+      "section": "Suy ngẫm",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Còn Ngô Sách Tuân, ông có đáng thương hay không. Ông từng tố cáo gian lận, rồi chính ông lại gian lận. Ông từng muốn lấy lòng người quyền cao, rồi chính lòng ấy đưa ông đến chỗ chết. Một con người, hai mặt, như nhiều người khác trong sử, không chỉ có một màu.",
+      "narration_tts": "Còn Ngô Sách Tuân, ông có đáng thương hay không. Ông từng tố cáo gian lận, rồi chính ông lại gian lận. Ông từng muốn lấy lòng người quyền cao, rồi chính lòng ấy đưa ông đến chỗ chết. Một con người, hai mặt, như nhiều người khác trong sử, không chỉ có một màu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet ancient Vietnamese garden with a stone lantern and falling leaves, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 31,
+      "section": "Suy ngẫm",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Khoa thi Hương năm ấy, ở Thanh Hóa, cuối cùng vẫn có người đỗ, người hỏng như mọi khoa thi. Nhưng cái đỗ của con trai Lê Hy, từ đó, mang theo một vết nhơ. Còn cái chết của Ngô Sách Tuân mang theo một câu hỏi về phép nước, chưa ai trả lời trọn.",
+      "narration_tts": "Khoa thi Hương năm ấy, ở Thanh Hóa, cuối cùng vẫn có người đỗ, người hỏng như mọi khoa thi. Nhưng cái đỗ của con trai Lê Hy, từ đó, mang theo một vết nhơ. Còn cái chết của Ngô Sách Tuân mang theo một câu hỏi về phép nước, chưa ai trả lời trọn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese examination ground at sunset, empty and silent, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 32,
+      "section": "Dư âm",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Tam Sơn, quê Ngô Sách Tuân, vẫn còn đó, ở thị xã Từ Sơn, tỉnh Bắc Ninh. Thạch Khê, quê Lê Hy, vẫn còn đó, ở huyện Đông Sơn, xứ Thanh. Hai làng quê xa nhau, mà hai con người ấy đã gặp nhau trong một vụ án, rồi cùng đi vào sử.",
+      "narration_tts": "Tam Sơn, quê Ngô Sách Tuân, vẫn còn đó, ở thị xã Từ Sơn, tỉnh Bắc Ninh. Thạch Khê, quê Lê Hy, vẫn còn đó, ở huyện Đông Sơn, xứ Thanh. Hai làng quê xa nhau, mà hai con người ấy đã gặp nhau trong một vụ án, rồi cùng đi vào sử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two old Vietnamese villages far apart across green rice fields, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 33,
+      "section": "Dư âm",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Những quyển thi năm ấy đã mục nát từ lâu, những tờ phách rọc tên đều đã thành bụi. Chỉ còn lời chép trong Cương mục, quyển ba mươi tư, tờ ba mươi chín, và lời phê của Quốc sử quán, nhắc người đời sau rằng phép nước giữ cho mọi người, không trừ ai.",
+      "narration_tts": "Những quyển thi năm ấy đã mục nát từ lâu, những tờ phách rọc tên đều đã thành bụi. Chỉ còn lời chép trong Cương mục, quyển ba mươi tư, tờ ba mươi chín, và lời phê của Quốc sử quán, nhắc người đời sau rằng phép nước giữ cho mọi người, không trừ ai.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: dust and old paper fragments in a sunbeam inside an ancient hall, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 34,
+      "section": "Dư âm",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Câu chuyện này kể theo bản Cương mục, qua Thanh Niên và Znews, là như vậy. Người tố cáo là Phan Tự Cường, án là giảo, lời phê là còn gọi là phép nước làm sao được nữa. Những điều ấy đã kiểm chứng từng điểm, để đêm nay chỉ kể những gì có căn cứ.",
+      "narration_tts": "Câu chuyện này kể theo bản Cương mục, qua Thanh Niên và Znews, là như vậy. Người tố cáo là Phan Tự Cường, án là giảo, lời phê là còn gọi là phép nước làm sao được nữa. Những điều ấy đã kiểm chứng từng điểm, để đêm nay chỉ kể những gì có căn cứ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese chronicle book on a pedestal in a quiet temple, no faces, no text",
+      "word_count": 56
+    },
+    {
+      "beat": 35,
+      "section": "Cầu nối",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Thi cử vẫn là chuyện của cả nước, vì nó quyết định ai được làm quan, ai giữ vận nước. Cho nên, mỗi lần có chuyện thi cử, người ta lại nhớ đến những vụ án xưa. Vụ án năm một nghìn sáu trăm chín mươi sáu là vụ người ta nhớ lâu nhất.",
+      "narration_tts": "Thi cử vẫn là chuyện của cả nước, vì nó quyết định ai được làm quan, ai giữ vận nước. Cho nên, mỗi lần có chuyện thi cử, người ta lại nhớ đến những vụ án xưa. Vụ án năm một nghìn sáu trăm chín mươi sáu là vụ người ta nhớ lâu nhất.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese court scene with a throne far in the distance, no faces, no text",
+      "word_count": 54
+    },
+    {
+      "beat": 36,
+      "section": "Cầu nối",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Tập sau, ta sẽ kể một vụ án khác, về Lê Văn Thịnh, một người học giỏi, đỗ đạt cao, rồi cũng vướng vào vòng xoáy quyền lực và phép nước. Câu chuyện ấy cũng bắt đầu từ một khoa thi, và cũng kết thúc bằng một câu hỏi chưa có lời đáp.",
+      "narration_tts": "Tập sau, ta sẽ kể một vụ án khác, về Lê Văn Thịnh, một người học giỏi, đỗ đạt cao, rồi cũng vướng vào vòng xoáy quyền lực và phép nước. Câu chuyện ấy cũng bắt đầu từ một khoa thi, và cũng kết thúc bằng một câu hỏi chưa có lời đáp.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese scholar walking toward a distant examination hall, no faces, no text",
+      "word_count": 53
+    },
+    {
+      "beat": 37,
+      "section": "Kết",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Đêm đã khuya, câu chuyện về Ngô Sách Tuân đến lúc khép lại. Một khoa thi, một lời gửi gắm, một sợi dây thắt cổ, một lời phê còn vang đến hôm nay. Phép nước, suy cho cùng, không nằm trong sách vở, mà nằm trong cách người ta xử với nhau khi có quyền.",
+      "narration_tts": "Đêm đã khuya, câu chuyện về Ngô Sách Tuân đến lúc khép lại. Một khoa thi, một lời gửi gắm, một sợi dây thắt cổ, một lời phê còn vang đến hôm nay. Phép nước, suy cho cùng, không nằm trong sách vở, mà nằm trong cách người ta xử với nhau khi có quyền.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm ancient Vietnamese river at night under stars, a boat drifting slowly away, no faces, no text",
+      "word_count": 55
+    },
+    {
+      "beat": 38,
+      "section": "Kết",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Đêm đã khuya, ngoài kia yên tĩnh, chỉ còn tiếng kể chuyện nhỏ dần. Những người xưa đã ngủ yên trong sử, chỉ còn câu hỏi của họ vẫn thức, đợi người đời sau trả lời. Ta nên để câu hỏi ấy lại, và đi ngủ.",
+      "narration_tts": "Đêm đã khuya, ngoài kia yên tĩnh, chỉ còn tiếng kể chuyện nhỏ dần. Những người xưa đã ngủ yên trong sử, chỉ còn câu hỏi của họ vẫn thức, đợi người đời sau trả lời. Ta nên để câu hỏi ấy lại, và đi ngủ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet Vietnamese village at night, a single lamp glowing in a window, no faces, no text",
+      "word_count": 46
+    },
+    {
+      "beat": 39,
+      "section": "Kết",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Ngô Sách Tuân chết năm một nghìn sáu trăm chín mươi bảy, một năm sau khoa thi. Lê Hy mất năm một nghìn bảy trăm lẻ hai, mang tiếng xấu muôn đời. Hai con người, hai kết cục, mà sử chỉ ghi bằng vài dòng ngắn, để người đời sau tự ngẫm.",
+      "narration_tts": "Ngô Sách Tuân chết năm một nghìn sáu trăm chín mươi bảy, một năm sau khoa thi. Lê Hy mất năm một nghìn bảy trăm lẻ hai, mang tiếng xấu muôn đời. Hai con người, hai kết cục, mà sử chỉ ghi bằng vài dòng ngắn, để người đời sau tự ngẫm.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese tomb in a peaceful field at dusk, no faces, no text",
+      "word_count": 52
+    },
+    {
+      "beat": 40,
+      "section": "Kết",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Một câu chuyện xưa khép lại, mà câu hỏi của nó vẫn còn mở, cho người nghe đêm nay tự ngẫm. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "narration_tts": "Một câu chuyện xưa khép lại, mà câu hỏi của nó vẫn còn mở, cho người nghe đêm nay tự ngẫm. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a calm river at night under stars, a boat drifting slowly away, no faces, no text",
+      "word_count": 45
+    }
+  ],
+  "full_script": "Một vị quan chấm thi lấy những bài thi đã bị đánh hỏng, đưa cho giám khảo, bảo họ phê cho đỗ. Ông từng đỗ tiến sĩ, làm quan trong triều. Cái giá phải trả là án giảo. Đêm nay, ta kể chuyện ấy, từ một khoa thi ở Thanh Hóa. Năm hai nghìn không trăm hai mươi sáu, một bài báo nối hai chuyện thi cử, một ở Tuyên Quang, một ở xứ Thanh. Khi ấy, vụ việc ở Tuyên Quang chưa có kết luận chính thức. Ta mượn cây cầu ấy để trở về năm một nghìn sáu trăm chín mươi sáu. Khoa thi Hương năm Bính Tý, niên hiệu Chính Hòa thứ mười bảy, trường thi ở Thanh Hóa. Bấy giờ, chúa Trịnh Căn, tước Định Nam vương, nắm quyền trong nước. Vua Lê ngồi trên ngai, việc triều phần nhiều do phủ chúa định đoạt. Tưởng như kỳ thi thường. Người giữ chức Phó chủ khảo trường thi là Ngô Sách Tuân. Ông sinh năm một nghìn sáu trăm bốn mươi tám, ở xã Tam Sơn, huyện Đông Ngàn. Nay, nơi ấy là Tam Sơn, thị xã Từ Sơn, tỉnh Bắc Ninh. Ông học giỏi, đỗ đạt sớm, đường quan rộng mở. Năm Bính Thìn, một nghìn sáu trăm bảy mươi sáu, đời vua Lê Hy Tông, Ngô Sách Tuân đỗ tiến sĩ, khi ấy ông hai mươi chín tuổi. Ông làm Hữu thị lang bộ Lại, coi việc quan lại trong triều. Ai cũng nghĩ ông sẽ đi xa. Nhưng đường quan không phải lúc nào cũng thẳng. Năm Giáp Tuất, một nghìn sáu trăm chín mươi tư, ông bị giáng làm Đô ngự sử. Chức vẫn cao, nhưng đã là một bước lùi. Từ đó, hiềm khích với người quyền cao hơn càng thêm sâu. Người ấy là Lê Hy, Tham tụng, chức tương đương Tể tướng. Ông sinh năm một nghìn sáu trăm bốn mươi sáu, hiệu Trạm Khê, quê Thạch Khê, huyện Đông Sơn, xứ Thanh. Ông đỗ đồng Tiến sĩ khoa Giáp Thìn, năm một nghìn sáu trăm sáu mươi tư, mới mười tám tuổi. Lê Hy làm Thượng thư bộ Binh, rồi Tham tụng, tước Lai Sơn bá, Tổng tài quốc sử. Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên, quyển mười chín, chép các năm một nghìn sáu trăm sáu mươi ba đến một nghìn sáu trăm bảy mươi lăm. Việc biên soạn ấy, ông viết tựa, và hoàn thành vào tháng mười một, năm Đinh Sửu, một nghìn sáu trăm chín mươi bảy. Một người viết sử, tay cầm bút chép chuyện triều đình, mà chính mình dính vào một vụ gian lận thi cử. Đó là nút thắt chuyện đêm nay. Trước đó, Ngô Sách Tuân từng tố cáo Lê Hy tư túi, gian lận, cầu cạnh cho con trai Lê Thuyên và học trò Tô Hinh được bổ nhiệm. Lời tố không đủ bằng chứng, nên không thành. Từ ấy, hai người mang hiềm khích, ngoài mặt giữ lễ, trong lòng vẫn nhớ. Trước khi lên đường đi Thanh Hóa, Ngô Sách Tuân đến gặp Lê Hy trong phủ chúa để chào từ biệt. Đó là lễ của quan lại khi nhận việc xa. Nhưng buổi gặp không chỉ có lời chào. Lê Hy có điều gửi gắm, nói nhẹ nhàng mà nặng như đá. Lê Hy nhờ khảo quan nâng đỡ cho con trai mình. Ông còn đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết. Khi chấm, quyển thi đều bị rọc phách, che tên, không nhận ra bài của ai. Biết hình dáng giấy mới biết đâu là bài cần nâng. Ngô Sách Tuân nhận lời. Vì sao ông nhận, sử không nói rõ. Có lẽ ông muốn xóa bỏ cựu hiềm, muốn lấy lòng người quyền cao. Có lẽ ông nghĩ đó là chuyện thường trong chốn quan trường. Nhưng một lời nhận ấy đã dẫn ông đi rất xa. Kỳ thi diễn ra, sĩ tử khắp xứ Thanh đổ về trường thi. Bài vở nộp lên, phách rọc kín, giám khảo chấm theo bài, không biết bài của ai. Triều đình làm vậy để giữ khoa thi công bằng. Nhưng công bằng ấy, lần này, đã có một kẽ hở từ trước khi thi. Kết quả chấm xong, con trai Lê Hy không đỗ. Bài của cậu đã bị đánh hỏng. Tin ấy đến tai Ngô Sách Tuân. Ông đứng trước hai lựa chọn. Một là để vậy, giữ phép nước. Hai là làm theo lời đã nhận, cứu bài thi hỏng thành bài thi đỗ. Ông chọn đường thứ hai. Ông lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Một bài đã hỏng, bỗng thành bài đỗ. Một nét bút của giám khảo, đổi số phận một người, và đổi cả số phận chính ông. Việc ấy không qua được mắt quan Đề điệu trường thi, Phó đô ngự sử Ngô Hải. Ông là chủ khảo, giữ kỷ cương trường thi. Ông phát hiện ra chuyện sửa bài, nhưng ông không tố giác. Dân Việt ghi, ông thề với Sách Tuân sẽ giấu kín chuyện này. Một lời thề giấu kín, giữ được bao lâu. Trong trường thi, người biết chuyện không chỉ có một người. Quan Tham chính Thanh Hóa là Phan Tự Cường phát giác ra vụ việc. Ông không im lặng, tâu lên chúa Trịnh chuyện sửa bài thi ở trường thi Thanh Hóa. Chúa Trịnh nghe tâu, triều đình giao các quan văn võ họp bàn. Một khoa thi, một trường thi, bỗng thành một vụ án triều đình. Người ta bàn tội Ngô Sách Tuân, tội những người biết mà giấu, và tội những người cầm bút phê bài theo lệnh ông. Án định xuống, nặng và rõ ràng. Ngô Sách Tuân bị khép tội giảo, phải thắt cổ mà chết. Một vị tiến sĩ, một Phó chủ khảo, kết thúc đời mình bằng sợi dây thắt cổ, vì mấy quyển thi hỏng ông đã bảo người ta phê cho đỗ. Ngô Hải, quan Đề điệu, biết chuyện mà giấu, bị bãi chức. Ông không sửa bài, nhưng ông im lặng, mà im lặng của người giữ kỷ cương cũng là tội. Các quan giám khảo và phúc khảo, những người cầm bút phê đỗ theo lời Sách Tuân, đều bị phạt. Người tố cáo, Phan Tự Cường, được thăng chức Thiêm đô ngự sử. Kẻ tố giác gian lận được thưởng, người gian lận bị trị. Nghe qua, phép nước có vẻ đã nghiêm. Nhưng chuyện chưa hết, vì còn hai cha con chưa bị xét tới. Tể tướng Lê Hy và con trai ông không bị khép tội. Người gửi gắm, người được hưởng lợi từ chuyện sửa bài, lại không phải chịu án. Họ chỉ mang tiếng xấu muôn đời. Sử ghi như vậy, ngắn gọn, mà nghe cay đắng, như một câu hỏi bỏ ngỏ. Quốc sử quán đời sau, khi chép vụ án này, để lại một lời phê dài. Sử thần viết rằng, Lê Hy làm Tể tướng một nước, thế mà gửi gắm con mình cho viên quan giữ việc chấm thi. Câu phê không giận dữ, chỉ đặt hai người lên cùng một bàn cân. Sử thần viết tiếp, Ngô Sách Tuân xu nịnh riêng bậc đại thần mà mình nhận lời ký thác. Đặt trong phép nước mà xét thì tội hai người như nhau. Vậy mà chỉ mình Ngô Sách Tuân bị trị, còn cha con Lê Hy không ai xét hỏi gì đến. Câu chốt của lời phê, người đời sau nhắc mãi, chỉ có một dòng ngắn. Còn gọi là phép nước làm sao được nữa. Một câu hỏi, không phải một lời kết tội. Sử thần không trả lời, để người đọc tự trả lời đời này sang đời khác. Vì sao chỉ một người phải chết, còn người kia chỉ mang tiếng xấu. Có lẽ vì quyền lực của Lê Hy quá lớn, lớn đến mức phép nước cũng phải né. Có lẽ triều đình cần một người chịu tội, để khoa thi có kết thúc. Sử không nói rõ, ta không nên đoán thay sử. Nhưng có một điều sử nói rất rõ, bằng tay người trong cuộc. Lê Hy là người biên soạn sử, tay cầm bút chép chuyện triều đình. Vậy mà chính ông gửi gắm con đi gian lận. Người viết sử, cuối cùng, thành nhân vật đáng phê phán trong chính bộ sử ấy. Đó là chỗ trớ trêu nhất của vụ án này. Kẻ chép sử không đứng ngoài sử. Ông đứng trong sử, với tham vọng, hiềm khích, và một đứa con cần nâng đỡ. Sử do Quốc sử quán đời sau ghi, mới dám phê phán ông thẳng thắn như vậy. Còn Ngô Sách Tuân, ông có đáng thương hay không. Ông từng tố cáo gian lận, rồi chính ông lại gian lận. Ông từng muốn lấy lòng người quyền cao, rồi chính lòng ấy đưa ông đến chỗ chết. Một con người, hai mặt, như nhiều người khác trong sử, không chỉ có một màu. Khoa thi Hương năm ấy, ở Thanh Hóa, cuối cùng vẫn có người đỗ, người hỏng như mọi khoa thi. Nhưng cái đỗ của con trai Lê Hy, từ đó, mang theo một vết nhơ. Còn cái chết của Ngô Sách Tuân mang theo một câu hỏi về phép nước, chưa ai trả lời trọn. Tam Sơn, quê Ngô Sách Tuân, vẫn còn đó, ở thị xã Từ Sơn, tỉnh Bắc Ninh. Thạch Khê, quê Lê Hy, vẫn còn đó, ở huyện Đông Sơn, xứ Thanh. Hai làng quê xa nhau, mà hai con người ấy đã gặp nhau trong một vụ án, rồi cùng đi vào sử. Những quyển thi năm ấy đã mục nát từ lâu, những tờ phách rọc tên đều đã thành bụi. Chỉ còn lời chép trong Cương mục, quyển ba mươi tư, tờ ba mươi chín, và lời phê của Quốc sử quán, nhắc người đời sau rằng phép nước giữ cho mọi người, không trừ ai. Câu chuyện này kể theo bản Cương mục, qua Thanh Niên và Znews, là như vậy. Người tố cáo là Phan Tự Cường, án là giảo, lời phê là còn gọi là phép nước làm sao được nữa. Những điều ấy đã kiểm chứng từng điểm, để đêm nay chỉ kể những gì có căn cứ. Thi cử vẫn là chuyện của cả nước, vì nó quyết định ai được làm quan, ai giữ vận nước. Cho nên, mỗi lần có chuyện thi cử, người ta lại nhớ đến những vụ án xưa. Vụ án năm một nghìn sáu trăm chín mươi sáu là vụ người ta nhớ lâu nhất. Tập sau, ta sẽ kể một vụ án khác, về Lê Văn Thịnh, một người học giỏi, đỗ đạt cao, rồi cũng vướng vào vòng xoáy quyền lực và phép nước. Câu chuyện ấy cũng bắt đầu từ một khoa thi, và cũng kết thúc bằng một câu hỏi chưa có lời đáp. Đêm đã khuya, câu chuyện về Ngô Sách Tuân đến lúc khép lại. Một khoa thi, một lời gửi gắm, một sợi dây thắt cổ, một lời phê còn vang đến hôm nay. Phép nước, suy cho cùng, không nằm trong sách vở, mà nằm trong cách người ta xử với nhau khi có quyền. Đêm đã khuya, ngoài kia yên tĩnh, chỉ còn tiếng kể chuyện nhỏ dần. Những người xưa đã ngủ yên trong sử, chỉ còn câu hỏi của họ vẫn thức, đợi người đời sau trả lời. Ta nên để câu hỏi ấy lại, và đi ngủ. Ngô Sách Tuân chết năm một nghìn sáu trăm chín mươi bảy, một năm sau khoa thi. Lê Hy mất năm một nghìn bảy trăm lẻ hai, mang tiếng xấu muôn đời. Hai con người, hai kết cục, mà sử chỉ ghi bằng vài dòng ngắn, để người đời sau tự ngẫm. Một câu chuyện xưa khép lại, mà câu hỏi của nó vẫn còn mở, cho người nghe đêm nay tự ngẫm. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "full_script_tts": "Một vị quan chấm thi lấy những bài thi đã bị đánh hỏng, đưa cho giám khảo, bảo họ phê cho đỗ. Ông từng đỗ tiến sĩ, làm quan trong triều. Cái giá phải trả là án giảo. Đêm nay, ta kể chuyện ấy, từ một khoa thi ở Thanh Hóa. Năm hai nghìn không trăm hai mươi sáu, một bài báo nối hai chuyện thi cử, một ở Tuyên Quang, một ở xứ Thanh. Khi ấy, vụ việc ở Tuyên Quang chưa có kết luận chính thức. Ta mượn cây cầu ấy để trở về năm một nghìn sáu trăm chín mươi sáu. Khoa thi Hương năm Bính Tý, niên hiệu Chính Hòa thứ mười bảy, trường thi ở Thanh Hóa. Bấy giờ, chúa Trịnh Căn, tước Định Nam vương, nắm quyền trong nước. Vua Lê ngồi trên ngai, việc triều phần nhiều do phủ chúa định đoạt. Tưởng như kỳ thi thường. Người giữ chức Phó chủ khảo trường thi là Ngô Sách Tuân. Ông sinh năm một nghìn sáu trăm bốn mươi tám, ở xã Tam Sơn, huyện Đông Ngàn. Nay, nơi ấy là Tam Sơn, thị xã Từ Sơn, tỉnh Bắc Ninh. Ông học giỏi, đỗ đạt sớm, đường quan rộng mở. Năm Bính Thìn, một nghìn sáu trăm bảy mươi sáu, đời vua Lê Hy Tông, Ngô Sách Tuân đỗ tiến sĩ, khi ấy ông hai mươi chín tuổi. Ông làm Hữu thị lang bộ Lại, coi việc quan lại trong triều. Ai cũng nghĩ ông sẽ đi xa. Nhưng đường quan không phải lúc nào cũng thẳng. Năm Giáp Tuất, một nghìn sáu trăm chín mươi tư, ông bị giáng làm Đô ngự sử. Chức vẫn cao, nhưng đã là một bước lùi. Từ đó, hiềm khích với người quyền cao hơn càng thêm sâu. Người ấy là Lê Hy, Tham tụng, chức tương đương Tể tướng. Ông sinh năm một nghìn sáu trăm bốn mươi sáu, hiệu Trạm Khê, quê Thạch Khê, huyện Đông Sơn, xứ Thanh. Ông đỗ đồng Tiến sĩ khoa Giáp Thìn, năm một nghìn sáu trăm sáu mươi tư, mới mười tám tuổi. Lê Hy làm Thượng thư bộ Binh, rồi Tham tụng, tước Lai Sơn bá, Tổng tài quốc sử. Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên, quyển mười chín, chép các năm một nghìn sáu trăm sáu mươi ba đến một nghìn sáu trăm bảy mươi lăm. Việc biên soạn ấy, ông viết tựa, và hoàn thành vào tháng mười một, năm Đinh Sửu, một nghìn sáu trăm chín mươi bảy. Một người viết sử, tay cầm bút chép chuyện triều đình, mà chính mình dính vào một vụ gian lận thi cử. Đó là nút thắt chuyện đêm nay. Trước đó, Ngô Sách Tuân từng tố cáo Lê Hy tư túi, gian lận, cầu cạnh cho con trai Lê Thuyên và học trò Tô Hinh được bổ nhiệm. Lời tố không đủ bằng chứng, nên không thành. Từ ấy, hai người mang hiềm khích, ngoài mặt giữ lễ, trong lòng vẫn nhớ. Trước khi lên đường đi Thanh Hóa, Ngô Sách Tuân đến gặp Lê Hy trong phủ chúa để chào từ biệt. Đó là lễ của quan lại khi nhận việc xa. Nhưng buổi gặp không chỉ có lời chào. Lê Hy có điều gửi gắm, nói nhẹ nhàng mà nặng như đá. Lê Hy nhờ khảo quan nâng đỡ cho con trai mình. Ông còn đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết. Khi chấm, quyển thi đều bị rọc phách, che tên, không nhận ra bài của ai. Biết hình dáng giấy mới biết đâu là bài cần nâng. Ngô Sách Tuân nhận lời. Vì sao ông nhận, sử không nói rõ. Có lẽ ông muốn xóa bỏ cựu hiềm, muốn lấy lòng người quyền cao. Có lẽ ông nghĩ đó là chuyện thường trong chốn quan trường. Nhưng một lời nhận ấy đã dẫn ông đi rất xa. Kỳ thi diễn ra, sĩ tử khắp xứ Thanh đổ về trường thi. Bài vở nộp lên, phách rọc kín, giám khảo chấm theo bài, không biết bài của ai. Triều đình làm vậy để giữ khoa thi công bằng. Nhưng công bằng ấy, lần này, đã có một kẽ hở từ trước khi thi. Kết quả chấm xong, con trai Lê Hy không đỗ. Bài của cậu đã bị đánh hỏng. Tin ấy đến tai Ngô Sách Tuân. Ông đứng trước hai lựa chọn. Một là để vậy, giữ phép nước. Hai là làm theo lời đã nhận, cứu bài thi hỏng thành bài thi đỗ. Ông chọn đường thứ hai. Ông lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Một bài đã hỏng, bỗng thành bài đỗ. Một nét bút của giám khảo, đổi số phận một người, và đổi cả số phận chính ông. Việc ấy không qua được mắt quan Đề điệu trường thi, Phó đô ngự sử Ngô Hải. Ông là chủ khảo, giữ kỷ cương trường thi. Ông phát hiện ra chuyện sửa bài, nhưng ông không tố giác. Dân Việt ghi, ông thề với Sách Tuân sẽ giấu kín chuyện này. Một lời thề giấu kín, giữ được bao lâu. Trong trường thi, người biết chuyện không chỉ có một người. Quan Tham chính Thanh Hóa là Phan Tự Cường phát giác ra vụ việc. Ông không im lặng, tâu lên chúa Trịnh chuyện sửa bài thi ở trường thi Thanh Hóa. Chúa Trịnh nghe tâu, triều đình giao các quan văn võ họp bàn. Một khoa thi, một trường thi, bỗng thành một vụ án triều đình. Người ta bàn tội Ngô Sách Tuân, tội những người biết mà giấu, và tội những người cầm bút phê bài theo lệnh ông. Án định xuống, nặng và rõ ràng. Ngô Sách Tuân bị khép tội giảo, phải thắt cổ mà chết. Một vị tiến sĩ, một Phó chủ khảo, kết thúc đời mình bằng sợi dây thắt cổ, vì mấy quyển thi hỏng ông đã bảo người ta phê cho đỗ. Ngô Hải, quan Đề điệu, biết chuyện mà giấu, bị bãi chức. Ông không sửa bài, nhưng ông im lặng, mà im lặng của người giữ kỷ cương cũng là tội. Các quan giám khảo và phúc khảo, những người cầm bút phê đỗ theo lời Sách Tuân, đều bị phạt. Người tố cáo, Phan Tự Cường, được thăng chức Thiêm đô ngự sử. Kẻ tố giác gian lận được thưởng, người gian lận bị trị. Nghe qua, phép nước có vẻ đã nghiêm. Nhưng chuyện chưa hết, vì còn hai cha con chưa bị xét tới. Tể tướng Lê Hy và con trai ông không bị khép tội. Người gửi gắm, người được hưởng lợi từ chuyện sửa bài, lại không phải chịu án. Họ chỉ mang tiếng xấu muôn đời. Sử ghi như vậy, ngắn gọn, mà nghe cay đắng, như một câu hỏi bỏ ngỏ. Quốc sử quán đời sau, khi chép vụ án này, để lại một lời phê dài. Sử thần viết rằng, Lê Hy làm Tể tướng một nước, thế mà gửi gắm con mình cho viên quan giữ việc chấm thi. Câu phê không giận dữ, chỉ đặt hai người lên cùng một bàn cân. Sử thần viết tiếp, Ngô Sách Tuân xu nịnh riêng bậc đại thần mà mình nhận lời ký thác. Đặt trong phép nước mà xét thì tội hai người như nhau. Vậy mà chỉ mình Ngô Sách Tuân bị trị, còn cha con Lê Hy không ai xét hỏi gì đến. Câu chốt của lời phê, người đời sau nhắc mãi, chỉ có một dòng ngắn. Còn gọi là phép nước làm sao được nữa. Một câu hỏi, không phải một lời kết tội. Sử thần không trả lời, để người đọc tự trả lời đời này sang đời khác. Vì sao chỉ một người phải chết, còn người kia chỉ mang tiếng xấu. Có lẽ vì quyền lực của Lê Hy quá lớn, lớn đến mức phép nước cũng phải né. Có lẽ triều đình cần một người chịu tội, để khoa thi có kết thúc. Sử không nói rõ, ta không nên đoán thay sử. Nhưng có một điều sử nói rất rõ, bằng tay người trong cuộc. Lê Hy là người biên soạn sử, tay cầm bút chép chuyện triều đình. Vậy mà chính ông gửi gắm con đi gian lận. Người viết sử, cuối cùng, thành nhân vật đáng phê phán trong chính bộ sử ấy. Đó là chỗ trớ trêu nhất của vụ án này. Kẻ chép sử không đứng ngoài sử. Ông đứng trong sử, với tham vọng, hiềm khích, và một đứa con cần nâng đỡ. Sử do Quốc sử quán đời sau ghi, mới dám phê phán ông thẳng thắn như vậy. Còn Ngô Sách Tuân, ông có đáng thương hay không. Ông từng tố cáo gian lận, rồi chính ông lại gian lận. Ông từng muốn lấy lòng người quyền cao, rồi chính lòng ấy đưa ông đến chỗ chết. Một con người, hai mặt, như nhiều người khác trong sử, không chỉ có một màu. Khoa thi Hương năm ấy, ở Thanh Hóa, cuối cùng vẫn có người đỗ, người hỏng như mọi khoa thi. Nhưng cái đỗ của con trai Lê Hy, từ đó, mang theo một vết nhơ. Còn cái chết của Ngô Sách Tuân mang theo một câu hỏi về phép nước, chưa ai trả lời trọn. Tam Sơn, quê Ngô Sách Tuân, vẫn còn đó, ở thị xã Từ Sơn, tỉnh Bắc Ninh. Thạch Khê, quê Lê Hy, vẫn còn đó, ở huyện Đông Sơn, xứ Thanh. Hai làng quê xa nhau, mà hai con người ấy đã gặp nhau trong một vụ án, rồi cùng đi vào sử. Những quyển thi năm ấy đã mục nát từ lâu, những tờ phách rọc tên đều đã thành bụi. Chỉ còn lời chép trong Cương mục, quyển ba mươi tư, tờ ba mươi chín, và lời phê của Quốc sử quán, nhắc người đời sau rằng phép nước giữ cho mọi người, không trừ ai. Câu chuyện này kể theo bản Cương mục, qua Thanh Niên và Znews, là như vậy. Người tố cáo là Phan Tự Cường, án là giảo, lời phê là còn gọi là phép nước làm sao được nữa. Những điều ấy đã kiểm chứng từng điểm, để đêm nay chỉ kể những gì có căn cứ. Thi cử vẫn là chuyện của cả nước, vì nó quyết định ai được làm quan, ai giữ vận nước. Cho nên, mỗi lần có chuyện thi cử, người ta lại nhớ đến những vụ án xưa. Vụ án năm một nghìn sáu trăm chín mươi sáu là vụ người ta nhớ lâu nhất. Tập sau, ta sẽ kể một vụ án khác, về Lê Văn Thịnh, một người học giỏi, đỗ đạt cao, rồi cũng vướng vào vòng xoáy quyền lực và phép nước. Câu chuyện ấy cũng bắt đầu từ một khoa thi, và cũng kết thúc bằng một câu hỏi chưa có lời đáp. Đêm đã khuya, câu chuyện về Ngô Sách Tuân đến lúc khép lại. Một khoa thi, một lời gửi gắm, một sợi dây thắt cổ, một lời phê còn vang đến hôm nay. Phép nước, suy cho cùng, không nằm trong sách vở, mà nằm trong cách người ta xử với nhau khi có quyền. Đêm đã khuya, ngoài kia yên tĩnh, chỉ còn tiếng kể chuyện nhỏ dần. Những người xưa đã ngủ yên trong sử, chỉ còn câu hỏi của họ vẫn thức, đợi người đời sau trả lời. Ta nên để câu hỏi ấy lại, và đi ngủ. Ngô Sách Tuân chết năm một nghìn sáu trăm chín mươi bảy, một năm sau khoa thi. Lê Hy mất năm một nghìn bảy trăm lẻ hai, mang tiếng xấu muôn đời. Hai con người, hai kết cục, mà sử chỉ ghi bằng vài dòng ngắn, để người đời sau tự ngẫm. Một câu chuyện xưa khép lại, mà câu hỏi của nó vẫn còn mở, cho người nghe đêm nay tự ngẫm. Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon."
+  }
+}

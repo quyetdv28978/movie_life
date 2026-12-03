@@ -12,11 +12,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from movie_life.factcheck import evaluate_tmdb_coverage, probe_tmdb_vi_coverage
 from movie_life.orchestrator import EpisodeOrchestrator, JobQueue
 from movie_life.render import (
+    CTA_SECONDS,
+    DEFAULT_CTA_TEXT,
+    TP_LIMITER_FILTER,
+    _b3_audio_filter,
+    _b3_video_filters,
+    _parse_ass_time,
     format_ass_time,
     render_b2_episode,
     render_b3_shorts,
     self_review_render,
     split_captions,
+    validate_ass_layout,
     write_ass_subtitles,
 )
 from movie_life.text_norm import assert_no_raw_digits, int_to_vi_words, normalize_vi_numbers
@@ -193,6 +200,140 @@ class TestMVP(unittest.TestCase):
 
             with self.assertRaises(ValueError):
                 render_b3_shorts(td_path / "ep.mp4", [{"start_sec": 2.0, "end_sec": 1.0}], td_path / "bad")
+
+    def test_render_b3_word_by_word_cta_tp_limiter_framed(self) -> None:
+        """#2456: B3 karaoke \\k tags + 6s end CTA + alimiter + framed layout."""
+        import re
+        import subprocess
+
+        # Pure filter-level checks (no render needed).
+        audio_filter = _b3_audio_filter(None, -2.0)
+        self.assertIn("loudnorm", audio_filter)
+        self.assertIn("alimiter", audio_filter)
+        self.assertIn(TP_LIMITER_FILTER, audio_filter)
+        framed = ",".join(_b3_video_filters("framed"))
+        self.assertIn("gblur", framed)
+        self.assertIn("overlay", framed)
+        self.assertIn("pad=", framed)
+        full_bleed = ",".join(_b3_video_filters("full_bleed"))
+        self.assertIn("crop=1080:1920", full_bleed)
+        self.assertNotIn("overlay", full_bleed)
+        with self.assertRaises(ValueError):
+            _b3_video_filters("sideways")
+
+        def _dialogues(ass_path: Path) -> list[dict[str, object]]:
+            out: list[dict[str, object]] = []
+            for line in ass_path.read_text(encoding="utf-8").splitlines():
+                if not line.startswith("Dialogue:"):
+                    continue
+                parts = line[len("Dialogue:") :].strip().split(",", 9)
+                out.append(
+                    {
+                        "start": _parse_ass_time(parts[1]),
+                        "end": _parse_ass_time(parts[2]),
+                        "style": parts[3].strip(),
+                        "text": parts[9],
+                    }
+                )
+            return out
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            master = td_path / "master.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=8",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100:duration=8",
+                    "-shortest",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                    str(master),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            captions = [
+                {"start_sec": 0.0, "end_sec": 4.0, "text": "Câu chuyện bắt đầu từ đây", "style": "Default"},
+                {"start_sec": 4.0, "end_sec": 8.0, "text": "Bí mật dần lộ diện rõ ràng", "style": "Default"},
+            ]
+            highlights = [
+                {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "MỞ ĐẦU GÂY SỐC",
+                 "cta_text": "Xem trọn tập ở link ghim"},
+                {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "BẢN KHÔNG CTA"},  # -> DEFAULT_CTA_TEXT
+            ]
+            res = render_b3_shorts(master, highlights, td_path / "shorts", captions)
+            self.assertEqual(len(res), 2)
+            for item in res:
+                self.assertEqual(item["resolution"], "1080x1920")
+                self.assertEqual(item["layout"], "framed")
+                self.assertEqual(item["true_peak_status"], "pass")
+                self.assertLessEqual(item["true_peak_dbtp"], -1.0 + 0.1)
+                self.assertAlmostEqual(item["loudness_lufs"], -14.0, delta=1.0)
+                self.assertTrue(Path(str(item["out_mp4"])).is_file())
+                self.assertGreater(item["bytes"], 1000)
+
+            ass_1 = td_path / "shorts" / "short_01.ass"
+            self.assertIn("Style: CTA,", ass_1.read_text(encoding="utf-8"))
+            self.assertEqual(validate_ass_layout(ass_1, "1080x1920"), [])
+            cues_1 = _dialogues(ass_1)
+            karaoke = [c for c in cues_1 if c["style"] == "Default"]
+            self.assertEqual(len(karaoke), 2)
+            plain_texts = set()
+            for cue in karaoke:
+                css = [int(x) for x in re.findall(r"\{\\k(\d+)\}", str(cue["text"]))]
+                self.assertGreaterEqual(len(css), 2)
+                starts, acc = [], 0
+                for cs in css:
+                    starts.append(acc)
+                    acc += cs
+                self.assertTrue(all(b > a for a, b in zip(starts, starts[1:])))
+                plain_texts.add(re.sub(r"\{[^}]*\}", "", str(cue["text"])))
+            self.assertEqual(
+                plain_texts, {"Câu chuyện bắt đầu từ đây", "Bí mật dần lộ diện rõ ràng"}
+            )
+            cta_1 = [c for c in cues_1 if c["style"] == "CTA"]
+            self.assertEqual(len(cta_1), 1)
+            self.assertAlmostEqual(float(cta_1[0]["start"]), 8.0 - CTA_SECONDS, places=2)
+            self.assertAlmostEqual(float(cta_1[0]["end"]), 8.0, places=2)
+            self.assertEqual(cta_1[0]["text"], "Xem trọn tập ở link ghim")
+            self.assertEqual(res[0]["cta_text"], "Xem trọn tập ở link ghim")
+
+            # Missing cta_text falls back to DEFAULT_CTA_TEXT (one cue, 2 lines
+            # joined with \N by the caption splitter).
+            cues_2 = _dialogues(td_path / "shorts" / "short_02.ass")
+            cta_2 = [c for c in cues_2 if c["style"] == "CTA"]
+            self.assertTrue(cta_2)
+            self.assertEqual(
+                " ".join(str(c["text"]).replace("\\N", " ") for c in cta_2),
+                DEFAULT_CTA_TEXT,
+            )
+            self.assertEqual(res[1]["cta_text"], DEFAULT_CTA_TEXT)
+
+            # CĐ4's convert_ass_to_srt still works on the karaoke .ass.
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
+            from render_long_episode import convert_ass_to_srt
+
+            srt_path = td_path / "shorts" / "short_01.srt"
+            convert_ass_to_srt(ass_1, srt_path)
+            srt = srt_path.read_text(encoding="utf-8")
+            self.assertIn("Câu chuyện bắt đầu từ đây", srt)
+            self.assertIn("Xem trọn tập ở link ghim", srt)
+            self.assertNotIn("{\\k", srt)
+
+            # full_bleed renders, and an unknown layout fails fast.
+            fb = render_b3_shorts(
+                master,
+                [{"start_sec": 0.0, "end_sec": 2.0, "hook_title": "NGẮN", "cta_text": "CTA ngắn"}],
+                td_path / "shorts_fb",
+                captions,
+                layout="full_bleed",
+            )
+            self.assertEqual(fb[0]["layout"], "full_bleed")
+            self.assertEqual(fb[0]["resolution"], "1080x1920")
+            self.assertGreater(fb[0]["bytes"], 1000)
+            with self.assertRaises(ValueError):
+                render_b3_shorts(master, highlights[:1], td_path / "shorts_bad", captions, layout="sideways")
 
     def test_text_norm_and_parasite_tts_guard(self) -> None:
         self.assertEqual(int_to_vi_words(2019), "hai nghìn không trăm mười chín")

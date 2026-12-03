@@ -30,6 +30,13 @@ TARGET_LRA = 11.0
 INITIAL_TP_CEILING_DBTP = -2.0
 TP_TOLERANCE_DB = 0.1
 MAX_TP_ROUNDS = 3
+# B3 Shorts upgrades (#2456): word-by-word karaoke, 6s end CTA, TP limiter, framed layout.
+CTA_SECONDS = 6.0
+CTA_MARGIN_V_VERTICAL = 220
+DEFAULT_CTA_TEXT = "Xem tập đầy đủ trên kênh Dấu Vết Xưa"
+TP_LIMITER_LIMIT = 0.891  # -1.0 dBTP as linear amplitude: 10 ** (-1 / 20)
+TP_LIMITER_FILTER = f"alimiter=limit={TP_LIMITER_LIMIT}:attack=5:release=50:level=false"
+B3_LAYOUTS = ("framed", "full_bleed")
 _COMPOUND_SET: frozenset[str] = frozenset(unicodedata.normalize("NFC", w).lower() for w in VI_COMPOUND_WORDS)
 _MAX_COMPOUND_WORDS: int = max((len(w.split()) for w in _COMPOUND_SET), default=1)
 _CLAUSE_STARTERS: frozenset[str] = frozenset(
@@ -249,6 +256,106 @@ def _chunk_text_by_clauses(text: str, max_chars_per_line: int, max_lines: int) -
     return ["\n".join(_wrap_words_nfc(ch, max_chars_per_line)) for ch in final_plain if ch.strip()]
 
 
+def _word_timings_for_cue(
+    text: str,
+    start_sec: float,
+    end_sec: float,
+    words: list[dict[str, Any]] | None = None,
+) -> list[tuple[str, float, float]]:
+    """Split one cue into (word, start, end) timings (#2456).
+
+    Uses STT word-level timings when ``words`` is given (each entry with
+    ``word``/``text`` + ``start``/``start_sec`` + ``end``/``end_sec``, already in
+    the cue's time base), matched sequentially against the cue words with
+    difflib (same approach as align_captions_with_stt). Any word the STT
+    timings do not cover falls back to an even split of the cue window,
+    weighted by word length. Returned timings are strictly increasing and
+    clamped inside [start_sec, end_sec].
+    """
+    cue_words = re.findall(r"\S+", unicodedata.normalize("NFC", text))
+    if not cue_words:
+        return []
+    duration = max(0.01, end_sec - start_sec)
+
+    stt: list[tuple[str, float, float]] = []
+    for w in words or []:
+        w_text = str(w.get("word") or w.get("text") or "").strip()
+        if not w_text:
+            continue
+        w_start = w.get("start", w.get("start_sec"))
+        w_end = w.get("end", w.get("end_sec"))
+        if w_start is None or w_end is None:
+            continue
+        stt.append((w_text, float(w_start), float(w_end)))
+
+    aligned: list[tuple[float, float] | None] = [None] * len(cue_words)
+    if stt:
+        stt_norm = [_strip_punct_for_len(w).lower() for w, _, _ in stt]
+        cue_norm = [_strip_punct_for_len(w).lower() for w in cue_words]
+        sm = difflib.SequenceMatcher(None, cue_norm, stt_norm, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                for k in range(i2 - i1):
+                    _, ws, we = stt[j1 + k]
+                    aligned[i1 + k] = (ws, we)
+            elif tag == "replace":
+                s0 = stt[j1][1]
+                s1 = stt[j2 - 1][2]
+                n = i2 - i1
+                for k in range(n):
+                    aligned[i1 + k] = (s0 + (s1 - s0) * k / n, s0 + (s1 - s0) * (k + 1) / n)
+
+    # Base: even split weighted by word length over the cue window.
+    weights = [max(1, len(_strip_punct_for_len(w))) for w in cue_words]
+    total_w = sum(weights)
+    bounds: list[tuple[float, float]] = []
+    cursor = start_sec
+    for idx, w in enumerate(weights):
+        nxt = end_sec if idx == len(weights) - 1 else cursor + duration * (w / total_w)
+        bounds.append((cursor, nxt))
+        cursor = nxt
+    for idx, val in enumerate(aligned):
+        if val is not None:
+            bounds[idx] = val
+
+    out: list[tuple[str, float, float]] = []
+    prev_end = start_sec
+    for idx, word in enumerate(cue_words):
+        ws, we = bounds[idx]
+        ws = max(prev_end, min(ws, end_sec - 0.01))
+        we = max(ws + 0.01, min(we, end_sec))
+        out.append((word, round(ws, 3), round(we, 3)))
+        prev_end = we
+    return out
+
+
+def _karaoke_ass_text(
+    text: str,
+    start_sec: float,
+    end_sec: float,
+    words: list[dict[str, Any]] | None = None,
+) -> str:
+    """Render one cue as karaoke-tagged ASS text: {\\k<cs>}word ... (#2456).
+
+    ``\\k`` durations are centiseconds per word; libass renders the word being
+    read in the style's SecondaryColour, so the highlight moves word by word.
+    Line breaks in the chunk text are kept as ASS ``\\N``.
+    """
+    timings = _word_timings_for_cue(text, start_sec, end_sec, words)
+    if not timings:
+        return _escape_ass_text(text)
+    norm_text = unicodedata.normalize("NFC", text)
+    gaps = [m.group(0) for m in re.finditer(r"\s+", norm_text)]
+    parts: list[str] = []
+    for idx, (word, ws, we) in enumerate(timings):
+        cs = max(1, int(round((we - ws) * 100)))
+        if idx:
+            sep = gaps[idx - 1] if idx - 1 < len(gaps) else " "
+            parts.append(r"\N" if "\n" in sep else " ")
+        parts.append(f"{{\\k{cs}}}{_escape_ass_text(word)}")
+    return "".join(parts)
+
+
 def split_captions(
     segments: list[dict[str, Any]],
     max_chars_per_line: int = 42,
@@ -269,14 +376,17 @@ def split_captions(
 
         chunks = _chunk_text_by_clauses(raw_text, max_chars_per_line, max_lines)
         if len(chunks) == 1 or end_sec <= start_sec:
-            out.append(
-                {
-                    "start_sec": round(start_sec, 2),
-                    "end_sec": round(end_sec, 2),
-                    "text": chunks[0],
-                    "style": style,
-                }
-            )
+            cue: dict[str, Any] = {
+                "start_sec": round(start_sec, 2),
+                "end_sec": round(end_sec, 2),
+                "text": chunks[0],
+                "style": style,
+            }
+            # Keep STT word timings for the karaoke path (#2456) when the cue
+            # was not split; split chunks fall back to the even split.
+            if seg.get("words"):
+                cue["words"] = seg["words"]
+            out.append(cue)
             continue
 
         weights = [max(1, len(c.replace("\n", ""))) for c in chunks]
@@ -305,8 +415,16 @@ def write_ass_subtitles(
     auto_split: bool = True,
     max_chars_per_line: int | None = None,
     max_lines: int = 2,
+    karaoke: bool = False,
 ) -> Path:
-    """Write a clean V4+ ASS subtitle file (WrapStyle 0) from [{start_sec, end_sec, text, style?}] segments."""
+    """Write a clean V4+ ASS subtitle file (WrapStyle 0) from [{start_sec, end_sec, text, style?}] segments.
+
+    With ``karaoke=True`` (#2456), ``Default`` cues are written with word-by-word
+    ``{\\k<cs>}`` tags so the word being read renders in SecondaryColour; each
+    segment may carry STT word timings in ``words`` (else the cue window is
+    split evenly by word length). Hook/CTA cues stay plain. The header always
+    declares the ``CTA`` style (opaque box, bottom-centre) used by B3 end cards.
+    """
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     w, h = play_res
     is_vertical = w < h
@@ -317,6 +435,10 @@ def write_ass_subtitles(
     margin_v = 340 if is_vertical else 70
     hook_margin_v = 400 if is_vertical else 110
     chars_limit = max_chars_per_line if max_chars_per_line is not None else (26 if is_vertical else 42)
+    # CTA end card (#2456): slightly larger, opaque box (BorderStyle 3), lower
+    # than the captions so it never covers them (MarginV 220 vertical / 60 landscape).
+    cta_size = 58 if is_vertical else 52
+    cta_margin_v = CTA_MARGIN_V_VERTICAL if is_vertical else 60
 
     final_segs = (
         split_captions(segments, max_chars_per_line=chars_limit, max_lines=max_lines)
@@ -336,10 +458,12 @@ def write_ass_subtitles(
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Default,{font_name},{base_size},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+        f"Style: Default,{font_name},{base_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,"
         f"-1,0,0,0,100,100,0,0,1,4,2,2,{margin_lr},{margin_lr},{margin_v},1\n"
         f"Style: HookBold,{font_name},{hook_size},&H0018C5F5,&H000000FF,&H00000000,&H90000000,"
-        f"-1,0,0,0,100,100,0,0,1,5,3,5,{margin_lr},{margin_lr},{hook_margin_v},1\n\n"
+        f"-1,0,0,0,100,100,0,0,1,5,3,5,{margin_lr},{margin_lr},{hook_margin_v},1\n"
+        f"Style: CTA,{font_name},{cta_size},&H00FFFFFF,&H0000FFFF,&H00000000,&HCC000000,"
+        f"-1,0,0,0,100,100,0,0,3,3,1,2,{margin_lr},{margin_lr},{cta_margin_v},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
@@ -348,9 +472,15 @@ def write_ass_subtitles(
         start = format_ass_time(float(seg["start_sec"]))
         end = format_ass_time(float(seg["end_sec"]))
         style = str(seg.get("style", "Default"))
-        text = _escape_ass_text(str(seg["text"]).strip())
-        if not text:
+        raw_text = str(seg["text"]).strip()
+        if not raw_text:
             continue
+        if karaoke and style == "Default":
+            text = _karaoke_ass_text(
+                raw_text, float(seg["start_sec"]), float(seg["end_sec"]), seg.get("words")
+            )
+        else:
+            text = _escape_ass_text(raw_text)
         lines.append(f"Dialogue: 0,{start},{end},{style},,0,0,0,,{text}\n")
     out_ass.write_text("".join(lines), encoding="utf-8")
     return out_ass
@@ -1441,13 +1571,60 @@ def render_b2_episode(
     }
 
 
+def _b3_video_filters(layout: str) -> list[str]:
+    """Video filter chain for one B3 Short (#2456).
+
+    ``framed`` (default): the 16:9 master is scaled into a clean bordered frame
+    centred on a dark blurred fill of itself (the layout AGY's funnel-Shorts
+    test used). ``full_bleed``: the previous behaviour (scale up + centre-crop
+    to 1080x1920). The framed entry is a single filtergraph element (the caller
+    joins elements with ","), so its ";" graph stays intact.
+    """
+    if layout == "full_bleed":
+        return [
+            "scale=1080:1920:force_original_aspect_ratio=increase",
+            "crop=1080:1920",
+            "fps=30",
+        ]
+    if layout != "framed":
+        raise ValueError(f"Unknown B3 layout {layout!r}; expected one of {B3_LAYOUTS}")
+    return [
+        "split=2[bgin][fgin];"
+        "[bgin]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        "scale=540:960,gblur=sigma=20,scale=1080:1920,eq=brightness=-0.3[bg];"
+        "[fgin]scale=1040:-2,pad=iw+8:ih+8:4:4:color=white[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30"
+    ]
+
+
+def _b3_audio_filter(stats: dict[str, float] | None, tp_ceiling: float) -> str:
+    """B3 audio chain: loudnorm (-14 LUFS) then a true-peak limiter (#2456).
+
+    loudnorm's ceiling holds on its float output, but the AAC encoder can still
+    overshoot, so alimiter (limit 0.891 = -1.0 dBTP) caps the encoded samples;
+    _run_with_tp_guard stays as the safety net and lowers the ceiling on retry.
+    """
+    return f"{_loudnorm_filter(stats, tp_ceiling)},{TP_LIMITER_FILTER}"
+
+
 def render_b3_shorts(
     source_mp4: Path,
     highlights: list[dict[str, Any]],
     out_dir: Path,
     caption_segments: list[dict[str, Any]] | None = None,
+    layout: str = "framed",
 ) -> list[dict[str, Any]]:
-    """B3 thin-layer render: cut vertical 9:16 Shorts from a clean master MP4 + burn 9:16 ASS."""
+    """B3 thin-layer render: cut vertical 9:16 Shorts from a clean master MP4 + burn 9:16 ASS.
+
+    Each short gets word-by-word karaoke captions (``{\\k}`` tags, SecondaryColour
+    highlight), a 6s end CTA card (``highlight["cta_text"]`` or DEFAULT_CTA_TEXT),
+    a loudnorm + alimiter audio chain targeting -14 LUFS / TP <= -1.0 dBTP in
+    one pass (TP guard still retries with a lowered ceiling), and the ``layout``
+    frame (``framed`` default, ``full_bleed`` opt-in). CĐ4 calls this with
+    ``caption_segments`` parsed from the episode .ass and converts each
+    ``short_XX.ass`` to .srt afterwards; the karaoke tags strip cleanly there.
+    """
+    _b3_video_filters(layout)  # Fail fast on an unknown layout before rendering.
     out_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     for idx, item in enumerate(highlights, start=1):
@@ -1487,14 +1664,30 @@ def render_b3_shorts(
                     }
                 )
 
+        # End CTA (#2456): the last CTA_SECONDS of the short. It may overlap
+        # the hook title in time (different position: CTA MarginV 220 vs hook
+        # 400, so they never cover each other). When the short is shorter than
+        # CTA_SECONDS, the CTA covers everything left after the hook title.
+        cta_text = str(item.get("cta_text") or "").strip() or DEFAULT_CTA_TEXT
+        hook_end = min(3.0, duration) if hook_title else 0.0
+        cta_start = max(0.0, duration - CTA_SECONDS)
+        if cta_start == 0.0 and hook_title:
+            cta_start = hook_end
+        if duration - cta_start < 0.5:
+            cta_start = max(0.0, duration - 0.5)
+        short_segs.append(
+            {
+                "start_sec": round(cta_start, 2),
+                "end_sec": round(duration, 2),
+                "text": cta_text,
+                "style": "CTA",
+            }
+        )
+
         ass_file = out_dir / f"short_{idx:02d}.ass"
-        vf_parts = [
-            "scale=1080:1920:force_original_aspect_ratio=increase",
-            "crop=1080:1920",
-            "fps=30",
-        ]
+        vf_parts = _b3_video_filters(layout)
         if short_segs:
-            write_ass_subtitles(short_segs, ass_file, play_res=(1080, 1920))
+            write_ass_subtitles(short_segs, ass_file, play_res=(1080, 1920), karaoke=True)
             vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_file)}'")
 
         out_mp4 = out_dir / f"short_{idx:02d}.mp4"
@@ -1526,7 +1719,7 @@ def render_b3_shorts(
                 "yuv420p",
             ]
             if has_audio:
-                cmd += ["-af", _loudnorm_filter(stats, tp_ceiling)]
+                cmd += ["-af", _b3_audio_filter(stats, tp_ceiling)]
             cmd += [
                 "-c:a",
                 "aac",
@@ -1546,6 +1739,8 @@ def render_b3_shorts(
                 "start_sec": start_sec,
                 "end_sec": end_sec,
                 "hook_title": hook_title,
+                "cta_text": cta_text,
+                "layout": layout,
                 "reason": item.get("reason", ""),
                 "out_mp4": str(out_mp4),
                 "ass_file": str(ass_file) if short_segs else None,
@@ -1577,6 +1772,8 @@ def main() -> None:
     p_b3.add_argument("--highlights", type=Path, required=True)
     p_b3.add_argument("--out-dir", type=Path, required=True)
     p_b3.add_argument("--captions", type=Path, default=None)
+    p_b3.add_argument("--layout", choices=list(B3_LAYOUTS), default="framed",
+                      help="Shorts frame layout: framed (default) or full_bleed")
 
     p_rev = sub.add_parser("review", help="Run post-render self-review on an MP4")
     p_rev.add_argument("--mp4", type=Path, required=True)
@@ -1599,7 +1796,7 @@ def main() -> None:
     elif args.cmd == "b3":
         highlights = json.loads(args.highlights.read_text(encoding="utf-8"))
         captions = json.loads(args.captions.read_text(encoding="utf-8")) if args.captions else None
-        res = render_b3_shorts(args.source, highlights, args.out_dir, captions)
+        res = render_b3_shorts(args.source, highlights, args.out_dir, captions, layout=args.layout)
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         res = self_review_render(

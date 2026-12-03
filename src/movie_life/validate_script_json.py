@@ -22,8 +22,12 @@ Checks (all stdlib only):
      ``cta_cue_tts`` fields) is present with both display and TTS text.
   8. ``tts_rules`` (when present) is a well-formed dict/list with no
      empty values; a no-raw-digits rule is enforced on ``narration_tts``.
-  9. SHA-256 of the script file is recorded in the report so research,
-     AGY and techlead can sync on the same canonical script hash.
+  9. Optional ``shorts_candidates`` (when present): list of objects
+     ``{start_beat, end_beat, hook_title, cta_text}`` with valid 1..N
+     beat bounds (1-based, ``start_beat <= end_beat``) and non-empty
+     hook/CTA text; warns if design duration is outside 30–75s (#2457).
+  10. SHA-256 of the script file is recorded in the report so research,
+      AGY and techlead can sync on the same canonical script hash.
 
 Two schema variants are accepted (both exist in the repo):
   * 60s format (``benchmarks/parasite_ep01_script.json``): beats without
@@ -56,7 +60,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-VALIDATOR_VERSION = "1.0.0"
+VALIDATOR_VERSION = "1.1.0"
 
 #: Tolerance (seconds) for timing-continuity comparisons, to absorb
 #: float round-tripping in JSON (e.g. 14.399999 vs 14.4).
@@ -587,6 +591,59 @@ def validate_script_json(
                     f"beat {i + 1}: narration_tts chứa chữ số thô "
                     "(nên phiên âm thành chữ cho TTS)"
                 )
+
+    # --- 9. shorts_candidates (optional, #2457) -----------------------------
+    if "shorts_candidates" in data and data["shorts_candidates"] is not None:
+        shorts_candidates = data["shorts_candidates"]
+        if not isinstance(shorts_candidates, list):
+            errors.append(
+                "shorts_candidates phải là danh sách (list), nhận được "
+                f"{type(shorts_candidates).__name__}"
+            )
+        else:
+            stats["shorts_candidates_count"] = len(shorts_candidates)
+            if not shorts_candidates:
+                warnings.append(
+                    "shorts_candidates rỗng (khuyến nghị 2 đoạn 45–60s kéo về tập dài)"
+                )
+            for idx, cand in enumerate(shorts_candidates, start=1):
+                label = f"shorts_candidates[{idx}]"
+                if not isinstance(cand, dict):
+                    errors.append(f"{label} phải là JSON object")
+                    continue
+                sb = cand.get("start_beat")
+                eb = cand.get("end_beat")
+                sb_ok = isinstance(sb, int) and not isinstance(sb, bool)
+                eb_ok = isinstance(eb, int) and not isinstance(eb, bool)
+                if not sb_ok:
+                    errors.append(f"{label}.start_beat phải là số nguyên (1..{n_beats}), nhận được {sb!r}")
+                elif sb < 1 or sb > n_beats:
+                    errors.append(f"{label}.start_beat={sb} nằm ngoài phạm vi 1..{n_beats}")
+                    sb_ok = False
+                if not eb_ok:
+                    errors.append(f"{label}.end_beat phải là số nguyên (1..{n_beats}), nhận được {eb!r}")
+                elif eb < 1 or eb > n_beats:
+                    errors.append(f"{label}.end_beat={eb} nằm ngoài phạm vi 1..{n_beats}")
+                    eb_ok = False
+                if sb_ok and eb_ok:
+                    if eb < sb:
+                        errors.append(f"{label}: end_beat ({eb}) phải >= start_beat ({sb})")
+                    else:
+                        t_s = timings[sb - 1][0]
+                        t_e = timings[eb - 1][1]
+                        if t_s is not None and t_e is not None:
+                            est_dur = round(t_e - t_s, 2)
+                            if est_dur < 30.0 or est_dur > 75.0:
+                                warnings.append(
+                                    f"{label}: thời lượng thiết kế {est_dur}s ngoài khung "
+                                    "Shorts phễu khuyến nghị 45–60s (ngưỡng cảnh báo 30–75s)"
+                                )
+                hook = cand.get("hook_title")
+                if not isinstance(hook, str) or not hook.strip():
+                    errors.append(f"{label}.hook_title thiếu hoặc rỗng")
+                cta = cand.get("cta_text")
+                if not isinstance(cta, str) or not cta.strip():
+                    errors.append(f"{label}.cta_text thiếu hoặc rỗng")
 
     return ValidationReport(
         valid=not errors,

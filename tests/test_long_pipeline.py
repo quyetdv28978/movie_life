@@ -269,6 +269,99 @@ class TTS:
             self.assertEqual(jitter_chk["status"], "fail", jitter_chk)
             self.assertGreaterEqual(jitter_chk["jitter_windows_count"], 1)
 
+    def test_convert_ass_to_srt_collapses_word_by_word(self) -> None:
+        """convert_ass_to_srt strips ASS tags and merges consecutive word-by-word cues."""
+        from render_long_episode import convert_ass_to_srt
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            ass_path = td_path / "sample.ass"
+            ass_path.write_text(
+                "[Events]\n"
+                "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+                "Dialogue: 0,0:00:00.00,0:00:00.50,Default,,0,0,0,,{\\c&H00FFFF&}Xin{\\c&HFFFFFF&} chào mọi người\n"
+                "Dialogue: 0,0:00:00.50,0:00:01.00,Default,,0,0,0,,Xin {\\c&H00FFFF&}chào{\\c&HFFFFFF&} mọi người\n"
+                "Dialogue: 0,0:00:01.20,0:00:02.50,Default,,0,0,0,,Dòng một\\NDòng hai\n",
+                encoding="utf-8",
+            )
+            srt_path = td_path / "sample.srt"
+            convert_ass_to_srt(ass_path, srt_path)
+            content = srt_path.read_text(encoding="utf-8")
+            self.assertIn("00:00:00,000 --> 00:00:01,000\nXin chào mọi người", content)
+            self.assertIn("00:00:01,200 --> 00:00:02,500\nDòng một\nDòng hai", content)
+            self.assertNotIn("{\\c", content)
+
+    def test_render_long_episode_with_shorts_candidates_and_srt(self) -> None:
+        """CĐ4 CLI exports .srt and cuts 2 Shorts from clean visual_bed.mp4 when shorts_candidates present."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            wav = _make_loud_wav(td_path / "narration.wav", seconds=6.0)
+            img_dir = td_path / "imgs"
+            img_dir.mkdir()
+            for idx, col in enumerate(((40, 60, 120), (120, 50, 70), (50, 110, 80), (90, 80, 40)), start=1):
+                _make_test_img(img_dir / f"img_{idx:02d}.png", col)
+            script = {
+                "title": "Test Episode With Shorts",
+                "episode": "test_ep_shorts",
+                "language": "vi",
+                "beats": [
+                    {"beat": 1, "start_sec": 0.0, "end_sec": 1.5, "narration_display": "Câu mở đầu cực gắt.", "narration_tts": "Câu mở đầu cực gắt."},
+                    {"beat": 2, "start_sec": 1.5, "end_sec": 3.0, "narration_display": "Bí mật bắt đầu lộ diện.", "narration_tts": "Bí mật bắt đầu lộ diện."},
+                    {"beat": 3, "start_sec": 3.0, "end_sec": 4.5, "narration_display": "Cú ngoặt không ai ngờ tới.", "narration_tts": "Cú ngoặt không ai ngờ tới."},
+                    {"beat": 4, "start_sec": 4.5, "end_sec": 6.0, "narration_display": "Đăng ký kênh để xem tiếp.", "narration_tts": "Đăng ký kênh để xem tiếp."},
+                ],
+                "shorts_candidates": [
+                    {
+                        "start_beat": 1,
+                        "end_beat": 2,
+                        "hook_title": "BÍ MẬT MỞ ĐẦU",
+                        "cta_text": "Xem trọn tập dài ở link ghim",
+                    },
+                    {
+                        "start_beat": 3,
+                        "end_beat": 4,
+                        "hook_title": "CÚ NGOẶT CHẤN ĐỘNG",
+                        "cta_text": "Bấm link tập dài dưới bình luận",
+                    },
+                ],
+            }
+            script_path = td_path / "script.json"
+            script_path.write_text(json.dumps(script, ensure_ascii=False), encoding="utf-8")
+            out_mp4 = td_path / "out" / "test_ep_shorts_episode.mp4"
+            work_dir = td_path / "work"
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO / "benchmarks/render_long_episode.py"),
+                    "--script-json", str(script_path),
+                    "--audio", str(wav),
+                    "--images-dir", str(img_dir),
+                    "--out-mp4", str(out_mp4),
+                    "--work-dir", str(work_dir),
+                    "--width", "640",
+                    "--height", "360",
+                    "--fps", "15",
+                    "--skip-self-review",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertTrue(out_mp4.exists())
+            out_srt = out_mp4.parent / "test_ep_shorts_episode.srt"
+            self.assertTrue(out_srt.exists())
+            self.assertIn("Câu mở đầu cực gắt.", out_srt.read_text(encoding="utf-8"))
+            self.assertFalse((work_dir / "clean_master.mp4").exists())
+
+            rep = json.loads((work_dir / "render_report.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(rep["shorts"]), 2)
+            for s in rep["shorts"]:
+                self.assertTrue(Path(s["out_mp4"]).is_file())
+                self.assertEqual(s["resolution"], "1080x1920")
+                self.assertEqual(s["true_peak_status"], "pass")
+                self.assertTrue(s.get("srt_file") and Path(s["srt_file"]).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

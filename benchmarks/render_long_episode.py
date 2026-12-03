@@ -17,6 +17,8 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import time
@@ -32,12 +34,215 @@ from movie_life.render import (  # noqa: E402
     pre_normalize_audio,
     probe_media_duration,
     render_b2_episode,
+    render_b3_shorts,
     self_review_render,
     validate_ass_layout,
     write_ass_subtitles,
 )
 
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+_ASS_TAG_RE = re.compile(r"\{[^}]*\}")
+
+
+def format_srt_time(seconds: float) -> str:
+    """Format seconds as SRT timestamp HH:MM:SS,mmm."""
+    total_ms = max(0, int(round(float(seconds) * 1000)))
+    ms = total_ms % 1000
+    total_s = total_ms // 1000
+    s = total_s % 60
+    total_m = total_s // 60
+    m = total_m % 60
+    h = total_m // 60
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def _parse_ass_ts(ts: str) -> float:
+    parts = ts.strip().split(":")
+    if len(parts) != 3:
+        raise ValueError(f"Invalid ASS timestamp: {ts!r}")
+    h = int(parts[0])
+    m = int(parts[1])
+    s = float(parts[2])
+    return h * 3600.0 + m * 60.0 + s
+
+
+def parse_ass_cues(
+    ass_path: Path,
+    include_styles: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Parse Dialogue cues from an ASS file, stripping override tags."""
+    cues: list[dict[str, Any]] = []
+    for raw_line in ass_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line.startswith("Dialogue:"):
+            continue
+        body = line[len("Dialogue:") :].strip()
+        parts = body.split(",", 9)
+        if len(parts) < 10:
+            continue
+        style = parts[3].strip()
+        if include_styles is not None and style not in include_styles:
+            continue
+        try:
+            start_sec = _parse_ass_ts(parts[1])
+            end_sec = _parse_ass_ts(parts[2])
+        except ValueError:
+            continue
+        if end_sec <= start_sec:
+            continue
+        text = _ASS_TAG_RE.sub("", parts[9])
+        text = text.replace("\\N", "\n").replace("\\n", "\n").replace("\\h", " ").strip()
+        if not text:
+            continue
+        cues.append(
+            {
+                "start_sec": round(start_sec, 3),
+                "end_sec": round(end_sec, 3),
+                "style": style,
+                "text": text,
+            }
+        )
+    return cues
+
+
+def convert_ass_to_srt(ass_path: Path, out_srt: Path) -> Path:
+    """Convert an ASS file to UTF-8 SRT (keeping ASS as word-by-word source).
+
+    Consecutive cues with identical stripped text (e.g. word-by-word highlight
+    frames from the same caption line) are merged so YouTube CC renders cleanly.
+    """
+    raw_cues = parse_ass_cues(ass_path)
+    merged: list[dict[str, Any]] = []
+    for cue in raw_cues:
+        if (
+            merged
+            and merged[-1]["text"] == cue["text"]
+            and cue["start_sec"] <= merged[-1]["end_sec"] + 0.05
+        ):
+            merged[-1]["end_sec"] = max(merged[-1]["end_sec"], cue["end_sec"])
+        else:
+            merged.append(dict(cue))
+
+    out_srt.parent.mkdir(parents=True, exist_ok=True)
+    blocks: list[str] = []
+    for idx, cue in enumerate(merged, start=1):
+        blocks.append(
+            f"{idx}\n"
+            f"{format_srt_time(cue['start_sec'])} --> {format_srt_time(cue['end_sec'])}\n"
+            f"{cue['text']}\n"
+        )
+    out_srt.write_text("\n".join(blocks), encoding="utf-8")
+    return out_srt
+
+
+def resolve_shorts_highlights(
+    script: dict[str, Any],
+    timings: list[dict[str, Any]],
+    max_shorts: int = 2,
+) -> list[dict[str, Any]]:
+    """Map script.json `shorts_candidates` (or fallback windows) to highlight dicts."""
+    if not timings or max_shorts <= 0:
+        return []
+
+    lang = str(script.get("language") or "vi").lower()
+    default_cta = (
+        "Watch the full episode — link in pinned comment"
+        if lang.startswith("en")
+        else "Xem trọn tập dài tại link ghim dưới bình luận"
+    )
+    default_hook = str(script.get("title") or "").strip()[:60]
+
+    candidates = script.get("shorts_candidates")
+    if isinstance(candidates, list) and candidates:
+        by_beat = {int(t["beat"]): t for t in timings if t.get("beat") is not None}
+        highlights: list[dict[str, Any]] = []
+        for cand in candidates[:max_shorts]:
+            if not isinstance(cand, dict):
+                continue
+            sb = cand.get("start_beat")
+            eb = cand.get("end_beat")
+            if not isinstance(sb, int) or not isinstance(eb, int) or sb < 1 or eb < sb:
+                continue
+            start_entry = by_beat.get(sb) or (timings[sb - 1] if sb <= len(timings) else None)
+            end_entry = by_beat.get(eb) or (timings[eb - 1] if eb <= len(timings) else None)
+            if not start_entry or not end_entry:
+                continue
+            start_sec = float(start_entry["start_sec"])
+            end_sec = float(end_entry["end_sec"])
+            if end_sec <= start_sec:
+                continue
+            highlights.append(
+                {
+                    "start_beat": sb,
+                    "end_beat": eb,
+                    "start_sec": round(start_sec, 3),
+                    "end_sec": round(end_sec, 3),
+                    "hook_title": str(cand.get("hook_title") or default_hook).strip(),
+                    "cta_text": str(cand.get("cta_text") or default_cta).strip(),
+                }
+            )
+        if highlights:
+            return highlights
+
+    # Fallback: pick up to max_shorts windows of ~50-55s from beat timings
+    total_dur = float(timings[-1]["end_sec"])
+    anchors = [0.0]
+    if max_shorts >= 2 and total_dur >= 120.0:
+        anchors.append(total_dur * 0.35)
+
+    fallback: list[dict[str, Any]] = []
+    for anchor in anchors[:max_shorts]:
+        start_idx = 0
+        for i, t in enumerate(timings):
+            if float(t["start_sec"]) >= anchor:
+                start_idx = i
+                break
+        s_sec = float(timings[start_idx]["start_sec"])
+        end_idx = start_idx
+        for j in range(start_idx, len(timings)):
+            if float(timings[j]["end_sec"]) - s_sec <= 58.0:
+                end_idx = j
+            else:
+                break
+        e_sec = float(timings[end_idx]["end_sec"])
+        if e_sec <= s_sec:
+            continue
+        fallback.append(
+            {
+                "start_beat": int(timings[start_idx].get("beat", start_idx + 1)),
+                "end_beat": int(timings[end_idx].get("beat", end_idx + 1)),
+                "start_sec": round(s_sec, 3),
+                "end_sec": round(e_sec, 3),
+                "hook_title": default_hook,
+                "cta_text": default_cta,
+            }
+        )
+    return fallback
+
+
+def mux_clean_master(bed_mp4: Path, audio_m4a: Path, out_mp4: Path) -> Path:
+    """Stream-copy visual_bed.mp4 + audio_norm.m4a into a clean 16:9 master (no burn-in subs)."""
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        str(bed_mp4),
+        "-i",
+        str(audio_m4a),
+        "-c:v",
+        "copy",
+        "-c:a",
+        "copy",
+        "-shortest",
+        "-movflags",
+        "+faststart",
+        str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True)
+    return out_mp4
 
 
 def _list_images(images_dir: Path) -> list[Path]:
@@ -363,6 +568,10 @@ def run_long_episode_render(
     height: int = 1080,
     fps: int = 30,
     skip_self_review: bool = False,
+    export_srt: bool = True,
+    render_shorts: bool | None = None,
+    shorts_out_dir: Path | None = None,
+    max_shorts: int = 2,
 ) -> dict[str, Any]:
     script = json.loads(script_json.read_text(encoding="utf-8"))
     beats = script.get("beats") or []
@@ -406,6 +615,18 @@ def run_long_episode_render(
             raise RuntimeError(f"ASS layout check FAILED for {ass_file.name}: {ass_violations[:5]}")
     else:
         ass_file = ass_path
+
+    # Export .srt from .ass (keeping .ass as word-by-word source, #2457)
+    srt_out_path: Path | None = None
+    if export_srt:
+        work_srt = ass_file.with_suffix(".srt")
+        convert_ass_to_srt(ass_file, work_srt)
+        out_srt = out_mp4.parent / f"{out_mp4.stem}.srt"
+        out_srt.parent.mkdir(parents=True, exist_ok=True)
+        if work_srt.resolve() != out_srt.resolve():
+            shutil.copy2(work_srt, out_srt)
+        srt_out_path = out_srt
+        print(f"[sub] Exported SRT: {out_srt}", flush=True)
 
     # Step 1: Pre-normalize audio (+ BGM ducking) to -14 LUFS / TP <= -1.0 dBTP AAC BEFORE muxing
     norm_m4a = wdir / "audio_norm.m4a"
@@ -455,6 +676,42 @@ def run_long_episode_render(
             review_frames_dir=review_dir,
         )
 
+    # Step 4 (#2457): Cut 9:16 funnel Shorts directly from clean visual_bed.mp4 + audio_norm.m4a
+    # BEFORE sync-and-clean deletes work/ (avoids Drive round-trip and 16:9 burn-in subtitle crop).
+    should_render_shorts = (
+        bool(script.get("shorts_candidates"))
+        if render_shorts is None
+        else bool(render_shorts)
+    )
+    shorts_report: list[dict[str, Any]] = []
+    if should_render_shorts:
+        highlights = resolve_shorts_highlights(script, timings, max_shorts=max_shorts)
+        if highlights:
+            clean_master = wdir / "clean_master.mp4"
+            try:
+                mux_clean_master(bed_mp4, norm_m4a, clean_master)
+                caption_segs = parse_ass_cues(ass_file, include_styles={"Default"})
+                s_dir = shorts_out_dir or (out_mp4.parent / "shorts")
+                shorts_report = render_b3_shorts(
+                    clean_master,
+                    highlights,
+                    s_dir,
+                    caption_segments=caption_segs,
+                )
+                if export_srt:
+                    for item in shorts_report:
+                        s_ass = item.get("ass_file")
+                        if s_ass and Path(s_ass).is_file():
+                            s_srt = convert_ass_to_srt(Path(s_ass), Path(s_ass).with_suffix(".srt"))
+                            item["srt_file"] = str(s_srt)
+                print(f"[shorts] Rendered {len(shorts_report)} Shorts -> {s_dir}", flush=True)
+            finally:
+                if clean_master.exists():
+                    try:
+                        clean_master.unlink()
+                    except OSError:
+                        pass
+
     full_report = {
         "episode": script.get("episode", out_mp4.stem),
         "target_minutes": target_minutes,
@@ -462,10 +719,12 @@ def run_long_episode_render(
         "beat_cuts_count": len(beats),
         "avg_beat_sec": round(sum(float(t["duration_sec"]) for t in timings) / len(timings), 2),
         "max_beat_sec": max(float(t["duration_sec"]) for t in timings),
+        "srt_path": str(srt_out_path) if srt_out_path else None,
         "pre_normalize": norm_report,
         "bed": bed_report,
         "render": render_report,
         "self_review": review_report,
+        "shorts": shorts_report,
     }
     (wdir / "render_report.json").write_text(json.dumps(full_report, ensure_ascii=False, indent=2), encoding="utf-8")
     return full_report
@@ -490,7 +749,27 @@ def main() -> None:
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--skip-self-review", action="store_true")
+    parser.add_argument("--no-export-srt", action="store_true", help="Tắt xuất kèm .srt từ .ass")
+    shorts_grp = parser.add_mutually_exclusive_group()
+    shorts_grp.add_argument(
+        "--render-shorts",
+        action="store_true",
+        help="Luôn cắt kèm Shorts 9:16 từ visual_bed.mp4 (dùng shorts_candidates hoặc fallback)",
+    )
+    shorts_grp.add_argument(
+        "--no-render-shorts",
+        action="store_true",
+        help="Tắt cắt Shorts 9:16 kể cả khi script.json có shorts_candidates",
+    )
+    parser.add_argument("--shorts-out-dir", type=Path, default=None)
+    parser.add_argument("--max-shorts", type=int, default=2)
     args = parser.parse_args()
+
+    render_shorts_opt: bool | None = None
+    if args.render_shorts:
+        render_shorts_opt = True
+    elif args.no_render_shorts:
+        render_shorts_opt = False
 
     report = run_long_episode_render(
         script_json=args.script_json,
@@ -510,6 +789,10 @@ def main() -> None:
         height=args.height,
         fps=args.fps,
         skip_self_review=args.skip_self_review,
+        export_srt=not args.no_export_srt,
+        render_shorts=render_shorts_opt,
+        shorts_out_dir=args.shorts_out_dir,
+        max_shorts=args.max_shorts,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "self_review"}, ensure_ascii=False, indent=2))
 

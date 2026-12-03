@@ -335,6 +335,64 @@ class TestValidateScriptJson(unittest.TestCase):
             validate_script_file(path, expect_beats=50, expect_duration=720).valid
         )
 
+    def test_shorts_candidates_valid_and_optional(self):
+        data = _eleceed_style_script()
+        # Optional: absent still passes
+        self.assertTrue(validate_script_json(data).valid)
+
+        # Valid 2 candidates (beats 1..3 = 36s, beats 1..2 = 24s -> warning on 24s)
+        data["shorts_candidates"] = [
+            {
+                "start_beat": 1,
+                "end_beat": 3,
+                "hook_title": "SỰ THẬT CHẤN ĐỘNG",
+                "cta_text": "Xem trọn tập dài tại link ghim dưới bình luận",
+            },
+            {
+                "start_beat": 1,
+                "end_beat": 2,
+                "hook_title": "CÚ LẬT KÈO KHÔNG NGỜ",
+                "cta_text": "Bấm link tập dài để xem cái kết",
+            },
+        ]
+        report = validate_script_json(data)
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.stats["shorts_candidates_count"], 2)
+        self.assertTrue(any("24.0s" in w for w in report.warnings), report.warnings)
+
+    def test_shorts_candidates_invalid_cases(self):
+        data = _eleceed_style_script()
+        data["shorts_candidates"] = "not-a-list"
+        self.assertFalse(validate_script_json(data).valid)
+
+        data = _eleceed_style_script()
+        data["shorts_candidates"] = [
+            {
+                "start_beat": 3,
+                "end_beat": 1,
+                "hook_title": "Hook",
+                "cta_text": "CTA",
+            }
+        ]
+        rep = validate_script_json(data)
+        self.assertFalse(rep.valid)
+        self.assertTrue(any("end_beat" in e for e in rep.errors), rep.errors)
+
+        data = _eleceed_style_script()
+        data["shorts_candidates"] = [
+            {
+                "start_beat": 1,
+                "end_beat": 99,
+                "hook_title": "",
+                "cta_text": "",
+            }
+        ]
+        rep = validate_script_json(data)
+        self.assertFalse(rep.valid)
+        self.assertTrue(any("ngoài phạm vi" in e for e in rep.errors), rep.errors)
+        self.assertTrue(any("hook_title" in e for e in rep.errors), rep.errors)
+        self.assertTrue(any("cta_text" in e for e in rep.errors), rep.errors)
+
 
 class TestValidateScriptCli(unittest.TestCase):
     def _write(self, td, name, data):

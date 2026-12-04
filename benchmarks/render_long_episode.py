@@ -147,7 +147,7 @@ def convert_ass_to_srt(ass_path: Path, out_srt: Path) -> Path:
 def resolve_shorts_highlights(
     script: dict[str, Any],
     timings: list[dict[str, Any]],
-    max_shorts: int = 2,
+    max_shorts: int = 6,
 ) -> list[dict[str, Any]]:
     """Map script.json `shorts_candidates` (or fallback windows) to highlight dicts."""
     if not timings or max_shorts <= 0:
@@ -193,11 +193,16 @@ def resolve_shorts_highlights(
         if highlights:
             return highlights
 
-    # Fallback: pick up to max_shorts windows of ~50-55s from beat timings
+    # Fallback: pick up to max_shorts evenly spaced windows of ~50-55s from beat timings
     total_dur = float(timings[-1]["end_sec"])
-    anchors = [0.0]
-    if max_shorts >= 2 and total_dur >= 120.0:
-        anchors.append(total_dur * 0.35)
+    n_fallback = min(max_shorts, max(1, int(total_dur // 60.0)))
+    if n_fallback <= 1:
+        anchors = [0.0]
+    elif n_fallback == 2 and total_dur >= 120.0:
+        anchors = [0.0, total_dur * 0.35]
+    else:
+        span = max(0.0, total_dur - 60.0)
+        anchors = [span * i / (n_fallback - 1) for i in range(n_fallback)]
 
     fallback: list[dict[str, Any]] = []
     for anchor in anchors[:max_shorts]:
@@ -584,7 +589,7 @@ def run_long_episode_render(
     export_srt: bool = True,
     render_shorts: bool | None = None,
     shorts_out_dir: Path | None = None,
-    max_shorts: int = 2,
+    max_shorts: int = 6,
     channel: str = "auto",
     enable_intro_outro: bool = True,
     intro_sec: float = DEFAULT_INTRO_SEC,
@@ -861,7 +866,7 @@ def main() -> None:
         help="Tắt cắt Shorts 9:16 kể cả khi script.json có shorts_candidates",
     )
     parser.add_argument("--shorts-out-dir", type=Path, default=None)
-    parser.add_argument("--max-shorts", type=int, default=2)
+    parser.add_argument("--max-shorts", type=int, default=6)
     parser.add_argument(
         "--channel",
         default="auto",

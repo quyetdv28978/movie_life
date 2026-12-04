@@ -984,7 +984,7 @@ def check_motion_smoothness(
             if jump_3x_count >= 5 and jump_3x_ratio >= 0.05:
                 jitter = True
                 reasons.append(f"periodic >=3x MAD jumps ({jump_3x_count}/{len(mads)-1} = {jump_3x_ratio:.1%})")
-            if p90 >= 1.0 and exact_dup >= 3 and exact_dup_ratio >= 0.05:
+            if p90 >= 1.0 and (med >= 0.15 or jump_3x_count >= 3) and exact_dup >= 3 and exact_dup_ratio >= 0.05:
                 jitter = True
                 reasons.append(f"stuck exact-dup frames during motion ({exact_dup}/{n} = {exact_dup_ratio:.1%})")
             if med >= 0.3 and p90 >= 3.0 and p90_p50_ratio >= 4.0 and jump_3x_count >= 4:

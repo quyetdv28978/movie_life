@@ -26,6 +26,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BRANDING_DIR = REPO_ROOT / "assets" / "branding"
 DEFAULT_INTRO_SEC = 4.0
 DEFAULT_OUTRO_SEC = 12.0
+INTRO_ZOOM_RANGE: tuple[float, float] = (1.0, 1.04)
+OUTRO_ZOOM_RANGE: tuple[float, float] = (1.045, 1.0)
+DEFAULT_FADE_IN_SEC = 0.6
+DEFAULT_FADE_OUT_SEC = 0.8
+DEFAULT_CROSSFADE_SEC = 0.6
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 
 
@@ -805,3 +810,142 @@ def shift_ass_timestamps(ass_in: Path, ass_out: Path, offset_sec: float) -> Path
     ass_out.parent.mkdir(parents=True, exist_ok=True)
     ass_out.write_text("\n".join(shifted) + "\n", encoding="utf-8")
     return ass_out
+
+
+def smoothstep(t: float) -> float:
+    """Cubic Hermite ease-in-out curve clamped to [0.0, 1.0]."""
+    x = 0.0 if t <= 0.0 else (1.0 if t >= 1.0 else float(t))
+    return x * x * (3.0 - 2.0 * x)
+
+
+def gentle_zoom_ease(t: float) -> float:
+    """Soft S-curve (70% smoothstep + 30% linear) so slow zooms never stall into duplicate 8-bit frames."""
+    x = 0.0 if t <= 0.0 else (1.0 if t >= 1.0 else float(t))
+    return 0.30 * x + 0.70 * (x * x * (3.0 - 2.0 * x))
+
+
+def subpixel_crop_box(
+    src_w: int,
+    src_h: int,
+    target_w: int,
+    target_h: int,
+    zoom: float = 1.0,
+) -> tuple[float, float, float, float]:
+    """Compute a sub-pixel float crop box centered on the source image for Pillow BICUBIC resize."""
+    target_ar = target_w / float(target_h)
+    src_ar = src_w / float(src_h)
+    if src_ar > target_ar:
+        base_h = float(src_h)
+        base_w = base_h * target_ar
+    else:
+        base_w = float(src_w)
+        base_h = base_w / target_ar
+    z = max(1.0, float(zoom))
+    cw = base_w / z
+    ch = base_h / z
+    cx = src_w / 2.0
+    cy = src_h / 2.0
+    return (cx - cw / 2.0, cy - ch / 2.0, cx + cw / 2.0, cy + ch / 2.0)
+
+
+def fade_from_black(img: Image.Image, alpha: float, black_ref: Image.Image | None = None) -> Image.Image:
+    """Blend an RGB image with black using alpha in [0.0, 1.0]."""
+    if alpha >= 0.9999:
+        return img
+    blk = black_ref if black_ref is not None else Image.new("RGB", img.size, (0, 0, 0))
+    if alpha <= 0.0001:
+        return blk
+    return Image.blend(blk, img, float(alpha))
+
+
+def render_branded_card_clip(
+    card_png: Path,
+    out_mp4: Path,
+    duration_sec: float,
+    width: int = 1920,
+    height: int = 1080,
+    fps: int = 30,
+    zoom_start: float = INTRO_ZOOM_RANGE[0],
+    zoom_end: float = INTRO_ZOOM_RANGE[1],
+    fade_in_sec: float = DEFAULT_FADE_IN_SEC,
+    fade_out_sec: float = DEFAULT_FADE_OUT_SEC,
+    preset: str = "veryfast",
+    crf: int = 19,
+) -> Path:
+    """Render a smooth intro/outro MP4 clip using Pillow sub-pixel BICUBIC + cubic ease-in-out + fades.
+
+    Avoids FFmpeg zoompan integer-rounding stutter and frozen-frame stiffness.
+    """
+    dur_s = max(0.5, float(duration_sec))
+    frames = max(1, int(round(dur_s * fps)))
+    fade_in_frames = max(0, int(round(max(0.0, fade_in_sec) * fps)))
+    fade_out_frames = max(0, int(round(max(0.0, fade_out_sec) * fps)))
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        f"{width}x{height}",
+        "-r",
+        str(fps),
+        "-i",
+        "-",
+        "-c:v",
+        "libx264",
+        "-preset",
+        preset,
+        "-crf",
+        str(crf),
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-an",
+        str(out_mp4),
+    ]
+    black = Image.new("RGB", (width, height), (0, 0, 0))
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    assert proc.stdin is not None
+    try:
+        with Image.open(card_png) as raw_im:
+            im = raw_im.convert("RGB")
+        try:
+            src_w, src_h = im.size
+            denom = float(max(1, frames - 1))
+            for f in range(frames):
+                ease = gentle_zoom_ease(f / denom)
+                z = zoom_start + (zoom_end - zoom_start) * ease
+                box = subpixel_crop_box(src_w, src_h, width, height, z)
+                frame_img = im.resize((width, height), Image.Resampling.BICUBIC, box=box)
+
+                alpha = 1.0
+                if fade_in_frames > 0 and f < fade_in_frames:
+                    alpha = min(alpha, smoothstep(f / float(fade_in_frames)))
+                if fade_out_frames > 0 and f >= frames - fade_out_frames:
+                    rem = (frames - 1 - f) / float(fade_out_frames)
+                    alpha = min(alpha, smoothstep(rem))
+                if alpha < 0.9999:
+                    frame_img = fade_from_black(frame_img, alpha, black_ref=black)
+                proc.stdin.write(frame_img.tobytes())
+        finally:
+            im.close()
+    finally:
+        try:
+            proc.stdin.close()
+        except OSError:
+            pass
+
+    stderr_bytes = proc.stderr.read() if proc.stderr is not None else b""
+    if proc.stderr is not None:
+        proc.stderr.close()
+    rc = proc.wait()
+    if rc != 0:
+        raise subprocess.CalledProcessError(rc, cmd, stderr=stderr_bytes.decode("utf-8", errors="replace"))
+    return out_mp4

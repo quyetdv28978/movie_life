@@ -18,6 +18,7 @@ from movie_life.branding import (  # noqa: E402
     build_outro_card,
     detect_channel,
     pad_audio_for_intro_outro,
+    render_branded_card_clip,
     resolve_channel_logo,
     shift_ass_timestamps,
 )
@@ -25,6 +26,7 @@ from movie_life.render import (  # noqa: E402
     CTA_MARGIN_V_MULTIPLATFORM,
     MARGIN_LR_MULTIPLATFORM,
     SUB_MARGIN_V_MULTIPLATFORM,
+    check_motion_smoothness,
     probe_media_duration,
     write_ass_subtitles,
 )
@@ -122,11 +124,30 @@ def test_pad_audio_and_shift_ass(tmp_path: Path):
     assert "0:00:05.00,0:00:07.50" in text
 
 
+def _make_textured_test_image(path: Path, base_rgb: tuple[int, int, int]) -> None:
+    """Create a 1280x720 crisp geometric test image so sub-pixel Ken Burns motion is measurable at CRF 23."""
+    from PIL import ImageDraw
+
+    w, h = 1280, 720
+    im = Image.new("RGB", (w, h), base_rgb)
+    draw = ImageDraw.Draw(im)
+    r0, g0, b0 = base_rgb
+    for x in range(0, w, 24):
+        col = (min(255, r0 + 80), min(255, g0 + 60), min(255, b0 + 40))
+        draw.line((x, 0, x, h), fill=col, width=2)
+    for y in range(0, h, 24):
+        col = (min(255, r0 + 40), min(255, g0 + 80), min(255, b0 + 70))
+        draw.line((0, y, w, y), fill=col, width=2)
+    for r in range(40, 320, 32):
+        draw.ellipse((w // 2 - r, h // 2 - r, w // 2 + r, h // 2 + r), outline=(220, 190, 120), width=3)
+    im.save(path)
+
+
 def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
     images_dir = tmp_path / "images"
     images_dir.mkdir()
-    Image.new("RGB", (1280, 720), (35, 45, 65)).save(images_dir / "img_01.png")
-    Image.new("RGB", (1280, 720), (65, 40, 35)).save(images_dir / "img_02.png")
+    _make_textured_test_image(images_dir / "img_01.png", (35, 45, 65))
+    _make_textured_test_image(images_dir / "img_02.png", (65, 40, 35))
 
     script_path = tmp_path / "sample_en_script.json"
     script_path.write_text(
@@ -155,7 +176,7 @@ def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
         work_dir=tmp_path / "work",
         width=1920,
         height=1080,
-        fps=24,
+        fps=30,
         intro_sec=4.0,
         outro_sec=12.0,
         render_shorts=False,
@@ -179,6 +200,23 @@ def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
     # Subtitles shifted by +4.0s so intro has no subtitles
     cues = parse_ass_cues(tmp_path / "work" / "smoke_en.ass")
     assert cues and cues[0]["start_sec"] >= 3.95
+
+
+def test_render_branded_card_clip_smooth_motion(tmp_path: Path):
+    intro_png = tmp_path / "intro.png"
+    build_intro_card("dau_vet_xua", intro_png, width=1280, height=720)
+    clip_mp4 = render_branded_card_clip(
+        intro_png,
+        tmp_path / "intro.mp4",
+        duration_sec=4.0,
+        width=1280,
+        height=720,
+        fps=30,
+    )
+    dur = probe_media_duration(clip_mp4)
+    assert dur is not None and abs(dur - 4.0) <= 0.15
+    smooth = check_motion_smoothness(clip_mp4, duration_sec=dur, width=1280, height=720)
+    assert smooth["status"] == "pass", f"Expected smooth intro clip, got: {smooth}"
 
 
 def test_origin_plate_multiplatform_shorts_safe_zone_and_post_pack(tmp_path: Path):

@@ -31,13 +31,22 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from movie_life.branding import (  # noqa: E402
+    DEFAULT_CROSSFADE_SEC,
+    DEFAULT_FADE_IN_SEC,
+    DEFAULT_FADE_OUT_SEC,
     DEFAULT_INTRO_SEC,
     DEFAULT_OUTRO_SEC,
+    INTRO_ZOOM_RANGE,
+    OUTRO_ZOOM_RANGE,
     build_intro_card,
     build_outro_card,
     detect_channel,
+    fade_from_black,
+    gentle_zoom_ease,
     pad_audio_for_intro_outro,
     shift_ass_timestamps,
+    smoothstep,
+    subpixel_crop_box,
 )
 from movie_life.render import (  # noqa: E402
     pre_normalize_audio,
@@ -525,14 +534,24 @@ def build_fast_visual_bed(
     fps: int = 30,
     static_last_beat: bool = True,
     static_beat_indices: set[int] | None = None,
+    beat_motion_profiles: dict[int, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Sub-pixel smooth Ken Burns visual bed via Pillow BICUBIC + ease-in-out piped to ffmpeg rawvideo."""
     t0 = time.monotonic()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     target_ar = width / float(height)
+    profiles = dict(beat_motion_profiles or {})
     static_indices: set[int] = set(static_beat_indices or ())
-    if static_last_beat and beat_images:
+    if static_last_beat and beat_images and (len(beat_images) - 1) not in profiles:
         static_indices.add(len(beat_images) - 1)
+
+    def _default_zoom_start(beat_idx: int) -> float:
+        prof = profiles.get(beat_idx)
+        if prof is not None and "zoom_start" in prof:
+            return float(prof["zoom_start"])
+        if beat_idx in static_indices:
+            return 1.0
+        return 1.0 if beat_idx % 2 == 0 else 1.12
 
     cmd = [
         "ffmpeg",
@@ -561,12 +580,19 @@ def build_fast_visual_bed(
         "+faststart",
         str(out_mp4),
     ]
+    black_frame = Image.new("RGB", (width, height), (0, 0, 0))
+    black_bytes = black_frame.tobytes()
+    prev_last_frame: Image.Image | None = None
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     assert proc.stdin is not None
     try:
         for idx, (img_path, dur) in enumerate(zip(beat_images, beat_durations)):
             dur_s = max(0.5, float(dur))
             frames = max(1, int(round(dur_s * fps)))
+            prof = profiles.get(idx)
+            next_prof = profiles.get(idx + 1)
+            need_last_frame = bool(next_prof and float(next_prof.get("crossfade_in_sec", 0.0)) > 0.0)
+
             with Image.open(img_path) as raw_im:
                 im = raw_im.convert("RGB")
             try:
@@ -581,11 +607,89 @@ def build_fast_visual_bed(
                 cx = src_w / 2.0
                 cy = src_h / 2.0
 
-                if idx in static_indices:
+                if prof is not None:
+                    z_start = float(prof.get("zoom_start", 1.0))
+                    z_end = float(prof.get("zoom_end", 1.0))
+                    fade_in_frames = max(0, int(round(max(0.0, float(prof.get("fade_in_sec", 0.0))) * fps)))
+                    fade_out_frames = max(0, int(round(max(0.0, float(prof.get("fade_out_sec", 0.0))) * fps)))
+                    xfade_in_frames = max(0, int(round(max(0.0, float(prof.get("crossfade_in_sec", 0.0))) * fps)))
+                    xfade_out_frames = max(0, int(round(max(0.0, float(prof.get("crossfade_out_sec", 0.0))) * fps)))
+                    fade_out_end_sec = prof.get("fade_out_end_sec")
+                    visible_frames = (
+                        min(frames, max(1, int(round(float(fade_out_end_sec) * fps))))
+                        if fade_out_end_sec is not None
+                        else frames
+                    )
+                    xfade_in_frames = min(xfade_in_frames, visible_frames)
+                    xfade_out_frames = min(xfade_out_frames, visible_frames)
+
+                    next_first_frame: Image.Image | None = None
+                    if xfade_out_frames > 0 and idx + 1 < len(beat_images):
+                        with Image.open(beat_images[idx + 1]) as next_raw:
+                            next_im = next_raw.convert("RGB")
+                        try:
+                            nbox = subpixel_crop_box(
+                                next_im.width, next_im.height, width, height, _default_zoom_start(idx + 1)
+                            )
+                            next_first_frame = next_im.resize((width, height), Image.Resampling.BICUBIC, box=nbox)
+                        finally:
+                            next_im.close()
+
+                    denom = float(max(1, visible_frames - 1))
+                    src_prev = prev_last_frame if (xfade_in_frames > 0 and prev_last_frame is not None) else None
+
+                    def _render_profile_frame(f_idx: int) -> bytes:
+                        if f_idx >= visible_frames:
+                            return black_bytes
+                        ease = gentle_zoom_ease(f_idx / denom)
+                        z = z_start + (z_end - z_start) * ease
+                        cw = base_w / z
+                        ch = base_h / z
+                        box = (cx - cw / 2.0, cy - ch / 2.0, cx + cw / 2.0, cy + ch / 2.0)
+                        frame_img = im.resize((width, height), Image.Resampling.BICUBIC, box=box)
+
+                        if src_prev is not None and f_idx < xfade_in_frames:
+                            mix = smoothstep((f_idx + 1) / float(xfade_in_frames + 1))
+                            frame_img = Image.blend(src_prev, frame_img, mix)
+                        if next_first_frame is not None and f_idx >= visible_frames - xfade_out_frames:
+                            pos = f_idx - (visible_frames - xfade_out_frames)
+                            mix = smoothstep((pos + 1) / float(xfade_out_frames + 1))
+                            frame_img = Image.blend(frame_img, next_first_frame, mix)
+
+                        alpha = 1.0
+                        if fade_in_frames > 0 and f_idx < fade_in_frames:
+                            alpha = min(alpha, smoothstep(f_idx / float(fade_in_frames)))
+                        if fade_out_frames > 0 and f_idx >= visible_frames - fade_out_frames:
+                            rem = (visible_frames - 1 - f_idx) / float(fade_out_frames)
+                            alpha = min(alpha, smoothstep(rem))
+                        if alpha < 0.9999:
+                            frame_img = fade_from_black(frame_img, alpha, black_ref=black_frame)
+                        return frame_img.tobytes()
+
+                    workers = min(3, max(1, os.cpu_count() or 2))
+                    if workers > 1 and frames >= 8:
+                        batch_size = 16
+                        with ThreadPoolExecutor(max_workers=workers) as pool:
+                            for start_i in range(0, frames, batch_size):
+                                chunk = range(start_i, min(frames, start_i + batch_size))
+                                for frame_bytes in pool.map(_render_profile_frame, chunk):
+                                    proc.stdin.write(frame_bytes)
+                    else:
+                        for f_idx in range(frames):
+                            proc.stdin.write(_render_profile_frame(f_idx))
+
+                    if need_last_frame:
+                        last_box = subpixel_crop_box(src_w, src_h, width, height, z_end)
+                        prev_last_frame = im.resize((width, height), Image.Resampling.BICUBIC, box=last_box)
+                    else:
+                        prev_last_frame = None
+                elif idx in static_indices:
                     box = (cx - base_w / 2.0, cy - base_h / 2.0, cx + base_w / 2.0, cy + base_h / 2.0)
-                    frame_bytes = im.resize((width, height), Image.Resampling.BICUBIC, box=box).tobytes()
+                    static_img = im.resize((width, height), Image.Resampling.BICUBIC, box=box)
+                    frame_bytes = static_img.tobytes()
                     for _ in range(frames):
                         proc.stdin.write(frame_bytes)
+                    prev_last_frame = static_img if need_last_frame else None
                 else:
                     z_start, z_end = (1.0, 1.12) if idx % 2 == 0 else (1.12, 1.0)
                     denom = float(max(1, frames - 1))
@@ -612,6 +716,12 @@ def build_fast_visual_bed(
                     else:
                         for box in boxes:
                             proc.stdin.write(_render_frame(box))
+
+                    prev_last_frame = (
+                        im.resize((width, height), Image.Resampling.BICUBIC, box=boxes[-1])
+                        if need_last_frame
+                        else None
+                    )
             finally:
                 im.close()
 
@@ -712,6 +822,7 @@ def run_long_episode_render(
     bed_images = list(beat_images)
     bed_durations = [float(t["duration_sec"]) for t in timings]
     static_indices: set[int] = set()
+    motion_profiles: dict[int, dict[str, Any]] = {}
 
     if effective_intro > 0:
         intro_png = wdir / "intro_card.png"
@@ -724,7 +835,12 @@ def run_long_episode_render(
         )
         bed_images.insert(0, intro_png)
         bed_durations.insert(0, effective_intro)
-        static_indices.add(0)
+        motion_profiles[0] = {
+            "zoom_start": INTRO_ZOOM_RANGE[0],
+            "zoom_end": INTRO_ZOOM_RANGE[1],
+            "fade_in_sec": min(DEFAULT_FADE_IN_SEC, effective_intro * 0.25),
+            "crossfade_out_sec": min(DEFAULT_CROSSFADE_SEC, effective_intro * 0.25),
+        }
 
     if effective_outro > 0:
         outro_png = wdir / "outro_card.png"
@@ -739,7 +855,13 @@ def run_long_episode_render(
         )
         bed_images.append(outro_png)
         bed_durations.append(effective_outro)
-        static_indices.add(len(bed_images) - 1)
+        motion_profiles[len(bed_images) - 1] = {
+            "zoom_start": OUTRO_ZOOM_RANGE[0],
+            "zoom_end": OUTRO_ZOOM_RANGE[1],
+            "crossfade_in_sec": min(DEFAULT_CROSSFADE_SEC, effective_outro * 0.15),
+            "fade_out_sec": min(DEFAULT_FADE_OUT_SEC, effective_outro * 0.2),
+            "fade_out_end_sec": effective_outro,
+        }
     elif enable_cta:
         static_indices.add(len(bed_images) - 1)
 
@@ -813,6 +935,7 @@ def run_long_episode_render(
         fps=fps,
         static_last_beat=False,
         static_beat_indices=static_indices,
+        beat_motion_profiles=motion_profiles,
     )
 
     # Step 3: Single-pass mux + ASS burn-in (audio_pre_normalized=True -> -c:a copy, zero video re-encode)

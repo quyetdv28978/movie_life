@@ -48,5 +48,5 @@ gdrive:movie_life/out/
         ├── 01_Video_MP4/              # File .mp4 thành phẩm (tập chính, shorts)
         ├── 02_Phu_De/                 # File phụ đề (.ass, .srt, .vtt, bản dịch)
         ├── 03_Kich_Ban_Code/          # Kịch bản (*_script.json), metadata, manifest, báo cáo JSON, script/code
-        └── 04_Anh_Review/             # thumbnails/, review_frames/, ảnh minh họa
+        └── 04_Anh_Review/             # cd1_images/, thumbnails/, review_frames/, ảnh minh họa
 ```

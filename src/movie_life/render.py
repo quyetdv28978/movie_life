@@ -501,9 +501,196 @@ def write_ass_subtitles(
     return out_ass
 
 
-def _align_norm_tokens(text: str) -> list[str]:
-    norm = normalize_vi_numbers(unicodedata.normalize("NFC", text)).lower().replace("-", " ")
+def _align_norm_tokens(text: str, normalize_vi: bool = True) -> list[str]:
+    base = unicodedata.normalize("NFC", text)
+    norm = (normalize_vi_numbers(base) if normalize_vi else base).lower().replace("-", " ")
     return re.findall(r"[^\W_]+", norm, flags=re.UNICODE)
+
+
+def compute_token_wer(ref_tokens: list[str], hyp_tokens: list[str]) -> float:
+    """Compute word error rate on normalized token lists with O(M) memory."""
+    if not ref_tokens:
+        return 0.0
+    m = len(hyp_tokens)
+    prev = list(range(m + 1))
+    for r_tok in ref_tokens:
+        cur = [prev[0] + 1] + [0] * m
+        for j, h_tok in enumerate(hyp_tokens, start=1):
+            cost = 0 if r_tok == h_tok else 1
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+        prev = cur
+    return round(prev[m] / len(ref_tokens), 4)
+
+
+def _chunk_tts_sentences(text: str, max_chars: int = 350) -> list[str]:
+    """Sentence/clause chunker matching korva_long_tts.py and kokoro_en_tts.py."""
+    clean = re.sub(r"\s+", " ", text.strip())
+    if not clean:
+        return []
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", clean) if s.strip()]
+    chunks: list[str] = []
+    cur = ""
+    for sent in sentences:
+        if len(sent) > max_chars:
+            if cur:
+                chunks.append(cur)
+                cur = ""
+            clauses = [c.strip() for c in re.split(r"(?<=[,;:])\s+", sent) if c.strip()]
+            for cl in clauses:
+                if len(cl) > max_chars:
+                    part = ""
+                    for w in cl.split():
+                        cand = f"{part} {w}".strip()
+                        if len(cand) <= max_chars:
+                            part = cand
+                        else:
+                            if part:
+                                chunks.append(part)
+                            part = w
+                    if part:
+                        chunks.append(part)
+                elif cur and len(f"{cur} {cl}") <= max_chars:
+                    cur = f"{cur} {cl}"
+                else:
+                    if cur:
+                        chunks.append(cur)
+                    cur = cl
+            continue
+        cand = f"{cur} {sent}".strip()
+        if len(cand) <= max_chars:
+            cur = cand
+        else:
+            if cur:
+                chunks.append(cur)
+            cur = sent
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def _build_tts_chunk_windows(
+    tts_report: dict[str, Any],
+    script_spec: dict[str, Any] | None = None,
+    audio_dur: float | None = None,
+) -> list[dict[str, Any]]:
+    """Build real audio [start_sec, end_sec] windows for each CĐ2 TTS chunk."""
+    raw_chunks = tts_report.get("chunks") or []
+    if not raw_chunks:
+        return []
+    pause_sec = max(0.0, float(tts_report.get("pause_ms", 180)) / 1000.0)
+    lang = str((script_spec or {}).get("language") or tts_report.get("lang") or "vi").lower()
+    is_vi = not lang.startswith("en") and tts_report.get("provider") != "kokoro-onnx"
+    max_chars = int(tts_report.get("max_chars", 350 if is_vi else 400))
+
+    reconstructed: list[str] = []
+    if script_spec and script_spec.get("beats"):
+        parts = [
+            str(b.get("narration_tts") or b.get("narration_display") or b.get("narration") or "").strip()
+            for b in script_spec["beats"]
+        ]
+        cta = str(script_spec.get("cta") or "").strip()
+        if cta and (not parts or cta not in parts[-1]):
+            parts.append(cta)
+        joined = " ".join(p for p in parts if p)
+        norm_joined = normalize_vi_numbers(joined) if is_vi else re.sub(r"\s+", " ", joined.strip())
+        cand_chunks = _chunk_tts_sentences(norm_joined, max_chars=max_chars)
+        if len(cand_chunks) == len(raw_chunks):
+            reconstructed = cand_chunks
+
+    windows: list[dict[str, Any]] = []
+    cursor = 0.0
+    for idx, ch in enumerate(raw_chunks):
+        if idx > 0:
+            cursor += pause_sec
+        dur = max(0.01, float(ch.get("audio_sec", 0.0)))
+        start_s = cursor
+        end_s = cursor + dur
+        cursor = end_s
+        ch_text = str(ch["text"]) if ch.get("text") else (reconstructed[idx] if idx < len(reconstructed) else "")
+        windows.append(
+            {
+                "chunk": int(ch.get("index", idx + 1)),
+                "start_sec": start_s,
+                "end_sec": end_s,
+                "audio_sec": dur,
+                "words": int(ch.get("words") or (len(ch_text.split()) if ch_text else 1)),
+                "text": ch_text,
+            }
+        )
+
+    raw_total = windows[-1]["end_sec"]
+    scale = (audio_dur / raw_total) if (audio_dur and audio_dur > 0 and raw_total > 0) else 1.0
+    for w in windows:
+        w["start_sec"] = round(w["start_sec"] * scale, 3)
+        w["end_sec"] = round(w["end_sec"] * scale, 3)
+    if audio_dur and audio_dur > 0:
+        windows[-1]["end_sec"] = round(float(audio_dur), 3)
+    return windows
+
+
+def _build_display_cues_for_alignment(
+    script_spec: dict[str, Any],
+    max_chars_per_line: int,
+    max_lines: int,
+) -> list[dict[str, Any]]:
+    beats = script_spec["beats"]
+    cues: list[dict[str, Any]] = []
+    for b_idx, b in enumerate(beats):
+        text = str(b.get("narration_display") or b.get("narration") or "").strip()
+        for chunk in _chunk_text_by_clauses(text, max_chars_per_line, max_lines):
+            cues.append({"beat_idx": b_idx, "style": "Default", "text": chunk})
+    cta = str(script_spec.get("cta") or "").strip()
+    if cta and (not cues or cta not in cues[-1]["text"]):
+        for chunk in _chunk_text_by_clauses(cta, max_chars_per_line, max_lines):
+            cues.append({"beat_idx": len(beats), "style": "Default", "text": chunk})
+    return cues
+
+
+def _finalize_aligned_cues(
+    cues: list[dict[str, Any]],
+    tok_to_cue: list[int],
+    tok_times: list[tuple[float, float] | None],
+    num_beats: int,
+    max_end: float,
+) -> tuple[list[dict[str, Any]], list[tuple[float, float]]]:
+    for i, val in enumerate(tok_times):
+        if val is None:
+            prev_e = next((tok_times[p][1] for p in range(i - 1, -1, -1) if tok_times[p]), 0.0)
+            next_s = next((tok_times[p][0] for p in range(i + 1, len(tok_times)) if tok_times[p]), max_end)
+            tok_times[i] = (prev_e, max(prev_e, next_s))
+
+    cue_tok_idxs: list[list[int]] = [[] for _ in range(len(cues))]
+    for tok_i, cue_i in enumerate(tok_to_cue):
+        cue_tok_idxs[cue_i].append(tok_i)
+
+    aligned: list[dict[str, Any]] = []
+    prev_end = 0.0
+    for c_idx, c in enumerate(cues):
+        idxs = cue_tok_idxs[c_idx]
+        if not idxs:
+            continue
+        s0 = max(prev_end, round(tok_times[idxs[0]][0], 2))  # type: ignore[index]
+        s1 = max(round(s0 + 0.2, 2), round(tok_times[idxs[-1]][1], 2))  # type: ignore[index]
+        aligned.append(
+            {
+                "beat_idx": c["beat_idx"],
+                "start_sec": s0,
+                "end_sec": s1,
+                "style": c["style"],
+                "text": c["text"],
+            }
+        )
+        prev_end = s1
+
+    beat_windows: list[tuple[float, float]] = []
+    for b_idx in range(num_beats):
+        b_cues = [c for c in aligned if c["beat_idx"] == b_idx]
+        if b_cues:
+            beat_windows.append((b_cues[0]["start_sec"], b_cues[-1]["end_sec"]))
+        else:
+            prev = beat_windows[-1][1] if beat_windows else 0.0
+            beat_windows.append((prev, prev + 1.0))
+    return aligned, beat_windows
 
 
 def align_captions_with_stt(
@@ -515,39 +702,20 @@ def align_captions_with_stt(
 ) -> tuple[list[dict[str, Any]], list[tuple[float, float]]]:
     """Align script narration_display cues (+ CTA) to real STT word timestamps."""
     beats = script_spec["beats"]
-    cues: list[dict[str, Any]] = []
-    for b_idx, b in enumerate(beats):
-        text = str(b.get("narration_display") or b["narration"]).strip()
-        for chunk in _chunk_text_by_clauses(text, max_chars_per_line, max_lines):
-            cues.append(
-                {
-                    "beat_idx": b_idx,
-                    "style": "Default",
-                    "text": chunk,
-                }
-            )
-    cta = str(script_spec.get("cta") or "").strip()
-    if cta and (not cues or cta not in cues[-1]["text"]):
-        for chunk in _chunk_text_by_clauses(cta, max_chars_per_line, max_lines):
-            cues.append(
-                {
-                    "beat_idx": len(beats),
-                    "style": "Default",
-                    "text": chunk,
-                }
-            )
+    is_vi = not str(script_spec.get("language") or "vi").lower().startswith("en")
+    cues = _build_display_cues_for_alignment(script_spec, max_chars_per_line, max_lines)
 
     ref_toks: list[str] = []
     tok_to_cue: list[int] = []
     for c_idx, c in enumerate(cues):
-        for t in _align_norm_tokens(c["text"]):
+        for t in _align_norm_tokens(c["text"], normalize_vi=is_vi):
             ref_toks.append(t)
             tok_to_cue.append(c_idx)
 
     stt_toks: list[str] = []
     stt_idx_map: list[int] = []
     for s_idx, w in enumerate(stt_words):
-        for t in _align_norm_tokens(str(w.get("word", ""))):
+        for t in _align_norm_tokens(str(w.get("word", "")), normalize_vi=is_vi):
             stt_toks.append(t)
             stt_idx_map.append(s_idx)
 
@@ -571,38 +739,81 @@ def align_captions_with_stt(
                 b = s_start + (s_end - s_start) * ((k + 1) / n)
                 tok_times[i1 + k] = (a, b)
 
-    for i, val in enumerate(tok_times):
-        if val is None:
-            prev_e = next((tok_times[p][1] for p in range(i - 1, -1, -1) if tok_times[p]), 0.0)
-            next_s = next((tok_times[p][0] for p in range(i + 1, len(tok_times)) if tok_times[p]), max_end)
-            tok_times[i] = (prev_e, max(prev_e, next_s))
+    return _finalize_aligned_cues(cues, tok_to_cue, tok_times, len(beats), max_end)
 
-    aligned: list[dict[str, Any]] = []
-    prev_end = 0.0
+
+def align_captions_with_tts_chunks(
+    script_spec: dict[str, Any],
+    tts_report: dict[str, Any],
+    max_chars_per_line: int = 42,
+    max_lines: int = 2,
+    audio_dur: float | None = None,
+) -> tuple[list[dict[str, Any]], list[tuple[float, float]]]:
+    """Anchor narration_display cues to real CĐ2 TTS chunk durations (tts_chunk_anchored)."""
+    beats = script_spec["beats"]
+    is_vi = not str(script_spec.get("language") or "vi").lower().startswith("en") and (
+        tts_report.get("provider") != "kokoro-onnx"
+    )
+    cues = _build_display_cues_for_alignment(script_spec, max_chars_per_line, max_lines)
+    chunk_wins = _build_tts_chunk_windows(tts_report, script_spec=script_spec, audio_dur=audio_dur)
+    if not cues or not chunk_wins:
+        raise ValueError("Cannot anchor empty script cues or TTS chunks")
+
+    ref_toks: list[str] = []
+    tok_to_cue: list[int] = []
     for c_idx, c in enumerate(cues):
-        idxs = [i for i, ci in enumerate(tok_to_cue) if ci == c_idx]
-        s0 = max(prev_end, round(tok_times[idxs[0]][0], 2))  # type: ignore[index]
-        s1 = max(round(s0 + 0.2, 2), round(tok_times[idxs[-1]][1], 2))  # type: ignore[index]
-        aligned.append(
-            {
-                "beat_idx": c["beat_idx"],
-                "start_sec": s0,
-                "end_sec": s1,
-                "style": c["style"],
-                "text": c["text"],
-            }
-        )
-        prev_end = s1
+        for t in _align_norm_tokens(c["text"], normalize_vi=is_vi):
+            ref_toks.append(t)
+            tok_to_cue.append(c_idx)
+    if not ref_toks:
+        raise ValueError("Script cues produced 0 normalized tokens")
 
-    beat_windows: list[tuple[float, float]] = []
-    for b_idx in range(len(beats)):
-        b_cues = [c for c in aligned if c["beat_idx"] == b_idx]
-        if b_cues:
-            beat_windows.append((b_cues[0]["start_sec"], b_cues[-1]["end_sec"]))
-        else:
-            prev = beat_windows[-1][1] if beat_windows else 0.0
-            beat_windows.append((prev, prev + 1.0))
-    return aligned, beat_windows
+    if all(cw.get("text") for cw in chunk_wins):
+        synth_words: list[dict[str, Any]] = []
+        for cw in chunk_wins:
+            c_toks = _align_norm_tokens(str(cw["text"]), normalize_vi=is_vi)
+            if not c_toks:
+                continue
+            weights = [max(1, len(tok)) for tok in c_toks]
+            total_w = sum(weights)
+            span = max(0.01, float(cw["end_sec"]) - float(cw["start_sec"]))
+            cur = float(cw["start_sec"])
+            for idx, (tok, w) in enumerate(zip(c_toks, weights)):
+                nxt = float(cw["end_sec"]) if idx == len(c_toks) - 1 else cur + span * (w / total_w)
+                synth_words.append({"word": tok, "start": cur, "end": nxt})
+                cur = nxt
+        if synth_words:
+            return align_captions_with_stt(
+                script_spec,
+                synth_words,
+                max_chars_per_line=max_chars_per_line,
+                max_lines=max_lines,
+                audio_dur=audio_dur or chunk_wins[-1]["end_sec"],
+            )
+
+    # Fallback when tts_report has only word counts (no matching chunk texts)
+    total_rep_words = max(1, sum(max(1, int(cw["words"])) for cw in chunk_wins))
+    tok_times: list[tuple[float, float] | None] = [None] * len(ref_toks)
+    cum_w = 0
+    start_tok = 0
+    for idx, cw in enumerate(chunk_wins):
+        cum_w += max(1, int(cw["words"]))
+        end_tok = len(ref_toks) if idx == len(chunk_wins) - 1 else round(len(ref_toks) * cum_w / total_rep_words)
+        end_tok = max(start_tok, min(len(ref_toks), end_tok))
+        count = end_tok - start_tok
+        if count > 0:
+            c_start = float(cw["start_sec"])
+            c_span = max(0.01, float(cw["end_sec"]) - c_start)
+            weights = [max(1, len(ref_toks[k])) for k in range(start_tok, end_tok)]
+            tw = sum(weights)
+            cur = c_start
+            for off, w in enumerate(weights):
+                nxt = float(cw["end_sec"]) if off == count - 1 else cur + c_span * (w / tw)
+                tok_times[start_tok + off] = (cur, nxt)
+                cur = nxt
+        start_tok = end_tok
+
+    return _finalize_aligned_cues(cues, tok_to_cue, tok_times, len(beats), audio_dur or chunk_wins[-1]["end_sec"])
 
 
 def probe_media_duration(path: Path) -> float | None:
@@ -1052,6 +1263,208 @@ def validate_ass_layout(
     return violations
 
 
+def validate_ass_audio_sync(
+    ass_path: Path,
+    tts_report: dict[str, Any] | Path | None = None,
+    stt_words: list[dict[str, Any]] | Path | None = None,
+    script_spec: dict[str, Any] | Path | None = None,
+    intro_offset_sec: float = 0.0,
+    max_drift_sec: float = 1.0,
+    audio_dur: float | None = None,
+) -> dict[str, Any]:
+    """Compare ASS Default cue timestamps against real TTS chunk ends or STT word anchors.
+
+    Returns a structured dict; ``status == "fail"`` if any chunk drifts by ``|Δ| > max_drift_sec``.
+    """
+    if isinstance(tts_report, Path):
+        tts_report = json.loads(tts_report.read_text(encoding="utf-8"))
+    if isinstance(script_spec, Path):
+        script_spec = json.loads(script_spec.read_text(encoding="utf-8"))
+    if isinstance(stt_words, Path):
+        raw_stt = json.loads(stt_words.read_text(encoding="utf-8"))
+        stt_words = raw_stt.get("words") if isinstance(raw_stt, dict) else raw_stt
+
+    has_tts_chunks = bool(isinstance(tts_report, dict) and tts_report.get("chunks"))
+    has_stt_words = bool(isinstance(stt_words, list) and stt_words)
+    if not has_tts_chunks and not has_stt_words:
+        return {"checked": False, "status": "skipped", "reason": "no_sync_anchors"}
+
+    _ws, dialogues, _pr = _parse_ass_dialogues(ass_path)
+    is_vi = not str((script_spec or {}).get("language") or (tts_report or {}).get("lang") or "vi").lower().startswith("en")
+    if isinstance(tts_report, dict) and tts_report.get("provider") == "kokoro-onnx":
+        is_vi = False
+
+    cues: list[dict[str, Any]] = []
+    cue_toks: list[str] = []
+    tok_to_cue_pos: list[tuple[int, int, int]] = []  # (cue_list_idx, pos_in_cue, cue_tok_len)
+    for idx, d in enumerate(dialogues, start=1):
+        if d["style"] != "Default":
+            continue
+        plain = " ".join(ln.strip() for ln in d["text"].split(r"\N") if ln.strip()).strip()
+        if not plain:
+            continue
+        toks = _align_norm_tokens(plain, normalize_vi=is_vi)
+        if not toks:
+            continue
+        c_pos = len(cues)
+        cues.append(
+            {
+                "cue": idx,
+                "start_sec": round(float(d["start_sec"]) - intro_offset_sec, 3),
+                "end_sec": round(float(d["end_sec"]) - intro_offset_sec, 3),
+                "text": plain,
+            }
+        )
+        for p_i, tok in enumerate(toks):
+            cue_toks.append(tok)
+            tok_to_cue_pos.append((c_pos, p_i, len(toks)))
+
+    if not cues or not cue_toks:
+        return {
+            "checked": True,
+            "status": "fail",
+            "anchor_source": "tts_report_chunks" if has_tts_chunks else "stt_word_anchors",
+            "max_drift_limit_sec": max_drift_sec,
+            "chunks_checked": 0,
+            "max_abs_delta_sec": None,
+            "chunks": [],
+            "violations": [{"reason": "0 Default cues in ASS"}],
+        }
+
+    def _sub_time_at_token(tok_idx: int) -> tuple[float, int]:
+        clamped = max(0, min(len(tok_to_cue_pos) - 1, tok_idx))
+        c_pos, p_i, c_len = tok_to_cue_pos[clamped]
+        cue = cues[c_pos]
+        frac = (p_i + 1) / float(max(1, c_len))
+        t_sub = cue["start_sec"] + (cue["end_sec"] - cue["start_sec"]) * frac
+        return round(t_sub, 3), int(cue["cue"])
+
+    anchors: list[dict[str, Any]] = []
+    if has_tts_chunks and isinstance(tts_report, dict):
+        anchor_source = "tts_report_chunks"
+        chunk_wins = _build_tts_chunk_windows(tts_report, script_spec=script_spec, audio_dur=audio_dur)
+        if all(cw.get("text") for cw in chunk_wins):
+            ch_toks: list[str] = []
+            ch_end_tok_idx: list[int] = []
+            for cw in chunk_wins:
+                toks = _align_norm_tokens(str(cw["text"]), normalize_vi=is_vi)
+                ch_toks.extend(toks)
+                ch_end_tok_idx.append(max(0, len(ch_toks) - 1))
+            sm = difflib.SequenceMatcher(None, ch_toks, cue_toks, autojunk=False)
+            ch_to_cue_tok: list[int | None] = [None] * len(ch_toks)
+            for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                if tag == "equal":
+                    for k in range(i2 - i1):
+                        ch_to_cue_tok[i1 + k] = j1 + k
+                elif tag == "replace" and (j2 - j1) > 0:
+                    n = i2 - i1
+                    m = j2 - j1
+                    for k in range(n):
+                        ch_to_cue_tok[i1 + k] = j1 + min(m - 1, int((k + 1) * m / n) - 1 if (k + 1) * m >= n else 0)
+            last_mapped = 0
+            for idx_t, val in enumerate(ch_to_cue_tok):
+                if val is None:
+                    ch_to_cue_tok[idx_t] = last_mapped
+                else:
+                    last_mapped = val
+            for cw, end_ti in zip(chunk_wins, ch_end_tok_idx):
+                mapped_ti = ch_to_cue_tok[end_ti] if ch_to_cue_tok else 0
+                t_sub, cue_num = _sub_time_at_token(int(mapped_ti or 0))
+                t_voice = float(cw["end_sec"])
+                delta = round(t_sub - t_voice, 3)
+                anchors.append(
+                    {
+                        "chunk": cw["chunk"],
+                        "cue": cue_num,
+                        "sub_end_sec": t_sub,
+                        "voice_end_sec": round(t_voice, 3),
+                        "delta_sec": delta,
+                    }
+                )
+        else:
+            total_w = max(1, sum(max(1, int(cw["words"])) for cw in chunk_wins))
+            cum_w = 0
+            for idx_c, cw in enumerate(chunk_wins):
+                cum_w += max(1, int(cw["words"]))
+                target_ti = (
+                    len(cue_toks) - 1
+                    if idx_c == len(chunk_wins) - 1
+                    else max(0, round(len(cue_toks) * cum_w / total_w) - 1)
+                )
+                t_sub, cue_num = _sub_time_at_token(target_ti)
+                t_voice = float(cw["end_sec"])
+                delta = round(t_sub - t_voice, 3)
+                anchors.append(
+                    {
+                        "chunk": cw["chunk"],
+                        "cue": cue_num,
+                        "sub_end_sec": t_sub,
+                        "voice_end_sec": round(t_voice, 3),
+                        "delta_sec": delta,
+                    }
+                )
+    else:
+        anchor_source = "stt_word_anchors"
+        assert isinstance(stt_words, list)
+        stt_toks: list[str] = []
+        stt_ends: list[float] = []
+        for w in stt_words:
+            w_end = w.get("end", w.get("end_sec"))
+            if w_end is None:
+                continue
+            for t in _align_norm_tokens(str(w.get("word") or w.get("text") or ""), normalize_vi=is_vi):
+                stt_toks.append(t)
+                stt_ends.append(float(w_end))
+        sm = difflib.SequenceMatcher(None, cue_toks, stt_toks, autojunk=False)
+        pairs: list[tuple[int, float]] = []
+        for tag, i1, i2, j1, _j2 in sm.get_opcodes():
+            if tag == "equal":
+                for k in range(i2 - i1):
+                    pairs.append((i1 + k, stt_ends[j1 + k]))
+        if not pairs:
+            return {
+                "checked": True,
+                "status": "fail",
+                "anchor_source": anchor_source,
+                "max_drift_limit_sec": max_drift_sec,
+                "chunks_checked": 0,
+                "max_abs_delta_sec": None,
+                "chunks": [],
+                "violations": [{"reason": "0 lexical matches between ASS cues and STT words"}],
+            }
+        last_bucket_t = -999.0
+        chunk_no = 0
+        for p_idx, (cue_ti, v_end) in enumerate(pairs):
+            if v_end - last_bucket_t >= 15.0 or p_idx == len(pairs) - 1:
+                chunk_no += 1
+                t_sub, cue_num = _sub_time_at_token(cue_ti)
+                delta = round(t_sub - v_end, 3)
+                anchors.append(
+                    {
+                        "chunk": chunk_no,
+                        "cue": cue_num,
+                        "sub_end_sec": t_sub,
+                        "voice_end_sec": round(v_end, 3),
+                        "delta_sec": delta,
+                    }
+                )
+                last_bucket_t = v_end
+
+    violations = [a for a in anchors if abs(float(a["delta_sec"])) > max_drift_sec]
+    max_abs = round(max((abs(float(a["delta_sec"])) for a in anchors), default=0.0), 3)
+    return {
+        "checked": True,
+        "status": "fail" if violations else "pass",
+        "anchor_source": anchor_source,
+        "intro_offset_sec": round(intro_offset_sec, 3),
+        "max_drift_limit_sec": max_drift_sec,
+        "chunks_checked": len(anchors),
+        "max_abs_delta_sec": max_abs,
+        "chunks": anchors,
+        "violations": violations,
+    }
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -1063,8 +1476,14 @@ def self_review_render(
     check_audio_non_silent: bool = True,
     check_motion: bool = True,
     fail_on_error: bool = True,
+    tts_report: dict[str, Any] | Path | None = None,
+    stt_words: list[dict[str, Any]] | Path | None = None,
+    script_spec: dict[str, Any] | Path | None = None,
+    intro_offset_sec: float = 0.0,
+    max_sync_drift_sec: float = 1.0,
+    narration_duration_sec: float | None = None,
 ) -> dict[str, Any]:
-    """Post-render self-review gate: ffprobe + audio volume + ASS checks + mid-cue review-frame extraction."""
+    """Post-render self-review gate: ffprobe + audio volume + ASS layout/sync checks + review frames."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -1185,6 +1604,22 @@ def self_review_render(
                     prev_default_plain = plain
             if bad_lines:
                 errors.append(f"ASS cues failed quality/layout checks: {bad_lines[:5]}")
+            sync_check = validate_ass_audio_sync(
+                ass_path,
+                tts_report=tts_report,
+                stt_words=stt_words,
+                script_spec=script_spec,
+                intro_offset_sec=intro_offset_sec,
+                max_drift_sec=max_sync_drift_sec,
+                audio_dur=narration_duration_sec,
+            )
+            if sync_check.get("status") == "fail":
+                bad_sync = sync_check.get("violations") or []
+                errors.append(
+                    f"ASS audio sync check FAILED (|Δ| > {max_sync_drift_sec}s in "
+                    f"{len(bad_sync)}/{sync_check.get('chunks_checked', 0)} chunks, "
+                    f"max |Δ|={sync_check.get('max_abs_delta_sec')}s): {bad_sync[:5]}"
+                )
             sub_check = {
                 "checked": True,
                 "wrap_style": wrap_style,
@@ -1193,6 +1628,7 @@ def self_review_render(
                 "char_limit": char_limit,
                 "sub_max_chars": max_line_chars,
                 "violations": bad_lines,
+                "sync_check": sync_check,
             }
             # Pick midpoints of the top-5 longest cues (sorted chronologically) for visual review-frame inspection
             ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]
@@ -1258,6 +1694,7 @@ def self_review_render(
         "probe": probe,
         "audio_volume": audio_vol,
         "subtitle_check": sub_check,
+        "sync_check": sub_check.get("sync_check", {"checked": False}),
         "motion_check": motion_check,
         "review_frames": review_frames,
         "review_frames_source": review_frames_source,
@@ -1905,6 +2342,11 @@ def main() -> None:
     p_rev.add_argument("--resolution", default="1920x1080")
     p_rev.add_argument("--ass", type=Path, default=None)
     p_rev.add_argument("--frames-dir", type=Path, default=None)
+    p_rev.add_argument("--tts-report", type=Path, default=None)
+    p_rev.add_argument("--stt-report", type=Path, default=None)
+    p_rev.add_argument("--script-json", type=Path, default=None)
+    p_rev.add_argument("--intro-offset-sec", type=float, default=0.0)
+    p_rev.add_argument("--max-sync-drift-sec", type=float, default=1.0)
 
     args = parser.parse_args()
     if args.cmd == "b2":
@@ -1937,6 +2379,11 @@ def main() -> None:
             ass_path=args.ass,
             review_frames_dir=args.frames_dir,
             fail_on_error=False,
+            tts_report=args.tts_report,
+            stt_words=args.stt_report,
+            script_spec=args.script_json,
+            intro_offset_sec=args.intro_offset_sec,
+            max_sync_drift_sec=args.max_sync_drift_sec,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         if res["status"] != "pass":

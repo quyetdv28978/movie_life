@@ -69,7 +69,10 @@ def test_detect_channel_auto_and_explicit():
     assert detect_channel({"language": "en", "series": "the_origin_plate"}) == "the_origin_plate"
     assert detect_channel({"language": "en-US", "ep_id": "origin_plate_pilot1_hot_dog"}) == "the_origin_plate"
     assert detect_channel({"channel": "The Origin Plate"}) == "the_origin_plate"
+    assert detect_channel({"channel": "@originplate"}) == "the_origin_plate"
+    assert detect_channel({"series": "Food History", "ep_id": "food_en_pilot1_hot_dog"}) == "the_origin_plate"
     assert detect_channel({}, explicit_channel="top") == "the_origin_plate"
+    assert detect_channel({}, explicit_channel="@originplate") == "the_origin_plate"
 
 
 def test_build_intro_and_outro_cards_both_channels(tmp_path: Path):
@@ -280,10 +283,13 @@ def test_origin_plate_multiplatform_shorts_safe_zone_and_post_pack(tmp_path: Pat
     )
     pack_txt = post_pack.read_text(encoding="utf-8")
     assert "TikTok Web Studio" in pack_txt
+    assert "@originplate" in pack_txt
+    assert "https://www.tiktok.com/@originplate" in pack_txt
     assert "Meta Business Suite" in pack_txt
     assert "11:00-13:00 EST" in pack_txt
     tt_section = pack_txt.split("[TikTok / Facebook Reels]")[1].split("[YouTube Shorts]")[0]
     yt_section = pack_txt.split("[YouTube Shorts]")[1]
     assert "#Shorts" not in tt_section
+    assert "#OriginPlate" in tt_section
     assert "#TheOriginPlate" in tt_section
     assert "#Shorts" in yt_section

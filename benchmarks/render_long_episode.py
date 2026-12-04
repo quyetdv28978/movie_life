@@ -249,8 +249,8 @@ def resolve_shorts_highlights(
 
 _POST_PACK_HASHTAGS: dict[str, tuple[str, str]] = {
     "the_origin_plate": (
-        "#TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory #HistoryFacts",
-        "#Shorts #TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory",
+        "#OriginPlate #TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory #HistoryFacts",
+        "#Shorts #OriginPlate #TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory",
     ),
     "the_nameless_dead": (
         "#TheNamelessDead #TrueHistory #UnsolvedHistory #ColdCase #HistoricalMystery",
@@ -260,6 +260,10 @@ _POST_PACK_HASHTAGS: dict[str, tuple[str, str]] = {
         "#DauVetXua #AnXua #LichSuVietNam #HoSoLanh #LichSu",
         "#Shorts #DauVetXua #AnXua #LichSuVietNam #HoSoLanh",
     ),
+}
+
+_POST_PACK_HANDLES: dict[str, str] = {
+    "the_origin_plate": "TikTok: @originplate (https://www.tiktok.com/@originplate — do NOT use @theoriginplate) | FB Page: The Origin Plate",
 }
 
 
@@ -282,14 +286,21 @@ def write_shorts_post_pack(
     lines = [
         f"POST PACK — {ep_title}",
         f"Channel: {channel_key} | Total Shorts: {len(shorts_report)}",
-        "",
-        "=== SEMI-AUTO SCHEDULING (TikTok / FB Reels FIRST) ===",
-        "- TikTok Web Studio: https://www.tiktok.com/tiktokstudio/upload (Schedule up to 10 days ahead)",
-        "- Meta Business Suite: https://business.facebook.com/ (Create Reel -> Schedule up to 29 days ahead)",
-        "- Cadence: 1 Short/day in US prime-time (11:00-13:00 EST or 17:00-19:00 EST).",
-        "- IMPORTANT: Use the [TikTok / FB Reels] block WITHOUT #Shorts so algorithms do not suppress reach.",
-        "",
     ]
+    handle_note = _POST_PACK_HANDLES.get(channel_key)
+    if handle_note:
+        lines.append(f"Official Handles: {handle_note}")
+    lines.extend(
+        [
+            "",
+            "=== SEMI-AUTO SCHEDULING (TikTok / FB Reels FIRST) ===",
+            "- TikTok Web Studio: https://www.tiktok.com/tiktokstudio/upload (Schedule up to 10 days ahead)",
+            "- Meta Business Suite: https://business.facebook.com/ (Create Reel -> Schedule up to 29 days ahead)",
+            "- Cadence: 1 Short/day in US prime-time (11:00-13:00 EST or 17:00-19:00 EST).",
+            "- IMPORTANT: Use the [TikTok / FB Reels] block WITHOUT #Shorts so algorithms do not suppress reach.",
+            "",
+        ]
+    )
     for item in shorts_report:
         idx = int(item.get("index", 0))
         fname = Path(str(item.get("out_mp4", f"short_{idx:02d}.mp4"))).name

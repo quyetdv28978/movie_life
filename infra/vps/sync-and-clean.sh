@@ -119,6 +119,8 @@ if [[ -z "$PROJECT_NAME" ]]; then
   case "$EPISODE_ID" in
     an_xua_*) PROJECT_NAME="Án xưa Việt Nam" ;;
     le_chi_vien*) PROJECT_NAME="Lệ Chi Viên" ;;
+    food_en_*|origin_plate_*) PROJECT_NAME="The Origin Plate" ;;
+    ky_an_chau_a_*) PROJECT_NAME="Ky_An_Chau_A" ;;
     *)
       echo "WARN: --project not specified and could not be inferred; using 'Khác'." >&2
       PROJECT_NAME="Khác"

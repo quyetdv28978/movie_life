@@ -151,6 +151,8 @@ _CHANNEL_ALIASES: dict[str, str] = {
     "the nameless dead": "the_nameless_dead",
     "the_origin_plate": "the_origin_plate",
     "origin_plate": "the_origin_plate",
+    "originplate": "the_origin_plate",
+    "@originplate": "the_origin_plate",
     "the origin plate": "the_origin_plate",
     "origin plate": "the_origin_plate",
     "top": "the_origin_plate",
@@ -223,7 +225,13 @@ def detect_channel(script: dict[str, Any] | None = None, explicit_channel: str |
     # like the_origin_plate do not collapse into the_nameless_dead.
     for field in ("series", "ep_id", "episode_id"):
         val = str(script.get(field) or "").strip().lower()
-        if "origin_plate" in val or "origin plate" in val:
+        if (
+            "origin_plate" in val
+            or "origin plate" in val
+            or "originplate" in val
+            or val.startswith("food_en")
+            or "food history" in val
+        ):
             return "the_origin_plate"
 
     lang = str(script.get("language") or "").strip().lower()

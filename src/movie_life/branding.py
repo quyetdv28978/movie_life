@@ -1,12 +1,14 @@
 """Standardized channel branding (Intro / Outro cards + timing helpers) for movie_life.
 
-Supports both active YouTube channels:
+Supports active channels:
 - ``dau_vet_xua`` (Dấu Vết Xưa — Vietnamese)
 - ``the_nameless_dead`` (The Nameless Dead — English)
+- ``the_origin_plate`` (The Origin Plate — English food history, multi-platform)
 
 Drop official channel logo PNGs into:
 - ``assets/branding/dau_vet_xua/dau_vet_xua_logo_1000x1000.png`` (or ``logo.png``)
 - ``assets/branding/the_nameless_dead/logo.png`` (or any PNG/JPG/WEBP in that folder)
+- ``assets/branding/the_origin_plate/logo.png`` (or any PNG/JPG/WEBP in that folder)
 """
 
 from __future__ import annotations
@@ -101,6 +103,31 @@ CHANNEL_PROFILES: dict[str, ChannelProfile] = {
         next_placeholder="Watch the next case file here",
         end_thanks="Thank you for watching The Nameless Dead",
     ),
+    "the_origin_plate": ChannelProfile(
+        key="the_origin_plate",
+        display_name="THE ORIGIN PLATE",
+        tagline="FOOD HISTORY · ORIGIN STORIES",
+        language="en",
+        logo_dir="the_origin_plate",
+        preferred_logos=(
+            "logo.png",
+            "avatar.png",
+            "the_origin_plate_logo.png",
+            "origin_plate_logo.png",
+        ),
+        bg_color=(18, 13, 10),
+        card_color=(30, 22, 17),
+        accent_color=(224, 165, 76),
+        secondary_accent=(166, 62, 38),
+        text_color=(248, 242, 232),
+        muted_color=(190, 176, 158),
+        subscribe_heading="FOLLOW",
+        subscribe_button="SUBSCRIBE",
+        subscribe_note="Follow The Origin Plate for weekly food origin stories",
+        next_label="UP NEXT",
+        next_placeholder="Watch the next origin story here",
+        end_thanks="Thank you for watching The Origin Plate",
+    ),
 }
 
 _CHANNEL_ALIASES: dict[str, str] = {
@@ -117,6 +144,11 @@ _CHANNEL_ALIASES: dict[str, str] = {
     "en": "the_nameless_dead",
     "english": "the_nameless_dead",
     "the nameless dead": "the_nameless_dead",
+    "the_origin_plate": "the_origin_plate",
+    "origin_plate": "the_origin_plate",
+    "the origin plate": "the_origin_plate",
+    "origin plate": "the_origin_plate",
+    "top": "the_origin_plate",
 }
 
 _FONT_BOLD_CANDIDATES = (
@@ -174,10 +206,20 @@ def detect_channel(script: dict[str, Any] | None = None, explicit_channel: str |
         try:
             return normalize_channel_key(raw_ch)
         except ValueError:
-            if "nameless" in raw_ch.lower():
+            raw_low = raw_ch.lower()
+            if "origin" in raw_low and "plate" in raw_low:
+                return "the_origin_plate"
+            if "nameless" in raw_low:
                 return "the_nameless_dead"
-            if "dau" in raw_ch.lower() or "dấu" in raw_ch.lower():
+            if "dau" in raw_low or "dấu" in raw_low:
                 return "dau_vet_xua"
+
+    # Check series/episode markers before language fallback so English sub-brands
+    # like the_origin_plate do not collapse into the_nameless_dead.
+    for field in ("series", "ep_id", "episode_id"):
+        val = str(script.get(field) or "").strip().lower()
+        if "origin_plate" in val or "origin plate" in val:
+            return "the_origin_plate"
 
     lang = str(script.get("language") or "").strip().lower()
     if lang.startswith("en") or "english" in lang:

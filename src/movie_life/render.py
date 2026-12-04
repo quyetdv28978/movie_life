@@ -33,6 +33,12 @@ MAX_TP_ROUNDS = 3
 # B3 Shorts upgrades (#2456): word-by-word karaoke, 6s end CTA, TP limiter, framed layout.
 CTA_SECONDS = 6.0
 CTA_MARGIN_V_VERTICAL = 220
+# Multi-platform 9:16 safe-zone (#2792/#2797): clears TikTok & FB Reels bottom UI (320-420px)
+# and right-side action buttons while keeping Default captions cleanly above CTA and below 16:9 frame.
+CTA_MARGIN_V_MULTIPLATFORM = 420
+SUB_MARGIN_V_MULTIPLATFORM = 520
+MARGIN_LR_MULTIPLATFORM = 120
+B3_SAFE_ZONES = ("standard", "multiplatform")
 DEFAULT_CTA_TEXT = "Xem tập đầy đủ trên kênh Dấu Vết Xưa"
 TP_LIMITER_LIMIT = 0.891  # -1.0 dBTP as linear amplitude: 10 ** (-1 / 20)
 TP_LIMITER_FILTER = f"alimiter=limit={TP_LIMITER_LIMIT}:attack=5:release=50:level=false"
@@ -416,6 +422,7 @@ def write_ass_subtitles(
     max_chars_per_line: int | None = None,
     max_lines: int = 2,
     karaoke: bool = False,
+    safe_zone: str = "standard",
 ) -> Path:
     """Write a clean V4+ ASS subtitle file (WrapStyle 0) from [{start_sec, end_sec, text, style?}] segments.
 
@@ -424,21 +431,29 @@ def write_ass_subtitles(
     segment may carry STT word timings in ``words`` (else the cue window is
     split evenly by word length). Hook/CTA cues stay plain. The header always
     declares the ``CTA`` style (opaque box, bottom-centre) used by B3 end cards.
+    Use ``safe_zone="multiplatform"`` for TikTok / FB Reels / YT Shorts safe margins.
     """
+    if safe_zone not in B3_SAFE_ZONES:
+        raise ValueError(f"Unknown safe_zone {safe_zone!r}; expected one of {B3_SAFE_ZONES}")
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     w, h = play_res
     is_vertical = w < h
     # Agreed specs (#470/#473): 16:9 Fontsize 48, MarginL/R 120, MarginV 70; 9:16 Fontsize 54, MarginL/R 80, MarginV 340
     base_size = 54 if is_vertical else 48
     hook_size = 64 if is_vertical else 56
-    margin_lr = 80 if is_vertical else 120
-    margin_v = 340 if is_vertical else 70
+    if is_vertical and safe_zone == "multiplatform":
+        margin_lr = MARGIN_LR_MULTIPLATFORM
+        margin_v = SUB_MARGIN_V_MULTIPLATFORM
+        cta_margin_v = CTA_MARGIN_V_MULTIPLATFORM
+    else:
+        margin_lr = 80 if is_vertical else 120
+        margin_v = 340 if is_vertical else 70
+        cta_margin_v = CTA_MARGIN_V_VERTICAL if is_vertical else 60
     hook_margin_v = 400 if is_vertical else 110
     chars_limit = max_chars_per_line if max_chars_per_line is not None else (26 if is_vertical else 42)
     # CTA end card (#2456): slightly larger, opaque box (BorderStyle 3), lower
-    # than the captions so it never covers them (MarginV 220 vertical / 60 landscape).
+    # than the captions so it never covers them (MarginV 220/420 vertical / 60 landscape).
     cta_size = 58 if is_vertical else 52
-    cta_margin_v = CTA_MARGIN_V_VERTICAL if is_vertical else 60
 
     final_segs = (
         split_captions(segments, max_chars_per_line=chars_limit, max_lines=max_lines)
@@ -1624,6 +1639,7 @@ def render_b3_shorts(
     out_dir: Path,
     caption_segments: list[dict[str, Any]] | None = None,
     layout: str = "framed",
+    safe_zone: str = "standard",
 ) -> list[dict[str, Any]]:
     """B3 thin-layer render: cut vertical 9:16 Shorts from a clean master MP4 + burn 9:16 ASS.
 
@@ -1636,6 +1652,8 @@ def render_b3_shorts(
     ``short_XX.ass`` to .srt afterwards; the karaoke tags strip cleanly there.
     """
     _b3_video_filters(layout)  # Fail fast on an unknown layout before rendering.
+    if safe_zone not in B3_SAFE_ZONES:
+        raise ValueError(f"Unknown safe_zone {safe_zone!r}; expected one of {B3_SAFE_ZONES}")
     out_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     for idx, item in enumerate(highlights, start=1):
@@ -1698,7 +1716,13 @@ def render_b3_shorts(
         ass_file = out_dir / f"short_{idx:02d}.ass"
         vf_parts = _b3_video_filters(layout)
         if short_segs:
-            write_ass_subtitles(short_segs, ass_file, play_res=(1080, 1920), karaoke=True)
+            write_ass_subtitles(
+                short_segs,
+                ass_file,
+                play_res=(1080, 1920),
+                karaoke=True,
+                safe_zone=safe_zone,
+            )
             if r"\\N" in ass_file.read_text(encoding="utf-8"):
                 raise ValueError(f"Escaped double-backslash \\\\N detected in {ass_file}")
             vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_file)}'")
@@ -1839,6 +1863,7 @@ def render_b3_shorts(
                 "hook_title": hook_title,
                 "cta_text": cta_text,
                 "layout": layout,
+                "safe_zone": safe_zone,
                 "reason": item.get("reason", ""),
                 "out_mp4": str(out_mp4),
                 "ass_file": str(ass_file) if short_segs else None,
@@ -1872,6 +1897,8 @@ def main() -> None:
     p_b3.add_argument("--captions", type=Path, default=None)
     p_b3.add_argument("--layout", choices=list(B3_LAYOUTS), default="framed",
                       help="Shorts frame layout: framed (default) or full_bleed")
+    p_b3.add_argument("--safe-zone", choices=list(B3_SAFE_ZONES), default="standard",
+                      help="9:16 subtitle/CTA safe-zone: standard or multiplatform (TikTok/FB Reels)")
 
     p_rev = sub.add_parser("review", help="Run post-render self-review on an MP4")
     p_rev.add_argument("--mp4", type=Path, required=True)
@@ -1894,7 +1921,14 @@ def main() -> None:
     elif args.cmd == "b3":
         highlights = json.loads(args.highlights.read_text(encoding="utf-8"))
         captions = json.loads(args.captions.read_text(encoding="utf-8")) if args.captions else None
-        res = render_b3_shorts(args.source, highlights, args.out_dir, captions, layout=args.layout)
+        res = render_b3_shorts(
+            args.source,
+            highlights,
+            args.out_dir,
+            captions,
+            layout=args.layout,
+            safe_zone=args.safe_zone,
+        )
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         res = self_review_render(

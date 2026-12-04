@@ -148,17 +148,21 @@ def resolve_shorts_highlights(
     script: dict[str, Any],
     timings: list[dict[str, Any]],
     max_shorts: int = 6,
+    channel_key: str | None = None,
 ) -> list[dict[str, Any]]:
     """Map script.json `shorts_candidates` (or fallback windows) to highlight dicts."""
     if not timings or max_shorts <= 0:
         return []
 
+    ch = channel_key or detect_channel(script)
     lang = str(script.get("language") or "vi").lower()
-    default_cta = (
-        "Watch the full episode — link in pinned comment"
-        if lang.startswith("en")
-        else "Xem trọn tập dài tại link ghim dưới bình luận"
-    )
+    if ch == "the_origin_plate":
+        # Platform-neutral English CTA (#2792/#2797): avoids YouTube-only wording on TikTok/FB Reels.
+        default_cta = "Full story on The Origin Plate"
+    elif lang.startswith("en"):
+        default_cta = "Watch the full episode — link in pinned comment"
+    else:
+        default_cta = "Xem trọn tập dài tại link ghim dưới bình luận"
     default_hook = str(script.get("title") or "").strip()[:60]
 
     candidates = script.get("shorts_candidates")
@@ -232,6 +236,79 @@ def resolve_shorts_highlights(
             }
         )
     return fallback
+
+
+_POST_PACK_HASHTAGS: dict[str, tuple[str, str]] = {
+    "the_origin_plate": (
+        "#TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory #HistoryFacts",
+        "#Shorts #TheOriginPlate #FoodHistory #OriginStory #CulinaryHistory",
+    ),
+    "the_nameless_dead": (
+        "#TheNamelessDead #TrueHistory #UnsolvedHistory #ColdCase #HistoricalMystery",
+        "#Shorts #TheNamelessDead #TrueHistory #UnsolvedHistory #ColdCase",
+    ),
+    "dau_vet_xua": (
+        "#DauVetXua #AnXua #LichSuVietNam #HoSoLanh #LichSu",
+        "#Shorts #DauVetXua #AnXua #LichSuVietNam #HoSoLanh",
+    ),
+}
+
+
+def write_shorts_post_pack(
+    shorts_report: list[dict[str, Any]],
+    script: dict[str, Any],
+    out_path: Path,
+    channel_key: str,
+) -> Path:
+    """Write a copy-paste post_pack.txt alongside rendered Shorts for TikTok, FB Reels & YT Shorts."""
+    ep_title = str(script.get("title") or script.get("episode") or out_path.parent.parent.name).strip()
+    tt_tags, yt_tags = _POST_PACK_HASHTAGS.get(
+        channel_key,
+        ("#History #Storytelling", "#Shorts #History #Storytelling"),
+    )
+    us_slots = (
+        "11:00-13:00 EST (23:00-01:00 gio VN)",
+        "17:00-19:00 EST (05:00-07:00 gio VN hom sau)",
+    )
+    lines = [
+        f"POST PACK — {ep_title}",
+        f"Channel: {channel_key} | Total Shorts: {len(shorts_report)}",
+        "",
+        "=== SEMI-AUTO SCHEDULING (TikTok / FB Reels FIRST) ===",
+        "- TikTok Web Studio: https://www.tiktok.com/tiktokstudio/upload (Schedule up to 10 days ahead)",
+        "- Meta Business Suite: https://business.facebook.com/ (Create Reel -> Schedule up to 29 days ahead)",
+        "- Cadence: 1 Short/day in US prime-time (11:00-13:00 EST or 17:00-19:00 EST).",
+        "- IMPORTANT: Use the [TikTok / FB Reels] block WITHOUT #Shorts so algorithms do not suppress reach.",
+        "",
+    ]
+    for item in shorts_report:
+        idx = int(item.get("index", 0))
+        fname = Path(str(item.get("out_mp4", f"short_{idx:02d}.mp4"))).name
+        dur = item.get("duration_sec")
+        dur_str = f"{float(dur):.1f}s" if isinstance(dur, (int, float)) else "n/a"
+        hook = str(item.get("hook_title") or ep_title).replace("\n", " ").strip()
+        cta = str(item.get("cta_text") or "").replace("\n", " ").strip()
+        day_offset = max(0, idx - 1)
+        slot = us_slots[day_offset % len(us_slots)]
+
+        lines.extend(
+            [
+                f"------------------------------------------------------------",
+                f"SHORT #{idx:02d}: {fname} ({dur_str}) | Suggested Schedule: Day T+{day_offset} — {slot}",
+                "",
+                "[TikTok / Facebook Reels]",
+                f"Caption: {hook} — {cta}" if cta else f"Caption: {hook}",
+                f"Hashtags: {tt_tags}",
+                "",
+                "[YouTube Shorts]",
+                f"Title: {hook[:90]} #Shorts",
+                f"Description: {hook} ({ep_title}). {cta} {yt_tags}".strip(),
+                "",
+            ]
+        )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    return out_path
 
 
 def mux_clean_master(bed_mp4: Path, audio_m4a: Path, out_mp4: Path) -> Path:
@@ -590,6 +667,7 @@ def run_long_episode_render(
     render_shorts: bool | None = None,
     shorts_out_dir: Path | None = None,
     max_shorts: int = 6,
+    shorts_safe_zone: str = "auto",
     channel: str = "auto",
     enable_intro_outro: bool = True,
     intro_sec: float = DEFAULT_INTRO_SEC,
@@ -770,8 +848,19 @@ def run_long_episode_render(
         else bool(render_shorts)
     )
     shorts_report: list[dict[str, Any]] = []
+    shorts_post_pack: Path | None = None
+    effective_shorts_safe_zone = (
+        "multiplatform"
+        if shorts_safe_zone == "auto" and channel_key == "the_origin_plate"
+        else ("standard" if shorts_safe_zone == "auto" else shorts_safe_zone)
+    )
     if should_render_shorts:
-        highlights = resolve_shorts_highlights(script, timings, max_shorts=max_shorts)
+        highlights = resolve_shorts_highlights(
+            script,
+            timings,
+            max_shorts=max_shorts,
+            channel_key=channel_key,
+        )
         if effective_intro > 0:
             highlights = [
                 {
@@ -792,6 +881,7 @@ def run_long_episode_render(
                     highlights,
                     s_dir,
                     caption_segments=caption_segs,
+                    safe_zone=effective_shorts_safe_zone,
                 )
                 if export_srt:
                     for item in shorts_report:
@@ -799,7 +889,16 @@ def run_long_episode_render(
                         if s_ass and Path(s_ass).is_file():
                             s_srt = convert_ass_to_srt(Path(s_ass), Path(s_ass).with_suffix(".srt"))
                             item["srt_file"] = str(s_srt)
-                print(f"[shorts] Rendered {len(shorts_report)} Shorts -> {s_dir}", flush=True)
+                shorts_post_pack = write_shorts_post_pack(
+                    shorts_report,
+                    script,
+                    s_dir / "post_pack.txt",
+                    channel_key=channel_key,
+                )
+                print(
+                    f"[shorts] Rendered {len(shorts_report)} Shorts ({effective_shorts_safe_zone}) -> {s_dir}",
+                    flush=True,
+                )
             finally:
                 if clean_master.exists():
                     try:
@@ -829,6 +928,8 @@ def run_long_episode_render(
         "render": render_report,
         "self_review": review_report,
         "shorts": shorts_report,
+        "shorts_safe_zone": effective_shorts_safe_zone,
+        "shorts_post_pack": str(shorts_post_pack) if shorts_post_pack else None,
     }
     (wdir / "render_report.json").write_text(json.dumps(full_report, ensure_ascii=False, indent=2), encoding="utf-8")
     return full_report
@@ -868,9 +969,15 @@ def main() -> None:
     parser.add_argument("--shorts-out-dir", type=Path, default=None)
     parser.add_argument("--max-shorts", type=int, default=6)
     parser.add_argument(
+        "--shorts-safe-zone",
+        choices=("auto", "standard", "multiplatform"),
+        default="auto",
+        help="Safe-zone 9:16 cho Shorts: auto (multiplatform voi the_origin_plate), standard, hoac multiplatform",
+    )
+    parser.add_argument(
         "--channel",
         default="auto",
-        help="Kênh branding: auto | dau_vet_xua | the_nameless_dead (mặc định: auto từ script.json)",
+        help="Kênh branding: auto | dau_vet_xua | the_nameless_dead | the_origin_plate (mặc định: auto từ script.json)",
     )
     parser.add_argument("--intro-sec", type=float, default=DEFAULT_INTRO_SEC, help="Thời lượng intro (mặc định 4.0s)")
     parser.add_argument("--outro-sec", type=float, default=DEFAULT_OUTRO_SEC, help="Thời lượng outro (mặc định 12.0s)")
@@ -907,6 +1014,7 @@ def main() -> None:
         render_shorts=render_shorts_opt,
         shorts_out_dir=args.shorts_out_dir,
         max_shorts=args.max_shorts,
+        shorts_safe_zone=args.shorts_safe_zone,
         channel=args.channel,
         enable_intro_outro=not args.no_intro_outro,
         intro_sec=args.intro_sec,

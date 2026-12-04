@@ -21,8 +21,19 @@ from movie_life.branding import (  # noqa: E402
     resolve_channel_logo,
     shift_ass_timestamps,
 )
-from movie_life.render import probe_media_duration  # noqa: E402
-from render_long_episode import parse_ass_cues, run_long_episode_render  # noqa: E402
+from movie_life.render import (  # noqa: E402
+    CTA_MARGIN_V_MULTIPLATFORM,
+    MARGIN_LR_MULTIPLATFORM,
+    SUB_MARGIN_V_MULTIPLATFORM,
+    probe_media_duration,
+    write_ass_subtitles,
+)
+from render_long_episode import (  # noqa: E402
+    parse_ass_cues,
+    resolve_shorts_highlights,
+    run_long_episode_render,
+    write_shorts_post_pack,
+)
 
 
 def _make_sine_wav(path: Path, duration_sec: float = 6.0) -> Path:
@@ -53,6 +64,10 @@ def test_detect_channel_auto_and_explicit():
     assert detect_channel({"ep_id": "ngo_sach_tuan_1696"}) == "dau_vet_xua"
     assert detect_channel({}, explicit_channel="tnd") == "the_nameless_dead"
     assert detect_channel({}, explicit_channel="dvx") == "dau_vet_xua"
+    assert detect_channel({"language": "en", "series": "the_origin_plate"}) == "the_origin_plate"
+    assert detect_channel({"language": "en-US", "ep_id": "origin_plate_pilot1_hot_dog"}) == "the_origin_plate"
+    assert detect_channel({"channel": "The Origin Plate"}) == "the_origin_plate"
+    assert detect_channel({}, explicit_channel="top") == "the_origin_plate"
 
 
 def test_build_intro_and_outro_cards_both_channels(tmp_path: Path):
@@ -164,3 +179,73 @@ def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
     # Subtitles shifted by +4.0s so intro has no subtitles
     cues = parse_ass_cues(tmp_path / "work" / "smoke_en.ass")
     assert cues and cues[0]["start_sec"] >= 3.95
+
+
+def test_origin_plate_multiplatform_shorts_safe_zone_and_post_pack(tmp_path: Path):
+    # Branding cards work for the_origin_plate without an official logo yet
+    intro_png = tmp_path / "top_intro.png"
+    outro_png = tmp_path / "top_outro.png"
+    meta_i = build_intro_card("the_origin_plate", intro_png, branding_dir=tmp_path / "empty")
+    meta_o = build_outro_card("the_origin_plate", outro_png, branding_dir=tmp_path / "empty")
+    assert meta_i["channel"] == "the_origin_plate"
+    assert meta_o["channel"] == "the_origin_plate"
+    assert Image.open(intro_png).size == (1920, 1080)
+    assert Image.open(outro_png).size == (1920, 1080)
+
+    # Multi-platform 9:16 ASS safe-zone lifts Default/CTA above TikTok & FB Reels UI
+    ass_mp = tmp_path / "short_mp.ass"
+    write_ass_subtitles(
+        [
+            {"start_sec": 0.0, "end_sec": 3.0, "text": "Hot dog origin story", "style": "Default"},
+            {"start_sec": 3.0, "end_sec": 6.0, "text": "Full story on The Origin Plate", "style": "CTA"},
+        ],
+        ass_mp,
+        play_res=(1080, 1920),
+        karaoke=True,
+        safe_zone="multiplatform",
+    )
+    ass_txt = ass_mp.read_text(encoding="utf-8")
+    assert f",{MARGIN_LR_MULTIPLATFORM},{MARGIN_LR_MULTIPLATFORM},{SUB_MARGIN_V_MULTIPLATFORM},1" in ass_txt
+    assert f",{MARGIN_LR_MULTIPLATFORM},{MARGIN_LR_MULTIPLATFORM},{CTA_MARGIN_V_MULTIPLATFORM},1" in ass_txt
+
+    # Neutral CTA + post_pack.txt separates TikTok/FB Reels (no #Shorts) from YouTube Shorts (#Shorts)
+    script = {
+        "channel": "the_origin_plate",
+        "language": "en-US",
+        "title": "Why Is It Called a Hot Dog?",
+        "shorts_candidates": [
+            {"start_beat": 1, "end_beat": 2, "hook_title": "Why is it called a Hot Dog?"},
+        ],
+    }
+    timings = [
+        {"beat": 1, "start_sec": 0.0, "end_sec": 20.0},
+        {"beat": 2, "start_sec": 20.0, "end_sec": 42.0},
+    ]
+    highlights = resolve_shorts_highlights(script, timings, max_shorts=6)
+    assert len(highlights) == 1
+    assert highlights[0]["cta_text"] == "Full story on The Origin Plate"
+    assert "youtube" not in highlights[0]["cta_text"].lower()
+
+    post_pack = write_shorts_post_pack(
+        [
+            {
+                "index": 1,
+                "out_mp4": str(tmp_path / "short_01.mp4"),
+                "duration_sec": 42.0,
+                "hook_title": highlights[0]["hook_title"],
+                "cta_text": highlights[0]["cta_text"],
+            }
+        ],
+        script,
+        tmp_path / "post_pack.txt",
+        channel_key="the_origin_plate",
+    )
+    pack_txt = post_pack.read_text(encoding="utf-8")
+    assert "TikTok Web Studio" in pack_txt
+    assert "Meta Business Suite" in pack_txt
+    assert "11:00-13:00 EST" in pack_txt
+    tt_section = pack_txt.split("[TikTok / Facebook Reels]")[1].split("[YouTube Shorts]")[0]
+    yt_section = pack_txt.split("[YouTube Shorts]")[1]
+    assert "#Shorts" not in tt_section
+    assert "#TheOriginPlate" in tt_section
+    assert "#Shorts" in yt_section

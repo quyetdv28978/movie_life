@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import gc
+import importlib.util
 import json
 import os
 import re
@@ -49,14 +51,23 @@ from movie_life.branding import (  # noqa: E402
     subpixel_crop_box,
 )
 from movie_life.render import (  # noqa: E402
+    _align_norm_tokens,
+    align_captions_with_stt,
+    align_captions_with_tts_chunks,
+    compute_token_wer,
     pre_normalize_audio,
     probe_media_duration,
     render_b2_episode,
     render_b3_shorts,
     self_review_render,
+    validate_ass_audio_sync,
     validate_ass_layout,
     write_ass_subtitles,
 )
+
+PHOWHISPER_MEDIUM_MODEL_ID = "qbsmlabs/PhoWhisper-medium"
+DEFAULT_STT_MAX_WER = 0.35
+DEFAULT_MAX_SYNC_DRIFT_SEC = 1.0
 
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 _ASS_TAG_RE = re.compile(r"\{[^}]*\}")
@@ -422,44 +433,69 @@ def compute_beat_timings(
     beats: list[dict[str, Any]],
     audio_duration_sec: float,
     target_minutes: float | None = None,
+    beat_windows: list[tuple[float, float]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Scale beat durations proportionally to match actual narration audio duration."""
+    """Compute contiguous beat timings across actual narration audio duration.
+
+    Uses real aligned ``beat_windows`` (from PhoWhisper-medium STT or ``tts_report.json``
+    chunk anchors) when available; otherwise weights beats strictly by normalized
+    spoken token count (nominal ``end_sec - start_sec`` grid in script.json is ignored).
+    """
     if not beats:
         raise ValueError("Script JSON has 0 beats")
     if audio_duration_sec <= 0:
         raise ValueError(f"Invalid audio duration: {audio_duration_sec}")
 
-    raw_weights: list[float] = []
-    for b in beats:
-        if b.get("duration_sec") is not None and float(b["duration_sec"]) > 0:
-            raw_weights.append(float(b["duration_sec"]))
-        elif b.get("start_sec") is not None and b.get("end_sec") is not None:
-            d = float(b["end_sec"]) - float(b["start_sec"])
-            raw_weights.append(max(1.0, d))
-        else:
-            text = str(b.get("narration_tts") or b.get("narration_display") or "")
-            raw_weights.append(float(max(1, len(text.split()))))
-
-    total_weight = sum(raw_weights)
     timings: list[dict[str, Any]] = []
-    cursor = 0.0
-    for idx, (beat, w) in enumerate(zip(beats, raw_weights), start=1):
-        if idx == len(beats):
-            dur = round(max(0.5, audio_duration_sec - cursor), 3)
-        else:
-            dur = round(audio_duration_sec * (w / total_weight), 3)
-        start_s = round(cursor, 3)
-        end_s = round(cursor + dur, 3)
-        cursor = end_s
-        timings.append(
-            {
-                "beat": beat.get("beat", idx),
-                "start_sec": start_s,
-                "end_sec": end_s,
-                "duration_sec": dur,
-                "text": str(beat.get("narration_display") or beat.get("narration") or "").strip(),
-            }
-        )
+    if beat_windows is not None and len(beat_windows) == len(beats):
+        cursor = 0.0
+        n = len(beats)
+        for idx, beat in enumerate(beats, start=1):
+            if idx == n:
+                dur = round(max(0.5, audio_duration_sec - cursor), 3)
+            else:
+                mid = (float(beat_windows[idx - 1][1]) + float(beat_windows[idx][0])) / 2.0
+                max_allowed = max(cursor + 0.5, audio_duration_sec - 0.5 * (n - idx))
+                target_end = min(max_allowed, max(cursor + 0.5, mid))
+                dur = round(max(0.5, target_end - cursor), 3)
+            start_s = round(cursor, 3)
+            end_s = round(cursor + dur, 3)
+            cursor = end_s
+            timings.append(
+                {
+                    "beat": beat.get("beat", idx),
+                    "start_sec": start_s,
+                    "end_sec": end_s,
+                    "duration_sec": dur,
+                    "text": str(beat.get("narration_display") or beat.get("narration") or "").strip(),
+                }
+            )
+    else:
+        raw_weights: list[float] = []
+        for b in beats:
+            text = str(b.get("narration_tts") or b.get("narration_display") or b.get("narration") or "")
+            toks = _align_norm_tokens(text)
+            raw_weights.append(float(max(1, len(toks) or len(text.split()))))
+
+        total_weight = sum(raw_weights)
+        cursor = 0.0
+        for idx, (beat, w) in enumerate(zip(beats, raw_weights), start=1):
+            if idx == len(beats):
+                dur = round(max(0.5, audio_duration_sec - cursor), 3)
+            else:
+                dur = round(audio_duration_sec * (w / total_weight), 3)
+            start_s = round(cursor, 3)
+            end_s = round(cursor + dur, 3)
+            cursor = end_s
+            timings.append(
+                {
+                    "beat": beat.get("beat", idx),
+                    "start_sec": start_s,
+                    "end_sec": end_s,
+                    "duration_sec": dur,
+                    "text": str(beat.get("narration_display") or beat.get("narration") or "").strip(),
+                }
+            )
 
     if target_minutes is not None and target_minutes > 0:
         target_sec = target_minutes * 60.0
@@ -472,6 +508,296 @@ def compute_beat_timings(
                 flush=True,
             )
     return timings
+
+
+def _has_faster_whisper() -> bool:
+    return importlib.util.find_spec("faster_whisper") is not None
+
+
+def _script_ref_tokens(script: dict[str, Any]) -> list[str]:
+    is_vi = not str(script.get("language") or "vi").lower().startswith("en")
+    parts = [
+        str(b.get("narration_tts") or b.get("narration_display") or b.get("narration") or "").strip()
+        for b in (script.get("beats") or [])
+    ]
+    cta = str(script.get("cta") or "").strip()
+    if cta and (not parts or cta not in parts[-1]):
+        parts.append(cta)
+    return _align_norm_tokens(" ".join(p for p in parts if p), normalize_vi=is_vi)
+
+
+def run_phowhisper_medium_stt(
+    audio_path: Path,
+    script: dict[str, Any],
+    out_json: Path | None = None,
+    model_id: str = PHOWHISPER_MEDIUM_MODEL_ID,
+) -> dict[str, Any]:
+    """Run PhoWhisper-medium int8 word-timestamp STT on CPU (M-03: small tier forbidden)."""
+    if "small" in model_id.lower():
+        raise ValueError(f"M-03 forbids PhoWhisper-small for forced-alignment; got {model_id!r}")
+    from faster_whisper import WhisperModel  # type: ignore[import-not-found]
+
+    t0 = time.monotonic()
+    model = WhisperModel(model_id, device="cpu", compute_type="int8", cpu_threads=2)
+    try:
+        segments, info = model.transcribe(
+            str(audio_path),
+            language="vi",
+            beam_size=1,
+            word_timestamps=True,
+            condition_on_previous_text=False,
+        )
+        words: list[dict[str, Any]] = []
+        seg_texts: list[str] = []
+        for seg in segments:
+            s_txt = seg.text.strip()
+            if s_txt:
+                seg_texts.append(s_txt)
+            for w in getattr(seg, "words", None) or []:
+                w_txt = str(w.word).strip()
+                if w_txt:
+                    words.append(
+                        {
+                            "word": w_txt,
+                            "start": round(float(w.start), 3),
+                            "end": round(float(w.end), 3),
+                        }
+                    )
+        audio_dur = round(float(getattr(info, "duration", 0.0)), 3)
+    finally:
+        del model
+        gc.collect()
+
+    elapsed = round(time.monotonic() - t0, 2)
+    ref_toks = _script_ref_tokens(script)
+    hyp_toks: list[str] = []
+    for w in words:
+        hyp_toks.extend(_align_norm_tokens(w["word"], normalize_vi=True))
+    wer = compute_token_wer(ref_toks, hyp_toks) if ref_toks else 0.0
+    report: dict[str, Any] = {
+        "stage": "cd3_phowhisper_stt",
+        "tier": "medium",
+        "model_id": model_id,
+        "compute_type": "int8",
+        "status": "ok",
+        "audio_duration_sec": audio_dur,
+        "elapsed_sec": elapsed,
+        "rtf": round(elapsed / audio_dur, 3) if audio_dur > 0 else None,
+        "wer": wer,
+        "word_count": len(words),
+        "transcript": " ".join(seg_texts),
+        "words": words,
+    }
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return report
+
+
+def _discover_tts_report(
+    audio_path: Path,
+    work_dir: Path,
+    explicit_path: Path | None = None,
+) -> dict[str, Any] | None:
+    candidates = [explicit_path] if explicit_path is not None else [
+        audio_path.parent / "tts_report.json",
+        work_dir / "tts_report.json",
+        work_dir.parent / "tts_report.json",
+    ]
+    for cand in candidates:
+        if cand is not None and cand.is_file():
+            data = json.loads(cand.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("chunks"):
+                return data
+            if explicit_path is not None:
+                raise ValueError(f"Invalid tts_report.json (missing non-empty 'chunks'): {cand}")
+    return None
+
+
+def build_cd3_subtitles(
+    script: dict[str, Any],
+    audio_path: Path,
+    out_ass: Path,
+    work_dir: Path,
+    width: int = 1920,
+    height: int = 1080,
+    intro_sec: float = 0.0,
+    target_minutes: float | None = None,
+    tts_report: dict[str, Any] | None = None,
+    stt_json: Path | None = None,
+    stt_mode: str = "auto",
+    stt_max_wer: float = DEFAULT_STT_MAX_WER,
+    max_sync_drift_sec: float = DEFAULT_MAX_SYNC_DRIFT_SEC,
+) -> dict[str, Any]:
+    """Tier-1 PhoWhisper-medium STT -> Tier-2 tts_chunk_anchored (WER > 0.35) -> Tier-3 word-proportional."""
+    beats = script.get("beats") or []
+    audio_dur = probe_media_duration(audio_path)
+    if audio_dur is None or audio_dur <= 0:
+        raise RuntimeError(f"Cannot probe valid audio duration from {audio_path}")
+
+    is_vertical = height > width
+    caption_max_chars = 26 if is_vertical else 42
+    lang = str(script.get("language") or "vi").lower()
+    is_vi = not lang.startswith("en")
+
+    stt_data: dict[str, Any] | None = None
+    stt_words: list[dict[str, Any]] | None = None
+    stt_wer: float | None = None
+    stt_cache = stt_json or (work_dir / "phowhisper_stt.json")
+
+    if stt_mode != "off":
+        if stt_json is not None and stt_json.is_file():
+            stt_data = json.loads(stt_json.read_text(encoding="utf-8"))
+        elif stt_cache.is_file():
+            cached = json.loads(stt_cache.read_text(encoding="utf-8"))
+            c_dur = cached.get("audio_duration_sec")
+            if cached.get("words") and (c_dur is None or abs(float(c_dur) - float(audio_dur)) <= 1.0):
+                stt_data = cached
+        elif is_vi and (stt_mode == "phowhisper" or _has_faster_whisper()):
+            print(f"[sub] Running PhoWhisper-medium int8 STT on {audio_path.name}...", flush=True)
+            stt_data = run_phowhisper_medium_stt(audio_path, script, out_json=stt_cache)
+        elif stt_mode == "phowhisper" and not is_vi:
+            raise ValueError(f"--stt-mode=phowhisper is only supported for Vietnamese scripts (got language={lang!r})")
+
+    if stt_data is not None:
+        raw_words = stt_data.get("words") if isinstance(stt_data, dict) else stt_data
+        if isinstance(raw_words, list) and raw_words:
+            stt_words = raw_words
+            if isinstance(stt_data, dict) and stt_data.get("wer") is not None:
+                stt_wer = float(stt_data["wer"])
+            else:
+                hyp_toks: list[str] = []
+                for w in stt_words:
+                    hyp_toks.extend(_align_norm_tokens(str(w.get("word") or w.get("text") or ""), normalize_vi=is_vi))
+                stt_wer = compute_token_wer(_script_ref_tokens(script), hyp_toks)
+
+    cues: list[dict[str, Any]] | None = None
+    beat_windows: list[tuple[float, float]] | None = None
+    timing_method = "word_count_proportional"
+    fallback_reason: str | None = None
+
+    if stt_words and (stt_wer is None or stt_wer <= stt_max_wer):
+        cand_cues, cand_windows = align_captions_with_stt(
+            script,
+            stt_words,
+            max_chars_per_line=caption_max_chars,
+            max_lines=2,
+            audio_dur=audio_dur,
+        )
+        # If ground-truth tts_report chunks exist, verify STT did not locally hallucinate > max_sync_drift_sec
+        if tts_report is not None:
+            tmp_ass = work_dir / f".{out_ass.stem}_stt_probe.ass"
+            write_ass_subtitles(cand_cues, tmp_ass, play_res=(width, height), auto_split=False)
+            probe_sync = validate_ass_audio_sync(
+                tmp_ass,
+                tts_report=tts_report,
+                script_spec=script,
+                intro_offset_sec=0.0,
+                max_drift_sec=max_sync_drift_sec,
+                audio_dur=audio_dur,
+            )
+            try:
+                tmp_ass.unlink()
+            except OSError:
+                pass
+            if probe_sync.get("status") == "pass":
+                cues, beat_windows = cand_cues, cand_windows
+                timing_method = "phowhisper_medium_word_aligned"
+            else:
+                fallback_reason = (
+                    f"stt_local_chunk_drift_{probe_sync.get('max_abs_delta_sec')}s_gt_{max_sync_drift_sec}s"
+                )
+                print(f"[sub] PhoWhisper local drift ({fallback_reason}) -> fallback tts_chunk_anchored", flush=True)
+        else:
+            cues, beat_windows = cand_cues, cand_windows
+            timing_method = "phowhisper_medium_word_aligned"
+    elif stt_wer is not None and stt_wer > stt_max_wer:
+        fallback_reason = f"wer_{stt_wer:.4f}_gt_{stt_max_wer}"
+        print(f"[sub] PhoWhisper WER={stt_wer:.4f} > {stt_max_wer} -> fallback tts_chunk_anchored", flush=True)
+
+    if cues is None and tts_report is not None:
+        cues, beat_windows = align_captions_with_tts_chunks(
+            script,
+            tts_report,
+            max_chars_per_line=caption_max_chars,
+            max_lines=2,
+            audio_dur=audio_dur,
+        )
+        timing_method = "tts_chunk_anchored"
+
+    timings = compute_beat_timings(
+        beats,
+        audio_dur,
+        target_minutes=target_minutes,
+        beat_windows=beat_windows,
+    )
+
+    if cues is not None:
+        shifted_segs = [
+            {
+                "start_sec": round(float(c["start_sec"]) + intro_sec, 3),
+                "end_sec": round(float(c["end_sec"]) + intro_sec, 3),
+                "text": c["text"],
+                "style": c.get("style", "Default"),
+            }
+            for c in cues
+            if str(c.get("text", "")).strip()
+        ]
+        write_ass_subtitles(shifted_segs, out_ass, play_res=(width, height), auto_split=False)
+    else:
+        segs = [
+            {
+                "start_sec": round(float(t["start_sec"]) + intro_sec, 3),
+                "end_sec": round(float(t["end_sec"]) + intro_sec, 3),
+                "text": t["text"],
+                "style": "Default",
+            }
+            for t in timings
+            if t["text"]
+        ]
+        write_ass_subtitles(segs, out_ass, play_res=(width, height), auto_split=True)
+
+    ass_violations = validate_ass_layout(out_ass, expected_resolution=f"{width}x{height}")
+    if ass_violations:
+        raise RuntimeError(f"ASS layout check FAILED for {out_ass.name}: {ass_violations[:5]}")
+
+    sync_check = validate_ass_audio_sync(
+        out_ass,
+        tts_report=tts_report,
+        stt_words=stt_words if timing_method == "phowhisper_medium_word_aligned" else None,
+        script_spec=script,
+        intro_offset_sec=intro_sec,
+        max_drift_sec=max_sync_drift_sec,
+        audio_dur=audio_dur,
+    )
+    if sync_check.get("status") == "fail":
+        raise RuntimeError(
+            f"CĐ3 ASS audio sync gate FAILED for {out_ass.name} "
+            f"(max |Δ|={sync_check.get('max_abs_delta_sec')}s > {max_sync_drift_sec}s): "
+            f"{(sync_check.get('violations') or [])[:5]}"
+        )
+
+    sub_report = {
+        "ass_path": str(out_ass),
+        "audio_duration_sec": audio_dur,
+        "intro_offset_sec": round(intro_sec, 3),
+        "timing_method": timing_method,
+        "stt_wer": stt_wer,
+        "fallback_reason": fallback_reason,
+        "sync_check": sync_check,
+    }
+    (work_dir / "cd3_sub_report.json").write_text(
+        json.dumps(sub_report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return {
+        "ass_file": out_ass,
+        "timings": timings,
+        "timing_method": timing_method,
+        "stt_wer": stt_wer,
+        "stt_words": stt_words,
+        "sync_check": sync_check,
+        "audio_dur": audio_dur,
+    }
 
 
 def build_endscreen_cta(
@@ -795,6 +1121,11 @@ def run_long_episode_render(
     outro_sec: float = DEFAULT_OUTRO_SEC,
     next_episode_title: str | None = None,
     branding_dir: Path | None = None,
+    tts_report_json: Path | None = None,
+    stt_json: Path | None = None,
+    stt_mode: str = "auto",
+    stt_max_wer: float = DEFAULT_STT_MAX_WER,
+    max_sync_drift_sec: float = DEFAULT_MAX_SYNC_DRIFT_SEC,
 ) -> dict[str, Any]:
     script = json.loads(script_json.read_text(encoding="utf-8"))
     beats = script.get("beats") or []
@@ -808,8 +1139,75 @@ def run_long_episode_render(
     effective_intro = max(0.0, float(intro_sec)) if enable_intro_outro else 0.0
     effective_outro = max(0.0, float(outro_sec)) if enable_intro_outro else 0.0
 
-    audio_dur = probe_media_duration(audio_path)
-    timings = compute_beat_timings(beats, audio_dur, target_minutes=target_minutes)
+    tts_report_data = _discover_tts_report(audio_path, wdir, explicit_path=tts_report_json)
+    stt_words_for_gate: list[dict[str, Any]] | None = None
+    timing_method = "external_ass"
+    stt_wer: float | None = None
+
+    if ass_path is None:
+        cd3_res = build_cd3_subtitles(
+            script=script,
+            audio_path=audio_path,
+            out_ass=wdir / f"{out_mp4.stem}.ass",
+            work_dir=wdir,
+            width=width,
+            height=height,
+            intro_sec=effective_intro,
+            target_minutes=target_minutes,
+            tts_report=tts_report_data,
+            stt_json=stt_json,
+            stt_mode=stt_mode,
+            stt_max_wer=stt_max_wer,
+            max_sync_drift_sec=max_sync_drift_sec,
+        )
+        ass_file = cd3_res["ass_file"]
+        timings = cd3_res["timings"]
+        timing_method = cd3_res["timing_method"]
+        stt_wer = cd3_res["stt_wer"]
+        stt_words_for_gate = cd3_res["stt_words"] if timing_method == "phowhisper_medium_word_aligned" else None
+        audio_dur = cd3_res["audio_dur"]
+    else:
+        audio_dur = probe_media_duration(audio_path)
+        ext_beat_windows: list[tuple[float, float]] | None = None
+        if tts_report_data is not None:
+            _, ext_beat_windows = align_captions_with_tts_chunks(
+                script,
+                tts_report_data,
+                max_chars_per_line=26 if height > width else 42,
+                max_lines=2,
+                audio_dur=audio_dur,
+            )
+        timings = compute_beat_timings(
+            beats,
+            audio_dur,
+            target_minutes=target_minutes,
+            beat_windows=ext_beat_windows,
+        )
+        if stt_json is not None and stt_json.is_file():
+            raw_stt = json.loads(stt_json.read_text(encoding="utf-8"))
+            stt_words_for_gate = raw_stt.get("words") if isinstance(raw_stt, dict) else raw_stt
+        if effective_intro > 0:
+            ass_file = wdir / f"{out_mp4.stem}_shifted.ass"
+            shift_ass_timestamps(ass_path, ass_file, effective_intro)
+        else:
+            ass_file = ass_path
+        if not skip_self_review:
+            ext_sync = validate_ass_audio_sync(
+                ass_file,
+                tts_report=tts_report_data,
+                stt_words=stt_words_for_gate,
+                script_spec=script,
+                intro_offset_sec=effective_intro,
+                max_drift_sec=max_sync_drift_sec,
+                audio_dur=audio_dur,
+            )
+            if ext_sync.get("status") == "fail":
+                raise RuntimeError(
+                    f"External ASS audio sync gate FAILED for {ass_file.name} "
+                    f"(max |Δ|={ext_sync.get('max_abs_delta_sec')}s > {max_sync_drift_sec}s): "
+                    f"{(ext_sync.get('violations') or [])[:5]}"
+                )
+
     (wdir / "beat_timings.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
 
     beat_map = json.loads(beat_map_json.read_text(encoding="utf-8")) if beat_map_json else None
@@ -875,31 +1273,6 @@ def run_long_episode_render(
         }
     elif enable_cta:
         static_indices.add(len(bed_images) - 1)
-
-    if ass_path is None:
-        ass_file = wdir / f"{out_mp4.stem}.ass"
-        segs = [
-            {
-                "start_sec": round(float(t["start_sec"]) + effective_intro, 3),
-                "end_sec": round(float(t["end_sec"]) + effective_intro, 3),
-                "text": t["text"],
-                "style": "Default",
-            }
-            for t in timings
-            if t["text"]
-        ]
-        write_ass_subtitles(segs, ass_file, play_res=(width, height))
-        # Fail-fast (CĐ3, #2071): a cue >2 lines or a line >44 chars would
-        # otherwise fail only ~70 min later in self_review_render.
-        ass_violations = validate_ass_layout(ass_file, expected_resolution=f"{width}x{height}")
-        if ass_violations:
-            raise RuntimeError(f"ASS layout check FAILED for {ass_file.name}: {ass_violations[:5]}")
-    else:
-        if effective_intro > 0:
-            ass_file = wdir / f"{out_mp4.stem}_shifted.ass"
-            shift_ass_timestamps(ass_path, ass_file, effective_intro)
-        else:
-            ass_file = ass_path
 
     # Export .srt from .ass (keeping .ass as word-by-word source, #2457)
     srt_out_path: Path | None = None
@@ -972,6 +1345,12 @@ def run_long_episode_render(
             expected_duration_sec=total_expected_dur,
             ass_path=ass_file,
             review_frames_dir=review_dir,
+            tts_report=tts_report_data,
+            stt_words=stt_words_for_gate,
+            script_spec=script,
+            intro_offset_sec=effective_intro,
+            max_sync_drift_sec=max_sync_drift_sec,
+            narration_duration_sec=audio_dur,
         )
 
     # Step 4 (#2457): Cut 9:16 funnel Shorts directly from clean visual_bed.mp4 + audio_norm.m4a
@@ -1054,6 +1433,8 @@ def run_long_episode_render(
             "outro_card": outro_meta,
         },
         "beat_cuts_count": len(beats),
+        "timing_method": timing_method,
+        "stt_wer": stt_wer,
         "avg_beat_sec": round(sum(float(t["duration_sec"]) for t in timings) / len(timings), 2),
         "max_beat_sec": max(float(t["duration_sec"]) for t in timings),
         "srt_path": str(srt_out_path) if srt_out_path else None,
@@ -1118,6 +1499,16 @@ def main() -> None:
     parser.add_argument("--no-intro-outro", action="store_true", help="Tắt intro/outro chuẩn của kênh")
     parser.add_argument("--next-episode-title", default=None, help="Tiêu đề tập tiếp theo hiển thị trên outro card")
     parser.add_argument("--branding-dir", type=Path, default=None, help="Thư mục chứa logo kênh (mặc định assets/branding)")
+    parser.add_argument("--tts-report", type=Path, default=None, help="Đường dẫn tts_report.json (tự tìm cạnh file audio nếu bỏ trống)")
+    parser.add_argument("--stt-json", type=Path, default=None, help="File JSON lưu/đọc word timestamps PhoWhisper-medium")
+    parser.add_argument(
+        "--stt-mode",
+        choices=("auto", "phowhisper", "off"),
+        default="auto",
+        help="Chế độ CĐ3 STT: auto (chạy PhoWhisper-medium nếu có faster_whisper), phowhisper (bắt buộc), off (dùng tts_chunk_anchored)",
+    )
+    parser.add_argument("--stt-max-wer", type=float, default=DEFAULT_STT_MAX_WER)
+    parser.add_argument("--max-sync-drift-sec", type=float, default=DEFAULT_MAX_SYNC_DRIFT_SEC)
     args = parser.parse_args()
 
     render_shorts_opt: bool | None = None
@@ -1155,6 +1546,11 @@ def main() -> None:
         outro_sec=args.outro_sec,
         next_episode_title=args.next_episode_title,
         branding_dir=args.branding_dir,
+        tts_report_json=args.tts_report,
+        stt_json=args.stt_json,
+        stt_mode=args.stt_mode,
+        stt_max_wer=args.stt_max_wer,
+        max_sync_drift_sec=args.max_sync_drift_sec,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "self_review"}, ensure_ascii=False, indent=2))
 

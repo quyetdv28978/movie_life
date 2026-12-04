@@ -721,6 +721,118 @@ class TestMVP(unittest.TestCase):
             self.assertEqual(len(violations), 1)
             self.assertIn("chars > 44", violations[0]["reason"])
 
+    def test_tts_chunk_anchored_and_sync_gate(self) -> None:
+        """#2897: tts_chunk_anchored keeps |Δ| <= 1.0s; drifted .ass fails validate_ass_audio_sync & self_review_render."""
+        import json
+        import math
+        import struct
+        import subprocess
+        import wave
+
+        from movie_life.render import align_captions_with_tts_chunks, validate_ass_audio_sync
+
+        script_spec = {
+            "language": "vi",
+            "beats": [
+                {
+                    "beat": 1,
+                    "start_sec": 0.0,
+                    "end_sec": 15.0,
+                    "narration_display": "Đêm mùa đông năm 1328 trôi rất chậm.",
+                    "narration_tts": "Đêm mùa đông năm một nghìn ba trăm hai mươi tám trôi rất chậm.",
+                },
+                {
+                    "beat": 2,
+                    "start_sec": 15.0,
+                    "end_sec": 30.0,
+                    "narration_display": (
+                        "Trong ngục tối kinh thành Thăng Long, người giữ ấn đại nguyên soái "
+                        "ngồi lặng lẽ nhìn ngọn đèn dầu sắp tắt mà không một lời oán thán."
+                    ),
+                    "narration_tts": (
+                        "Trong ngục tối kinh thành Thăng Long, người giữ ấn đại nguyên soái "
+                        "ngồi lặng lẽ nhìn ngọn đèn dầu sắp tắt mà không một lời oán thán."
+                    ),
+                },
+            ],
+        }
+        # Chunk 1 = beat 1 (3.2s), pause 0.18s, Chunk 2 = beat 2 (9.62s) -> total 13.0s
+        tts_report = {
+            "provider": "korva-tts",
+            "voice": "huu_dat",
+            "max_chars": 150,
+            "pause_ms": 180,
+            "audio_duration_sec": 13.0,
+            "chunks": [
+                {"index": 1, "chars": 62, "words": 13, "audio_sec": 3.2},
+                {"index": 2, "chars": 134, "words": 28, "audio_sec": 9.62},
+            ],
+        }
+        cues, beat_wins = align_captions_with_tts_chunks(script_spec, tts_report, audio_dur=13.0)
+        self.assertAlmostEqual(beat_wins[0][1], 3.2, delta=0.1)
+        self.assertAlmostEqual(beat_wins[1][1], 13.0, delta=0.1)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            # Shifted by 4.0s intro: must still PASS sync gate when intro_offset_sec=4.0
+            shifted_cues = [
+                {**c, "start_sec": round(c["start_sec"] + 4.0, 2), "end_sec": round(c["end_sec"] + 4.0, 2)}
+                for c in cues
+            ]
+            good_ass = write_ass_subtitles(shifted_cues, td_path / "good_shifted.ass", play_res=(1920, 1080), auto_split=False)
+            sync_ok = validate_ass_audio_sync(
+                good_ass, tts_report=tts_report, script_spec=script_spec, intro_offset_sec=4.0, max_drift_sec=1.0, audio_dur=13.0
+            )
+            self.assertEqual(sync_ok["status"], "pass", sync_ok)
+            self.assertLessEqual(sync_ok["max_abs_delta_sec"], 0.25)
+
+            # Simulate the old uniform 6.5s/beat bug -> chunk 1 ends at 6.5s vs 3.2s (+3.3s > 1.0s)
+            drifted_ass = write_ass_subtitles(
+                [
+                    {"start_sec": 0.0, "end_sec": 6.5, "text": script_spec["beats"][0]["narration_display"], "style": "Default"},
+                    {"start_sec": 6.5, "end_sec": 13.0, "text": script_spec["beats"][1]["narration_display"], "style": "Default"},
+                ],
+                td_path / "drifted.ass",
+                play_res=(1920, 1080),
+                auto_split=True,
+            )
+            sync_bad = validate_ass_audio_sync(
+                drifted_ass, tts_report=tts_report, script_spec=script_spec, intro_offset_sec=0.0, max_drift_sec=1.0, audio_dur=13.0
+            )
+            self.assertEqual(sync_bad["status"], "fail")
+            self.assertGreater(sync_bad["max_abs_delta_sec"], 3.0)
+
+            # Verify self_review_render raises RuntimeError on drifted_ass
+            vid = td_path / "bg.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=15:d=13",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid),
+                ],
+                check=True,
+            )
+            wav = td_path / "tone.wav"
+            with wave.open(str(wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(8000)
+                samples = [int(10000 * math.sin(2 * math.pi * 440 * i / 8000)) for i in range(8000 * 13)]
+                wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+            out_mp4 = td_path / "ep.mp4"
+            render_b2_episode(vid, wav, out_mp4, ass_path=None)
+            with self.assertRaises(RuntimeError) as ctx:
+                self_review_render(
+                    out_mp4,
+                    expected_resolution="1920x1080",
+                    expected_duration_sec=13.0,
+                    ass_path=drifted_ass,
+                    tts_report=tts_report,
+                    script_spec=script_spec,
+                    check_motion=False,
+                    fail_on_error=True,
+                )
+            self.assertIn("ASS audio sync check FAILED", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

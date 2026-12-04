@@ -8,7 +8,7 @@
 #       01_Video_MP4/      # .mp4 / .mkv / .mov / .webm / shorts/
 #       02_Phu_De/         # .ass / .srt / .vtt / .sub / subtitles/
 #       03_Kich_Ban_Code/  # *_script.json, *.json, .py, .sh, .md, .txt, .yaml, code/
-#       04_Anh_Review/     # thumbnails/, review_frames/, images/, .png/.jpg/.webp
+#       04_Anh_Review/     # cd1_images/, thumbnails/, review_frames/, images/, .png/.jpg/.webp
 set -euo pipefail
 
 usage() {
@@ -86,8 +86,10 @@ if [[ "${RCLONE_REMOTE:-}" != *:* ]]; then
   RCLONE_CONFIG=""
 fi
 
-OUT_EP="$SCRIPT_DIR/out/$EPISODE_ID"
-WORK_EP="$SCRIPT_DIR/work/$EPISODE_ID"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+OUT_EP="${OUT_ROOT:-$SCRIPT_DIR/out}/$EPISODE_ID"
+WORK_EP="${WORK_ROOT:-$SCRIPT_DIR/work}/$EPISODE_ID"
+REPO_WORK_EP="${REPO_WORK_ROOT:-$REPO_ROOT/work}/$EPISODE_ID"
 REMOTE="${RCLONE_REMOTE:-}"
 
 if [[ -z "$REMOTE" ]]; then
@@ -172,7 +174,7 @@ classify_item() {
       shorts) echo "01_Video_MP4" ;;
       subtitles|phu_de) echo "02_Phu_De" ;;
       code|scripts|kich_ban) echo "03_Kich_Ban_Code" ;;
-      thumbnails|review_frames|images|anh) echo "04_Anh_Review" ;;
+      thumbnails|review_frames|images|anh|cd1_images) echo "04_Anh_Review" ;;
       *) echo "03_Kich_Ban_Code" ;;
     esac
   else
@@ -189,6 +191,14 @@ classify_item() {
 DEST_PROJECT="${REMOTE%/}/$PROJECT_NAME"
 DEST_EP="$DEST_PROJECT/$EPISODE_DIR"
 
+CD1_SRC=""
+for cand_dir in "$WORK_EP/cd1_images" "$REPO_WORK_EP/cd1_images"; do
+  if [[ -d "$cand_dir" ]] && [[ -n "$(ls -A "$cand_dir" 2>/dev/null || true)" ]]; then
+    CD1_SRC="$cand_dir"
+    break
+  fi
+done
+
 echo "Destination: $DEST_EP"
 if [[ "$DRY_RUN" == "1" ]]; then
   echo "[DRY-RUN] Planned folder classification for $OUT_EP:"
@@ -204,8 +214,11 @@ if [[ "$DRY_RUN" == "1" ]]; then
       echo "  $base -> $bucket/$base"
     fi
   done
+  if [[ -n "$CD1_SRC" && ! -d "$OUT_EP/cd1_images" && ! -d "$OUT_EP/04_Anh_Review/cd1_images" ]]; then
+    echo "  [STAGE FROM WORK] $CD1_SRC -> 04_Anh_Review/cd1_images"
+  fi
   echo "[DRY-RUN] Would run: $RCLONE_BIN move $OUT_EP $DEST_EP --delete-empty-src-dirs"
-  echo "[DRY-RUN] Would clean: $WORK_EP"
+  echo "[DRY-RUN] Would clean: $WORK_EP${REPO_WORK_EP:+ $REPO_WORK_EP}"
   exit 0
 fi
 
@@ -228,8 +241,23 @@ for path in "$OUT_EP"/*; do
   mv "$path" "$OUT_EP/$bucket/$base"
 done
 
+# Retain CĐ1 source images (+ beat_map/manifest if only in work/) on Drive before cleaning work/ (#2897)
+if [[ -n "$CD1_SRC" && ! -d "$OUT_EP/04_Anh_Review/cd1_images" ]]; then
+  cp -a "$CD1_SRC" "$OUT_EP/04_Anh_Review/cd1_images"
+fi
+for work_cand in "$WORK_EP" "$REPO_WORK_EP"; do
+  for meta_f in beat_map.json manifest_cd1.json; do
+    if [[ -f "$work_cand/$meta_f" && ! -f "$OUT_EP/03_Kich_Ban_Code/$meta_f" ]]; then
+      cp -a "$work_cand/$meta_f" "$OUT_EP/03_Kich_Ban_Code/$meta_f"
+    fi
+  done
+done
+
 "$RCLONE_BIN" "${RCLONE_ARGS[@]}" move "$OUT_EP" "$DEST_EP" --delete-empty-src-dirs --stats-one-line -v
 rm -rf "$WORK_EP"
+if [[ -d "$REPO_WORK_EP" ]]; then
+  rm -rf "$REPO_WORK_EP"
+fi
 
 echo "Synced and cleaned episode '$EPISODE_ID' -> $DEST_EP"
 if [[ "$REMOTE" == *:* ]]; then

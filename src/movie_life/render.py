@@ -1711,13 +1711,23 @@ def render_b3_shorts(
 
         t0 = time.monotonic()
         if has_audio:
-            # Pre-normalize audio slice first (#2677): avoids 2-pass linear
-            # fallback LUFS drift (-16.03) and avoids re-encoding 1080x1920
-            # gblur video on TP retries.
+            # Pre-normalize audio slice first (#2677, #2716): use 2-pass linear
+            # loudnorm + 20ms boundary fade (prevents 1-pass dynamic LUFS drift
+            # and slice-boundary click/TP spikes) and avoids re-encoding
+            # 1080x1920 gblur video on TP retries.
+            stats = _probe_loudnorm_stats(source_mp4, start_sec=start_sec, duration=duration)
             with tempfile.TemporaryDirectory(prefix="b3_audio_") as td:
                 norm_m4a = Path(td) / "short_audio.m4a"
 
-                def build_audio_cmd(tp_ceiling: float, _start=start_sec, _dur=duration) -> list[str]:
+                def build_audio_cmd(
+                    tp_ceiling: float,
+                    _start=start_sec,
+                    _dur=duration,
+                    _stats=stats,
+                ) -> list[str]:
+                    af = _b3_audio_filter(_stats, tp_ceiling)
+                    if _dur > 0.1:
+                        af += f",afade=t=in:d=0.02,afade=t=out:st={max(0.0, _dur - 0.02):.3f}:d=0.02"
                     return [
                         "ffmpeg",
                         "-y",
@@ -1731,7 +1741,7 @@ def render_b3_shorts(
                         str(source_mp4),
                         "-vn",
                         "-af",
-                        _b3_audio_filter(None, tp_ceiling),
+                        af,
                         "-c:a",
                         "aac",
                         "-b:a",

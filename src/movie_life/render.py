@@ -1026,6 +1026,8 @@ def validate_ass_layout(
     char_limit = 28 if exp_w < exp_h else 44
     violations: list[dict[str, Any]] = []
     for idx, d in enumerate(dialogues, start=1):
+        if r"\\N" in d["text"]:
+            violations.append({"cue": idx, "reason": r"escaped double-backslash \\N in cue", "text": d["text"]})
         sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
         if len(sub_lines) > max_lines:
             violations.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
@@ -1114,6 +1116,8 @@ def self_review_render(
                         f"ASS cue overlap ({st}) at cue {idx}: {d['start_sec']}s < prev end {prev_end_by_style[st]}s"
                     )
                 prev_end_by_style[st] = max(prev_end_by_style.get(st, 0.0), d["end_sec"])
+                if r"\\N" in d["text"]:
+                    bad_lines.append({"cue": idx, "reason": r"escaped double-backslash \\N in cue", "text": d["text"]})
                 sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
                 if len(sub_lines) > max_lines:
                     bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
@@ -1598,13 +1602,20 @@ def _b3_video_filters(layout: str) -> list[str]:
 
 
 def _b3_audio_filter(stats: dict[str, float] | None, tp_ceiling: float) -> str:
-    """B3 audio chain: loudnorm (-14 LUFS) then a true-peak limiter (#2456).
+    """B3 audio chain: loudnorm (-14 LUFS) then a true-peak limiter (#2456, #2677).
 
     loudnorm's ceiling holds on its float output, but the AAC encoder can still
-    overshoot, so alimiter (limit 0.891 = -1.0 dBTP) caps the encoded samples;
-    _run_with_tp_guard stays as the safety net and lowers the ceiling on retry.
+    overshoot, so alimiter caps the encoded samples. At the initial ceiling
+    (-2.0 dBTP) this uses TP_LIMITER_FILTER (limit 0.891 = -1.0 dBTP); on
+    lowered retry ceilings (< -2.0 dBTP) the limiter threshold scales down to
+    10**(tp_ceiling/20) so retries actually reduce true peak.
     """
-    return f"{_loudnorm_filter(stats, tp_ceiling)},{TP_LIMITER_FILTER}"
+    if tp_ceiling < INITIAL_TP_CEILING_DBTP:
+        lim = max(0.0625, min(TP_LIMITER_LIMIT, round(10 ** (tp_ceiling / 20.0), 4)))
+        limiter = f"alimiter=limit={lim}:attack=5:release=50:level=false"
+    else:
+        limiter = TP_LIMITER_FILTER
+    return f"{_loudnorm_filter(stats, tp_ceiling)},{limiter}"
 
 
 def render_b3_shorts(
@@ -1633,7 +1644,7 @@ def render_b3_shorts(
         if start_sec < 0 or end_sec <= start_sec:
             raise ValueError(f"Invalid highlight window #{idx}: {start_sec}..{end_sec}")
         duration = round(end_sec - start_sec, 3)
-        hook_title = str(item.get("hook_title", "")).strip()
+        hook_title = re.sub(r"\\+[Nn]", "\n", str(item.get("hook_title", "")).strip())
 
         # Build shifted ASS subtitles for this highlight window
         short_segs: list[dict[str, Any]] = []
@@ -1668,7 +1679,7 @@ def render_b3_shorts(
         # the hook title in time (different position: CTA MarginV 220 vs hook
         # 400, so they never cover each other). When the short is shorter than
         # CTA_SECONDS, the CTA covers everything left after the hook title.
-        cta_text = str(item.get("cta_text") or "").strip() or DEFAULT_CTA_TEXT
+        cta_text = re.sub(r"\\+[Nn]", "\n", str(item.get("cta_text") or "").strip()) or DEFAULT_CTA_TEXT
         hook_end = min(3.0, duration) if hook_title else 0.0
         cta_start = max(0.0, duration - CTA_SECONDS)
         if cta_start == 0.0 and hook_title:
@@ -1688,6 +1699,8 @@ def render_b3_shorts(
         vf_parts = _b3_video_filters(layout)
         if short_segs:
             write_ass_subtitles(short_segs, ass_file, play_res=(1080, 1920), karaoke=True)
+            if r"\\N" in ass_file.read_text(encoding="utf-8"):
+                raise ValueError(f"Escaped double-backslash \\\\N detected in {ass_file}")
             vf_parts.append(f"ass='{_escape_ffmpeg_filter_path(ass_file)}'")
 
         out_mp4 = out_dir / f"short_{idx:02d}.mp4"
@@ -1695,20 +1708,99 @@ def render_b3_shorts(
         vol = _probe_audio_volume(source_mp4)
         max_db = vol.get("max_volume_db")
         has_audio = max_db is not None and max_db > -80.0
-        stats = _probe_loudnorm_stats(source_mp4, start_sec=start_sec, duration=duration) if has_audio else None
 
-        def build_cmd(tp_ceiling: float, _vf_parts=vf_parts, _start=start_sec, _dur=duration) -> list[str]:
-            cmd = [
+        t0 = time.monotonic()
+        if has_audio:
+            # Pre-normalize audio slice first (#2677): avoids 2-pass linear
+            # fallback LUFS drift (-16.03) and avoids re-encoding 1080x1920
+            # gblur video on TP retries.
+            with tempfile.TemporaryDirectory(prefix="b3_audio_") as td:
+                norm_m4a = Path(td) / "short_audio.m4a"
+
+                def build_audio_cmd(tp_ceiling: float, _start=start_sec, _dur=duration) -> list[str]:
+                    return [
+                        "ffmpeg",
+                        "-y",
+                        "-v",
+                        "error",
+                        "-ss",
+                        str(_start),
+                        "-t",
+                        str(_dur),
+                        "-i",
+                        str(source_mp4),
+                        "-vn",
+                        "-af",
+                        _b3_audio_filter(None, tp_ceiling),
+                        "-c:a",
+                        "aac",
+                        "-b:a",
+                        "128k",
+                        "-movflags",
+                        "+faststart",
+                        str(norm_m4a),
+                    ]
+
+                loud = _run_with_tp_guard(build_audio_cmd, norm_m4a, loudnorm_applied=True)
+                mux_cmd = [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-ss",
+                    str(start_sec),
+                    "-t",
+                    str(duration),
+                    "-i",
+                    str(source_mp4),
+                    "-i",
+                    str(norm_m4a),
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "1:a:0",
+                    "-vf",
+                    ",".join(vf_parts),
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "23",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "copy",
+                    "-shortest",
+                    "-movflags",
+                    "+faststart",
+                    str(out_mp4),
+                ]
+                subprocess.run(mux_cmd, check=True, capture_output=True, text=True)
+            final_measured = _measure_loudness(out_mp4)
+            if final_measured:
+                final_tp = final_measured.get("tp")
+                loud["loudness_lufs"] = final_measured.get("lufs")
+                loud["true_peak_dbtp"] = final_tp
+                loud["true_peak_status"] = (
+                    "pass"
+                    if (final_tp is not None and final_tp <= TARGET_TRUE_PEAK_DBTP + TP_TOLERANCE_DB)
+                    else "fail"
+                )
+        else:
+            no_audio_cmd = [
                 "ffmpeg",
                 "-y",
+                "-v",
+                "error",
                 "-ss",
-                str(_start),
+                str(start_sec),
                 "-t",
-                str(_dur),
+                str(duration),
                 "-i",
                 str(source_mp4),
                 "-vf",
-                ",".join(_vf_parts),
+                ",".join(vf_parts),
                 "-c:v",
                 "libx264",
                 "-preset",
@@ -1717,22 +1809,18 @@ def render_b3_shorts(
                 "23",
                 "-pix_fmt",
                 "yuv420p",
-            ]
-            if has_audio:
-                cmd += ["-af", _b3_audio_filter(stats, tp_ceiling)]
-            cmd += [
-                "-c:a",
-                "aac",
-                "-b:a",
-                "128k",
+                "-an",
                 "-movflags",
                 "+faststart",
                 str(out_mp4),
             ]
-            return cmd
-
-        t0 = time.monotonic()
-        loud = _run_with_tp_guard(build_cmd, out_mp4, loudnorm_applied=has_audio)
+            subprocess.run(no_audio_cmd, check=True, capture_output=True, text=True)
+            loud = {
+                "loudness_lufs": None,
+                "true_peak_dbtp": None,
+                "tp_rounds": 0,
+                "true_peak_status": "pass",
+            }
         results.append(
             {
                 "index": idx,

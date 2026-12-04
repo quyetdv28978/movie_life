@@ -211,6 +211,8 @@ class TestMVP(unittest.TestCase):
         self.assertIn("loudnorm", audio_filter)
         self.assertIn("alimiter", audio_filter)
         self.assertIn(TP_LIMITER_FILTER, audio_filter)
+        retry_filter = _b3_audio_filter(None, -2.5)
+        self.assertIn("alimiter=limit=0.7499:", retry_filter)
         framed = ",".join(_b3_video_filters("framed"))
         self.assertIn("gblur", framed)
         self.assertIn("overlay", framed)
@@ -258,7 +260,7 @@ class TestMVP(unittest.TestCase):
                 {"start_sec": 4.0, "end_sec": 8.0, "text": "Bí mật dần lộ diện rõ ràng", "style": "Default"},
             ]
             highlights = [
-                {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "MỞ ĐẦU GÂY SỐC",
+                {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "MỞ ĐẦU\\NGÂY SỐC",
                  "cta_text": "Xem trọn tập ở link ghim"},
                 {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "BẢN KHÔNG CTA"},  # -> DEFAULT_CTA_TEXT
             ]
@@ -274,7 +276,9 @@ class TestMVP(unittest.TestCase):
                 self.assertGreater(item["bytes"], 1000)
 
             ass_1 = td_path / "shorts" / "short_01.ass"
-            self.assertIn("Style: CTA,", ass_1.read_text(encoding="utf-8"))
+            ass_1_text = ass_1.read_text(encoding="utf-8")
+            self.assertIn("Style: CTA,", ass_1_text)
+            self.assertNotIn(r"\\N", ass_1_text)
             self.assertEqual(validate_ass_layout(ass_1, "1080x1920"), [])
             cues_1 = _dialogues(ass_1)
             karaoke = [c for c in cues_1 if c["style"] == "Default"]

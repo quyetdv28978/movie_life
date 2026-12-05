@@ -43,6 +43,10 @@ DEFAULT_CTA_TEXT = "Xem tập đầy đủ trên kênh Dấu Vết Xưa"
 TP_LIMITER_LIMIT = 0.891  # -1.0 dBTP as linear amplitude: 10 ** (-1 / 20)
 TP_LIMITER_FILTER = f"alimiter=limit={TP_LIMITER_LIMIT}:attack=5:release=50:level=false"
 B3_LAYOUTS = ("framed", "full_bleed")
+# Hybrid Tier A (#3040): Flow .mp4 clips from motion_plan.json sit under the
+# -14 LUFS narration; the SFX bed is mixed at this level via render_b2_episode's
+# existing bgm duck path (bgm_duck_db=HYBRID_SFX_DUCK_DB).
+HYBRID_SFX_DUCK_DB = -18.0
 _COMPOUND_SET: frozenset[str] = frozenset(unicodedata.normalize("NFC", w).lower() for w in VI_COMPOUND_WORDS)
 _MAX_COMPOUND_WORDS: int = max((len(w.split()) for w in _COMPOUND_SET), default=1)
 _CLAUSE_STARTERS: frozenset[str] = frozenset(
@@ -887,6 +891,51 @@ def _escape_ffmpeg_filter_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
 
 
+def load_motion_plan(plan_path: Path) -> dict[int, Path]:
+    """Load a Hybrid motion_plan.json sidecar: beat number (1-based) -> Flow .mp4 clip.
+
+    Schema: ``{"version": 1, "clips": [{"beat": 1, "clip": "clips/beat01_flow.mp4"}]}``.
+    Clip paths resolve relative to the plan file's directory. The plan lives
+    next to ``<ep_id>_script.json`` and never inside it, so the CĐ0 raw-bytes
+    SHA-256 stays intact (M-01, #3040).
+    """
+    plan = json.loads(Path(plan_path).read_text(encoding="utf-8"))
+    clips: dict[int, Path] = {}
+    for entry in plan.get("clips") or []:
+        beat = int(entry["beat"])
+        if beat < 1:
+            raise ValueError(f"motion_plan beat must be >= 1, got {beat}")
+        clip = Path(entry["clip"])
+        if not clip.is_absolute():
+            clip = Path(plan_path).parent / clip
+        if not clip.exists():
+            raise FileNotFoundError(f"motion_plan beat {beat} clip not found: {clip}")
+        clips[beat] = clip
+    return clips
+
+
+def _hybrid_sfx_segment(clip: Path | None, dur_s: float, out_m4a: Path) -> None:
+    """One beat of the Hybrid SFX bed: the Flow clip's native audio looped/trimmed
+    to ``dur_s``, or silence for a still beat. All segments are AAC 44.1 kHz
+    stereo so the bed concats with ``-c copy``."""
+    if clip is not None and probe_media_streams(clip).get("audio") is not None:
+        cmd = [
+            "ffmpeg", "-y", "-v", "error",
+            "-stream_loop", "-1", "-i", str(clip),
+            "-t", f"{dur_s:.3f}", "-vn",
+            "-ar", "44100", "-ac", "2",
+            "-c:a", "aac", "-b:a", "128k", str(out_m4a),
+        ]
+    else:
+        cmd = [
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+            "-t", f"{dur_s:.3f}",
+            "-c:a", "aac", "-b:a", "128k", str(out_m4a),
+        ]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+
 def build_b4_visual_bed(
     image_paths: list[Path],
     beat_durations: list[float],
@@ -896,8 +945,18 @@ def build_b4_visual_bed(
     fps: int = 30,
     preset: str = "veryfast",
     temp_scale_factor: int = 2,
+    motion_plan: dict[int, Path] | None = None,
 ) -> dict[str, Any]:
-    """Render Ken Burns clips from B4 beat images (still-motion, fallback ffmpeg zoompan) and concat."""
+    """Render Ken Burns clips from B4 beat images (still-motion, fallback ffmpeg zoompan) and concat.
+
+    Hybrid Tier A (#3040): beats listed in ``motion_plan`` (from
+    :func:`load_motion_plan`, 1-based) render their Flow .mp4 clip instead of
+    the still image — ffmpeg upscales Lanczos to ``width``x``height`` @ ``fps``
+    (1080x1920 when called with Shorts dimensions), looping/trimming to the
+    beat's TTS duration — and the clip's native audio is laid into an SFX bed
+    (``<out>_sfx.m4a``, silence on still beats) for the caller to mix under
+    the -14 LUFS narration via ``render_b2_episode(..., bgm_duck_db=-18.0)``.
+    """
     if not image_paths or len(image_paths) != len(beat_durations):
         raise ValueError("image_paths and beat_durations must be non-empty and same length")
 
@@ -921,9 +980,55 @@ def build_b4_visual_bed(
     with tempfile.TemporaryDirectory(prefix="b4_bed_") as td:
         td_path = Path(td)
         clip_paths: list[Path] = []
+        sfx_paths: list[Path] = []
+        has_hybrid = bool(motion_plan)
         for idx, (img_path, dur) in enumerate(zip(image_paths, beat_durations)):
             dur_s = max(1.0, float(dur))
             clip_out = td_path / f"beat_{idx + 1:02d}.mp4"
+            hybrid_clip = (motion_plan or {}).get(idx + 1)
+            if hybrid_clip is not None:
+                vf = (
+                    f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={width}:{height},fps={fps}"
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-v",
+                        "error",
+                        "-stream_loop",
+                        "-1",
+                        "-i",
+                        str(hybrid_clip),
+                        "-t",
+                        f"{dur_s:.3f}",
+                        "-vf",
+                        vf,
+                        "-an",
+                        "-c:v",
+                        "libx264",
+                        "-preset",
+                        preset,
+                        "-crf",
+                        "22",
+                        "-pix_fmt",
+                        "yuv420p",
+                        str(clip_out),
+                    ],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                clip_paths.append(clip_out)
+                sfx_out = td_path / f"sfx_{idx + 1:02d}.m4a"
+                _hybrid_sfx_segment(hybrid_clip, dur_s, sfx_out)
+                sfx_paths.append(sfx_out)
+                continue
+            if has_hybrid:
+                sfx_out = td_path / f"sfx_{idx + 1:02d}.m4a"
+                _hybrid_sfx_segment(None, dur_s, sfx_out)
+                sfx_paths.append(sfx_out)
             if KenBurns is not None and RenderConfig is not None:
                 z0, z1, f0, f1 = motion_presets[idx % len(motion_presets)]
                 clip = KenBurns(
@@ -1013,11 +1118,42 @@ def build_b4_visual_bed(
             text=True,
         )
 
+        sfx_bed: Path | None = None
+        if has_hybrid:
+            sfx_bed = out_mp4.with_name(f"{out_mp4.stem}_sfx.m4a")
+            sfx_txt = td_path / "sfx_concat.txt"
+            sfx_txt.write_text(
+                "".join(f"file '{p.as_posix()}'\n" for p in sfx_paths),
+                encoding="utf-8",
+            )
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-f",
+                    "concat",
+                    "-safe",
+                    "0",
+                    "-i",
+                    str(sfx_txt),
+                    "-c",
+                    "copy",
+                    str(sfx_bed),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
     return {
         "stage": "b4_visual_bed",
         "engine": engine,
         "beat_count": len(image_paths),
+        "hybrid_clips": len(motion_plan or {}),
         "bed_mp4": str(out_mp4),
+        "sfx_bed": str(sfx_bed) if sfx_bed is not None else None,
         "bytes": out_mp4.stat().st_size,
         "duration_sec": probe_media_duration(out_mp4),
         "resolution": f"{width}x{height}",

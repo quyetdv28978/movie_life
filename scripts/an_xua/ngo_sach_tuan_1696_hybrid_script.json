@@ -1,0 +1,294 @@
+{
+  "title": "Pilot A2: Ngô Sách Tuân — Lời cẩn án (1696) — Án xưa Việt Nam Hybrid",
+  "series": "Án xưa Việt Nam",
+  "episode": "Pilot A2 — Ngô Sách Tuân, lát cắt Lời cẩn án (1696) (~3 phút)",
+  "ep_id": "ngo_sach_tuan_1696_hybrid",
+  "ref": "Task #3041 (techlead, trả #3038) + brief đầy đủ #3047 (scout, trả #3044); kết luận 1696/1697 của research #3046; schema theo an_xua_s2e2_le_van_thinh_script.json",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết ghi rõ là giả thuyết; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "video": "Kênh Dấu Vết Xưa — pilot ngắn standalone, giọng đều ru ngủ",
+    "format": "Pilot A2 Hybrid ngắn (khung AGY duyệt #3036): hook Flow 15–30s (2 beat) + 1 beat cao trào 15s + 2 Shorts; KHÔNG phải tập dài 40 beat",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Lời cẩn án\" — một quyển thi, hai số phận: kẻ nhờ vả ngồi ghế Tể tướng, người nhận lời phải thắt cổ; câu ngắn, nhịp đều, không kết luận gắt",
+    "structure": "Mở (hook: quyển thi + lời nhờ vả + câu hỏi phép nước xử ai) / Thân (Tuân là ai -> mối hiềm khích 1694 -> quyển thi con Tể tướng -> phát giác -> hội bàn xử tội -> kẻ tố cáo cũng bị sử chê) / Cao trào (đọc Lời cẩn án) / Kết (người chép sử -> câu hỏi còn lại -> CTA trung lập)",
+    "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh; chỉ cảnh establishing, tuyệt đối không tái hiện cảnh chết chóc hay mặt nạn nhân thật",
+    "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng serial Án xưa: mở bằng hook theo góc chốt của scout, thân kể theo trình tự thời gian, cao trào đọc nguyên văn Lời cẩn án, kết bằng câu hỏi mở + CTA đăng ký trung lập (không đọc tên kênh)"
+  },
+  "duration_sec": 180,
+  "duration_target_s": 180,
+  "beat_duration_s": 15,
+  "target_word_count": "600-700",
+  "actual_word_count": 666,
+  "word_count": 666,
+  "beats_count": 12,
+  "qa_notes_applied": "12 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; góc chốt \"Lời cẩn án\"; chỉ kể lát cắt, không kể lại toàn bộ vụ án (tập 1 đã xong CĐ6 #2960); kỳ thi chốt khoa Hương Bính Tý 1696 theo research #3046, không khẳng định sự kiện 1697 nào, không ghi năm thi hành án; trích Lời cẩn án nguyên văn theo Cương mục q.34; không nhắc tên kênh trong kịch bản; chỉ cảnh establishing, không mô tả chi tiết hành hình",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo Khâm định Việt sử thông giám cương mục (quyển 34) và brief đầy đủ #3047 của scout (trả #3044), viết lại bằng lời văn mới cho nhịp kể chậm, pilot A2 Án xưa Việt Nam. Kỳ thi là khoa Hương Bính Tý 1696; không có diễn biến nào của vụ án vào năm 1697 theo kết luận research #3046 — năm 1697 chỉ là năm mất của Ngô Sách Tuân theo niên biểu tiểu sử, ngày thi hành án không có nguồn nào chép rõ. Research kiểm 1 lần duy nhất trước khi bàn giao.",
+  "sources": [
+    "Khâm định Việt sử thông giám cương mục, quyển 34 (nguồn chính — toàn bộ diễn biến + Lời cẩn án)",
+    "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn",
+    "Phan Huy Chú, Lịch triều hiến chương loại chí, \"Khoa mục chí\" (bối cảnh tổ chức trường thi thời Lê Trung Hưng)",
+    "Dân Việt — \"Bị khép tội thắt cổ chết vì tự ý sửa điểm bài thi\": https://danviet.vn/bi-khep-toi-that-co-chet-vi-tu-y-sua-diem-bai-thi-7777896475-d639131.html",
+    "Kenh14 — \"Người xưa chống gian lận thi cử như thế nào?\": https://kenh14.vn/nguoi-xua-chong-gian-lan-thi-cu-nhu-the-nao-20220814190347907.chn",
+    "Wikipedia tiếng Việt — \"Trịnh Căn\" (đối chiếu mốc, lưu ý: bài này ghi kỳ thi năm 1697, mâu thuẫn Bính Tý 1696 — xem research #3046): https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_C%C4%83n",
+    "Research #3046 (kết luận 1696/1697) + brief đầy đủ #3047 của scout (trả #3044)"
+  ],
+  "fact_check_sources": [
+    "Khâm định Việt sử thông giám cương mục, quyển 34",
+    "Đại Việt sử ký toàn thư tục biên",
+    "Phan Huy Chú, Lịch triều hiến chương loại chí, \"Khoa mục chí\"",
+    "Dân Việt (https://danviet.vn/bi-khep-toi-that-co-chet-vi-tu-y-sua-diem-bai-thi-7777896475-d639131.html)",
+    "Kenh14 (https://kenh14.vn/nguoi-xua-chong-gian-lan-thi-cu-nhu-the-nao-20220814190347907.chn)",
+    "Research #3046 — kết luận 1696, không có diễn biến 1697"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Ngô Sách Tuân",
+      "type": "nhân vật",
+      "note": "đọc 'Ngô Sách Tuân', nhân vật chính pilot A2"
+    },
+    {
+      "name": "Lê Hy",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Hy', Tham tụng, người nhờ vả"
+    },
+    {
+      "name": "Lê Thuyên",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thuyên', con trai Lê Hy"
+    },
+    {
+      "name": "Tô Hinh",
+      "type": "nhân vật",
+      "note": "đọc 'Tô Hinh', học trò của Lê Hy"
+    },
+    {
+      "name": "Ngô Hải",
+      "type": "nhân vật",
+      "note": "đọc 'Ngô Hải', Phó đô ngự sử, Đề điệu trường thi Thanh Hóa"
+    },
+    {
+      "name": "Phan Tự Cường",
+      "type": "nhân vật",
+      "note": "đọc 'Phan Tự Cường', Tham chính Thanh Hóa, người tố cáo"
+    },
+    {
+      "name": "Trịnh Căn",
+      "type": "nhân vật",
+      "note": "đọc 'Trịnh Căn', chúa Trịnh nắm quyền thực tế"
+    },
+    {
+      "name": "Tam Sơn",
+      "type": "địa danh",
+      "note": "đọc 'Tam Sơn', quê Ngô Sách Tuân, nay thuộc thị xã Từ Sơn, Bắc Ninh"
+    },
+    {
+      "name": "Đông Ngàn",
+      "type": "địa danh",
+      "note": "đọc 'Đông Ngàn', huyện quê Ngô Sách Tuân"
+    },
+    {
+      "name": "Thanh Hóa",
+      "type": "địa danh",
+      "note": "đọc 'Thanh Hóa', trường thi khoa Hương Bính Tý 1696"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "type": "sử liệu",
+      "note": "đọc 'Khâm định Việt sử thông giám cương mục', nguồn chính, quyển 34"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư tục biên",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Việt sử ký toàn thư tục biên', do chính Lê Hy biên soạn"
+    },
+    {
+      "name": "Quốc sử quán triều Nguyễn",
+      "type": "sử liệu",
+      "note": "đọc 'Quốc sử quán triều Nguyễn', tác giả Lời cẩn án"
+    },
+    {
+      "name": "Bính Tý",
+      "type": "niên hiệu",
+      "note": "đọc 'Bính Tý', khoa Hương năm 1696"
+    },
+    {
+      "name": "Bính Thìn",
+      "type": "niên hiệu",
+      "note": "đọc 'Bính Thìn', năm Ngô Sách Tuân đỗ tiến sĩ, 1676"
+    },
+    {
+      "name": "Thiêm đô ngự sử",
+      "type": "chức quan",
+      "note": "đọc 'Thiêm đô ngự sử', chức Phan Tự Cường được thăng"
+    },
+    {
+      "name": "Lại bộ Hữu thị lang",
+      "type": "chức quan",
+      "note": "đọc 'Lại bộ Hữu thị lang', chức Ngô Sách Tuân làm tới"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "scout (#3047, trả #3044) + techlead (#3041, trả #3038)",
+  "brief_task_id": 3047,
+  "previous_episode": "Tập 1 Serial 2 — Ngô Sách Tuân (1696) đã xong CĐ6 (#2960); pilot A2 chỉ lấy lát cắt \"Lời cẩn án\", không kể lại toàn bộ vụ án, không render/upload lại tập 1",
+  "compliance_notes": [
+    "Góc chính chốt theo brief #3047: lát cắt \"Lời cẩn án\" — một quyển thi, hai số phận",
+    "Kỳ thi chốt khoa Hương Bính Tý, tháng 10/1696 (Chính Hòa 17) theo research #3046; KHÔNG khẳng định bất kỳ sự kiện nào năm 1697; KHÔNG ghi năm thi hành án (không nguồn nào chép rõ); năm mất 1697 chỉ nêu kèm chú thích chưa rõ ngày thi hành án (beat 11)",
+    "ep_id ngo_sach_tuan_1696_hybrid theo chỉ đạo: research #3046 đã xác nhận không có diễn biến 1697 thật, giữ ep_id này",
+    "1694 là năm Sách Tuân tố cáo Lê Hy (tháng 7), KHÔNG phải năm kỳ thi — không dùng cụm \"kỳ thi nho học năm 1694\"",
+    "Không dùng nguồn afamily.vn (ghi sai người tố cáo là Mai Tùng, bịa \"được phép tự tử tại nhà\", trái Cương mục) — theo cảnh báo research #3046",
+    "Lời cẩn án trích nguyên văn theo brief #3047 (Cương mục q.34): beat 10 trích phần chính, beat 9 trích phần chê Phan Tự Cường",
+    "Không nhắc tên \"Dấu Vết Xưa\" trong kịch bản (M-07 CĐ0); kết bài CTA đăng ký kênh trung lập",
+    "Chỉ cảnh establishing (trường thi, kinh thành, bàn sử) — tuyệt đối không tái hiện cảnh chết chóc / mặt nạn nhân thật; dùng \"tội giảo\" / \"thắt cổ\" đúng như sử chép, không mô tả chi tiết hành hình",
+    "Giọng CĐ2 sau này: chỉ dùng KorvaTTS huu_dat duy nhất",
+    "narration_tts thuần tiếng Việt có dấu, không chữ số thô, không phần trăm, không gạch chéo, không viết tắt; narration_display == narration_tts ở mọi beat",
+    "2 shorts_candidates theo đúng brief #3047 (định dạng pilot AGY duyệt #3036: 2 Shorts), không áp chuẩn 6 candidates của tập dài (#2697); Short 1 = beats 5-6 (30s), Short 2 = beats 7-9 (45s), không chồng lấn",
+    "File CĐ0 tập 1 do AGY chuyển (#3045) chưa tới tay writer lúc viết (task AGY vẫn chạy nền); pilot chỉ lấy lát cắt Lời cẩn án nên không trùng beat tập 1 theo thiết kế — research/AGY đối chiếu file tập 1 khi duyệt CĐ0",
+    "Tập 1 Serial 2 đã xong CĐ6 #2960 — KHÔNG render/upload lại"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 5,
+      "end_beat": 6,
+      "hook_title": "Quyển thi của con Tể tướng",
+      "cta_text": "Nghe trọn lát cắt Lời cẩn án trong pilot A2 của Án xưa."
+    },
+    {
+      "start_beat": 7,
+      "end_beat": 9,
+      "hook_title": "Kẻ tố cáo cũng bị sử chê",
+      "cta_text": "Nghe trọn lát cắt Lời cẩn án trong pilot A2 của Án xưa."
+    }
+  ],
+  "narration_tts": "Một quyển thi không đủ điểm đỗ. Một lời nhờ vả của Tể tướng. Và một vị tiến sĩ phải thắt cổ vì nó. Đêm nay, ta kể lát cắt của một vụ án đã kể trọn trong tập trước, nhưng có một câu sử phê mà tập trước chưa xoáy sâu. Người nhận lời là Ngô Sách Tuân, Phó chủ khảo trường thi Thanh Hóa. Người nhờ vả là Tham tụng Lê Hy, ngồi ghế Tể tướng. Tội của hai người, sử nói là như nhau. Vậy mà chỉ một người chết. Câu hỏi của tập này là: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả? Trước hết, Ngô Sách Tuân là ai? Ông là người xã Tam Sơn, huyện Đông Ngàn, con nhà khoa bảng, cha và anh trai cùng đỗ tiến sĩ, làm quan to. Ông đỗ tiến sĩ năm Bính Thìn một nghìn sáu trăm bảy mươi sáu, khi hai mươi chín tuổi, rồi làm quan tới chức Lại bộ Hữu thị lang. Tháng bảy năm một nghìn sáu trăm chín mươi tư, Sách Tuân tố cáo Tham tụng Lê Hy lên triều đình, vì Lê Hy lén đưa con là Lê Thuyên và học trò Tô Hinh vào quan trường. Vua xét thấy không đủ bằng cớ nên giáng chức Sách Tuân. Hai người giữ mối hiềm khích từ đó. Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết. Quyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách. Quan Đề điệu trường thi là Phó đô ngự sử Ngô Hải biết chuyện, thề với Sách Tuân sẽ giấu kín. Nhưng quan Tham chính Thanh Hóa là Phan Tự Cường phát giác được, tâu lên. Vụ gian lận thi cử vỡ lở ngay trong kỳ thi. Triều đình giao cho các quan văn võ họp bàn, khép Sách Tuân vào tội giảo. Ngô Hải vì không biết lòng chính trực nên bị bãi chức. Các quan giám khảo và phúc khảo đều bị phạt. Phan Tự Cường được thăng chức Thiêm đô ngự sử. Còn bố con Lê Hy thì không ai bị xét hỏi gì. Lời cẩn án còn chê cả người tố cáo. Phan Tự Cường biết hạch tội Sách Tuân mà không một lời nào đả động đến Lê Hy, thế thì so với người nịnh hót Lê Hy cũng chẳng hơn kém nhau bao nhiêu vậy. Tự Cường cũng cùng một loại với Sách Tuân mà thôi. Sử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa! Còn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ. Một quyển thi, hai số phận. Kẻ nhờ vả ngồi ghế Tể tướng, người nhận lời phải thắt cổ. Câu hỏi của Lời cẩn án vẫn còn đó: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả? Nếu bạn muốn nghe thêm những vụ án xưa, hãy nhấn đăng ký để không bỏ lỡ tập sau.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Một quyển thi không đủ điểm đỗ. Một lời nhờ vả của Tể tướng. Và một vị tiến sĩ phải thắt cổ vì nó. Đêm nay, ta kể lát cắt của một vụ án đã kể trọn trong tập trước, nhưng có một câu sử phê mà tập trước chưa xoáy sâu.",
+      "narration_tts": "Một quyển thi không đủ điểm đỗ. Một lời nhờ vả của Tể tướng. Và một vị tiến sĩ phải thắt cổ vì nó. Đêm nay, ta kể lát cắt của một vụ án đã kể trọn trong tập trước, nhưng có một câu sử phê mà tập trước chưa xoáy sâu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall courtyard at dawn, rows of low desks, a sealed exam paper lying on one desk, soft morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 2,
+      "section": "Hook",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Người nhận lời là Ngô Sách Tuân, Phó chủ khảo trường thi Thanh Hóa. Người nhờ vả là Tham tụng Lê Hy, ngồi ghế Tể tướng. Tội của hai người, sử nói là như nhau. Vậy mà chỉ một người chết. Câu hỏi của tập này là: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả?",
+      "narration_tts": "Người nhận lời là Ngô Sách Tuân, Phó chủ khảo trường thi Thanh Hóa. Người nhờ vả là Tham tụng Lê Hy, ngồi ghế Tể tướng. Tội của hai người, sử nói là như nhau. Vậy mà chỉ một người chết. Câu hỏi của tập này là: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả?",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a palace corridor, a mandarin robe and an exam paper resting on a wooden table, seen from a distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 58
+    },
+    {
+      "beat": 3,
+      "section": "Người nhận lời",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Trước hết, Ngô Sách Tuân là ai? Ông là người xã Tam Sơn, huyện Đông Ngàn, con nhà khoa bảng, cha và anh trai cùng đỗ tiến sĩ, làm quan to. Ông đỗ tiến sĩ năm Bính Thìn một nghìn sáu trăm bảy mươi sáu, khi hai mươi chín tuổi, rồi làm quan tới chức Lại bộ Hữu thị lang.",
+      "narration_tts": "Trước hết, Ngô Sách Tuân là ai? Ông là người xã Tam Sơn, huyện Đông Ngàn, con nhà khoa bảng, cha và anh trai cùng đỗ tiến sĩ, làm quan to. Ông đỗ tiến sĩ năm Bính Thìn một nghìn sáu trăm bảy mươi sáu, khi hai mươi chín tuổi, rồi làm quan tới chức Lại bộ Hữu thị lang.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet village lane at dusk, a scholar in old robes walking away into mist, tiled roofs in the distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 60
+    },
+    {
+      "beat": 4,
+      "section": "Mối hiềm khích",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Tháng bảy năm một nghìn sáu trăm chín mươi tư, Sách Tuân tố cáo Tham tụng Lê Hy lên triều đình, vì Lê Hy lén đưa con là Lê Thuyên và học trò Tô Hinh vào quan trường. Vua xét thấy không đủ bằng cớ nên giáng chức Sách Tuân. Hai người giữ mối hiềm khích từ đó.",
+      "narration_tts": "Tháng bảy năm một nghìn sáu trăm chín mươi tư, Sách Tuân tố cáo Tham tụng Lê Hy lên triều đình, vì Lê Hy lén đưa con là Lê Thuyên và học trò Tô Hinh vào quan trường. Vua xét thấy không đủ bằng cớ nên giáng chức Sách Tuân. Hai người giữ mối hiềm khích từ đó.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a grand court hall, officials in robes standing in rows, a memorial scroll presented on a desk, seen from behind at a distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 58
+    },
+    {
+      "beat": 5,
+      "section": "Quyển thi của con Tể tướng",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.",
+      "narration_tts": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall, rows of candidates writing at low desks, a sealed exam paper in the foreground, morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 6,
+      "section": "Quyển thi của con Tể tướng",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Quyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.",
+      "narration_tts": "Quyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand passing a sealed exam paper across a wooden desk to examiners, wide angle, no faces. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 7,
+      "section": "Phát giác",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Quan Đề điệu trường thi là Phó đô ngự sử Ngô Hải biết chuyện, thề với Sách Tuân sẽ giấu kín. Nhưng quan Tham chính Thanh Hóa là Phan Tự Cường phát giác được, tâu lên. Vụ gian lận thi cử vỡ lở ngay trong kỳ thi.",
+      "narration_tts": "Quan Đề điệu trường thi là Phó đô ngự sử Ngô Hải biết chuyện, thề với Sách Tuân sẽ giấu kín. Nhưng quan Tham chính Thanh Hóa là Phan Tự Cường phát giác được, tâu lên. Vụ gian lận thi cử vỡ lở ngay trong kỳ thi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a denunciation memorial scroll unrolled on a wooden desk, an ink brush beside it, a window with daylight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 47
+    },
+    {
+      "beat": 8,
+      "section": "Hội bàn xử tội",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Triều đình giao cho các quan văn võ họp bàn, khép Sách Tuân vào tội giảo. Ngô Hải vì không biết lòng chính trực nên bị bãi chức. Các quan giám khảo và phúc khảo đều bị phạt. Phan Tự Cường được thăng chức Thiêm đô ngự sử. Còn bố con Lê Hy thì không ai bị xét hỏi gì.",
+      "narration_tts": "Triều đình giao cho các quan văn võ họp bàn, khép Sách Tuân vào tội giảo. Ngô Hải vì không biết lòng chính trực nên bị bãi chức. Các quan giám khảo và phúc khảo đều bị phạt. Phan Tự Cường được thăng chức Thiêm đô ngự sử. Còn bố con Lê Hy thì không ai bị xét hỏi gì.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient court council hall, empty seats in rows, a single verdict scroll on a desk, solemn morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 60
+    },
+    {
+      "beat": 9,
+      "section": "Kẻ tố cáo cũng bị sử chê",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Lời cẩn án còn chê cả người tố cáo. Phan Tự Cường biết hạch tội Sách Tuân mà không một lời nào đả động đến Lê Hy, thế thì so với người nịnh hót Lê Hy cũng chẳng hơn kém nhau bao nhiêu vậy. Tự Cường cũng cùng một loại với Sách Tuân mà thôi.",
+      "narration_tts": "Lời cẩn án còn chê cả người tố cáo. Phan Tự Cường biết hạch tội Sách Tuân mà không một lời nào đả động đến Lê Hy, thế thì so với người nịnh hót Lê Hy cũng chẳng hơn kém nhau bao nhiêu vậy. Tự Cường cũng cùng một loại với Sách Tuân mà thôi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old chronicle book open on a wooden desk, a brush writing in the margin, candlelight, mist outside the window. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 55
+    },
+    {
+      "beat": 10,
+      "section": "Lời cẩn án — Cao trào",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Sử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!",
+      "narration_tts": "Sử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient chronicle book open on a wooden desk, candlelight, a brush resting beside it, quiet archive room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 57
+    },
+    {
+      "beat": 11,
+      "section": "Người chép sử",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Còn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+      "narration_tts": "Còn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a historian study with stacks of chronicle books, one book open under lamplight, no people in frame. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 57
+    },
+    {
+      "beat": 12,
+      "section": "Kết",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Một quyển thi, hai số phận. Kẻ nhờ vả ngồi ghế Tể tướng, người nhận lời phải thắt cổ. Câu hỏi của Lời cẩn án vẫn còn đó: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả? Nếu bạn muốn nghe thêm những vụ án xưa, hãy nhấn đăng ký để không bỏ lỡ tập sau.",
+      "narration_tts": "Một quyển thi, hai số phận. Kẻ nhờ vả ngồi ghế Tể tướng, người nhận lời phải thắt cổ. Câu hỏi của Lời cẩn án vẫn còn đó: phép nước xử ai, kẻ ra tay, hay kẻ nhờ vả? Nếu bạn muốn nghe thêm những vụ án xưa, hãy nhấn đăng ký để không bỏ lỡ tập sau.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet village lane at dawn, mist lifting over old rooftops, a lone scholar silhouette walking away in the distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 58
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "title": "Án xưa Việt Nam — Serial 2, Tập 3: Dương Nhật Lễ (1369/1370)",
+  "series": "Án xưa Việt Nam",
+  "episode": "Serial 2 — Tập 3: Dương Nhật Lễ (1369/1370) (~10 phút)",
+  "ep_id": "duong_nhat_le_1369_1370",
+  "ref": "Task #3063 (scout, viết CĐ0 ngay theo luồng v3, trả #3062 của techlead); lộ trình 3 bên chốt tại #2374/#2376/#2379; quyết định nghiệm thu Hybrid #3057 + đề xuất M-06 #3060, AGY xác nhận; góc \"Vị vua không mang họ Trần\"; fact-check xong; schema theo tập 2 le_van_thinh_1095_1096_script.json",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết và ý kiến hiện đại ghi rõ là giả thuyết, ý kiến; hai nguồn khác nhau thì nêu cả hai; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh",
+  "style_analysis": {
+    "video": "Kênh Án xưa Việt Nam — video dài kể chậm theo trạm đời, giọng đều ru ngủ",
+    "format": "Serial 2 Án xưa Việt Nam (khung: án triều đình — quyền lực, oan khuất, phép nước); tập 3, ~10 phút, bài nghiệm thu Hybrid",
+    "narration": "Giọng tả sử trầm/chậm/cuốn hút; góc kể chốt \"Vị vua không mang họ Trần\" — kể theo trình tự thời gian, hai cuộc đảo chính làm trục, coda mẹ sang Chiêm Thành"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "1900-2100",
+  "actual_word_count": 2078,
+  "word_count": 2078,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15s/beat; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; góc chốt \"Vị vua không mang họ Trần\"; chỉ kể 1 lần trốn dưới gầm cầu; không nêu tuổi tuyệt đối; không nêu ngày mất; nêu cả hai mốc tháng hại Thái hậu; chi tiết sách Trung Quốc chỉ ở tầng ghi nhận, không dùng làm sự thật; không nhắc tên kênh trong kịch bản; không bịa số view đối thủ",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Kịch bản kể lại theo Đại Việt sử ký toàn thư, Bản kỷ quyển 7 và task #3063 của scout (trả #3062 TechLead), viết lại bằng lời văn mới cho nhịp kể chậm, tập 3 serial 2 Án xưa Việt Nam, bài nghiệm thu Hybrid. Chi tiết nào là ý kiến hiện đại hay sách Trung Quốc thì ghi rõ tầng nguồn; điểm chưa xác minh thì nêu rõ, không bịa đặt sự kiện.",
+  "sources": [
+    "Đại Việt sử ký toàn thư (ĐVSKTT), Bản kỷ quyển 7 — thân thế, di chiếu, lên ngôi, sứ Minh, đảo chính, phế truất, giam cầm, cái chết, hậu quả Chiêm Thành",
+    "Task #3063 của scout (trả #3062 TechLead, luồng v3) — góc kể, diễn biến bắt buộc, 6 Shorts, điểm chưa xác minh",
+    "Quyết định nghiệm thu Hybrid #3057 + đề xuất M-06 #3060 (AGY xác nhận); lộ trình 3 bên #2374/#2376/#2379",
+    "Video góc \"oan hay tiếm ngôi\" của kênh Bí Ẩn Sử Việt (đăng khoảng 10/11/2026) — chỉ dùng làm mốc phân biệt góc kể, không lấy số view"
+  ],
+  "fact_check_sources": [
+    "Đại Việt sử ký toàn thư, Bản kỷ quyển 7",
+    "Task #3063 của scout (trả #3062 TechLead)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Dương Nhật Lễ",
+      "type": "nhân vật",
+      "note": "đọc 'Dương Nhật Lễ', nhân vật chính tập 3 serial 2"
+    },
+    {
+      "name": "Dương Khương",
+      "type": "nhân vật",
+      "note": "đọc 'Dương Khương', kép hát, cha ruột Nhật Lễ"
+    },
+    {
+      "name": "Vương mẫu",
+      "type": "nhân vật",
+      "note": "đọc 'Vương mẫu', mẹ Nhật Lễ, đào hát vai Tây Vương Mẫu"
+    },
+    {
+      "name": "Trần Nguyên Dục",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nguyên Dục', Cung Túc vương, cha nuôi Nhật Lễ"
+    },
+    {
+      "name": "Trần Dụ Tông",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Dụ Tông', vua để di chiếu truyền ngôi"
+    },
+    {
+      "name": "Hiến Từ Thái hậu",
+      "type": "nhân vật",
+      "note": "đọc 'Hiến Từ Thái hậu', Thái hậu đồng ý di chiếu"
+    },
+    {
+      "name": "Nguyên Trác",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyên Trác', Thái tể, chủ mưu đảo chính lần 1"
+    },
+    {
+      "name": "Trần Phủ",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Phủ', Thái sư, sau lên ngôi là Trần Nghệ Tông"
+    },
+    {
+      "name": "Trần Kính",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Kính', Hữu Tướng quốc"
+    },
+    {
+      "name": "Trần Ngô Lang",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Ngô Lang', Thiếu úy, đồng mưu với Trần Phủ"
+    },
+    {
+      "name": "Trần Nguyên Đán",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nguyên Đán', hẹn gặp ở sông Đại Lại"
+    },
+    {
+      "name": "Trương Dĩ Ninh",
+      "type": "nhân vật",
+      "note": "đọc 'Trương Dĩ Ninh', sứ nhà Minh"
+    },
+    {
+      "name": "Đỗ Thuấn Khâm",
+      "type": "nhân vật",
+      "note": "đọc 'Đỗ Thuấn Khâm', sứ sang nhà Minh báo tang cầu phong"
+    },
+    {
+      "name": "Chế Bồng Nga",
+      "type": "nhân vật",
+      "note": "đọc 'Chế Bồng Nga', vua Chiêm Thành đánh Thăng Long"
+    },
+    {
+      "name": "Trần Nhật Kiên",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Nhật Kiên', tên ngoại giao của Nhật Lễ"
+    },
+    {
+      "name": "Thăng Long",
+      "type": "địa danh",
+      "note": "đọc 'Thăng Long', kinh đô"
+    },
+    {
+      "name": "Đà Giang",
+      "type": "địa danh",
+      "note": "đọc 'Đà Giang', nơi Trần Phủ tránh ra"
+    },
+    {
+      "name": "Đại Lại",
+      "type": "địa danh",
+      "note": "đọc 'Đại Lại', sông hẹn gặp đảo chính lần 2"
+    },
+    {
+      "name": "Giang Khẩu",
+      "type": "địa danh",
+      "note": "đọc 'Giang Khẩu', phường giam Nhật Lễ"
+    },
+    {
+      "name": "Đại Mông",
+      "type": "địa danh",
+      "note": "đọc 'Đại Mông', núi chôn Nhật Lễ"
+    },
+    {
+      "name": "Chiêm Thành",
+      "type": "địa danh",
+      "note": "đọc 'Chiêm Thành'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "scout",
+  "brief_task_id": 3063,
+  "previous_episode": "Tập 2 — Lê Văn Thịnh (1095/1096), serial 2 Án xưa Việt Nam; cầu nối: tập 2 tội chưa chứng minh, suýt chết vì một con hổ trong sương -> tập 3 ngai vàng thuộc về họ hay thuộc về người được di chiếu chọn",
+  "compliance_notes": [
+    "Góc chính chốt theo task #3063: Vị vua không mang họ Trần; KHÔNG kể theo góc oan hay tiếm ngôi / đứa con hư bị hắt hủi",
+    "Chỉ kể 1 lần trốn dưới gầm cầu (đêm 20/9 Canh Tuất); báo cáo scout 03/12 ghi 2 lần nhưng chưa xác minh được lần 2 — research kiểm lại",
+    "KHÔNG nêu tuổi tuyệt đối / năm sinh 1349 (mâu thuẫn với 'không rõ thọ bao nhiêu tuổi' trong cùng bài)",
+    "KHÔNG nêu ngày mất (infobox 7/12/1370 vs mốc giam 21/11 âm lịch — research đối chiếu Toàn thư rồi chốt)",
+    "Tháng hại Hiến Từ Thái hậu: kể theo ĐVSKTT là tháng 12 Kỷ Dậu, đồng thời nêu mốc tháng 11 trong bài về Trần Nghệ Tông (beat 16), không giấu mốc còn lại — research đối chiếu",
+    "Chi tiết 'quỳ dài dập đầu nhận ấn' + dâng cống nữ chỉ từ sách Trung Quốc: KHÔNG dùng làm sự thật, chỉ ghi nhận ở tầng sách Trung Quốc (beat 33)",
+    "Ý kiến hiện đại Trần Xuân Sinh ('đứa con hư') chỉ ở tầng 'có ý kiến cho rằng' (beat 34), không trình bày như sự thật",
+    "Không bịa số view đối thủ (chưa lấy được số cụ thể)",
+    "Không nhắc tên kênh trong kịch bản (M-07 CĐ0); kết bài kêu gọi đăng ký kênh trung lập",
+    "Đã áp dụng 3 điểm siết theo quyết định #3064 của TechLead (scout chuyển ở #3067): mở bài bằng câu hỏi di chiếu/chính danh (beat 2), tiêu đề không dùng cụm oan hay tiếm ngôi / đứa con hư bị hắt hủi của đối thủ, giữ khung phép nước xuyên suốt + đủ 2 cuộc đảo chính; các điểm chưa xác minh giữ nguyên trạng thái để research chốt",
+    "Bài nghiệm thu Hybrid: KHÔNG viết kịch bản riêng cho clip Flow; 4 beat ứng viên nhúng clip Flow xem hybrid_motion_candidates; 6 shorts_candidates, 2 Shorts đầu là tối thiểu bắt buộc cho nghiệm thu",
+    "File phân tích của scout (scout-phan-tich-duong-nhat-le-serial2-tap3-2026-12-05.md) không có trên VM writer; CĐ0 viết theo toàn văn brief trong task #3063"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Vị vua duy nhất nhà Trần không mang họ Trần",
+      "cta_text": "Nghe trọn vụ án Dương Nhật Lễ trong tập mới của Án xưa."
+    },
+    {
+      "start_beat": 17,
+      "end_beat": 19,
+      "hook_title": "Một đêm nấp dưới cầu mới",
+      "cta_text": "Nghe trọn vụ án Dương Nhật Lễ trong tập mới của Án xưa."
+    },
+    {
+      "start_beat": 4,
+      "end_beat": 6,
+      "hook_title": "Bà mẹ đào hát và vở Vương Mẫu hiến bàn đào",
+      "cta_text": "Nghe trọn câu chuyện trong tập mới của Án xưa."
+    },
+    {
+      "start_beat": 14,
+      "end_beat": 16,
+      "hook_title": "Đầu độc Thái hậu đã đưa mình lên ngôi",
+      "cta_text": "Nghe trọn vụ án Dương Nhật Lễ trong tập mới của Án xưa."
+    },
+    {
+      "start_beat": 26,
+      "end_beat": 28,
+      "hook_title": "Cái bẫy lọ vàng trong ngục",
+      "cta_text": "Nghe trọn vụ án Dương Nhật Lễ trong tập mới của Án xưa."
+    },
+    {
+      "start_beat": 29,
+      "end_beat": 31,
+      "hook_title": "Mẹ sang Chiêm Thành cầu cứu — Thăng Long cháy",
+      "cta_text": "Nghe trọn vụ án Dương Nhật Lễ trong tập mới của Án xưa."
+    }
+  ],
+  "hybrid_motion_candidates": [
+    {
+      "beat": 5,
+      "scene": "Sân khấu chèo Vương mẫu hiến bàn đào",
+      "note": "Ứng viên nhúng clip Flow ở CĐ4; không viết kịch bản riêng cho clip"
+    },
+    {
+      "beat": 18,
+      "scene": "Đêm nấp dưới cầu mới",
+      "note": "Ứng viên nhúng clip Flow ở CĐ4; không viết kịch bản riêng cho clip"
+    },
+    {
+      "beat": 27,
+      "scene": "Cái bẫy lọ vàng trong ngục",
+      "note": "Ứng viên nhúng clip Flow ở CĐ4; không viết kịch bản riêng cho clip"
+    },
+    {
+      "beat": 29,
+      "scene": "Mẹ sang Chiêm Thành cầu cứu",
+      "note": "Ứng viên nhúng clip Flow ở CĐ4; không viết kịch bản riêng cho clip"
+    }
+  ],
+  "narration_tts": "Nhà Trần có một vị vua không mang họ Trần. Ông lên ngôi bằng di chiếu của vua trước, được Thái hậu đồng ý. Vậy mà chính sử không gọi ông là vua. Ta kể Dương Nhật Lễ, người mất ngôi không bằng bản án, mà bằng hai cuộc đảo chính. Câu hỏi của tập này là ngai vàng thuộc về họ Trần, hay thuộc về người được di chiếu chọn. Khi một người ngoài họ ngồi lên ngai, phép nước sẽ trả lời ra sao. Câu trả lời đến bằng hai đêm đảo chính. Mọi sự kiện trong tập này đều theo Đại Việt sử ký toàn thư, Bản kỷ quyển bảy. Chỗ nào là lời sách Trung Quốc, chỗ nào là ý kiến hiện đại, chỗ nào chưa xác minh, ta sẽ nói rõ từng chỗ. Không gì được kể như sự thật khi nguồn chưa chốt. Dương Nhật Lễ là con ruột của kép hát Dương Khương. Mẹ ông là đào hát, hay diễn vai Tây Vương Mẫu trong vở Vương Mẫu hiến bàn đào, nên gọi bà là Vương mẫu. Bà mang thai thì Cung Túc vương Trần Nguyên Dục lấy bà làm vợ, nhận con làm con mình. Hãy hình dung sân khấu chèo đêm ấy. Một đào hát đóng vai Tây Vương Mẫu, dâng đào tiên giữa tiếng trống và ánh đèn dầu. Khán giả không ai biết đứa con bà mang trong bụng sẽ ngồi lên ngai vàng. Thân thế một vị vua bắt đầu từ một vai diễn như thế. Trần Nguyên Dục là con đích trưởng của vua, nhưng mất sớm. Con của ông, theo lệ, vẫn có thể được nối ngôi. Hiến Từ Thái hậu sau này cũng lấy lý do ấy mà đồng ý cho Nhật Lễ lên ngôi. Một đứa trẻ không mang họ Trần, nhờ vậy bước vào hàng kế vị. Trần Dụ Tông mất ngày hai mươi lăm tháng năm, năm Kỷ Dậu, tức ngày hai mươi chín tháng sáu, năm một nghìn ba trăm sáu mươi chín. Vua không có con, nên để lại di chiếu truyền ngôi cho Nhật Lễ. Một di chiếu, một cái tên ngoài họ Trần, cả triều đình phải chọn phe. Hiến Từ Thái hậu đồng ý, vì Nguyên Dục là con đích trưởng mất sớm, nên con ông được kế vị là hợp lẽ. Ngày mười lăm tháng sáu, năm Kỷ Dậu, tức ngày mười tám tháng bảy, Nhật Lễ lên ngôi, đặt niên hiệu Đại Định. Triều Trần có vua mới, họ Dương. Vua mới bổ Nguyên Trác làm Thái tể, Trần Phủ làm Thái sư, Trần Kính làm Hữu Tướng quốc. Những cái tên ấy sẽ đứng ở hai phía của hai cuộc đảo chính. Lúc này, họ cùng quỳ dưới một ngai vàng, không ai nói ra điều cả triều đang nghĩ: vua không mang họ Trần. Ít lâu sau, sứ nhà Minh là Trương Dĩ Ninh sang sắc phong. Ông sang thì Dụ Tông đã mất, và ông không chịu phong cho Nhật Lễ. Với nhà Minh, người ngồi trên ngai Thăng Long phải mang họ Trần. Trong mắt sứ thần, Nhật Lễ chỉ là một cái tên lạ. Tên ngoại giao của Nhật Lễ là Trần Nhật Kiên. Triều đình cử Đỗ Thuấn Khâm sang nhà Minh báo tang và cầu phong, nghĩa là xin thiên triều công nhận vua mới. Nhưng khi sứ thần đã lắc đầu một lần, con đường cầu phong dài hơn, ngai vàng chông chênh hơn. Lên ngôi rồi, Nhật Lễ bỏ bê triều chính. Sử chép ông rượu chè, không lo việc nước. Một vị vua lên ngôi bằng di chiếu, lẽ ra phải giữ mình cẩn trọng hơn ai hết. Nhưng ông làm ngược lại, và sự hối hận lớn dần trong cung. Ông đón cha ruột Dương Khương vào triều, cho làm Lệnh thư gia. Một kép hát bước vào triều đình, ngồi vào chức quan. Rồi ông nuôi ý định đổi họ của triều đình, từ Trần sang Dương. Đó là ý định đổi tên cả một triều đại. Hãy dừng ở ý định ấy. Vua mang họ Trần thì triều là triều Trần. Vua đổi sang họ Dương, triều đình sẽ mang tên gì. Với tôn thất nhà Trần, đó không phải câu hỏi về tên gọi, mà là câu hỏi triều đại này còn là của họ Trần hay không. Hiến Từ Thái hậu hối hận vì chính bà đã đồng ý cho Nhật Lễ lên ngôi. Sử chép bà bị đầu độc ngày mười bốn tháng mười hai, năm Kỷ Dậu, tức ngày mười hai tháng giêng năm sau. Người ta nói chính ông đã trừ bà. Xin ghi rõ một điểm chưa chốt. Có bản khác, bài viết về Trần Nghệ Tông, ghi Thái hậu bị hại vào tháng mười một, không phải tháng mười hai. Hai mốc lệch nhau một tháng. Tập này kể theo Đại Việt sử ký toàn thư, để research đối chiếu mốc còn lại. Đảo chính lần thứ nhất đến vào đêm hai mươi tháng chín, năm Canh Tuất, tức ngày chín tháng mười, năm một nghìn ba trăm bảy mươi. Nguyên Trác đem tôn thất vào thành, định bắt Nhật Lễ trong đêm. Nhưng đêm ấy, vua không ở chỗ người ta tưởng. Nhật Lễ trèo tường, chạy trốn, rồi nấp dưới gầm cầu mới. Cả đêm, ông nằm im dưới cầu, nghe tiếng chân người lùng sục trên đầu. Một vị vua, trong đêm đảo chính, không còn ngai vàng, không còn thị vệ, chỉ còn một gầm cầu tối và hơi nước lạnh. Sáng ra, cuộc đảo chính tan vỡ. Nhật Lễ bắt giết Nguyên Trác cùng mười bảy người chủ mưu. Người từng được bổ làm Thái tể, giờ chết dưới lệnh của ông. Đảo chính lần thứ nhất kết thúc bằng máu, nhưng tôn thất nhà Trần chỉ đổi cách đánh. Trần Phủ tránh ra Đà Giang, rồi hẹn Trần Kính, Trần Nguyên Đán và Thiên Ninh công chúa gặp nhau ở sông Đại Lại. Họ bàn làm lại một cuộc đảo chính kín đáo hơn, chắc chắn hơn. Lần này, họ cần một người ở bên trong cung của Nhật Lễ. Người ấy là Thiếu úy Trần Ngô Lang. Nhật Lễ tin dùng Ngô Lang, cho ông ở gần mình. Nhưng Ngô Lang thực ra đã đồng mưu với Trần Phủ từ trước, bí mật đưa quân theo Trần Phủ, trong khi vẫn đứng bên Nhật Lễ như bề tôi trung thành. Hãy nhớ tên Ngô Lang, vì số phận của ông và của Nhật Lễ sẽ gặp nhau một lần nữa, trong ngục tối. Còn lúc này, cuộc đảo chính lần thứ hai khép vòng. Trần Phủ có quân, có tôn thất, có người trong cung. Nhật Lễ chỉ còn ngai vàng. Ngày mười ba tháng mười một, năm Canh Tuất, tức ngày mồng một tháng mười hai, Nhật Lễ bị phế làm Hôn Đức công. Phế làm công, nghĩa là tước ngôi vua, giáng xuống hàng công tước. Người từng ngồi trên ngai vàng hợp pháp chỉ còn một tước hiệu. Ngày mười lăm tháng mười một, Trần Phủ lên ngôi, tức vua Trần Nghệ Tông. Triều Trần lại có vua mang họ Trần. Mọi chuyện diễn ra nhanh, gọn, như thể ngai vàng chưa từng thuộc về người khác. Nhưng người ta vẫn phải xử lý Nhật Lễ, vì ông còn sống. Ngày hai mươi mốt tháng mười một, Nhật Lễ bị giam ở phường Giang Khẩu, cùng con trai ông, tên Liễu. Một cựu vua trong ngục, một đứa trẻ trong ngục. Sử không chép nhiều về những ngày ấy, chỉ chép một cái bẫy và một cái chết trong ngục tối. Trong ngục, Nhật Lễ lừa gọi Ngô Lang đến. Ông nói: Ta có lọ vàng chôn trong cung. Ngô Lang nghe thấy vàng thì đến, quỳ xuống nghe ông nói. Đúng lúc ấy, Nhật Lễ bóp cổ giết chết Ngô Lang ngay trong ngục. Người đồng mưu chết dưới tay người mình đã phản. Hãy hình dung cảnh ấy. Một nhà ngục tối, một người quỳ xuống vì nghe đến vàng, và một bàn tay siết cổ từ phía sau. Không có thị vệ, không có chứng nhân, chỉ có lời sử chép lại. Ngô Lang chết vì tham, Nhật Lễ giết người vì hết đường lui. Nghệ Tông hạ lệnh đánh chết Nhật Lễ và con là Liễu, rồi chôn ở núi Đại Mông. Một vị vua, một đứa trẻ, cùng chết trong một án lệnh ngắn ngủi. Sử không chép ngày mất của Nhật Lễ, nên tập này cũng không nêu ngày mất. Mẹ của Nhật Lễ, bà Vương mẫu, không ngồi yên. Bà sang Chiêm Thành cầu cứu, xin vua Chiêm Thành là Chế Bồng Nga đem quân đánh Thăng Long, để trả thù cho con. Một bà mẹ đào hát, mất con rồi, kéo một đội quân ngoại bang về kinh đô. Năm một nghìn ba trăm bảy mươi mốt, Chế Bồng Nga đánh Thăng Long, đốt phá cung thất. Kinh đô cháy, cung điện cháy. Cái giá của hai cuộc đảo chính không chỉ trả bằng máu trong cung, mà còn bằng lửa từ bên ngoài. Chuyện của Nhật Lễ không dừng ở ngục Giang Khẩu. Từ đây, ta rời dòng sự kiện để soi lại nguồn. Chuyện vừa kể lấy từ chính sử, Đại Việt sử ký toàn thư. Nhưng không phải mọi chi tiết đều cùng một tầng tin cậy. Có lời chép từ sách Trung Quốc, có ý kiến người đời sau, có điểm nguồn chưa chốt. Tầng thứ nhất là chính sử. Thân thế, di chiếu, hai cuộc đảo chính, việc phế truất và cái chết trong ngục đều theo Bản kỷ quyển bảy. Đây là tầng vững nhất của tập này, và là xương sống của mọi beat vừa qua. Tầng thứ hai là sách Trung Quốc. Những chi tiết như lễ nghi nhận ấn hay việc dâng cống nữ chỉ có trong sách Trung Quốc, không có trong chính sử nước ta. Tập này không dùng chúng làm sự thật, chỉ ghi nhận sách Trung Quốc có chép như vậy. Tầng thứ ba là ý kiến hiện đại. Có ý kiến cho rằng Nhật Lễ chỉ là một đứa con hư, ham chơi mà mất nước. Đó là một cách nhìn, không phải sự thật sử chép. Tập này kể ông lên ngôi hợp pháp rồi tự đánh mất ngai vàng. Còn những điểm chưa xác minh. Scout ghi hai lần trốn dưới gầm cầu, nhưng chỉ xác minh được một lần, đêm hai mươi tháng chín. Tập này chỉ kể một lần, để research kiểm lại lần thứ hai. Năm sinh của Nhật Lễ cũng chưa chốt, nên tập này không nêu tuổi. Ngày mất của Nhật Lễ cũng chưa chốt, vì một nguồn ghi một ngày, còn mốc giam giữ lại theo lịch âm. Tháng hại Thái hậu thì hai nguồn lệch nhau một tháng, như đã nói. Những điểm ấy, research sẽ đối chiếu với Toàn thư rồi chốt. Ta quay lại câu hỏi đầu tập. Ngai vàng thuộc về họ, hay thuộc về người được di chiếu chọn. Nhật Lễ lên ngôi hợp pháp mà chính sử không công nhận là vua. Với nhà Trần, ngai vàng không chỉ là di chiếu, mà còn là họ, là dòng máu, là tên gọi của triều đại. Điều đáng nhớ không phải cái chết trong ngục, mà là cách ông mất ngôi. Không bản án nào kết tội ông, không phiên xử nào. Chỉ có hai cuộc đảo chính, một đêm nấp dưới cầu, một cái bẫy lọ vàng. Phép nước, trong chuyện này, đi bằng đường dao kiếm, không đi bằng đường xét xử. Dương Nhật Lễ ngồi trên ngai vàng chưa đầy hai năm. Ông đến từ sân khấu chèo, lên ngôi bằng di chiếu, mất ngôi bằng đảo chính, chết trong ngục tối. Mẹ ông sang Chiêm Thành, Thăng Long cháy năm sau. Một triều đại giữ được họ, nhưng kinh đô trả giá bằng lửa. Chuyện đến đây là hết. Nếu còn điều gì khiến bạn trăn trở, hãy giữ câu hỏi ấy lại cho tập sau của serial Án xưa, nơi phép nước còn được soi thêm một lần nữa. Chúc bạn một đêm yên, và hẹn gặp lại trong câu chuyện tiếp theo.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Nhà Trần có một vị vua không mang họ Trần. Ông lên ngôi bằng di chiếu của vua trước, được Thái hậu đồng ý. Vậy mà chính sử không gọi ông là vua. Ta kể Dương Nhật Lễ, người mất ngôi không bằng bản án, mà bằng hai cuộc đảo chính.",
+      "narration_tts": "Nhà Trần có một vị vua không mang họ Trần. Ông lên ngôi bằng di chiếu của vua trước, được Thái hậu đồng ý. Vậy mà chính sử không gọi ông là vua. Ta kể Dương Nhật Lễ, người mất ngôi không bằng bản án, mà bằng hai cuộc đảo chính.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty ancient Vietnamese throne hall at dusk, a vacant dragon throne, long shadows, incense smoke. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 2,
+      "section": "Hook",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Câu hỏi của tập này là ngai vàng thuộc về họ Trần, hay thuộc về người được di chiếu chọn. Khi một người ngoài họ ngồi lên ngai, phép nước sẽ trả lời ra sao. Câu trả lời đến bằng hai đêm đảo chính.",
+      "narration_tts": "Câu hỏi của tập này là ngai vàng thuộc về họ Trần, hay thuộc về người được di chiếu chọn. Khi một người ngoài họ ngồi lên ngai, phép nước sẽ trả lời ra sao. Câu trả lời đến bằng hai đêm đảo chính.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a royal edict scroll unrolled on a dark wooden table beside a seal, candlelight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 44
+    },
+    {
+      "beat": 3,
+      "section": "Hook",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Mọi sự kiện trong tập này đều theo Đại Việt sử ký toàn thư, Bản kỷ quyển bảy. Chỗ nào là lời sách Trung Quốc, chỗ nào là ý kiến hiện đại, chỗ nào chưa xác minh, ta sẽ nói rõ từng chỗ. Không gì được kể như sự thật khi nguồn chưa chốt.",
+      "narration_tts": "Mọi sự kiện trong tập này đều theo Đại Việt sử ký toàn thư, Bản kỷ quyển bảy. Chỗ nào là lời sách Trung Quốc, chỗ nào là ý kiến hiện đại, chỗ nào chưa xác minh, ta sẽ nói rõ từng chỗ. Không gì được kể như sự thật khi nguồn chưa chốt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient chronicle book open on a lectern, brush and inkstone beside it, quiet library. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 4,
+      "section": "Thân thế",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Dương Nhật Lễ là con ruột của kép hát Dương Khương. Mẹ ông là đào hát, hay diễn vai Tây Vương Mẫu trong vở Vương Mẫu hiến bàn đào, nên gọi bà là Vương mẫu. Bà mang thai thì Cung Túc vương Trần Nguyên Dục lấy bà làm vợ, nhận con làm con mình.",
+      "narration_tts": "Dương Nhật Lễ là con ruột của kép hát Dương Khương. Mẹ ông là đào hát, hay diễn vai Tây Vương Mẫu trong vở Vương Mẫu hiến bàn đào, nên gọi bà là Vương mẫu. Bà mang thai thì Cung Túc vương Trần Nguyên Dục lấy bà làm vợ, nhận con làm con mình.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a village theatre stage at night with lanterns, a female performer in flowing robes seen from behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 5,
+      "section": "Thân thế",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Hãy hình dung sân khấu chèo đêm ấy. Một đào hát đóng vai Tây Vương Mẫu, dâng đào tiên giữa tiếng trống và ánh đèn dầu. Khán giả không ai biết đứa con bà mang trong bụng sẽ ngồi lên ngai vàng. Thân thế một vị vua bắt đầu từ một vai diễn như thế.",
+      "narration_tts": "Hãy hình dung sân khấu chèo đêm ấy. Một đào hát đóng vai Tây Vương Mẫu, dâng đào tiên giữa tiếng trống và ánh đèn dầu. Khán giả không ai biết đứa con bà mang trong bụng sẽ ngồi lên ngai vàng. Thân thế một vị vua bắt đầu từ một vai diễn như thế.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a traditional Vietnamese cheo stage, drums and oil lamps, an actress holding a peach offering, seen from afar. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 55
+    },
+    {
+      "beat": 6,
+      "section": "Thân thế",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Trần Nguyên Dục là con đích trưởng của vua, nhưng mất sớm. Con của ông, theo lệ, vẫn có thể được nối ngôi. Hiến Từ Thái hậu sau này cũng lấy lý do ấy mà đồng ý cho Nhật Lễ lên ngôi. Một đứa trẻ không mang họ Trần, nhờ vậy bước vào hàng kế vị.",
+      "narration_tts": "Trần Nguyên Dục là con đích trưởng của vua, nhưng mất sớm. Con của ông, theo lệ, vẫn có thể được nối ngôi. Hiến Từ Thái hậu sau này cũng lấy lý do ấy mà đồng ý cho Nhật Lễ lên ngôi. Một đứa trẻ không mang họ Trần, nhờ vậy bước vào hàng kế vị.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet palace courtyard with an old plum tree, a small child silhouette walking with an attendant, distant view. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 56
+    },
+    {
+      "beat": 7,
+      "section": "Di chiếu lên ngôi",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Trần Dụ Tông mất ngày hai mươi lăm tháng năm, năm Kỷ Dậu, tức ngày hai mươi chín tháng sáu, năm một nghìn ba trăm sáu mươi chín. Vua không có con, nên để lại di chiếu truyền ngôi cho Nhật Lễ. Một di chiếu, một cái tên ngoài họ Trần, cả triều đình phải chọn phe.",
+      "narration_tts": "Trần Dụ Tông mất ngày hai mươi lăm tháng năm, năm Kỷ Dậu, tức ngày hai mươi chín tháng sáu, năm một nghìn ba trăm sáu mươi chín. Vua không có con, nên để lại di chiếu truyền ngôi cho Nhật Lễ. Một di chiếu, một cái tên ngoài họ Trần, cả triều đình phải chọn phe.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a royal bedchamber in mourning, white drapes, courtiers kneeling far from the bed, solemn stillness. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 57
+    },
+    {
+      "beat": 8,
+      "section": "Di chiếu lên ngôi",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Hiến Từ Thái hậu đồng ý, vì Nguyên Dục là con đích trưởng mất sớm, nên con ông được kế vị là hợp lẽ. Ngày mười lăm tháng sáu, năm Kỷ Dậu, tức ngày mười tám tháng bảy, Nhật Lễ lên ngôi, đặt niên hiệu Đại Định. Triều Trần có vua mới, họ Dương.",
+      "narration_tts": "Hiến Từ Thái hậu đồng ý, vì Nguyên Dục là con đích trưởng mất sớm, nên con ông được kế vị là hợp lẽ. Ngày mười lăm tháng sáu, năm Kỷ Dậu, tức ngày mười tám tháng bảy, Nhật Lễ lên ngôi, đặt niên hiệu Đại Định. Triều Trần có vua mới, họ Dương.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empress dowager seated behind a screen in a palace hall, officials bowing below. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 9,
+      "section": "Di chiếu lên ngôi",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Vua mới bổ Nguyên Trác làm Thái tể, Trần Phủ làm Thái sư, Trần Kính làm Hữu Tướng quốc. Những cái tên ấy sẽ đứng ở hai phía của hai cuộc đảo chính. Lúc này, họ cùng quỳ dưới một ngai vàng, không ai nói ra điều cả triều đang nghĩ: vua không mang họ Trần.",
+      "narration_tts": "Vua mới bổ Nguyên Trác làm Thái tể, Trần Phủ làm Thái sư, Trần Kính làm Hữu Tướng quốc. Những cái tên ấy sẽ đứng ở hai phía của hai cuộc đảo chính. Lúc này, họ cùng quỳ dưới một ngai vàng, không ai nói ra điều cả triều đang nghĩ: vua không mang họ Trần.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: three high officials in court robes kneeling in a row before a throne, morning light through wooden lattice. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 56
+    },
+    {
+      "beat": 10,
+      "section": "Sứ nhà Minh",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Ít lâu sau, sứ nhà Minh là Trương Dĩ Ninh sang sắc phong. Ông sang thì Dụ Tông đã mất, và ông không chịu phong cho Nhật Lễ. Với nhà Minh, người ngồi trên ngai Thăng Long phải mang họ Trần. Trong mắt sứ thần, Nhật Lễ chỉ là một cái tên lạ.",
+      "narration_tts": "Ít lâu sau, sứ nhà Minh là Trương Dĩ Ninh sang sắc phong. Ông sang thì Dụ Tông đã mất, và ông không chịu phong cho Nhật Lễ. Với nhà Minh, người ngồi trên ngai Thăng Long phải mang họ Trần. Trong mắt sứ thần, Nhật Lễ chỉ là một cái tên lạ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a Ming envoy in formal robes standing at a palace gate, refusing to enter, Vietnamese officials waiting. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 11,
+      "section": "Sứ nhà Minh",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Tên ngoại giao của Nhật Lễ là Trần Nhật Kiên. Triều đình cử Đỗ Thuấn Khâm sang nhà Minh báo tang và cầu phong, nghĩa là xin thiên triều công nhận vua mới. Nhưng khi sứ thần đã lắc đầu một lần, con đường cầu phong dài hơn, ngai vàng chông chênh hơn.",
+      "narration_tts": "Tên ngoại giao của Nhật Lễ là Trần Nhật Kiên. Triều đình cử Đỗ Thuấn Khâm sang nhà Minh báo tang và cầu phong, nghĩa là xin thiên triều công nhận vua mới. Nhưng khi sứ thần đã lắc đầu một lần, con đường cầu phong dài hơn, ngai vàng chông chênh hơn.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lone envoy riding away on a dusty road toward distant mountains, a letter case on his back. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 12,
+      "section": "Bỏ bê triều chính",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Lên ngôi rồi, Nhật Lễ bỏ bê triều chính. Sử chép ông rượu chè, không lo việc nước. Một vị vua lên ngôi bằng di chiếu, lẽ ra phải giữ mình cẩn trọng hơn ai hết. Nhưng ông làm ngược lại, và sự hối hận lớn dần trong cung.",
+      "narration_tts": "Lên ngôi rồi, Nhật Lễ bỏ bê triều chính. Sử chép ông rượu chè, không lo việc nước. Một vị vua lên ngôi bằng di chiếu, lẽ ra phải giữ mình cẩn trọng hơn ai hết. Nhưng ông làm ngược lại, và sự hối hận lớn dần trong cung.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an unattended throne hall with overturned wine cups on a low table, empty seats, evening gloom. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 49
+    },
+    {
+      "beat": 13,
+      "section": "Bỏ bê triều chính",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Ông đón cha ruột Dương Khương vào triều, cho làm Lệnh thư gia. Một kép hát bước vào triều đình, ngồi vào chức quan. Rồi ông nuôi ý định đổi họ của triều đình, từ Trần sang Dương. Đó là ý định đổi tên cả một triều đại.",
+      "narration_tts": "Ông đón cha ruột Dương Khương vào triều, cho làm Lệnh thư gia. Một kép hát bước vào triều đình, ngồi vào chức quan. Rồi ông nuôi ý định đổi họ của triều đình, từ Trần sang Dương. Đó là ý định đổi tên cả một triều đại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old actor in plain clothes being led through a palace corridor by guards, courtiers whispering aside. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 14,
+      "section": "Bỏ bê triều chính",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Hãy dừng ở ý định ấy. Vua mang họ Trần thì triều là triều Trần. Vua đổi sang họ Dương, triều đình sẽ mang tên gì. Với tôn thất nhà Trần, đó không phải câu hỏi về tên gọi, mà là câu hỏi triều đại này còn là của họ Trần hay không.",
+      "narration_tts": "Hãy dừng ở ý định ấy. Vua mang họ Trần thì triều là triều Trần. Vua đổi sang họ Dương, triều đình sẽ mang tên gì. Với tôn thất nhà Trần, đó không phải câu hỏi về tên gọi, mà là câu hỏi triều đại này còn là của họ Trần hay không.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a bronze seal on a desk beside a name tablet, a hand hesitating above it, candlelight. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 15,
+      "section": "Đầu độc Thái hậu",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Hiến Từ Thái hậu hối hận vì chính bà đã đồng ý cho Nhật Lễ lên ngôi. Sử chép bà bị đầu độc ngày mười bốn tháng mười hai, năm Kỷ Dậu, tức ngày mười hai tháng giêng năm sau. Người ta nói chính ông đã trừ bà.",
+      "narration_tts": "Hiến Từ Thái hậu hối hận vì chính bà đã đồng ý cho Nhật Lễ lên ngôi. Sử chép bà bị đầu độc ngày mười bốn tháng mười hai, năm Kỷ Dậu, tức ngày mười hai tháng giêng năm sau. Người ta nói chính ông đã trừ bà.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a dark palace chamber, a small medicine bowl on a tray, a lone lamp flickering. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 16,
+      "section": "Đầu độc Thái hậu",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Xin ghi rõ một điểm chưa chốt. Có bản khác, bài viết về Trần Nghệ Tông, ghi Thái hậu bị hại vào tháng mười một, không phải tháng mười hai. Hai mốc lệch nhau một tháng. Tập này kể theo Đại Việt sử ký toàn thư, để research đối chiếu mốc còn lại.",
+      "narration_tts": "Xin ghi rõ một điểm chưa chốt. Có bản khác, bài viết về Trần Nghệ Tông, ghi Thái hậu bị hại vào tháng mười một, không phải tháng mười hai. Hai mốc lệch nhau một tháng. Tập này kể theo Đại Việt sử ký toàn thư, để research đối chiếu mốc còn lại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two old manuscripts laid side by side on a table, one page marked with a ribbon. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 17,
+      "section": "Đảo chính lần thứ nhất",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Đảo chính lần thứ nhất đến vào đêm hai mươi tháng chín, năm Canh Tuất, tức ngày chín tháng mười, năm một nghìn ba trăm bảy mươi. Nguyên Trác đem tôn thất vào thành, định bắt Nhật Lễ trong đêm. Nhưng đêm ấy, vua không ở chỗ người ta tưởng.",
+      "narration_tts": "Đảo chính lần thứ nhất đến vào đêm hai mươi tháng chín, năm Canh Tuất, tức ngày chín tháng mười, năm một nghìn ba trăm bảy mươi. Nguyên Trác đem tôn thất vào thành, định bắt Nhật Lễ trong đêm. Nhưng đêm ấy, vua không ở chỗ người ta tưởng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a walled citadel at night, torches moving along the wall, soldiers slipping through a side gate. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 50
+    },
+    {
+      "beat": 18,
+      "section": "Đảo chính lần thứ nhất",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Nhật Lễ trèo tường, chạy trốn, rồi nấp dưới gầm cầu mới. Cả đêm, ông nằm im dưới cầu, nghe tiếng chân người lùng sục trên đầu. Một vị vua, trong đêm đảo chính, không còn ngai vàng, không còn thị vệ, chỉ còn một gầm cầu tối và hơi nước lạnh.",
+      "narration_tts": "Nhật Lễ trèo tường, chạy trốn, rồi nấp dưới gầm cầu mới. Cả đêm, ông nằm im dưới cầu, nghe tiếng chân người lùng sục trên đầu. Một vị vua, trong đêm đảo chính, không còn ngai vàng, không còn thị vệ, chỉ còn một gầm cầu tối và hơi nước lạnh.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a new wooden bridge over a dark river at night, a hidden figure beneath it, search torches on the bank. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 19,
+      "section": "Đảo chính lần thứ nhất",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Sáng ra, cuộc đảo chính tan vỡ. Nhật Lễ bắt giết Nguyên Trác cùng mười bảy người chủ mưu. Người từng được bổ làm Thái tể, giờ chết dưới lệnh của ông. Đảo chính lần thứ nhất kết thúc bằng máu, nhưng tôn thất nhà Trần chỉ đổi cách đánh.",
+      "narration_tts": "Sáng ra, cuộc đảo chính tan vỡ. Nhật Lễ bắt giết Nguyên Trác cùng mười bảy người chủ mưu. Người từng được bổ làm Thái tể, giờ chết dưới lệnh của ông. Đảo chính lần thứ nhất kết thúc bằng máu, nhưng tôn thất nhà Trần chỉ đổi cách đánh.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a citadel courtyard at dawn, empty and silent after a night raid, scattered torches on the ground. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 50
+    },
+    {
+      "beat": 20,
+      "section": "Đảo chính lần thứ hai",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Trần Phủ tránh ra Đà Giang, rồi hẹn Trần Kính, Trần Nguyên Đán và Thiên Ninh công chúa gặp nhau ở sông Đại Lại. Họ bàn làm lại một cuộc đảo chính kín đáo hơn, chắc chắn hơn. Lần này, họ cần một người ở bên trong cung của Nhật Lễ.",
+      "narration_tts": "Trần Phủ tránh ra Đà Giang, rồi hẹn Trần Kính, Trần Nguyên Đán và Thiên Ninh công chúa gặp nhau ở sông Đại Lại. Họ bàn làm lại một cuộc đảo chính kín đáo hơn, chắc chắn hơn. Lần này, họ cần một người ở bên trong cung của Nhật Lễ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a riverside meeting at dusk, several boats moored on a wide river, figures talking in low voices. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 21,
+      "section": "Đảo chính lần thứ hai",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Người ấy là Thiếu úy Trần Ngô Lang. Nhật Lễ tin dùng Ngô Lang, cho ông ở gần mình. Nhưng Ngô Lang thực ra đã đồng mưu với Trần Phủ từ trước, bí mật đưa quân theo Trần Phủ, trong khi vẫn đứng bên Nhật Lễ như bề tôi trung thành.",
+      "narration_tts": "Người ấy là Thiếu úy Trần Ngô Lang. Nhật Lễ tin dùng Ngô Lang, cho ông ở gần mình. Nhưng Ngô Lang thực ra đã đồng mưu với Trần Phủ từ trước, bí mật đưa quân theo Trần Phủ, trong khi vẫn đứng bên Nhật Lễ như bề tôi trung thành.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a trusted officer standing close behind a king on a palace terrace, his face turned away, dusk. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 22,
+      "section": "Đảo chính lần thứ hai",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Hãy nhớ tên Ngô Lang, vì số phận của ông và của Nhật Lễ sẽ gặp nhau một lần nữa, trong ngục tối. Còn lúc này, cuộc đảo chính lần thứ hai khép vòng. Trần Phủ có quân, có tôn thất, có người trong cung. Nhật Lễ chỉ còn ngai vàng.",
+      "narration_tts": "Hãy nhớ tên Ngô Lang, vì số phận của ông và của Nhật Lễ sẽ gặp nhau một lần nữa, trong ngục tối. Còn lúc này, cuộc đảo chính lần thứ hai khép vòng. Trần Phủ có quân, có tôn thất, có người trong cung. Nhật Lễ chỉ còn ngai vàng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a palace corridor at night, two sets of footprints in the dust going opposite ways. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 23,
+      "section": "Phế truất và giam cầm",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Ngày mười ba tháng mười một, năm Canh Tuất, tức ngày mồng một tháng mười hai, Nhật Lễ bị phế làm Hôn Đức công. Phế làm công, nghĩa là tước ngôi vua, giáng xuống hàng công tước. Người từng ngồi trên ngai vàng hợp pháp chỉ còn một tước hiệu.",
+      "narration_tts": "Ngày mười ba tháng mười một, năm Canh Tuất, tức ngày mồng một tháng mười hai, Nhật Lễ bị phế làm Hôn Đức công. Phế làm công, nghĩa là tước ngôi vua, giáng xuống hàng công tước. Người từng ngồi trên ngai vàng hợp pháp chỉ còn một tước hiệu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a crown being lifted from a cushion by two hands, an empty throne behind, cold morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 50
+    },
+    {
+      "beat": 24,
+      "section": "Phế truất và giam cầm",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Ngày mười lăm tháng mười một, Trần Phủ lên ngôi, tức vua Trần Nghệ Tông. Triều Trần lại có vua mang họ Trần. Mọi chuyện diễn ra nhanh, gọn, như thể ngai vàng chưa từng thuộc về người khác. Nhưng người ta vẫn phải xử lý Nhật Lễ, vì ông còn sống.",
+      "narration_tts": "Ngày mười lăm tháng mười một, Trần Phủ lên ngôi, tức vua Trần Nghệ Tông. Triều Trần lại có vua mang họ Trần. Mọi chuyện diễn ra nhanh, gọn, như thể ngai vàng chưa từng thuộc về người khác. Nhưng người ta vẫn phải xử lý Nhật Lễ, vì ông còn sống.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a new king ascending the throne steps while courtiers bow, banners hanging still. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 52
+    },
+    {
+      "beat": 25,
+      "section": "Phế truất và giam cầm",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Ngày hai mươi mốt tháng mười một, Nhật Lễ bị giam ở phường Giang Khẩu, cùng con trai ông, tên Liễu. Một cựu vua trong ngục, một đứa trẻ trong ngục. Sử không chép nhiều về những ngày ấy, chỉ chép một cái bẫy và một cái chết trong ngục tối.",
+      "narration_tts": "Ngày hai mươi mốt tháng mười một, Nhật Lễ bị giam ở phường Giang Khẩu, cùng con trai ông, tên Liễu. Một cựu vua trong ngục, một đứa trẻ trong ngục. Sử không chép nhiều về những ngày ấy, chỉ chép một cái bẫy và một cái chết trong ngục tối.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a small prison cell with a barred window, a father and a boy sitting in shadow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 26,
+      "section": "Cái bẫy trong ngục",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Trong ngục, Nhật Lễ lừa gọi Ngô Lang đến. Ông nói: Ta có lọ vàng chôn trong cung. Ngô Lang nghe thấy vàng thì đến, quỳ xuống nghe ông nói. Đúng lúc ấy, Nhật Lễ bóp cổ giết chết Ngô Lang ngay trong ngục. Người đồng mưu chết dưới tay người mình đã phản.",
+      "narration_tts": "Trong ngục, Nhật Lễ lừa gọi Ngô Lang đến. Ông nói: Ta có lọ vàng chôn trong cung. Ngô Lang nghe thấy vàng thì đến, quỳ xuống nghe ông nói. Đúng lúc ấy, Nhật Lễ bóp cổ giết chết Ngô Lang ngay trong ngục. Người đồng mưu chết dưới tay người mình đã phản.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a dark prison cell, a kneeling man before a seated prisoner, a single shaft of light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 27,
+      "section": "Cái bẫy trong ngục",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Hãy hình dung cảnh ấy. Một nhà ngục tối, một người quỳ xuống vì nghe đến vàng, và một bàn tay siết cổ từ phía sau. Không có thị vệ, không có chứng nhân, chỉ có lời sử chép lại. Ngô Lang chết vì tham, Nhật Lễ giết người vì hết đường lui.",
+      "narration_tts": "Hãy hình dung cảnh ấy. Một nhà ngục tối, một người quỳ xuống vì nghe đến vàng, và một bàn tay siết cổ từ phía sau. Không có thị vệ, không có chứng nhân, chỉ có lời sử chép lại. Ngô Lang chết vì tham, Nhật Lễ giết người vì hết đường lui.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a prison corridor in darkness, a hand reaching toward a kneeling figure, no faces visible. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 28,
+      "section": "Cái bẫy trong ngục",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Nghệ Tông hạ lệnh đánh chết Nhật Lễ và con là Liễu, rồi chôn ở núi Đại Mông. Một vị vua, một đứa trẻ, cùng chết trong một án lệnh ngắn ngủi. Sử không chép ngày mất của Nhật Lễ, nên tập này cũng không nêu ngày mất.",
+      "narration_tts": "Nghệ Tông hạ lệnh đánh chết Nhật Lễ và con là Liễu, rồi chôn ở núi Đại Mông. Một vị vua, một đứa trẻ, cùng chết trong một án lệnh ngắn ngủi. Sử không chép ngày mất của Nhật Lễ, nên tập này cũng không nêu ngày mất.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a lonely mountain grave at dusk, mist over pine trees, no mourners. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 29,
+      "section": "Hậu quả",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Mẹ của Nhật Lễ, bà Vương mẫu, không ngồi yên. Bà sang Chiêm Thành cầu cứu, xin vua Chiêm Thành là Chế Bồng Nga đem quân đánh Thăng Long, để trả thù cho con. Một bà mẹ đào hát, mất con rồi, kéo một đội quân ngoại bang về kinh đô.",
+      "narration_tts": "Mẹ của Nhật Lễ, bà Vương mẫu, không ngồi yên. Bà sang Chiêm Thành cầu cứu, xin vua Chiêm Thành là Chế Bồng Nga đem quân đánh Thăng Long, để trả thù cho con. Một bà mẹ đào hát, mất con rồi, kéo một đội quân ngoại bang về kinh đô.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old woman in travelling clothes boarding a boat at a river port, looking back toward the capital. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 30,
+      "section": "Hậu quả",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Năm một nghìn ba trăm bảy mươi mốt, Chế Bồng Nga đánh Thăng Long, đốt phá cung thất. Kinh đô cháy, cung điện cháy. Cái giá của hai cuộc đảo chính không chỉ trả bằng máu trong cung, mà còn bằng lửa từ bên ngoài. Chuyện của Nhật Lễ không dừng ở ngục Giang Khẩu.",
+      "narration_tts": "Năm một nghìn ba trăm bảy mươi mốt, Chế Bồng Nga đánh Thăng Long, đốt phá cung thất. Kinh đô cháy, cung điện cháy. Cái giá của hai cuộc đảo chính không chỉ trả bằng máu trong cung, mà còn bằng lửa từ bên ngoài. Chuyện của Nhật Lễ không dừng ở ngục Giang Khẩu.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the capital burning at night, flames over palace roofs, smoke rising into a red sky. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 55
+    },
+    {
+      "beat": 31,
+      "section": "Hậu quả",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Từ đây, ta rời dòng sự kiện để soi lại nguồn. Chuyện vừa kể lấy từ chính sử, Đại Việt sử ký toàn thư. Nhưng không phải mọi chi tiết đều cùng một tầng tin cậy. Có lời chép từ sách Trung Quốc, có ý kiến người đời sau, có điểm nguồn chưa chốt.",
+      "narration_tts": "Từ đây, ta rời dòng sự kiện để soi lại nguồn. Chuyện vừa kể lấy từ chính sử, Đại Việt sử ký toàn thư. Nhưng không phải mọi chi tiết đều cùng một tầng tin cậy. Có lời chép từ sách Trung Quốc, có ý kiến người đời sau, có điểm nguồn chưa chốt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old chronicle and a brush resting on a desk, a lamp burning low, a hand turning a page. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 32,
+      "section": "Phân tầng nguồn",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Tầng thứ nhất là chính sử. Thân thế, di chiếu, hai cuộc đảo chính, việc phế truất và cái chết trong ngục đều theo Bản kỷ quyển bảy. Đây là tầng vững nhất của tập này, và là xương sống của mọi beat vừa qua.",
+      "narration_tts": "Tầng thứ nhất là chính sử. Thân thế, di chiếu, hai cuộc đảo chính, việc phế truất và cái chết trong ngục đều theo Bản kỷ quyển bảy. Đây là tầng vững nhất của tập này, và là xương sống của mọi beat vừa qua.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a shelf of ancient chronicles in a quiet archive, dust in a beam of light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 45
+    },
+    {
+      "beat": 33,
+      "section": "Phân tầng nguồn",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Tầng thứ hai là sách Trung Quốc. Những chi tiết như lễ nghi nhận ấn hay việc dâng cống nữ chỉ có trong sách Trung Quốc, không có trong chính sử nước ta. Tập này không dùng chúng làm sự thật, chỉ ghi nhận sách Trung Quốc có chép như vậy.",
+      "narration_tts": "Tầng thứ hai là sách Trung Quốc. Những chi tiết như lễ nghi nhận ấn hay việc dâng cống nữ chỉ có trong sách Trung Quốc, không có trong chính sử nước ta. Tập này không dùng chúng làm sự thật, chỉ ghi nhận sách Trung Quốc có chép như vậy.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a Chinese history scroll with seals, placed beside a Vietnamese chronicle, two books apart. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 34,
+      "section": "Phân tầng nguồn",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Tầng thứ ba là ý kiến hiện đại. Có ý kiến cho rằng Nhật Lễ chỉ là một đứa con hư, ham chơi mà mất nước. Đó là một cách nhìn, không phải sự thật sử chép. Tập này kể ông lên ngôi hợp pháp rồi tự đánh mất ngai vàng.",
+      "narration_tts": "Tầng thứ ba là ý kiến hiện đại. Có ý kiến cho rằng Nhật Lễ chỉ là một đứa con hư, ham chơi mà mất nước. Đó là một cách nhìn, không phải sự thật sử chép. Tập này kể ông lên ngôi hợp pháp rồi tự đánh mất ngai vàng.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a modern study desk with books and notes, a window showing an old citadel wall. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 51
+    },
+    {
+      "beat": 35,
+      "section": "Chưa xác minh",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Còn những điểm chưa xác minh. Scout ghi hai lần trốn dưới gầm cầu, nhưng chỉ xác minh được một lần, đêm hai mươi tháng chín. Tập này chỉ kể một lần, để research kiểm lại lần thứ hai. Năm sinh của Nhật Lễ cũng chưa chốt, nên tập này không nêu tuổi.",
+      "narration_tts": "Còn những điểm chưa xác minh. Scout ghi hai lần trốn dưới gầm cầu, nhưng chỉ xác minh được một lần, đêm hai mươi tháng chín. Tập này chỉ kể một lần, để research kiểm lại lần thứ hai. Năm sinh của Nhật Lễ cũng chưa chốt, nên tập này không nêu tuổi.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a half-finished map with a question mark drawn in ink, a bridge sketched twice and crossed out once. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 53
+    },
+    {
+      "beat": 36,
+      "section": "Chưa xác minh",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Ngày mất của Nhật Lễ cũng chưa chốt, vì một nguồn ghi một ngày, còn mốc giam giữ lại theo lịch âm. Tháng hại Thái hậu thì hai nguồn lệch nhau một tháng, như đã nói. Những điểm ấy, research sẽ đối chiếu với Toàn thư rồi chốt.",
+      "narration_tts": "Ngày mất của Nhật Lễ cũng chưa chốt, vì một nguồn ghi một ngày, còn mốc giam giữ lại theo lịch âm. Tháng hại Thái hậu thì hai nguồn lệch nhau một tháng, như đã nói. Những điểm ấy, research sẽ đối chiếu với Toàn thư rồi chốt.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two calendars, one lunar and one solar, overlapping on a desk, a brush resting between them. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 48
+    },
+    {
+      "beat": 37,
+      "section": "Soi lại phép nước",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Ta quay lại câu hỏi đầu tập. Ngai vàng thuộc về họ, hay thuộc về người được di chiếu chọn. Nhật Lễ lên ngôi hợp pháp mà chính sử không công nhận là vua. Với nhà Trần, ngai vàng không chỉ là di chiếu, mà còn là họ, là dòng máu, là tên gọi của triều đại.",
+      "narration_tts": "Ta quay lại câu hỏi đầu tập. Ngai vàng thuộc về họ, hay thuộc về người được di chiếu chọn. Nhật Lễ lên ngôi hợp pháp mà chính sử không công nhận là vua. Với nhà Trần, ngai vàng không chỉ là di chiếu, mà còn là họ, là dòng máu, là tên gọi của triều đại.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty throne seen from behind, a family name tablet standing beside it in shadow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 57
+    },
+    {
+      "beat": 38,
+      "section": "Soi lại phép nước",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Điều đáng nhớ không phải cái chết trong ngục, mà là cách ông mất ngôi. Không bản án nào kết tội ông, không phiên xử nào. Chỉ có hai cuộc đảo chính, một đêm nấp dưới cầu, một cái bẫy lọ vàng. Phép nước, trong chuyện này, đi bằng đường dao kiếm, không đi bằng đường xét xử.",
+      "narration_tts": "Điều đáng nhớ không phải cái chết trong ngục, mà là cách ông mất ngôi. Không bản án nào kết tội ông, không phiên xử nào. Chỉ có hai cuộc đảo chính, một đêm nấp dưới cầu, một cái bẫy lọ vàng. Phép nước, trong chuyện này, đi bằng đường dao kiếm, không đi bằng đường xét xử.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a courtroom bench left empty, a sword resting across it, dust in still air. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 58
+    },
+    {
+      "beat": 39,
+      "section": "Kết",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Dương Nhật Lễ ngồi trên ngai vàng chưa đầy hai năm. Ông đến từ sân khấu chèo, lên ngôi bằng di chiếu, mất ngôi bằng đảo chính, chết trong ngục tối. Mẹ ông sang Chiêm Thành, Thăng Long cháy năm sau. Một triều đại giữ được họ, nhưng kinh đô trả giá bằng lửa.",
+      "narration_tts": "Dương Nhật Lễ ngồi trên ngai vàng chưa đầy hai năm. Ông đến từ sân khấu chèo, lên ngôi bằng di chiếu, mất ngôi bằng đảo chính, chết trong ngục tối. Mẹ ông sang Chiêm Thành, Thăng Long cháy năm sau. Một triều đại giữ được họ, nhưng kinh đô trả giá bằng lửa.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a burnt palace roof at dawn, smoke thinning, a single bird crossing a pale sky. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 54
+    },
+    {
+      "beat": 40,
+      "section": "Kết",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Chuyện đến đây là hết. Nếu còn điều gì khiến bạn trăn trở, hãy giữ câu hỏi ấy lại cho tập sau của serial Án xưa, nơi phép nước còn được soi thêm một lần nữa. Chúc bạn một đêm yên, và hẹn gặp lại trong câu chuyện tiếp theo.",
+      "narration_tts": "Chuyện đến đây là hết. Nếu còn điều gì khiến bạn trăn trở, hãy giữ câu hỏi ấy lại cho tập sau của serial Án xưa, nơi phép nước còn được soi thêm một lần nữa. Chúc bạn một đêm yên, và hẹn gặp lại trong câu chuyện tiếp theo.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet river at night under moonlight, a small boat drifting away from the capital. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "word_count": 50
+    }
+  ],
+  "full_script": "Nhà Trần có một vị vua không mang họ Trần. Ông lên ngôi bằng di chiếu của vua trước, được Thái hậu đồng ý. Vậy mà chính sử không gọi ông là vua. Ta kể Dương Nhật Lễ, người mất ngôi không bằng bản án, mà bằng hai cuộc đảo chính. Câu hỏi của tập này là ngai vàng thuộc về họ Trần, hay thuộc về người được di chiếu chọn. Khi một người ngoài họ ngồi lên ngai, phép nước sẽ trả lời ra sao. Câu trả lời đến bằng hai đêm đảo chính. Mọi sự kiện trong tập này đều theo Đại Việt sử ký toàn thư, Bản kỷ quyển bảy. Chỗ nào là lời sách Trung Quốc, chỗ nào là ý kiến hiện đại, chỗ nào chưa xác minh, ta sẽ nói rõ từng chỗ. Không gì được kể như sự thật khi nguồn chưa chốt. Dương Nhật Lễ là con ruột của kép hát Dương Khương. Mẹ ông là đào hát, hay diễn vai Tây Vương Mẫu trong vở Vương Mẫu hiến bàn đào, nên gọi bà là Vương mẫu. Bà mang thai thì Cung Túc vương Trần Nguyên Dục lấy bà làm vợ, nhận con làm con mình. Hãy hình dung sân khấu chèo đêm ấy. Một đào hát đóng vai Tây Vương Mẫu, dâng đào tiên giữa tiếng trống và ánh đèn dầu. Khán giả không ai biết đứa con bà mang trong bụng sẽ ngồi lên ngai vàng. Thân thế một vị vua bắt đầu từ một vai diễn như thế. Trần Nguyên Dục là con đích trưởng của vua, nhưng mất sớm. Con của ông, theo lệ, vẫn có thể được nối ngôi. Hiến Từ Thái hậu sau này cũng lấy lý do ấy mà đồng ý cho Nhật Lễ lên ngôi. Một đứa trẻ không mang họ Trần, nhờ vậy bước vào hàng kế vị. Trần Dụ Tông mất ngày hai mươi lăm tháng năm, năm Kỷ Dậu, tức ngày hai mươi chín tháng sáu, năm một nghìn ba trăm sáu mươi chín. Vua không có con, nên để lại di chiếu truyền ngôi cho Nhật Lễ. Một di chiếu, một cái tên ngoài họ Trần, cả triều đình phải chọn phe. Hiến Từ Thái hậu đồng ý, vì Nguyên Dục là con đích trưởng mất sớm, nên con ông được kế vị là hợp lẽ. Ngày mười lăm tháng sáu, năm Kỷ Dậu, tức ngày mười tám tháng bảy, Nhật Lễ lên ngôi, đặt niên hiệu Đại Định. Triều Trần có vua mới, họ Dương. Vua mới bổ Nguyên Trác làm Thái tể, Trần Phủ làm Thái sư, Trần Kính làm Hữu Tướng quốc. Những cái tên ấy sẽ đứng ở hai phía của hai cuộc đảo chính. Lúc này, họ cùng quỳ dưới một ngai vàng, không ai nói ra điều cả triều đang nghĩ: vua không mang họ Trần. Ít lâu sau, sứ nhà Minh là Trương Dĩ Ninh sang sắc phong. Ông sang thì Dụ Tông đã mất, và ông không chịu phong cho Nhật Lễ. Với nhà Minh, người ngồi trên ngai Thăng Long phải mang họ Trần. Trong mắt sứ thần, Nhật Lễ chỉ là một cái tên lạ. Tên ngoại giao của Nhật Lễ là Trần Nhật Kiên. Triều đình cử Đỗ Thuấn Khâm sang nhà Minh báo tang và cầu phong, nghĩa là xin thiên triều công nhận vua mới. Nhưng khi sứ thần đã lắc đầu một lần, con đường cầu phong dài hơn, ngai vàng chông chênh hơn. Lên ngôi rồi, Nhật Lễ bỏ bê triều chính. Sử chép ông rượu chè, không lo việc nước. Một vị vua lên ngôi bằng di chiếu, lẽ ra phải giữ mình cẩn trọng hơn ai hết. Nhưng ông làm ngược lại, và sự hối hận lớn dần trong cung. Ông đón cha ruột Dương Khương vào triều, cho làm Lệnh thư gia. Một kép hát bước vào triều đình, ngồi vào chức quan. Rồi ông nuôi ý định đổi họ của triều đình, từ Trần sang Dương. Đó là ý định đổi tên cả một triều đại. Hãy dừng ở ý định ấy. Vua mang họ Trần thì triều là triều Trần. Vua đổi sang họ Dương, triều đình sẽ mang tên gì. Với tôn thất nhà Trần, đó không phải câu hỏi về tên gọi, mà là câu hỏi triều đại này còn là của họ Trần hay không. Hiến Từ Thái hậu hối hận vì chính bà đã đồng ý cho Nhật Lễ lên ngôi. Sử chép bà bị đầu độc ngày mười bốn tháng mười hai, năm Kỷ Dậu, tức ngày mười hai tháng giêng năm sau. Người ta nói chính ông đã trừ bà. Xin ghi rõ một điểm chưa chốt. Có bản khác, bài viết về Trần Nghệ Tông, ghi Thái hậu bị hại vào tháng mười một, không phải tháng mười hai. Hai mốc lệch nhau một tháng. Tập này kể theo Đại Việt sử ký toàn thư, để research đối chiếu mốc còn lại. Đảo chính lần thứ nhất đến vào đêm hai mươi tháng chín, năm Canh Tuất, tức ngày chín tháng mười, năm một nghìn ba trăm bảy mươi. Nguyên Trác đem tôn thất vào thành, định bắt Nhật Lễ trong đêm. Nhưng đêm ấy, vua không ở chỗ người ta tưởng. Nhật Lễ trèo tường, chạy trốn, rồi nấp dưới gầm cầu mới. Cả đêm, ông nằm im dưới cầu, nghe tiếng chân người lùng sục trên đầu. Một vị vua, trong đêm đảo chính, không còn ngai vàng, không còn thị vệ, chỉ còn một gầm cầu tối và hơi nước lạnh. Sáng ra, cuộc đảo chính tan vỡ. Nhật Lễ bắt giết Nguyên Trác cùng mười bảy người chủ mưu. Người từng được bổ làm Thái tể, giờ chết dưới lệnh của ông. Đảo chính lần thứ nhất kết thúc bằng máu, nhưng tôn thất nhà Trần chỉ đổi cách đánh. Trần Phủ tránh ra Đà Giang, rồi hẹn Trần Kính, Trần Nguyên Đán và Thiên Ninh công chúa gặp nhau ở sông Đại Lại. Họ bàn làm lại một cuộc đảo chính kín đáo hơn, chắc chắn hơn. Lần này, họ cần một người ở bên trong cung của Nhật Lễ. Người ấy là Thiếu úy Trần Ngô Lang. Nhật Lễ tin dùng Ngô Lang, cho ông ở gần mình. Nhưng Ngô Lang thực ra đã đồng mưu với Trần Phủ từ trước, bí mật đưa quân theo Trần Phủ, trong khi vẫn đứng bên Nhật Lễ như bề tôi trung thành. Hãy nhớ tên Ngô Lang, vì số phận của ông và của Nhật Lễ sẽ gặp nhau một lần nữa, trong ngục tối. Còn lúc này, cuộc đảo chính lần thứ hai khép vòng. Trần Phủ có quân, có tôn thất, có người trong cung. Nhật Lễ chỉ còn ngai vàng. Ngày mười ba tháng mười một, năm Canh Tuất, tức ngày mồng một tháng mười hai, Nhật Lễ bị phế làm Hôn Đức công. Phế làm công, nghĩa là tước ngôi vua, giáng xuống hàng công tước. Người từng ngồi trên ngai vàng hợp pháp chỉ còn một tước hiệu. Ngày mười lăm tháng mười một, Trần Phủ lên ngôi, tức vua Trần Nghệ Tông. Triều Trần lại có vua mang họ Trần. Mọi chuyện diễn ra nhanh, gọn, như thể ngai vàng chưa từng thuộc về người khác. Nhưng người ta vẫn phải xử lý Nhật Lễ, vì ông còn sống. Ngày hai mươi mốt tháng mười một, Nhật Lễ bị giam ở phường Giang Khẩu, cùng con trai ông, tên Liễu. Một cựu vua trong ngục, một đứa trẻ trong ngục. Sử không chép nhiều về những ngày ấy, chỉ chép một cái bẫy và một cái chết trong ngục tối. Trong ngục, Nhật Lễ lừa gọi Ngô Lang đến. Ông nói: Ta có lọ vàng chôn trong cung. Ngô Lang nghe thấy vàng thì đến, quỳ xuống nghe ông nói. Đúng lúc ấy, Nhật Lễ bóp cổ giết chết Ngô Lang ngay trong ngục. Người đồng mưu chết dưới tay người mình đã phản. Hãy hình dung cảnh ấy. Một nhà ngục tối, một người quỳ xuống vì nghe đến vàng, và một bàn tay siết cổ từ phía sau. Không có thị vệ, không có chứng nhân, chỉ có lời sử chép lại. Ngô Lang chết vì tham, Nhật Lễ giết người vì hết đường lui. Nghệ Tông hạ lệnh đánh chết Nhật Lễ và con là Liễu, rồi chôn ở núi Đại Mông. Một vị vua, một đứa trẻ, cùng chết trong một án lệnh ngắn ngủi. Sử không chép ngày mất của Nhật Lễ, nên tập này cũng không nêu ngày mất. Mẹ của Nhật Lễ, bà Vương mẫu, không ngồi yên. Bà sang Chiêm Thành cầu cứu, xin vua Chiêm Thành là Chế Bồng Nga đem quân đánh Thăng Long, để trả thù cho con. Một bà mẹ đào hát, mất con rồi, kéo một đội quân ngoại bang về kinh đô. Năm một nghìn ba trăm bảy mươi mốt, Chế Bồng Nga đánh Thăng Long, đốt phá cung thất. Kinh đô cháy, cung điện cháy. Cái giá của hai cuộc đảo chính không chỉ trả bằng máu trong cung, mà còn bằng lửa từ bên ngoài. Chuyện của Nhật Lễ không dừng ở ngục Giang Khẩu. Từ đây, ta rời dòng sự kiện để soi lại nguồn. Chuyện vừa kể lấy từ chính sử, Đại Việt sử ký toàn thư. Nhưng không phải mọi chi tiết đều cùng một tầng tin cậy. Có lời chép từ sách Trung Quốc, có ý kiến người đời sau, có điểm nguồn chưa chốt. Tầng thứ nhất là chính sử. Thân thế, di chiếu, hai cuộc đảo chính, việc phế truất và cái chết trong ngục đều theo Bản kỷ quyển bảy. Đây là tầng vững nhất của tập này, và là xương sống của mọi beat vừa qua. Tầng thứ hai là sách Trung Quốc. Những chi tiết như lễ nghi nhận ấn hay việc dâng cống nữ chỉ có trong sách Trung Quốc, không có trong chính sử nước ta. Tập này không dùng chúng làm sự thật, chỉ ghi nhận sách Trung Quốc có chép như vậy. Tầng thứ ba là ý kiến hiện đại. Có ý kiến cho rằng Nhật Lễ chỉ là một đứa con hư, ham chơi mà mất nước. Đó là một cách nhìn, không phải sự thật sử chép. Tập này kể ông lên ngôi hợp pháp rồi tự đánh mất ngai vàng. Còn những điểm chưa xác minh. Scout ghi hai lần trốn dưới gầm cầu, nhưng chỉ xác minh được một lần, đêm hai mươi tháng chín. Tập này chỉ kể một lần, để research kiểm lại lần thứ hai. Năm sinh của Nhật Lễ cũng chưa chốt, nên tập này không nêu tuổi. Ngày mất của Nhật Lễ cũng chưa chốt, vì một nguồn ghi một ngày, còn mốc giam giữ lại theo lịch âm. Tháng hại Thái hậu thì hai nguồn lệch nhau một tháng, như đã nói. Những điểm ấy, research sẽ đối chiếu với Toàn thư rồi chốt. Ta quay lại câu hỏi đầu tập. Ngai vàng thuộc về họ, hay thuộc về người được di chiếu chọn. Nhật Lễ lên ngôi hợp pháp mà chính sử không công nhận là vua. Với nhà Trần, ngai vàng không chỉ là di chiếu, mà còn là họ, là dòng máu, là tên gọi của triều đại. Điều đáng nhớ không phải cái chết trong ngục, mà là cách ông mất ngôi. Không bản án nào kết tội ông, không phiên xử nào. Chỉ có hai cuộc đảo chính, một đêm nấp dưới cầu, một cái bẫy lọ vàng. Phép nước, trong chuyện này, đi bằng đường dao kiếm, không đi bằng đường xét xử. Dương Nhật Lễ ngồi trên ngai vàng chưa đầy hai năm. Ông đến từ sân khấu chèo, lên ngôi bằng di chiếu, mất ngôi bằng đảo chính, chết trong ngục tối. Mẹ ông sang Chiêm Thành, Thăng Long cháy năm sau. Một triều đại giữ được họ, nhưng kinh đô trả giá bằng lửa. Chuyện đến đây là hết. Nếu còn điều gì khiến bạn trăn trở, hãy giữ câu hỏi ấy lại cho tập sau của serial Án xưa, nơi phép nước còn được soi thêm một lần nữa. Chúc bạn một đêm yên, và hẹn gặp lại trong câu chuyện tiếp theo.",
+  "full_script_tts": "Nhà Trần có một vị vua không mang họ Trần. Ông lên ngôi bằng di chiếu của vua trước, được Thái hậu đồng ý. Vậy mà chính sử không gọi ông là vua. Ta kể Dương Nhật Lễ, người mất ngôi không bằng bản án, mà bằng hai cuộc đảo chính. Câu hỏi của tập này là ngai vàng thuộc về họ Trần, hay thuộc về người được di chiếu chọn. Khi một người ngoài họ ngồi lên ngai, phép nước sẽ trả lời ra sao. Câu trả lời đến bằng hai đêm đảo chính. Mọi sự kiện trong tập này đều theo Đại Việt sử ký toàn thư, Bản kỷ quyển bảy. Chỗ nào là lời sách Trung Quốc, chỗ nào là ý kiến hiện đại, chỗ nào chưa xác minh, ta sẽ nói rõ từng chỗ. Không gì được kể như sự thật khi nguồn chưa chốt. Dương Nhật Lễ là con ruột của kép hát Dương Khương. Mẹ ông là đào hát, hay diễn vai Tây Vương Mẫu trong vở Vương Mẫu hiến bàn đào, nên gọi bà là Vương mẫu. Bà mang thai thì Cung Túc vương Trần Nguyên Dục lấy bà làm vợ, nhận con làm con mình. Hãy hình dung sân khấu chèo đêm ấy. Một đào hát đóng vai Tây Vương Mẫu, dâng đào tiên giữa tiếng trống và ánh đèn dầu. Khán giả không ai biết đứa con bà mang trong bụng sẽ ngồi lên ngai vàng. Thân thế một vị vua bắt đầu từ một vai diễn như thế. Trần Nguyên Dục là con đích trưởng của vua, nhưng mất sớm. Con của ông, theo lệ, vẫn có thể được nối ngôi. Hiến Từ Thái hậu sau này cũng lấy lý do ấy mà đồng ý cho Nhật Lễ lên ngôi. Một đứa trẻ không mang họ Trần, nhờ vậy bước vào hàng kế vị. Trần Dụ Tông mất ngày hai mươi lăm tháng năm, năm Kỷ Dậu, tức ngày hai mươi chín tháng sáu, năm một nghìn ba trăm sáu mươi chín. Vua không có con, nên để lại di chiếu truyền ngôi cho Nhật Lễ. Một di chiếu, một cái tên ngoài họ Trần, cả triều đình phải chọn phe. Hiến Từ Thái hậu đồng ý, vì Nguyên Dục là con đích trưởng mất sớm, nên con ông được kế vị là hợp lẽ. Ngày mười lăm tháng sáu, năm Kỷ Dậu, tức ngày mười tám tháng bảy, Nhật Lễ lên ngôi, đặt niên hiệu Đại Định. Triều Trần có vua mới, họ Dương. Vua mới bổ Nguyên Trác làm Thái tể, Trần Phủ làm Thái sư, Trần Kính làm Hữu Tướng quốc. Những cái tên ấy sẽ đứng ở hai phía của hai cuộc đảo chính. Lúc này, họ cùng quỳ dưới một ngai vàng, không ai nói ra điều cả triều đang nghĩ: vua không mang họ Trần. Ít lâu sau, sứ nhà Minh là Trương Dĩ Ninh sang sắc phong. Ông sang thì Dụ Tông đã mất, và ông không chịu phong cho Nhật Lễ. Với nhà Minh, người ngồi trên ngai Thăng Long phải mang họ Trần. Trong mắt sứ thần, Nhật Lễ chỉ là một cái tên lạ. Tên ngoại giao của Nhật Lễ là Trần Nhật Kiên. Triều đình cử Đỗ Thuấn Khâm sang nhà Minh báo tang và cầu phong, nghĩa là xin thiên triều công nhận vua mới. Nhưng khi sứ thần đã lắc đầu một lần, con đường cầu phong dài hơn, ngai vàng chông chênh hơn. Lên ngôi rồi, Nhật Lễ bỏ bê triều chính. Sử chép ông rượu chè, không lo việc nước. Một vị vua lên ngôi bằng di chiếu, lẽ ra phải giữ mình cẩn trọng hơn ai hết. Nhưng ông làm ngược lại, và sự hối hận lớn dần trong cung. Ông đón cha ruột Dương Khương vào triều, cho làm Lệnh thư gia. Một kép hát bước vào triều đình, ngồi vào chức quan. Rồi ông nuôi ý định đổi họ của triều đình, từ Trần sang Dương. Đó là ý định đổi tên cả một triều đại. Hãy dừng ở ý định ấy. Vua mang họ Trần thì triều là triều Trần. Vua đổi sang họ Dương, triều đình sẽ mang tên gì. Với tôn thất nhà Trần, đó không phải câu hỏi về tên gọi, mà là câu hỏi triều đại này còn là của họ Trần hay không. Hiến Từ Thái hậu hối hận vì chính bà đã đồng ý cho Nhật Lễ lên ngôi. Sử chép bà bị đầu độc ngày mười bốn tháng mười hai, năm Kỷ Dậu, tức ngày mười hai tháng giêng năm sau. Người ta nói chính ông đã trừ bà. Xin ghi rõ một điểm chưa chốt. Có bản khác, bài viết về Trần Nghệ Tông, ghi Thái hậu bị hại vào tháng mười một, không phải tháng mười hai. Hai mốc lệch nhau một tháng. Tập này kể theo Đại Việt sử ký toàn thư, để research đối chiếu mốc còn lại. Đảo chính lần thứ nhất đến vào đêm hai mươi tháng chín, năm Canh Tuất, tức ngày chín tháng mười, năm một nghìn ba trăm bảy mươi. Nguyên Trác đem tôn thất vào thành, định bắt Nhật Lễ trong đêm. Nhưng đêm ấy, vua không ở chỗ người ta tưởng. Nhật Lễ trèo tường, chạy trốn, rồi nấp dưới gầm cầu mới. Cả đêm, ông nằm im dưới cầu, nghe tiếng chân người lùng sục trên đầu. Một vị vua, trong đêm đảo chính, không còn ngai vàng, không còn thị vệ, chỉ còn một gầm cầu tối và hơi nước lạnh. Sáng ra, cuộc đảo chính tan vỡ. Nhật Lễ bắt giết Nguyên Trác cùng mười bảy người chủ mưu. Người từng được bổ làm Thái tể, giờ chết dưới lệnh của ông. Đảo chính lần thứ nhất kết thúc bằng máu, nhưng tôn thất nhà Trần chỉ đổi cách đánh. Trần Phủ tránh ra Đà Giang, rồi hẹn Trần Kính, Trần Nguyên Đán và Thiên Ninh công chúa gặp nhau ở sông Đại Lại. Họ bàn làm lại một cuộc đảo chính kín đáo hơn, chắc chắn hơn. Lần này, họ cần một người ở bên trong cung của Nhật Lễ. Người ấy là Thiếu úy Trần Ngô Lang. Nhật Lễ tin dùng Ngô Lang, cho ông ở gần mình. Nhưng Ngô Lang thực ra đã đồng mưu với Trần Phủ từ trước, bí mật đưa quân theo Trần Phủ, trong khi vẫn đứng bên Nhật Lễ như bề tôi trung thành. Hãy nhớ tên Ngô Lang, vì số phận của ông và của Nhật Lễ sẽ gặp nhau một lần nữa, trong ngục tối. Còn lúc này, cuộc đảo chính lần thứ hai khép vòng. Trần Phủ có quân, có tôn thất, có người trong cung. Nhật Lễ chỉ còn ngai vàng. Ngày mười ba tháng mười một, năm Canh Tuất, tức ngày mồng một tháng mười hai, Nhật Lễ bị phế làm Hôn Đức công. Phế làm công, nghĩa là tước ngôi vua, giáng xuống hàng công tước. Người từng ngồi trên ngai vàng hợp pháp chỉ còn một tước hiệu. Ngày mười lăm tháng mười một, Trần Phủ lên ngôi, tức vua Trần Nghệ Tông. Triều Trần lại có vua mang họ Trần. Mọi chuyện diễn ra nhanh, gọn, như thể ngai vàng chưa từng thuộc về người khác. Nhưng người ta vẫn phải xử lý Nhật Lễ, vì ông còn sống. Ngày hai mươi mốt tháng mười một, Nhật Lễ bị giam ở phường Giang Khẩu, cùng con trai ông, tên Liễu. Một cựu vua trong ngục, một đứa trẻ trong ngục. Sử không chép nhiều về những ngày ấy, chỉ chép một cái bẫy và một cái chết trong ngục tối. Trong ngục, Nhật Lễ lừa gọi Ngô Lang đến. Ông nói: Ta có lọ vàng chôn trong cung. Ngô Lang nghe thấy vàng thì đến, quỳ xuống nghe ông nói. Đúng lúc ấy, Nhật Lễ bóp cổ giết chết Ngô Lang ngay trong ngục. Người đồng mưu chết dưới tay người mình đã phản. Hãy hình dung cảnh ấy. Một nhà ngục tối, một người quỳ xuống vì nghe đến vàng, và một bàn tay siết cổ từ phía sau. Không có thị vệ, không có chứng nhân, chỉ có lời sử chép lại. Ngô Lang chết vì tham, Nhật Lễ giết người vì hết đường lui. Nghệ Tông hạ lệnh đánh chết Nhật Lễ và con là Liễu, rồi chôn ở núi Đại Mông. Một vị vua, một đứa trẻ, cùng chết trong một án lệnh ngắn ngủi. Sử không chép ngày mất của Nhật Lễ, nên tập này cũng không nêu ngày mất. Mẹ của Nhật Lễ, bà Vương mẫu, không ngồi yên. Bà sang Chiêm Thành cầu cứu, xin vua Chiêm Thành là Chế Bồng Nga đem quân đánh Thăng Long, để trả thù cho con. Một bà mẹ đào hát, mất con rồi, kéo một đội quân ngoại bang về kinh đô. Năm một nghìn ba trăm bảy mươi mốt, Chế Bồng Nga đánh Thăng Long, đốt phá cung thất. Kinh đô cháy, cung điện cháy. Cái giá của hai cuộc đảo chính không chỉ trả bằng máu trong cung, mà còn bằng lửa từ bên ngoài. Chuyện của Nhật Lễ không dừng ở ngục Giang Khẩu. Từ đây, ta rời dòng sự kiện để soi lại nguồn. Chuyện vừa kể lấy từ chính sử, Đại Việt sử ký toàn thư. Nhưng không phải mọi chi tiết đều cùng một tầng tin cậy. Có lời chép từ sách Trung Quốc, có ý kiến người đời sau, có điểm nguồn chưa chốt. Tầng thứ nhất là chính sử. Thân thế, di chiếu, hai cuộc đảo chính, việc phế truất và cái chết trong ngục đều theo Bản kỷ quyển bảy. Đây là tầng vững nhất của tập này, và là xương sống của mọi beat vừa qua. Tầng thứ hai là sách Trung Quốc. Những chi tiết như lễ nghi nhận ấn hay việc dâng cống nữ chỉ có trong sách Trung Quốc, không có trong chính sử nước ta. Tập này không dùng chúng làm sự thật, chỉ ghi nhận sách Trung Quốc có chép như vậy. Tầng thứ ba là ý kiến hiện đại. Có ý kiến cho rằng Nhật Lễ chỉ là một đứa con hư, ham chơi mà mất nước. Đó là một cách nhìn, không phải sự thật sử chép. Tập này kể ông lên ngôi hợp pháp rồi tự đánh mất ngai vàng. Còn những điểm chưa xác minh. Scout ghi hai lần trốn dưới gầm cầu, nhưng chỉ xác minh được một lần, đêm hai mươi tháng chín. Tập này chỉ kể một lần, để research kiểm lại lần thứ hai. Năm sinh của Nhật Lễ cũng chưa chốt, nên tập này không nêu tuổi. Ngày mất của Nhật Lễ cũng chưa chốt, vì một nguồn ghi một ngày, còn mốc giam giữ lại theo lịch âm. Tháng hại Thái hậu thì hai nguồn lệch nhau một tháng, như đã nói. Những điểm ấy, research sẽ đối chiếu với Toàn thư rồi chốt. Ta quay lại câu hỏi đầu tập. Ngai vàng thuộc về họ, hay thuộc về người được di chiếu chọn. Nhật Lễ lên ngôi hợp pháp mà chính sử không công nhận là vua. Với nhà Trần, ngai vàng không chỉ là di chiếu, mà còn là họ, là dòng máu, là tên gọi của triều đại. Điều đáng nhớ không phải cái chết trong ngục, mà là cách ông mất ngôi. Không bản án nào kết tội ông, không phiên xử nào. Chỉ có hai cuộc đảo chính, một đêm nấp dưới cầu, một cái bẫy lọ vàng. Phép nước, trong chuyện này, đi bằng đường dao kiếm, không đi bằng đường xét xử. Dương Nhật Lễ ngồi trên ngai vàng chưa đầy hai năm. Ông đến từ sân khấu chèo, lên ngôi bằng di chiếu, mất ngôi bằng đảo chính, chết trong ngục tối. Mẹ ông sang Chiêm Thành, Thăng Long cháy năm sau. Một triều đại giữ được họ, nhưng kinh đô trả giá bằng lửa. Chuyện đến đây là hết. Nếu còn điều gì khiến bạn trăn trở, hãy giữ câu hỏi ấy lại cho tập sau của serial Án xưa, nơi phép nước còn được soi thêm một lần nữa. Chúc bạn một đêm yên, và hẹn gặp lại trong câu chuyện tiếp theo.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn còn thức, hãy nhấn đăng ký để không bỏ lỡ tập sau của serial Án xưa, rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Nếu bạn còn thức, hãy nhấn đăng ký để không bỏ lỡ tập sau của serial Án xưa, rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Chúc bạn ngủ ngon."
+  }
+}

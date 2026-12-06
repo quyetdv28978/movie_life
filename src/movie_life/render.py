@@ -17,6 +17,13 @@ from movie_life.text_norm import VI_COMPOUND_WORDS, normalize_vi_numbers
 
 DEFAULT_FONT = "DejaVu Sans"
 _MIN_CUE_CHARS = 10
+# #3346: an STT token longer than this next to a 'delete' block is treated as
+# having swallowed the deleted words (PhoWhisper merged them into one span,
+# e.g. 13 date words folded into '.muc' 312.54 -> 315.98, 3.44s for 1 syllable).
+_BLOATED_STT_TOKEN_SEC = 0.8
+# #3346: readability floor — no cue may read faster than this (chars/sec);
+# a short cue may borrow time from a neighbour that still has spare time.
+_MAX_CUE_CPS = 22.0
 # EBU R128 delivery targets (YouTube): -14 LUFS, true peak <= -1.0 dBTP.
 # Trial #625 measured a B2 file at -0.7 dBTP after loudnorm TP=-1.5: the AAC
 # encoder adds its own overshoot on top of loudnorm's ceiling, so the ceiling
@@ -686,6 +693,30 @@ def _finalize_aligned_cues(
         )
         prev_end = s1
 
+    # #3346: readability floor — a cue must last at least len(text) / 22s
+    # (CPS <= 22). A short cue borrows time from the next cue first, then
+    # the previous one, but only while the neighbour keeps its own floor.
+    for i, c in enumerate(aligned):
+        min_dur = len(c["text"].replace("\n", "")) / _MAX_CUE_CPS
+        need = min_dur - (c["end_sec"] - c["start_sec"])
+        if need <= 0:
+            continue
+        if i + 1 < len(aligned):
+            nxt = aligned[i + 1]
+            spare = (nxt["end_sec"] - nxt["start_sec"]) - len(nxt["text"].replace("\n", "")) / _MAX_CUE_CPS
+            take = min(need, max(0.0, spare))
+            if take > 0:
+                c["end_sec"] = round(c["end_sec"] + take, 2)
+                nxt["start_sec"] = round(nxt["start_sec"] + take, 2)
+                need -= take
+        if need > 0 and i > 0:
+            prev = aligned[i - 1]
+            spare = (prev["end_sec"] - prev["start_sec"]) - len(prev["text"].replace("\n", "")) / _MAX_CUE_CPS
+            take = min(need, max(0.0, spare))
+            if take > 0:
+                c["start_sec"] = round(c["start_sec"] - take, 2)
+                prev["end_sec"] = round(prev["end_sec"] - take, 2)
+
     beat_windows: list[tuple[float, float]] = []
     for b_idx in range(num_beats):
         b_cues = [c for c in aligned if c["beat_idx"] == b_idx]
@@ -695,6 +726,23 @@ def _finalize_aligned_cues(
             prev = beat_windows[-1][1] if beat_windows else 0.0
             beat_windows.append((prev, prev + 1.0))
     return aligned, beat_windows
+
+
+def _split_span_by_chars(
+    span: tuple[float, float], tokens: list[str]
+) -> list[tuple[float, float]]:
+    """Split one time span into per-token slices proportional to char length
+    (weight = max(1, len(token))), as the TTS-chunk synth path does."""
+    weights = [max(1, len(t)) for t in tokens]
+    total = sum(weights)
+    span_len = max(0.0, span[1] - span[0])
+    out: list[tuple[float, float]] = []
+    cur = span[0]
+    for idx, w in enumerate(weights):
+        nxt = span[1] if idx == len(weights) - 1 else cur + span_len * (w / total)
+        out.append((cur, nxt))
+        cur = nxt
+    return out
 
 
 def align_captions_with_stt(
@@ -729,11 +777,13 @@ def align_captions_with_stt(
     max_end = audio_dur or float(stt_words[-1]["end"])
     sm = difflib.SequenceMatcher(None, ref_toks, stt_toks, autojunk=False)
     tok_times: list[tuple[float, float] | None] = [None] * len(ref_toks)
+    hyp_to_ref: dict[int, int] = {}
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             for k in range(i2 - i1):
                 w = stt_words[stt_idx_map[j1 + k]]
                 tok_times[i1 + k] = (float(w["start"]), float(w["end"]))
+                hyp_to_ref[j1 + k] = i1 + k
         elif tag == "replace":
             s_start = float(stt_words[stt_idx_map[j1]]["start"])
             s_end = float(stt_words[stt_idx_map[j2 - 1]]["end"])
@@ -742,6 +792,42 @@ def align_captions_with_stt(
                 a = s_start + (s_end - s_start) * (k / n)
                 b = s_start + (s_end - s_start) * ((k + 1) / n)
                 tok_times[i1 + k] = (a, b)
+
+    # #3346: 'delete' blocks (words the STT skipped) used to collapse to
+    # zero width in _finalize_aligned_cues. When the STT token next to the
+    # block is bloated (> 0.8s for a single word) it has swallowed the
+    # deleted words into its own span: split that span back out, by char
+    # count, over the deleted tokens + the bloated token itself.
+    used_bloated: set[int] = set()
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != "delete" or i1 == i2:
+            continue
+        # Neighbour candidates: following STT token first (the swallowed
+        # words were spoken before it), then the preceding one.
+        for hyp_idx, before in ((j1, False), (j1 - 1, True)):
+            if hyp_idx < 0 or hyp_idx >= len(stt_toks) or hyp_idx in used_bloated:
+                continue
+            ref_idx = hyp_to_ref.get(hyp_idx)
+            if ref_idx is None:
+                continue
+            w = stt_words[stt_idx_map[hyp_idx]]
+            span = (float(w["start"]), float(w["end"]))
+            if span[1] - span[0] <= _BLOATED_STT_TOKEN_SEC:
+                continue
+            if before:
+                parts = [stt_toks[hyp_idx]] + ref_toks[i1:i2]
+                slices = _split_span_by_chars(span, parts)
+                tok_times[ref_idx] = slices[0]
+                for k in range(i2 - i1):
+                    tok_times[i1 + k] = slices[k + 1]
+            else:
+                parts = ref_toks[i1:i2] + [stt_toks[hyp_idx]]
+                slices = _split_span_by_chars(span, parts)
+                for k in range(i2 - i1):
+                    tok_times[i1 + k] = slices[k]
+                tok_times[ref_idx] = slices[-1]
+            used_bloated.add(hyp_idx)
+            break
 
     return _finalize_aligned_cues(cues, tok_to_cue, tok_times, len(beats), max_end)
 

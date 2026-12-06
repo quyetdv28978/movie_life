@@ -36,6 +36,50 @@ def _make_high_crest_wav(path: Path, seconds: float = 4.0, sr: int = 24000) -> P
     return path
 
 
+def _make_phrase_high_crest_wav(path: Path, seconds: float = 8.0, sr: int = 24000) -> Path:
+    """Synthetic VieNeu-like 24 kHz WAV (#3323): speech bursts + pauses.
+
+    Short speech segments (loud body + wide near-full-scale transients the
+    acompressor can catch) alternate with near-silence, so the pass-1 probe
+    predicts ``output_i`` below -14.9 LUFS while crest stays under 15.5 dB —
+    isolating the output_i trigger from the crest trigger.
+    """
+    n = int(seconds * sr)
+    speech_len, pause_len = 0.6, 1.8
+    period = int((speech_len + pause_len) * sr)
+    samples = []
+    for i in range(n):
+        t = i / sr
+        pos = i % period
+        if pos < int(speech_len * sr):
+            env = 0.8 + 0.2 * math.sin(2 * math.pi * 1.3 * t)
+            body = env * (0.18 * math.sin(2 * math.pi * 190 * t) + 0.06 * math.sin(2 * math.pi * 390 * t + 0.7))
+            ph = pos % int(0.2 * sr)
+            tr = 0.95 * math.sin(2 * math.pi * 300 * t) if ph < int(0.03 * sr) else 0.0
+            s = body + tr
+        else:
+            s = 0.008 * math.sin(2 * math.pi * 190 * t)
+        samples.append(int(max(-0.99, min(0.99, s)) * 32767))
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+    return path
+
+
+def _make_steady_wav(path: Path, seconds: float = 3.0, sr: int = 24000) -> Path:
+    """Low-crest-factor control WAV (steady sine, crest ~3.7 dB)."""
+    n = int(seconds * sr)
+    samples = [int(0.3 * math.sin(2 * math.pi * 440 * i / sr) * 32767) for i in range(n)]
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+    return path
+
+
 class _FakeKokoro:
     def __init__(self, fail_on_call: int | None = None) -> None:
         self.calls: list[tuple[str, str, float, str]] = []
@@ -146,6 +190,60 @@ class TestKokoroEnTTS(unittest.TestCase):
             self.assertLessEqual(res["true_peak_dbtp"], -1.0)
             self.assertGreaterEqual(res["loudness_lufs"], -15.0)
             self.assertLessEqual(res["loudness_lufs"], -13.0)
+
+    def test_pre_normalize_audio_auto_compressor_high_crest(self) -> None:
+        """#3323: crest > 15.5 dB auto-fires EN_COMPRESSOR_FILTER (no pre_filter passed)."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            raw_wav = _make_high_crest_wav(td_path / "high_crest.wav", seconds=4.0)
+            out_m4a = td_path / "norm.m4a"
+            res = pre_normalize_audio(raw_wav, out_m4a)
+            self.assertTrue(out_m4a.exists())
+            self.assertTrue(res["compressor_auto_triggered"])
+            self.assertEqual(res["pre_filter"], EN_COMPRESSOR_FILTER)
+            self.assertGreater(res["crest_db"], 15.5)
+            self.assertEqual(res["true_peak_status"], "pass")
+            self.assertGreaterEqual(res["loudness_lufs"], -15.0)
+            self.assertLessEqual(res["loudness_lufs"], -13.0)
+            self.assertLessEqual(res["true_peak_dbtp"], -1.0)
+
+    def test_pre_normalize_audio_auto_compressor_low_output_i(self) -> None:
+        """#3323: probe output_i < -14.9 LUFS auto-fires the compressor (crest <= 15.5).
+
+        Without the fix this VieNeu-like file lands at ~-17.9 LUFS (gate FAIL);
+        with the auto-compressor it lands inside [-15.0, -13.0] LUFS.
+        """
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            raw_wav = _make_phrase_high_crest_wav(td_path / "phrase.wav")
+            out_m4a = td_path / "norm.m4a"
+            res = pre_normalize_audio(raw_wav, out_m4a)
+            self.assertTrue(out_m4a.exists())
+            self.assertTrue(res["compressor_auto_triggered"])
+            self.assertEqual(res["pre_filter"], EN_COMPRESSOR_FILTER)
+            self.assertLessEqual(res["crest_db"], 15.5)
+            self.assertLess(res["probe_output_i_lufs"], -14.9)
+            self.assertEqual(res["true_peak_status"], "pass")
+            self.assertGreaterEqual(res["loudness_lufs"], -15.0)
+            self.assertLessEqual(res["loudness_lufs"], -13.0)
+            self.assertLessEqual(res["true_peak_dbtp"], -1.0)
+
+    def test_pre_normalize_audio_no_auto_compressor_low_crest(self) -> None:
+        """#3323: a steady low-crest file must NOT trigger the auto-compressor."""
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            raw_wav = _make_steady_wav(td_path / "steady.wav")
+            out_m4a = td_path / "norm.m4a"
+            res = pre_normalize_audio(raw_wav, out_m4a)
+            self.assertTrue(out_m4a.exists())
+            self.assertFalse(res["compressor_auto_triggered"])
+            self.assertIsNone(res["pre_filter"])
+            self.assertLess(res["crest_db"], 15.5)
+            self.assertGreaterEqual(res["probe_output_i_lufs"], -14.9)
+            self.assertEqual(res["true_peak_status"], "pass")
+            self.assertGreaterEqual(res["loudness_lufs"], -15.0)
+            self.assertLessEqual(res["loudness_lufs"], -13.0)
+            self.assertLessEqual(res["true_peak_dbtp"], -1.0)
 
 
 if __name__ == "__main__":

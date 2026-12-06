@@ -1846,6 +1846,34 @@ def self_review_render(
 
 EN_COMPRESSOR_FILTER = "acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2"
 
+# CĐ2 auto-compressor (#3323, [GUIDE] Điều 46 — trả #3322): raw VieNeu Minh Quân
+# có crest 19.61 dB (input -19.55 LUFS / TP +0.06 dBTP) nên 2-pass loudnorm bị
+# trần TP kẹp lại, chỉ đạt -15.3 LUFS và trượt gate [-15.0, -13.0]. Khi probe
+# pass-1 cho thấy crest cao hoặc loudnorm dự báo không đạt -14 LUFS thì tự gắn
+# acompressor (hằng EN_COMPRESSOR_FILTER, trước đây chỉ dùng cho tiếng Anh)
+# trước 2-pass loudnorm, áp cho mọi giọng (VieNeu/Korva/EN).
+AUTO_COMPRESSOR_CREST_DB = 15.5
+AUTO_COMPRESSOR_MIN_OUTPUT_I_LUFS = -14.9
+
+
+def _should_auto_compress(stats: dict[str, float] | None) -> tuple[bool, float | None, float | None]:
+    """Decide whether the CĐ2 auto-compressor (#3323) must fire.
+
+    Returns ``(triggered, crest_db, output_i_lufs)`` from a pass-1 probe:
+    fires when crest factor (``input_tp - input_i``) exceeds
+    ``AUTO_COMPRESSOR_CREST_DB`` or the probe's predicted output falls below
+    ``AUTO_COMPRESSOR_MIN_OUTPUT_I_LUFS`` — either means the TP ceiling will
+    clamp 2-pass loudnorm under the -14 LUFS target.
+    """
+    if stats is None:
+        return False, None, None
+    crest_db = stats["input_tp"] - stats["input_i"]
+    output_i = stats.get("output_i")
+    triggered = crest_db > AUTO_COMPRESSOR_CREST_DB or (
+        output_i is not None and output_i < AUTO_COMPRESSOR_MIN_OUTPUT_I_LUFS
+    )
+    return triggered, crest_db, output_i
+
 
 def _probe_loudnorm_stats(
     media_path: Path,
@@ -1853,7 +1881,11 @@ def _probe_loudnorm_stats(
     duration: float | None = None,
     pre_filter: str | None = None,
 ) -> dict[str, float] | None:
-    """First loudnorm pass: measure input I/TP/LRA/threshold/offset (or None if unusable)."""
+    """First loudnorm pass: measure input I/TP/LRA/threshold/offset (or None if unusable).
+
+    Also returns the probe's predicted ``output_i`` when ffmpeg reports it
+    (used by the CĐ2 auto-compressor decision, #3323).
+    """
     probe_cmd = ["ffmpeg", "-hide_banner"]
     if start_sec is not None:
         probe_cmd += ["-ss", str(start_sec)]
@@ -1885,6 +1917,10 @@ def _probe_loudnorm_stats(
             "input_thresh": float(stats["input_thresh"]),
             "target_offset": float(stats.get("target_offset", 0.0)),
         }
+        try:
+            out["output_i"] = float(stats["output_i"])
+        except (ValueError, KeyError, TypeError):
+            out["output_i"] = None
     except (ValueError, KeyError, json.JSONDecodeError):
         return None
     if out["input_i"] <= -70.0:
@@ -2007,7 +2043,11 @@ def pre_normalize_audio(
 
     Running the TP-guard retry loop on audio-only avoids re-encoding the full
     video+audio stream if the AAC encoder overshoots -1.0 dBTP.
-    Pass ``pre_filter=EN_COMPRESSOR_FILTER`` for high-crest-factor English voices.
+    When ``pre_filter`` is not given, the pass-1 probe decides automatically:
+    if crest factor (``input_tp - input_i``) exceeds 15.5 dB or the probe's
+    predicted output falls below -14.9 LUFS, ``EN_COMPRESSOR_FILTER`` is
+    applied before 2-pass loudnorm (CĐ2 #3323 — VieNeu/Korva voices with sharp
+    peaks, previously English-only). An explicit ``pre_filter`` always wins.
     """
     out_audio.parent.mkdir(parents=True, exist_ok=True)
     vol = _probe_audio_volume(audio_in)
@@ -2016,7 +2056,26 @@ def pre_normalize_audio(
     use_bgm = has_audio and bgm_path is not None
     if use_bgm and not bgm_path.exists():
         raise FileNotFoundError(f"BGM file not found: {bgm_path}")
-    stats = _probe_loudnorm_stats(audio_in, pre_filter=pre_filter) if (has_audio and not use_bgm) else None
+    pre_filter = pre_filter or None
+    stats: dict[str, float] | None = None
+    crest_db: float | None = None
+    probe_output_i: float | None = None
+    compressor_auto = False
+    if has_audio and pre_filter is not None:
+        # Caller pinned a filter: probe with it, as before.
+        stats = _probe_loudnorm_stats(audio_in, pre_filter=pre_filter) if not use_bgm else None
+    elif has_audio:
+        # No pinned filter: probe unfiltered, decide the auto-compressor
+        # (#3323), and re-probe with it so the linear 2nd pass measures the
+        # compressed audio. The BGM mix ignores measured stats, but the voice
+        # track's crest still decides the compressor for the voice chain.
+        probe = _probe_loudnorm_stats(audio_in)
+        compressor_auto, crest_db, probe_output_i = _should_auto_compress(probe)
+        if compressor_auto:
+            pre_filter = EN_COMPRESSOR_FILTER
+            stats = _probe_loudnorm_stats(audio_in, pre_filter=pre_filter) if not use_bgm else None
+        else:
+            stats = probe if not use_bgm else None
 
     def build_audio_cmd(tp_ceiling: float) -> list[str]:
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(audio_in)]
@@ -2050,6 +2109,10 @@ def pre_normalize_audio(
         "has_audio": has_audio,
         "bgm_mixed": use_bgm,
         "bgm_duck_db": bgm_duck_db if use_bgm else None,
+        "crest_db": round(crest_db, 2) if crest_db is not None else None,
+        "probe_output_i_lufs": probe_output_i,
+        "compressor_auto_triggered": compressor_auto,
+        "pre_filter": pre_filter,
         "elapsed_sec": elapsed,
         **loud,
     }

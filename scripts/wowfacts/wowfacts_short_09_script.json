@@ -1,0 +1,104 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 09: Bên trong tàu ngầm hạt nhân có gì?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 09 — 'Bên trong tàu ngầm hạt nhân có gì?' — góc ĐỜI SỐNG THỦY THỦ (130 người sống nhiều tháng dưới nước).",
+  "ep_id": "wowfacts_short_09",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 155,
+  "word_count": 155,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác; đã sửa beat 2 theo research #3272 (task #3299) — chưng cất nước biển thành nước ngọt trước rồi mới điện phân lấy oxy",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Scout kiểm #3136: góc đời sống thủy thủ GIỮ — không kênh Việt cùng ngách nào đăng Short đúng góc này trong 30 ngày; video dài Việt gần nhất (khoảng 23/11/2026) theo góc kỹ thuật/quân sự, không có giường nóng, ca mười tám giờ, tắm ngắn, sinh hoạt một trăm ba mươi người",
+    "Bằng chứng nhu cầu (tiếng Anh): video dài về đời sống thủy thủ tàu ngầm HMS Vengeance — một trăm ba mươi thủy thủ, giường nóng, oxy điện phân",
+    "Task #3252 của techlead — góc đời sống thủy thủ, tránh góc quân sự",
+    "Research #3272 (trả #3299): cơ chế tạo oxy đã sửa — chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để lấy oxy; điện phân trực tiếp nước biển tạo khí clo (nguồn: SlashGear)"
+  ],
+  "fact_check_sources": [
+    "Scout kiểm #3136 (trả #3094/#3120): góc đời sống thủy thủ, giường nóng, oxy điện phân, nước chưng cất",
+    "Task #3252 của techlead",
+    "Research #3272: cơ chế oxy tàu ngầm — chưng cất trước, điện phân nước ngọt sau (SlashGear)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "HMS Vengeance",
+      "type": "tên tàu",
+      "note": "đọc 'HMS Vengeance', chỉ nhắc trong metadata, không đọc thành lời"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Bám chặt beat đời sống (giường nóng, một trăm ba mươi người, oxy điện phân, nước chưng cất, tắm ngắn); TRÁNH góc quân sự: không lò phản ứng, không sonar, không tàng hình, không giá tàu, không số tàu từng nước (scout #3136, techlead #3252)",
+    "Các con số đời sống (ca mười tám giờ, tắm ba mươi giây) lấy theo brief scout #3136 — research kiểm lại khi duyệt",
+    "Sửa theo research #3272 (task #3299): beat 2 chỉ sửa cơ chế tạo oxy — chưng cất nước biển thành nước ngọt trước rồi mới điện phân nước ngọt; không sửa nội dung khác"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "130 người sống nhiều tháng dưới nước bằng cách nào?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Một trăm ba mươi người sống nhiều tháng liền dưới mặt nước, trong một ống thép kín. Không nắng, không ngày đêm thật. Vậy họ thở bằng gì, uống nước ở đâu, ngủ như thế nào? Đây là đời sống thủy thủ tàu ngầm. Không khí để thở được tạo ra bằng cách chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để tách ra khí oxy. Nước ngọt để uống và sinh hoạt cũng lấy từ nước biển chưng cất. Cả hai đều làm ngay trên tàu, không cần nổi lên mặt nước. Chỗ ngủ chật đến mức thủy thủ thay ca nhau dùng chung một giường, gọi là giường nóng, vừa rời giường là người khác nằm vào. Ngày làm việc kéo dài mười tám giờ, tắm chỉ trong ba mươi giây để tiết kiệm nước. Sống dưới nước là sống theo kỷ luật của cả một con tàu.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Một trăm ba mươi người sống nhiều tháng liền dưới mặt nước, trong một ống thép kín. Không nắng, không ngày đêm thật. Vậy họ thở bằng gì, uống nước ở đâu, ngủ như thế nào? Đây là đời sống thủy thủ tàu ngầm.",
+      "narration_tts": "Một trăm ba mươi người sống nhiều tháng liền dưới mặt nước, trong một ống thép kín. Không nắng, không ngày đêm thật. Vậy họ thở bằng gì, uống nước ở đâu, ngủ như thế nào? Đây là đời sống thủy thủ tàu ngầm.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a submarine cross-section showing crew quarters, bunks, galley and control room, underwater. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 44
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Không khí để thở được tạo ra bằng cách chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để tách ra khí oxy. Nước ngọt để uống và sinh hoạt cũng lấy từ nước biển chưng cất. Cả hai đều làm ngay trên tàu, không cần nổi lên mặt nước.",
+      "narration_tts": "Không khí để thở được tạo ra bằng cách chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để tách ra khí oxy. Nước ngọt để uống và sinh hoạt cũng lấy từ nước biển chưng cất. Cả hai đều làm ngay trên tàu, không cần nổi lên mặt nước.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: diagrams of oxygen bubbles rising and fresh water condensing inside a submarine, pipes and tanks. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 54
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng — Đời sống",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Chỗ ngủ chật đến mức thủy thủ thay ca nhau dùng chung một giường, gọi là giường nóng, vừa rời giường là người khác nằm vào. Ngày làm việc kéo dài mười tám giờ, tắm chỉ trong ba mươi giây để tiết kiệm nước. Sống dưới nước là sống theo kỷ luật của cả một con tàu.",
+      "narration_tts": "Chỗ ngủ chật đến mức thủy thủ thay ca nhau dùng chung một giường, gọi là giường nóng, vừa rời giường là người khác nằm vào. Ngày làm việc kéo dài mười tám giờ, tắm chỉ trong ba mươi giây để tiết kiệm nước. Sống dưới nước là sống theo kỷ luật của cả một con tàu.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a sailor climbing into a narrow bunk just vacated by another sailor, compact crew cabin. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 57
+    }
+  ],
+  "full_script": "Một trăm ba mươi người sống nhiều tháng liền dưới mặt nước, trong một ống thép kín. Không nắng, không ngày đêm thật. Vậy họ thở bằng gì, uống nước ở đâu, ngủ như thế nào? Đây là đời sống thủy thủ tàu ngầm. Không khí để thở được tạo ra bằng cách chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để tách ra khí oxy. Nước ngọt để uống và sinh hoạt cũng lấy từ nước biển chưng cất. Cả hai đều làm ngay trên tàu, không cần nổi lên mặt nước. Chỗ ngủ chật đến mức thủy thủ thay ca nhau dùng chung một giường, gọi là giường nóng, vừa rời giường là người khác nằm vào. Ngày làm việc kéo dài mười tám giờ, tắm chỉ trong ba mươi giây để tiết kiệm nước. Sống dưới nước là sống theo kỷ luật của cả một con tàu.",
+  "full_script_tts": "Một trăm ba mươi người sống nhiều tháng liền dưới mặt nước, trong một ống thép kín. Không nắng, không ngày đêm thật. Vậy họ thở bằng gì, uống nước ở đâu, ngủ như thế nào? Đây là đời sống thủy thủ tàu ngầm. Không khí để thở được tạo ra bằng cách chưng cất nước biển thành nước ngọt trước, rồi điện phân nước ngọt để tách ra khí oxy. Nước ngọt để uống và sinh hoạt cũng lấy từ nước biển chưng cất. Cả hai đều làm ngay trên tàu, không cần nổi lên mặt nước. Chỗ ngủ chật đến mức thủy thủ thay ca nhau dùng chung một giường, gọi là giường nóng, vừa rời giường là người khác nằm vào. Ngày làm việc kéo dài mười tám giờ, tắm chỉ trong ba mươi giây để tiết kiệm nước. Sống dưới nước là sống theo kỷ luật của cả một con tàu.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

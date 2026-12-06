@@ -1,0 +1,106 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 10: Bên trong máy ATM — vì sao ATM (gần như) không bao giờ đếm nhầm tiền?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 10 — 'Bên trong máy ATM — vì sao ATM (gần như) không bao giờ đếm nhầm tiền?'",
+  "ep_id": "wowfacts_short_10",
+  "ref": "Task #3299 của techlead (trả #3253) — viết CĐ0 Short 10 pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 160,
+  "word_count": 160,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác; hook phân biệt ngay từ giây đầu: không phải lịch sử máy rút tiền, mà là bên trong cái máy đang đếm tiền của bạn; tránh lặp beat lịch sử (phiếu phóng xạ, mã số bốn chữ số) mà video dài của Tôi Là Mèo Vẽ đã kể",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3299 (trả #3253, khung an toàn #3120); chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Scout đề xuất #3253, techlead chốt slot 10 ở task #3299: bằng chứng nhu cầu video ATM của kênh Discover Inside (38,3 triệu view); không trùng chủ đề/góc của 3 kênh Việt đối thủ 1 Phút Tri Thức, Một Chút Fact, Hiểu biết mỗi ngày trong 30 ngày; khác góc và format với video dài của Tôi Là Mèo Vẽ ngày 30/11/2026",
+    "Task #3299 của techlead — két sắt + hộp tiền cassette theo mệnh giá, con lăn pick roller tách từng tờ, cảm biến độ dày + cảm biến quang đếm lại, tờ lỗi/dính rơi vào hộp reject; kiểm chứng lời đồn ATM nhả thừa tiền; cách tự bảo vệ khi bị trừ tiền mà không nhận được tiền"
+  ],
+  "fact_check_sources": [
+    "Scout đề xuất #3253 (trả #3299): bằng chứng nhu cầu + kiểm trùng lặp",
+    "Task #3299 của techlead"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Discover Inside",
+      "type": "tên kênh",
+      "note": "chỉ nhắc trong metadata, không đọc thành lời"
+    },
+    {
+      "name": "Tôi Là Mèo Vẽ",
+      "type": "tên kênh",
+      "note": "chỉ nhắc trong metadata, không đọc thành lời"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3299,
+  "previous_episode": "wowfacts_short_09",
+  "compliance_notes": [
+    "Chỉ nói VỀ hiện tượng + cách tự bảo vệ; KHÔNG hướng dẫn lừa/qua mặt máy rút tiền, KHÔNG tên app/link công cụ (khung an toàn #3120)",
+    "Hook phân biệt ngay từ giây đầu: không phải lịch sử máy rút tiền, mà là bên trong cái máy đang đếm tiền của bạn; tránh lặp beat lịch sử (phiếu phóng xạ, mã số bốn chữ số) mà video dài của Tôi Là Mèo Vẽ ngày 30/11/2026 đã kể (techlead #3299)",
+    "Cơ chế đếm hai lần (cảm biến độ dày + cảm biến quang) và hộp thu hồi tờ lỗi lấy theo brief techlead #3299 — research kiểm lại khi duyệt"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Bên trong máy rút tiền đếm tiền của bạn như thế nào?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và nhớ giữ biên lai mỗi lần rút tiền."
+    }
+  ],
+  "narration_tts": "Đây không phải lịch sử máy rút tiền. Đây là bên trong cái máy đang đếm tiền của bạn, ngay lúc bạn rút tiền. Tiền nằm sẵn trong két sắt, xếp theo từng mệnh giá trong hộp tiền riêng. Vậy máy đếm thế nào mà gần như không bao giờ nhầm? Con lăn tách từng tờ một khỏi hộp tiền, không lấy cả xấp cùng lúc. Cảm biến độ dày phát hiện tờ dính đôi, cảm biến quang đếm lại từng tờ một lần nữa. Tờ lỗi hay tờ dính nhau rơi vào hộp thu hồi, không đến tay bạn. Tin đồn máy nhả thừa tiền thì sao? Máy đếm hai lần và giữ tờ lỗi, nên gần như không xảy ra. Nếu bị trừ tiền mà không nhận được tiền, hãy giữ biên lai, chụp màn hình và gọi cho ngân hàng. Che tay khi nhập mã số, và để ý khe thẻ hay khe tiền có vật lạ.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Đây không phải lịch sử máy rút tiền. Đây là bên trong cái máy đang đếm tiền của bạn, ngay lúc bạn rút tiền. Tiền nằm sẵn trong két sắt, xếp theo từng mệnh giá trong hộp tiền riêng. Vậy máy đếm thế nào mà gần như không bao giờ nhầm?",
+      "narration_tts": "Đây không phải lịch sử máy rút tiền. Đây là bên trong cái máy đang đếm tiền của bạn, ngay lúc bạn rút tiền. Tiền nằm sẵn trong két sắt, xếp theo từng mệnh giá trong hộp tiền riêng. Vậy máy đếm thế nào mà gần như không bao giờ nhầm?",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: cross-section of an ATM machine showing a safe with cash cassettes sorted by denomination, a hand reaching toward the cash slot. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 51
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Con lăn tách từng tờ một khỏi hộp tiền, không lấy cả xấp cùng lúc. Cảm biến độ dày phát hiện tờ dính đôi, cảm biến quang đếm lại từng tờ một lần nữa. Tờ lỗi hay tờ dính nhau rơi vào hộp thu hồi, không đến tay bạn.",
+      "narration_tts": "Con lăn tách từng tờ một khỏi hộp tiền, không lấy cả xấp cùng lúc. Cảm biến độ dày phát hiện tờ dính đôi, cảm biến quang đếm lại từng tờ một lần nữa. Tờ lỗi hay tờ dính nhau rơi vào hộp thu hồi, không đến tay bạn.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a pick roller separating single banknotes from a cash cassette, thickness sensor and optical sensor counting notes one by one, a reject box below. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 49
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng — Tự bảo vệ",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Tin đồn máy nhả thừa tiền thì sao? Máy đếm hai lần và giữ tờ lỗi, nên gần như không xảy ra. Nếu bị trừ tiền mà không nhận được tiền, hãy giữ biên lai, chụp màn hình và gọi cho ngân hàng. Che tay khi nhập mã số, và để ý khe thẻ hay khe tiền có vật lạ.",
+      "narration_tts": "Tin đồn máy nhả thừa tiền thì sao? Máy đếm hai lần và giữ tờ lỗi, nên gần như không xảy ra. Nếu bị trừ tiền mà không nhận được tiền, hãy giữ biên lai, chụp màn hình và gọi cho ngân hàng. Che tay khi nhập mã số, và để ý khe thẻ hay khe tiền có vật lạ.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a hand covering a keypad while entering a code, a paper receipt and a phone showing a bank notification, an ATM card slot and cash slot. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 60
+    }
+  ],
+  "full_script": "Đây không phải lịch sử máy rút tiền. Đây là bên trong cái máy đang đếm tiền của bạn, ngay lúc bạn rút tiền. Tiền nằm sẵn trong két sắt, xếp theo từng mệnh giá trong hộp tiền riêng. Vậy máy đếm thế nào mà gần như không bao giờ nhầm? Con lăn tách từng tờ một khỏi hộp tiền, không lấy cả xấp cùng lúc. Cảm biến độ dày phát hiện tờ dính đôi, cảm biến quang đếm lại từng tờ một lần nữa. Tờ lỗi hay tờ dính nhau rơi vào hộp thu hồi, không đến tay bạn. Tin đồn máy nhả thừa tiền thì sao? Máy đếm hai lần và giữ tờ lỗi, nên gần như không xảy ra. Nếu bị trừ tiền mà không nhận được tiền, hãy giữ biên lai, chụp màn hình và gọi cho ngân hàng. Che tay khi nhập mã số, và để ý khe thẻ hay khe tiền có vật lạ.",
+  "full_script_tts": "Đây không phải lịch sử máy rút tiền. Đây là bên trong cái máy đang đếm tiền của bạn, ngay lúc bạn rút tiền. Tiền nằm sẵn trong két sắt, xếp theo từng mệnh giá trong hộp tiền riêng. Vậy máy đếm thế nào mà gần như không bao giờ nhầm? Con lăn tách từng tờ một khỏi hộp tiền, không lấy cả xấp cùng lúc. Cảm biến độ dày phát hiện tờ dính đôi, cảm biến quang đếm lại từng tờ một lần nữa. Tờ lỗi hay tờ dính nhau rơi vào hộp thu hồi, không đến tay bạn. Tin đồn máy nhả thừa tiền thì sao? Máy đếm hai lần và giữ tờ lỗi, nên gần như không xảy ra. Nếu bị trừ tiền mà không nhận được tiền, hãy giữ biên lai, chụp màn hình và gọi cho ngân hàng. Che tay khi nhập mã số, và để ý khe thẻ hay khe tiền có vật lạ.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và nhớ giữ biên lai mỗi lần rút tiền.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và nhớ giữ biên lai mỗi lần rút tiền."
+  }
+}

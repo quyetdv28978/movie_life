@@ -1,0 +1,592 @@
+{
+  "title": "Chuyện Bóng Đá Việt — Pilot: Thường Châu 2018 — Ba con người, một đêm tuyết",
+  "series": "Chuyện Bóng Đá Việt",
+  "episode": "Pilot — Thường Châu 2018 (~10 phút)",
+  "ep_id": "bong_da_vi_pilot1_thuong_chau_2018",
+  "ref": "Task #3262 (techlead, CHỐT CUỐI, trả #3251/#3250, đính chính #3256); đề xuất scout #3251 (TechLead đồng ý về nguyên tắc); dossier kiểm chứng của research #3250 (ĐÃ XONG, ĐẠT làm pilot); đính chính giọng của AGY #3256; format tập dài 10–15 phút, góc 3 con người, kèm 3 Shorts phễu cắt từ CĐ0; đã sửa theo [FIX] #3277 (trả research #3266): beat 6+14 bỏ 'đá phạt'/'hàng rào' (bàn thắng Hàn Quốc là bóng sống, phút 17), beat 33 + hook Short 6 + glossary Sidorov bỏ 'phút 119'",
+  "style": "Giọng kể thể thao ấm, chậm rãi, giàu hình ảnh; câu ngắn; kể bằng lời mình theo dossier đã kiểm chứng; phân tầng rõ sự thật đã xác minh và điểm chưa xác minh; giọng đọc VieNeu-TTS v3 Turbo voice=Minh Quân; mở bài Hook 30–60 giây vào thẳng đêm tuyết Thường Châu; kết bài outro trung lập, CTA tách riêng không đọc trong narration",
+  "style_analysis": {
+    "video": "Kênh Chuyện Bóng Đá Việt mới — video dài kể chuyện bóng đá, ngách 3 con người trong 1 trận đấu lịch sử, đăng theo lịch pilot",
+    "format": "Pilot, tập dài 10 phút (40 beats x 15 giây) + 3 Shorts phễu chính cắt từ CĐ0 (thêm 3 ứng viên dự phòng theo chuẩn 6 shorts_candidates)",
+    "narration": "Giọng kể thể thao: mở bằng hình ảnh tuyết, thân kể theo hành trình rồi tách 3 chân dung, kết bằng di sản; mọi mốc sự thật bám dossier #3250; điểm chưa xác minh được gọi đúng tên là chưa xác minh",
+    "structure": "Mở (beats 1–4) → Hành trình vòng bảng tới bán kết (5–12) → Quang Hải: cầu vồng trong tuyết (13–19) → Vũ Văn Thanh: đôi tay trần (20–26) → Thầy Park: lời xin lỗi (27–32) → Di sản (33–40)",
+    "visuals": "Ảnh tĩnh minh họa AI phong cách tài liệu, tông lạnh, không chữ trong ảnh, không cận mặt; TUYỆT ĐỐI không dùng footage trận đấu dưới mọi hình thức (chỉ stills + minh họa AI); ảnh báo chí/AFC/VFF có bản quyền, không dùng tự do",
+    "tone": "Ấm, tự hào mà tỉnh táo; không giật gân, không tô hồng thất bại thành chiến thắng, không kể giai thoại chưa xác minh như sự thật",
+    "applied_to_this_script": "Hook vào thẳng tuyết Thường Châu; toàn bộ số liệu và năm trong narration đều viết thành chữ, không chữ số thô; U23 viết thành 'U hai mươi ba' trong narration để TTS đọc đúng; đính chính người cào tuyết là Vũ Văn Thanh (cùng Xuân Trường), không phải Bùi Tiến Dũng; 'giọt nước mắt thầy Park' chỉ ghi là chưa có nguồn; CTA tách riêng khỏi narration"
+  },
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "beat_duration_s": 15,
+  "target_word_count": "2050-2150",
+  "actual_word_count": 2137,
+  "word_count": 2137,
+  "beats_count": 40,
+  "qa_notes_applied": "40 beats, 15 giây/beat, 600 giây; không beat nào vượt 60 từ; mọi năm và số trong narration đều viết thành chữ, không chữ số thô; 'U23' viết thành 'U hai mươi ba' trong narration; không dùng footage trận đấu; không dùng ảnh báo chí/AFC/VFF; đính chính người cào tuyết là Vũ Văn Thanh cùng Xuân Trường; 'giọt nước mắt thầy Park' ghi rõ chưa có nguồn; CTA tách riêng khỏi narration, không lặp trong full_script_tts; giọng Minh Quân (VieNeu-TTS v3 Turbo), không dùng huu_dat; không test lại giọng theo #3256",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "mọi năm và số viết thành chữ, không dùng chữ số thô",
+    "không chấm ngắt giữa từ trong narration_tts",
+    "giọng đọc VieNeu-TTS v3 Turbo voice=Minh Quân (48 kHz mono, -14 LUFS, TP <= -1.0 dBTP)",
+    "không dùng huu_dat cho kênh này",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "'U23' đọc thành 'U hai mươi ba' trong narration_tts",
+    "CTA trung lập, tách riêng khỏi narration, không đọc cứng tên kênh trong narration"
+  ],
+  "disclaimer": "Kịch bản kể lại trận chung kết U23 châu Á 2018 và hành trình của đội tuyển Việt Nam theo dossier kiểm chứng #3250 của research (ĐÃ XONG, ĐẠT làm pilot), viết lại bằng lời văn mới cho nhịp kể thể thao, tập pilot kênh Chuyện Bóng Đá Việt. Các mốc sự thật trong dossier được giữ nguyên; các chi tiết ngoài dossier (bàn thắng của Quang Hải trước Úc, tỉ số ba ba trước I-rắc) do writer bổ sung theo hiểu biết chung và research kiểm lại 1 lần duy nhất trước khi bàn giao.",
+  "sources": [
+    "Dossier kiểm chứng #3250 của research (Hub, ĐÃ XONG, ĐẠT làm pilot) — nguồn mốc sự thật chính của tập này",
+    "Đề xuất scout #3251 (TechLead đồng ý về nguyên tắc)",
+    "Đính chính giọng của AGY #3256 + chốt giọng Minh Quân tại #2507/#2509 (Quyet chốt mù Mẫu A)",
+    "Giải vô địch bóng đá U23 châu Á 2018 — Liên đoàn Bóng đá châu Á (the-afc.com)",
+    "Báo chí Việt Nam đưa tin giải đấu (VnExpress, Tuổi Trẻ, Thanh Niên) — research đối chiếu khi kiểm"
+  ],
+  "fact_check_sources": [
+    "Chung kết U23 châu Á 27/01/2018, sân Thường Châu tuyết trắng: Việt Nam 1-2 Uzbekistan sau hiệp phụ (dossier #3250)",
+    "Quang Hải ghi bàn phút 41, 'Cầu vồng trong tuyết' (dossier #3250)",
+    "Sidorov ghi bàn quyết định phút 119-120 (dossier #3250)",
+    "Hành trình: thua Hàn Quốc 1-2, thắng Úc 1-0, hòa Syria 0-0, thắng Iraq luân lưu 5-3, thắng Qatar luân lưu 4-3 (dossier #3250)",
+    "Người cào tuyết bằng tay trần là Vũ Văn Thanh cùng Xuân Trường, KHÔNG phải Bùi Tiến Dũng (dossier #3250, đính chính bắt buộc)",
+    "'Giọt nước mắt thầy Park' CHƯA có nguồn — chỉ có lời xin lỗi của Park ở họp báo sau trận (dossier #3250, đính chính bắt buộc)",
+    "Giọng Minh Quân (VieNeu-TTS v3 Turbo) là giọng chính thức kênh này theo #2507/#2509; KHÔNG dùng huu_dat; không test lại giọng (đính chính #3256)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Quang Hải",
+      "type": "nhân vật",
+      "note": "đọc 'Quang Hải', tiền vệ, tác giả bàn thắng phút 41 trận chung kết"
+    },
+    {
+      "name": "Nguyễn Quang Hải",
+      "type": "nhân vật",
+      "note": "đọc 'Nguyễn Quang Hải', tên đầy đủ của Quang Hải"
+    },
+    {
+      "name": "Vũ Văn Thanh",
+      "type": "nhân vật",
+      "note": "đọc 'Vũ Văn Thanh', hậu vệ phải, người cào tuyết bằng tay trần và sút luân lưu quyết định bán kết"
+    },
+    {
+      "name": "Lương Xuân Trường",
+      "type": "nhân vật",
+      "note": "đọc 'Lương Xuân Trường', cùng Văn Thanh cào tuyết trước quả đá phạt"
+    },
+    {
+      "name": "Bùi Tiến Dũng",
+      "type": "nhân vật",
+      "note": "đọc 'Bùi Tiến Dũng', thủ môn, người hùng loạt luân lưu tứ kết; KHÔNG phải người cào tuyết"
+    },
+    {
+      "name": "Park Hang-seo",
+      "type": "nhân vật",
+      "note": "đọc 'Pắc Hang-xơ', huấn luyện viên trưởng đến từ Hàn Quốc"
+    },
+    {
+      "name": "Sidorov",
+      "type": "nhân vật",
+      "note": "đọc 'Xi-đô-rốp', cầu thủ U-dơ-bê-ki-xtan ghi bàn quyết định ở những giây cuối cùng của hiệp phụ thứ hai"
+    },
+    {
+      "name": "Uzbekistan",
+      "type": "đội tuyển",
+      "note": "đọc 'U-dơ-bê-ki-xtan', đối thủ trận chung kết"
+    },
+    {
+      "name": "Thường Châu",
+      "type": "địa danh",
+      "note": "đọc 'Thường Châu', thành phố đăng cai trận chung kết (Changzhou, Trung Quốc)"
+    },
+    {
+      "name": "Qatar",
+      "type": "đội tuyển",
+      "note": "đọc 'Ca-ta', đối thủ bán kết"
+    },
+    {
+      "name": "Iraq",
+      "type": "đội tuyển",
+      "note": "đọc 'I-rắc', đối thủ tứ kết"
+    },
+    {
+      "name": "Syria",
+      "type": "đội tuyển",
+      "note": "đọc 'Xy-ri', đối thủ vòng bảng"
+    },
+    {
+      "name": "Hàn Quốc",
+      "type": "đội tuyển",
+      "note": "đọc 'Hàn Quốc', đối thủ trận ra quân"
+    },
+    {
+      "name": "Úc",
+      "type": "đội tuyển",
+      "note": "đọc 'Úc', đối thủ vòng bảng (Australia)"
+    },
+    {
+      "name": "Minh Quân",
+      "type": "giọng đọc",
+      "note": "đọc 'Minh Quân', giọng VieNeu-TTS v3 Turbo, giọng chính thức kênh Chuyện Bóng Đá Việt"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3262,
+  "previous_episode": "Không có — tập pilot mở màn kênh Chuyện Bóng Đá Việt; chưa có tập trước.",
+  "compliance_notes": [
+    "TUYỆT ĐỐI không dùng footage trận đấu dưới mọi hình thức — chỉ stills + minh họa AI (ràng buộc #3262)",
+    "Ảnh báo chí/AFC/VFF rất giàu nhưng đều CÓ BẢN QUYỀN, không dùng tự do; CĐ1: editor tự tạo stills + ảnh Commons tự do (chỉ có ảnh sân Changzhou)",
+    "Đính chính bắt buộc 1: người cào tuyết bằng tay trần là Vũ Văn Thanh cùng Xuân Trường, KHÔNG phải Bùi Tiến Dũng",
+    "Đính chính bắt buộc 2: 'giọt nước mắt thầy Park' CHƯA có nguồn — chỉ ghi lời xin lỗi của Park ở họp báo sau trận, không viết thành sự thật",
+    "Giọng Minh Quân (VieNeu-TTS v3 Turbo) theo #2507/#2509; KHÔNG dùng huu_dat; đề xuất test giọng huu_dat trong dossier #3250 KHÔNG còn áp dụng",
+    "Chuẩn 0-Gemini tuyệt đối (M-03 đang tạm dừng ngoại lệ theo #3105)",
+    "3 Shorts phễu chính theo #3262 là shorts_candidates 1–3; thêm 3 ứng viên dự phòng (4–6) theo chuẩn 6 shorts_candidates; mỗi candidate 3 beats = 45 giây, không chồng lấn",
+    "Mọi năm và số trong narration viết thành chữ; 'U23' viết thành 'U hai mươi ba' trong narration để TTS đọc đúng",
+    "CTA tách riêng ở cta_cue, không lặp trong narration/full_script_tts (tránh lỗi Gate 1 như Somerton #2634)",
+    "Hai chi tiết ngoài dossier do writer bổ sung (bàn thắng của Quang Hải trước Úc; tỉ số ba ba trước I-rắc) — research kiểm lại ở lần kiểm duy nhất"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Tuyết trắng Thường Châu — đêm Việt Nam vào chung kết châu Á",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    },
+    {
+      "start_beat": 16,
+      "end_beat": 18,
+      "hook_title": "Cầu vồng trong tuyết — quả đá phạt của Quang Hải",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    },
+    {
+      "start_beat": 20,
+      "end_beat": 22,
+      "hook_title": "Đôi tay trần cào tuyết — và người đó không phải Bùi Tiến Dũng",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    },
+    {
+      "start_beat": 9,
+      "end_beat": 11,
+      "hook_title": "Hai loạt luân lưu, hai lần nín thở — đường vào chung kết",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    },
+    {
+      "start_beat": 27,
+      "end_beat": 29,
+      "hook_title": "Lời xin lỗi của thầy Park — và chuyện chưa có nguồn",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    },
+    {
+      "start_beat": 33,
+      "end_beat": 35,
+      "hook_title": "Những giây cuối cùng — bàn thắng lấy đi chiếc cúp",
+      "cta_text": "Nghe trọn câu chuyện Thường Châu 2018 trong tập pilot mới."
+    }
+  ],
+  "narration_tts": "Tuyết rơi trắng sân vận động ở Thường Châu, đêm hai mươi bảy tháng một năm hai nghìn không trăm mười tám. Trận chung kết giải bóng đá dưới hai mươi ba tuổi châu Á sắp bắt đầu. Việt Nam lần đầu tiên vào tới trận cuối cùng, đối đầu U-dơ-bê-ki-xtan, đối thủ mạnh hơn hẳn. Tuyết dày đến mức vạch vôi trên sân gần như biến mất. Bóng lăn chậm trên mặt sân trắng xóa, mỗi đường chuyền đều có thể dừng lại giữa chừng. Khán giả khoác áo mưa, quàng khăn, nhưng không ai rời chỗ. Cả châu Á đang nhìn về sân bóng phủ tuyết ở Thường Châu. Kết quả là tỉ số một hai nghiêng về U-dơ-bê-ki-xtan, sau hiệp phụ. Việt Nam thua trận, nhưng không ai gọi đó là thất bại. Đội bóng này đã đi một chặng đường mà trước giải đấu, gần như không ai dám tin. Tập này kể chặng đường ấy qua ba con người. Ba con người, ba câu chuyện, một đêm tuyết. Người thứ nhất là Quang Hải, tác giả bàn thắng đẹp nhất giải đấu. Người thứ hai là Vũ Văn Thanh, người đã cào tuyết bằng đôi tay trần. Người thứ ba là thầy Pắc Hang-xơ, người thầy đến từ Hàn Quốc. Mọi chuyện bắt đầu từ vòng bảng. Giải đấu diễn ra tại Trung Quốc vào tháng một năm hai nghìn không trăm mười tám. Việt Nam nằm ở bảng đấu cùng Hàn Quốc, Úc và Xy-ri. Giới chuyên môn xếp Việt Nam ở cửa dưới. Không ai nói về chức vô địch, người ta chỉ chờ xem đội bóng này thua ra sao. Trận ra quân gặp Hàn Quốc, Việt Nam thua một hai. Nhưng ở phút mười bảy, Quang Hải nhận bóng từ Công Phượng, cứa lòng từ ngoài vòng cấm vào góc xa. Đội bóng bị đánh giá thấp vừa ghi bàn vào lưới ứng cử viên vô địch. Thua trận, nhưng đội bóng này không run sợ. Trận thứ hai gặp Úc, Việt Nam thắng một không. Bàn thắng duy nhất thuộc về Quang Hải. Đó là chiến thắng lịch sử trước một đội bóng lớn của châu Á. Ba điểm ấy giữ hy vọng đi tiếp còn nguyên vẹn. Phòng thay đồ sau trận đấu không ồn ào, chặng đường mới chỉ bắt đầu. Trận cuối vòng bảng gặp Xy-ri, hai đội hòa nhau không không. Kết quả ấy đủ để Việt Nam đi tiếp vào vòng đấu loại trực tiếp. Lần đầu tiên, bóng đá Việt Nam vượt qua vòng bảng một giải châu Á ở lứa tuổi này. Tin tức ở quê nhà nóng lên từng giờ. Tứ kết gặp I-rắc, một trong những đội bóng giàu thành tích nhất. Hai đội hòa nhau ba ba sau hai hiệp chính và hiệp phụ, rồi phân định bằng loạt sút luân lưu. Việt Nam thắng năm ba. Thủ môn Bùi Tiến Dũng trở thành người hùng trong loạt đấu súng cân não ấy. Bán kết gặp Ca-ta, kịch bản lại lặp lại: hòa sau hai hiệp chính và hiệp phụ, rồi luân lưu. Việt Nam thắng bốn ba. Người sút quả quyết định là Vũ Văn Thanh. Anh bước lên chấm phạt đền với vẻ mặt bình tĩnh, cả đất nước nín thở theo từng bước chạy đà của anh. Như vậy, sau năm trận đấu, Việt Nam vào chung kết. Một đội bóng từng bị xếp ở cửa dưới nay đứng trước cơ hội vô địch châu Á. Từ vòng bảng đến bán kết, mỗi trận là một lần vượt qua giới hạn của chính mình. Trận chung kết sẽ là thử thách lớn nhất. Nhưng trước đêm chung kết, nhìn lại những con người đã làm nên hành trình ấy. Bóng đá không chỉ là tỉ số, mà là câu chuyện của con người. Ở giải đấu này, có ba câu chuyện xứng đáng được kể riêng. Người thứ nhất là Nguyễn Quang Hải, tiền vệ nhỏ con với cái chân trái khéo léo. Trước giải đấu, anh chưa phải cái tên cả nước thuộc lòng. Sau giải đấu, anh trở thành biểu tượng của một thế hệ cầu thủ mới: kỹ thuật, tự tin, không sợ bất kỳ đối thủ nào. Ngay trận ra quân gặp Hàn Quốc, Quang Hải nhận bóng từ Công Phượng rồi cứa lòng từ ngoài vòng cấm, phút mười bảy, đưa bóng vào góc xa. Bàn thắng ấy không cứu được trận đấu, nhưng nó nói với cả châu Á: đội bóng này có những cầu thủ đủ trình độ để chơi sòng phẳng. Suốt giải đấu, Quang Hải là người cầm nhịp. Anh di chuyển giữa các tuyến, nhận bóng trong không gian hẹp, tung ra những đường chuyền mở ra cơ hội. Không ồn ào, không phô trương, anh làm việc của mình bằng kỹ thuật và sự bình tĩnh hiếm có ở tuổi đôi mươi. Rồi đến trận chung kết, phút bốn mươi mốt. Việt Nam được hưởng một quả đá phạt trước vòng cấm của U-dơ-bê-ki-xtan. Tuyết vẫn rơi, mặt sân trắng xóa. Quang Hải bước lên, đặt bóng xuống nền tuyết, nhìn về phía khung thành. Trước khi anh sút, có một hình ảnh mà cả nước sẽ không bao giờ quên. Vũ Văn Thanh và Lương Xuân Trường quỳ xuống, dùng tay trần cào tuyết để lộ mặt cỏ, dọn chỗ đặt bóng. Không ai ra lệnh. Họ tự làm, vì họ hiểu quả đá phạt này quan trọng ra sao. Quang Hải sút bóng. Bóng bay lên, vẽ một đường cong giữa trời tuyết, rồi đi vào lưới. Cả sân như nổ tung. Người ta gọi bàn thắng ấy là cầu vồng trong tuyết, vẽ bằng chân trái, trên nền tuyết trắng, trong trận chung kết châu Á. Bàn thắng gỡ hòa một đều ấy là bàn thắng đẹp nhất giải đấu. Nhưng với Quang Hải, nó còn hơn thế. Nó là bằng chứng rằng một cầu thủ Việt Nam có thể tỏa sáng ở khoảnh khắc lớn nhất, trước đối thủ mạnh nhất, trong điều kiện khắc nghiệt nhất. Anh mới hai mươi tuổi. Người thứ hai là Vũ Văn Thanh, hậu vệ phải của đội tuyển. Anh không phải người ghi nhiều bàn thắng nhất, cũng không phải người được nhắc đến nhiều nhất trước giải đấu. Nhưng ở giải đấu này, anh chạy nhiều nhất, bền bỉ nhất, và lì lợm nhất. Cần nói rõ một điều, vì đã có không ít bài viết ghi sai. Người quỳ xuống cào tuyết bằng tay trần trước quả đá phạt của Quang Hải là Vũ Văn Thanh, cùng Lương Xuân Trường. Không phải thủ môn Bùi Tiến Dũng. Tiến Dũng khi ấy đứng trong khung gỗ, ở đầu sân bên kia. Hình ảnh đôi tay trần cào tuyết giữa trời lạnh thành biểu tượng của giải đấu. Nó không phải chiến thuật, mà là sự tận tâm. Khi cả đội cần một khoảng cỏ sạch, Văn Thanh không chờ ai khác làm thay. Anh tự quỳ xuống, làm bằng chính đôi tay của mình. Văn Thanh còn là người của những khoảnh khắc quyết định. Ở loạt luân lưu bán kết gặp Ca-ta, anh sút quả cuối cùng. Nếu sút hỏng, giấc mơ chung kết tan biến. Anh bước lên, sút bóng, ghi bàn. Việt Nam vào chung kết. Cả nước vỡ òa. Hậu vệ phải là vị trí ít được tung hô nhất trên sân. Họ chạy lên chạy xuống cả trận, tranh chấp, bọc lót, hiếm khi ghi bàn. Nhưng ở giải đấu này, Vũ Văn Thanh chứng minh một hậu vệ cũng có thể là người hùng, theo cách thầm lặng nhất. Có một chi tiết nhỏ nhưng đáng nhớ. Sau trận chung kết, khi tuyết đã ngừng rơi và sân bóng dần vắng người, hình ảnh đôi tay trần cào tuyết vẫn được chia sẻ khắp nơi. Người ta không chỉ nhớ bàn thắng, mà nhớ người đã dọn đường cho bàn thắng ấy. Văn Thanh, Xuân Trường, Quang Hải là một thế hệ cầu thủ lớn lên cùng nhau, hiểu nhau không cần nói. Phía sau họ, có một người thầy đã thấy điều mà ít ai thấy ở họ trước giải đấu. Người thứ ba là thầy Pắc Hang-xơ, huấn luyện viên trưởng đến từ Hàn Quốc. Ông nhận đội tuyển vào cuối năm hai nghìn không trăm mười bảy. Khi ấy, ít ai biết ông là ai. Đến tháng một năm sau, cả nước biết tên ông. Điều thầy Pắc mang đến không chỉ là chiến thuật. Ông mang đến kỷ luật và niềm tin. Ông nói với các cầu thủ rằng họ có thể chơi sòng phẳng với bất kỳ đội bóng nào ở châu Á. Rồi trận này qua trận khác, các cầu thủ bắt đầu tin điều ấy là thật. Suốt giải đấu, ông Park giữ vẻ mặt điềm tĩnh trên đường biên. Ông ít khi ăn mừng quá đà, cũng ít khi nổi nóng. Nhưng các cầu thủ kể lại rằng trong phòng thay đồ, ông là người truyền lửa. Ông biết khi nào nghiêm khắc, khi nào đặt tay lên vai một cầu thủ trẻ. Sau trận chung kết, thầy Pắc xin lỗi người hâm mộ trong buổi họp báo. Ông xin lỗi vì không mang được cúp về nhà. Lời xin lỗi ấy có nguồn, ghi lại sau trận đấu. Còn giọt nước mắt của thầy Pắc thì chưa có nguồn nào xác nhận, nên tập này không kể nó như sự thật. Lời xin lỗi ấy nói lên nhiều điều về con người ông. Vừa đưa đội bóng vào chung kết châu Á, nhưng điều ông nghĩ đến vẫn là người hâm mộ đã thức trắng đêm trong giá lạnh để cổ vũ. Với ông, bóng đá là món nợ ân tình, không phải thành tích. Thầy Pắc, Quang Hải, Văn Thanh, ba con người, ba vai trò, nhưng cùng một điểm chung: họ không coi mình là nhân vật chính. Người thầy nghĩ về người hâm mộ. Người ghi bàn nghĩ về đồng đội. Người cào tuyết nghĩ về quả đá phạt. Chính điều ấy làm nên đội bóng này. Trở lại trận chung kết. Sau bàn thắng của Quang Hải, Việt Nam giữ tỉ số hòa cho đến hết hai hiệp chính. Phải sang hiệp phụ, đến những giây cuối cùng của hiệp phụ thứ hai, U-dơ-bê-ki-xtan mới ghi bàn quyết định. Cầu thủ ghi bàn là Xi-đô-rốp. Chung cuộc, tỉ số là một hai. Khi tiếng còi mãn cuộc vang lên, các cầu thủ Việt Nam gục xuống nền tuyết. Họ đã ở rất gần chiếc cúp, chỉ cách vài phút. Nhưng không ai cúi đầu quá lâu. Họ đứng dậy, đi một vòng quanh sân, cúi chào những cổ động viên vẫn đứng đó giữa trời tuyết. Đội tuyển trở về nước giữa vòng tay hàng triệu người hâm mộ. Đường phố rợp cờ đỏ, cái tên Thường Châu trở thành ký ức chung của cả một thế hệ. Không phải vì chiếc cúp, mà vì lần đầu tiên, bóng đá Việt Nam đứng ngang hàng với những đội bóng mạnh nhất châu Á. Giải đấu ấy thay đổi nhiều thứ. Nó thay đổi cách người hâm mộ nhìn về đội tuyển trẻ. Nó thay đổi cách các cầu thủ trẻ nhìn về chính mình. Nó mở ra một giai đoạn mới, khi niềm tin không còn là lời nói suông, mà là điều đã chứng minh trên sân cỏ. Người ta sẽ còn nhắc về Thường Châu mãi. Nhắc về cầu vồng trong tuyết của Quang Hải. Nhắc về đôi tay trần của Vũ Văn Thanh. Nhắc về lời xin lỗi của thầy Pắc. Ba câu chuyện nhỏ, gộp lại thành một câu chuyện lớn: về một đội bóng dám tin vào chính mình. Tuyết ở Thường Châu rồi cũng tan. Nhưng những gì đêm tuyết ấy để lại thì không tan. Một thế hệ cầu thủ đã trưởng thành. Một người thầy đã ở lại. Và một đất nước đã học cách tin rằng mình có thể đi xa hơn mình từng nghĩ. Cảm ơn bạn đã nghe đến cuối. Nếu tập này khiến bạn nhớ đêm tuyết năm ấy, hãy chia sẻ nó cho một người bạn đã cùng bạn thức trắng đêm xem chung kết. Ký ức đẹp nhất là ký ức kể lại cùng nhau. Tập sau, chúng ta sẽ kể một câu chuyện khác của bóng đá Việt Nam, từ một góc nhìn khác. Còn bây giờ, hãy giữ lại hình ảnh cuối cùng của đêm tuyết: một cầu vồng, một đôi tay trần, một người thầy cúi đầu xin lỗi. Hẹn gặp lại ở tập sau.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Phần 1 — Mở: Tuyết trắng Thường Châu",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Tuyết rơi trắng sân vận động ở Thường Châu, đêm hai mươi bảy tháng một năm hai nghìn không trăm mười tám. Trận chung kết giải bóng đá dưới hai mươi ba tuổi châu Á sắp bắt đầu. Việt Nam lần đầu tiên vào tới trận cuối cùng, đối đầu U-dơ-bê-ki-xtan, đối thủ mạnh hơn hẳn.",
+      "narration_tts": "Tuyết rơi trắng sân vận động ở Thường Châu, đêm hai mươi bảy tháng một năm hai nghìn không trăm mười tám. Trận chung kết giải bóng đá dưới hai mươi ba tuổi châu Á sắp bắt đầu. Việt Nam lần đầu tiên vào tới trận cuối cùng, đối đầu U-dơ-bê-ki-xtan, đối thủ mạnh hơn hẳn.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a snowy football stadium at night under floodlights, empty pitch covered in white snow, falling snowflakes. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 2,
+      "section": "Phần 1 — Mở: Tuyết trắng Thường Châu",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Tuyết dày đến mức vạch vôi trên sân gần như biến mất. Bóng lăn chậm trên mặt sân trắng xóa, mỗi đường chuyền đều có thể dừng lại giữa chừng. Khán giả khoác áo mưa, quàng khăn, nhưng không ai rời chỗ. Cả châu Á đang nhìn về sân bóng phủ tuyết ở Thường Châu.",
+      "narration_tts": "Tuyết dày đến mức vạch vôi trên sân gần như biến mất. Bóng lăn chậm trên mặt sân trắng xóa, mỗi đường chuyền đều có thể dừng lại giữa chừng. Khán giả khoác áo mưa, quàng khăn, nhưng không ai rời chỗ. Cả châu Á đang nhìn về sân bóng phủ tuyết ở Thường Châu.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: wide view of a snow-covered football pitch, faint white line markings, spectators in raincoats in the stands. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 3,
+      "section": "Phần 1 — Mở: Tuyết trắng Thường Châu",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Kết quả là tỉ số một hai nghiêng về U-dơ-bê-ki-xtan, sau hiệp phụ. Việt Nam thua trận, nhưng không ai gọi đó là thất bại. Đội bóng này đã đi một chặng đường mà trước giải đấu, gần như không ai dám tin. Tập này kể chặng đường ấy qua ba con người.",
+      "narration_tts": "Kết quả là tỉ số một hai nghiêng về U-dơ-bê-ki-xtan, sau hiệp phụ. Việt Nam thua trận, nhưng không ai gọi đó là thất bại. Đội bóng này đã đi một chặng đường mà trước giải đấu, gần như không ai dám tin. Tập này kể chặng đường ấy qua ba con người.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a lone football on white snow at the centre spot, stadium lights glowing through snowfall. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 53
+    },
+    {
+      "beat": 4,
+      "section": "Phần 1 — Mở: Tuyết trắng Thường Châu",
+      "start_sec": 45,
+      "end_sec": 60,
+      "narration_display": "Ba con người, ba câu chuyện, một đêm tuyết. Người thứ nhất là Quang Hải, tác giả bàn thắng đẹp nhất giải đấu. Người thứ hai là Vũ Văn Thanh, người đã cào tuyết bằng đôi tay trần. Người thứ ba là thầy Pắc Hang-xơ, người thầy đến từ Hàn Quốc. Mọi chuyện bắt đầu từ vòng bảng.",
+      "narration_tts": "Ba con người, ba câu chuyện, một đêm tuyết. Người thứ nhất là Quang Hải, tác giả bàn thắng đẹp nhất giải đấu. Người thứ hai là Vũ Văn Thanh, người đã cào tuyết bằng đôi tay trần. Người thứ ba là thầy Pắc Hang-xơ, người thầy đến từ Hàn Quốc. Mọi chuyện bắt đầu từ vòng bảng.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: three small silhouetted figures walking through falling snow towards a stadium, seen from behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 58
+    },
+    {
+      "beat": 5,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 60,
+      "end_sec": 75,
+      "narration_display": "Giải đấu diễn ra tại Trung Quốc vào tháng một năm hai nghìn không trăm mười tám. Việt Nam nằm ở bảng đấu cùng Hàn Quốc, Úc và Xy-ri. Giới chuyên môn xếp Việt Nam ở cửa dưới. Không ai nói về chức vô địch, người ta chỉ chờ xem đội bóng này thua ra sao.",
+      "narration_tts": "Giải đấu diễn ra tại Trung Quốc vào tháng một năm hai nghìn không trăm mười tám. Việt Nam nằm ở bảng đấu cùng Hàn Quốc, Úc và Xy-ri. Giới chuyên môn xếp Việt Nam ở cửa dưới. Không ai nói về chức vô địch, người ta chỉ chờ xem đội bóng này thua ra sao.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a football tournament bracket drawn on a frosted window, four team names as abstract flags, cold blue light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 6,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 75,
+      "end_sec": 90,
+      "narration_display": "Trận ra quân gặp Hàn Quốc, Việt Nam thua một hai. Nhưng ở phút mười bảy, Quang Hải nhận bóng từ Công Phượng, cứa lòng từ ngoài vòng cấm vào góc xa. Đội bóng bị đánh giá thấp vừa ghi bàn vào lưới ứng cử viên vô địch. Thua trận, nhưng đội bóng này không run sợ.",
+      "narration_tts": "Trận ra quân gặp Hàn Quốc, Việt Nam thua một hai. Nhưng ở phút mười bảy, Quang Hải nhận bóng từ Công Phượng, cứa lòng từ ngoài vòng cấm vào góc xa. Đội bóng bị đánh giá thấp vừa ghi bàn vào lưới ứng cử viên vô địch. Thua trận, nhưng đội bóng này không run sợ.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a football curling from outside the penalty area towards the far corner in the snow, seen from a high wide angle, no players in close-up. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 7,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 90,
+      "end_sec": 105,
+      "narration_display": "Trận thứ hai gặp Úc, Việt Nam thắng một không. Bàn thắng duy nhất thuộc về Quang Hải. Đó là chiến thắng lịch sử trước một đội bóng lớn của châu Á. Ba điểm ấy giữ hy vọng đi tiếp còn nguyên vẹn. Phòng thay đồ sau trận đấu không ồn ào, chặng đường mới chỉ bắt đầu.",
+      "narration_tts": "Trận thứ hai gặp Úc, Việt Nam thắng một không. Bàn thắng duy nhất thuộc về Quang Hải. Đó là chiến thắng lịch sử trước một đội bóng lớn của châu Á. Ba điểm ấy giữ hy vọng đi tiếp còn nguyên vẹn. Phòng thay đồ sau trận đấu không ồn ào, chặng đường mới chỉ bắt đầu.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a quiet locker room corridor with red jerseys hanging, steam in cold air, calm before the next match. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 58
+    },
+    {
+      "beat": 8,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 105,
+      "end_sec": 120,
+      "narration_display": "Trận cuối vòng bảng gặp Xy-ri, hai đội hòa nhau không không. Kết quả ấy đủ để Việt Nam đi tiếp vào vòng đấu loại trực tiếp. Lần đầu tiên, bóng đá Việt Nam vượt qua vòng bảng một giải châu Á ở lứa tuổi này. Tin tức ở quê nhà nóng lên từng giờ.",
+      "narration_tts": "Trận cuối vòng bảng gặp Xy-ri, hai đội hòa nhau không không. Kết quả ấy đủ để Việt Nam đi tiếp vào vòng đấu loại trực tiếp. Lần đầu tiên, bóng đá Việt Nam vượt qua vòng bảng một giải châu Á ở lứa tuổi này. Tin tức ở quê nhà nóng lên từng giờ.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: fans back home watching a match on a small screen in a Hanoi street cafe at night, warm light, seen from outside. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 9,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 120,
+      "end_sec": 135,
+      "narration_display": "Tứ kết gặp I-rắc, một trong những đội bóng giàu thành tích nhất. Hai đội hòa nhau ba ba sau hai hiệp chính và hiệp phụ, rồi phân định bằng loạt sút luân lưu. Việt Nam thắng năm ba. Thủ môn Bùi Tiến Dũng trở thành người hùng trong loạt đấu súng cân não ấy.",
+      "narration_tts": "Tứ kết gặp I-rắc, một trong những đội bóng giàu thành tích nhất. Hai đội hòa nhau ba ba sau hai hiệp chính và hiệp phụ, rồi phân định bằng loạt sút luân lưu. Việt Nam thắng năm ba. Thủ môn Bùi Tiến Dũng trở thành người hùng trong loạt đấu súng cân não ấy.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a goalkeeper standing alone in front of a goal in falling snow, arms ready, floodlights behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 10,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 135,
+      "end_sec": 150,
+      "narration_display": "Bán kết gặp Ca-ta, kịch bản lại lặp lại: hòa sau hai hiệp chính và hiệp phụ, rồi luân lưu. Việt Nam thắng bốn ba. Người sút quả quyết định là Vũ Văn Thanh. Anh bước lên chấm phạt đền với vẻ mặt bình tĩnh, cả đất nước nín thở theo từng bước chạy đà của anh.",
+      "narration_tts": "Bán kết gặp Ca-ta, kịch bản lại lặp lại: hòa sau hai hiệp chính và hiệp phụ, rồi luân lưu. Việt Nam thắng bốn ba. Người sút quả quyết định là Vũ Văn Thanh. Anh bước lên chấm phạt đền với vẻ mặt bình tĩnh, cả đất nước nín thở theo từng bước chạy đà của anh.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a penalty spot cleared of snow on a white pitch, a football resting on the spot, tense stillness. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 11,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 150,
+      "end_sec": 165,
+      "narration_display": "Như vậy, sau năm trận đấu, Việt Nam vào chung kết. Một đội bóng từng bị xếp ở cửa dưới nay đứng trước cơ hội vô địch châu Á. Từ vòng bảng đến bán kết, mỗi trận là một lần vượt qua giới hạn của chính mình. Trận chung kết sẽ là thử thách lớn nhất.",
+      "narration_tts": "Như vậy, sau năm trận đấu, Việt Nam vào chung kết. Một đội bóng từng bị xếp ở cửa dưới nay đứng trước cơ hội vô địch châu Á. Từ vòng bảng đến bán kết, mỗi trận là một lần vượt qua giới hạn của chính mình. Trận chung kết sẽ là thử thách lớn nhất.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a long road through snow leading to a bright stadium in the distance, footprints in fresh snow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 12,
+      "section": "Phần 2 — Hành trình: Từ vòng bảng tới bán kết",
+      "start_sec": 165,
+      "end_sec": 180,
+      "narration_display": "Nhưng trước đêm chung kết, nhìn lại những con người đã làm nên hành trình ấy. Bóng đá không chỉ là tỉ số, mà là câu chuyện của con người. Ở giải đấu này, có ba câu chuyện xứng đáng được kể riêng.",
+      "narration_tts": "Nhưng trước đêm chung kết, nhìn lại những con người đã làm nên hành trình ấy. Bóng đá không chỉ là tỉ số, mà là câu chuyện của con người. Ở giải đấu này, có ba câu chuyện xứng đáng được kể riêng.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: three empty chairs in a row in a quiet stadium tunnel, jerseys folded neatly on each seat. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 43
+    },
+    {
+      "beat": 13,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 180,
+      "end_sec": 195,
+      "narration_display": "Người thứ nhất là Nguyễn Quang Hải, tiền vệ nhỏ con với cái chân trái khéo léo. Trước giải đấu, anh chưa phải cái tên cả nước thuộc lòng. Sau giải đấu, anh trở thành biểu tượng của một thế hệ cầu thủ mới: kỹ thuật, tự tin, không sợ bất kỳ đối thủ nào.",
+      "narration_tts": "Người thứ nhất là Nguyễn Quang Hải, tiền vệ nhỏ con với cái chân trái khéo léo. Trước giải đấu, anh chưa phải cái tên cả nước thuộc lòng. Sau giải đấu, anh trở thành biểu tượng của một thế hệ cầu thủ mới: kỹ thuật, tự tin, không sợ bất kỳ đối thủ nào.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a small midfielder silhouette practising free kicks alone on a snowy training pitch at dawn. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 14,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 195,
+      "end_sec": 210,
+      "narration_display": "Ngay trận ra quân gặp Hàn Quốc, Quang Hải nhận bóng từ Công Phượng rồi cứa lòng từ ngoài vòng cấm, phút mười bảy, đưa bóng vào góc xa. Bàn thắng ấy không cứu được trận đấu, nhưng nó nói với cả châu Á: đội bóng này có những cầu thủ đủ trình độ để chơi sòng phẳng.",
+      "narration_tts": "Ngay trận ra quân gặp Hàn Quốc, Quang Hải nhận bóng từ Công Phượng rồi cứa lòng từ ngoài vòng cấm, phút mười bảy, đưa bóng vào góc xa. Bàn thắng ấy không cứu được trận đấu, nhưng nó nói với cả châu Á: đội bóng này có những cầu thủ đủ trình độ để chơi sòng phẳng.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a football bending in a curve through cold night air towards a goal, long exposure light trail. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 58
+    },
+    {
+      "beat": 15,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 210,
+      "end_sec": 225,
+      "narration_display": "Suốt giải đấu, Quang Hải là người cầm nhịp. Anh di chuyển giữa các tuyến, nhận bóng trong không gian hẹp, tung ra những đường chuyền mở ra cơ hội. Không ồn ào, không phô trương, anh làm việc của mình bằng kỹ thuật và sự bình tĩnh hiếm có ở tuổi đôi mươi.",
+      "narration_tts": "Suốt giải đấu, Quang Hải là người cầm nhịp. Anh di chuyển giữa các tuyến, nhận bóng trong không gian hẹp, tung ra những đường chuyền mở ra cơ hội. Không ồn ào, không phô trương, anh làm việc của mình bằng kỹ thuật và sự bình tĩnh hiếm có ở tuổi đôi mươi.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a playmaker seen from above, weaving between abstract markers on a snowy pitch diagram. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 54
+    },
+    {
+      "beat": 16,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 225,
+      "end_sec": 240,
+      "narration_display": "Rồi đến trận chung kết, phút bốn mươi mốt. Việt Nam được hưởng một quả đá phạt trước vòng cấm của U-dơ-bê-ki-xtan. Tuyết vẫn rơi, mặt sân trắng xóa. Quang Hải bước lên, đặt bóng xuống nền tuyết, nhìn về phía khung thành.",
+      "narration_tts": "Rồi đến trận chung kết, phút bốn mươi mốt. Việt Nam được hưởng một quả đá phạt trước vòng cấm của U-dơ-bê-ki-xtan. Tuyết vẫn rơi, mặt sân trắng xóa. Quang Hải bước lên, đặt bóng xuống nền tuyết, nhìn về phía khung thành.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a football placed on a small patch of cleared grass amid snow, a player silhouette approaching from a distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 43
+    },
+    {
+      "beat": 17,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 240,
+      "end_sec": 255,
+      "narration_display": "Trước khi anh sút, có một hình ảnh mà cả nước sẽ không bao giờ quên. Vũ Văn Thanh và Lương Xuân Trường quỳ xuống, dùng tay trần cào tuyết để lộ mặt cỏ, dọn chỗ đặt bóng. Không ai ra lệnh. Họ tự làm, vì họ hiểu quả đá phạt này quan trọng ra sao.",
+      "narration_tts": "Trước khi anh sút, có một hình ảnh mà cả nước sẽ không bao giờ quên. Vũ Văn Thanh và Lương Xuân Trường quỳ xuống, dùng tay trần cào tuyết để lộ mặt cỏ, dọn chỗ đặt bóng. Không ai ra lệnh. Họ tự làm, vì họ hiểu quả đá phạt này quan trọng ra sao.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: two players kneeling on a snowy pitch, clearing snow with bare hands to reveal green grass beneath. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 18,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 255,
+      "end_sec": 270,
+      "narration_display": "Quang Hải sút bóng. Bóng bay lên, vẽ một đường cong giữa trời tuyết, rồi đi vào lưới. Cả sân như nổ tung. Người ta gọi bàn thắng ấy là cầu vồng trong tuyết, vẽ bằng chân trái, trên nền tuyết trắng, trong trận chung kết châu Á.",
+      "narration_tts": "Quang Hải sút bóng. Bóng bay lên, vẽ một đường cong giữa trời tuyết, rồi đi vào lưới. Cả sân như nổ tung. Người ta gọi bàn thắng ấy là cầu vồng trong tuyết, vẽ bằng chân trái, trên nền tuyết trắng, trong trận chung kết châu Á.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a rainbow arc of light curving through falling snow above a football stadium at night. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 48
+    },
+    {
+      "beat": 19,
+      "section": "Phần 3 — Quang Hải: Cầu vồng trong tuyết",
+      "start_sec": 270,
+      "end_sec": 285,
+      "narration_display": "Bàn thắng gỡ hòa một đều ấy là bàn thắng đẹp nhất giải đấu. Nhưng với Quang Hải, nó còn hơn thế. Nó là bằng chứng rằng một cầu thủ Việt Nam có thể tỏa sáng ở khoảnh khắc lớn nhất, trước đối thủ mạnh nhất, trong điều kiện khắc nghiệt nhất. Anh mới hai mươi tuổi.",
+      "narration_tts": "Bàn thắng gỡ hòa một đều ấy là bàn thắng đẹp nhất giải đấu. Nhưng với Quang Hải, nó còn hơn thế. Nó là bằng chứng rằng một cầu thủ Việt Nam có thể tỏa sáng ở khoảnh khắc lớn nhất, trước đối thủ mạnh nhất, trong điều kiện khắc nghiệt nhất. Anh mới hai mươi tuổi.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a young player standing still in falling snow, looking up at the stadium lights, quiet triumph. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 20,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 285,
+      "end_sec": 300,
+      "narration_display": "Người thứ hai là Vũ Văn Thanh, hậu vệ phải của đội tuyển. Anh không phải người ghi nhiều bàn thắng nhất, cũng không phải người được nhắc đến nhiều nhất trước giải đấu. Nhưng ở giải đấu này, anh chạy nhiều nhất, bền bỉ nhất, và lì lợm nhất.",
+      "narration_tts": "Người thứ hai là Vũ Văn Thanh, hậu vệ phải của đội tuyển. Anh không phải người ghi nhiều bàn thắng nhất, cũng không phải người được nhắc đến nhiều nhất trước giải đấu. Nhưng ở giải đấu này, anh chạy nhiều nhất, bền bỉ nhất, và lì lợm nhất.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a right-back silhouette sprinting along a snowy touchline, breath visible in cold air. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 50
+    },
+    {
+      "beat": 21,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 300,
+      "end_sec": 315,
+      "narration_display": "Cần nói rõ một điều, vì đã có không ít bài viết ghi sai. Người quỳ xuống cào tuyết bằng tay trần trước quả đá phạt của Quang Hải là Vũ Văn Thanh, cùng Lương Xuân Trường. Không phải thủ môn Bùi Tiến Dũng. Tiến Dũng khi ấy đứng trong khung gỗ, ở đầu sân bên kia.",
+      "narration_tts": "Cần nói rõ một điều, vì đã có không ít bài viết ghi sai. Người quỳ xuống cào tuyết bằng tay trần trước quả đá phạt của Quang Hải là Vũ Văn Thanh, cùng Lương Xuân Trường. Không phải thủ môn Bùi Tiến Dũng. Tiến Dũng khi ấy đứng trong khung gỗ, ở đầu sân bên kia.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a goalkeeper standing far away in his penalty area while two teammates clear snow at the other end. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 22,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 315,
+      "end_sec": 330,
+      "narration_display": "Hình ảnh đôi tay trần cào tuyết giữa trời lạnh thành biểu tượng của giải đấu. Nó không phải chiến thuật, mà là sự tận tâm. Khi cả đội cần một khoảng cỏ sạch, Văn Thanh không chờ ai khác làm thay. Anh tự quỳ xuống, làm bằng chính đôi tay của mình.",
+      "narration_tts": "Hình ảnh đôi tay trần cào tuyết giữa trời lạnh thành biểu tượng của giải đấu. Nó không phải chiến thuật, mà là sự tận tâm. Khi cả đội cần một khoảng cỏ sạch, Văn Thanh không chờ ai khác làm thay. Anh tự quỳ xuống, làm bằng chính đôi tay của mình.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: close view of bare hands brushing snow off green grass, snowflakes falling, warm skin against cold white. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 53
+    },
+    {
+      "beat": 23,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 330,
+      "end_sec": 345,
+      "narration_display": "Văn Thanh còn là người của những khoảnh khắc quyết định. Ở loạt luân lưu bán kết gặp Ca-ta, anh sút quả cuối cùng. Nếu sút hỏng, giấc mơ chung kết tan biến. Anh bước lên, sút bóng, ghi bàn. Việt Nam vào chung kết. Cả nước vỡ òa.",
+      "narration_tts": "Văn Thanh còn là người của những khoảnh khắc quyết định. Ở loạt luân lưu bán kết gặp Ca-ta, anh sút quả cuối cùng. Nếu sút hỏng, giấc mơ chung kết tan biến. Anh bước lên, sút bóng, ghi bàn. Việt Nam vào chung kết. Cả nước vỡ òa.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a player walking slowly towards a penalty spot in falling snow, stadium silent, floodlights above. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 49
+    },
+    {
+      "beat": 24,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 345,
+      "end_sec": 360,
+      "narration_display": "Hậu vệ phải là vị trí ít được tung hô nhất trên sân. Họ chạy lên chạy xuống cả trận, tranh chấp, bọc lót, hiếm khi ghi bàn. Nhưng ở giải đấu này, Vũ Văn Thanh chứng minh một hậu vệ cũng có thể là người hùng, theo cách thầm lặng nhất.",
+      "narration_tts": "Hậu vệ phải là vị trí ít được tung hô nhất trên sân. Họ chạy lên chạy xuống cả trận, tranh chấp, bọc lót, hiếm khi ghi bàn. Nhưng ở giải đấu này, Vũ Văn Thanh chứng minh một hậu vệ cũng có thể là người hùng, theo cách thầm lặng nhất.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a defender's worn boots and shin guards resting on a bench after a match, snow melting beside them. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 52
+    },
+    {
+      "beat": 25,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 360,
+      "end_sec": 375,
+      "narration_display": "Có một chi tiết nhỏ nhưng đáng nhớ. Sau trận chung kết, khi tuyết đã ngừng rơi và sân bóng dần vắng người, hình ảnh đôi tay trần cào tuyết vẫn được chia sẻ khắp nơi. Người ta không chỉ nhớ bàn thắng, mà nhớ người đã dọn đường cho bàn thắng ấy.",
+      "narration_tts": "Có một chi tiết nhỏ nhưng đáng nhớ. Sau trận chung kết, khi tuyết đã ngừng rơi và sân bóng dần vắng người, hình ảnh đôi tay trần cào tuyết vẫn được chia sẻ khắp nơi. Người ta không chỉ nhớ bàn thắng, mà nhớ người đã dọn đường cho bàn thắng ấy.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: an empty snowy pitch at dawn, a small cleared patch of grass where a free kick was once taken. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 53
+    },
+    {
+      "beat": 26,
+      "section": "Phần 4 — Vũ Văn Thanh: Đôi tay trần",
+      "start_sec": 375,
+      "end_sec": 390,
+      "narration_display": "Văn Thanh, Xuân Trường, Quang Hải là một thế hệ cầu thủ lớn lên cùng nhau, hiểu nhau không cần nói. Phía sau họ, có một người thầy đã thấy điều mà ít ai thấy ở họ trước giải đấu.",
+      "narration_tts": "Văn Thanh, Xuân Trường, Quang Hải là một thế hệ cầu thủ lớn lên cùng nhau, hiểu nhau không cần nói. Phía sau họ, có một người thầy đã thấy điều mà ít ai thấy ở họ trước giải đấu.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a coach silhouette watching young players train in the snow from the touchline, hands in pockets. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 40
+    },
+    {
+      "beat": 27,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 390,
+      "end_sec": 405,
+      "narration_display": "Người thứ ba là thầy Pắc Hang-xơ, huấn luyện viên trưởng đến từ Hàn Quốc. Ông nhận đội tuyển vào cuối năm hai nghìn không trăm mười bảy. Khi ấy, ít ai biết ông là ai. Đến tháng một năm sau, cả nước biết tên ông.",
+      "narration_tts": "Người thứ ba là thầy Pắc Hang-xơ, huấn luyện viên trưởng đến từ Hàn Quốc. Ông nhận đội tuyển vào cuối năm hai nghìn không trăm mười bảy. Khi ấy, ít ai biết ông là ai. Đến tháng một năm sau, cả nước biết tên ông.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a coach in a dark coat standing on a snowy touchline, calm, watching the match unfold. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 46
+    },
+    {
+      "beat": 28,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 405,
+      "end_sec": 420,
+      "narration_display": "Điều thầy Pắc mang đến không chỉ là chiến thuật. Ông mang đến kỷ luật và niềm tin. Ông nói với các cầu thủ rằng họ có thể chơi sòng phẳng với bất kỳ đội bóng nào ở châu Á. Rồi trận này qua trận khác, các cầu thủ bắt đầu tin điều ấy là thật.",
+      "narration_tts": "Điều thầy Pắc mang đến không chỉ là chiến thuật. Ông mang đến kỷ luật và niềm tin. Ông nói với các cầu thủ rằng họ có thể chơi sòng phẳng với bất kỳ đội bóng nào ở châu Á. Rồi trận này qua trận khác, các cầu thủ bắt đầu tin điều ấy là thật.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a team huddle in the snow, players leaning in to listen, breath misting in the cold air. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 29,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 420,
+      "end_sec": 435,
+      "narration_display": "Suốt giải đấu, ông Park giữ vẻ mặt điềm tĩnh trên đường biên. Ông ít khi ăn mừng quá đà, cũng ít khi nổi nóng. Nhưng các cầu thủ kể lại rằng trong phòng thay đồ, ông là người truyền lửa. Ông biết khi nào nghiêm khắc, khi nào đặt tay lên vai một cầu thủ trẻ.",
+      "narration_tts": "Suốt giải đấu, ông Park giữ vẻ mặt điềm tĩnh trên đường biên. Ông ít khi ăn mừng quá đà, cũng ít khi nổi nóng. Nhưng các cầu thủ kể lại rằng trong phòng thay đồ, ông là người truyền lửa. Ông biết khi nào nghiêm khắc, khi nào đặt tay lên vai một cầu thủ trẻ.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a quiet dressing room with a tactics board, markers and magnets, a jacket hung on a hook. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 30,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 435,
+      "end_sec": 450,
+      "narration_display": "Sau trận chung kết, thầy Pắc xin lỗi người hâm mộ trong buổi họp báo. Ông xin lỗi vì không mang được cúp về nhà. Lời xin lỗi ấy có nguồn, ghi lại sau trận đấu. Còn giọt nước mắt của thầy Pắc thì chưa có nguồn nào xác nhận, nên tập này không kể nó như sự thật.",
+      "narration_tts": "Sau trận chung kết, thầy Pắc xin lỗi người hâm mộ trong buổi họp báo. Ông xin lỗi vì không mang được cúp về nhà. Lời xin lỗi ấy có nguồn, ghi lại sau trận đấu. Còn giọt nước mắt của thầy Pắc thì chưa có nguồn nào xác nhận, nên tập này không kể nó như sự thật.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a press conference room after a match, empty chairs, microphones, a window showing falling snow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 59
+    },
+    {
+      "beat": 31,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 450,
+      "end_sec": 465,
+      "narration_display": "Lời xin lỗi ấy nói lên nhiều điều về con người ông. Vừa đưa đội bóng vào chung kết châu Á, nhưng điều ông nghĩ đến vẫn là người hâm mộ đã thức trắng đêm trong giá lạnh để cổ vũ. Với ông, bóng đá là món nợ ân tình, không phải thành tích.",
+      "narration_tts": "Lời xin lỗi ấy nói lên nhiều điều về con người ông. Vừa đưa đội bóng vào chung kết châu Á, nhưng điều ông nghĩ đến vẫn là người hâm mộ đã thức trắng đêm trong giá lạnh để cổ vũ. Với ông, bóng đá là món nợ ân tình, không phải thành tích.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: fans in red standing in falling snow outside a stadium, scarves raised, singing together at night. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 54
+    },
+    {
+      "beat": 32,
+      "section": "Phần 5 — Thầy Park: Lời xin lỗi",
+      "start_sec": 465,
+      "end_sec": 480,
+      "narration_display": "Thầy Pắc, Quang Hải, Văn Thanh, ba con người, ba vai trò, nhưng cùng một điểm chung: họ không coi mình là nhân vật chính. Người thầy nghĩ về người hâm mộ. Người ghi bàn nghĩ về đồng đội. Người cào tuyết nghĩ về quả đá phạt. Chính điều ấy làm nên đội bóng này.",
+      "narration_tts": "Thầy Pắc, Quang Hải, Văn Thanh, ba con người, ba vai trò, nhưng cùng một điểm chung: họ không coi mình là nhân vật chính. Người thầy nghĩ về người hâm mộ. Người ghi bàn nghĩ về đồng đội. Người cào tuyết nghĩ về quả đá phạt. Chính điều ấy làm nên đội bóng này.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: three silhouettes standing side by side in the snow, looking towards a bright stadium entrance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 33,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 480,
+      "end_sec": 495,
+      "narration_display": "Trở lại trận chung kết. Sau bàn thắng của Quang Hải, Việt Nam giữ tỉ số hòa cho đến hết hai hiệp chính. Phải sang hiệp phụ, đến những giây cuối cùng của hiệp phụ thứ hai, U-dơ-bê-ki-xtan mới ghi bàn quyết định. Cầu thủ ghi bàn là Xi-đô-rốp. Chung cuộc, tỉ số là một hai.",
+      "narration_tts": "Trở lại trận chung kết. Sau bàn thắng của Quang Hải, Việt Nam giữ tỉ số hòa cho đến hết hai hiệp chính. Phải sang hiệp phụ, đến những giây cuối cùng của hiệp phụ thứ hai, U-dơ-bê-ki-xtan mới ghi bàn quyết định. Cầu thủ ghi bàn là Xi-đô-rốp. Chung cuộc, tỉ số là một hai.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a football crossing the goal line in extra time under heavy snow, a moment frozen in cold light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 34,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 495,
+      "end_sec": 510,
+      "narration_display": "Khi tiếng còi mãn cuộc vang lên, các cầu thủ Việt Nam gục xuống nền tuyết. Họ đã ở rất gần chiếc cúp, chỉ cách vài phút. Nhưng không ai cúi đầu quá lâu. Họ đứng dậy, đi một vòng quanh sân, cúi chào những cổ động viên vẫn đứng đó giữa trời tuyết.",
+      "narration_tts": "Khi tiếng còi mãn cuộc vang lên, các cầu thủ Việt Nam gục xuống nền tuyết. Họ đã ở rất gần chiếc cúp, chỉ cách vài phút. Nhưng không ai cúi đầu quá lâu. Họ đứng dậy, đi một vòng quanh sân, cúi chào những cổ động viên vẫn đứng đó giữa trời tuyết.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: players walking a lap of honour in the snow, applauding the stands, heads bowed in gratitude. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 54
+    },
+    {
+      "beat": 35,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 510,
+      "end_sec": 525,
+      "narration_display": "Đội tuyển trở về nước giữa vòng tay hàng triệu người hâm mộ. Đường phố rợp cờ đỏ, cái tên Thường Châu trở thành ký ức chung của cả một thế hệ. Không phải vì chiếc cúp, mà vì lần đầu tiên, bóng đá Việt Nam đứng ngang hàng với những đội bóng mạnh nhất châu Á.",
+      "narration_tts": "Đội tuyển trở về nước giữa vòng tay hàng triệu người hâm mộ. Đường phố rợp cờ đỏ, cái tên Thường Châu trở thành ký ức chung của cả một thế hệ. Không phải vì chiếc cúp, mà vì lần đầu tiên, bóng đá Việt Nam đứng ngang hàng với những đội bóng mạnh nhất châu Á.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a street at night filled with red flags and motorbikes, crowds celebrating, warm festive light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 57
+    },
+    {
+      "beat": 36,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 525,
+      "end_sec": 540,
+      "narration_display": "Giải đấu ấy thay đổi nhiều thứ. Nó thay đổi cách người hâm mộ nhìn về đội tuyển trẻ. Nó thay đổi cách các cầu thủ trẻ nhìn về chính mình. Nó mở ra một giai đoạn mới, khi niềm tin không còn là lời nói suông, mà là điều đã chứng minh trên sân cỏ.",
+      "narration_tts": "Giải đấu ấy thay đổi nhiều thứ. Nó thay đổi cách người hâm mộ nhìn về đội tuyển trẻ. Nó thay đổi cách các cầu thủ trẻ nhìn về chính mình. Nó mở ra một giai đoạn mới, khi niềm tin không còn là lời nói suông, mà là điều đã chứng minh trên sân cỏ.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a young boy kicking a football in a snowy alley at dawn, dreaming, breath in cold air. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 56
+    },
+    {
+      "beat": 37,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 540,
+      "end_sec": 555,
+      "narration_display": "Người ta sẽ còn nhắc về Thường Châu mãi. Nhắc về cầu vồng trong tuyết của Quang Hải. Nhắc về đôi tay trần của Vũ Văn Thanh. Nhắc về lời xin lỗi của thầy Pắc. Ba câu chuyện nhỏ, gộp lại thành một câu chuyện lớn: về một đội bóng dám tin vào chính mình.",
+      "narration_tts": "Người ta sẽ còn nhắc về Thường Châu mãi. Nhắc về cầu vồng trong tuyết của Quang Hải. Nhắc về đôi tay trần của Vũ Văn Thanh. Nhắc về lời xin lỗi của thầy Pắc. Ba câu chuyện nhỏ, gộp lại thành một câu chuyện lớn: về một đội bóng dám tin vào chính mình.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a snow-covered stadium at sunrise, empty and quiet, a single rainbow arc fading in the sky. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 55
+    },
+    {
+      "beat": 38,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 555,
+      "end_sec": 570,
+      "narration_display": "Tuyết ở Thường Châu rồi cũng tan. Nhưng những gì đêm tuyết ấy để lại thì không tan. Một thế hệ cầu thủ đã trưởng thành. Một người thầy đã ở lại. Và một đất nước đã học cách tin rằng mình có thể đi xa hơn mình từng nghĩ.",
+      "narration_tts": "Tuyết ở Thường Châu rồi cũng tan. Nhưng những gì đêm tuyết ấy để lại thì không tan. Một thế hệ cầu thủ đã trưởng thành. Một người thầy đã ở lại. Và một đất nước đã học cách tin rằng mình có thể đi xa hơn mình từng nghĩ.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: melting snow dripping from a stadium roof in morning sun, green grass slowly reappearing. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 50
+    },
+    {
+      "beat": 39,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 570,
+      "end_sec": 585,
+      "narration_display": "Cảm ơn bạn đã nghe đến cuối. Nếu tập này khiến bạn nhớ đêm tuyết năm ấy, hãy chia sẻ nó cho một người bạn đã cùng bạn thức trắng đêm xem chung kết. Ký ức đẹp nhất là ký ức kể lại cùng nhau.",
+      "narration_tts": "Cảm ơn bạn đã nghe đến cuối. Nếu tập này khiến bạn nhớ đêm tuyết năm ấy, hãy chia sẻ nó cho một người bạn đã cùng bạn thức trắng đêm xem chung kết. Ký ức đẹp nhất là ký ức kể lại cùng nhau.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: two friends sharing a phone, watching old match highlights together, warm evening light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 45
+    },
+    {
+      "beat": 40,
+      "section": "Phần 6 — Di sản: Tuyết tan, người ở lại",
+      "start_sec": 585,
+      "end_sec": 600,
+      "narration_display": "Tập sau, chúng ta sẽ kể một câu chuyện khác của bóng đá Việt Nam, từ một góc nhìn khác. Còn bây giờ, hãy giữ lại hình ảnh cuối cùng của đêm tuyết: một cầu vồng, một đôi tay trần, một người thầy cúi đầu xin lỗi. Hẹn gặp lại ở tập sau.",
+      "narration_tts": "Tập sau, chúng ta sẽ kể một câu chuyện khác của bóng đá Việt Nam, từ một góc nhìn khác. Còn bây giờ, hãy giữ lại hình ảnh cuối cùng của đêm tuyết: một cầu vồng, một đôi tay trần, một người thầy cúi đầu xin lỗi. Hẹn gặp lại ở tập sau.",
+      "visual_prompt": "Documentary-style AI illustration, muted cold tones, no text, no close-up faces, no match footage: a sunrise over a quiet football pitch, snow melting, a football resting on the centre spot. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 53
+    }
+  ],
+  "full_script": "Tuyết rơi trắng sân vận động ở Thường Châu, đêm hai mươi bảy tháng một năm hai nghìn không trăm mười tám. Trận chung kết giải bóng đá dưới hai mươi ba tuổi châu Á sắp bắt đầu. Việt Nam lần đầu tiên vào tới trận cuối cùng, đối đầu U-dơ-bê-ki-xtan, đối thủ mạnh hơn hẳn. Tuyết dày đến mức vạch vôi trên sân gần như biến mất. Bóng lăn chậm trên mặt sân trắng xóa, mỗi đường chuyền đều có thể dừng lại giữa chừng. Khán giả khoác áo mưa, quàng khăn, nhưng không ai rời chỗ. Cả châu Á đang nhìn về sân bóng phủ tuyết ở Thường Châu. Kết quả là tỉ số một hai nghiêng về U-dơ-bê-ki-xtan, sau hiệp phụ. Việt Nam thua trận, nhưng không ai gọi đó là thất bại. Đội bóng này đã đi một chặng đường mà trước giải đấu, gần như không ai dám tin. Tập này kể chặng đường ấy qua ba con người. Ba con người, ba câu chuyện, một đêm tuyết. Người thứ nhất là Quang Hải, tác giả bàn thắng đẹp nhất giải đấu. Người thứ hai là Vũ Văn Thanh, người đã cào tuyết bằng đôi tay trần. Người thứ ba là thầy Pắc Hang-xơ, người thầy đến từ Hàn Quốc. Mọi chuyện bắt đầu từ vòng bảng. Giải đấu diễn ra tại Trung Quốc vào tháng một năm hai nghìn không trăm mười tám. Việt Nam nằm ở bảng đấu cùng Hàn Quốc, Úc và Xy-ri. Giới chuyên môn xếp Việt Nam ở cửa dưới. Không ai nói về chức vô địch, người ta chỉ chờ xem đội bóng này thua ra sao. Trận ra quân gặp Hàn Quốc, Việt Nam thua một hai. Nhưng ở phút mười bảy, Quang Hải nhận bóng từ Công Phượng, cứa lòng từ ngoài vòng cấm vào góc xa. Đội bóng bị đánh giá thấp vừa ghi bàn vào lưới ứng cử viên vô địch. Thua trận, nhưng đội bóng này không run sợ. Trận thứ hai gặp Úc, Việt Nam thắng một không. Bàn thắng duy nhất thuộc về Quang Hải. Đó là chiến thắng lịch sử trước một đội bóng lớn của châu Á. Ba điểm ấy giữ hy vọng đi tiếp còn nguyên vẹn. Phòng thay đồ sau trận đấu không ồn ào, chặng đường mới chỉ bắt đầu. Trận cuối vòng bảng gặp Xy-ri, hai đội hòa nhau không không. Kết quả ấy đủ để Việt Nam đi tiếp vào vòng đấu loại trực tiếp. Lần đầu tiên, bóng đá Việt Nam vượt qua vòng bảng một giải châu Á ở lứa tuổi này. Tin tức ở quê nhà nóng lên từng giờ. Tứ kết gặp I-rắc, một trong những đội bóng giàu thành tích nhất. Hai đội hòa nhau ba ba sau hai hiệp chính và hiệp phụ, rồi phân định bằng loạt sút luân lưu. Việt Nam thắng năm ba. Thủ môn Bùi Tiến Dũng trở thành người hùng trong loạt đấu súng cân não ấy. Bán kết gặp Ca-ta, kịch bản lại lặp lại: hòa sau hai hiệp chính và hiệp phụ, rồi luân lưu. Việt Nam thắng bốn ba. Người sút quả quyết định là Vũ Văn Thanh. Anh bước lên chấm phạt đền với vẻ mặt bình tĩnh, cả đất nước nín thở theo từng bước chạy đà của anh. Như vậy, sau năm trận đấu, Việt Nam vào chung kết. Một đội bóng từng bị xếp ở cửa dưới nay đứng trước cơ hội vô địch châu Á. Từ vòng bảng đến bán kết, mỗi trận là một lần vượt qua giới hạn của chính mình. Trận chung kết sẽ là thử thách lớn nhất. Nhưng trước đêm chung kết, nhìn lại những con người đã làm nên hành trình ấy. Bóng đá không chỉ là tỉ số, mà là câu chuyện của con người. Ở giải đấu này, có ba câu chuyện xứng đáng được kể riêng. Người thứ nhất là Nguyễn Quang Hải, tiền vệ nhỏ con với cái chân trái khéo léo. Trước giải đấu, anh chưa phải cái tên cả nước thuộc lòng. Sau giải đấu, anh trở thành biểu tượng của một thế hệ cầu thủ mới: kỹ thuật, tự tin, không sợ bất kỳ đối thủ nào. Ngay trận ra quân gặp Hàn Quốc, Quang Hải nhận bóng từ Công Phượng rồi cứa lòng từ ngoài vòng cấm, phút mười bảy, đưa bóng vào góc xa. Bàn thắng ấy không cứu được trận đấu, nhưng nó nói với cả châu Á: đội bóng này có những cầu thủ đủ trình độ để chơi sòng phẳng. Suốt giải đấu, Quang Hải là người cầm nhịp. Anh di chuyển giữa các tuyến, nhận bóng trong không gian hẹp, tung ra những đường chuyền mở ra cơ hội. Không ồn ào, không phô trương, anh làm việc của mình bằng kỹ thuật và sự bình tĩnh hiếm có ở tuổi đôi mươi. Rồi đến trận chung kết, phút bốn mươi mốt. Việt Nam được hưởng một quả đá phạt trước vòng cấm của U-dơ-bê-ki-xtan. Tuyết vẫn rơi, mặt sân trắng xóa. Quang Hải bước lên, đặt bóng xuống nền tuyết, nhìn về phía khung thành. Trước khi anh sút, có một hình ảnh mà cả nước sẽ không bao giờ quên. Vũ Văn Thanh và Lương Xuân Trường quỳ xuống, dùng tay trần cào tuyết để lộ mặt cỏ, dọn chỗ đặt bóng. Không ai ra lệnh. Họ tự làm, vì họ hiểu quả đá phạt này quan trọng ra sao. Quang Hải sút bóng. Bóng bay lên, vẽ một đường cong giữa trời tuyết, rồi đi vào lưới. Cả sân như nổ tung. Người ta gọi bàn thắng ấy là cầu vồng trong tuyết, vẽ bằng chân trái, trên nền tuyết trắng, trong trận chung kết châu Á. Bàn thắng gỡ hòa một đều ấy là bàn thắng đẹp nhất giải đấu. Nhưng với Quang Hải, nó còn hơn thế. Nó là bằng chứng rằng một cầu thủ Việt Nam có thể tỏa sáng ở khoảnh khắc lớn nhất, trước đối thủ mạnh nhất, trong điều kiện khắc nghiệt nhất. Anh mới hai mươi tuổi. Người thứ hai là Vũ Văn Thanh, hậu vệ phải của đội tuyển. Anh không phải người ghi nhiều bàn thắng nhất, cũng không phải người được nhắc đến nhiều nhất trước giải đấu. Nhưng ở giải đấu này, anh chạy nhiều nhất, bền bỉ nhất, và lì lợm nhất. Cần nói rõ một điều, vì đã có không ít bài viết ghi sai. Người quỳ xuống cào tuyết bằng tay trần trước quả đá phạt của Quang Hải là Vũ Văn Thanh, cùng Lương Xuân Trường. Không phải thủ môn Bùi Tiến Dũng. Tiến Dũng khi ấy đứng trong khung gỗ, ở đầu sân bên kia. Hình ảnh đôi tay trần cào tuyết giữa trời lạnh thành biểu tượng của giải đấu. Nó không phải chiến thuật, mà là sự tận tâm. Khi cả đội cần một khoảng cỏ sạch, Văn Thanh không chờ ai khác làm thay. Anh tự quỳ xuống, làm bằng chính đôi tay của mình. Văn Thanh còn là người của những khoảnh khắc quyết định. Ở loạt luân lưu bán kết gặp Ca-ta, anh sút quả cuối cùng. Nếu sút hỏng, giấc mơ chung kết tan biến. Anh bước lên, sút bóng, ghi bàn. Việt Nam vào chung kết. Cả nước vỡ òa. Hậu vệ phải là vị trí ít được tung hô nhất trên sân. Họ chạy lên chạy xuống cả trận, tranh chấp, bọc lót, hiếm khi ghi bàn. Nhưng ở giải đấu này, Vũ Văn Thanh chứng minh một hậu vệ cũng có thể là người hùng, theo cách thầm lặng nhất. Có một chi tiết nhỏ nhưng đáng nhớ. Sau trận chung kết, khi tuyết đã ngừng rơi và sân bóng dần vắng người, hình ảnh đôi tay trần cào tuyết vẫn được chia sẻ khắp nơi. Người ta không chỉ nhớ bàn thắng, mà nhớ người đã dọn đường cho bàn thắng ấy. Văn Thanh, Xuân Trường, Quang Hải là một thế hệ cầu thủ lớn lên cùng nhau, hiểu nhau không cần nói. Phía sau họ, có một người thầy đã thấy điều mà ít ai thấy ở họ trước giải đấu. Người thứ ba là thầy Pắc Hang-xơ, huấn luyện viên trưởng đến từ Hàn Quốc. Ông nhận đội tuyển vào cuối năm hai nghìn không trăm mười bảy. Khi ấy, ít ai biết ông là ai. Đến tháng một năm sau, cả nước biết tên ông. Điều thầy Pắc mang đến không chỉ là chiến thuật. Ông mang đến kỷ luật và niềm tin. Ông nói với các cầu thủ rằng họ có thể chơi sòng phẳng với bất kỳ đội bóng nào ở châu Á. Rồi trận này qua trận khác, các cầu thủ bắt đầu tin điều ấy là thật. Suốt giải đấu, ông Park giữ vẻ mặt điềm tĩnh trên đường biên. Ông ít khi ăn mừng quá đà, cũng ít khi nổi nóng. Nhưng các cầu thủ kể lại rằng trong phòng thay đồ, ông là người truyền lửa. Ông biết khi nào nghiêm khắc, khi nào đặt tay lên vai một cầu thủ trẻ. Sau trận chung kết, thầy Pắc xin lỗi người hâm mộ trong buổi họp báo. Ông xin lỗi vì không mang được cúp về nhà. Lời xin lỗi ấy có nguồn, ghi lại sau trận đấu. Còn giọt nước mắt của thầy Pắc thì chưa có nguồn nào xác nhận, nên tập này không kể nó như sự thật. Lời xin lỗi ấy nói lên nhiều điều về con người ông. Vừa đưa đội bóng vào chung kết châu Á, nhưng điều ông nghĩ đến vẫn là người hâm mộ đã thức trắng đêm trong giá lạnh để cổ vũ. Với ông, bóng đá là món nợ ân tình, không phải thành tích. Thầy Pắc, Quang Hải, Văn Thanh, ba con người, ba vai trò, nhưng cùng một điểm chung: họ không coi mình là nhân vật chính. Người thầy nghĩ về người hâm mộ. Người ghi bàn nghĩ về đồng đội. Người cào tuyết nghĩ về quả đá phạt. Chính điều ấy làm nên đội bóng này. Trở lại trận chung kết. Sau bàn thắng của Quang Hải, Việt Nam giữ tỉ số hòa cho đến hết hai hiệp chính. Phải sang hiệp phụ, đến những giây cuối cùng của hiệp phụ thứ hai, U-dơ-bê-ki-xtan mới ghi bàn quyết định. Cầu thủ ghi bàn là Xi-đô-rốp. Chung cuộc, tỉ số là một hai. Khi tiếng còi mãn cuộc vang lên, các cầu thủ Việt Nam gục xuống nền tuyết. Họ đã ở rất gần chiếc cúp, chỉ cách vài phút. Nhưng không ai cúi đầu quá lâu. Họ đứng dậy, đi một vòng quanh sân, cúi chào những cổ động viên vẫn đứng đó giữa trời tuyết. Đội tuyển trở về nước giữa vòng tay hàng triệu người hâm mộ. Đường phố rợp cờ đỏ, cái tên Thường Châu trở thành ký ức chung của cả một thế hệ. Không phải vì chiếc cúp, mà vì lần đầu tiên, bóng đá Việt Nam đứng ngang hàng với những đội bóng mạnh nhất châu Á. Giải đấu ấy thay đổi nhiều thứ. Nó thay đổi cách người hâm mộ nhìn về đội tuyển trẻ. Nó thay đổi cách các cầu thủ trẻ nhìn về chính mình. Nó mở ra một giai đoạn mới, khi niềm tin không còn là lời nói suông, mà là điều đã chứng minh trên sân cỏ. Người ta sẽ còn nhắc về Thường Châu mãi. Nhắc về cầu vồng trong tuyết của Quang Hải. Nhắc về đôi tay trần của Vũ Văn Thanh. Nhắc về lời xin lỗi của thầy Pắc. Ba câu chuyện nhỏ, gộp lại thành một câu chuyện lớn: về một đội bóng dám tin vào chính mình. Tuyết ở Thường Châu rồi cũng tan. Nhưng những gì đêm tuyết ấy để lại thì không tan. Một thế hệ cầu thủ đã trưởng thành. Một người thầy đã ở lại. Và một đất nước đã học cách tin rằng mình có thể đi xa hơn mình từng nghĩ. Cảm ơn bạn đã nghe đến cuối. Nếu tập này khiến bạn nhớ đêm tuyết năm ấy, hãy chia sẻ nó cho một người bạn đã cùng bạn thức trắng đêm xem chung kết. Ký ức đẹp nhất là ký ức kể lại cùng nhau. Tập sau, chúng ta sẽ kể một câu chuyện khác của bóng đá Việt Nam, từ một góc nhìn khác. Còn bây giờ, hãy giữ lại hình ảnh cuối cùng của đêm tuyết: một cầu vồng, một đôi tay trần, một người thầy cúi đầu xin lỗi. Hẹn gặp lại ở tập sau.",
+  "full_script_tts": "Tuyết rơi trắng sân vận động ở Thường Châu, đêm hai mươi bảy tháng một năm hai nghìn không trăm mười tám. Trận chung kết giải bóng đá dưới hai mươi ba tuổi châu Á sắp bắt đầu. Việt Nam lần đầu tiên vào tới trận cuối cùng, đối đầu U-dơ-bê-ki-xtan, đối thủ mạnh hơn hẳn. Tuyết dày đến mức vạch vôi trên sân gần như biến mất. Bóng lăn chậm trên mặt sân trắng xóa, mỗi đường chuyền đều có thể dừng lại giữa chừng. Khán giả khoác áo mưa, quàng khăn, nhưng không ai rời chỗ. Cả châu Á đang nhìn về sân bóng phủ tuyết ở Thường Châu. Kết quả là tỉ số một hai nghiêng về U-dơ-bê-ki-xtan, sau hiệp phụ. Việt Nam thua trận, nhưng không ai gọi đó là thất bại. Đội bóng này đã đi một chặng đường mà trước giải đấu, gần như không ai dám tin. Tập này kể chặng đường ấy qua ba con người. Ba con người, ba câu chuyện, một đêm tuyết. Người thứ nhất là Quang Hải, tác giả bàn thắng đẹp nhất giải đấu. Người thứ hai là Vũ Văn Thanh, người đã cào tuyết bằng đôi tay trần. Người thứ ba là thầy Pắc Hang-xơ, người thầy đến từ Hàn Quốc. Mọi chuyện bắt đầu từ vòng bảng. Giải đấu diễn ra tại Trung Quốc vào tháng một năm hai nghìn không trăm mười tám. Việt Nam nằm ở bảng đấu cùng Hàn Quốc, Úc và Xy-ri. Giới chuyên môn xếp Việt Nam ở cửa dưới. Không ai nói về chức vô địch, người ta chỉ chờ xem đội bóng này thua ra sao. Trận ra quân gặp Hàn Quốc, Việt Nam thua một hai. Nhưng ở phút mười bảy, Quang Hải nhận bóng từ Công Phượng, cứa lòng từ ngoài vòng cấm vào góc xa. Đội bóng bị đánh giá thấp vừa ghi bàn vào lưới ứng cử viên vô địch. Thua trận, nhưng đội bóng này không run sợ. Trận thứ hai gặp Úc, Việt Nam thắng một không. Bàn thắng duy nhất thuộc về Quang Hải. Đó là chiến thắng lịch sử trước một đội bóng lớn của châu Á. Ba điểm ấy giữ hy vọng đi tiếp còn nguyên vẹn. Phòng thay đồ sau trận đấu không ồn ào, chặng đường mới chỉ bắt đầu. Trận cuối vòng bảng gặp Xy-ri, hai đội hòa nhau không không. Kết quả ấy đủ để Việt Nam đi tiếp vào vòng đấu loại trực tiếp. Lần đầu tiên, bóng đá Việt Nam vượt qua vòng bảng một giải châu Á ở lứa tuổi này. Tin tức ở quê nhà nóng lên từng giờ. Tứ kết gặp I-rắc, một trong những đội bóng giàu thành tích nhất. Hai đội hòa nhau ba ba sau hai hiệp chính và hiệp phụ, rồi phân định bằng loạt sút luân lưu. Việt Nam thắng năm ba. Thủ môn Bùi Tiến Dũng trở thành người hùng trong loạt đấu súng cân não ấy. Bán kết gặp Ca-ta, kịch bản lại lặp lại: hòa sau hai hiệp chính và hiệp phụ, rồi luân lưu. Việt Nam thắng bốn ba. Người sút quả quyết định là Vũ Văn Thanh. Anh bước lên chấm phạt đền với vẻ mặt bình tĩnh, cả đất nước nín thở theo từng bước chạy đà của anh. Như vậy, sau năm trận đấu, Việt Nam vào chung kết. Một đội bóng từng bị xếp ở cửa dưới nay đứng trước cơ hội vô địch châu Á. Từ vòng bảng đến bán kết, mỗi trận là một lần vượt qua giới hạn của chính mình. Trận chung kết sẽ là thử thách lớn nhất. Nhưng trước đêm chung kết, nhìn lại những con người đã làm nên hành trình ấy. Bóng đá không chỉ là tỉ số, mà là câu chuyện của con người. Ở giải đấu này, có ba câu chuyện xứng đáng được kể riêng. Người thứ nhất là Nguyễn Quang Hải, tiền vệ nhỏ con với cái chân trái khéo léo. Trước giải đấu, anh chưa phải cái tên cả nước thuộc lòng. Sau giải đấu, anh trở thành biểu tượng của một thế hệ cầu thủ mới: kỹ thuật, tự tin, không sợ bất kỳ đối thủ nào. Ngay trận ra quân gặp Hàn Quốc, Quang Hải nhận bóng từ Công Phượng rồi cứa lòng từ ngoài vòng cấm, phút mười bảy, đưa bóng vào góc xa. Bàn thắng ấy không cứu được trận đấu, nhưng nó nói với cả châu Á: đội bóng này có những cầu thủ đủ trình độ để chơi sòng phẳng. Suốt giải đấu, Quang Hải là người cầm nhịp. Anh di chuyển giữa các tuyến, nhận bóng trong không gian hẹp, tung ra những đường chuyền mở ra cơ hội. Không ồn ào, không phô trương, anh làm việc của mình bằng kỹ thuật và sự bình tĩnh hiếm có ở tuổi đôi mươi. Rồi đến trận chung kết, phút bốn mươi mốt. Việt Nam được hưởng một quả đá phạt trước vòng cấm của U-dơ-bê-ki-xtan. Tuyết vẫn rơi, mặt sân trắng xóa. Quang Hải bước lên, đặt bóng xuống nền tuyết, nhìn về phía khung thành. Trước khi anh sút, có một hình ảnh mà cả nước sẽ không bao giờ quên. Vũ Văn Thanh và Lương Xuân Trường quỳ xuống, dùng tay trần cào tuyết để lộ mặt cỏ, dọn chỗ đặt bóng. Không ai ra lệnh. Họ tự làm, vì họ hiểu quả đá phạt này quan trọng ra sao. Quang Hải sút bóng. Bóng bay lên, vẽ một đường cong giữa trời tuyết, rồi đi vào lưới. Cả sân như nổ tung. Người ta gọi bàn thắng ấy là cầu vồng trong tuyết, vẽ bằng chân trái, trên nền tuyết trắng, trong trận chung kết châu Á. Bàn thắng gỡ hòa một đều ấy là bàn thắng đẹp nhất giải đấu. Nhưng với Quang Hải, nó còn hơn thế. Nó là bằng chứng rằng một cầu thủ Việt Nam có thể tỏa sáng ở khoảnh khắc lớn nhất, trước đối thủ mạnh nhất, trong điều kiện khắc nghiệt nhất. Anh mới hai mươi tuổi. Người thứ hai là Vũ Văn Thanh, hậu vệ phải của đội tuyển. Anh không phải người ghi nhiều bàn thắng nhất, cũng không phải người được nhắc đến nhiều nhất trước giải đấu. Nhưng ở giải đấu này, anh chạy nhiều nhất, bền bỉ nhất, và lì lợm nhất. Cần nói rõ một điều, vì đã có không ít bài viết ghi sai. Người quỳ xuống cào tuyết bằng tay trần trước quả đá phạt của Quang Hải là Vũ Văn Thanh, cùng Lương Xuân Trường. Không phải thủ môn Bùi Tiến Dũng. Tiến Dũng khi ấy đứng trong khung gỗ, ở đầu sân bên kia. Hình ảnh đôi tay trần cào tuyết giữa trời lạnh thành biểu tượng của giải đấu. Nó không phải chiến thuật, mà là sự tận tâm. Khi cả đội cần một khoảng cỏ sạch, Văn Thanh không chờ ai khác làm thay. Anh tự quỳ xuống, làm bằng chính đôi tay của mình. Văn Thanh còn là người của những khoảnh khắc quyết định. Ở loạt luân lưu bán kết gặp Ca-ta, anh sút quả cuối cùng. Nếu sút hỏng, giấc mơ chung kết tan biến. Anh bước lên, sút bóng, ghi bàn. Việt Nam vào chung kết. Cả nước vỡ òa. Hậu vệ phải là vị trí ít được tung hô nhất trên sân. Họ chạy lên chạy xuống cả trận, tranh chấp, bọc lót, hiếm khi ghi bàn. Nhưng ở giải đấu này, Vũ Văn Thanh chứng minh một hậu vệ cũng có thể là người hùng, theo cách thầm lặng nhất. Có một chi tiết nhỏ nhưng đáng nhớ. Sau trận chung kết, khi tuyết đã ngừng rơi và sân bóng dần vắng người, hình ảnh đôi tay trần cào tuyết vẫn được chia sẻ khắp nơi. Người ta không chỉ nhớ bàn thắng, mà nhớ người đã dọn đường cho bàn thắng ấy. Văn Thanh, Xuân Trường, Quang Hải là một thế hệ cầu thủ lớn lên cùng nhau, hiểu nhau không cần nói. Phía sau họ, có một người thầy đã thấy điều mà ít ai thấy ở họ trước giải đấu. Người thứ ba là thầy Pắc Hang-xơ, huấn luyện viên trưởng đến từ Hàn Quốc. Ông nhận đội tuyển vào cuối năm hai nghìn không trăm mười bảy. Khi ấy, ít ai biết ông là ai. Đến tháng một năm sau, cả nước biết tên ông. Điều thầy Pắc mang đến không chỉ là chiến thuật. Ông mang đến kỷ luật và niềm tin. Ông nói với các cầu thủ rằng họ có thể chơi sòng phẳng với bất kỳ đội bóng nào ở châu Á. Rồi trận này qua trận khác, các cầu thủ bắt đầu tin điều ấy là thật. Suốt giải đấu, ông Park giữ vẻ mặt điềm tĩnh trên đường biên. Ông ít khi ăn mừng quá đà, cũng ít khi nổi nóng. Nhưng các cầu thủ kể lại rằng trong phòng thay đồ, ông là người truyền lửa. Ông biết khi nào nghiêm khắc, khi nào đặt tay lên vai một cầu thủ trẻ. Sau trận chung kết, thầy Pắc xin lỗi người hâm mộ trong buổi họp báo. Ông xin lỗi vì không mang được cúp về nhà. Lời xin lỗi ấy có nguồn, ghi lại sau trận đấu. Còn giọt nước mắt của thầy Pắc thì chưa có nguồn nào xác nhận, nên tập này không kể nó như sự thật. Lời xin lỗi ấy nói lên nhiều điều về con người ông. Vừa đưa đội bóng vào chung kết châu Á, nhưng điều ông nghĩ đến vẫn là người hâm mộ đã thức trắng đêm trong giá lạnh để cổ vũ. Với ông, bóng đá là món nợ ân tình, không phải thành tích. Thầy Pắc, Quang Hải, Văn Thanh, ba con người, ba vai trò, nhưng cùng một điểm chung: họ không coi mình là nhân vật chính. Người thầy nghĩ về người hâm mộ. Người ghi bàn nghĩ về đồng đội. Người cào tuyết nghĩ về quả đá phạt. Chính điều ấy làm nên đội bóng này. Trở lại trận chung kết. Sau bàn thắng của Quang Hải, Việt Nam giữ tỉ số hòa cho đến hết hai hiệp chính. Phải sang hiệp phụ, đến những giây cuối cùng của hiệp phụ thứ hai, U-dơ-bê-ki-xtan mới ghi bàn quyết định. Cầu thủ ghi bàn là Xi-đô-rốp. Chung cuộc, tỉ số là một hai. Khi tiếng còi mãn cuộc vang lên, các cầu thủ Việt Nam gục xuống nền tuyết. Họ đã ở rất gần chiếc cúp, chỉ cách vài phút. Nhưng không ai cúi đầu quá lâu. Họ đứng dậy, đi một vòng quanh sân, cúi chào những cổ động viên vẫn đứng đó giữa trời tuyết. Đội tuyển trở về nước giữa vòng tay hàng triệu người hâm mộ. Đường phố rợp cờ đỏ, cái tên Thường Châu trở thành ký ức chung của cả một thế hệ. Không phải vì chiếc cúp, mà vì lần đầu tiên, bóng đá Việt Nam đứng ngang hàng với những đội bóng mạnh nhất châu Á. Giải đấu ấy thay đổi nhiều thứ. Nó thay đổi cách người hâm mộ nhìn về đội tuyển trẻ. Nó thay đổi cách các cầu thủ trẻ nhìn về chính mình. Nó mở ra một giai đoạn mới, khi niềm tin không còn là lời nói suông, mà là điều đã chứng minh trên sân cỏ. Người ta sẽ còn nhắc về Thường Châu mãi. Nhắc về cầu vồng trong tuyết của Quang Hải. Nhắc về đôi tay trần của Vũ Văn Thanh. Nhắc về lời xin lỗi của thầy Pắc. Ba câu chuyện nhỏ, gộp lại thành một câu chuyện lớn: về một đội bóng dám tin vào chính mình. Tuyết ở Thường Châu rồi cũng tan. Nhưng những gì đêm tuyết ấy để lại thì không tan. Một thế hệ cầu thủ đã trưởng thành. Một người thầy đã ở lại. Và một đất nước đã học cách tin rằng mình có thể đi xa hơn mình từng nghĩ. Cảm ơn bạn đã nghe đến cuối. Nếu tập này khiến bạn nhớ đêm tuyết năm ấy, hãy chia sẻ nó cho một người bạn đã cùng bạn thức trắng đêm xem chung kết. Ký ức đẹp nhất là ký ức kể lại cùng nhau. Tập sau, chúng ta sẽ kể một câu chuyện khác của bóng đá Việt Nam, từ một góc nhìn khác. Còn bây giờ, hãy giữ lại hình ảnh cuối cùng của đêm tuyết: một cầu vồng, một đôi tay trần, một người thầy cúi đầu xin lỗi. Hẹn gặp lại ở tập sau.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và để lại bình luận cho biết khoảnh khắc Thường Châu nào khiến bạn nhớ nhất.",
+    "cta_cue_tts": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và để lại bình luận cho biết khoảnh khắc Thường Châu nào khiến bạn nhớ nhất."
+  }
+}

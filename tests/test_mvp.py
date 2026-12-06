@@ -507,6 +507,79 @@ class TestMVP(unittest.TestCase):
         # All narration cues (including beat 0) must use Default style, never HookBold
         self.assertTrue(all(c["style"] == "Default" for c in cues))
 
+    def test_align_stt_delete_block_bloated_token_redistributed(self) -> None:
+        """#3346: STT swallows 13 date words into the next token's span.
+
+        Real case (ky_an_chau_a tap 1, AGY #3344): 'ngay' 312.32 -> 312.54,
+        then 13 date words swallowed into '.muc' 312.54 -> 315.98 (3.44s
+        for 1 syllable). Before the fix cue 109 collapsed to 0.22s and cue
+        110 started early at 312.54. After the fix the bloated span is
+        split back out by char count, so both cues last ~3.2s at CPS <= 22.
+        """
+        from movie_life.render import align_captions_with_stt
+
+        beat_text = (
+            "Chưa đầy một năm rưỡi sau vụ Lý Trạch Cự, Cường ra tay lần nữa. "
+            "Ngày hai mươi chín tháng chín năm một nghìn chín trăm chín mươi bảy, "
+            "mục tiêu là Quách Bính Tương, chủ tịch tập đoàn Sun Hung Kai "
+            "Properties, một trong những người giàu nhất Hồng Kông."
+        )
+        words = beat_text.split()
+        i_ngay = words.index("Ngày")
+        stt_words = []
+        cursor = 312.32 - 0.22 * i_ngay
+        for i, w in enumerate(words):
+            if i_ngay < i <= i_ngay + 13:
+                continue  # STT swallowed the 13 date words
+            if i == i_ngay:
+                s, e = 312.32, 312.54
+            elif i == i_ngay + 14:  # bloated 'muc'
+                s, e = 312.54, 315.98
+            else:
+                s, e = cursor, cursor + 0.22
+            stt_words.append({"word": w, "start": round(s, 2), "end": round(e, 2)})
+            cursor = e
+        spec = {"beats": [{"narration_display": beat_text}]}
+        cues, _ = align_captions_with_stt(spec, stt_words, audio_dur=330.0)
+        date_cue = next(c for c in cues if c["text"].startswith("Ngày hai mươi chín"))
+        muc_cue = next(c for c in cues if c["text"].startswith("mục tiêu"))
+        self.assertEqual(date_cue["start_sec"], 312.32)
+        self.assertGreater(date_cue["end_sec"], 315.0)  # was 312.54 (0.22s)
+        self.assertGreater(date_cue["end_sec"] - date_cue["start_sec"], 3.0)
+        self.assertEqual(muc_cue["start_sec"], date_cue["end_sec"])  # was 312.54
+        for c in (date_cue, muc_cue):
+            dur = c["end_sec"] - c["start_sec"]
+            cps = len(c["text"].replace("\n", "")) / dur
+            self.assertLessEqual(cps, 22.0, f"CPS too fast: {c}")
+
+    def test_align_stt_delete_block_normal_neighbour_unchanged(self) -> None:
+        """#3346: a 'delete' block next to a normal-length STT token is NOT
+        redistributed — the old zero-width fill behaviour is preserved."""
+        from movie_life.render import align_captions_with_stt
+
+        spec = {
+            "beats": [
+                {"narration_display": "Ngày hai mươi chín tháng chín."},
+                {"narration_display": "Mục tiêu rõ ràng và chắc chắn."},
+            ]
+        }
+        stt_words = [
+            {"word": "ngày", "start": 1.0, "end": 1.2},
+            {"word": "mục", "start": 1.2, "end": 1.45},
+            {"word": "tiêu", "start": 1.45, "end": 1.7},
+            {"word": "rõ", "start": 1.7, "end": 1.95},
+            {"word": "ràng", "start": 1.95, "end": 2.2},
+            {"word": "và", "start": 2.2, "end": 2.35},
+            {"word": "chắc", "start": 2.35, "end": 2.48},
+            {"word": "chắn", "start": 2.48, "end": 2.56},
+        ]
+        cues, _ = align_captions_with_stt(spec, stt_words, audio_dur=2.56)
+        self.assertEqual(len(cues), 2)
+        # Neighbour 'muc' is only 0.25s, so the swallowed date words get no
+        # share of its span: cue 1 still ends where 'ngay' ends.
+        self.assertEqual(cues[0]["end_sec"], 1.2)
+        self.assertEqual(cues[1]["start_sec"], 1.2)
+
     def test_clause_chunking_compound_words_and_orphan_merge(self) -> None:
         from movie_life.render import _wrap_words_nfc, align_captions_with_stt
 

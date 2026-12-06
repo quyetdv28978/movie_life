@@ -797,6 +797,7 @@ def build_cd3_subtitles(
         "stt_words": stt_words,
         "sync_check": sync_check,
         "audio_dur": audio_dur,
+        "audio_duration_sec": audio_dur,
     }
 
 

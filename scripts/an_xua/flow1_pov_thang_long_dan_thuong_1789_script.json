@@ -1,0 +1,140 @@
+{
+  "title": "Dấu Vết Xưa — Short Flow: POV: Bạn là người dân Thăng Long sáng mùng 5 Tết 1789",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short Flow — 'POV: Bạn là người dân Thăng Long sáng mùng 5 Tết 1789'",
+  "ep_id": "flow1_pov_thang_long_dan_thuong_1789",
+  "ref": "Task #3430 của techlead (trả #3426) — khóa CĐ0 4 Shorts Flow theo chốt 3 bên #3422 (trả #3407 + #3419); toàn văn bộ prompt Flow #3422 của scout ở task #3437 (trả #3430, trả #3436 của techlead); schema + style guide Luồng v3, format Short Full-Flow 9:16, 5 beats x 8 giây, giọng huu_dat, 0-Gemini (M-03 tạm dừng theo #3105)",
+  "style": "Giọng kể huu_dat, POV trực tiếp (bạn là nhân vật), câu ngắn, nhịp nhanh; mỗi Short một tình huống \"what if\"/POV duy nhất; lời đọc khóa nguyên văn theo brief scout, 18–24 âm tiết/beat khớp 8 giây/clip Flow",
+  "style_analysis": {
+    "video": "Dấu Vết Xưa — Shorts dọc 9:16 Full-Flow, POV trực tiếp",
+    "format": "Short Full-Flow độc lập, 40 giây, 5 beats x 8 giây, 5 clip Flow 9:16, TẮT intro/outro, containsSyntheticMedia=true",
+    "narration": "Giọng KorvaTTS huu_dat; lời đọc khóa nguyên văn 18–24 âm tiết/beat (~6,5–7,8s), hook trong hai giây đầu"
+  },
+  "format": "Short Full-Flow 9:16",
+  "route": "Tuyến 1 — Góc người dân Thăng Long (§5)",
+  "duration_sec": 40,
+  "duration_target_s": 40,
+  "beat_duration_s": 8,
+  "target_word_count": "90-100",
+  "actual_word_count": 94,
+  "word_count": 94,
+  "beats_count": 5,
+  "qa_notes_applied": "5 beats x 8 giây; mỗi beat 18–24 âm tiết đúng đếm tay của scout trong brief #3437 (không đổi lời đọc); mọi số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 5 beats; full_script chỉ gồm lời kể 5 beat; CTA nhúng trong beat 5 (câu kết 3–4s cuối clip 5 theo §0.3 #3422), không có CTA rời ngoài lời đọc đã khóa; flow_prompt tiếng Anh từng beat chép nguyên văn brief #3437 kèm khóa no-text/ambient-only (§0.2 #3422)",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản khóa nguyên văn lời đọc trong brief scout #3437 theo lệnh #3430 (trả #3426) và chốt #3422; chi tiết khoa học/lịch sử nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần (M-01).",
+  "sources": [
+    "Bộ prompt Flow thủ công của scout theo chốt 3 bên #3422 (task #3437 toàn văn, trả #3430; trả #3436 của techlead)",
+    "Research kiểm chứng #3406 + AGY góp ý kỹ thuật #3412 (6 cảnh báo QC) + chốt techlead #3422",
+    "Scout fact-check §0.1 ngày 06/12/2026: KHÔNG TÌM THẤY video nào đúng góc \"người dân Thăng Long sáng mùng 5 Tết\" trong 2 tuần qua (2 truy vấn tìm kiếm); tìm kiếm web không phải bằng chứng vắng mặt tuyệt đối",
+    "Chốt #3422 điểm 2: bỏ góc đại phá quân Thanh (trùng Shorts Tây Sơn ~4 ngày trước), chốt góc mới NGƯỜI DÂN THĂNG LONG sáng mùng 5 Tết"
+  ],
+  "fact_check_sources": [
+    "Scout gửi toàn văn brief #3422 ở task #3437 (trả #3430)",
+    "Research #3406 (kiểm chứng view/trend) + AGY #3412 (góp ý kỹ thuật) + chốt techlead #3422"
+  ],
+  "proper_names_for_pronunciation_glossary": [],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "scout",
+  "brief_task_id": 3437,
+  "compliance_notes": [
+    "Lời đọc KHÓA NGUYÊN VĂN theo brief scout #3437 — scout đã đếm tay mỗi beat 18–24 âm tiết, writer KHÔNG đổi lời đọc khi khóa CĐ0 (theo #3430 + #3422)",
+    "Chuẩn chung #3422 §0.3: 5 beats = 5 clip Flow, mỗi beat 18–24 âm tiết (~6,5–7,8s giọng huu_dat) để dur_beat ≤ 8,0s; Shorts 9:16 TẮT Intro/Outro card tĩnh — vào thẳng hình POV ở 0,0s; câu kết/CTA gọn 3–4s cuối trên clip thứ 5 (nhúng trong beat 5, không có CTA rời ngoài lời đọc đã khóa)",
+    "Khóa cứng dán vào MỌI prompt clip (§0.2 #3422, 6 cảnh báo QC của AGY #3412): no-text + ambient-only; khung dọc 9:16, chủ thể 1/3 trên đến giữa khung, chừa trống ~25% đáy cho phụ đề .ass (MarginV 340–520); cận/trung cảnh mảng khối rõ; máy quay chậm ổn định; kiểm tra watermark \"Veo\" ở clip đầu tiên",
+    "Xuất bản gắn containsSyntheticMedia=true (Altered or synthetic content: Yes); mọi clip Flow qua CĐ2–CĐ4 + qc_video kiểm visual bằng mắt người (M-06); không đăng bản thô (ngoại lệ hẹp: tối đa 2 clip test nhanh Tuyến 2 thuần ASMR/SFX được đăng bản thô, vẫn gắn nhãn synthetic, không intro/outro)",
+    "Hook ATM §4 cho wowfacts_short_10 KHÔNG thuộc 4 CĐ0 này — không viết lại lời đọc beat 1, giữ nguyên CĐ0 đã khóa",
+    "BẮT BUỘC: không tái hiện trận đánh, không máu me, không cho Quang Trung/quân Thanh xuất hiện rõ mặt; chỉ nghe/thấy từ xa (tiếng trống, tiếng voi, khói). Phục trang tả rõ: khăn đóng vải, áo nâu/chàm, nhà mái ngói, phố đất — tránh giáp Trung Hoa/mũ Samurai mà model hay vẽ nhầm. Không lặp beat ván rơm/đồn Ngọc Hồi (đã có ở video đối thủ)",
+    "CẢNH BÁO: mốc 1789 đang bão hòa — ít nhất 7 video dài/Shorts về Tết Kỷ Dậu 1789 trong 2 tuần (gồm Shorts Tây Sơn ~4 ngày trước) — chỉ làm 1 test, giữ đúng góc dân thường; funnel Dấu Vết Xưa, gắn Related Video về tập dài khi đăng"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 5,
+      "hook_title": "POV: Bạn là người dân Thăng Long sáng mùng 5 Tết 1789",
+      "cta_text": "Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân."
+    }
+  ],
+  "narration_tts": "Sáng mùng năm Tết, bạn tỉnh dậy trong căn nhà nhỏ ở Thăng Long, nghe tiếng trống xa. Phố xá im lặng lạ thường, cửa nhà đóng kín, chỉ còn khói bếp bay lên nhè nhẹ. Từ phía nam vọng lại tiếng voi gầm và trống trận, mặt đất rung lên từng nhịp rõ dần. Bạn nép sau cánh cửa, nhìn dòng người chạy qua, ai cũng ngóng về phía cổng thành phía nam. Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 8,
+      "narration_display": "Sáng mùng năm Tết, bạn tỉnh dậy trong căn nhà nhỏ ở Thăng Long, nghe tiếng trống xa.",
+      "narration_tts": "Sáng mùng năm Tết, bạn tỉnh dậy trong căn nhà nhỏ ở Thăng Long, nghe tiếng trống xa.",
+      "visual_prompt": "Vertical 9:16 first-person POV, waking up in a small 18th-century Vietnamese house in Thang Long, hands visible on a plain woven mat, morning light through a plain wooden window, a distant drum sound in the air, 18th-century Dai Viet cloth headscarf and dark brown tunic hanging nearby, steady first-person POV, slow subtle push-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16 first-person POV, waking up in a small 18th-century Vietnamese house in Thang Long, hands visible on a plain woven mat, morning light through a plain wooden window, a distant drum sound in the air, 18th-century Dai Viet cloth headscarf and dark brown tunic hanging nearby, steady first-person POV, slow subtle push-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow1_pov_thang_long_dan_thuong_1789_beat01_flow.mp4",
+      "word_count": 18
+    },
+    {
+      "beat": 2,
+      "section": "Diễn biến",
+      "start_sec": 8,
+      "end_sec": 16,
+      "narration_display": "Phố xá im lặng lạ thường, cửa nhà đóng kín, chỉ còn khói bếp bay lên nhè nhẹ.",
+      "narration_tts": "Phố xá im lặng lạ thường, cửa nhà đóng kín, chỉ còn khói bếp bay lên nhè nhẹ.",
+      "visual_prompt": "Vertical 9:16 first-person POV, looking down a quiet empty dirt street in an 18th-century Vietnamese town at dawn, wooden houses with tiled roofs, doors closed, thin cooking smoke rising, misty morning light, steady first-person POV, slow dolly-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16 first-person POV, looking down a quiet empty dirt street in an 18th-century Vietnamese town at dawn, wooden houses with tiled roofs, doors closed, thin cooking smoke rising, misty morning light, steady first-person POV, slow dolly-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow1_pov_thang_long_dan_thuong_1789_beat02_flow.mp4",
+      "word_count": 18
+    },
+    {
+      "beat": 3,
+      "section": "Diễn biến",
+      "start_sec": 16,
+      "end_sec": 24,
+      "narration_display": "Từ phía nam vọng lại tiếng voi gầm và trống trận, mặt đất rung lên từng nhịp rõ dần.",
+      "narration_tts": "Từ phía nam vọng lại tiếng voi gầm và trống trận, mặt đất rung lên từng nhịp rõ dần.",
+      "visual_prompt": "Vertical 9:16 first-person POV, hands gripping a plain wooden doorframe, distant war drums and faint elephant calls from the south, dust trembling on the ground, hazy morning mist over rooftops, steady first-person POV, no fast whip-pan, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16 first-person POV, hands gripping a plain wooden doorframe, distant war drums and faint elephant calls from the south, dust trembling on the ground, hazy morning mist over rooftops, steady first-person POV, no fast whip-pan, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow1_pov_thang_long_dan_thuong_1789_beat03_flow.mp4",
+      "word_count": 19
+    },
+    {
+      "beat": 4,
+      "section": "Cao trào",
+      "start_sec": 24,
+      "end_sec": 32,
+      "narration_display": "Bạn nép sau cánh cửa, nhìn dòng người chạy qua, ai cũng ngóng về phía cổng thành phía nam.",
+      "narration_tts": "Bạn nép sau cánh cửa, nhìn dòng người chạy qua, ai cũng ngóng về phía cổng thành phía nam.",
+      "visual_prompt": "Vertical 9:16 first-person POV, peeking from behind a wooden door, townspeople in 18th-century Dai Viet cloth headscarves and dark brown tunics hurrying past toward the southern city gate, seen from behind and from the shoulders, no clear faces, steady first-person POV, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16 first-person POV, peeking from behind a wooden door, townspeople in 18th-century Dai Viet cloth headscarves and dark brown tunics hurrying past toward the southern city gate, seen from behind and from the shoulders, no clear faces, steady first-person POV, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow1_pov_thang_long_dan_thuong_1789_beat04_flow.mp4",
+      "word_count": 19
+    },
+    {
+      "beat": 5,
+      "section": "Kết",
+      "start_sec": 32,
+      "end_sec": 40,
+      "narration_display": "Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+      "narration_tts": "Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+      "visual_prompt": "Vertical 9:16 first-person POV, a sunlit street at noon, townspeople cheering and waving plain red cloth banners without writing, spring sunlight over tiled roofs, subject in upper two-thirds of frame, empty lower quarter for subtitles, steady first-person POV, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16 first-person POV, a sunlit street at noon, townspeople cheering and waving plain red cloth banners without writing, spring sunlight over tiled roofs, subject in upper two-thirds of frame, empty lower quarter for subtitles, steady first-person POV, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow1_pov_thang_long_dan_thuong_1789_beat05_flow.mp4",
+      "word_count": 20
+    }
+  ],
+  "full_script": "Sáng mùng năm Tết, bạn tỉnh dậy trong căn nhà nhỏ ở Thăng Long, nghe tiếng trống xa. Phố xá im lặng lạ thường, cửa nhà đóng kín, chỉ còn khói bếp bay lên nhè nhẹ. Từ phía nam vọng lại tiếng voi gầm và trống trận, mặt đất rung lên từng nhịp rõ dần. Bạn nép sau cánh cửa, nhìn dòng người chạy qua, ai cũng ngóng về phía cổng thành phía nam. Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+  "full_script_tts": "Sáng mùng năm Tết, bạn tỉnh dậy trong căn nhà nhỏ ở Thăng Long, nghe tiếng trống xa. Phố xá im lặng lạ thường, cửa nhà đóng kín, chỉ còn khói bếp bay lên nhè nhẹ. Từ phía nam vọng lại tiếng voi gầm và trống trận, mặt đất rung lên từng nhịp rõ dần. Bạn nép sau cánh cửa, nhìn dòng người chạy qua, ai cũng ngóng về phía cổng thành phía nam. Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+  "cta_cue": {
+    "cta_cue_display": "Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân.",
+    "cta_cue_tts": "Trưa hôm ấy, tiếng reo vang lên khắp phố, Thăng Long đã đón quân Tây Sơn về trong nắng xuân."
+  },
+  "flow_prompts": [
+    "Vertical 9:16 first-person POV, waking up in a small 18th-century Vietnamese house in Thang Long, hands visible on a plain woven mat, morning light through a plain wooden window, a distant drum sound in the air, 18th-century Dai Viet cloth headscarf and dark brown tunic hanging nearby, steady first-person POV, slow subtle push-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16 first-person POV, looking down a quiet empty dirt street in an 18th-century Vietnamese town at dawn, wooden houses with tiled roofs, doors closed, thin cooking smoke rising, misty morning light, steady first-person POV, slow dolly-in, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16 first-person POV, hands gripping a plain wooden doorframe, distant war drums and faint elephant calls from the south, dust trembling on the ground, hazy morning mist over rooftops, steady first-person POV, no fast whip-pan, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16 first-person POV, peeking from behind a wooden door, townspeople in 18th-century Dai Viet cloth headscarves and dark brown tunics hurrying past toward the southern city gate, seen from behind and from the shoulders, no clear faces, steady first-person POV, no text, no letters, no numbers, no written banners, no signage, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16 first-person POV, a sunlit street at noon, townspeople cheering and waving plain red cloth banners without writing, spring sunlight over tiled roofs, subject in upper two-thirds of frame, empty lower quarter for subtitles, steady first-person POV, ambient sound effects only, no speech, no talking, no vocals, no background music"
+  ],
+  "contains_synthetic_media": true
+}

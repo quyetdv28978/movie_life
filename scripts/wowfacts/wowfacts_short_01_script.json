@@ -1,0 +1,107 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 01: Chỉ cần một tấm ảnh chụp chìa khóa, người lạ đã sao chép được?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 01 — Chỉ cần một tấm ảnh chụp chìa khóa, người lạ đã sao chép được?",
+  "ep_id": "wowfacts_short_01",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 153,
+  "word_count": 153,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Nghiên cứu Sneakey, Đại học California San Diego, năm hai nghìn không trăm linh tám: sao chép chìa khóa từ ảnh chụp, kể cả chụp từ xa khoảng sáu mươi mét (research kiểm #3094, trả #3120)",
+    "Task #3252 của techlead (trả #3248) — góc ảnh chìa khóa + cách tự bảo vệ, không trình bày thao tác",
+    "Scout kiểm #3136: video 1 Phút Tri Thức đăng ngày 02/12/2026 (1,97 triệu view) demo thiết bị đo chìa vật lý cầm trên tay — khác góc với Short này (sao chép từ ảnh, không chạm vào chìa)"
+  ],
+  "fact_check_sources": [
+    "Nghiên cứu Sneakey, Đại học California San Diego (2008)",
+    "Task #3252 của techlead; scout kiểm trùng #3136"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Sneakey",
+      "type": "dự án nghiên cứu",
+      "note": "đọc 'Sneakey', chỉ nhắc trong metadata, không đọc thành lời"
+    },
+    {
+      "name": "San Diego",
+      "type": "địa danh",
+      "note": "đọc 'San Diego', chỉ nhắc trong metadata, không đọc thành lời"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Chỉ nói VỀ hiện tượng + cách tự bảo vệ; KHÔNG trình bày thao tác sao chép, KHÔNG tên app/link công cụ, KHÔNG demo sao chép (khung an toàn #3120)",
+    "KHÔNG minh họa thiết bị đo chìa vật lý như thể làm từ ảnh — hai phương pháp khác nhau (research #3094)",
+    "Hook phân biệt ngay từ giây đầu: không cần chạm vào chìa, chỉ một tấm ảnh (scout #3136)"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Chỉ một tấm ảnh chụp chìa khóa cũng sao chép được?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và đừng bao giờ đăng ảnh chìa khóa lên mạng."
+    }
+  ],
+  "narration_tts": "Không cần chạm vào chìa khóa của bạn. Chỉ một tấm ảnh chụp nó cũng đủ để người lạ sao chép được. Nghe khó tin, nhưng chuyện này đã được chứng minh từ lâu. Và điểm khác biệt nằm ở chính tấm ảnh. Năm hai nghìn không trăm linh tám, các nhà nghiên cứu ở một trường đại học Mỹ đã sao chép được chìa khóa chỉ từ ảnh chụp, kể cả khi chụp từ xa khoảng sáu mươi mét. Từ ảnh, họ đọc được hình rãnh khóa rồi dựng lại chiếc chìa mới. Không cần mượn chìa, không cần chạm vào ổ. Vậy tự bảo vệ thế nào? Đừng đăng ảnh chìa khóa lên mạng, kể cả ảnh chụp vô tình lọt vào khung hình. Dùng ổ khóa hạn chế sao chép và cất chìa riêng khỏi điện thoại. Một tấm ảnh tưởng vô hại có thể mở được cửa nhà bạn.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Không cần chạm vào chìa khóa của bạn. Chỉ một tấm ảnh chụp nó cũng đủ để người lạ sao chép được. Nghe khó tin, nhưng chuyện này đã được chứng minh từ lâu. Và điểm khác biệt nằm ở chính tấm ảnh.",
+      "narration_tts": "Không cần chạm vào chìa khóa của bạn. Chỉ một tấm ảnh chụp nó cũng đủ để người lạ sao chép được. Nghe khó tin, nhưng chuyện này đã được chứng minh từ lâu. Và điểm khác biệt nằm ở chính tấm ảnh.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a house key lying on a wooden table next to a smartphone camera lens, key silhouette, soft warning light. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 43
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Năm hai nghìn không trăm linh tám, các nhà nghiên cứu ở một trường đại học Mỹ đã sao chép được chìa khóa chỉ từ ảnh chụp, kể cả khi chụp từ xa khoảng sáu mươi mét. Từ ảnh, họ đọc được hình rãnh khóa rồi dựng lại chiếc chìa mới. Không cần mượn chìa, không cần chạm vào ổ.",
+      "narration_tts": "Năm hai nghìn không trăm linh tám, các nhà nghiên cứu ở một trường đại học Mỹ đã sao chép được chìa khóa chỉ từ ảnh chụp, kể cả khi chụp từ xa khoảng sáu mươi mét. Từ ảnh, họ đọc được hình rãnh khóa rồi dựng lại chiếc chìa mới. Không cần mượn chìa, không cần chạm vào ổ.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a university research lab, a large printed photo of a key on a desk, magnifying glass over key grooves, abstract. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 60
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng — Tự bảo vệ",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Vậy tự bảo vệ thế nào? Đừng đăng ảnh chìa khóa lên mạng, kể cả ảnh chụp vô tình lọt vào khung hình. Dùng ổ khóa hạn chế sao chép và cất chìa riêng khỏi điện thoại. Một tấm ảnh tưởng vô hại có thể mở được cửa nhà bạn.",
+      "narration_tts": "Vậy tự bảo vệ thế nào? Đừng đăng ảnh chìa khóa lên mạng, kể cả ảnh chụp vô tình lọt vào khung hình. Dùng ổ khóa hạn chế sao chép và cất chìa riêng khỏi điện thoại. Một tấm ảnh tưởng vô hại có thể mở được cửa nhà bạn.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a hand covering a house key, a shield symbol over a front door lock, safe habits illustration. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 50
+    }
+  ],
+  "full_script": "Không cần chạm vào chìa khóa của bạn. Chỉ một tấm ảnh chụp nó cũng đủ để người lạ sao chép được. Nghe khó tin, nhưng chuyện này đã được chứng minh từ lâu. Và điểm khác biệt nằm ở chính tấm ảnh. Năm hai nghìn không trăm linh tám, các nhà nghiên cứu ở một trường đại học Mỹ đã sao chép được chìa khóa chỉ từ ảnh chụp, kể cả khi chụp từ xa khoảng sáu mươi mét. Từ ảnh, họ đọc được hình rãnh khóa rồi dựng lại chiếc chìa mới. Không cần mượn chìa, không cần chạm vào ổ. Vậy tự bảo vệ thế nào? Đừng đăng ảnh chìa khóa lên mạng, kể cả ảnh chụp vô tình lọt vào khung hình. Dùng ổ khóa hạn chế sao chép và cất chìa riêng khỏi điện thoại. Một tấm ảnh tưởng vô hại có thể mở được cửa nhà bạn.",
+  "full_script_tts": "Không cần chạm vào chìa khóa của bạn. Chỉ một tấm ảnh chụp nó cũng đủ để người lạ sao chép được. Nghe khó tin, nhưng chuyện này đã được chứng minh từ lâu. Và điểm khác biệt nằm ở chính tấm ảnh. Năm hai nghìn không trăm linh tám, các nhà nghiên cứu ở một trường đại học Mỹ đã sao chép được chìa khóa chỉ từ ảnh chụp, kể cả khi chụp từ xa khoảng sáu mươi mét. Từ ảnh, họ đọc được hình rãnh khóa rồi dựng lại chiếc chìa mới. Không cần mượn chìa, không cần chạm vào ổ. Vậy tự bảo vệ thế nào? Đừng đăng ảnh chìa khóa lên mạng, kể cả ảnh chụp vô tình lọt vào khung hình. Dùng ổ khóa hạn chế sao chép và cất chìa riêng khỏi điện thoại. Một tấm ảnh tưởng vô hại có thể mở được cửa nhà bạn.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và đừng bao giờ đăng ảnh chìa khóa lên mạng.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ, và đừng bao giờ đăng ảnh chìa khóa lên mạng."
+  }
+}

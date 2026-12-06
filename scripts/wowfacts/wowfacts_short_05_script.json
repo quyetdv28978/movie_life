@@ -1,0 +1,103 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 05: Vì sao lắc Etch A Sketch là xóa sạch tranh?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 05 — Cơ chế bên trong Etch A Sketch — vì sao lắc là xóa sạch tranh?",
+  "ep_id": "wowfacts_short_05",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 141,
+  "word_count": 141,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Research kiểm #3094: màn hình phủ bột nhôm + hạt nhựa, stylus cạo lớp bột tạo nét, lắc để phủ lại; André Cassagnes, thập niên 1950; bằng chứng nhu cầu: Zack D. Films 'How An Etch A Sketch Works' 20/11/2026, 2.867.204 view (kênh tiếng Anh, chỉ là nguồn chứng minh nhu cầu — techlead #3136)",
+    "Task #3252 của techlead — góc riêng tiếng Việt, không dịch nguyên script"
+  ],
+  "fact_check_sources": [
+    "Research kiểm #3094 (trả #3120): cơ chế bột nhôm, stylus, lắc phủ lại; André Cassagnes, thập niên 1950"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Etch A Sketch",
+      "type": "tên đồ chơi",
+      "note": "đọc 'Etch A Sketch'"
+    },
+    {
+      "name": "André Cassagnes",
+      "type": "nhân vật",
+      "note": "đọc 'André Cassagnes'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Góc riêng tiếng Việt, KHÔNG dịch nguyên script Zack D. Films (research #3094, techlead #3136)"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Lắc một cái là xóa sạch tranh — vì sao?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Etch A Sketch là món đồ chơi vẽ tranh không cần bút, không cần giấy. Xoay hai núm, nét vẽ hiện ra. Lắc mạnh một cái, bức tranh biến mất. Vì sao một cái lắc lại xóa sạch được mọi thứ? Bên trong màn hình là lớp bột nhôm trộn hạt nhựa phủ kín mặt kính. Một đầu bút cạo lớp bột đi, để lộ đường nét tối phía dưới. Hai núm xoay điều khiển đầu bút đi ngang và đi dọc, vẽ thành hình. Khi bạn lắc, lớp bột rơi xuống phủ lại đều khắp mặt kính, che hết nét vẽ cũ. Không có nút xóa, không có mực để tẩy. Lắc chính là cách tráng lại tấm bảng. Món đồ chơi này ra đời từ ý tưởng của André Cassagnes vào thập niên một nghìn chín trăm năm mươi.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Etch A Sketch là món đồ chơi vẽ tranh không cần bút, không cần giấy. Xoay hai núm, nét vẽ hiện ra. Lắc mạnh một cái, bức tranh biến mất. Vì sao một cái lắc lại xóa sạch được mọi thứ?",
+      "narration_tts": "Etch A Sketch là món đồ chơi vẽ tranh không cần bút, không cần giấy. Xoay hai núm, nét vẽ hiện ra. Lắc mạnh một cái, bức tranh biến mất. Vì sao một cái lắc lại xóa sạch được mọi thứ?",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a red retro drawing toy with two white knobs, a simple line drawing on its grey screen. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 41
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Bên trong màn hình là lớp bột nhôm trộn hạt nhựa phủ kín mặt kính. Một đầu bút cạo lớp bột đi, để lộ đường nét tối phía dưới. Hai núm xoay điều khiển đầu bút đi ngang và đi dọc, vẽ thành hình.",
+      "narration_tts": "Bên trong màn hình là lớp bột nhôm trộn hạt nhựa phủ kín mặt kính. Một đầu bút cạo lớp bột đi, để lộ đường nét tối phía dưới. Hai núm xoay điều khiển đầu bút đi ngang và đi dọc, vẽ thành hình.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: cross-section of the drawing toy screen, fine powder layer, stylus tip scraping a line. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 44
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Khi bạn lắc, lớp bột rơi xuống phủ lại đều khắp mặt kính, che hết nét vẽ cũ. Không có nút xóa, không có mực để tẩy. Lắc chính là cách tráng lại tấm bảng. Món đồ chơi này ra đời từ ý tưởng của André Cassagnes vào thập niên một nghìn chín trăm năm mươi.",
+      "narration_tts": "Khi bạn lắc, lớp bột rơi xuống phủ lại đều khắp mặt kính, che hết nét vẽ cũ. Không có nút xóa, không có mực để tẩy. Lắc chính là cách tráng lại tấm bảng. Món đồ chơi này ra đời từ ý tưởng của André Cassagnes vào thập niên một nghìn chín trăm năm mươi.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a hand shaking the red drawing toy, powder settling evenly, blank screen. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 56
+    }
+  ],
+  "full_script": "Etch A Sketch là món đồ chơi vẽ tranh không cần bút, không cần giấy. Xoay hai núm, nét vẽ hiện ra. Lắc mạnh một cái, bức tranh biến mất. Vì sao một cái lắc lại xóa sạch được mọi thứ? Bên trong màn hình là lớp bột nhôm trộn hạt nhựa phủ kín mặt kính. Một đầu bút cạo lớp bột đi, để lộ đường nét tối phía dưới. Hai núm xoay điều khiển đầu bút đi ngang và đi dọc, vẽ thành hình. Khi bạn lắc, lớp bột rơi xuống phủ lại đều khắp mặt kính, che hết nét vẽ cũ. Không có nút xóa, không có mực để tẩy. Lắc chính là cách tráng lại tấm bảng. Món đồ chơi này ra đời từ ý tưởng của André Cassagnes vào thập niên một nghìn chín trăm năm mươi.",
+  "full_script_tts": "Etch A Sketch là món đồ chơi vẽ tranh không cần bút, không cần giấy. Xoay hai núm, nét vẽ hiện ra. Lắc mạnh một cái, bức tranh biến mất. Vì sao một cái lắc lại xóa sạch được mọi thứ? Bên trong màn hình là lớp bột nhôm trộn hạt nhựa phủ kín mặt kính. Một đầu bút cạo lớp bột đi, để lộ đường nét tối phía dưới. Hai núm xoay điều khiển đầu bút đi ngang và đi dọc, vẽ thành hình. Khi bạn lắc, lớp bột rơi xuống phủ lại đều khắp mặt kính, che hết nét vẽ cũ. Không có nút xóa, không có mực để tẩy. Lắc chính là cách tráng lại tấm bảng. Món đồ chơi này ra đời từ ý tưởng của André Cassagnes vào thập niên một nghìn chín trăm năm mươi.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

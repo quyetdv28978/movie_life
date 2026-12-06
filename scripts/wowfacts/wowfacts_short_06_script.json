@@ -1,0 +1,104 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 06: Kính nhìn xuyên mặt nước có thật không?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 06 — 'Kính nhìn xuyên mặt nước' có thật không — kiểm chứng thiết bị đang viral.",
+  "ep_id": "wowfacts_short_06",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 142,
+  "word_count": 142,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Research kiểm #3094: thiết bị có thật, tên aquascope/bathyscope — ống + tấm kính dưới nước, triệt phản xạ mặt nước; bằng sáng chế 1845 của Sarah Mather; bằng chứng: TikTok 1 Phút Tri Thức 'Sự thật về loại kính nhìn xuyên thấu mặt nước' 38,2 nghìn lượt thích",
+    "Task #3252 của techlead — kiểm chứng thiết bị đang viral"
+  ],
+  "fact_check_sources": [
+    "Research kiểm #3094 (trả #3120): aquascope/bathyscope, khử phản xạ, bằng sáng chế 1845 của Sarah Mather"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Sarah Mather",
+      "type": "nhân vật",
+      "note": "đọc 'Sarah Mather'"
+    },
+    {
+      "name": "bathyscope",
+      "type": "tên thiết bị",
+      "note": "đọc 'bathyscope'"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Nói đúng cơ chế là KHỬ PHẢN XẠ mặt nước, không phải nhìn xuyên kiểu tia X; giới hạn tầm nhìn theo độ trong của nước (research #3094)",
+    "Góc chính là lịch sử bathyscope 1845 + cơ chế, theo đúng điều kiện research đặt ra nếu video TikTok gốc nằm trong 30 ngày"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Kính nhìn xuyên mặt nước: thật hay đồn?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Trên mạng đang lan truyền một loại kính nhìn xuyên mặt nước, soi rõ đáy hồ như không có nước. Thật hay chỉ là trò ảo thuật quay phim? Câu trả lời bắt đầu từ hơn một trăm năm trước. Thiết bị này có thật, tên là ống ngắm dưới nước, còn gọi là bathyscope. Nó là một ống dài có tấm kính ở đầu dưới. Khi nhúng xuống nước, tấm kính triệt phản xạ của mặt nước, nên mắt nhìn thẳng xuống đáy mà không bị lóa. Nhưng nó không phải kính nhìn xuyên kiểu tia X. Nó chỉ khử phản xạ, còn nhìn xa hay gần vẫn tùy độ trong của nước. Thiết bị đã được cấp bằng sáng chế từ năm một nghìn tám trăm bốn mươi lăm, cho Sarah Mather. Lời đồn lan truyền nói đúng một nửa.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Trên mạng đang lan truyền một loại kính nhìn xuyên mặt nước, soi rõ đáy hồ như không có nước. Thật hay chỉ là trò ảo thuật quay phim? Câu trả lời bắt đầu từ hơn một trăm năm trước.",
+      "narration_tts": "Trên mạng đang lan truyền một loại kính nhìn xuyên mặt nước, soi rõ đáy hồ như không có nước. Thật hay chỉ là trò ảo thuật quay phim? Câu trả lời bắt đầu từ hơn một trăm năm trước.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a person looking through a long tube into clear water, lake bottom visible, sunlight ripples. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 40
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Thiết bị này có thật, tên là ống ngắm dưới nước, còn gọi là bathyscope. Nó là một ống dài có tấm kính ở đầu dưới. Khi nhúng xuống nước, tấm kính triệt phản xạ của mặt nước, nên mắt nhìn thẳng xuống đáy mà không bị lóa.",
+      "narration_tts": "Thiết bị này có thật, tên là ống ngắm dưới nước, còn gọi là bathyscope. Nó là một ống dài có tấm kính ở đầu dưới. Khi nhúng xuống nước, tấm kính triệt phản xạ của mặt nước, nên mắt nhìn thẳng xuống đáy mà không bị lóa.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: cross-section of a bathyscope tube with glass bottom pressed under water surface, light rays. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 48
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Nhưng nó không phải kính nhìn xuyên kiểu tia X. Nó chỉ khử phản xạ, còn nhìn xa hay gần vẫn tùy độ trong của nước. Thiết bị đã được cấp bằng sáng chế từ năm một nghìn tám trăm bốn mươi lăm, cho Sarah Mather. Lời đồn lan truyền nói đúng một nửa.",
+      "narration_tts": "Nhưng nó không phải kính nhìn xuyên kiểu tia X. Nó chỉ khử phản xạ, còn nhìn xa hay gần vẫn tùy độ trong của nước. Thiết bị đã được cấp bằng sáng chế từ năm một nghìn tám trăm bốn mươi lăm, cho Sarah Mather. Lời đồn lan truyền nói đúng một nửa.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: an old patent document beside a vintage brass viewing tube, calm lake water. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 54
+    }
+  ],
+  "full_script": "Trên mạng đang lan truyền một loại kính nhìn xuyên mặt nước, soi rõ đáy hồ như không có nước. Thật hay chỉ là trò ảo thuật quay phim? Câu trả lời bắt đầu từ hơn một trăm năm trước. Thiết bị này có thật, tên là ống ngắm dưới nước, còn gọi là bathyscope. Nó là một ống dài có tấm kính ở đầu dưới. Khi nhúng xuống nước, tấm kính triệt phản xạ của mặt nước, nên mắt nhìn thẳng xuống đáy mà không bị lóa. Nhưng nó không phải kính nhìn xuyên kiểu tia X. Nó chỉ khử phản xạ, còn nhìn xa hay gần vẫn tùy độ trong của nước. Thiết bị đã được cấp bằng sáng chế từ năm một nghìn tám trăm bốn mươi lăm, cho Sarah Mather. Lời đồn lan truyền nói đúng một nửa.",
+  "full_script_tts": "Trên mạng đang lan truyền một loại kính nhìn xuyên mặt nước, soi rõ đáy hồ như không có nước. Thật hay chỉ là trò ảo thuật quay phim? Câu trả lời bắt đầu từ hơn một trăm năm trước. Thiết bị này có thật, tên là ống ngắm dưới nước, còn gọi là bathyscope. Nó là một ống dài có tấm kính ở đầu dưới. Khi nhúng xuống nước, tấm kính triệt phản xạ của mặt nước, nên mắt nhìn thẳng xuống đáy mà không bị lóa. Nhưng nó không phải kính nhìn xuyên kiểu tia X. Nó chỉ khử phản xạ, còn nhìn xa hay gần vẫn tùy độ trong của nước. Thiết bị đã được cấp bằng sáng chế từ năm một nghìn tám trăm bốn mươi lăm, cho Sarah Mather. Lời đồn lan truyền nói đúng một nửa.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

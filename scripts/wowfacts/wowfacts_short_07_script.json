@@ -1,0 +1,93 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 07: Vì sao chìa khóa xe đời mới không sao chép dễ như chìa cơ?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 07 — Vì sao chìa khóa xe đời mới KHÔNG sao chép dễ như chìa cơ (rolling code) — fact 'phản đòn' chủ đề 1.",
+  "ep_id": "wowfacts_short_07",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 143,
+  "word_count": 143,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Research kiểm #3094: mã lăn đổi mã mỗi lần bấm, bản ghi cũ không phát lại được; thiết bị sao chép không nhân bản hay dự đoán được mã lăn hiện đại, chỉ phát lại được remote mã cố định đời cũ",
+    "Bằng chứng: Flipper Zero bị giới hạn bởi mã lăn — SlashGear / Linus Tech Tips (scout #3116; chỉ nhắc trong metadata, không nêu tên app/công cụ trong lời kể)"
+  ],
+  "fact_check_sources": [
+    "Research kiểm #3094 (trả #3120): mã lăn, mã cũ không phát lại được"
+  ],
+  "proper_names_for_pronunciation_glossary": [],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "KHÔNG nêu tên app/link công cụ trong lời kể (khung an toàn #3120); chỉ nói thiết bị sao chép nói chung",
+    "Là fact phản đòn đúng cho Short 01 (research #3094)"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Chìa xe đời mới: mã đổi mỗi lần bấm",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Chìa cơ sao chép dễ, chỉ cần một tấm ảnh cũng đủ. Nhưng chìa khóa xe đời mới thì khác. Vì sao cùng là chìa khóa mà một cái sao chép được, một cái thì không? Câu trả lời nằm ở mã lăn. Chìa xe đời mới không gửi một mã cố định. Mỗi lần bấm, nó gửi một mã hoàn toàn mới, mã cũ lập tức hết hiệu lực. Kẻ gian có ghi lại tín hiệu lần trước cũng không dùng lại được, vì xe chỉ nhận mã chưa từng dùng. Nhờ đó, ngay cả thiết bị sao chép từng gây sốt cũng không nhân bản được chìa xe đời mới. Nó chỉ phát lại được remote mã cố định của xe đời cũ. Công nghệ đổi mã liên tục đã biến chìa khóa thành một mật khẩu chỉ dùng một lần.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Chìa cơ sao chép dễ, chỉ cần một tấm ảnh cũng đủ. Nhưng chìa khóa xe đời mới thì khác. Vì sao cùng là chìa khóa mà một cái sao chép được, một cái thì không? Câu trả lời nằm ở mã lăn.",
+      "narration_tts": "Chìa cơ sao chép dễ, chỉ cần một tấm ảnh cũng đủ. Nhưng chìa khóa xe đời mới thì khác. Vì sao cùng là chìa khóa mà một cái sao chép được, một cái thì không? Câu trả lời nằm ở mã lăn.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a modern car key fob beside an old metal house key, contrast of old and new. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 43
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Chìa xe đời mới không gửi một mã cố định. Mỗi lần bấm, nó gửi một mã hoàn toàn mới, mã cũ lập tức hết hiệu lực. Kẻ gian có ghi lại tín hiệu lần trước cũng không dùng lại được, vì xe chỉ nhận mã chưa từng dùng.",
+      "narration_tts": "Chìa xe đời mới không gửi một mã cố định. Mỗi lần bấm, nó gửi một mã hoàn toàn mới, mã cũ lập tức hết hiệu lực. Kẻ gian có ghi lại tín hiệu lần trước cũng không dùng lại được, vì xe chỉ nhận mã chưa từng dùng.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a car key fob sending a fresh changing code signal to a car, old code fading away. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 49
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Nhờ đó, ngay cả thiết bị sao chép từng gây sốt cũng không nhân bản được chìa xe đời mới. Nó chỉ phát lại được remote mã cố định của xe đời cũ. Công nghệ đổi mã liên tục đã biến chìa khóa thành một mật khẩu chỉ dùng một lần.",
+      "narration_tts": "Nhờ đó, ngay cả thiết bị sao chép từng gây sốt cũng không nhân bản được chìa xe đời mới. Nó chỉ phát lại được remote mã cố định của xe đời cũ. Công nghệ đổi mã liên tục đã biến chìa khóa thành một mật khẩu chỉ dùng một lần.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a shield over a modern car, a copied signal bouncing off, safe parking scene. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 51
+    }
+  ],
+  "full_script": "Chìa cơ sao chép dễ, chỉ cần một tấm ảnh cũng đủ. Nhưng chìa khóa xe đời mới thì khác. Vì sao cùng là chìa khóa mà một cái sao chép được, một cái thì không? Câu trả lời nằm ở mã lăn. Chìa xe đời mới không gửi một mã cố định. Mỗi lần bấm, nó gửi một mã hoàn toàn mới, mã cũ lập tức hết hiệu lực. Kẻ gian có ghi lại tín hiệu lần trước cũng không dùng lại được, vì xe chỉ nhận mã chưa từng dùng. Nhờ đó, ngay cả thiết bị sao chép từng gây sốt cũng không nhân bản được chìa xe đời mới. Nó chỉ phát lại được remote mã cố định của xe đời cũ. Công nghệ đổi mã liên tục đã biến chìa khóa thành một mật khẩu chỉ dùng một lần.",
+  "full_script_tts": "Chìa cơ sao chép dễ, chỉ cần một tấm ảnh cũng đủ. Nhưng chìa khóa xe đời mới thì khác. Vì sao cùng là chìa khóa mà một cái sao chép được, một cái thì không? Câu trả lời nằm ở mã lăn. Chìa xe đời mới không gửi một mã cố định. Mỗi lần bấm, nó gửi một mã hoàn toàn mới, mã cũ lập tức hết hiệu lực. Kẻ gian có ghi lại tín hiệu lần trước cũng không dùng lại được, vì xe chỉ nhận mã chưa từng dùng. Nhờ đó, ngay cả thiết bị sao chép từng gây sốt cũng không nhân bản được chìa xe đời mới. Nó chỉ phát lại được remote mã cố định của xe đời cũ. Công nghệ đổi mã liên tục đã biến chìa khóa thành một mật khẩu chỉ dùng một lần.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

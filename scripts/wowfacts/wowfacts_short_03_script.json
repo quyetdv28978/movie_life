@@ -1,0 +1,93 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 03: Bên trong xe bọc thép chống đạn có gì khác xe thường?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 03 — Bên trong xe bọc thép chống đạn có gì khác xe thường?",
+  "ep_id": "wowfacts_short_03",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 148,
+  "word_count": 148,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Research kiểm #3094: nguyên lý đúng — thép đạn đạo + kính nhiều lớp + lốp run-flat; bằng chứng nhu cầu: Zack D. Films 'Inside An Armored Executive Car' 5,1 triệu view, khoảng 03/12/2026 (kênh tiếng Anh, chỉ là nguồn chứng minh nhu cầu, không tính là đối thủ — techlead #3136)",
+    "Task #3252 của techlead — góc riêng tiếng Việt, không dịch nguyên script nước ngoài"
+  ],
+  "fact_check_sources": [
+    "Research kiểm #3094 (trả #3120): nguyên lý thép đạn đạo, kính nhiều lớp, lốp run-flat"
+  ],
+  "proper_names_for_pronunciation_glossary": [],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Góc riêng tiếng Việt, KHÔNG dịch nguyên script Zack D. Films (research #3094, techlead #3136)",
+    "Không nêu số đo độ dày, khối lượng hay hãng xe cụ thể chưa xác minh"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Xe bọc thép khác xe thường ở điểm nào?",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Nhìn ngoài, nó giống hệt một chiếc xe sang bình thường. Nhưng bên trong, chiếc xe bọc thép là một cái két sắt biết chạy. Vậy nó khác xe thường ở những điểm nào? Ta mở từng lớp ra xem. Lớp vỏ là thép chịu đạn, kính là nhiều lớp kính ghép lại, dày và nặng hơn kính thường rất nhiều. Khung gầm được gia cố để cõng thêm khối thép và kính rất nặng. Ngay cả lốp xe cũng khác: bị xì hơi vẫn chạy tiếp được một đoạn để thoát khỏi chỗ nguy hiểm. Đổi lại, xe nặng hơn, chậm hơn và tốn nhiên liệu hơn xe thường rất nhiều. Bọc thép không làm xe thành pháo đài bất khả xâm phạm, nó chỉ mua thêm thời gian để thoát thân. Đó mới là điểm khác biệt thật sự giữa xe bọc thép và xe thường.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Nhìn ngoài, nó giống hệt một chiếc xe sang bình thường. Nhưng bên trong, chiếc xe bọc thép là một cái két sắt biết chạy. Vậy nó khác xe thường ở những điểm nào? Ta mở từng lớp ra xem.",
+      "narration_tts": "Nhìn ngoài, nó giống hệt một chiếc xe sang bình thường. Nhưng bên trong, chiếc xe bọc thép là một cái két sắt biết chạy. Vậy nó khác xe thường ở những điểm nào? Ta mở từng lớp ra xem.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a luxury sedan cutaway view showing layered armor inside doors and roof, garage setting. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 40
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Lớp vỏ là thép chịu đạn, kính là nhiều lớp kính ghép lại, dày và nặng hơn kính thường rất nhiều. Khung gầm được gia cố để cõng thêm khối thép và kính rất nặng. Ngay cả lốp xe cũng khác: bị xì hơi vẫn chạy tiếp được một đoạn để thoát khỏi chỗ nguy hiểm.",
+      "narration_tts": "Lớp vỏ là thép chịu đạn, kính là nhiều lớp kính ghép lại, dày và nặng hơn kính thường rất nhiều. Khung gầm được gia cố để cõng thêm khối thép và kính rất nặng. Ngay cả lốp xe cũng khác: bị xì hơi vẫn chạy tiếp được một đoạn để thoát khỏi chỗ nguy hiểm.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: cross-section of multi-layer bulletproof glass and armored car door, steel plates, run-flat tire. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 56
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Đổi lại, xe nặng hơn, chậm hơn và tốn nhiên liệu hơn xe thường rất nhiều. Bọc thép không làm xe thành pháo đài bất khả xâm phạm, nó chỉ mua thêm thời gian để thoát thân. Đó mới là điểm khác biệt thật sự giữa xe bọc thép và xe thường.",
+      "narration_tts": "Đổi lại, xe nặng hơn, chậm hơn và tốn nhiên liệu hơn xe thường rất nhiều. Bọc thép không làm xe thành pháo đài bất khả xâm phạm, nó chỉ mua thêm thời gian để thoát thân. Đó mới là điểm khác biệt thật sự giữa xe bọc thép và xe thường.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: an armored car driving away on an open road, shield symbol, speed lines. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 52
+    }
+  ],
+  "full_script": "Nhìn ngoài, nó giống hệt một chiếc xe sang bình thường. Nhưng bên trong, chiếc xe bọc thép là một cái két sắt biết chạy. Vậy nó khác xe thường ở những điểm nào? Ta mở từng lớp ra xem. Lớp vỏ là thép chịu đạn, kính là nhiều lớp kính ghép lại, dày và nặng hơn kính thường rất nhiều. Khung gầm được gia cố để cõng thêm khối thép và kính rất nặng. Ngay cả lốp xe cũng khác: bị xì hơi vẫn chạy tiếp được một đoạn để thoát khỏi chỗ nguy hiểm. Đổi lại, xe nặng hơn, chậm hơn và tốn nhiên liệu hơn xe thường rất nhiều. Bọc thép không làm xe thành pháo đài bất khả xâm phạm, nó chỉ mua thêm thời gian để thoát thân. Đó mới là điểm khác biệt thật sự giữa xe bọc thép và xe thường.",
+  "full_script_tts": "Nhìn ngoài, nó giống hệt một chiếc xe sang bình thường. Nhưng bên trong, chiếc xe bọc thép là một cái két sắt biết chạy. Vậy nó khác xe thường ở những điểm nào? Ta mở từng lớp ra xem. Lớp vỏ là thép chịu đạn, kính là nhiều lớp kính ghép lại, dày và nặng hơn kính thường rất nhiều. Khung gầm được gia cố để cõng thêm khối thép và kính rất nặng. Ngay cả lốp xe cũng khác: bị xì hơi vẫn chạy tiếp được một đoạn để thoát khỏi chỗ nguy hiểm. Đổi lại, xe nặng hơn, chậm hơn và tốn nhiên liệu hơn xe thường rất nhiều. Bọc thép không làm xe thành pháo đài bất khả xâm phạm, nó chỉ mua thêm thời gian để thoát thân. Đó mới là điểm khác biệt thật sự giữa xe bọc thép và xe thường.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

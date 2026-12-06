@@ -1,0 +1,102 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short 04: Ba phát minh kỳ lạ nhất từng được cấp bằng sáng chế",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 04 — Ba phát minh được cấp bằng sáng chế kỳ lạ nhất từng có thật — chọn 3 phát minh KHÁC Milo.",
+  "ep_id": "wowfacts_short_04",
+  "ref": "Task #3252 của techlead (trả #3248) — viết CĐ0 9 Shorts pilot wow-facts, kênh Mổ Xẻ Thiết Bị; khung an toàn #3120; kiểm fact-check + trùng lặp #3094 (research) và #3136 (scout); báo cáo ngách #3116; schema + style guide Luồng v3, format Short 3 beats x 15 giây",
+  "style": "Giọng kể nhanh, rõ, tò mò; câu ngắn; hook trong hai giây đầu; mỗi Short một sự thật duy nhất kèm một góc kiểm chứng riêng; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác, không nêu tên app hay link công cụ",
+  "style_analysis": {
+    "video": "Kênh Mổ Xẻ Thiết Bị — Shorts tiếng Việt, thiết bị + cơ chế gây wow + kiểm chứng lời đồn công nghệ",
+    "format": "Short độc lập, 45 giây, 3 beats x 15 giây, 1 sự thật duy nhất + 1 góc kiểm chứng riêng",
+    "narration": "Giọng kể nhanh, rõ, tò mò; hook trong hai giây đầu; câu ngắn; nói về hiện tượng và cách tự bảo vệ, không hướng dẫn thao tác"
+  },
+  "duration_sec": 45,
+  "duration_target_s": 45,
+  "beat_duration_s": 15,
+  "target_word_count": "140-170",
+  "actual_word_count": 147,
+  "word_count": 147,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats x 15 giây; không beat nào vượt 60 từ; mọi năm và số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 3 beats; full_script chỉ gồm lời kể 3 beat, cta_cue tách riêng không lặp trong full_script; khung an toàn #3120: không tên app/link công cụ, không hướng dẫn thao tác",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Kịch bản viết lại bằng lời văn mới theo brief đã chốt của techlead ở task #3252 (trả #3248, khung an toàn #3120) và kết quả kiểm của research #3094 / scout #3136; chi tiết nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần.",
+  "sources": [
+    "Bằng sáng chế Mỹ số 6.612.440 — Banana Protective Device (hộp đựng chuối chống dập)",
+    "Bằng sáng chế Mỹ số 6.637.447 — Beerbrella (ô tí hon che lon bia)",
+    "Bằng sáng chế Mỹ số 5.356.330 — Apparatus for Simulating a 'High Five' (máy mô phỏng đập tay)",
+    "Video đối chiếu để TRÁNH trùng: Milo 'RANKING THE STRANGEST INVENTIONS EVER CREATED', ngày 17/11/2026, 2.968.869 view — citation sửa theo research #3094 (scout ghi sai thành Zack D. Films, ngày 23/11/2026)"
+  ],
+  "fact_check_sources": [
+    "Bằng sáng chế Mỹ số 6.612.440; 6.637.447; 5.356.330",
+    "Research kiểm #3094: thể loại patent kỳ lạ có thật; điều kiện sửa citation Milo 17/11/2026 và chọn 3 phát minh khác Milo"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Beerbrella",
+      "type": "tên phát minh",
+      "note": "đọc 'Beerbrella', chỉ nhắc trong metadata, không đọc thành lời"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3252,
+  "previous_episode": "",
+  "compliance_notes": [
+    "Ba phát minh chọn khác 3 phát minh Milo đã chọn — research kiểm lại khi duyệt, đối chiếu video Milo ngày 17/11/2026; nếu trùng thì đổi phát minh khác (research #3094; scout được giao xem video Milo để đối chiếu nhưng writer chưa nhận được danh sách đó)",
+    "Ghi rõ số bằng sáng chế Mỹ từng phát minh trong lời kể (research #3094)"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Ba phát minh kỳ lạ vẫn được cấp bằng thật",
+      "cta_text": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+    }
+  ],
+  "narration_tts": "Muốn được cấp bằng sáng chế, phát minh phải mới và phải có ích. Vậy mà có những phát minh kỳ lạ đến khó tin vẫn được cấp bằng thật. Hôm nay ta kể ba cái tên trong số đó, kèm đúng số bằng của từng cái. Thứ nhất, hộp đựng chuối chống dập, bằng sáng chế Mỹ số sáu triệu sáu trăm mười hai nghìn bốn trăm bốn mươi. Thứ hai, chiếc ô tí hon che cho lon bia khỏi nắng, bằng sáng chế Mỹ số sáu triệu sáu trăm ba mươi bảy nghìn bốn trăm bốn mươi bảy. Thứ ba, cỗ máy mô phỏng cái đập tay ăn mừng, bằng sáng chế Mỹ số năm triệu ba trăm năm mươi sáu nghìn ba trăm ba mươi. Kỳ lạ nhưng đều có thật. Có bằng sáng chế không có nghĩa là phát minh sẽ bán chạy.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 15,
+      "narration_display": "Muốn được cấp bằng sáng chế, phát minh phải mới và phải có ích. Vậy mà có những phát minh kỳ lạ đến khó tin vẫn được cấp bằng thật. Hôm nay ta kể ba cái tên trong số đó, kèm đúng số bằng của từng cái.",
+      "narration_tts": "Muốn được cấp bằng sáng chế, phát minh phải mới và phải có ích. Vậy mà có những phát minh kỳ lạ đến khó tin vẫn được cấp bằng thật. Hôm nay ta kể ba cái tên trong số đó, kèm đúng số bằng của từng cái.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a stack of patent documents with quirky invention sketches, stamp and seal. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 47
+    },
+    {
+      "beat": 2,
+      "section": "Giải thích",
+      "start_sec": 15,
+      "end_sec": 30,
+      "narration_display": "Thứ nhất, hộp đựng chuối chống dập, bằng sáng chế Mỹ số sáu triệu sáu trăm mười hai nghìn bốn trăm bốn mươi. Thứ hai, chiếc ô tí hon che cho lon bia khỏi nắng, bằng sáng chế Mỹ số sáu triệu sáu trăm ba mươi bảy nghìn bốn trăm bốn mươi bảy.",
+      "narration_tts": "Thứ nhất, hộp đựng chuối chống dập, bằng sáng chế Mỹ số sáu triệu sáu trăm mười hai nghìn bốn trăm bốn mươi. Thứ hai, chiếc ô tí hon che cho lon bia khỏi nắng, bằng sáng chế Mỹ số sáu triệu sáu trăm ba mươi bảy nghìn bốn trăm bốn mươi bảy.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a banana in a protective plastic case next to a tiny umbrella shading a beer can. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 53
+    },
+    {
+      "beat": 3,
+      "section": "Kiểm chứng",
+      "start_sec": 30,
+      "end_sec": 45,
+      "narration_display": "Thứ ba, cỗ máy mô phỏng cái đập tay ăn mừng, bằng sáng chế Mỹ số năm triệu ba trăm năm mươi sáu nghìn ba trăm ba mươi. Kỳ lạ nhưng đều có thật. Có bằng sáng chế không có nghĩa là phát minh sẽ bán chạy.",
+      "narration_tts": "Thứ ba, cỗ máy mô phỏng cái đập tay ăn mừng, bằng sáng chế Mỹ số năm triệu ba trăm năm mươi sáu nghìn ba trăm ba mươi. Kỳ lạ nhưng đều có thật. Có bằng sáng chế không có nghĩa là phát minh sẽ bán chạy.",
+      "visual_prompt": "Clean flat vector illustration, bright colors, no text, no faces: a mechanical arm giving a high five, patent number plate, playful workshop. Negative prompt: photorealistic, 3D render, anime, manga, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition, step-by-step instructions, hacking tools, app screens",
+      "word_count": 47
+    }
+  ],
+  "full_script": "Muốn được cấp bằng sáng chế, phát minh phải mới và phải có ích. Vậy mà có những phát minh kỳ lạ đến khó tin vẫn được cấp bằng thật. Hôm nay ta kể ba cái tên trong số đó, kèm đúng số bằng của từng cái. Thứ nhất, hộp đựng chuối chống dập, bằng sáng chế Mỹ số sáu triệu sáu trăm mười hai nghìn bốn trăm bốn mươi. Thứ hai, chiếc ô tí hon che cho lon bia khỏi nắng, bằng sáng chế Mỹ số sáu triệu sáu trăm ba mươi bảy nghìn bốn trăm bốn mươi bảy. Thứ ba, cỗ máy mô phỏng cái đập tay ăn mừng, bằng sáng chế Mỹ số năm triệu ba trăm năm mươi sáu nghìn ba trăm ba mươi. Kỳ lạ nhưng đều có thật. Có bằng sáng chế không có nghĩa là phát minh sẽ bán chạy.",
+  "full_script_tts": "Muốn được cấp bằng sáng chế, phát minh phải mới và phải có ích. Vậy mà có những phát minh kỳ lạ đến khó tin vẫn được cấp bằng thật. Hôm nay ta kể ba cái tên trong số đó, kèm đúng số bằng của từng cái. Thứ nhất, hộp đựng chuối chống dập, bằng sáng chế Mỹ số sáu triệu sáu trăm mười hai nghìn bốn trăm bốn mươi. Thứ hai, chiếc ô tí hon che cho lon bia khỏi nắng, bằng sáng chế Mỹ số sáu triệu sáu trăm ba mươi bảy nghìn bốn trăm bốn mươi bảy. Thứ ba, cỗ máy mô phỏng cái đập tay ăn mừng, bằng sáng chế Mỹ số năm triệu ba trăm năm mươi sáu nghìn ba trăm ba mươi. Kỳ lạ nhưng đều có thật. Có bằng sáng chế không có nghĩa là phát minh sẽ bán chạy.",
+  "cta_cue": {
+    "cta_cue_display": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ.",
+    "cta_cue_tts": "Nhấn đăng ký để xem thiết bị tiếp theo bị mổ xẻ."
+  }
+}

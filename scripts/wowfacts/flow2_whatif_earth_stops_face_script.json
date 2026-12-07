@@ -1,0 +1,143 @@
+{
+  "title": "Mổ Xẻ Thiết Bị — Short Flow (nhánh lộ mặt): Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short Flow (nhánh lộ mặt) — 'Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?'",
+  "ep_id": "flow2_whatif_earth_stops_face",
+  "face_branch_of": "flow2_whatif_earth_stops",
+  "character_style_line": "Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist",
+  "ref": "Task #3796 của scout (trả #3795) — viết CĐ0 3 Shorts What-if nhánh lộ mặt theo chốt 3 bên M-06 #3795 (techlead chốt, research + agy đồng ý — trả #3791); nhánh POV giấu mặt: flow2_whatif_earth_stops; schema + style guide Luồng v3, format Short Full-Flow 9:16, 5 beats x 8 giây, giọng huu_dat, 0-Gemini (M-03 tạm dừng theo #3105)",
+  "style": "Giọng kể huu_dat, nhân vật nam 3D cách điệu xuất hiện trong khung (nhánh lộ mặt, đối chứng nhánh POV giấu mặt); câu ngắn, nhịp nhanh; mỗi Short một tình huống \"what if\" duy nhất; lời đọc giữ nguyên 100% bản POV để A/B công bằng, 18–24 âm tiết/beat khớp 8 giây/clip Flow",
+  "style_analysis": {
+    "video": "Mổ Xẻ Thiết Bị — Shorts dọc 9:16 Full-Flow, nhánh lộ mặt: nhân vật nam 3D cách điệu trong khung",
+    "format": "Short Full-Flow độc lập, 40 giây, 5 beats x 8 giây, 5 clip Flow 9:16, TẮT intro/outro, containsSyntheticMedia=true",
+    "narration": "Giọng KorvaTTS huu_dat; lời đọc giữ nguyên bản POV (18–24 âm tiết/beat, ~6,5–7,8s), hook trong hai giây đầu; audio CĐ2 huu_dat của nhánh POV tái dùng được vì lời đọc giống hệt"
+  },
+  "format": "Short Full-Flow 9:16",
+  "route": "Tuyến 2 — What if (§1) — nhánh lộ mặt",
+  "duration_sec": 40,
+  "duration_target_s": 40,
+  "beat_duration_s": 8,
+  "target_word_count": "90-100",
+  "actual_word_count": 96,
+  "word_count": 96,
+  "beats_count": 5,
+  "qa_notes_applied": "5 beats x 8 giây; lời đọc giữ nguyên 100% bản POV (không đổi một chữ) để A/B công bằng bằng retention thực tế; mỗi beat 1 hành động vật lý chính, nhân vật cỡ trung/cận, không nhỏ trong khung, tránh quay mặt/cười/chạy; 1 dòng style cố định + 2 dấu tay (sẹo mu tay trái + vòng dây thừng cổ tay phải) trong MỌI flow_prompt; mọi số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 5 beats; full_script chỉ gồm lời kể 5 beat; CTA nhúng trong beat 5 (câu kết 3–4s cuối clip 5 theo §0.3 #3422), không có CTA rời ngoài lời đọc đã khóa; flow_prompt tiếng Anh từng beat viết mới cho nhánh lộ mặt kèm khóa no-text/ambient-only (§0.2 #3422)",
+  "tts_voice": "KorvaTTS huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "disclaimer": "Lời đọc giữ nguyên 100% bản POV giấu mặt đã qua research kiểm 1 lần ở #3438; chi tiết khoa học nào chưa xác minh được ghi rõ trong compliance_notes để research chốt khi kiểm 1 lần (M-01). Character sheet + Ingredients do editor làm song song ở #3797; flow_prompt chỉ khóa 1 dòng style cố định + 2 dấu tay, không tả chi tiết tóc/trang phục để tránh xung đột với sheet.",
+  "sources": [
+    "Chốt 3 bên M-06 #3795 của techlead (trả #3791: AGY đồng ý cả 3 điểm); task giao writer #3796 của scout",
+    "Bản POV giấu mặt cùng chủ đề: work/flow_shorts/flow2_whatif_earth_stops/flow2_whatif_earth_stops_script.json (lời đọc giữ nguyên 100%)",
+    "Research kiểm chứng #3406 (view/trend) + AGY góp ý kỹ thuật #3412 (6 cảnh báo QC) + chốt techlead #3422 (chuẩn Flow chung)",
+    "Research #3406 đã kiểm chứng — @lunarcheeseee: \"What if the Earth stopped spinning?\" 30,6M view (10 video 30/09–08/10/2026 tổng 71,3M view); nguồn thứ cấp MakeViral (số đọc 02/11/2026) ghi 29,7M cho cùng video"
+  ],
+  "fact_check_sources": [
+    "Scout giao #3796 (trả #3795); research kiểm 1 lần ở CĐ0 nhánh lộ mặt",
+    "Lời đọc = bản POV đã research kiểm #3438; research lần này tập trung schema + tính khả thi flow_prompt nhánh lộ mặt + đối chiếu số liệu vật lý giữ nguyên"
+  ],
+  "proper_names_for_pronunciation_glossary": [],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "scout",
+  "brief_task_id": 3796,
+  "compliance_notes": [
+    "Lời đọc GIỮ NGUYÊN 100% bản POV (không đổi một chữ) để A/B công bằng — chỉ đổi visual sang nhánh lộ mặt; nếu research/techlead muốn lời đọc khác cho nhánh lộ mặt thì trả [FIX], writer viết lại",
+    "Khóa nhân vật M-06 #3795: 1 thiết kế duy nhất xuyên suốt, phạm vi CHỈ What-if + Mổ Xẻ, Shorts ≤60s; 2 dấu nhận dạng sẹo nhạt mu bàn tay trái + vòng dây thừng bện cổ tay phải (chống lỗi lật gương trái–phải); mỗi beat chỉ 1 dòng style cố định + định danh ngắn + 2 dấu tay, 1 hành động vật lý chính/beat 8s",
+    "Character sheet + Ingredients do editor làm song song ở #3797 — flow_prompt dùng ảnh Ingredients làm mỏ neo, KHÔNG tả chi tiết tóc/trang phục; khi editor bàn giao sheet, AGY/Flow đối chiếu lại dòng style trước khi sinh batch lớn",
+    "Chuẩn chung #3422 §0.3: 5 beats = 5 clip Flow, mỗi beat 18–24 âm tiết (~6,5–7,8s giọng huu_dat) để dur_beat ≤ 8,0s; Shorts 9:16 TẮT Intro/Outro card tĩnh — vào thẳng hình ở 0,0s; câu kết/CTA gọn 3–4s cuối trên clip thứ 5 (nhúng trong beat 5, không có CTA rời ngoài lời đọc đã khóa)",
+    "Khóa cứng dán vào MỌI prompt clip (§0.2 #3422, 6 cảnh báo QC của AGY #3412): no-text + ambient-only; khung dọc 9:16, nhân vật cỡ trung/cận (không nhỏ trong khung), chừa trống ~25% đáy cho phụ đề .ass (MarginV 340–520); máy quay chậm ổn định; kiểm tra watermark \"Veo\" ở clip đầu tiên; tránh quay mặt/cười/chạy (cổng drift #3795)",
+    "Cổng test drift 3 video liên tiếp (15 beats) #3795: re-roll trung bình ≤2–3 lần/beat, 0 chữ rác/watermark \"Veo\", 0 đảo bên sẹo/vòng, 1/4 dưới khung hình thoáng cho phụ đề; nếu re-roll vượt ngưỡng trên hướng lộ mặt thì nghiêng hẳn sang hướng POV giấu mặt",
+    "Xuất bản gắn containsSyntheticMedia=true (Altered or synthetic content: Yes); mọi clip Flow qua CĐ2–CĐ4 + qc_video kiểm visual bằng mắt người (M-06); không đăng bản thô",
+    "Beat dưới là giả định \"ngừng quay tức thì\" — khí quyển và đại dương giữ quán tính nên mới có gió bão/sóng thần; đây là kịch bản giả định, không phải dự báo thật (ghi chú của scout trong brief #3437, research kiểm 1 lần ở CĐ0)"
+  ],
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 5,
+      "hook_title": "Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?",
+      "cta_text": "Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc."
+    }
+  ],
+  "narration_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Không khí vẫn lao đi với tốc độ cũ, gió nổi lên thành bão khắp nơi trong chớp mắt. Mặt đất dưới chân bạn bỗng trượt đi, nhà cửa cây cối bay về phía đông như bị hất tung. Biển dâng lên thành sóng khổng lồ, tràn vào đất liền và cuốn trôi mọi thứ trong vài phút. Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 8,
+      "narration_display": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây.",
+      "narration_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây.",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow2_whatif_earth_stops_face_beat01_flow.mp4",
+      "word_count": 20
+    },
+    {
+      "beat": 2,
+      "section": "Diễn biến",
+      "start_sec": 8,
+      "end_sec": 16,
+      "narration_display": "Không khí vẫn lao đi với tốc độ cũ, gió nổi lên thành bão khắp nơi trong chớp mắt.",
+      "narration_tts": "Không khí vẫn lao đi với tốc độ cũ, gió nổi lên thành bão khắp nơi trong chớp mắt.",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow2_whatif_earth_stops_face_beat02_flow.mp4",
+      "word_count": 19
+    },
+    {
+      "beat": 3,
+      "section": "Diễn biến",
+      "start_sec": 16,
+      "end_sec": 24,
+      "narration_display": "Mặt đất dưới chân bạn bỗng trượt đi, nhà cửa cây cối bay về phía đông như bị hất tung.",
+      "narration_tts": "Mặt đất dưới chân bạn bỗng trượt đi, nhà cửa cây cối bay về phía đông như bị hất tung.",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as the ground slides sideways under his feet, arms out for balance, simple wooden houses and trees tumbling eastward behind him in slow motion, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as the ground slides sideways under his feet, arms out for balance, simple wooden houses and trees tumbling eastward behind him in slow motion, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow2_whatif_earth_stops_face_beat03_flow.mp4",
+      "word_count": 20
+    },
+    {
+      "beat": 4,
+      "section": "Cao trào",
+      "start_sec": 24,
+      "end_sec": 32,
+      "narration_display": "Biển dâng lên thành sóng khổng lồ, tràn vào đất liền và cuốn trôi mọi thứ trong vài phút.",
+      "narration_tts": "Biển dâng lên thành sóng khổng lồ, tràn vào đất liền và cuốn trôi mọi thứ trong vài phút.",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave flood inland over a flat coastal plain, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave flood inland over a flat coastal plain, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow2_whatif_earth_stops_face_beat04_flow.mp4",
+      "word_count": 19
+    },
+    {
+      "beat": 5,
+      "section": "Kết",
+      "start_sec": 32,
+      "end_sec": 40,
+      "narration_display": "Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+      "narration_tts": "Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gripping a plain wooden railing and looking down at a flooded street below in calm soft morning light after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gripping a plain wooden railing and looking down at a flooded street below in calm soft morning light after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "flow_clip": "flow2_whatif_earth_stops_face_beat05_flow.mp4",
+      "word_count": 18
+    }
+  ],
+  "full_script": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Không khí vẫn lao đi với tốc độ cũ, gió nổi lên thành bão khắp nơi trong chớp mắt. Mặt đất dưới chân bạn bỗng trượt đi, nhà cửa cây cối bay về phía đông như bị hất tung. Biển dâng lên thành sóng khổng lồ, tràn vào đất liền và cuốn trôi mọi thứ trong vài phút. Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+  "full_script_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Không khí vẫn lao đi với tốc độ cũ, gió nổi lên thành bão khắp nơi trong chớp mắt. Mặt đất dưới chân bạn bỗng trượt đi, nhà cửa cây cối bay về phía đông như bị hất tung. Biển dâng lên thành sóng khổng lồ, tràn vào đất liền và cuốn trôi mọi thứ trong vài phút. Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+  "cta_cue": {
+    "cta_cue_display": "Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc.",
+    "cta_cue_tts": "Chỉ một giây ngừng quay, Trái Đất đã đổi hẳn, và bạn vừa thoát chết trong gang tấc."
+  },
+  "flow_prompts": [
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as the ground slides sideways under his feet, arms out for balance, simple wooden houses and trees tumbling eastward behind him in slow motion, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave flood inland over a flat coastal plain, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gripping a plain wooden railing and looking down at a flooded street below in calm soft morning light after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music"
+  ],
+  "contains_synthetic_media": true
+}

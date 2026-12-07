@@ -58,7 +58,7 @@ from movie_life.render import (  # noqa: E402
     write_ass_subtitles,
 )
 from movie_life.render import _probe_audio_volume, _run_with_tp_guard  # noqa: E402
-from movie_life.text_norm import normalize_vi_numbers  # noqa: E402
+from movie_life.text_norm import normalize_vi_numbers, normalize_vi_tts  # noqa: E402
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -198,7 +198,7 @@ def build_captions_from_beats(
 
 def _rough_wer(ref_text: str, stt_words: list[dict[str, Any]]) -> float:
     """Rough WER proxy from token diff (used only for the Rule 59b guard)."""
-    ref = re.findall(r"[^\W_]+", normalize_vi_numbers(unicodedata.normalize("NFC", ref_text)).lower())
+    ref = re.findall(r"[^\W_]+", normalize_vi_tts(unicodedata.normalize("NFC", ref_text)).lower())
     hyp = []
     for w in stt_words:
         hyp.extend(re.findall(r"[^\W_]+", normalize_vi_numbers(str(w.get("word", ""))).lower()))

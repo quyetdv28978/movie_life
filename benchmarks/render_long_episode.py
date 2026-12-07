@@ -54,6 +54,8 @@ from movie_life.render import (  # noqa: E402
     _align_norm_tokens,
     align_captions_with_stt,
     align_captions_with_tts_chunks,
+    build_youtube_chapters,
+    format_youtube_chapters,
     compute_token_wer,
     pre_normalize_audio,
     probe_media_duration,
@@ -1350,6 +1352,7 @@ def run_long_episode_render(
             stt_words=stt_words_for_gate,
             script_spec=script,
             intro_offset_sec=effective_intro,
+            outro_offset_sec=effective_outro,
             max_sync_drift_sec=max_sync_drift_sec,
             narration_duration_sec=audio_dur,
         )
@@ -1420,6 +1423,12 @@ def run_long_episode_render(
                     except OSError:
                         pass
 
+    yt_chapters = build_youtube_chapters(beats, timings, intro_sec=effective_intro)
+    chapters_txt_path: Path | None = None
+    if yt_chapters:
+        chapters_txt_path = out_mp4.with_name(f"{out_mp4.stem}_chapters.txt")
+        chapters_txt_path.write_text(format_youtube_chapters(yt_chapters) + "\n", encoding="utf-8")
+
     full_report = {
         "episode": script.get("episode", out_mp4.stem),
         "target_minutes": target_minutes,
@@ -1439,6 +1448,8 @@ def run_long_episode_render(
         "avg_beat_sec": round(sum(float(t["duration_sec"]) for t in timings) / len(timings), 2),
         "max_beat_sec": max(float(t["duration_sec"]) for t in timings),
         "srt_path": str(srt_out_path) if srt_out_path else None,
+        "chapters_path": str(chapters_txt_path) if chapters_txt_path else None,
+        "youtube_chapters": yt_chapters,
         "pre_normalize": norm_report,
         "bed": bed_report,
         "render": render_report,

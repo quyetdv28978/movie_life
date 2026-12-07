@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from movie_life.text_norm import VI_COMPOUND_WORDS, normalize_vi_numbers
+from movie_life.text_norm import VI_COMPOUND_WORDS, normalize_vi_numbers, normalize_vi_tts
 
 DEFAULT_FONT = "DejaVu Sans"
 _MIN_CUE_CHARS = 10
@@ -514,7 +514,7 @@ def write_ass_subtitles(
 
 def _align_norm_tokens(text: str, normalize_vi: bool = True) -> list[str]:
     base = unicodedata.normalize("NFC", text)
-    norm = (normalize_vi_numbers(base) if normalize_vi else base).lower().replace("-", " ")
+    norm = (normalize_vi_tts(base) if normalize_vi else base).lower().replace("-", " ")
     return re.findall(r"[^\W_]+", norm, flags=re.UNICODE)
 
 
@@ -603,7 +603,7 @@ def _build_tts_chunk_windows(
         if cta and (not parts or cta not in parts[-1]):
             parts.append(cta)
         joined = " ".join(p for p in parts if p)
-        norm_joined = normalize_vi_numbers(joined) if is_vi else re.sub(r"\s+", " ", joined.strip())
+        norm_joined = normalize_vi_tts(joined) if is_vi else re.sub(r"\s+", " ", joined.strip())
         cand_chunks = _chunk_tts_sentences(norm_joined, max_chars=max_chars)
         if len(cand_chunks) == len(raw_chunks):
             reconstructed = cand_chunks
@@ -1687,6 +1687,130 @@ def validate_ass_audio_sync(
     }
 
 
+
+
+def _format_yt_ts(sec: float) -> str:
+    total = max(0, int(round(sec)))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
+
+
+def _clean_chapter_title(raw: str, is_first: bool = False) -> str:
+    s = re.sub(r"^(?:Phần\s*\d+\s*[—–\-:]\s*|Cầu\s*nối\s*[—–\-:]\s*)", "", raw.strip(), flags=re.IGNORECASE)
+    s = re.sub(r"\s+", " ", s).strip(" .,:;—–-")
+    if is_first and s.lower() in ("", "hook", "intro", "mở đầu"):
+        return "Mở đầu"
+    return s[:70]
+
+
+def build_youtube_chapters(
+    beats: list[dict[str, Any]],
+    timings: list[dict[str, Any]],
+    intro_sec: float = 0.0,
+    min_gap_sec: float = 25.0,
+) -> list[dict[str, Any]]:
+    """Build YouTube-compliant chapters (starts at 00:00, >=3 chapters, >=min_gap_sec spacing) from beat sections."""
+    if not beats or not timings:
+        return []
+    raw_groups: list[tuple[float, str]] = []
+    last_sec_name = None
+    for idx, t in enumerate(timings):
+        b = beats[idx] if idx < len(beats) else {}
+        sec_name = str(b.get("section") or "").strip()
+        if not sec_name or sec_name == last_sec_name:
+            continue
+        last_sec_name = sec_name
+        start_s = 0.0 if not raw_groups else round(float(t.get("start_sec", 0.0)) + max(0.0, intro_sec), 2)
+        raw_groups.append((start_s, sec_name))
+
+    chapters: list[dict[str, Any]] = []
+    for start_s, sec_name in raw_groups:
+        if not chapters:
+            title = _clean_chapter_title(sec_name, is_first=True) or "Mở đầu"
+            chapters.append({"start_sec": 0.0, "time": "00:00", "title": title})
+            continue
+        if start_s - float(chapters[-1]["start_sec"]) < min_gap_sec:
+            if len(chapters) == 1 and chapters[0]["title"] == "Mở đầu":
+                cand = _clean_chapter_title(sec_name)
+                if cand and cand.lower() != "mở đầu":
+                    chapters[0]["title"] = f"Mở đầu — {cand}"[:70]
+            continue
+        title = _clean_chapter_title(sec_name)
+        if title and title != chapters[-1]["title"]:
+            chapters.append({"start_sec": start_s, "time": _format_yt_ts(start_s), "title": title})
+
+    return chapters if len(chapters) >= 3 else []
+
+
+def format_youtube_chapters(chapters: list[dict[str, Any]]) -> str:
+    return "\n".join(f"{c['time']} {c['title']}" for c in chapters if c.get("time") and c.get("title"))
+
+
+def assess_narration_coverage(
+    dialogues: list[dict[str, Any]],
+    total_duration_sec: float,
+    intro_sec: float = 0.0,
+    outro_sec: float = 0.0,
+    warn_min_share: float = 0.55,
+    warn_max_gap_sec: float = 10.0,
+) -> dict[str, Any]:
+    """Measure speech coverage ratio (narr_share) and longest silent gap inside the body window."""
+    body_start = max(0.0, float(intro_sec))
+    body_end = max(body_start, float(total_duration_sec) - max(0.0, float(outro_sec)))
+    body_dur = body_end - body_start
+    if body_dur <= 0.1:
+        return {"checked": False}
+
+    intervals: list[tuple[float, float]] = []
+    for d in dialogues:
+        s = max(body_start, float(d.get("start_sec", 0.0)))
+        e = min(body_end, float(d.get("end_sec", 0.0)))
+        if e > s:
+            intervals.append((s, e))
+    intervals.sort()
+
+    merged: list[list[float]] = []
+    for s, e in intervals:
+        if not merged or s > merged[-1][1]:
+            merged.append([s, e])
+        elif e > merged[-1][1]:
+            merged[-1][1] = e
+
+    voiced_sec = sum(e - s for s, e in merged)
+    narr_share = round(min(1.0, voiced_sec / body_dur), 4)
+
+    max_gap = 0.0
+    max_gap_at = body_start
+    cursor = body_start
+    for s, e in merged:
+        gap = s - cursor
+        if gap > max_gap:
+            max_gap = gap
+            max_gap_at = cursor
+        cursor = max(cursor, e)
+    tail_gap = body_end - cursor
+    if tail_gap > max_gap:
+        max_gap = tail_gap
+        max_gap_at = cursor
+
+    cov_warnings: list[str] = []
+    if narr_share < warn_min_share:
+        cov_warnings.append(f"Low narration coverage: narr_share={narr_share:.1%} (< {warn_min_share:.0%})")
+    if max_gap > warn_max_gap_sec:
+        cov_warnings.append(f"Long silent/unvoiced gap: {max_gap:.2f}s at t={max_gap_at:.2f}s (> {warn_max_gap_sec:.1f}s)")
+
+    return {
+        "checked": True,
+        "body_duration_sec": round(body_dur, 2),
+        "voiced_duration_sec": round(voiced_sec, 2),
+        "narr_share": narr_share,
+        "max_silent_gap_sec": round(max_gap, 2),
+        "max_gap_at_sec": round(max_gap_at, 2),
+        "warnings": cov_warnings,
+    }
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -1702,6 +1826,7 @@ def self_review_render(
     stt_words: list[dict[str, Any]] | Path | None = None,
     script_spec: dict[str, Any] | Path | None = None,
     intro_offset_sec: float = 0.0,
+    outro_offset_sec: float = 0.0,
     max_sync_drift_sec: float = 1.0,
     narration_duration_sec: float | None = None,
 ) -> dict[str, Any]:
@@ -1855,6 +1980,11 @@ def self_review_render(
             # Pick midpoints of the top-5 longest cues (sorted chronologically) for visual review-frame inspection
             ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]
             sample_timestamps = sorted(round((d["start_sec"] + d["end_sec"]) / 2.0, 2) for d in ranked)
+            if dur and dur > 0:
+                narr_cov = assess_narration_coverage(dialogues, dur, intro_sec=intro_offset_sec, outro_sec=outro_offset_sec)
+                sub_check["narration_coverage"] = narr_cov
+                for cw in narr_cov.get("warnings", []):
+                    warnings.append(cw)
 
     review_frames: list[dict[str, Any]] = []
     review_frames_source: str | None = None
@@ -1916,6 +2046,7 @@ def self_review_render(
         "probe": probe,
         "audio_volume": audio_vol,
         "subtitle_check": sub_check,
+        "narration_coverage": sub_check.get("narration_coverage", {"checked": False}),
         "sync_check": sub_check.get("sync_check", {"checked": False}),
         "motion_check": motion_check,
         "review_frames": review_frames,

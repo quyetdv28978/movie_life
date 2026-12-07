@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import re
+from typing import Any
 import unicodedata
 
 _DIGITS = ("không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín")
@@ -151,6 +154,84 @@ def normalize_vi_numbers(text: str) -> str:
 
 
 normalize_numbers = normalize_vi_numbers
+
+DEFAULT_PRONOUNCE_DICT_PATH = Path(__file__).resolve().parents[2] / "assets" / "pronounce_dict.json"
+_PRONOUNCE_CACHE: tuple[str, int, dict[str, str]] | None = None
+
+
+def load_pronounce_dict(dict_path: Path | None = None) -> dict[str, str]:
+    """Load pre-TTS pronunciation dictionary (cached by path + mtime_ns)."""
+    global _PRONOUNCE_CACHE
+    target = Path(dict_path) if dict_path is not None else DEFAULT_PRONOUNCE_DICT_PATH
+    if not target.is_file():
+        return {}
+    st_mtime = target.stat().st_mtime_ns
+    key_str = str(target)
+    if _PRONOUNCE_CACHE is not None and _PRONOUNCE_CACHE[0] == key_str and _PRONOUNCE_CACHE[1] == st_mtime:
+        return dict(_PRONOUNCE_CACHE[2])
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    mapping = {
+        unicodedata.normalize("NFC", str(k).strip()): unicodedata.normalize("NFC", str(v).strip())
+        for k, v in (raw.items() if isinstance(raw, dict) else [])
+        if str(k).strip() and str(v).strip()
+    }
+    _PRONOUNCE_CACHE = (key_str, st_mtime, mapping)
+    return dict(mapping)
+
+
+def apply_pronounce_dict(
+    text: str,
+    mapping: dict[str, str] | None = None,
+    glossary: list[dict[str, Any]] | None = None,
+) -> str:
+    """Replace acronyms & foreign proper names for TTS only, keeping subtitle display text untouched.
+
+    Short ALL-CAPS acronyms (e.g. 'AI', 'VIP', 'WHO') match case-sensitively so lowercase
+    Vietnamese words ('ai', 'vip') are never altered; mixed-case proper names match case-insensitively.
+    """
+    out = unicodedata.normalize("NFC", text)
+    merged = load_pronounce_dict() if mapping is None else {
+        unicodedata.normalize("NFC", str(k).strip()): unicodedata.normalize("NFC", str(v).strip())
+        for k, v in mapping.items()
+        if str(k).strip() and str(v).strip()
+    }
+    if glossary:
+        for item in glossary:
+            if not isinstance(item, dict):
+                continue
+            name = unicodedata.normalize("NFC", str(item.get("name") or "").strip())
+            spoken = unicodedata.normalize("NFC", str(item.get("tts") or item.get("pronounce") or "").strip())
+            if name and spoken:
+                merged[name] = spoken
+    if not merged:
+        return out
+
+    case_exact: dict[str, str] = {}
+    case_fold: dict[str, str] = {}
+    for k, v in merged.items():
+        if k.isupper() and len(re.sub(r"[^A-Za-z]", "", k)) <= 5:
+            case_exact[k] = v
+        else:
+            case_fold[k.lower()] = v
+
+    if case_exact:
+        pat_cs = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(k) for k in sorted(case_exact, key=len, reverse=True)) + r")(?!\w)")
+        out = pat_cs.sub(lambda m: case_exact[m.group(0)], out)
+    if case_fold:
+        raw_keys = sorted((k for k in merged if not (k.isupper() and len(re.sub(r"[^A-Za-z]", "", k)) <= 5)), key=len, reverse=True)
+        pat_ci = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(k) for k in raw_keys) + r")(?!\w)", flags=re.IGNORECASE)
+        out = pat_ci.sub(lambda m: case_fold[m.group(0).lower()], out)
+    return out
+
+
+def normalize_vi_tts(
+    text: str,
+    mapping: dict[str, str] | None = None,
+    glossary: list[dict[str, Any]] | None = None,
+) -> str:
+    """Full pre-TTS normalization: pronunciation dictionary first, then Vietnamese number-to-words."""
+    return normalize_vi_numbers(apply_pronounce_dict(text, mapping=mapping, glossary=glossary))
+
 
 
 def assert_no_raw_digits(text: str) -> None:

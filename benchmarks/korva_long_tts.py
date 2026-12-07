@@ -25,7 +25,7 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from movie_life.text_norm import assert_no_raw_digits, normalize_vi_numbers
+from movie_life.text_norm import assert_no_raw_digits, normalize_vi_numbers, normalize_vi_tts
 
 
 def chunk_vietnamese_text(text: str, max_chars: int = 350) -> list[str]:
@@ -145,7 +145,7 @@ def run_chunked_korva(
     clean_checkpoint: bool = False,
     tts_factory: Callable[[], Any] | None = None,
 ) -> dict[str, object]:
-    norm_text = normalize_vi_numbers(text)
+    norm_text = normalize_vi_tts(text)
     assert_no_raw_digits(norm_text)
     chunks = chunk_vietnamese_text(norm_text, max_chars=max_chars)
     if not chunks:

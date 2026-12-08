@@ -133,6 +133,19 @@ def _write_json_atomic(path: Path, data: Any) -> None:
     os.replace(tmp, path)
 
 
+def chunk_content_sha256(voice: str, chunk_text: str) -> str:
+    """Content-addressed key for a single normalized Vietnamese TTS chunk."""
+    payload = f"korva-v1|{voice}|{chunk_text}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()[:24]
+
+
+def _copy_atomic(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(dst.suffix + f".{os.getpid()}.tmp")
+    shutil.copy2(src, tmp)
+    os.replace(tmp, dst)
+
+
 def run_chunked_korva(
     text: str,
     out_wav: Path,
@@ -141,6 +154,7 @@ def run_chunked_korva(
     pause_ms: int = 180,
     report_json: Path | None = None,
     checkpoint_dir: Path | None = None,
+    cache_dir: Path | None = None,
     reset_checkpoint: bool = False,
     clean_checkpoint: bool = False,
     tts_factory: Callable[[], Any] | None = None,
@@ -156,23 +170,47 @@ def run_chunked_korva(
         shutil.rmtree(ckpt_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
+    pool_dir = cache_dir if cache_dir is not None else (ckpt_dir / "pool")
+    pool_dir.mkdir(parents=True, exist_ok=True)
+
     text_sha256 = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
+    chunk_shas = [chunk_content_sha256(voice, ch) for ch in chunks]
     manifest_path = ckpt_dir / "manifest.json"
     expected_meta = {
         "voice": voice,
         "max_chars": max_chars,
         "num_chunks": len(chunks),
         "text_sha256": text_sha256,
+        "chunk_shas": chunk_shas,
     }
     if manifest_path.exists():
-        existing_meta = json.loads(manifest_path.read_text(encoding="utf-8"))
-        for key, val in expected_meta.items():
-            if existing_meta.get(key) != val:
-                raise ValueError(
-                    f"Checkpoint mismatch on '{key}' in {ckpt_dir} "
-                    f"(expected {val!r}, found {existing_meta.get(key)!r}). "
-                    "Pass --reset-checkpoint or use a different --checkpoint-dir."
-                )
+        try:
+            existing_meta = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing_meta = {}
+        old_shas = existing_meta.get("chunk_shas")
+        is_exact_same_plan = all(
+            existing_meta.get(k) == expected_meta[k] for k in ("voice", "max_chars", "num_chunks", "text_sha256")
+        )
+        if not is_exact_same_plan:
+            if isinstance(old_shas, list):
+                for old_idx, old_sha in enumerate(old_shas, start=1):
+                    old_wav = ckpt_dir / f"chunk_{old_idx:04d}.wav"
+                    pool_wav = pool_dir / f"{old_sha}.wav"
+                    if isinstance(old_sha, str) and not pool_wav.exists() and _is_valid_wav(old_wav) is not None:
+                        _copy_atomic(old_wav, pool_wav)
+            for stale_wav in ckpt_dir.glob("chunk_*.wav"):
+                m = re.match(r"^chunk_(\d{4})\.wav$", stale_wav.name)
+                if not m:
+                    continue
+                pos = int(m.group(1))
+                prev_sha = old_shas[pos - 1] if (isinstance(old_shas, list) and 1 <= pos <= len(old_shas)) else None
+                new_sha = chunk_shas[pos - 1] if 1 <= pos <= len(chunk_shas) else None
+                if prev_sha is None or prev_sha != new_sha:
+                    stale_wav.unlink(missing_ok=True)
+            _write_json_atomic(manifest_path, expected_meta)
+        elif not isinstance(old_shas, list):
+            _write_json_atomic(manifest_path, expected_meta)
     else:
         _write_json_atomic(manifest_path, expected_meta)
 
@@ -183,27 +221,60 @@ def run_chunked_korva(
     t_total_synth = time.monotonic()
     wav_paths: list[Path] = []
     resumed_count = 0
+    cache_hit_count = 0
     synthesized_count = 0
 
     for idx, ch in enumerate(chunks, start=1):
+        c_sha = chunk_shas[idx - 1]
         chunk_wav = ckpt_dir / f"chunk_{idx:04d}.wav"
+        pool_wav = pool_dir / f"{c_sha}.wav"
+
         existing_dur = _is_valid_wav(chunk_wav)
         if existing_dur is not None:
+            if _is_valid_wav(pool_wav) is None:
+                _copy_atomic(chunk_wav, pool_wav)
             wav_paths.append(chunk_wav)
             resumed_count += 1
             chunk_stats.append(
                 {
                     "index": idx,
+                    "chunk_sha256": c_sha,
                     "chars": len(ch),
                     "words": len(ch.split()),
                     "synth_sec": 0.0,
                     "audio_sec": existing_dur,
                     "rtf": 0.0,
                     "resumed": True,
+                    "cache_hit": False,
                 }
             )
             print(
                 f"[korva_long] chunk {idx}/{len(chunks)}: RESUMED from checkpoint ({existing_dur}s)",
+                flush=True,
+            )
+            continue
+
+        pool_dur = _is_valid_wav(pool_wav)
+        if pool_dur is not None:
+            _copy_atomic(pool_wav, chunk_wav)
+            wav_paths.append(chunk_wav)
+            resumed_count += 1
+            cache_hit_count += 1
+            chunk_stats.append(
+                {
+                    "index": idx,
+                    "chunk_sha256": c_sha,
+                    "chars": len(ch),
+                    "words": len(ch.split()),
+                    "synth_sec": 0.0,
+                    "audio_sec": pool_dur,
+                    "rtf": 0.0,
+                    "resumed": True,
+                    "cache_hit": True,
+                }
+            )
+            print(
+                f"[korva_long] chunk {idx}/{len(chunks)}: RESUMED from checkpoint/sha-cache ({pool_dur}s, sha={c_sha[:10]})",
                 flush=True,
             )
             continue
@@ -227,17 +298,20 @@ def run_chunked_korva(
         dur_sec = _is_valid_wav(chunk_wav)
         if dur_sec is None:
             raise RuntimeError(f"Synthesized chunk {chunk_wav} is empty or invalid WAV")
+        _copy_atomic(chunk_wav, pool_wav)
         wav_paths.append(chunk_wav)
         synthesized_count += 1
         chunk_stats.append(
             {
                 "index": idx,
+                "chunk_sha256": c_sha,
                 "chars": len(ch),
                 "words": len(ch.split()),
                 "synth_sec": synth_sec,
                 "audio_sec": dur_sec,
                 "rtf": round(synth_sec / dur_sec, 3) if dur_sec > 0 else None,
                 "resumed": False,
+                "cache_hit": False,
             }
         )
         print(
@@ -245,6 +319,7 @@ def run_chunked_korva(
             flush=True,
         )
 
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
     tmp_out = out_wav.with_suffix(".tmp.wav")
     total_dur = concat_wavs(wav_paths, tmp_out, pause_ms=pause_ms)
     os.replace(tmp_out, out_wav)
@@ -259,10 +334,12 @@ def run_chunked_korva(
         "voice": voice,
         "out_wav": str(out_wav),
         "checkpoint_dir": str(ckpt_dir),
+        "cache_dir": str(pool_dir),
         "bytes": out_wav.stat().st_size,
         "total_words": len(norm_text.split()),
         "num_chunks": len(chunks),
         "resumed_chunks": resumed_count,
+        "cache_hit_chunks": cache_hit_count,
         "synthesized_chunks": synthesized_count,
         "max_chars": max_chars,
         "pause_ms": pause_ms,
@@ -281,11 +358,12 @@ def run_chunked_korva(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Chunked KorvaTTS runner/benchmark with disk checkpoint/resume")
+    parser = argparse.ArgumentParser(description="Chunked KorvaTTS runner/benchmark with SHA-256 chunk cache & resume")
     parser.add_argument("--text-file", type=Path, required=True)
     parser.add_argument("--out-wav", type=Path, required=True)
     parser.add_argument("--report-json", type=Path, default=None)
     parser.add_argument("--checkpoint-dir", type=Path, default=None)
+    parser.add_argument("--cache-dir", type=Path, default=None, help="Shared SHA-256 chunk WAV cache directory")
     parser.add_argument("--reset-checkpoint", action="store_true")
     parser.add_argument("--clean-checkpoint", action="store_true")
     parser.add_argument("--voice", default="khanh_vy")
@@ -302,6 +380,7 @@ def main() -> None:
         pause_ms=args.pause_ms,
         report_json=args.report_json,
         checkpoint_dir=args.checkpoint_dir,
+        cache_dir=args.cache_dir,
         reset_checkpoint=args.reset_checkpoint,
         clean_checkpoint=args.clean_checkpoint,
     )

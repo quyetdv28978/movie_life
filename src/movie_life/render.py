@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -906,6 +907,63 @@ def align_captions_with_tts_chunks(
     return _finalize_aligned_cues(cues, tok_to_cue, tok_times, len(beats), audio_dur or chunk_wins[-1]["end_sec"])
 
 
+def prepare_stt_timeline_wav(
+    audio_path: Path,
+    out_wav: Path | None = None,
+    sample_rate: int = 16000,
+) -> tuple[Path, bool]:
+    """Extract 16 kHz mono PCM WAV with timestamp reconciliation before Whisper STT.
+
+    Uses ``aresample=async=1:first_pts=0`` (VideoLingo audio-timeline fix) so
+    container packet gaps/overlaps do not stretch the recognition clock and
+    cause >0.8s late subtitle drift near the end of 10-20 minute episodes.
+    Returns ``(wav_path, True)`` on success, or ``(audio_path, False)`` fallback.
+    """
+    if not audio_path.exists():
+        return audio_path, False
+    if out_wav is None:
+        fd, tmp_name = tempfile.mkstemp(prefix="stt_sync_", suffix=".wav")
+        os.close(fd)
+        dst = Path(tmp_name)
+    else:
+        dst = out_wav
+        dst.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        proc = subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-nostdin",
+                "-i",
+                str(audio_path),
+                "-vn",
+                "-af",
+                "aresample=async=1:first_pts=0",
+                "-ar",
+                str(sample_rate),
+                "-ac",
+                "1",
+                "-c:a",
+                "pcm_s16le",
+                str(dst),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        if out_wav is None and dst.exists():
+            dst.unlink(missing_ok=True)
+        return audio_path, False
+    if proc.returncode != 0 or not dst.exists() or dst.stat().st_size <= 44:
+        if out_wav is None and dst.exists():
+            dst.unlink(missing_ok=True)
+        return audio_path, False
+    return dst, True
+
+
 def probe_media_duration(path: Path) -> float | None:
     """Return media duration in seconds via ffprobe, or None if unavailable."""
     try:
@@ -1444,6 +1502,21 @@ def check_motion_smoothness(
         if jitter:
             jitter_windows.append(win_info)
 
+    static_windows_count = sum(1 for w in windows if w["static"] or w["median_mad"] < 0.08)
+    win_total = len(windows)
+    static_window_ratio = round(static_windows_count / win_total, 4) if win_total else 0.0
+    mean_exact_dup_ratio = (
+        round(sum(float(w["exact_dup_ratio"]) for w in windows) / win_total, 4) if win_total else 0.0
+    )
+    if not win_total:
+        slideshow_risk = "unknown"
+    elif static_window_ratio >= 0.66 or mean_exact_dup_ratio >= 0.80:
+        slideshow_risk = "high"
+    elif static_windows_count >= 1 or mean_exact_dup_ratio >= 0.45:
+        slideshow_risk = "medium"
+    else:
+        slideshow_risk = "low"
+
     status = "fail" if jitter_windows else "pass"
     return {
         "checked": True,
@@ -1451,6 +1524,154 @@ def check_motion_smoothness(
         "crop": f"{cw}x{ch}",
         "windows": windows,
         "jitter_windows_count": len(jitter_windows),
+        "static_windows_count": static_windows_count,
+        "static_window_ratio": static_window_ratio,
+        "mean_exact_dup_ratio": mean_exact_dup_ratio,
+        "slideshow_risk": slideshow_risk,
+    }
+
+
+def check_ass_safe_zone(
+    ass_path: Path,
+    expected_resolution: str = "1080x1920",
+) -> dict[str, Any]:
+    """Verify 9:16 vertical ASS subtitles clear YouTube Shorts / TikTok / Reels UI dead-zones."""
+    if not ass_path.exists():
+        raise FileNotFoundError(f"ASS subtitle file missing: {ass_path}")
+    exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
+    if exp_w >= exp_h:
+        return {
+            "checked": False,
+            "is_vertical": False,
+            "status": "not_applicable",
+            "yt_shorts_ready": True,
+            "tiktok_reels_ready": True,
+            "violations": [],
+            "warnings": [],
+        }
+
+    raw_lines = ass_path.read_text(encoding="utf-8").splitlines()
+    play_w, play_h = exp_w, exp_h
+    style_fmt: list[str] = []
+    styles: dict[str, dict[str, int]] = {}
+    used_styles: set[str] = set()
+    violations: list[dict[str, Any]] = []
+    warnings: list[str] = []
+
+    min_bottom_v = max(40, round(180 * play_h / 1920))
+    min_side_lr = max(20, round(60 * play_w / 1080))
+    right_icon_x = play_w - max(30, round(90 * play_w / 1080))
+
+    cue_idx = 0
+    for raw in raw_lines:
+        ln = raw.strip()
+        if ln.startswith("PlayResX:"):
+            try:
+                play_w = int(ln.split(":", 1)[1].strip())
+                min_side_lr = max(20, round(60 * play_w / 1080))
+                right_icon_x = play_w - max(30, round(90 * play_w / 1080))
+            except ValueError:
+                pass
+        elif ln.startswith("PlayResY:"):
+            try:
+                play_h = int(ln.split(":", 1)[1].strip())
+                min_bottom_v = max(40, round(180 * play_h / 1920))
+            except ValueError:
+                pass
+        elif ln.startswith("Format:") and not style_fmt and "Alignment" in ln and "MarginV" in ln:
+            style_fmt = [c.strip() for c in ln.split(":", 1)[1].split(",")]
+        elif ln.startswith("Style:") and style_fmt:
+            vals = [c.strip() for c in ln.split(":", 1)[1].split(",")]
+            if len(vals) >= len(style_fmt):
+                row = dict(zip(style_fmt, vals))
+                sname = row.get("Name", "Default")
+                try:
+                    styles[sname] = {
+                        "alignment": int(row.get("Alignment", "2")),
+                        "margin_l": int(row.get("MarginL", "0")),
+                        "margin_r": int(row.get("MarginR", "0")),
+                        "margin_v": int(row.get("MarginV", "0")),
+                    }
+                except ValueError:
+                    pass
+        elif ln.startswith("Dialogue:"):
+            parts = ln.split(",", 9)
+            if len(parts) < 10:
+                continue
+            cue_idx += 1
+            st_name = parts[3].strip() or "Default"
+            used_styles.add(st_name)
+            st_meta = styles.get(st_name, {"alignment": 2, "margin_l": 0, "margin_r": 0, "margin_v": 0})
+            try:
+                ov_l = int(parts[5].strip())
+                ov_r = int(parts[6].strip())
+                ov_v = int(parts[7].strip())
+            except ValueError:
+                ov_l = ov_r = ov_v = 0
+            eff_v = ov_v if ov_v > 0 else st_meta["margin_v"]
+            raw_txt = parts[9]
+            pos_m = re.search(r"\\pos\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)", raw_txt)
+            if pos_m:
+                px, py = float(pos_m.group(1)), float(pos_m.group(2))
+                if py > play_h - min_bottom_v:
+                    violations.append(
+                        {"cue": cue_idx, "reason": f"9:16 safe-zone bottom UI collision: \\pos y={py} > {play_h - min_bottom_v}"}
+                    )
+                if px > right_icon_x and py > play_h * 0.35:
+                    violations.append(
+                        {"cue": cue_idx, "reason": f"9:16 safe-zone right-rail icon collision: \\pos x={px} > {right_icon_x}"}
+                    )
+            elif ov_v > 0 and st_meta["alignment"] in (1, 2, 3) and eff_v < min_bottom_v:
+                violations.append(
+                    {"cue": cue_idx, "reason": f"9:16 safe-zone MarginV override {eff_v} < {min_bottom_v}"}
+                )
+
+    tiktok_sub_v = round(SUB_MARGIN_V_MULTIPLATFORM * play_h / 1920)
+    tiktok_cta_v = round(CTA_MARGIN_V_MULTIPLATFORM * play_h / 1920)
+    tiktok_lr = round(MARGIN_LR_MULTIPLATFORM * play_w / 1080)
+    tiktok_ready = True
+
+    for st_name in sorted(used_styles):
+        st_meta = styles.get(st_name)
+        if not st_meta:
+            continue
+        if st_meta["margin_l"] < min_side_lr or st_meta["margin_r"] < min_side_lr:
+            violations.append(
+                {
+                    "cue": 0,
+                    "style": st_name,
+                    "reason": f"9:16 safe-zone Style '{st_name}' MarginL/R ({st_meta['margin_l']}/{st_meta['margin_r']}) < {min_side_lr}",
+                }
+            )
+        if st_meta["alignment"] in (1, 2, 3) and st_meta["margin_v"] < min_bottom_v:
+            violations.append(
+                {
+                    "cue": 0,
+                    "style": st_name,
+                    "reason": f"9:16 safe-zone Style '{st_name}' MarginV={st_meta['margin_v']} < {min_bottom_v} (covered by Shorts/TikTok bottom UI)",
+                }
+            )
+        req_v = tiktok_cta_v if st_name == "CTA" else tiktok_sub_v
+        if st_meta["alignment"] in (1, 2, 3) and (
+            st_meta["margin_v"] < req_v or st_meta["margin_r"] < tiktok_lr
+        ):
+            tiktok_ready = False
+
+    if not violations and not tiktok_ready:
+        warnings.append(
+            f"9:16 ASS passes YT Shorts safe-zone, but uses standard margins (< MarginV {tiktok_sub_v} / MarginR {tiktok_lr}); "
+            "use safe_zone='multiplatform' when cross-posting to TikTok/Reels."
+        )
+
+    return {
+        "checked": True,
+        "is_vertical": True,
+        "status": "fail" if violations else "pass",
+        "play_res": f"{play_w}x{play_h}",
+        "yt_shorts_ready": len(violations) == 0,
+        "tiktok_reels_ready": len(violations) == 0 and tiktok_ready,
+        "violations": violations,
+        "warnings": warnings,
     }
 
 
@@ -1482,6 +1703,9 @@ def validate_ass_layout(
         for ln in sub_lines:
             if len(ln) > char_limit:
                 violations.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+    sz = check_ass_safe_zone(ass_path, expected_resolution=expected_resolution)
+    if sz.get("violations"):
+        violations.extend(sz["violations"])
     return violations
 
 
@@ -1829,6 +2053,7 @@ def self_review_render(
     outro_offset_sec: float = 0.0,
     max_sync_drift_sec: float = 1.0,
     narration_duration_sec: float | None = None,
+    fail_on_slideshow_risk: bool = False,
 ) -> dict[str, Any]:
     """Post-render self-review gate: ffprobe + audio volume + ASS layout/sync checks + review frames."""
     errors: list[str] = []
@@ -1949,6 +2174,11 @@ def self_review_render(
                                     }
                                 )
                     prev_default_plain = plain
+            safe_zone_check = check_ass_safe_zone(ass_path, expected_resolution=expected_resolution)
+            if safe_zone_check.get("violations"):
+                bad_lines.extend(safe_zone_check["violations"])
+            for sz_w in safe_zone_check.get("warnings", []):
+                warnings.append(sz_w)
             if bad_lines:
                 errors.append(f"ASS cues failed quality/layout checks: {bad_lines[:5]}")
             sync_check = validate_ass_audio_sync(
@@ -1976,6 +2206,7 @@ def self_review_render(
                 "sub_max_chars": max_line_chars,
                 "violations": bad_lines,
                 "sync_check": sync_check,
+                "safe_zone_check": safe_zone_check,
             }
             # Pick midpoints of the top-5 longest cues (sorted chronologically) for visual review-frame inspection
             ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]
@@ -2036,6 +2267,16 @@ def self_review_render(
                 f"{len(bad_wins)}/{len(motion_check.get('windows', []))} sampled windows: "
                 + "; ".join(f"t={w['start_sec']}s ({', '.join(w['reasons'])})" for w in bad_wins)
             )
+        if motion_check.get("slideshow_risk") == "high":
+            ss_msg = (
+                f"High slideshow/reused-content risk: {motion_check.get('static_windows_count')}/"
+                f"{len(motion_check.get('windows', []))} sampled windows static "
+                f"(mean_exact_dup_ratio={motion_check.get('mean_exact_dup_ratio')})"
+            )
+            if fail_on_slideshow_risk:
+                errors.append(ss_msg)
+            else:
+                warnings.append(ss_msg)
 
     status = "pass" if not errors else "fail"
     report = {
@@ -2048,7 +2289,9 @@ def self_review_render(
         "subtitle_check": sub_check,
         "narration_coverage": sub_check.get("narration_coverage", {"checked": False}),
         "sync_check": sub_check.get("sync_check", {"checked": False}),
+        "safe_zone_check": sub_check.get("safe_zone_check", {"checked": False}),
         "motion_check": motion_check,
+        "slideshow_risk": motion_check.get("slideshow_risk", "unknown"),
         "review_frames": review_frames,
         "review_frames_source": review_frames_source,
         "review_frames_note": "Review frames extracted at subtitle midpoints (or duration percentiles), NOT H.264 IDR keyframe timestamps.",

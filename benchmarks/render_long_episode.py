@@ -61,6 +61,7 @@ from movie_life.render import (  # noqa: E402
     probe_media_duration,
     render_b2_episode,
     render_b3_shorts,
+    prepare_stt_timeline_wav,
     self_review_render,
     validate_ass_audio_sync,
     validate_ass_layout,
@@ -540,10 +541,11 @@ def run_phowhisper_medium_stt(
     from faster_whisper import WhisperModel  # type: ignore[import-not-found]
 
     t0 = time.monotonic()
+    stt_wav, timeline_reconciled = prepare_stt_timeline_wav(audio_path)
     model = WhisperModel(model_id, device="cpu", compute_type="int8", cpu_threads=2)
     try:
         segments, info = model.transcribe(
-            str(audio_path),
+            str(stt_wav),
             language="vi",
             beam_size=1,
             word_timestamps=True,
@@ -567,6 +569,8 @@ def run_phowhisper_medium_stt(
                     )
         audio_dur = round(float(getattr(info, "duration", 0.0)), 3)
     finally:
+        if timeline_reconciled and stt_wav != audio_path:
+            stt_wav.unlink(missing_ok=True)
         del model
         gc.collect()
 
@@ -581,6 +585,7 @@ def run_phowhisper_medium_stt(
         "tier": "medium",
         "model_id": model_id,
         "compute_type": "int8",
+        "timeline_reconciled": timeline_reconciled,
         "status": "ok",
         "audio_duration_sec": audio_dur,
         "elapsed_sec": elapsed,

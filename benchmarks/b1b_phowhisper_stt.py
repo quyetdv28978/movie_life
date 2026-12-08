@@ -14,6 +14,8 @@ import resource
 import time
 from pathlib import Path
 
+from movie_life.render import prepare_stt_timeline_wav
+
 # faster-whisper only loads CTranslate2 models (with model.bin), not raw vinai/PhoWhisper-*.
 # Verified CT2 repos: qbsmlabs/PhoWhisper-{small,medium,large} (BSD-3-Clause),
 # kiendt/PhoWhisper-large-ct2 (MIT), backup qnaug/phowhisper-large-ctranslate2 (Apache-2.0).
@@ -65,9 +67,10 @@ def run_benchmark(
             out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
             continue
         t0 = time.monotonic()
+        stt_wav, reconciled = prepare_stt_timeline_wav(audio_path)
         try:
             model = WhisperModel(model_id, device="cpu", compute_type="int8")
-            segments, info = model.transcribe(str(audio_path), language="vi", beam_size=5, word_timestamps=True)
+            segments, info = model.transcribe(str(stt_wav), language="vi", beam_size=5, word_timestamps=True)
             text = " ".join(seg.text.strip() for seg in segments).strip()
             elapsed = round(time.monotonic() - t0, 2)
             audio_dur = round(float(getattr(info, "duration", 0.0)), 2)
@@ -99,6 +102,9 @@ def run_benchmark(
                     "peak_rss_mb": peak_rss_mb(),
                 }
             )
+        finally:
+            if reconciled and stt_wav != audio_path:
+                stt_wav.unlink(missing_ok=True)
         # Flush after each tier so OOM on large preserves small/medium results
         out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(rows[-1], ensure_ascii=False), flush=True)

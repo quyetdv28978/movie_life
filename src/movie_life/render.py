@@ -2486,6 +2486,83 @@ def _b3_audio_filter(stats: dict[str, float] | None, tp_ceiling: float) -> str:
     return f"{_loudnorm_filter(stats, tp_ceiling)},{limiter}"
 
 
+def snap_highlight_window(
+    start_sec: float,
+    end_sec: float,
+    caption_segments: list[dict[str, Any]] | None,
+    *,
+    max_snap_sec: float = 3.0,
+    max_dur_sec: float = 59.5,
+    source_duration_sec: float | None = None,
+) -> tuple[float, float]:
+    """Snap [start_sec, end_sec] onto clean subtitle cue boundaries so Shorts never cut mid-sentence."""
+    s = float(start_sec)
+    e = float(end_sec)
+    if not caption_segments or e <= s:
+        return round(s, 3), round(e, 3)
+
+    cues = sorted(
+        (
+            (float(c["start_sec"]), float(c["end_sec"]))
+            for c in caption_segments
+            if float(c["end_sec"]) > float(c["start_sec"])
+        ),
+        key=lambda pair: pair[0],
+    )
+    if not cues:
+        return round(s, 3), round(e, 3)
+
+    # 1) Snap start_sec if it cuts strictly inside an active spoken cue
+    for cs, ce in cues:
+        if cs + 0.05 < s < ce - 0.05:
+            if s - cs <= max_snap_sec:
+                s = max(0.0, cs)
+            elif ce - s <= max_snap_sec and ce < e - 1.0:
+                s = ce
+            break
+
+    # 2) Snap end_sec if it cuts strictly inside an active spoken cue
+    for cs, ce in cues:
+        if cs + 0.05 < e < ce - 0.05:
+            cand_ce = min(ce, source_duration_sec) if source_duration_sec and source_duration_sec > 0 else ce
+            if cand_ce > s and (cand_ce - e) <= max_snap_sec and (cand_ce - s) <= max_dur_sec:
+                e = cand_ce
+            elif (e - cs) <= max_snap_sec and (cs - s) >= 1.0:
+                e = cs
+            break
+
+    if source_duration_sec and source_duration_sec > 0 and e > source_duration_sec:
+        e = max(s + 0.2, float(source_duration_sec))
+    if e <= s:
+        return round(float(start_sec), 3), round(float(end_sec), 3)
+    return round(s, 3), round(e, 3)
+
+
+def dedupe_overlapping_highlights(
+    highlights: list[dict[str, Any]],
+    *,
+    max_overlap_ratio: float = 0.5,
+) -> list[dict[str, Any]]:
+    """Filter out candidate Shorts windows that overlap >= max_overlap_ratio with an earlier kept window."""
+    kept: list[dict[str, Any]] = []
+    for item in highlights:
+        s = float(item["start_sec"])
+        e = float(item["end_sec"])
+        dur = max(0.01, e - s)
+        is_dup = False
+        for prev in kept:
+            ps = float(prev["start_sec"])
+            pe = float(prev["end_sec"])
+            pdur = max(0.01, pe - ps)
+            ov = max(0.0, min(e, pe) - max(s, ps))
+            if ov / min(dur, pdur) >= max_overlap_ratio:
+                is_dup = True
+                break
+        if not is_dup:
+            kept.append(item)
+    return kept
+
+
 def render_b3_shorts(
     source_mp4: Path,
     highlights: list[dict[str, Any]],
@@ -2493,6 +2570,7 @@ def render_b3_shorts(
     caption_segments: list[dict[str, Any]] | None = None,
     layout: str = "framed",
     safe_zone: str = "standard",
+    snap_to_captions: bool = True,
 ) -> list[dict[str, Any]]:
     """B3 thin-layer render: cut vertical 9:16 Shorts from a clean master MP4 + burn 9:16 ASS.
 
@@ -2508,12 +2586,27 @@ def render_b3_shorts(
     if safe_zone not in B3_SAFE_ZONES:
         raise ValueError(f"Unknown safe_zone {safe_zone!r}; expected one of {B3_SAFE_ZONES}")
     out_dir.mkdir(parents=True, exist_ok=True)
+    src_dur: float | None = None
+    if snap_to_captions and caption_segments and source_mp4.is_file():
+        try:
+            src_dur = float(ffprobe_media(source_mp4).get("duration") or 0.0) or None
+        except Exception:
+            src_dur = None
     results: list[dict[str, Any]] = []
     for idx, item in enumerate(highlights, start=1):
-        start_sec = float(item["start_sec"])
-        end_sec = float(item["end_sec"])
-        if start_sec < 0 or end_sec <= start_sec:
-            raise ValueError(f"Invalid highlight window #{idx}: {start_sec}..{end_sec}")
+        raw_start = float(item["start_sec"])
+        raw_end = float(item["end_sec"])
+        if raw_start < 0 or raw_end <= raw_start:
+            raise ValueError(f"Invalid highlight window #{idx}: {raw_start}..{raw_end}")
+        if snap_to_captions and caption_segments and bool(item.get("snap", True)):
+            start_sec, end_sec = snap_highlight_window(
+                raw_start,
+                raw_end,
+                caption_segments,
+                source_duration_sec=src_dur,
+            )
+        else:
+            start_sec, end_sec = raw_start, raw_end
         duration = round(end_sec - start_sec, 3)
         hook_title = re.sub(r"\\+[Nn]", "\n", str(item.get("hook_title", "")).strip())
 
@@ -2713,6 +2806,9 @@ def render_b3_shorts(
                 "index": idx,
                 "start_sec": start_sec,
                 "end_sec": end_sec,
+                "raw_start_sec": raw_start,
+                "raw_end_sec": raw_end,
+                "snapped": (start_sec != raw_start or end_sec != raw_end),
                 "hook_title": hook_title,
                 "cta_text": cta_text,
                 "layout": layout,

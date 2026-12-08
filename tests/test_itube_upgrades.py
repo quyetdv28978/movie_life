@@ -8,6 +8,9 @@ from movie_life.render import (
     assess_narration_coverage,
     build_youtube_chapters,
     format_youtube_chapters,
+    dedupe_overlapping_highlights,
+    render_b3_shorts,
+    snap_highlight_window,
     write_ass_subtitles,
 )
 from movie_life.text_norm import apply_pronounce_dict, assert_no_raw_digits, normalize_vi_numbers, normalize_vi_tts
@@ -70,6 +73,61 @@ class TestITubeUpgrades(unittest.TestCase):
         self.assertEqual(cov["body_duration_sec"], 54.0)
         self.assertEqual(cov["max_silent_gap_sec"], 14.0)
         self.assertTrue(any("Long silent/unvoiced gap" in w for w in cov["warnings"]))
+
+
+
+    def test_snap_highlight_window_aligns_mid_sentence_cuts_and_preserves_exact_boundaries(self) -> None:
+        cues = [
+            {"start_sec": 0.0, "end_sec": 4.0, "text": "Câu mở đầu"},
+            {"start_sec": 4.2, "end_sec": 9.5, "text": "Câu thứ hai dài hơn"},
+            {"start_sec": 10.0, "end_sec": 15.8, "text": "Câu chốt đoạn"},
+        ]
+        # Exact boundaries stay untouched
+        self.assertEqual(snap_highlight_window(0.0, 9.5, cues, source_duration_sec=20.0), (0.0, 9.5))
+        # Mid-cue start (5.1 inside 4.2..9.5) snaps back to 4.2; mid-cue end (14.4 inside 10.0..15.8) snaps to 15.8
+        self.assertEqual(snap_highlight_window(5.1, 14.4, cues, source_duration_sec=20.0), (4.2, 15.8))
+        # Clamps to source_duration_sec and respects 59.5s Shorts ceiling
+        self.assertEqual(snap_highlight_window(5.1, 14.4, cues, source_duration_sec=15.2), (4.2, 15.2))
+
+    def test_dedupe_overlapping_highlights_drops_heavy_overlap(self) -> None:
+        raw = [
+            {"start_sec": 10.0, "end_sec": 40.0, "hook_title": "A"},
+            {"start_sec": 15.0, "end_sec": 42.0, "hook_title": "A_dup"},
+            {"start_sec": 55.0, "end_sec": 85.0, "hook_title": "B"},
+        ]
+        kept = dedupe_overlapping_highlights(raw, max_overlap_ratio=0.5)
+        self.assertEqual([k["hook_title"] for k in kept], ["A", "B"])
+
+
+
+    def test_render_b3_shorts_snaps_mid_cue_cut(self) -> None:
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            src = td_p / "src.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=black:s=640x360:r=15:d=4",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+                    str(src),
+                ],
+                check=True,
+            )
+            cues = [
+                {"start_sec": 0.4, "end_sec": 1.8, "text": "Câu đầu không bị cắt cụt"},
+                {"start_sec": 1.9, "end_sec": 3.6, "text": "Câu sau trọn vẹn ý nghĩa"},
+            ]
+            out = render_b3_shorts(
+                src,
+                [{"start_sec": 0.9, "end_sec": 3.1, "hook_title": "HOOK TEST"}],
+                td_p / "shorts",
+                caption_segments=cues,
+            )
+            self.assertEqual(len(out), 1)
+            self.assertTrue(out[0]["snapped"])
+            self.assertEqual(out[0]["start_sec"], 0.4)
+            self.assertEqual(out[0]["end_sec"], 3.6)
 
 
 if __name__ == "__main__":

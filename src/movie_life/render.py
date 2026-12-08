@@ -2035,6 +2035,101 @@ def assess_narration_coverage(
     }
 
 
+# waveform_silence_check (#4195, trả #4191): cue-based narration_coverage đo trên
+# khoảng cue .ass nên báo sai khi PhoWhisper kéo end của từ cuối câu chạm sát
+# start của câu sau (cue nối khít 0,00→28,58s nhưng max_silent_gap_sec vẫn 0,02).
+# Chỉ số này đo trực tiếp trên waveform bằng ffmpeg silencedetect nên mới là
+# khoảng lặng thật; ngưỡng -50 dBFS / tối thiểu 0,5s lấy theo chuẩn "digital
+# silence" của check.py (SILENT_PEAK_DBFS / CONTENT_SILENCE_MIN).
+WAVEFORM_SILENCE_NOISE_DB = -50.0
+WAVEFORM_SILENCE_MIN_SEC = 0.5
+_SILENCE_RE = re.compile(r"silence_(start|end): ([0-9.]+)")
+
+
+def assess_waveform_silence(
+    mp4_path: Path,
+    total_duration_sec: float,
+    intro_sec: float = 0.0,
+    outro_sec: float = 0.0,
+    noise_db: float = WAVEFORM_SILENCE_NOISE_DB,
+    min_silence_sec: float = WAVEFORM_SILENCE_MIN_SEC,
+    warn_max_gap_sec: float = 10.0,
+) -> dict[str, Any]:
+    """Measure real silent gaps on the rendered waveform (ffmpeg silencedetect).
+
+    Same body window as :func:`assess_narration_coverage` so the two metrics
+    are directly comparable: cue-based gaps are subtitle-boundary artefacts,
+    waveform gaps are real silence in the mixed audio. Never raises: an ffmpeg
+    failure returns ``{"checked": False, ...}`` so the self-review gate keeps
+    its existing behaviour.
+    """
+    body_start = max(0.0, float(intro_sec))
+    body_end = max(body_start, float(total_duration_sec) - max(0.0, float(outro_sec)))
+    body_dur = body_end - body_start
+    if body_dur <= 0.1:
+        return {"checked": False}
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-nostdin", "-v", "info",
+            "-i", str(mp4_path),
+            "-map", "0:a:0", "-vn",
+            "-af", f"silencedetect=noise={noise_db:g}dB:d={min_silence_sec:g}",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return {
+            "checked": False,
+            "error": (proc.stderr or "").strip()[-300:] or "ffmpeg silencedetect failed",
+        }
+    raw_gaps: list[tuple[float, float]] = []
+    start: float | None = None
+    for kind, val in _SILENCE_RE.findall(proc.stderr or ""):
+        if kind == "start":
+            start = float(val)
+        elif start is not None:
+            raw_gaps.append((start, float(val)))
+            start = None
+    if start is not None:  # silence runs to the end of the file
+        raw_gaps.append((start, float(total_duration_sec)))
+
+    clipped: list[dict[str, float]] = []
+    for s, e in raw_gaps:
+        cs, ce = max(s, body_start), min(e, body_end)
+        if ce - cs >= min_silence_sec:
+            clipped.append(
+                {"start_sec": round(cs, 2), "end_sec": round(ce, 2), "duration_sec": round(ce - cs, 2)}
+            )
+    total_silent = sum(g["duration_sec"] for g in clipped)
+    max_gap = max((g["duration_sec"] for g in clipped), default=0.0)
+    max_gap_at = (
+        next((g["start_sec"] for g in clipped if g["duration_sec"] == max_gap), body_start)
+        if clipped
+        else body_start
+    )
+    wave_warnings: list[str] = []
+    if max_gap > warn_max_gap_sec:
+        wave_warnings.append(
+            f"Long real silent gap on waveform: {max_gap:.2f}s at t={max_gap_at:.2f}s "
+            f"(> {warn_max_gap_sec:.1f}s)"
+        )
+    return {
+        "checked": True,
+        "method": "ffmpeg silencedetect on rendered audio",
+        "noise_db": noise_db,
+        "min_silence_sec": min_silence_sec,
+        "body_duration_sec": round(body_dur, 2),
+        "total_silent_sec": round(total_silent, 2),
+        "silent_share": round(min(1.0, total_silent / body_dur), 4),
+        "silent_gaps": clipped,
+        "max_silent_gap_sec": round(max_gap, 2),
+        "max_gap_at_sec": round(max_gap_at, 2),
+        "warnings": wave_warnings,
+    }
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -2278,6 +2373,29 @@ def self_review_render(
             else:
                 warnings.append(ss_msg)
 
+    # waveform_silence_check (#4195): real silence measured on the rendered
+    # waveform, next to the cue-based narration_coverage. Additive only: its
+    # own warnings stay inside this dict and never touch the gate's
+    # errors/warnings, so existing checks behave exactly as before.
+    wave_check: dict[str, Any] = {"checked": False}
+    if a and dur and dur > 0:
+        wave_check = assess_waveform_silence(
+            mp4_path, dur, intro_sec=intro_offset_sec, outro_sec=outro_offset_sec
+        )
+        if not wave_check.get("checked") and wave_check.get("error"):
+            warnings.append(f"waveform_silence_check unavailable: {wave_check['error']}")
+        narr_cov = sub_check.get("narration_coverage")
+        if narr_cov and narr_cov.get("checked") and wave_check.get("checked"):
+            cue_gap = narr_cov.get("max_silent_gap_sec")
+            wave_gap = wave_check.get("max_silent_gap_sec")
+            if cue_gap is not None and wave_gap is not None and abs(float(cue_gap) - float(wave_gap)) > 1.0:
+                wave_check["note"] = (
+                    f"Cue-based max_silent_gap_sec={cue_gap}s disagrees with waveform "
+                    f"max_silent_gap_sec={wave_gap}s: cue gaps are PhoWhisper "
+                    f"cue-boundary artefacts (cue ends stretched to the next cue start), "
+                    f"not real silence. Waveform value is authoritative."
+                )
+
     status = "pass" if not errors else "fail"
     report = {
         "status": status,
@@ -2288,6 +2406,7 @@ def self_review_render(
         "audio_volume": audio_vol,
         "subtitle_check": sub_check,
         "narration_coverage": sub_check.get("narration_coverage", {"checked": False}),
+        "waveform_silence_check": wave_check,
         "sync_check": sub_check.get("sync_check", {"checked": False}),
         "safe_zone_check": sub_check.get("safe_zone_check", {"checked": False}),
         "motion_check": motion_check,

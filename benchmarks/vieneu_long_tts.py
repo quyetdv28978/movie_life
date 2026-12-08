@@ -33,7 +33,7 @@ from movie_life.text_norm import assert_no_raw_digits, normalize_vi_tts  # noqa:
 
 APPROVED_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
     "an_xua": ("korva-tts", "huu_dat"),
-    "sach_vi": ("vieneu-v3-turbo", "Xuân Vĩnh"),
+    "sach_vi": ("vieneu-v3-turbo", "Đức Trí"),
     "ky_an_chau_a": ("vieneu-v3-turbo", "Thanh Bình"),
     "bong_da_vi": ("zerotts", "tiendat"),
     "moxe": ("vieneu-v3-turbo", "Hải Đăng"),
@@ -142,7 +142,7 @@ def _resolve_vieneu_voice(tts: Any, voice_name: str, voices_dir: Path | None = N
 def run_chunked_vieneu(
     text: str,
     out_wav: Path,
-    voice: str = "Xuân Vĩnh",
+    voice: str = "Đức Trí",
     max_chars: int = 300,
     pause_ms: int = 180,
     report_json: Path | None = None,
@@ -381,7 +381,7 @@ def main() -> None:
     parser.add_argument("--glossary", type=Path, default=None)
     parser.add_argument("--reset-checkpoint", action="store_true")
     parser.add_argument("--clean-checkpoint", action="store_true")
-    parser.add_argument("--voice", default="Xuân Vĩnh")
+    parser.add_argument("--voice", default="Đức Trí")
     parser.add_argument("--max-chars", type=int, default=300)
     parser.add_argument("--pause-ms", type=int, default=180)
     args = parser.parse_args()

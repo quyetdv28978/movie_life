@@ -122,18 +122,20 @@ function playerPitchCoords(p, idx, t){
   var isGoalie = (isHome && bx < 14) || (!isHome && bx > 89);
   var shiftX = 0, shiftY = 0;
   if (isGoalie){
-    shiftX = 0.8 * Math.sin(t * 0.95 + seed);
-    shiftY = 2.1 * Math.cos(t * 0.82 + seed);
+    shiftX = 0.6 * Math.sin(t * 0.95 + seed);
+    shiftY = 2.0 * Math.cos(t * 0.82 + seed);
   } else if (isHome){
-    shiftX = 4.6 * attackWave + 2.1 * Math.sin(t * 0.92 + seed);
-    shiftY = 2.5 * Math.cos(t * 0.78 + seed * 1.3);
+    var taper = clamp((85 - bx) / 22, 0.12, 1.0);
+    shiftX = (4.4 * attackWave + 2.0 * Math.sin(t * 0.92 + seed)) * taper;
+    shiftY = 2.4 * Math.cos(t * 0.78 + seed * 1.3);
   } else {
-    shiftX = 2.8 * attackWave + 1.8 * Math.cos(t * 0.88 + seed);
-    shiftY = 2.3 * Math.sin(t * 0.76 + seed * 1.1);
+    var defTaper = clamp((87 - bx) / 20, 0.12, 1.0);
+    shiftX = 2.5 * attackWave * defTaper + 1.7 * Math.cos(t * 0.88 + seed);
+    shiftY = 2.2 * Math.sin(t * 0.76 + seed * 1.1);
   }
   return {
-    x: clamp(bx + shiftX, 4, 97),
-    y: clamp(by + shiftY, 7, 93)
+    x: clamp(bx + shiftX, 6.0, 93.2),
+    y: clamp(by + shiftY, 8.0, 91.5)
   };
 }
 
@@ -155,6 +157,41 @@ function buildPlayerMap(players, t){
     };
     list.push(entry);
     byId[p.id] = entry;
+  }
+  /* Enforce minimum 92px visual separation between player tokens so circles & name tags never collide */
+  var MIN_SEP = 92;
+  var minX = PITCH.x + 68, maxX = PITCH.x + PITCH.w - 86;
+  var minY = PITCH.y + 52, maxY = PITCH.y + PITCH.h - 72;
+  for (var pass = 0; pass < 6; pass++){
+    for (var a = 0; a < list.length; a++){
+      list[a].x = clamp(list[a].x, minX, maxX);
+      list[a].y = clamp(list[a].y, minY, maxY);
+      for (var b = a + 1; b < list.length; b++){
+        var dx = list[b].x - list[a].x;
+        var dy = list[b].y - list[a].y;
+        var d = Math.hypot(dx, dy);
+        if (d < MIN_SEP){
+          if (d < 1){ dx = 1; dy = 0.4; d = 1.08; }
+          var push = (MIN_SEP - d) * 0.52;
+          var ux = dx / d, uy = dy / d;
+          /* Keep outer goalkeeper anchored on x while attacking player separates cleanly */
+          var aIsGk = list[a].pitchX > 89 || list[a].pitchX < 13;
+          var bIsGk = list[b].pitchX > 89 || list[b].pitchX < 13;
+          if (bIsGk && !aIsGk){
+            list[a].x = clamp(list[a].x - ux * push * 1.8, minX, maxX);
+            list[a].y = clamp(list[a].y - uy * push * 1.8, minY, maxY);
+          } else if (aIsGk && !bIsGk){
+            list[b].x = clamp(list[b].x + ux * push * 1.8, minX, maxX);
+            list[b].y = clamp(list[b].y + uy * push * 1.8, minY, maxY);
+          } else {
+            list[a].x = clamp(list[a].x - ux * push, minX, maxX);
+            list[a].y = clamp(list[a].y - uy * push, minY, maxY);
+            list[b].x = clamp(list[b].x + ux * push, minX, maxX);
+            list[b].y = clamp(list[b].y + uy * push, minY, maxY);
+          }
+        }
+      }
+    }
   }
   return { list: list, byId: byId };
 }
@@ -380,16 +417,23 @@ function drawTacticalFieldOverlays(pmap, ballState, t){
     ctx.stroke();
     ctx.setLineDash([]);
 
-    if (bestD >= 175){
+    if (bestD >= 210){
       var meters = (bestD / (PITCH.w / 105)).toFixed(1) + 'm';
       var mx = (nearestDef.x + ballState.bx) / 2;
       var my = (nearestDef.y + ballState.by) / 2;
-      ctx.fillStyle = 'rgba(15,23,42,0.84)';
-      ctx.beginPath(); ctx.roundRect(mx - 34, my - 14, 68, 28, 7); ctx.fill();
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(meters, mx, my + 6);
+      var mHit = false;
+      for (var pi = 0; pi < pmap.list.length; pi++){
+        var op = pmap.list[pi];
+        if (Math.abs(mx - op.x) < 74 && Math.abs(my - op.y) < 62){ mHit = true; break; }
+      }
+      if (!mHit){
+        ctx.fillStyle = 'rgba(15,23,42,0.84)';
+        ctx.beginPath(); ctx.roundRect(mx - 34, my - 14, 68, 28, 7); ctx.fill();
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(meters, mx, my + 6);
+      }
     }
   }
 
@@ -500,13 +544,15 @@ function drawPlayer(entry, cues, isHighlighted, t){
   ctx.textBaseline = 'alphabetic';
 
   /* Compact surname / role tag below token if named */
-  if (entry.name && entry.name.length <= 18){
-    ctx.font = '700 17px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    var tw = ctx.measureText(entry.name).width + 16;
-    ctx.fillStyle = 'rgba(5,36,18,0.82)';
-    ctx.beginPath(); ctx.roundRect(entry.x - tw / 2, entry.y + 36, tw, 23, 6); ctx.fill();
+  if (entry.name && entry.name.length <= 22){
+    var dispName = entry.name.length > 15 ? fitSingleLine(entry.name, 132, '700 16px "Be Vietnam Pro","DejaVu Sans",sans-serif') : entry.name;
+    ctx.font = '700 16px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var tw = Math.ceil(ctx.measureText(dispName).width) + 16;
+    var tx = clamp(entry.x - tw / 2, PITCH.x + 8, PITCH.x + PITCH.w - tw - 8);
+    ctx.fillStyle = 'rgba(5,36,18,0.84)';
+    ctx.beginPath(); ctx.roundRect(tx, entry.y + 36, tw, 23, 6); ctx.fill();
     ctx.fillStyle = isHighlighted ? '#fde047' : 'rgba(255,255,255,0.92)';
-    ctx.fillText(entry.name, entry.x, entry.y + 53);
+    ctx.fillText(dispName, tx + tw / 2, entry.y + 52);
   }
   ctx.restore();
 }

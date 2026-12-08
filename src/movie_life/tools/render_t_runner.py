@@ -531,7 +531,10 @@ def compile_script_to_render_t(
             for idx, rb in enumerate(raw_beats_src)
             if isinstance(rb.get("formation"), dict)
         ]
-        is_vn = "việt nam" in f"{title} {resolved_channel}".lower()
+        is_vn = any(
+            kw in f"{title} {resolved_channel}".lower()
+            for kw in ("việt", "mỹ đình", "công vinh", "thường châu")
+        )
         home_color = "#C81D25" if is_vn else "#1d4ed8"
         away_color = "#1E3A5F" if is_vn else "#dc2626"
         attack_banner = (
@@ -701,8 +704,13 @@ def compile_script_to_render_t(
             if beat_passes:
                 for p_i, bp in enumerate(beat_passes):
                     ps_entry = dict(bp)
-                    if p_i == 0:
-                        ps_entry["label"] = sec_label
+                    if p_i == 0 and not ps_entry.get("label"):
+                        from_obj = next((p for p in players if p["id"] == ps_entry["from"]), None)
+                        to_obj = next((p for p in players if p["id"] == ps_entry["to"]), None)
+                        if from_obj and to_obj and from_obj.get("name") and to_obj.get("name"):
+                            ps_entry["label"] = f"{from_obj['name']} → {to_obj['name']}"
+                        else:
+                            ps_entry["label"] = sec_label
                     passes.append(ps_entry)
                     add_sfx(ps_entry["at_sec"], "marker_stroke", gain=0.75, duration=0.45)
                 hl_player_id = beat_passes[0]["to"] if beat_passes[0]["to"] in {p["id"] for p in players} else beat_passes[0]["from"]
@@ -711,13 +719,20 @@ def compile_script_to_render_t(
                 p_to = home_outfield[(idx + 1) % len(home_outfield)]["id"]
                 if p_from != p_to:
                     p_at = round(b["start_sec"] + 0.45, 3)
+                    from_obj = next((p for p in players if p["id"] == p_from), None)
+                    to_obj = next((p for p in players if p["id"] == p_to), None)
+                    p_lbl = (
+                        f"#{from_obj['number']} → #{to_obj['number']}"
+                        if (from_obj and to_obj)
+                        else sec_label
+                    )
                     passes.append(
                         {
                             "from": p_from,
                             "to": p_to,
                             "at_sec": p_at,
                             "duration_sec": round(min(2.6, b_len * 0.42), 3),
-                            "label": sec_label,
+                            "label": p_lbl,
                         }
                     )
                     add_sfx(p_at, "marker_stroke", gain=0.75, duration=0.45)

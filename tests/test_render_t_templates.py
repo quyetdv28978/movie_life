@@ -18,7 +18,7 @@ from pathlib import Path
 
 from movie_life.render import required_reading_seconds
 from movie_life.tools.procedural_sfx import PRESET_BUILDERS, render_sfx_timeline_wav
-from movie_life.tools.render_t_runner import compile_script_to_render_t, stage_lemo_demo
+from movie_life.tools.render_t_runner import _word_truncate, compile_script_to_render_t, stage_lemo_demo
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TDIR = REPO_ROOT / "templates" / "render_t"
@@ -258,6 +258,81 @@ class TestRenderTHtmlStaticAndCompiler(unittest.TestCase):
                     idx_html = stage_lemo_demo(tpl, fx, Path(td), templates_dir=TDIR, show_captions=False)
                     self.assertTrue(idx_html.is_file())
                     self.assertTrue((Path(td) / "fixture.json").is_file())
+
+    def test_visual_investigation_pin_separation_word_wrap_and_longform_cap(self) -> None:
+        """Regression #4679: clustered anchors must separate cleanly, excerpts never cut mid-word, and >5 beats cap active nodes."""
+        clustered_script = {
+            "ep_id": "kaca_reg_4679",
+            "title": "Kiểm tra tách nhãn Bàn Hồ Sơ",
+            "duration_sec": 96.0,
+            "beats": [
+                {
+                    "section": "Phần 1 — Mở đầu",
+                    "title": f"Mục chứng cứ {i + 1}",
+                    "start_sec": i * 12,
+                    "end_sec": (i + 1) * 12,
+                    "narration_display": (
+                        "Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông "
+                        "gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý "
+                        "để mặc cả, với thuốc nổ quấn quanh người."
+                    ),
+                    "narration_tts": (
+                        "Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông "
+                        "gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý "
+                        "để mặc cả, với thuốc nổ quấn quanh người."
+                    ),
+                }
+                for i in range(8)
+            ],
+        }
+        # Deliberately cluster every beat's primary anchor around (495, 290)
+        clustered_sidecar = {
+            "beats": [
+                {
+                    "beat": i + 1,
+                    "cd1_pin_anchors_1000": [{"x": 490 + i * 3, "y": 282 + i * 4, "label": f"Đầu mối số {i + 1}"}],
+                }
+                for i in range(8)
+            ]
+        }
+        fx, _ = compile_script_to_render_t(
+            clustered_script,
+            "visual-investigation",
+            duration_sec=96.0,
+            sidecar=clustered_sidecar,
+        )
+        pins = fx["cues"]["pins"]
+        self.assertEqual(len(pins), 8)
+        for t_probe in (5.0, 29.5, 33.0, 38.0, 42.0, 65.0, 90.0):
+            active = [
+                p for p in pins if p["at_sec"] <= t_probe <= p["at_sec"] + p["duration_sec"]
+            ]
+            self.assertLessEqual(len(active), 4, f"too many simultaneous pins at t={t_probe}: {len(active)}")
+            for idx_a, pa in enumerate(active):
+                for pb in active[idx_a + 1 :]:
+                    dist_px = (((pa["x"] - pb["x"]) * 10.68) ** 2 + ((pa["y"] - pb["y"]) * 7.26) ** 2) ** 0.5
+                    self.assertGreaterEqual(
+                        dist_px,
+                        200.0,
+                        f"co-visible pins {pa['id']} & {pb['id']} too close ({dist_px:.1f}px) at t={t_probe}",
+                    )
+
+        for doc in fx["cues"]["documents"]:
+            ex = doc["excerpt"]
+            self.assertFalse(ex.endswith(" v"), f"mid-word cut in excerpt: {ex!r}")
+            self.assertFalse(ex.endswith(" lờ"), f"mid-word cut in excerpt: {ex!r}")
+            self.assertTrue(
+                ex.endswith((".", "!", "?", "…")),
+                f"excerpt should end cleanly at sentence or word ellipsis: {ex!r}",
+            )
+
+        s4 = (
+            "Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc "
+            "tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn."
+        )
+        t4 = _word_truncate(s4, 168)
+        self.assertNotIn("Để trả lờ", t4)
+        self.assertTrue(t4.endswith("là gì."))
 
 
 if __name__ == "__main__":

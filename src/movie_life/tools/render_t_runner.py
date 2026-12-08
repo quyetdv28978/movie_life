@@ -78,12 +78,54 @@ def _short_phrase(text: str, max_words: int = 7, max_chars: int = 44) -> str:
     first_clause = re.split(r"[.!?;:—–]", clean)[0].strip() or clean
     words = first_clause.split()
     out: list[str] = []
-    for w in words[:max_words]:
+    word_count = 0
+    for w in words:
+        is_sep = bool(re.fullmatch(r"[\W_]+", w))
+        if not is_sep and word_count >= max_words:
+            break
         cand = " ".join([*out, w])
         if len(cand) > max_chars and out:
             break
         out.append(w)
+        if not is_sep:
+            word_count += 1
+    while out and re.fullmatch(r"[\W_]+", out[-1]):
+        out.pop()
     return " ".join(out).strip(", ") or words[0][:max_chars]
+
+
+def _clean_source_tag(text: str, max_chars: int = 42) -> str:
+    base = re.split(r"\s+[—–]\s+", re.sub(r"\s+", " ", str(text or "").strip()))[0].strip()
+    if "·" in base:
+        parts = [p.strip() for p in base.split("·") if p.strip()]
+        acc: list[str] = []
+        for p in parts:
+            p_clean = re.split(r"\s*&\s*", p)[0].strip()
+            cand = " · ".join([*acc, p_clean])
+            if len(cand) <= max_chars:
+                acc.append(p_clean)
+            else:
+                break
+        if acc:
+            return " · ".join(acc).upper()
+    return _short_phrase(base, 8, max_chars).upper()
+
+
+def _word_truncate(text: str, max_chars: int = 168) -> str:
+    """Truncate text cleanly at sentence or word boundary (never mid-word)."""
+    clean = re.sub(r"\s+", " ", str(text or "").strip())
+    if len(clean) <= max_chars:
+        return clean
+    head = clean[: max_chars + 1]
+    sent_ends = [m.end() for m in re.finditer(r"[.!?](?=\s|$)", head)]
+    good_sents = [pos for pos in sent_ends if max_chars // 2 <= pos <= max_chars]
+    if good_sents:
+        return clean[: good_sents[-1]].strip()
+    sp = head[:max_chars].rfind(" ")
+    if sp <= 0:
+        return clean[: max_chars - 1].rstrip() + "…"
+    trimmed = clean[:sp].rstrip(" ,;:-–—")
+    return trimmed + "…"
 
 
 def _fit_hold_window(text: str, at_sec: float, min_hold: float, total_dur: float) -> tuple[float, float]:
@@ -282,31 +324,72 @@ def compile_script_to_render_t(
         )
         ep_code = str(script.get("ep_id") or "CASE").upper()[:24]
         sc_beats = {int(b.get("beat", i + 1)): b for i, b in enumerate((sidecar or {}).get("beats") or [])}
+        raw_beats_src = list(script.get("beats") or [])
         pins: list[dict[str, Any]] = []
         links: list[dict[str, Any]] = []
         docs: list[dict[str, Any]] = []
         findings: list[dict[str, Any]] = []
         stamps: list[dict[str, Any]] = []
-        pin_slots = [(24, 28), (74, 26), (26, 72), (75, 70), (50, 48)]
+        pin_slots = [(22.0, 34.0), (70.0, 36.0), (28.0, 72.0), (74.0, 70.0), (48.0, 52.0)]
+        stamp_txt = "ĐÃ ĐỐI CHIẾU HỒ SƠ" if vis_mode != "halftone-dossier" else "HỒ SƠ LƯU TRỮ"
+        st_at, st_dur = _fit_hold_window(stamp_txt, max(0.5, beats[-1]["start_sec"] + 0.35), 6.0, dur)
+
+        def _pin_stage_dist(ax: float, ay: float, bx: float, by: float) -> float:
+            return (((ax - bx) * 10.68) ** 2 + ((ay - by) * 7.26) ** 2) ** 0.5
 
         for idx, b in enumerate(beats):
+            raw_b = raw_beats_src[idx] if idx < len(raw_beats_src) else {}
             sc_b = sc_beats.get(idx + 1, {})
             ev_b = sc_b.get("evidence") or {}
-            px, py = pin_slots[idx % len(pin_slots)]
+            slot_x, slot_y = pin_slots[idx % len(pin_slots)]
             raw_anchors = sc_b.get("cd1_pin_anchors_1000") or ev_b.get("pins") or []
             if raw_anchors:
-                px = round(clamp_num(float(raw_anchors[0].get("x", px * 10)) / 10.0, 14.0, 86.0), 1)
-                py = round(clamp_num(float(raw_anchors[0].get("y", py * 10)) / 10.0, 14.0, 82.0), 1)
                 p_label = _short_phrase(str(raw_anchors[0].get("label") or b["section"]), 6, 38)
             else:
                 p_label = _short_phrase(f"{b['section']}: {b['narration_display']}", 6, 38)
 
-            p_at, p_dur = _fit_hold_window(p_label, b["start_sec"], dur - b["start_sec"], dur)
+            # Cap simultaneous nodes to <= 4 in long-form (>5 beats) so the board never overcrowds
+            if len(beats) <= 5:
+                target_end = dur
+            else:
+                target_end = float(beats[min(len(beats) - 1, idx + 3)]["end_sec"])
+            p_at, p_dur = _fit_hold_window(p_label, b["start_sec"], max(1.0, target_end - b["start_sec"]), dur)
+            p_end = p_at + p_dur
+            overlaps_stamp = max(p_at, st_at) < min(p_end, st_at + st_dur) - 0.05
+
+            cand_coords: list[tuple[float, float]] = []
+            for anc in raw_anchors:
+                ax = round(clamp_num(float(anc.get("x", slot_x * 10)) / 10.0, 16.0, 84.0), 1)
+                ay = round(clamp_num(float(anc.get("y", slot_y * 10)) / 10.0, 18.0, 80.0), 1)
+                if overlaps_stamp and ax > 56.0 and ay < 32.0:
+                    ay = 35.0
+                cand_coords.append((ax, ay))
+            for sx, sy in (*pin_slots[idx % len(pin_slots) :], *pin_slots[: idx % len(pin_slots)]):
+                cand_coords.append((sx, sy))
+
+            co_pins = [
+                prev
+                for prev in pins
+                if max(p_at, float(prev["at_sec"])) < min(p_end, float(prev["at_sec"]) + float(prev["duration_sec"])) - 0.05
+            ]
+            px, py = cand_coords[0]
+            best_min_d = -1.0
+            for cx, cy in cand_coords:
+                if overlaps_stamp and cx > 56.0 and cy < 32.0:
+                    continue
+                min_d = min((_pin_stage_dist(cx, cy, float(op["x"]), float(op["y"])) for op in co_pins), default=9999.0)
+                if min_d >= 230.0:
+                    px, py = cx, cy
+                    break
+                if min_d > best_min_d:
+                    best_min_d = min_d
+                    px, py = cx, cy
+
             pin_id = f"p{idx + 1}"
             pins.append(
                 {
                     "id": pin_id,
-                    "tag": f"0{idx + 1}",
+                    "tag": f"{idx + 1:02d}",
                     "label": p_label,
                     "x": px,
                     "y": py,
@@ -318,22 +401,30 @@ def compile_script_to_render_t(
             add_sfx(b["start_sec"] + 0.42, "marker_stroke", gain=0.68, duration=0.35, pan=0.15)
 
             if idx > 0:
-                links.append(
-                    {
-                        "from": f"p{idx}",
-                        "to": pin_id,
-                        "at_sec": round(b["start_sec"] + 0.2, 3),
-                        "duration_sec": round(max(1.5, dur - (b["start_sec"] + 0.2)), 3),
-                        "draw_sec": 0.75,
-                    }
-                )
-                add_sfx(b["start_sec"] + 0.2, "whoosh", gain=0.55, duration=0.32)
+                prev_pin = pins[idx - 1]
+                lk_at = round(b["start_sec"] + 0.2, 3)
+                prev_end = float(prev_pin["at_sec"]) + float(prev_pin["duration_sec"])
+                lk_end = min(p_end, prev_end)
+                if lk_end - lk_at >= 1.2:
+                    links.append(
+                        {
+                            "from": prev_pin["id"],
+                            "to": pin_id,
+                            "at_sec": lk_at,
+                            "duration_sec": round(lk_end - lk_at, 3),
+                            "draw_sec": 0.75,
+                        }
+                    )
+                    add_sfx(b["start_sec"] + 0.2, "whoosh", gain=0.55, duration=0.32)
 
             hl_txt = str(ev_b.get("highlight_text") or _short_phrase(b["narration_display"], 9, 54)).strip()
+            raw_doc_title = str(ev_b.get("doc_title") or raw_b.get("title") or b["section"]).strip()
+            clean_doc_title = re.sub(r"\s*\([“\"'].*?[”\"']\)\s*$", "", raw_doc_title).strip() or raw_doc_title
+            raw_excerpt = str(ev_b.get("excerpt_text") or b["narration_display"]).strip()
             doc_entry: dict[str, Any] = {
-                "source_tag": _short_phrase(str(ev_b.get("doc_source") or resolved_channel), 6, 40).upper(),
-                "title": _short_phrase(str(ev_b.get("doc_title") or b["section"]), 8, 48).upper(),
-                "excerpt": b["narration_display"][:170],
+                "source_tag": _clean_source_tag(str(ev_b.get("doc_source") or resolved_channel), 42),
+                "title": _short_phrase(clean_doc_title, 12, 48).upper(),
+                "excerpt": _word_truncate(raw_excerpt, 168),
                 "highlight": hl_txt,
             }
             if sc_b.get("cd1_image"):
@@ -341,7 +432,7 @@ def compile_script_to_render_t(
             docs.append(doc_entry)
 
             f_txt = _short_phrase(hl_txt, 6, 38)
-            f_at, f_dur = _fit_hold_window(f_txt, b["start_sec"] + 0.3, dur - b["start_sec"] - 0.3, dur)
+            f_at, f_dur = _fit_hold_window(f_txt, b["start_sec"] + 0.3, max(1.0, target_end - b["start_sec"] - 0.3), dur)
             findings.append(
                 {
                     "text": f_txt,
@@ -351,8 +442,6 @@ def compile_script_to_render_t(
                 }
             )
 
-        stamp_txt = "ĐÃ ĐỐI CHIẾU HỒ SƠ" if vis_mode != "halftone-dossier" else "HỒ SƠ LƯU TRỮ"
-        st_at, st_dur = _fit_hold_window(stamp_txt, max(0.5, beats[-1]["start_sec"] + 0.35), 6.0, dur)
         stamps.append({"text": stamp_txt, "x": 79, "y": 18, "angle_deg": -7, "at_sec": st_at, "duration_sec": st_dur})
         add_sfx(st_at, "dossier_stamp", gain=0.88, pan=0.18)
         if dur >= 12.0:

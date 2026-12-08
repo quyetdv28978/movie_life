@@ -85,6 +85,20 @@ function wrapLines(text, maxWidth, font){
   if (line) lines.push(line);
   return lines;
 }
+function wrapLinesClamped(text, maxWidth, font, maxLines){
+  var lines = wrapLines(text, maxWidth, font);
+  if (lines.length <= maxLines) return lines;
+  var out = lines.slice(0, maxLines);
+  ctx.font = font;
+  var last = out[maxLines - 1].replace(/[,;:—–\-]+$/, '');
+  while (last && ctx.measureText(last + '…').width > maxWidth){
+    var sp = last.lastIndexOf(' ');
+    if (sp <= 0) break;
+    last = last.slice(0, sp).replace(/[,;:—–\-]+$/, '');
+  }
+  out[maxLines - 1] = (last || out[maxLines - 1]) + '…';
+  return out;
+}
 
 var THEMES = {
   'visual-investigation': {
@@ -302,6 +316,236 @@ function drawExhibitImage(imgName, th, mode, t){
   ctx.restore();
 }
 
+var BOARD_LAYOUT = null;
+var BOARD_LAYOUT_REF = null;
+
+function itemEndSec(it){
+  var dur = it.duration_sec || ((FIXTURE ? FIXTURE.duration_sec : 45) - it.at_sec);
+  return it.at_sec + dur;
+}
+function spansOverlap(a, b){
+  return Math.max(a.at_sec, b.at_sec) < Math.min(itemEndSec(a), itemEndSec(b)) - 0.05;
+}
+function rectOverlapArea(a, b){
+  var dx = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+  var dy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  return (dx > 0 && dy > 0) ? dx * dy : 0;
+}
+function segHitsRect(ax, ay, bx, by, r){
+  for (var s = 1; s <= 7; s++){
+    var u = s / 8;
+    var px = ax + (bx - ax) * u;
+    var py = ay + (by - ay) * u;
+    if (px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1) return true;
+  }
+  return false;
+}
+
+function ensureBoardLayout(){
+  if (BOARD_LAYOUT && BOARD_LAYOUT_REF === FIXTURE) return BOARD_LAYOUT;
+  var cues = (FIXTURE && FIXTURE.cues) || {};
+  var pins = cues.pins || [];
+  var stamps = cues.stamps || [];
+
+  ctx.font = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var stampBoxes = [];
+  for (var si = 0; si < stamps.length; si++){
+    var st = stamps[si];
+    var sw = Math.max(336, Math.ceil(ctx.measureText(st.text).width) + 54);
+    var sh = 78;
+    var scx = clamp(STAGE.x + (st.x || 78) / 100 * STAGE.w, STAGE.x + sw / 2 + 20, STAGE.x + STAGE.w - sw / 2 - 20);
+    var scy = clamp(STAGE.y + (st.y || 18) / 100 * STAGE.h, STAGE.y + sh / 2 + 20, STAGE.y + STAGE.h - sh / 2 - 20);
+    var rotPad = Math.ceil(Math.abs(Math.sin((st.angle_deg || -7) * Math.PI / 180)) * sw * 0.5) + 10;
+    stampBoxes.push({
+      cx: scx, cy: scy, sw: sw, sh: sh,
+      x0: scx - sw / 2 - 10, y0: scy - sh / 2 - rotPad,
+      x1: scx + sw / 2 + 10, y1: scy + sh / 2 + rotPad,
+      at_sec: st.at_sec, duration_sec: st.duration_sec
+    });
+  }
+
+  /* 1. Deterministic pin point de-clustering across co-visible nodes */
+  var FALLBACK_PCT = [[22, 34], [68, 38], [28, 70], [74, 70], [46, 54], [48, 25]];
+  var minPX = STAGE.x + 56, maxPX = STAGE.x + STAGE.w - 56;
+  var minPY = STAGE.y + 56, maxPY = STAGE.y + STAGE.h - 56;
+  var MIN_PIN_DIST = 195;
+  var pts = [];
+  var idMap = {};
+
+  for (var i = 0; i < pins.length; i++){
+    var p = pins[i];
+    var pt = stagePt(p.x, p.y);
+    pt.x = clamp(pt.x, minPX, maxPX);
+    pt.y = clamp(pt.y, minPY, maxPY);
+
+    for (var sb = 0; sb < stampBoxes.length; sb++){
+      var sBox = stampBoxes[sb];
+      if (!spansOverlap(p, sBox)) continue;
+      if (pt.x >= sBox.x0 - 24 && pt.x <= sBox.x1 + 24 && pt.y >= sBox.y0 - 28 && pt.y <= sBox.y1 + 28){
+        pt.y = clamp(sBox.y1 + 32, minPY, maxPY);
+      }
+    }
+
+    for (var iter = 0; iter < 24; iter++){
+      var moved = false;
+      for (var j = 0; j < i; j++){
+        if (!spansOverlap(p, pins[j])) continue;
+        var dx = pt.x - pts[j].x;
+        var dy = pt.y - pts[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MIN_PIN_DIST){
+          if (dist < 1){
+            var fb = stagePt(FALLBACK_PCT[i % FALLBACK_PCT.length][0], FALLBACK_PCT[i % FALLBACK_PCT.length][1]);
+            dx = fb.x - pts[j].x;
+            dy = fb.y - pts[j].y;
+            dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+          }
+          var push = (MIN_PIN_DIST - dist) * 0.65 + 4;
+          pt.x = clamp(pt.x + (dx / dist) * push, minPX, maxPX);
+          pt.y = clamp(pt.y + (dy / dist) * push, minPY, maxPY);
+          for (var sb2 = 0; sb2 < stampBoxes.length; sb2++){
+            var sB = stampBoxes[sb2];
+            if (spansOverlap(p, sB) && pt.x >= sB.x0 - 24 && pt.x <= sB.x1 + 24 && pt.y >= sB.y0 - 28 && pt.y <= sB.y1 + 28){
+              pt.y = clamp(sB.y1 + 32, minPY, maxPY);
+            }
+          }
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+
+    /* Fallback slot check if clamped edges prevented full separation */
+    var minSeen = 1e9;
+    for (var j2 = 0; j2 < i; j2++){
+      if (!spansOverlap(p, pins[j2])) continue;
+      var d2 = Math.hypot(pt.x - pts[j2].x, pt.y - pts[j2].y);
+      if (d2 < minSeen) minSeen = d2;
+    }
+    if (minSeen < MIN_PIN_DIST * 0.85){
+      var bestSlot = pt, bestMin = minSeen;
+      for (var fs = 0; fs < FALLBACK_PCT.length; fs++){
+        var candPt = stagePt(FALLBACK_PCT[fs][0], FALLBACK_PCT[fs][1]);
+        var cMin = 1e9;
+        for (var j3 = 0; j3 < i; j3++){
+          if (!spansOverlap(p, pins[j3])) continue;
+          var d3 = Math.hypot(candPt.x - pts[j3].x, candPt.y - pts[j3].y);
+          if (d3 < cMin) cMin = d3;
+        }
+        if (cMin > bestMin){
+          bestMin = cMin;
+          bestSlot = candPt;
+        }
+      }
+      pt = { x: clamp(bestSlot.x, minPX, maxPX), y: clamp(bestSlot.y, minPY, maxPY) };
+    }
+
+    pts.push(pt);
+    idMap[p.id] = i;
+  }
+
+  /* 2. Staggered collision-free label card placement */
+  var cardW = 280, cardH = 82, gap = 34;
+  var minCX = STAGE.x + 14, maxCX = STAGE.x + STAGE.w - cardW - 14;
+  var minCY = STAGE.y + 14, maxCY = STAGE.y + STAGE.h - cardH - 14;
+  var stageMidX = STAGE.x + STAGE.w / 2, stageMidY = STAGE.y + STAGE.h / 2;
+  var cards = [];
+
+  for (var ci = 0; ci < pins.length; ci++){
+    var pin = pins[ci];
+    var cpt = pts[ci];
+    var cands = [
+      { x: cpt.x - cardW / 2, y: cpt.y + gap },
+      { x: cpt.x - cardW / 2, y: cpt.y - gap - cardH },
+      { x: cpt.x - cardW + 30, y: cpt.y + gap },
+      { x: cpt.x - 30, y: cpt.y + gap },
+      { x: cpt.x - cardW + 30, y: cpt.y - gap - cardH },
+      { x: cpt.x - 30, y: cpt.y - gap - cardH },
+      { x: cpt.x - gap - cardW, y: cpt.y - cardH / 2 },
+      { x: cpt.x + gap, y: cpt.y - cardH / 2 },
+      { x: cpt.x - gap - cardW, y: cpt.y + 12 },
+      { x: cpt.x + gap, y: cpt.y + 12 }
+    ];
+    for (var gy = minCY; gy <= maxCY; gy += 92){
+      for (var gx = minCX; gx <= maxCX; gx += 126){
+        cands.push({ x: gx, y: gy });
+      }
+    }
+
+    var preferAbove = (ci % 2 === 1) ? (cpt.y > STAGE.y + 170) : (cpt.y > stageMidY + 40);
+    var preferLeft = cpt.x < stageMidX;
+    var bestCard = null, bestScore = 1e18;
+
+    for (var k = 0; k < cands.length; k++){
+      var cx = clamp(Math.round(cands[k].x), minCX, maxCX);
+      var cy = clamp(Math.round(cands[k].y), minCY, maxCY);
+      var rect = { x0: cx, y0: cy, x1: cx + cardW, y1: cy + cardH };
+      var score = 0;
+
+      /* Avoid covering any co-visible pin target ring (including own pin) */
+      for (var pk = 0; pk < pins.length; pk++){
+        if (pk !== ci && !spansOverlap(pin, pins[pk])) continue;
+        var pRing = { x0: pts[pk].x - 32, y0: pts[pk].y - 32, x1: pts[pk].x + 32, y1: pts[pk].y + 32 };
+        var oaPin = rectOverlapArea(rect, pRing);
+        if (oaPin > 0) score += 5e6 + oaPin * 1200;
+      }
+
+      /* Avoid overlapping any earlier co-visible pin card (with 12px breathing room) */
+      var attachX = clamp(cpt.x, cx + 14, cx + cardW - 14);
+      var attachY = clamp(cpt.y, cy, cy + cardH);
+      for (var cj = 0; cj < ci; cj++){
+        if (!spansOverlap(pin, pins[cj])) continue;
+        var prev = cards[cj];
+        var padPrev = { x0: prev.x - 12, y0: prev.y - 12, x1: prev.x + prev.w + 12, y1: prev.y + prev.h + 12 };
+        var oaCard = rectOverlapArea(rect, padPrev);
+        if (oaCard > 0) score += 2e7 + oaCard * 2000;
+        var rawPrev = { x0: prev.x, y0: prev.y, x1: prev.x + prev.w, y1: prev.y + prev.h };
+        if (segHitsRect(cpt.x, cpt.y, attachX, attachY, rawPrev)) score += 60000;
+      }
+
+      /* Avoid co-visible rubber stamps */
+      for (var sk = 0; sk < stampBoxes.length; sk++){
+        if (!spansOverlap(pin, stampBoxes[sk])) continue;
+        var oaSt = rectOverlapArea(rect, stampBoxes[sk]);
+        if (oaSt > 0) score += 8e6 + oaSt * 1500;
+      }
+
+      /* Tie-breakers: short leader stem + staggered radial preference */
+      var stemDist = Math.hypot(cpt.x - attachX, cpt.y - attachY);
+      score += stemDist * 2.4;
+      var isAbove = (cy + cardH <= cpt.y);
+      var isLeft = (cx + cardW / 2 <= cpt.x);
+      if (preferAbove !== isAbove) score += 36;
+      if (preferLeft !== isLeft) score += 22;
+
+      if (score < bestScore){
+        bestScore = score;
+        bestCard = {
+          pt: cpt,
+          x: cx,
+          y: cy,
+          w: cardW,
+          h: cardH,
+          tag: pin.tag || ('0' + (ci + 1))
+        };
+      }
+    }
+    cards.push(bestCard);
+  }
+
+  BOARD_LAYOUT_REF = FIXTURE;
+  BOARD_LAYOUT = { pts: pts, cards: cards, idMap: idMap, stampBoxes: stampBoxes };
+  return BOARD_LAYOUT;
+}
+
+function resolvedPinPoint(pins, id){
+  var lay = ensureBoardLayout();
+  var idx = lay.idMap[id];
+  if (idx !== undefined && lay.pts[idx]) return lay.pts[idx];
+  var p = findPin(pins, id);
+  return p ? stagePt(p.x, p.y) : null;
+}
+
 function findPin(pins, id){
   for (var i = 0; i < pins.length; i++){
     if (pins[i].id === id) return pins[i];
@@ -315,11 +559,9 @@ function drawCausalLinks(links, pins, t, th){
     if (t < lk.at_sec) continue;
     var dur = lk.duration_sec || (FIXTURE.duration_sec - lk.at_sec);
     if (t > lk.at_sec + dur) continue;
-    var pFrom = findPin(pins, lk.from);
-    var pTo = findPin(pins, lk.to);
-    if (!pFrom || !pTo) continue;
-    var a = stagePt(pFrom.x, pFrom.y);
-    var b = stagePt(pTo.x, pTo.y);
+    var a = resolvedPinPoint(pins, lk.from);
+    var b = resolvedPinPoint(pins, lk.to);
+    if (!a || !b) continue;
     var drawP = easeOut(seg(t, lk.at_sec, lk.at_sec + (lk.draw_sec || 0.75)));
     var arch = (i % 2 === 0 ? -1 : 1) * 54;
     var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + arch };
@@ -355,13 +597,10 @@ function drawCausalLinks(links, pins, t, th){
 }
 
 function pinCardBox(pin, idx){
+  var lay = ensureBoardLayout();
+  if (lay.cards[idx]) return lay.cards[idx];
   var pt = stagePt(pin.x, pin.y);
-  var cardW = 288, cardH = 82;
-  var preferAbove = pin.y > 56;
-  var cx = clamp(pt.x - cardW / 2, STAGE.x + 14, STAGE.x + STAGE.w - cardW - 14);
-  var cy = preferAbove ? (pt.y - 34 - cardH) : (pt.y + 34);
-  cy = clamp(cy, STAGE.y + 14, STAGE.y + STAGE.h - cardH - 14);
-  return { pt: pt, x: cx, y: cy, w: cardW, h: cardH, tag: pin.tag || ('0' + (idx + 1)) };
+  return { pt: pt, x: pt.x - 140, y: pt.y + 34, w: 280, h: 82, tag: pin.tag || ('0' + (idx + 1)) };
 }
 
 function drawPins(pins, t, th, textBoxes){
@@ -391,12 +630,19 @@ function drawPins(pins, t, th, textBoxes){
     if (ringP > 0.45){
       var cardA = clamp((ringP - 0.45) / 0.55, 0, 1);
       ctx.globalAlpha = fadeOut * cardA;
-      /* Leader stem */
+      /* Leader stem to nearest perimeter anchor on card */
+      var stemX = clamp(box.pt.x, box.x, box.x + box.w);
+      var stemY = clamp(box.pt.y, box.y, box.y + box.h);
+      if (stemY === box.y || stemY === box.y + box.h){
+        stemX = clamp(box.pt.x, box.x + 16, box.x + box.w - 16);
+      } else {
+        stemY = clamp(box.pt.y, box.y + 12, box.y + box.h - 12);
+      }
       ctx.strokeStyle = th.accent;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(box.pt.x, box.pt.y);
-      ctx.lineTo(clamp(box.pt.x, box.x + 18, box.x + box.w - 18), box.y < box.pt.y ? box.y + box.h : box.y);
+      ctx.lineTo(stemX, stemY);
       ctx.stroke();
 
       /* Label plate */
@@ -418,7 +664,7 @@ function drawPins(pins, t, th, textBoxes){
 
       /* Wrapped Vietnamese pin label */
       var lFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-      var lLines = wrapLines(pin.label, box.w - 64, lFont).slice(0, 2);
+      var lLines = wrapLinesClamped(pin.label, box.w - 64, lFont, 2);
       ctx.fillStyle = th.pinText;
       ctx.font = lFont;
       ctx.textAlign = 'left';
@@ -444,17 +690,17 @@ function drawPins(pins, t, th, textBoxes){
 function drawLoupe(t, th, mode, pins){
   /* Gliding magnifying loupe across active evidence pins */
   if (!pins || !pins.length) return;
-  var active = [];
+  var activeIdx = [];
   for (var i = 0; i < pins.length; i++){
     var p = pins[i];
     var dur = p.duration_sec || (FIXTURE.duration_sec - p.at_sec);
-    if (t >= p.at_sec && t <= p.at_sec + dur) active.push(p);
+    if (t >= p.at_sec && t <= p.at_sec + dur) activeIdx.push(i);
   }
-  if (!active.length) active = [pins[0]];
-  var cur = active[active.length - 1];
-  var target = stagePt(cur.x, cur.y);
-  var lx = target.x + Math.cos(t * 0.9) * 28;
-  var ly = target.y + Math.sin(t * 0.9) * 20;
+  var curIdx = activeIdx.length ? activeIdx[activeIdx.length - 1] : 0;
+  var curBox = pinCardBox(pins[curIdx], curIdx);
+  var target = curBox.pt;
+  var lx = target.x + Math.cos(t * 0.9) * 24;
+  var ly = target.y + Math.sin(t * 0.9) * 18;
   var rad = mode === 'archive-lighttable' ? 88 : 72;
 
   ctx.save();
@@ -481,8 +727,39 @@ function drawLoupe(t, th, mode, pins){
   ctx.fillStyle = th.accent;
   ctx.font = '700 15px "Be Vietnam Pro","DejaVu Sans",sans-serif';
   ctx.textAlign = 'center';
-  var tagY = cur.y > 56 ? Math.min(STAGE.y + STAGE.h - 10, ly + rad + 20) : Math.max(STAGE.y + 20, ly - rad - 8);
-  ctx.fillText('SOI ×2.0', lx, tagY);
+  var cardBelow = curBox.y >= target.y;
+  var tagCands = cardBelow
+    ? [
+        { x: lx, y: ly - rad - 10 },
+        { x: lx - rad - 44, y: ly + 5 },
+        { x: lx + rad + 44, y: ly + 5 },
+        { x: lx, y: ly + rad + 20 }
+      ]
+    : [
+        { x: lx, y: ly + rad + 20 },
+        { x: lx - rad - 44, y: ly + 5 },
+        { x: lx + rad + 44, y: ly + 5 },
+        { x: lx, y: ly - rad - 10 }
+      ];
+  var tagPos = tagCands[0];
+  for (var tc = 0; tc < tagCands.length; tc++){
+    var tx = clamp(tagCands[tc].x, STAGE.x + 48, STAGE.x + STAGE.w - 48);
+    var ty = clamp(tagCands[tc].y, STAGE.y + 22, STAGE.y + STAGE.h - 10);
+    var tRect = { x0: tx - 42, y0: ty - 16, x1: tx + 42, y1: ty + 6 };
+    var hit = false;
+    for (var ai = 0; ai < activeIdx.length; ai++){
+      var ab = pinCardBox(pins[activeIdx[ai]], activeIdx[ai]);
+      if (rectOverlapArea(tRect, { x0: ab.x - 4, y0: ab.y - 4, x1: ab.x + ab.w + 4, y1: ab.y + ab.h + 4 }) > 0){
+        hit = true;
+        break;
+      }
+    }
+    if (!hit){
+      tagPos = { x: tx, y: ty };
+      break;
+    }
+  }
+  ctx.fillText('SOI ×2.0', tagPos.x, tagPos.y);
   ctx.restore();
 }
 
@@ -615,16 +892,18 @@ function drawRightColumn(t, th, mode, textBoxes){
   ctx.beginPath(); ctx.roundRect(RIGHT.x, docY, RIGHT.w, docH, 10); ctx.fill(); ctx.stroke();
 
   /* Source chip */
+  var srcFont = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var srcLine = wrapLinesClamped(String(doc.source_tag || 'HỒ SƠ GỐC'), RIGHT.w - 70, srcFont, 1)[0] || 'HỒ SƠ GỐC';
   ctx.fillStyle = th.accent;
   ctx.fillRect(RIGHT.x + 24, docY + 22, 12, 22);
   ctx.fillStyle = mode === 'visual-investigation' ? '#4b5563' : th.muted;
-  ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = srcFont;
   ctx.textAlign = 'left';
-  ctx.fillText(String(doc.source_tag || 'HỒ SƠ GỐC').slice(0, 44), RIGHT.x + 46, docY + 40);
+  ctx.fillText(srcLine, RIGHT.x + 46, docY + 40);
 
   /* Document heading (with subtle misregistration shadow in halftone mode) */
   var hFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var hLines = wrapLines(doc.title, RIGHT.w - 48, hFont).slice(0, 2);
+  var hLines = wrapLinesClamped(doc.title, RIGHT.w - 48, hFont, 2);
   ctx.font = hFont;
   for (var i = 0; i < hLines.length; i++){
     if (mode === 'halftone-dossier'){
@@ -635,9 +914,20 @@ function drawRightColumn(t, th, mode, textBoxes){
     ctx.fillText(hLines[i], RIGHT.x + 24, docY + 80 + i * 34);
   }
 
-  /* Excerpt lines */
+  /* Excerpt lines (strict word-boundary wrapping; guard against pre-sliced mid-word strings) */
   var exFont = '500 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var exLines = wrapLines(doc.excerpt, RIGHT.w - 48, exFont).slice(0, 4);
+  var rawExcerpt = String(doc.excerpt || '').trim();
+  if (beat && beat.narration_display){
+    var fullNarr = String(beat.narration_display).trim();
+    if (rawExcerpt && fullNarr.indexOf(rawExcerpt) === 0 && rawExcerpt.length < fullNarr.length){
+      var nextCh = fullNarr.charAt(rawExcerpt.length);
+      if (nextCh && !/\s/.test(nextCh)){
+        var lastSp = rawExcerpt.lastIndexOf(' ');
+        if (lastSp > 0) rawExcerpt = rawExcerpt.slice(0, lastSp).replace(/[,;:—–\-]+$/, '') + '…';
+      }
+    }
+  }
+  var exLines = wrapLinesClamped(rawExcerpt, RIGHT.w - 48, exFont, 4);
   ctx.font = exFont;
   ctx.fillStyle = '#334155';
   var exStartY = docY + 162;
@@ -725,12 +1015,18 @@ function drawRightColumn(t, th, mode, textBoxes){
   ctx.fillText('BẢNG KIỂM CHỨNG ĐỘC LẬP', RIGHT.x + 22, ldY + 34);
 
   var findings = (FIXTURE.cues && FIXTURE.cues.findings) || [];
-  var shown = 0;
-  for (var f = 0; f < findings.length && shown < 3; f++){
-    var fd = findings[f];
-    if (t < fd.at_sec) continue;
-    var fDur = fd.duration_sec || (FIXTURE.duration_sec - fd.at_sec);
-    if (t > fd.at_sec + fDur) continue;
+  var activeFindings = [];
+  for (var af = 0; af < findings.length; af++){
+    var fdItem = findings[af];
+    if (t < fdItem.at_sec) continue;
+    var afDur = fdItem.duration_sec || (FIXTURE.duration_sec - fdItem.at_sec);
+    if (t > fdItem.at_sec + afDur) continue;
+    activeFindings.push({ idx: af, item: fdItem });
+  }
+  var visibleFindings = activeFindings.slice(-3);
+  for (var shown = 0; shown < visibleFindings.length; shown++){
+    var f = visibleFindings[shown].idx;
+    var fd = visibleFindings[shown].item;
     var rowY = ldY + 54 + shown * 52;
     var verified = fd.status !== 'unresolved';
 
@@ -758,7 +1054,7 @@ function drawRightColumn(t, th, mode, textBoxes){
     }
 
     var fFont = '600 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    var fLine = wrapLines(fd.text, RIGHT.w - 86, fFont)[0] || '';
+    var fLine = wrapLinesClamped(fd.text, RIGHT.w - 86, fFont, 1)[0] || '';
     ctx.fillStyle = th.text;
     ctx.font = fFont;
     ctx.textAlign = 'left';
@@ -775,7 +1071,6 @@ function drawRightColumn(t, th, mode, textBoxes){
         y1: rowY + 34
       });
     }
-    shown++;
   }
 }
 

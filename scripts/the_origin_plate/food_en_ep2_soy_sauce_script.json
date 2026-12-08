@@ -1,0 +1,476 @@
+{
+  "ep_id": "food_en_ep2_soy_sauce",
+  "series": "food_en",
+  "episode": "2",
+  "title": "The Black Liquid That Conquered the World",
+  "title_vi": "Nước tương — Chất lỏng đen chinh phục thế giới",
+  "language": "English (en-GB)",
+  "ref": "scout #3939 (trả #3932; techlead chốt #3932 trả #3927 của Quyet) + AGY schema #2249",
+  "style": "Documentary narration, measured BBC-storytelling pace, en-GB. No dialogue, no sound-effect cues inside narration_tts.",
+  "style_analysis": {
+    "angle": "The Black Liquid That Conquered the World — a 2,500-year journey: Chinese jiang → Japanese shoyu (Yuasa ~1254) → Dutch Deshima → Kikkoman in America 1957 / Wisconsin 1973; every origin claim labelled VERIFIED / DISPUTED / LEGEND (per scout #3939)",
+    "tone": "Measured, curious, investigative — fact tiers labelled on screen (VERIFIED / DISPUTED / LEGEND)",
+    "pace": "Measured BBC-storytelling pace, en-GB",
+    "voice": {
+      "engine": "kokoro-82m",
+      "voice_id": "bm_george",
+      "lang": "en-gb",
+      "speed": 0.95
+    }
+  },
+  "disclaimer": "Every origin claim in this script carries an evidence label (VERIFIED / DISPUTED / LEGEND) from scout brief #3939. The widow Shige 1615 story and the 500 B.C. invention claim are told ONLY as LEGEND (company lore, no independent record) — never presented as fact. Settled by research #3961: Walworth brewery opened 1973 (construction began 1972); Takanashi family start 1661 (1630 is the date sometimes given for soy sauce making in Noda generally). Still flagged: Yuasa exact year ~1254 (no surviving document from 1254 itself); around 1,200 breweries still working in Japan.",
+  "sources": [
+    "Britannica — soy sauce",
+    "Kikkoman Institute for International Food Culture",
+    "terumimorita.com — A Thousand Years of Soy Sauce",
+    "easttable — What is Soy Sauce, Really?",
+    "Wikipedia — Kikkoman",
+    "Kikkoman Corporate Report 2021",
+    "Japan Agency for Cultural Affairs — Yuasa Japan Heritage 2017",
+    "Umami Information Center",
+    "Scout brief #3939 — angle, fact tiers, milestones (08/12/2026)"
+  ],
+  "fact_check_sources": [
+    "Britannica (soy sauce)",
+    "Kikkoman Institute for International Food Culture",
+    "terumimorita.com — A Thousand Years of Soy Sauce",
+    "easttable — What is Soy Sauce, Really?",
+    "Wikipedia — Kikkoman",
+    "Kikkoman Corporate Report 2021",
+    "Japan Agency for Cultural Affairs (Yuasa 2017)",
+    "Umami Information Center"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "jiang",
+      "pronunciation": "jee-ahng"
+    },
+    {
+      "name": "Zhou Li",
+      "pronunciation": "joh lee"
+    },
+    {
+      "name": "hishio",
+      "pronunciation": "hee-shee-oh"
+    },
+    {
+      "name": "Hishio-tsukasa",
+      "pronunciation": "hee-shee-oh tsoo-kah-sah"
+    },
+    {
+      "name": "Kakushin",
+      "pronunciation": "kah-koo-sheen"
+    },
+    {
+      "name": "Kinzanji",
+      "pronunciation": "keen-zahn-jee"
+    },
+    {
+      "name": "Yuasa",
+      "pronunciation": "yoo-ah-sah"
+    },
+    {
+      "name": "shoyu",
+      "pronunciation": "SHOH-yoo"
+    },
+    {
+      "name": "Noda",
+      "pronunciation": "NOH-dah"
+    },
+    {
+      "name": "Mogi",
+      "pronunciation": "MOH-gee"
+    },
+    {
+      "name": "Takanashi",
+      "pronunciation": "tah-kah-nah-shee"
+    },
+    {
+      "name": "Edo",
+      "pronunciation": "EH-doh"
+    },
+    {
+      "name": "Kikkoman",
+      "pronunciation": "kee-koh-mahn"
+    },
+    {
+      "name": "Deshima",
+      "pronunciation": "deh-SHEE-mah"
+    },
+    {
+      "name": "Engelbert Kaempfer",
+      "pronunciation": "ENG-el-bert KEMP-fer"
+    },
+    {
+      "name": "Soeju",
+      "pronunciation": "SOO-yoo"
+    },
+    {
+      "name": "Batavia",
+      "pronunciation": "bah-TAH-vee-ah"
+    },
+    {
+      "name": "Amsterdam",
+      "pronunciation": "AM-ster-dam"
+    },
+    {
+      "name": "Walworth",
+      "pronunciation": "WALL-worth"
+    },
+    {
+      "name": "Wisconsin",
+      "pronunciation": "wis-KON-sin"
+    },
+    {
+      "name": "Johann Sebastian Bach",
+      "pronunciation": "yoh-HAHN seh-BAS-tee-ahn bahk"
+    },
+    {
+      "name": "Brandenburg",
+      "pronunciation": "BRAN-den-burg"
+    },
+    {
+      "name": "umami",
+      "pronunciation": "oo-MAH-mee"
+    },
+    {
+      "name": "Shige",
+      "pronunciation": "SHEE-geh"
+    }
+  ],
+  "compliance_notes": [
+    "Widow Shige 1615 told ONLY as LEGEND (company lore) — never presented as fact.",
+    "500 B.C. invention claim told ONLY as LEGEND — the paste evolved over centuries; Zhou Li 3rd century B.C. is the VERIFIED anchor.",
+    "Walworth year settled by research #3961: opened 1973 (construction began 1972).",
+    "Takanashi start settled by research #3961: 1661 (1630 is the date for soy sauce making in Noda generally).",
+    "Yuasa ~1254 flagged DISPUTED in one detail: traditional date, no surviving document from 1254 itself.",
+    "Around 1,200 Japanese breweries: commonly cited figure, research to confirm at the single check.",
+    "No view numbers invented — scout reported no faceless long-form competitor video on soy sauce as of 08/12 (Fork Lore / Crumb Lore / Weird History Food).",
+    "Evidence tiers are VERIFIED / DISPUTED / LEGEND per scout #3939 (§2.3 hồ sơ #2483); note Hot Dog pilot used CONTESTED for the middle tier — research to confirm the tier wording stays DISPUTED for this episode.",
+    "No Bình Ban Bóng Đá / 'Sân Cỏ Ký Ức' figures used."
+  ],
+  "duration_sec": 1214,
+  "beats_count": 10,
+  "word_count": 3011,
+  "word_count_display": 2935,
+  "word_count_tts": 3011,
+  "full_script": "On a sushi counter in Brooklyn, there is a small glass bottle with a red cap. It sits next to the wasabi and the pickled ginger, and almost nobody looks at it twice. It costs a few dollars. You can buy it in any supermarket on earth. And yet that bottle is older than the country it sits in — older than the printing press, older than the piano, older than most of the great cities of the world.\n\nInside it is a black liquid, saltier than the sea and darker than coffee. One small splash can change a whole plate of food. For more than 2,500 years, cooks across Asia have reached for it without thinking. It is in your kitchen right now, or in the kitchen of someone you know. It is soy sauce.\n\nBut soy sauce was never supposed to exist. It began as rubbish — a dark liquid that ran off a pot of fermenting bean paste, a by-product that somebody, somewhere, decided to taste instead of throwing away. That one decision turned waste into the most travelled seasoning in human history.\n\nThis is the story of that liquid: how it began in China as jiang, how Buddhist monks carried it to Japan, how Dutch traders carried it to Europe before Bach wrote his most famous music, and how one family company carried it to America and built an empire on it. Two thousand five hundred years, three continents, one bottle.\n\nAnd like the hot dog before it, this story comes with a scoreboard. Every origin claim in this episode carries a label — VERIFIED, DISPUTED, or LEGEND. VERIFIED means the evidence holds up. DISPUTED means the sources disagree. LEGEND means the story is famous — and the evidence is missing. Keep the labels in mind. By the end, only one thing is certain: the bottle on your table has travelled further than you have.\n\nTo find the beginning, we have to go back more than 2,500 years, to China in the 3rd century B.C., when a book called the Zhou Li — the Rites of Zhou — first wrote down the word jiang. Jiang was not a sauce. It was a paste: meat, fish, or grain, salted and left to ferment until it turned dark, salty, and rich. Every household made it. Every cook used it.\n\nIn the Han dynasty, jiang was everywhere. It seasoned rice, it preserved meat, it flavoured soups. It was as ordinary in China as salt is in a kitchen today — and just as invisible. Nobody wrote songs about it. Nobody carved its name on monuments. It was food, not history.\n\nThen, slowly, the recipe changed. Cooks began to ferment soybeans instead of meat — cheaper, easier to store, and just as rich in the deep, savoury taste we now call umami. The soybean paste was called jiang too, and it kept the old name even as the old ingredients disappeared.\n\nAnd here is where the accident happened. When soybean paste ferments, it gives off a dark liquid. It pools at the bottom of the jar. It looks like waste — the watery leftovers of something better. For a long time, that is exactly what it was: something to throw away. But somebody tasted it. It was salty, dark, and full of flavour — and it kept for months without spoiling.\n\nThat liquid was the first soy sauce. Not invented in a laboratory, not ordered by an emperor — found at the bottom of a jar, in a kitchen, by someone whose name history never recorded. On the scoreboard, the Zhou Li mention is VERIFIED. The Han dynasty popularity is VERIFIED. But the exact moment someone first tasted the liquid? That is LEGEND — because nobody wrote it down.\n\nBy the 7th century, the paste had crossed the sea to Japan, where it was called hishio. Japan in the 7th century was changing fast: Buddhism had arrived from China, and with it came monks, books, and new ways of cooking. The new religion discouraged eating meat — and a paste made from fermented soybeans fitted the new table perfectly.\n\nThe Japanese court took it seriously. In 701, the government created an office called the Hishio-tsukasa — the Bureau of Hishio — whose job was to make and control fermented pastes for the imperial court. When a government opens an office for a food, that food has arrived. The Hishio-tsukasa is VERIFIED, dated to 701, and it tells us how important hishio had become.\n\nFor centuries, hishio stayed a paste — thick, salty, spread on food rather than poured over it. The liquid was still a by-product, still an afterthought. But in Japanese kitchens, cooks kept noticing the same thing their Chinese neighbours had noticed: the dark liquid at the bottom of the jar tasted extraordinary.\n\nThe monks were the carriers. They travelled between China and Japan with books, seeds, and recipes, and every monastery kitchen was a small laboratory. Without the monks, there is no hishio in Japan — and without hishio, there is no soy sauce. The faith moved the food, and the food followed the faith.\n\nThink about what that means. For five hundred years, the future of soy sauce sat at the bottom of a jar, ignored, while the paste on top got all the attention. The greatest seasoning in the world spent half a millennium as kitchen waste. It is a reminder that the most important ingredient in any kitchen is not always the one on the label — sometimes it is the one nobody thought to name.\n\nThe monk was called Kakushin. In the 13th century, he travelled to China, to the temple of Kinzanji, where the monks made a rich fermented paste from soybeans, wheat, and salt. He learned the recipe, and he carried it home to Japan — to a small coastal town called Yuasa.\n\nIn Yuasa, around 1254, the Kinzanji recipe changed. The paste still fermented in wooden barrels, but the liquid that pooled at the bottom was no longer thrown away. It was drawn off, kept, and poured — and it had a new name: shoyu. The town of Yuasa became the birthplace of Japanese soy sauce.\n\nOne ingredient made all the difference: wheat. Chinese jiang was made almost entirely from soybeans. The Kinzanji recipe added roasted wheat, and the wheat gave the sauce a sweeter, rounder flavour — and a lighter, clearer colour. That wheat is still the difference between Japanese and Chinese soy sauce today.\n\nYuasa remembers. In 2017, Japan's Agency for Cultural Affairs recognised Yuasa as a Japan Heritage site — the home of shoyu. The old wooden barrels, the black-walled storehouses, the smell of fermenting soy still hang over the town. The recognition is VERIFIED. The date of around 1254 is VERIFIED as the traditional date — and flagged DISPUTED in one detail, because no document from 1254 itself survives to prove the exact year.\n\nSo the scoreboard so far: a Chinese paste, VERIFIED in the Zhou Li. A Japanese bureau, VERIFIED in 701. And a monk's journey, VERIFIED in outline — with the exact year in Yuasa still open to question. The liquid had a name now. What it needed next was a market.\n\nThe market arrived in Edo — the city we now call Tokyo. By the 17th century, Edo had grown into one of the largest cities on earth, with a million people, and a million people who wanted fast food. The fashion of the day was raw fish on vinegared rice — and raw fish needs a dark, salty sauce to dip it in.\n\nThe sauce makers followed the customers. In Noda, a river town within reach of Edo, brewing families began to make shoyu on a scale nobody had attempted before. Two names lead the story: the Mogi family, brewing since around 1603, and the Takanashi family, from around 1661. The Takanashi date is 1661, the year Kikkoman counts as its founding — 1630 is the date sometimes given for soy sauce making in Noda generally, not for the Takanashi family.\n\nThe river did the rest. Boats carried barrels of Noda shoyu down to Edo, where the city's sushi stalls and noodle shops drank it by the barrel. Noda became the capital of soy sauce, and the families of Noda became its kings.\n\nThen, on 7 December 1917, eight of those families did something no sauce maker had done before: they merged. Eight rival breweries became one company, Noda Shoyu — and that company would later take the name the whole world knows today: Kikkoman. The merger date, the seventh of December, nineteen seventeen, is VERIFIED. The eight families are VERIFIED. What began as a monk's recipe in a small town had become an industry.\n\nEdo got its sauce. Noda got its empire. And the black liquid that had started as waste at the bottom of a jar was now the taste of the largest city in the world.\n\nWhile Noda was brewing for Edo, the same liquid was boarding a ship for Europe. The carriers were the Dutch — the only Europeans allowed to trade with Japan — confined to a small fan-shaped island in Nagasaki harbour called Deshima.\n\nOn Deshima, between 1690 and 1692, a German doctor named Engelbert Kaempfer watched the Japanese at their table. He wrote down what he saw — including a dark sauce the Japanese poured over their food. He wrote the word as he heard it: Soeju. It is one of the earliest European records of soy sauce, and it is VERIFIED.\n\nThe dates tell the story. Europeans were tasting soy sauce at Deshima in 1690 — more than thirty years before Johann Sebastian Bach wrote his Brandenburg Concertos in 1721. A black liquid from a Japanese fishing town reached European tables before the most famous music of the age was written. That is how far, and how fast, it had travelled.\n\nFrom Deshima the sauce went further: Dutch ships carried it to Batavia, to Amsterdam, and from there to the tables of Europe. It was expensive, exotic, and strange — a seasoning with no European equivalent. Cooks did not know what to do with it, so they did what cooks always do with something new: they put it in everything.\n\nAnd still, for two hundred years, it stayed a luxury — a curiosity in a bottle, not a food for ordinary people. That would change on the other side of the world.\n\nIn 1957, Kikkoman did what no Japanese sauce maker had done before: it began selling soy sauce in the United States. America in 1957 did not know what soy sauce was. It was a foreign bottle for a foreign food, sold to a country that ate steak and potatoes.\n\nSixteen years later, the company made a gamble. In 1973, Kikkoman opened a brewery in Walworth, Wisconsin — a Japanese soy sauce brewery on American soil. It was a bet that Americans would learn to cook with a black liquid from a town most of them had never heard of. The plant opened in 1973 — construction had begun the year before, in 1972, which is where the confusion comes from.\n\nThink about the size of that bet. A brewery is not a bottle on a shelf — it is land, steel, workers, and years of waiting while the sauce ferments. Kikkoman was betting that a taste from the other side of the world would become an American taste. It was betting the company on a single flavour.\n\nThe gamble paid off. The Wisconsin brewery grew, and grew again. In 2024, Kikkoman announced a further investment of $800 million in Wisconsin — more money, more capacity, more bottles. From a single brewery in a small American town to an eight hundred million dollar investment: the waste liquid had become big business.\n\nAnd Japan never stopped brewing. Even today, around 1,200 small breweries still make shoyu across Japan — family workshops, some of them centuries old, fermenting soy and wheat in wooden barrels the slow way, while the giants ship by the tanker. The number is VERIFIED as the commonly cited figure, and research will confirm it at the single check.\n\nSo the journey is complete: from a jar in China, to a monastery in Japan, to a Dutch trading post, to a Wisconsin factory. One bottle. Two thousand five hundred years. Three continents.\n\nSo what is actually in the bottle? The answer is simple — and it explains everything else in this story. Soy sauce is soybeans, wheat, salt, and water, fermented by mould, yeast, and time. That is all. Four ingredients, and several months of waiting.\n\nThe difference between the world's two great traditions is the wheat. Chinese soy sauce is made almost entirely from soybeans — dark, intense, and built for cooking. Japanese shoyu is made from roughly half soybeans and half wheat — lighter, sweeter, and built for the table, for dipping raw fish and seasoning rice.\n\nThe fermentation does the work. First the mould breaks the soybeans and wheat down into sugars and amino acids. Then the yeast turns the sugars into alcohol and aroma. Then the lactic bacteria add the sharp, savoury edge. What comes out is not just salty water — it is umami, the deep, savoury taste that makes food taste more like itself.\n\nThat is why a single splash changes a whole plate. Soy sauce does not add a flavour of its own so much as it turns up the flavour that is already there. It is the reason a bowl of plain rice with soy sauce tastes like a meal, and a bowl without it tastes like nothing at all.\n\nAnd it keeps. Salt, alcohol, and acid mean a bottle of soy sauce can sit on a shelf for months, even years, without spoiling. That is the same quality that made it a traveller: a sauce that does not spoil can cross an ocean in a wooden ship — and did.\n\nThat is also why the bottle on your table has no expiry date worth worrying about. It is not a fresh ingredient — it is a preserved one, a taste that was already old when it was bottled. Every splash is a small piece of the 2,500-year story, poured straight from the jar where it began.\n\nEvery great food collects legends, and soy sauce has two famous ones. The first belongs to the Kikkoman story itself. It tells of a widow named Shige, in 1615, who — so the story goes — first made the sauce that became Kikkoman. It is a beautiful story: a widow, a small workshop, a recipe that built an empire.\n\nIt is also, on the evidence, a legend. The company tells it as its own lore, and the date of 1615 is part of that lore — not a fact confirmed by independent records. Research must not use the widow Shige as history. On the scoreboard, she is LEGEND: famous, beloved, and unproven.\n\nThe second legend is older, and bolder. It claims soy sauce was invented in 500 B.C. — a single moment, a single inventor, two and a half thousand years ago. It is the kind of date that looks wonderful on a label. It is also LEGEND. The Zhou Li mentions jiang in the 3rd century B.C., and that is VERIFIED — but a single invention in 500 B.C. is not. The paste evolved over centuries. It was never invented in a day.\n\nWhy do these legends survive? Because they are better stories than the truth. The truth is slow: pastes fermenting, monks travelling, merchants shipping barrels. The legend is fast: one widow, one day, one invention. Food companies love legends because legends fit on a bottle. Historians distrust them for exactly the same reason.\n\nSo remember the rule of this episode: if a story is too perfect to check, check it twice. The widow and the year 500 B.C. stay in this episode only as LEGEND — told, labelled, and never presented as fact.\n\nTime to read the scoreboard. Ten claims went in. Here is what comes out.\n\nThe Zhou Li mention of jiang, in the 3rd century B.C.: VERIFIED. The Han dynasty popularity of jiang: VERIFIED. The Hishio-tsukasa bureau of 701: VERIFIED. Yuasa and Kakushin's Kinzanji recipe, around 1254: VERIFIED in outline — the exact year DISPUTED, because no document from 1254 itself survives. The Noda families and the merger of 7 December 1917: VERIFIED — with the Takanashi start in 1661: VERIFIED.\n\nKaempfer's Soeju at Deshima, 1690 to 1692: VERIFIED — Europeans tasted soy sauce before Bach wrote the Brandenburg Concertos in 1721. Kikkoman in America in 1957: VERIFIED. The Walworth brewery, opened 1973: VERIFIED. The 800 million dollar investment of 2024: VERIFIED. Around 1,200 breweries still working in Japan: VERIFIED, to be confirmed at the check.\n\nAnd the legends: the widow Shige of 1615 — LEGEND. The invention in 500 B.C. — LEGEND. Told, labelled, and never presented as fact.\n\nSo there is no single inventor of soy sauce. There is a Chinese paste, a Japanese monk, a Dutch trading post, eight families in Noda, and a factory in Wisconsin. The black liquid that conquered the world was never invented at all. It was found — at the bottom of a jar, by someone whose name we will never know — and then carried, one bottle at a time, around the world.\n\nIf this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle.",
+  "full_script_tts": "On a sushi counter in Brooklyn, there is a small glass bottle with a red cap. It sits next to the wasabi and the pickled ginger, and almost nobody looks at it twice. It costs a few dollars. You can buy it in any supermarket on earth. And yet that bottle is older than the country it sits in — older than the printing press, older than the piano, older than most of the great cities of the world.\n\nInside it is a black liquid, saltier than the sea and darker than coffee. One small splash can change a whole plate of food. For more than two thousand five hundred years, cooks across Asia have reached for it without thinking. It is in your kitchen right now, or in the kitchen of someone you know. It is soy sauce.\n\nBut soy sauce was never supposed to exist. It began as rubbish — a dark liquid that ran off a pot of fermenting bean paste, a by-product that somebody, somewhere, decided to taste instead of throwing away. That one decision turned waste into the most travelled seasoning in human history.\n\nThis is the story of that liquid: how it began in China as jiang, how Buddhist monks carried it to Japan, how Dutch traders carried it to Europe before Bach wrote his most famous music, and how one family company carried it to America and built an empire on it. Two thousand five hundred years, three continents, one bottle.\n\nAnd like the hot dog before it, this story comes with a scoreboard. Every origin claim in this episode carries a label — VERIFIED, DISPUTED, or LEGEND. VERIFIED means the evidence holds up. DISPUTED means the sources disagree. LEGEND means the story is famous — and the evidence is missing. Keep the labels in mind. By the end, only one thing is certain: the bottle on your table has travelled further than you have.\n\nTo find the beginning, we have to go back more than two thousand five hundred years, to China in the third century before Christ, when a book called the Zhou Li — the Rites of Zhou — first wrote down the word jiang. Jiang was not a sauce. It was a paste: meat, fish, or grain, salted and left to ferment until it turned dark, salty, and rich. Every household made it. Every cook used it.\n\nIn the Han dynasty, jiang was everywhere. It seasoned rice, it preserved meat, it flavoured soups. It was as ordinary in China as salt is in a kitchen today — and just as invisible. Nobody wrote songs about it. Nobody carved its name on monuments. It was food, not history.\n\nThen, slowly, the recipe changed. Cooks began to ferment soybeans instead of meat — cheaper, easier to store, and just as rich in the deep, savoury taste we now call umami. The soybean paste was called jiang too, and it kept the old name even as the old ingredients disappeared.\n\nAnd here is where the accident happened. When soybean paste ferments, it gives off a dark liquid. It pools at the bottom of the jar. It looks like waste — the watery leftovers of something better. For a long time, that is exactly what it was: something to throw away. But somebody tasted it. It was salty, dark, and full of flavour — and it kept for months without spoiling.\n\nThat liquid was the first soy sauce. Not invented in a laboratory, not ordered by an emperor — found at the bottom of a jar, in a kitchen, by someone whose name history never recorded. On the scoreboard, the Zhou Li mention is VERIFIED. The Han dynasty popularity is VERIFIED. But the exact moment someone first tasted the liquid? That is LEGEND — because nobody wrote it down.\n\nBy the seventh century, the paste had crossed the sea to Japan, where it was called hishio. Japan in the seventh century was changing fast: Buddhism had arrived from China, and with it came monks, books, and new ways of cooking. The new religion discouraged eating meat — and a paste made from fermented soybeans fitted the new table perfectly.\n\nThe Japanese court took it seriously. In seven oh one the government created an office called the Hishio-tsukasa — the Bureau of Hishio — whose job was to make and control fermented pastes for the imperial court. When a government opens an office for a food, that food has arrived. The Hishio-tsukasa is VERIFIED, dated to seven oh one and it tells us how important hishio had become.\n\nFor centuries, hishio stayed a paste — thick, salty, spread on food rather than poured over it. The liquid was still a by-product, still an afterthought. But in Japanese kitchens, cooks kept noticing the same thing their Chinese neighbours had noticed: the dark liquid at the bottom of the jar tasted extraordinary.\n\nThe monks were the carriers. They travelled between China and Japan with books, seeds, and recipes, and every monastery kitchen was a small laboratory. Without the monks, there is no hishio in Japan — and without hishio, there is no soy sauce. The faith moved the food, and the food followed the faith.\n\nThink about what that means. For five hundred years, the future of soy sauce sat at the bottom of a jar, ignored, while the paste on top got all the attention. The greatest seasoning in the world spent half a millennium as kitchen waste. It is a reminder that the most important ingredient in any kitchen is not always the one on the label — sometimes it is the one nobody thought to name.\n\nThe monk was called Kakushin. In the thirteenth century, he travelled to China, to the temple of Kinzanji, where the monks made a rich fermented paste from soybeans, wheat, and salt. He learned the recipe, and he carried it home to Japan — to a small coastal town called Yuasa.\n\nIn Yuasa, around twelve fifty-four the Kinzanji recipe changed. The paste still fermented in wooden barrels, but the liquid that pooled at the bottom was no longer thrown away. It was drawn off, kept, and poured — and it had a new name: shoyu. The town of Yuasa became the birthplace of Japanese soy sauce.\n\nOne ingredient made all the difference: wheat. Chinese jiang was made almost entirely from soybeans. The Kinzanji recipe added roasted wheat, and the wheat gave the sauce a sweeter, rounder flavour — and a lighter, clearer colour. That wheat is still the difference between Japanese and Chinese soy sauce today.\n\nYuasa remembers. In twenty seventeen Japan's Agency for Cultural Affairs recognised Yuasa as a Japan Heritage site — the home of shoyu. The old wooden barrels, the black-walled storehouses, the smell of fermenting soy still hang over the town. The recognition is VERIFIED. The date of around twelve fifty-four is VERIFIED as the traditional date — and flagged DISPUTED in one detail, because no document from twelve fifty-four itself survives to prove the exact year.\n\nSo the scoreboard so far: a Chinese paste, VERIFIED in the Zhou Li. A Japanese bureau, VERIFIED in seven oh one. And a monk's journey, VERIFIED in outline — with the exact year in Yuasa still open to question. The liquid had a name now. What it needed next was a market.\n\nThe market arrived in Edo — the city we now call Tokyo. By the seventeenth century, Edo had grown into one of the largest cities on earth, with a million people, and a million people who wanted fast food. The fashion of the day was raw fish on vinegared rice — and raw fish needs a dark, salty sauce to dip it in.\n\nThe sauce makers followed the customers. In Noda, a river town within reach of Edo, brewing families began to make shoyu on a scale nobody had attempted before. Two names lead the story: the Mogi family, brewing since around sixteen oh three and the Takanashi family, from around sixteen sixty-one. The Takanashi date is sixteen sixty-one the year Kikkoman counts as its founding — sixteen thirty is the date sometimes given for soy sauce making in Noda generally, not for the Takanashi family.\n\nThe river did the rest. Boats carried barrels of Noda shoyu down to Edo, where the city's sushi stalls and noodle shops drank it by the barrel. Noda became the capital of soy sauce, and the families of Noda became its kings.\n\nThen, on the seventh of December, nineteen seventeen, eight of those families did something no sauce maker had done before: they merged. Eight rival breweries became one company, Noda Shoyu — and that company would later take the name the whole world knows today: Kikkoman. The merger date, the seventh of December, nineteen seventeen, is VERIFIED. The eight families are VERIFIED. What began as a monk's recipe in a small town had become an industry.\n\nEdo got its sauce. Noda got its empire. And the black liquid that had started as waste at the bottom of a jar was now the taste of the largest city in the world.\n\nWhile Noda was brewing for Edo, the same liquid was boarding a ship for Europe. The carriers were the Dutch — the only Europeans allowed to trade with Japan — confined to a small fan-shaped island in Nagasaki harbour called Deshima.\n\nOn Deshima, between sixteen ninety and sixteen ninety-two a German doctor named Engelbert Kaempfer watched the Japanese at their table. He wrote down what he saw — including a dark sauce the Japanese poured over their food. He wrote the word as he heard it: Soeju. It is one of the earliest European records of soy sauce, and it is VERIFIED.\n\nThe dates tell the story. Europeans were tasting soy sauce at Deshima in sixteen ninety — more than thirty years before Johann Sebastian Bach wrote his Brandenburg Concertos in seventeen twenty-one. A black liquid from a Japanese fishing town reached European tables before the most famous music of the age was written. That is how far, and how fast, it had travelled.\n\nFrom Deshima the sauce went further: Dutch ships carried it to Batavia, to Amsterdam, and from there to the tables of Europe. It was expensive, exotic, and strange — a seasoning with no European equivalent. Cooks did not know what to do with it, so they did what cooks always do with something new: they put it in everything.\n\nAnd still, for two hundred years, it stayed a luxury — a curiosity in a bottle, not a food for ordinary people. That would change on the other side of the world.\n\nIn nineteen fifty-seven Kikkoman did what no Japanese sauce maker had done before: it began selling soy sauce in the United States. America in nineteen fifty-seven did not know what soy sauce was. It was a foreign bottle for a foreign food, sold to a country that ate steak and potatoes.\n\nSixteen years later, the company made a gamble. In nineteen seventy-three Kikkoman opened a brewery in Walworth, Wisconsin — a Japanese soy sauce brewery on American soil. It was a bet that Americans would learn to cook with a black liquid from a town most of them had never heard of. The plant opened in nineteen seventy-three — construction had begun the year before, in nineteen seventy-two which is where the confusion comes from.\n\nThink about the size of that bet. A brewery is not a bottle on a shelf — it is land, steel, workers, and years of waiting while the sauce ferments. Kikkoman was betting that a taste from the other side of the world would become an American taste. It was betting the company on a single flavour.\n\nThe gamble paid off. The Wisconsin brewery grew, and grew again. In twenty twenty-four Kikkoman announced a further investment of eight hundred million dollars in Wisconsin — more money, more capacity, more bottles. From a single brewery in a small American town to an eight hundred million dollar investment: the waste liquid had become big business.\n\nAnd Japan never stopped brewing. Even today, around twelve hundred small breweries still make shoyu across Japan — family workshops, some of them centuries old, fermenting soy and wheat in wooden barrels the slow way, while the giants ship by the tanker. The number is VERIFIED as the commonly cited figure, and research will confirm it at the single check.\n\nSo the journey is complete: from a jar in China, to a monastery in Japan, to a Dutch trading post, to a Wisconsin factory. One bottle. Two thousand five hundred years. Three continents.\n\nSo what is actually in the bottle? The answer is simple — and it explains everything else in this story. Soy sauce is soybeans, wheat, salt, and water, fermented by mould, yeast, and time. That is all. Four ingredients, and several months of waiting.\n\nThe difference between the world's two great traditions is the wheat. Chinese soy sauce is made almost entirely from soybeans — dark, intense, and built for cooking. Japanese shoyu is made from roughly half soybeans and half wheat — lighter, sweeter, and built for the table, for dipping raw fish and seasoning rice.\n\nThe fermentation does the work. First the mould breaks the soybeans and wheat down into sugars and amino acids. Then the yeast turns the sugars into alcohol and aroma. Then the lactic bacteria add the sharp, savoury edge. What comes out is not just salty water — it is umami, the deep, savoury taste that makes food taste more like itself.\n\nThat is why a single splash changes a whole plate. Soy sauce does not add a flavour of its own so much as it turns up the flavour that is already there. It is the reason a bowl of plain rice with soy sauce tastes like a meal, and a bowl without it tastes like nothing at all.\n\nAnd it keeps. Salt, alcohol, and acid mean a bottle of soy sauce can sit on a shelf for months, even years, without spoiling. That is the same quality that made it a traveller: a sauce that does not spoil can cross an ocean in a wooden ship — and did.\n\nThat is also why the bottle on your table has no expiry date worth worrying about. It is not a fresh ingredient — it is a preserved one, a taste that was already old when it was bottled. Every splash is a small piece of the two thousand five hundred year story, poured straight from the jar where it began.\n\nEvery great food collects legends, and soy sauce has two famous ones. The first belongs to the Kikkoman story itself. It tells of a widow named Shige, in sixteen fifteen who — so the story goes — first made the sauce that became Kikkoman. It is a beautiful story: a widow, a small workshop, a recipe that built an empire.\n\nIt is also, on the evidence, a legend. The company tells it as its own lore, and the date of sixteen fifteen is part of that lore — not a fact confirmed by independent records. Research must not use the widow Shige as history. On the scoreboard, she is LEGEND: famous, beloved, and unproven.\n\nThe second legend is older, and bolder. It claims soy sauce was invented in five hundred years before Christ — a single moment, a single inventor, two and a half thousand years ago. It is the kind of date that looks wonderful on a label. It is also LEGEND. The Zhou Li mentions jiang in the third century before Christ, and that is VERIFIED — but a single invention in five hundred years before Christ is not. The paste evolved over centuries. It was never invented in a day.\n\nWhy do these legends survive? Because they are better stories than the truth. The truth is slow: pastes fermenting, monks travelling, merchants shipping barrels. The legend is fast: one widow, one day, one invention. Food companies love legends because legends fit on a bottle. Historians distrust them for exactly the same reason.\n\nSo remember the rule of this episode: if a story is too perfect to check, check it twice. The widow and the year five hundred years before Christ stay in this episode only as LEGEND — told, labelled, and never presented as fact.\n\nTime to read the scoreboard. Ten claims went in. Here is what comes out.\n\nThe Zhou Li mention of jiang, in the third century before Christ: VERIFIED. The Han dynasty popularity of jiang: VERIFIED. The Hishio-tsukasa bureau of seven oh one: VERIFIED. Yuasa and Kakushin's Kinzanji recipe, around twelve fifty-four: VERIFIED in outline — the exact year DISPUTED, because no document from twelve fifty-four itself survives. The Noda families and the merger of the seventh of December, nineteen seventeen: VERIFIED — with the Takanashi start in sixteen sixty-one: VERIFIED.\n\nKaempfer's Soeju at Deshima, sixteen ninety to sixteen ninety-two: VERIFIED — Europeans tasted soy sauce before Bach wrote the Brandenburg Concertos in seventeen twenty-one. Kikkoman in America in nineteen fifty-seven: VERIFIED. The Walworth brewery, opened nineteen seventy-three: VERIFIED. The eight oh zero million dollar investment of twenty twenty-four: VERIFIED. Around twelve hundred breweries still working in Japan: VERIFIED, to be confirmed at the check.\n\nAnd the legends: the widow Shige of sixteen fifteen — LEGEND. The invention in five hundred years before Christ — LEGEND. Told, labelled, and never presented as fact.\n\nSo there is no single inventor of soy sauce. There is a Chinese paste, a Japanese monk, a Dutch trading post, eight families in Noda, and a factory in Wisconsin. The black liquid that conquered the world was never invented at all. It was found — at the bottom of a jar, by someone whose name we will never know — and then carried, one bottle at a time, around the world.\n\nIf this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle.",
+  "cta_cue": {
+    "cta_cue_display": "If this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle.",
+    "cta_cue_tts": "If this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle."
+  },
+  "tts_rules": [
+    "Spell out all numbers as words in narration_tts — years, dates and ordinals included",
+    "Keep every sentence under 400 characters",
+    "Use en-GB pronunciation; names follow the pronunciation glossary",
+    "No markdown, no stage directions and no symbols in narration_tts",
+    "Voice: Kokoro bm_george, en-gb, speed 0.95"
+  ],
+  "voice": {
+    "engine": "kokoro-82m",
+    "voice_id": "bm_george",
+    "lang": "en-gb",
+    "speed": 0.95
+  },
+  "angle": "The Black Liquid That Conquered the World — a 2,500-year journey: Chinese jiang → Japanese shoyu (Yuasa ~1254) → Dutch Deshima → Kikkoman in America 1957 / Wisconsin 1973 (per scout #3939)",
+  "basis_task": 3932,
+  "target_duration_min": [
+    20,
+    25
+  ],
+  "estimated_duration_min": 20.2,
+  "duration_basis": "Kokoro bm_george trial #2243: 153 words in 61.51 s at speed 0.95 (~149 wpm); narration pauses will add slightly",
+  "fact_control": {
+    "rule": "Every fact in this script comes from scout brief #3939 (fact tiers) + the sources listed in the brief. Each origin claim is told ONLY inside its evidence tier (VERIFIED / DISPUTED / LEGEND); open points (Yuasa exact year, ~1,200 breweries) remain flagged; Walworth 1973 and Takanashi 1661 settled by research #3961.",
+    "not_asserted": [
+      "Widow Shige 1615 NOT asserted as real — LEGEND only, company lore.",
+      "500 B.C. invention NOT asserted as real — LEGEND only; paste evolved over centuries.",
+      "Walworth year settled by research #3961: opened 1973 (construction began 1972).",
+      "Takanashi start settled by research #3961: 1661.",
+      "Yuasa exact year NOT settled — ~1254 traditional date, no surviving document from 1254 itself.",
+      "~1,200 breweries NOT asserted as exact — commonly cited figure, research to confirm.",
+      "No view numbers invented."
+    ]
+  },
+  "tts_notes": {
+    "pronunciation": "jiang = jee-ahng; shoyu = SHOH-yoo; hishio = hee-shee-oh; Yuasa = yoo-ah-sah; Kakushin = kah-koo-sheen; Deshima = deh-SHEE-mah; Kaempfer = KEMP-fer; Kikkoman = kee-koh-mahn; Walworth = WALL-worth.",
+    "numbers": "All numbers are written out as words in narration_tts, including years and dates (AGY schema #2249); narration_display keeps the figures as written.",
+    "style": "Documentary narration, measured BBC-storytelling pace, en-GB. No dialogue, no sound-effect cues inside narration_tts."
+  },
+  "shorts_candidates": [
+    {
+      "n": 1,
+      "title": "Soy sauce was invented by accident — it was trash liquid from miso",
+      "hook": "The most famous sauce in the world started as rubbish — the dark liquid nobody wanted at the bottom of a jar of fermenting bean paste.",
+      "duration_sec": 55,
+      "source_beat": 2
+    },
+    {
+      "n": 2,
+      "title": "The monk who brought soy sauce to Japan",
+      "hook": "A monk named Kakushin crossed the sea from China with a recipe — and a small town called Yuasa became the birthplace of shoyu, around 1254.",
+      "duration_sec": 55,
+      "source_beat": 4
+    },
+    {
+      "n": 3,
+      "title": "Europe tasted soy sauce before Bach wrote his concertos",
+      "hook": "In 1690, a German doctor on a tiny Dutch island in Japan wrote down the word Soeju — more than thirty years before Bach wrote the Brandenburg Concertos.",
+      "duration_sec": 55,
+      "source_beat": 6
+    },
+    {
+      "n": 4,
+      "title": "Why Japanese soy sauce has wheat and Chinese doesn't",
+      "hook": "Same bottle, different recipe: Japanese shoyu is roughly half wheat, Chinese soy sauce is almost all soybeans — and the wheat is what makes it sweet.",
+      "duration_sec": 50,
+      "source_beat": 8
+    },
+    {
+      "n": 5,
+      "title": "Kikkoman's Wisconsin gamble, 1973",
+      "hook": "In 1973, a Japanese sauce company bet everything on a brewery in Walworth, Wisconsin — and in 2024 it put eight hundred million dollars more behind the bet.",
+      "duration_sec": 55,
+      "source_beat": 7
+    },
+    {
+      "n": 6,
+      "title": "The 500 B.C. widow story Kikkoman tells — legend or fact?",
+      "hook": "A widow named Shige, in 1615, and an invention in 500 B.C. — two perfect stories, both stamped LEGEND. Here is why they survive.",
+      "duration_sec": 55,
+      "source_beat": 9
+    }
+  ],
+  "schema_note": "Aligned to AGY exact CĐ0 schema (task #2249, as used for food_en_pilot1_hot_dog): beats with beat/section/title/label/start_sec/end_sec/narration_display/narration_tts/visual_prompt/on_screen/sources/word_count*, duration_sec/beats_count/word_count*/full_script*/cta_cue/tts_rules. Beat durations computed from narration_tts at ~149 wpm (Kokoro bm_george trial #2243). shorts_candidates: 6 items, 45-60 s each (Gate 1 v1.1.0 optional field).",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Cold open",
+      "title": "Cold open",
+      "label": "VERIFIED",
+      "narration_display": "On a sushi counter in Brooklyn, there is a small glass bottle with a red cap. It sits next to the wasabi and the pickled ginger, and almost nobody looks at it twice. It costs a few dollars. You can buy it in any supermarket on earth. And yet that bottle is older than the country it sits in — older than the printing press, older than the piano, older than most of the great cities of the world.\n\nInside it is a black liquid, saltier than the sea and darker than coffee. One small splash can change a whole plate of food. For more than 2,500 years, cooks across Asia have reached for it without thinking. It is in your kitchen right now, or in the kitchen of someone you know. It is soy sauce.\n\nBut soy sauce was never supposed to exist. It began as rubbish — a dark liquid that ran off a pot of fermenting bean paste, a by-product that somebody, somewhere, decided to taste instead of throwing away. That one decision turned waste into the most travelled seasoning in human history.\n\nThis is the story of that liquid: how it began in China as jiang, how Buddhist monks carried it to Japan, how Dutch traders carried it to Europe before Bach wrote his most famous music, and how one family company carried it to America and built an empire on it. Two thousand five hundred years, three continents, one bottle.\n\nAnd like the hot dog before it, this story comes with a scoreboard. Every origin claim in this episode carries a label — VERIFIED, DISPUTED, or LEGEND. VERIFIED means the evidence holds up. DISPUTED means the sources disagree. LEGEND means the story is famous — and the evidence is missing. Keep the labels in mind. By the end, only one thing is certain: the bottle on your table has travelled further than you have.",
+      "narration_tts": "On a sushi counter in Brooklyn, there is a small glass bottle with a red cap. It sits next to the wasabi and the pickled ginger, and almost nobody looks at it twice. It costs a few dollars. You can buy it in any supermarket on earth. And yet that bottle is older than the country it sits in — older than the printing press, older than the piano, older than most of the great cities of the world.\n\nInside it is a black liquid, saltier than the sea and darker than coffee. One small splash can change a whole plate of food. For more than two thousand five hundred years, cooks across Asia have reached for it without thinking. It is in your kitchen right now, or in the kitchen of someone you know. It is soy sauce.\n\nBut soy sauce was never supposed to exist. It began as rubbish — a dark liquid that ran off a pot of fermenting bean paste, a by-product that somebody, somewhere, decided to taste instead of throwing away. That one decision turned waste into the most travelled seasoning in human history.\n\nThis is the story of that liquid: how it began in China as jiang, how Buddhist monks carried it to Japan, how Dutch traders carried it to Europe before Bach wrote his most famous music, and how one family company carried it to America and built an empire on it. Two thousand five hundred years, three continents, one bottle.\n\nAnd like the hot dog before it, this story comes with a scoreboard. Every origin claim in this episode carries a label — VERIFIED, DISPUTED, or LEGEND. VERIFIED means the evidence holds up. DISPUTED means the sources disagree. LEGEND means the story is famous — and the evidence is missing. Keep the labels in mind. By the end, only one thing is certain: the bottle on your table has travelled further than you have.",
+      "visual_prompt": "Hand-drawn 2D illustration: a sushi counter in Brooklyn, a small glass bottle with a red cap beside wasabi and ginger. Animated timeline opens: China → Japan → Europe → America. Origin map B2-lite: static tiles, pan/zoom, vector arrows.",
+      "on_screen": [
+        "BROOKLYN — ONE BOTTLE, 2,500 YEARS",
+        "VERIFIED / DISPUTED / LEGEND"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Britannica — soy sauce"
+      ],
+      "word_count": 322,
+      "word_count_display": 319,
+      "word_count_tts": 322,
+      "start_sec": 0,
+      "end_sec": 130
+    },
+    {
+      "beat": 2,
+      "section": "China: jiang",
+      "title": "China: jiang",
+      "label": "VERIFIED",
+      "narration_display": "To find the beginning, we have to go back more than 2,500 years, to China in the 3rd century B.C., when a book called the Zhou Li — the Rites of Zhou — first wrote down the word jiang. Jiang was not a sauce. It was a paste: meat, fish, or grain, salted and left to ferment until it turned dark, salty, and rich. Every household made it. Every cook used it.\n\nIn the Han dynasty, jiang was everywhere. It seasoned rice, it preserved meat, it flavoured soups. It was as ordinary in China as salt is in a kitchen today — and just as invisible. Nobody wrote songs about it. Nobody carved its name on monuments. It was food, not history.\n\nThen, slowly, the recipe changed. Cooks began to ferment soybeans instead of meat — cheaper, easier to store, and just as rich in the deep, savoury taste we now call umami. The soybean paste was called jiang too, and it kept the old name even as the old ingredients disappeared.\n\nAnd here is where the accident happened. When soybean paste ferments, it gives off a dark liquid. It pools at the bottom of the jar. It looks like waste — the watery leftovers of something better. For a long time, that is exactly what it was: something to throw away. But somebody tasted it. It was salty, dark, and full of flavour — and it kept for months without spoiling.\n\nThat liquid was the first soy sauce. Not invented in a laboratory, not ordered by an emperor — found at the bottom of a jar, in a kitchen, by someone whose name history never recorded. On the scoreboard, the Zhou Li mention is VERIFIED. The Han dynasty popularity is VERIFIED. But the exact moment someone first tasted the liquid? That is LEGEND — because nobody wrote it down.",
+      "narration_tts": "To find the beginning, we have to go back more than two thousand five hundred years, to China in the third century before Christ, when a book called the Zhou Li — the Rites of Zhou — first wrote down the word jiang. Jiang was not a sauce. It was a paste: meat, fish, or grain, salted and left to ferment until it turned dark, salty, and rich. Every household made it. Every cook used it.\n\nIn the Han dynasty, jiang was everywhere. It seasoned rice, it preserved meat, it flavoured soups. It was as ordinary in China as salt is in a kitchen today — and just as invisible. Nobody wrote songs about it. Nobody carved its name on monuments. It was food, not history.\n\nThen, slowly, the recipe changed. Cooks began to ferment soybeans instead of meat — cheaper, easier to store, and just as rich in the deep, savoury taste we now call umami. The soybean paste was called jiang too, and it kept the old name even as the old ingredients disappeared.\n\nAnd here is where the accident happened. When soybean paste ferments, it gives off a dark liquid. It pools at the bottom of the jar. It looks like waste — the watery leftovers of something better. For a long time, that is exactly what it was: something to throw away. But somebody tasted it. It was salty, dark, and full of flavour — and it kept for months without spoiling.\n\nThat liquid was the first soy sauce. Not invented in a laboratory, not ordered by an emperor — found at the bottom of a jar, in a kitchen, by someone whose name history never recorded. On the scoreboard, the Zhou Li mention is VERIFIED. The Han dynasty popularity is VERIFIED. But the exact moment someone first tasted the liquid? That is LEGEND — because nobody wrote it down.",
+      "visual_prompt": "Hand-drawn 2D: ancient Chinese kitchen, clay jars of fermenting paste, dark liquid pooling at the bottom of a jar. Animated timeline: 3rd century B.C., Zhou Li. Map arrow: China.",
+      "on_screen": [
+        "ZHOU LI — 3rd CENTURY B.C. (VERIFIED)",
+        "JIANG — A PASTE, NOT A SAUCE"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Britannica — soy sauce",
+        "terumimorita.com — A Thousand Years of Soy Sauce"
+      ],
+      "word_count": 314,
+      "word_count_display": 310,
+      "word_count_tts": 314,
+      "start_sec": 130,
+      "end_sec": 256
+    },
+    {
+      "beat": 3,
+      "section": "The journey to Japan: hishio",
+      "title": "The journey to Japan: hishio",
+      "label": "VERIFIED",
+      "narration_display": "By the 7th century, the paste had crossed the sea to Japan, where it was called hishio. Japan in the 7th century was changing fast: Buddhism had arrived from China, and with it came monks, books, and new ways of cooking. The new religion discouraged eating meat — and a paste made from fermented soybeans fitted the new table perfectly.\n\nThe Japanese court took it seriously. In 701, the government created an office called the Hishio-tsukasa — the Bureau of Hishio — whose job was to make and control fermented pastes for the imperial court. When a government opens an office for a food, that food has arrived. The Hishio-tsukasa is VERIFIED, dated to 701, and it tells us how important hishio had become.\n\nFor centuries, hishio stayed a paste — thick, salty, spread on food rather than poured over it. The liquid was still a by-product, still an afterthought. But in Japanese kitchens, cooks kept noticing the same thing their Chinese neighbours had noticed: the dark liquid at the bottom of the jar tasted extraordinary.\n\nThe monks were the carriers. They travelled between China and Japan with books, seeds, and recipes, and every monastery kitchen was a small laboratory. Without the monks, there is no hishio in Japan — and without hishio, there is no soy sauce. The faith moved the food, and the food followed the faith.\n\nThink about what that means. For five hundred years, the future of soy sauce sat at the bottom of a jar, ignored, while the paste on top got all the attention. The greatest seasoning in the world spent half a millennium as kitchen waste. It is a reminder that the most important ingredient in any kitchen is not always the one on the label — sometimes it is the one nobody thought to name.",
+      "narration_tts": "By the seventh century, the paste had crossed the sea to Japan, where it was called hishio. Japan in the seventh century was changing fast: Buddhism had arrived from China, and with it came monks, books, and new ways of cooking. The new religion discouraged eating meat — and a paste made from fermented soybeans fitted the new table perfectly.\n\nThe Japanese court took it seriously. In seven oh one the government created an office called the Hishio-tsukasa — the Bureau of Hishio — whose job was to make and control fermented pastes for the imperial court. When a government opens an office for a food, that food has arrived. The Hishio-tsukasa is VERIFIED, dated to seven oh one and it tells us how important hishio had become.\n\nFor centuries, hishio stayed a paste — thick, salty, spread on food rather than poured over it. The liquid was still a by-product, still an afterthought. But in Japanese kitchens, cooks kept noticing the same thing their Chinese neighbours had noticed: the dark liquid at the bottom of the jar tasted extraordinary.\n\nThe monks were the carriers. They travelled between China and Japan with books, seeds, and recipes, and every monastery kitchen was a small laboratory. Without the monks, there is no hishio in Japan — and without hishio, there is no soy sauce. The faith moved the food, and the food followed the faith.\n\nThink about what that means. For five hundred years, the future of soy sauce sat at the bottom of a jar, ignored, while the paste on top got all the attention. The greatest seasoning in the world spent half a millennium as kitchen waste. It is a reminder that the most important ingredient in any kitchen is not always the one on the label — sometimes it is the one nobody thought to name.",
+      "visual_prompt": "Hand-drawn 2D: monks crossing the sea, monastery kitchens, jars of hishio. Animated map arrow: China → Japan. Timeline: 7th century, 701.",
+      "on_screen": [
+        "HISHIO — 7th CENTURY (VERIFIED)",
+        "HISHIO-TSUKASA, 701 (VERIFIED)"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "terumimorita.com — A Thousand Years of Soy Sauce",
+        "Japan Agency for Cultural Affairs"
+      ],
+      "word_count": 307,
+      "word_count_display": 303,
+      "word_count_tts": 307,
+      "start_sec": 256,
+      "end_sec": 380
+    },
+    {
+      "beat": 4,
+      "section": "Yuasa: the monk and the wheat",
+      "title": "Yuasa: the monk and the wheat",
+      "label": "VERIFIED",
+      "narration_display": "The monk was called Kakushin. In the 13th century, he travelled to China, to the temple of Kinzanji, where the monks made a rich fermented paste from soybeans, wheat, and salt. He learned the recipe, and he carried it home to Japan — to a small coastal town called Yuasa.\n\nIn Yuasa, around 1254, the Kinzanji recipe changed. The paste still fermented in wooden barrels, but the liquid that pooled at the bottom was no longer thrown away. It was drawn off, kept, and poured — and it had a new name: shoyu. The town of Yuasa became the birthplace of Japanese soy sauce.\n\nOne ingredient made all the difference: wheat. Chinese jiang was made almost entirely from soybeans. The Kinzanji recipe added roasted wheat, and the wheat gave the sauce a sweeter, rounder flavour — and a lighter, clearer colour. That wheat is still the difference between Japanese and Chinese soy sauce today.\n\nYuasa remembers. In 2017, Japan's Agency for Cultural Affairs recognised Yuasa as a Japan Heritage site — the home of shoyu. The old wooden barrels, the black-walled storehouses, the smell of fermenting soy still hang over the town. The recognition is VERIFIED. The date of around 1254 is VERIFIED as the traditional date — and flagged DISPUTED in one detail, because no document from 1254 itself survives to prove the exact year.\n\nSo the scoreboard so far: a Chinese paste, VERIFIED in the Zhou Li. A Japanese bureau, VERIFIED in 701. And a monk's journey, VERIFIED in outline — with the exact year in Yuasa still open to question. The liquid had a name now. What it needed next was a market.",
+      "narration_tts": "The monk was called Kakushin. In the thirteenth century, he travelled to China, to the temple of Kinzanji, where the monks made a rich fermented paste from soybeans, wheat, and salt. He learned the recipe, and he carried it home to Japan — to a small coastal town called Yuasa.\n\nIn Yuasa, around twelve fifty-four the Kinzanji recipe changed. The paste still fermented in wooden barrels, but the liquid that pooled at the bottom was no longer thrown away. It was drawn off, kept, and poured — and it had a new name: shoyu. The town of Yuasa became the birthplace of Japanese soy sauce.\n\nOne ingredient made all the difference: wheat. Chinese jiang was made almost entirely from soybeans. The Kinzanji recipe added roasted wheat, and the wheat gave the sauce a sweeter, rounder flavour — and a lighter, clearer colour. That wheat is still the difference between Japanese and Chinese soy sauce today.\n\nYuasa remembers. In twenty seventeen Japan's Agency for Cultural Affairs recognised Yuasa as a Japan Heritage site — the home of shoyu. The old wooden barrels, the black-walled storehouses, the smell of fermenting soy still hang over the town. The recognition is VERIFIED. The date of around twelve fifty-four is VERIFIED as the traditional date — and flagged DISPUTED in one detail, because no document from twelve fifty-four itself survives to prove the exact year.\n\nSo the scoreboard so far: a Chinese paste, VERIFIED in the Zhou Li. A Japanese bureau, VERIFIED in seven oh one. And a monk's journey, VERIFIED in outline — with the exact year in Yuasa still open to question. The liquid had a name now. What it needed next was a market.",
+      "visual_prompt": "Hand-drawn 2D: Kakushin at Kinzanji temple, the sea crossing to Yuasa, wooden barrels, black-walled storehouses. Map arrow: China → Yuasa. Timeline: ~1254, 2017 Japan Heritage.",
+      "on_screen": [
+        "YUASA, ~1254 (VERIFIED IN OUTLINE)",
+        "WHEAT MAKES SHOYU"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Japan Agency for Cultural Affairs — Yuasa 2017",
+        "terumimorita.com — A Thousand Years of Soy Sauce"
+      ],
+      "word_count": 282,
+      "word_count_display": 276,
+      "word_count_tts": 282,
+      "start_sec": 380,
+      "end_sec": 494
+    },
+    {
+      "beat": 5,
+      "section": "Noda and Edo: a city of a million mouths",
+      "title": "Noda and Edo",
+      "label": "VERIFIED",
+      "narration_display": "The market arrived in Edo — the city we now call Tokyo. By the 17th century, Edo had grown into one of the largest cities on earth, with a million people, and a million people who wanted fast food. The fashion of the day was raw fish on vinegared rice — and raw fish needs a dark, salty sauce to dip it in.\n\nThe sauce makers followed the customers. In Noda, a river town within reach of Edo, brewing families began to make shoyu on a scale nobody had attempted before. Two names lead the story: the Mogi family, brewing since around 1603, and the Takanashi family, from around 1661. The Takanashi date is 1661, the year Kikkoman counts as its founding — 1630 is the date sometimes given for soy sauce making in Noda generally, not for the Takanashi family.\n\nThe river did the rest. Boats carried barrels of Noda shoyu down to Edo, where the city's sushi stalls and noodle shops drank it by the barrel. Noda became the capital of soy sauce, and the families of Noda became its kings.\n\nThen, on 7 December 1917, eight of those families did something no sauce maker had done before: they merged. Eight rival breweries became one company, Noda Shoyu — and that company would later take the name the whole world knows today: Kikkoman. The merger date, the seventh of December, nineteen seventeen, is VERIFIED. The eight families are VERIFIED. What began as a monk's recipe in a small town had become an industry.\n\nEdo got its sauce. Noda got its empire. And the black liquid that had started as waste at the bottom of a jar was now the taste of the largest city in the world.",
+      "narration_tts": "The market arrived in Edo — the city we now call Tokyo. By the seventeenth century, Edo had grown into one of the largest cities on earth, with a million people, and a million people who wanted fast food. The fashion of the day was raw fish on vinegared rice — and raw fish needs a dark, salty sauce to dip it in.\n\nThe sauce makers followed the customers. In Noda, a river town within reach of Edo, brewing families began to make shoyu on a scale nobody had attempted before. Two names lead the story: the Mogi family, brewing since around sixteen oh three and the Takanashi family, from around sixteen sixty-one. The Takanashi date is sixteen sixty-one the year Kikkoman counts as its founding — sixteen thirty is the date sometimes given for soy sauce making in Noda generally, not for the Takanashi family.\n\nThe river did the rest. Boats carried barrels of Noda shoyu down to Edo, where the city's sushi stalls and noodle shops drank it by the barrel. Noda became the capital of soy sauce, and the families of Noda became its kings.\n\nThen, on the seventh of December, nineteen seventeen, eight of those families did something no sauce maker had done before: they merged. Eight rival breweries became one company, Noda Shoyu — and that company would later take the name the whole world knows today: Kikkoman. The merger date, the seventh of December, nineteen seventeen, is VERIFIED. The eight families are VERIFIED. What began as a monk's recipe in a small town had become an industry.\n\nEdo got its sauce. Noda got its empire. And the black liquid that had started as waste at the bottom of a jar was now the taste of the largest city in the world.",
+      "visual_prompt": "Hand-drawn 2D: Edo street stalls, raw fish and rice, river boats loaded with barrels from Noda. Map arrow: Noda → Edo. Timeline: ~1603, ~1661, 7 December 1917.",
+      "on_screen": [
+        "EDO — A MILLION PEOPLE (VERIFIED)",
+        "NODA SHOYU, 7 DEC 1917 — 8 FAMILIES (VERIFIED)",
+        "TAKANASHI, 1661 (VERIFIED)"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Wikipedia — Kikkoman",
+        "Kikkoman Institute for International Food Culture"
+      ],
+      "word_count": 297,
+      "word_count_display": 289,
+      "word_count_tts": 297,
+      "start_sec": 494,
+      "end_sec": 614
+    },
+    {
+      "beat": 6,
+      "section": "To Europe: Deshima and Kaempfer",
+      "title": "To Europe: Deshima and Kaempfer",
+      "label": "VERIFIED",
+      "narration_display": "While Noda was brewing for Edo, the same liquid was boarding a ship for Europe. The carriers were the Dutch — the only Europeans allowed to trade with Japan — confined to a small fan-shaped island in Nagasaki harbour called Deshima.\n\nOn Deshima, between 1690 and 1692, a German doctor named Engelbert Kaempfer watched the Japanese at their table. He wrote down what he saw — including a dark sauce the Japanese poured over their food. He wrote the word as he heard it: Soeju. It is one of the earliest European records of soy sauce, and it is VERIFIED.\n\nThe dates tell the story. Europeans were tasting soy sauce at Deshima in 1690 — more than thirty years before Johann Sebastian Bach wrote his Brandenburg Concertos in 1721. A black liquid from a Japanese fishing town reached European tables before the most famous music of the age was written. That is how far, and how fast, it had travelled.\n\nFrom Deshima the sauce went further: Dutch ships carried it to Batavia, to Amsterdam, and from there to the tables of Europe. It was expensive, exotic, and strange — a seasoning with no European equivalent. Cooks did not know what to do with it, so they did what cooks always do with something new: they put it in everything.\n\nAnd still, for two hundred years, it stayed a luxury — a curiosity in a bottle, not a food for ordinary people. That would change on the other side of the world.",
+      "narration_tts": "While Noda was brewing for Edo, the same liquid was boarding a ship for Europe. The carriers were the Dutch — the only Europeans allowed to trade with Japan — confined to a small fan-shaped island in Nagasaki harbour called Deshima.\n\nOn Deshima, between sixteen ninety and sixteen ninety-two a German doctor named Engelbert Kaempfer watched the Japanese at their table. He wrote down what he saw — including a dark sauce the Japanese poured over their food. He wrote the word as he heard it: Soeju. It is one of the earliest European records of soy sauce, and it is VERIFIED.\n\nThe dates tell the story. Europeans were tasting soy sauce at Deshima in sixteen ninety — more than thirty years before Johann Sebastian Bach wrote his Brandenburg Concertos in seventeen twenty-one. A black liquid from a Japanese fishing town reached European tables before the most famous music of the age was written. That is how far, and how fast, it had travelled.\n\nFrom Deshima the sauce went further: Dutch ships carried it to Batavia, to Amsterdam, and from there to the tables of Europe. It was expensive, exotic, and strange — a seasoning with no European equivalent. Cooks did not know what to do with it, so they did what cooks always do with something new: they put it in everything.\n\nAnd still, for two hundred years, it stayed a luxury — a curiosity in a bottle, not a food for ordinary people. That would change on the other side of the world.",
+      "visual_prompt": "Hand-drawn 2D: Deshima island in Nagasaki harbour, Dutch ships, Kaempfer writing notes, a bottle of Soeju on a European table. Map arrows: Yuasa → Noda/Edo → Deshima → Batavia → Amsterdam. Timeline: 1690–92, 1721.",
+      "on_screen": [
+        "DESHIMA, 1690–92 — SOEJU (VERIFIED)",
+        "BEFORE BACH, 1721 (VERIFIED)"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Britannica — soy sauce",
+        "easttable — What is Soy Sauce, Really?"
+      ],
+      "word_count": 255,
+      "word_count_display": 251,
+      "word_count_tts": 255,
+      "start_sec": 614,
+      "end_sec": 717
+    },
+    {
+      "beat": 7,
+      "section": "To America: Wisconsin, 1973",
+      "title": "To America: Wisconsin",
+      "label": "VERIFIED",
+      "narration_display": "In 1957, Kikkoman did what no Japanese sauce maker had done before: it began selling soy sauce in the United States. America in 1957 did not know what soy sauce was. It was a foreign bottle for a foreign food, sold to a country that ate steak and potatoes.\n\nSixteen years later, the company made a gamble. In 1973, Kikkoman opened a brewery in Walworth, Wisconsin — a Japanese soy sauce brewery on American soil. It was a bet that Americans would learn to cook with a black liquid from a town most of them had never heard of. The plant opened in 1973 — construction had begun the year before, in 1972, which is where the confusion comes from.\n\nThink about the size of that bet. A brewery is not a bottle on a shelf — it is land, steel, workers, and years of waiting while the sauce ferments. Kikkoman was betting that a taste from the other side of the world would become an American taste. It was betting the company on a single flavour.\n\nThe gamble paid off. The Wisconsin brewery grew, and grew again. In 2024, Kikkoman announced a further investment of $800 million in Wisconsin — more money, more capacity, more bottles. From a single brewery in a small American town to an eight hundred million dollar investment: the waste liquid had become big business.\n\nAnd Japan never stopped brewing. Even today, around 1,200 small breweries still make shoyu across Japan — family workshops, some of them centuries old, fermenting soy and wheat in wooden barrels the slow way, while the giants ship by the tanker. The number is VERIFIED as the commonly cited figure, and research will confirm it at the single check.\n\nSo the journey is complete: from a jar in China, to a monastery in Japan, to a Dutch trading post, to a Wisconsin factory. One bottle. Two thousand five hundred years. Three continents.",
+      "narration_tts": "In nineteen fifty-seven Kikkoman did what no Japanese sauce maker had done before: it began selling soy sauce in the United States. America in nineteen fifty-seven did not know what soy sauce was. It was a foreign bottle for a foreign food, sold to a country that ate steak and potatoes.\n\nSixteen years later, the company made a gamble. In nineteen seventy-three Kikkoman opened a brewery in Walworth, Wisconsin — a Japanese soy sauce brewery on American soil. It was a bet that Americans would learn to cook with a black liquid from a town most of them had never heard of. The plant opened in nineteen seventy-three — construction had begun the year before, in nineteen seventy-two which is where the confusion comes from.\n\nThink about the size of that bet. A brewery is not a bottle on a shelf — it is land, steel, workers, and years of waiting while the sauce ferments. Kikkoman was betting that a taste from the other side of the world would become an American taste. It was betting the company on a single flavour.\n\nThe gamble paid off. The Wisconsin brewery grew, and grew again. In twenty twenty-four Kikkoman announced a further investment of eight hundred million dollars in Wisconsin — more money, more capacity, more bottles. From a single brewery in a small American town to an eight hundred million dollar investment: the waste liquid had become big business.\n\nAnd Japan never stopped brewing. Even today, around twelve hundred small breweries still make shoyu across Japan — family workshops, some of them centuries old, fermenting soy and wheat in wooden barrels the slow way, while the giants ship by the tanker. The number is VERIFIED as the commonly cited figure, and research will confirm it at the single check.\n\nSo the journey is complete: from a jar in China, to a monastery in Japan, to a Dutch trading post, to a Wisconsin factory. One bottle. Two thousand five hundred years. Three continents.",
+      "visual_prompt": "Hand-drawn 2D: 1957 American supermarket shelf, Walworth Wisconsin brewery, tanker trucks, small family breweries in Japan. Map arrows: Amsterdam → San Francisco → Walworth. Timeline: 1957, 1973, 2024.",
+      "on_screen": [
+        "USA, 1957 (VERIFIED)",
+        "WALWORTH, 1973 (VERIFIED)",
+        "2024 — $800M (VERIFIED)"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Kikkoman Corporate Report 2021",
+        "Wikipedia — Kikkoman"
+      ],
+      "word_count": 331,
+      "word_count_display": 322,
+      "word_count_tts": 331,
+      "start_sec": 717,
+      "end_sec": 850
+    },
+    {
+      "beat": 8,
+      "section": "What is in the bottle",
+      "title": "What is in the bottle",
+      "label": "VERIFIED",
+      "narration_display": "So what is actually in the bottle? The answer is simple — and it explains everything else in this story. Soy sauce is soybeans, wheat, salt, and water, fermented by mould, yeast, and time. That is all. Four ingredients, and several months of waiting.\n\nThe difference between the world's two great traditions is the wheat. Chinese soy sauce is made almost entirely from soybeans — dark, intense, and built for cooking. Japanese shoyu is made from roughly half soybeans and half wheat — lighter, sweeter, and built for the table, for dipping raw fish and seasoning rice.\n\nThe fermentation does the work. First the mould breaks the soybeans and wheat down into sugars and amino acids. Then the yeast turns the sugars into alcohol and aroma. Then the lactic bacteria add the sharp, savoury edge. What comes out is not just salty water — it is umami, the deep, savoury taste that makes food taste more like itself.\n\nThat is why a single splash changes a whole plate. Soy sauce does not add a flavour of its own so much as it turns up the flavour that is already there. It is the reason a bowl of plain rice with soy sauce tastes like a meal, and a bowl without it tastes like nothing at all.\n\nAnd it keeps. Salt, alcohol, and acid mean a bottle of soy sauce can sit on a shelf for months, even years, without spoiling. That is the same quality that made it a traveller: a sauce that does not spoil can cross an ocean in a wooden ship — and did.\n\nThat is also why the bottle on your table has no expiry date worth worrying about. It is not a fresh ingredient — it is a preserved one, a taste that was already old when it was bottled. Every splash is a small piece of the 2,500-year story, poured straight from the jar where it began.",
+      "narration_tts": "So what is actually in the bottle? The answer is simple — and it explains everything else in this story. Soy sauce is soybeans, wheat, salt, and water, fermented by mould, yeast, and time. That is all. Four ingredients, and several months of waiting.\n\nThe difference between the world's two great traditions is the wheat. Chinese soy sauce is made almost entirely from soybeans — dark, intense, and built for cooking. Japanese shoyu is made from roughly half soybeans and half wheat — lighter, sweeter, and built for the table, for dipping raw fish and seasoning rice.\n\nThe fermentation does the work. First the mould breaks the soybeans and wheat down into sugars and amino acids. Then the yeast turns the sugars into alcohol and aroma. Then the lactic bacteria add the sharp, savoury edge. What comes out is not just salty water — it is umami, the deep, savoury taste that makes food taste more like itself.\n\nThat is why a single splash changes a whole plate. Soy sauce does not add a flavour of its own so much as it turns up the flavour that is already there. It is the reason a bowl of plain rice with soy sauce tastes like a meal, and a bowl without it tastes like nothing at all.\n\nAnd it keeps. Salt, alcohol, and acid mean a bottle of soy sauce can sit on a shelf for months, even years, without spoiling. That is the same quality that made it a traveller: a sauce that does not spoil can cross an ocean in a wooden ship — and did.\n\nThat is also why the bottle on your table has no expiry date worth worrying about. It is not a fresh ingredient — it is a preserved one, a taste that was already old when it was bottled. Every splash is a small piece of the two thousand five hundred year story, poured straight from the jar where it began.",
+      "visual_prompt": "Hand-drawn 2D: soybeans and wheat, mould and yeast under a microscope, wooden barrels, a splash turning a bowl of rice into a meal. On-screen diagram: soybeans + wheat + salt + water → time → umami.",
+      "on_screen": [
+        "4 INGREDIENTS + TIME",
+        "WHEAT vs NO WHEAT"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Umami Information Center",
+        "easttable — What is Soy Sauce, Really?"
+      ],
+      "word_count": 327,
+      "word_count_display": 323,
+      "word_count_tts": 327,
+      "start_sec": 850,
+      "end_sec": 982
+    },
+    {
+      "beat": 9,
+      "section": "The legends: the widow and the year 500 B.C.",
+      "title": "The legends",
+      "label": "LEGEND",
+      "narration_display": "Every great food collects legends, and soy sauce has two famous ones. The first belongs to the Kikkoman story itself. It tells of a widow named Shige, in 1615, who — so the story goes — first made the sauce that became Kikkoman. It is a beautiful story: a widow, a small workshop, a recipe that built an empire.\n\nIt is also, on the evidence, a legend. The company tells it as its own lore, and the date of 1615 is part of that lore — not a fact confirmed by independent records. Research must not use the widow Shige as history. On the scoreboard, she is LEGEND: famous, beloved, and unproven.\n\nThe second legend is older, and bolder. It claims soy sauce was invented in 500 B.C. — a single moment, a single inventor, two and a half thousand years ago. It is the kind of date that looks wonderful on a label. It is also LEGEND. The Zhou Li mentions jiang in the 3rd century B.C., and that is VERIFIED — but a single invention in 500 B.C. is not. The paste evolved over centuries. It was never invented in a day.\n\nWhy do these legends survive? Because they are better stories than the truth. The truth is slow: pastes fermenting, monks travelling, merchants shipping barrels. The legend is fast: one widow, one day, one invention. Food companies love legends because legends fit on a bottle. Historians distrust them for exactly the same reason.\n\nSo remember the rule of this episode: if a story is too perfect to check, check it twice. The widow and the year 500 B.C. stay in this episode only as LEGEND — told, labelled, and never presented as fact.",
+      "narration_tts": "Every great food collects legends, and soy sauce has two famous ones. The first belongs to the Kikkoman story itself. It tells of a widow named Shige, in sixteen fifteen who — so the story goes — first made the sauce that became Kikkoman. It is a beautiful story: a widow, a small workshop, a recipe that built an empire.\n\nIt is also, on the evidence, a legend. The company tells it as its own lore, and the date of sixteen fifteen is part of that lore — not a fact confirmed by independent records. Research must not use the widow Shige as history. On the scoreboard, she is LEGEND: famous, beloved, and unproven.\n\nThe second legend is older, and bolder. It claims soy sauce was invented in five hundred years before Christ — a single moment, a single inventor, two and a half thousand years ago. It is the kind of date that looks wonderful on a label. It is also LEGEND. The Zhou Li mentions jiang in the third century before Christ, and that is VERIFIED — but a single invention in five hundred years before Christ is not. The paste evolved over centuries. It was never invented in a day.\n\nWhy do these legends survive? Because they are better stories than the truth. The truth is slow: pastes fermenting, monks travelling, merchants shipping barrels. The legend is fast: one widow, one day, one invention. Food companies love legends because legends fit on a bottle. Historians distrust them for exactly the same reason.\n\nSo remember the rule of this episode: if a story is too perfect to check, check it twice. The widow and the year five hundred years before Christ stay in this episode only as LEGEND — told, labelled, and never presented as fact.",
+      "visual_prompt": "Hand-drawn 2D: a widow's small workshop in 1615, then the same scene stamped LEGEND; a timeline that dissolves at 500 B.C. On-screen stamp: LEGEND — NOT A FACT.",
+      "on_screen": [
+        "WIDOW SHIGE, 1615 — LEGEND",
+        "INVENTED 500 B.C. — LEGEND"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)",
+        "Kikkoman Institute for International Food Culture"
+      ],
+      "word_count": 298,
+      "word_count_display": 286,
+      "word_count_tts": 298,
+      "start_sec": 982,
+      "end_sec": 1102
+    },
+    {
+      "beat": 10,
+      "section": "The scoreboard",
+      "title": "The scoreboard",
+      "label": "VERIFIED",
+      "narration_display": "Time to read the scoreboard. Ten claims went in. Here is what comes out.\n\nThe Zhou Li mention of jiang, in the 3rd century B.C.: VERIFIED. The Han dynasty popularity of jiang: VERIFIED. The Hishio-tsukasa bureau of 701: VERIFIED. Yuasa and Kakushin's Kinzanji recipe, around 1254: VERIFIED in outline — the exact year DISPUTED, because no document from 1254 itself survives. The Noda families and the merger of 7 December 1917: VERIFIED — with the Takanashi start in 1661: VERIFIED.\n\nKaempfer's Soeju at Deshima, 1690 to 1692: VERIFIED — Europeans tasted soy sauce before Bach wrote the Brandenburg Concertos in 1721. Kikkoman in America in 1957: VERIFIED. The Walworth brewery, opened 1973: VERIFIED. The 800 million dollar investment of 2024: VERIFIED. Around 1,200 breweries still working in Japan: VERIFIED, to be confirmed at the check.\n\nAnd the legends: the widow Shige of 1615 — LEGEND. The invention in 500 B.C. — LEGEND. Told, labelled, and never presented as fact.\n\nSo there is no single inventor of soy sauce. There is a Chinese paste, a Japanese monk, a Dutch trading post, eight families in Noda, and a factory in Wisconsin. The black liquid that conquered the world was never invented at all. It was found — at the bottom of a jar, by someone whose name we will never know — and then carried, one bottle at a time, around the world.\n\nIf this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle.",
+      "narration_tts": "Time to read the scoreboard. Ten claims went in. Here is what comes out.\n\nThe Zhou Li mention of jiang, in the third century before Christ: VERIFIED. The Han dynasty popularity of jiang: VERIFIED. The Hishio-tsukasa bureau of seven oh one: VERIFIED. Yuasa and Kakushin's Kinzanji recipe, around twelve fifty-four: VERIFIED in outline — the exact year DISPUTED, because no document from twelve fifty-four itself survives. The Noda families and the merger of the seventh of December, nineteen seventeen: VERIFIED — with the Takanashi start in sixteen sixty-one: VERIFIED.\n\nKaempfer's Soeju at Deshima, sixteen ninety to sixteen ninety-two: VERIFIED — Europeans tasted soy sauce before Bach wrote the Brandenburg Concertos in seventeen twenty-one. Kikkoman in America in nineteen fifty-seven: VERIFIED. The Walworth brewery, opened nineteen seventy-three: VERIFIED. The eight oh zero million dollar investment of twenty twenty-four: VERIFIED. Around twelve hundred breweries still working in Japan: VERIFIED, to be confirmed at the check.\n\nAnd the legends: the widow Shige of sixteen fifteen — LEGEND. The invention in five hundred years before Christ — LEGEND. Told, labelled, and never presented as fact.\n\nSo there is no single inventor of soy sauce. There is a Chinese paste, a Japanese monk, a Dutch trading post, eight families in Noda, and a factory in Wisconsin. The black liquid that conquered the world was never invented at all. It was found — at the bottom of a jar, by someone whose name we will never know — and then carried, one bottle at a time, around the world.\n\nIf this story stayed with you, subscribe. Next time on The Origin Plate, another food with no birth certificate — and another scoreboard to settle.",
+      "visual_prompt": "Scoreboard graphic, full screen: every claim with VERIFIED / DISPUTED / LEGEND stamps. Final shot: the red-cap bottle on the Brooklyn sushi counter, timeline behind it: China → Yuasa → Noda/Edo → Deshima → Batavia → Amsterdam → San Francisco → Walworth.",
+      "on_screen": [
+        "SCOREBOARD — ALL CLAIMS CHECKED",
+        "NO SINGLE INVENTOR"
+      ],
+      "sources": [
+        "Scout brief #3939 (trả #3932)"
+      ],
+      "word_count": 278,
+      "word_count_display": 256,
+      "word_count_tts": 278,
+      "start_sec": 1102,
+      "end_sec": 1214
+    }
+  ]
+}

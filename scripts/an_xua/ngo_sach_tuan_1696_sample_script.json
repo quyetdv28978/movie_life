@@ -1,0 +1,457 @@
+{
+  "ep_id": "ngo_sach_tuan_1696_sample",
+  "series": "an_xua",
+  "episode": "sample",
+  "title": "Ngô Sách Tuân — Trích đoạn mẫu bàn hồ sơ động (Lời cẩn án)",
+  "title_vi": "Ngô Sách Tuân — Trích đoạn mẫu bàn hồ sơ động (Lời cẩn án)",
+  "language": "Tiếng Việt có dấu",
+  "ref": "techlead #3931 (từ lệnh #3927 của Quyet) + pilot A2 ngo_sach_tuan_1696_hybrid (CĐ0 gửi research #3048; research #3046 kết luận vụ án chỉ năm 1696)",
+  "style": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân; giả thuyết ghi rõ là giả thuyết; ảnh minh họa vẽ tay màu nước + mực tàu trên giấy dó, tông ấm cổ, góc rộng, không cận mặt, không chữ trong ảnh (theo style guide Chuyện Xưa Chill Dễ Ngủ)",
+  "style_analysis": {
+    "angle": "Trích đoạn mẫu 60s (4 beat mấu chốt của pilot A2) cho video mẫu bàn hồ sơ động (A): quyển thi — gian lận — lời cẩn án — người chép sử. Narration giữ nguyên 100% từ pilot A2, chỉ bổ sung block evidence mỗi beat.",
+    "tone": "Giọng tả sử trầm, chậm, đều; câu ngắn; kể bằng lời mình theo sử liệu, không giật gân",
+    "pace": "Chậm, đều — 4 beats x 15 giây",
+    "voice": {
+      "engine": "KorvaTTS",
+      "voice_id": "huu_dat",
+      "lang": "vi"
+    },
+    "source_ep_id": "ngo_sach_tuan_1696_hybrid",
+    "source_beats": [
+      5,
+      6,
+      10,
+      11
+    ],
+    "sample_purpose": "Video mẫu (A) bàn hồ sơ động cho Quyet duyệt sớm — không phải tập dài mới"
+  },
+  "disclaimer": "Narration giữ nguyên 100% từ pilot A2 (research #3046 đã kết luận vụ án chỉ diễn ra năm 1696; năm 1697 chỉ là năm mất của Ngô Sách Tuân theo niên biểu, ngày thi hành án không nguồn nào chép rõ). Block evidence là dữ liệu sơ đồ mới cho template (A): tọa độ pins x,y (thang 0–1000) là sơ đồ — editor/AGY căn lại theo ảnh CĐ1 thật; highlight_word_range tính theo từ trong narration_tts để khớp PhoWhisper ở 4 beat đinh. Không ảnh thi thể / hiện trường máu thật (M-07).",
+  "sources": [
+    "Khâm định Việt sử thông giám cương mục, quyển 34 (nguồn chính — toàn bộ diễn biến + Lời cẩn án)",
+    "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn",
+    "Phan Huy Chú, Lịch triều hiến chương loại chí, \"Khoa mục chí\" (bối cảnh tổ chức trường thi thời Lê Trung Hưng)",
+    "Dân Việt — \"Bị khép tội thắt cổ chết vì tự ý sửa điểm bài thi\": https://danviet.vn/bi-khep-toi-that-co-chet-vi-tu-y-sua-diem-bai-thi-7777896475-d639131.html",
+    "Kenh14 — \"Người xưa chống gian lận thi cử như thế nào?\": https://kenh14.vn/nguoi-xua-chong-gian-lan-thi-cu-nhu-the-nao-20220814190347907.chn",
+    "Wikipedia tiếng Việt — \"Trịnh Căn\" (đối chiếu mốc, lưu ý: bài này ghi kỳ thi năm 1697, mâu thuẫn Bính Tý 1696 — xem research #3046): https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_C%C4%83n",
+    "Research #3046 (kết luận 1696/1697) + brief đầy đủ #3047 của scout (trả #3044)"
+  ],
+  "fact_check_sources": [
+    "Khâm định Việt sử thông giám cương mục, quyển 34",
+    "Đại Việt sử ký toàn thư tục biên",
+    "Phan Huy Chú, Lịch triều hiến chương loại chí, \"Khoa mục chí\"",
+    "Dân Việt (https://danviet.vn/bi-khep-toi-that-co-chet-vi-tu-y-sua-diem-bai-thi-7777896475-d639131.html)",
+    "Kenh14 (https://kenh14.vn/nguoi-xua-chong-gian-lan-thi-cu-nhu-the-nao-20220814190347907.chn)",
+    "Research #3046 — kết luận 1696, không có diễn biến 1697"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Ngô Sách Tuân",
+      "type": "nhân vật",
+      "note": "đọc 'Ngô Sách Tuân', nhân vật chính pilot A2"
+    },
+    {
+      "name": "Lê Hy",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Hy', Tham tụng, người nhờ vả"
+    },
+    {
+      "name": "Lê Thuyên",
+      "type": "nhân vật",
+      "note": "đọc 'Lê Thuyên', con trai Lê Hy"
+    },
+    {
+      "name": "Tô Hinh",
+      "type": "nhân vật",
+      "note": "đọc 'Tô Hinh', học trò của Lê Hy"
+    },
+    {
+      "name": "Ngô Hải",
+      "type": "nhân vật",
+      "note": "đọc 'Ngô Hải', Phó đô ngự sử, Đề điệu trường thi Thanh Hóa"
+    },
+    {
+      "name": "Phan Tự Cường",
+      "type": "nhân vật",
+      "note": "đọc 'Phan Tự Cường', Tham chính Thanh Hóa, người tố cáo"
+    },
+    {
+      "name": "Trịnh Căn",
+      "type": "nhân vật",
+      "note": "đọc 'Trịnh Căn', chúa Trịnh nắm quyền thực tế"
+    },
+    {
+      "name": "Tam Sơn",
+      "type": "địa danh",
+      "note": "đọc 'Tam Sơn', quê Ngô Sách Tuân, nay thuộc thị xã Từ Sơn, Bắc Ninh"
+    },
+    {
+      "name": "Đông Ngàn",
+      "type": "địa danh",
+      "note": "đọc 'Đông Ngàn', huyện quê Ngô Sách Tuân"
+    },
+    {
+      "name": "Thanh Hóa",
+      "type": "địa danh",
+      "note": "đọc 'Thanh Hóa', trường thi khoa Hương Bính Tý 1696"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "type": "sử liệu",
+      "note": "đọc 'Khâm định Việt sử thông giám cương mục', nguồn chính, quyển 34"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư tục biên",
+      "type": "sử liệu",
+      "note": "đọc 'Đại Việt sử ký toàn thư tục biên', do chính Lê Hy biên soạn"
+    },
+    {
+      "name": "Quốc sử quán triều Nguyễn",
+      "type": "sử liệu",
+      "note": "đọc 'Quốc sử quán triều Nguyễn', tác giả Lời cẩn án"
+    },
+    {
+      "name": "Bính Tý",
+      "type": "niên hiệu",
+      "note": "đọc 'Bính Tý', khoa Hương năm 1696"
+    },
+    {
+      "name": "Bính Thìn",
+      "type": "niên hiệu",
+      "note": "đọc 'Bính Thìn', năm Ngô Sách Tuân đỗ tiến sĩ, 1676"
+    },
+    {
+      "name": "Thiêm đô ngự sử",
+      "type": "chức quan",
+      "note": "đọc 'Thiêm đô ngự sử', chức Phan Tự Cường được thăng"
+    },
+    {
+      "name": "Lại bộ Hữu thị lang",
+      "type": "chức quan",
+      "note": "đọc 'Lại bộ Hữu thị lang', chức Ngô Sách Tuân làm tới"
+    }
+  ],
+  "compliance_notes": [
+    "Narration giữ nguyên 100% từ pilot A2 ngo_sach_tuan_1696_hybrid — không viết thêm lời mới, không đổi số liệu.",
+    "Kỳ thi chốt khoa Hương Bính Tý, tháng 10/1696 theo research #3046; KHÔNG khẳng định sự kiện nào năm 1697; KHÔNG ghi ngày thi hành án.",
+    "M-07: không ảnh thi thể / hiện trường máu thật — chỉ tranh CĐ1 vẽ tay đã có.",
+    "Pins x,y là tọa độ sơ đồ (0–1000) trên ảnh tài liệu — AGY/editor căn lại theo ảnh CĐ1 thật trước khi dựng.",
+    "highlight_word_range tính theo chỉ số từ 0-based trong narration_tts, khớp PhoWhisper ở 4 beat đinh.",
+    "doc_image ghi dạng tham chiếu mô tả — editor đối chiếu tên file CĐ1 thật trên VPS (VM writer không mở được file VPS)."
+  ],
+  "duration_sec": 60,
+  "beats_count": 4,
+  "word_count": 218,
+  "word_count_display": 218,
+  "word_count_tts": 218,
+  "full_script": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.\n\nQuyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.\n\nSử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!\n\nCòn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+  "full_script_tts": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.\n\nQuyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.\n\nSử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!\n\nCòn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+  "cta_cue": {
+    "cta_cue_display": "Trích đoạn mẫu — xem trọn lát cắt Lời cẩn án trong pilot A2 của Án xưa.",
+    "cta_cue_tts": "Trích đoạn mẫu — xem trọn lát cắt Lời cẩn án trong pilot A2 của Án xưa."
+  },
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "voice": {
+    "engine": "KorvaTTS",
+    "voice_id": "huu_dat",
+    "lang": "vi"
+  },
+  "angle": "Trích đoạn mẫu 60s bàn hồ sơ động (A): quyển thi — gian lận — lời cẩn án — người chép sử (pilot A2 Ngô Sách Tuân)",
+  "basis_task": 3931,
+  "target_duration_min": [
+    1,
+    1
+  ],
+  "estimated_duration_min": 1.0,
+  "duration_basis": "4 beats x 15 giây, giữ nguyên nhịp pilot A2 (12 beats x 15s = 180s)",
+  "fact_control": {
+    "rule": "Mọi lời kể giữ nguyên từ pilot A2 (nguồn chính: Khâm định Việt sử thông giám cương mục, quyển 34; research #3046). Block evidence chỉ thêm dữ liệu trình bày (highlight/pins/links), không thêm sự kiện mới.",
+    "not_asserted": [
+      "Không khẳng định sự kiện nào năm 1697.",
+      "Không ghi ngày thi hành án (không nguồn nào chép rõ).",
+      "Tọa độ pins là sơ đồ, không phải vị trí đo trên ảnh thật."
+    ]
+  },
+  "tts_notes": {
+    "pronunciation": "Tên riêng giữ nguyên dạng tiếng Việt quen thuộc theo pilot A2.",
+    "numbers": "Mọi năm và số viết thành chữ trong narration_tts (chuẩn pilot A2); narration_display giống hệt narration_tts.",
+    "style": "Giọng tả sử trầm, chậm, đều; câu ngắn."
+  },
+  "schema_note": "CĐ0 trích đoạn mẫu theo #3931: beats giữ nguyên nhịp pilot A2 (beat/section/title/label/start_sec/end_sec/narration_display/narration_tts/visual_prompt/on_screen/sources/word_count*) + block evidence mỗi beat {doc_image, doc_source, highlight_text, highlight_word_range, pins:[{id,x,y,label}], links:[{from,to,note}]} cho template (A) bàn hồ sơ động của AGY (#3930). Links nối pins xuyên beat, ghi trong beat chứa pin đích (from) hoặc pin nguồn.",
+  "beats": [
+    {
+      "beat": 1,
+      "source_beat": 5,
+      "section": "Quyển thi của con Tể tướng",
+      "title": "Quyển thi của con Tể tướng",
+      "label": "VERIFIED",
+      "narration_display": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.",
+      "narration_tts": "Tháng mười năm một nghìn sáu trăm chín mươi sáu, khoa Hương Bính Tý, Sách Tuân giữ chức Phó chủ khảo trường thi Thanh Hóa. Trước khi lên đường, ông đến yết kiến Lê Hy. Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall, rows of candidates writing at low desks, a sealed exam paper in the foreground, morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Quyển thi của con Tể tướng"
+      ],
+      "sources": [
+        "Khâm định Việt sử thông giám cương mục, quyển 34"
+      ],
+      "word_count": 52,
+      "word_count_display": 52,
+      "word_count_tts": 52,
+      "start_sec": 0,
+      "end_sec": 15,
+      "evidence": {
+        "doc_image": "CĐ1 pilot A2 beat 5 — tranh trường thi Thanh Hóa (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+        "highlight_text": "Lê Hy đem hình dáng giấy đóng quyển thi của các con mình cho Sách Tuân biết",
+        "highlight_word_range": [
+          35,
+          51
+        ],
+        "pins": [
+          {
+            "id": "b1_le_hy",
+            "x": 700,
+            "y": 300,
+            "label": "Lê Hy — Tham tụng, người nhờ vả"
+          },
+          {
+            "id": "b1_quyen_thi",
+            "x": 500,
+            "y": 650,
+            "label": "Quyển thi — hình dáng giấy đóng"
+          },
+          {
+            "id": "b1_sach_tuan",
+            "x": 300,
+            "y": 300,
+            "label": "Ngô Sách Tuân — Phó chủ khảo"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_le_hy",
+            "to": "b2_le_hy",
+            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
+          },
+          {
+            "from": "b1_quyen_thi",
+            "to": "b2_quyen_thi",
+            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
+          },
+          {
+            "from": "b1_le_hy",
+            "to": "b4_le_hy",
+            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 2,
+      "source_beat": 6,
+      "section": "Quyển thi của con Tể tướng",
+      "title": "Quyển thi của con Tể tướng",
+      "label": "VERIFIED",
+      "narration_display": "Quyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.",
+      "narration_tts": "Quyển thi của con Lê Hy không được xếp vào hạng trúng cách. Sách Tuân muốn nhân dịp này xóa mối hiềm khích với Lê Hy, bèn lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ. Phúc khảo phê lại, lấy trúng cách.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand passing a sealed exam paper across a wooden desk to examiners, wide angle, no faces. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Quyển thi của con Tể tướng"
+      ],
+      "sources": [
+        "Khâm định Việt sử thông giám cương mục, quyển 34"
+      ],
+      "word_count": 52,
+      "word_count_display": 52,
+      "word_count_tts": 52,
+      "start_sec": 15,
+      "end_sec": 30,
+      "evidence": {
+        "doc_image": "CĐ1 pilot A2 beat 6 — tranh trao quyển thi trên bàn gỗ (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+        "highlight_text": "lấy quyển thi đóng giấy Thanh Hoa đưa cho các quan giám khảo, bảo họ phê lấy đỗ",
+        "highlight_word_range": [
+          27,
+          44
+        ],
+        "pins": [
+          {
+            "id": "b2_quyen_thi",
+            "x": 500,
+            "y": 600,
+            "label": "Quyển thi giấy Thanh Hoa"
+          },
+          {
+            "id": "b2_giam_khao",
+            "x": 750,
+            "y": 350,
+            "label": "Quan giám khảo — phê lấy đỗ"
+          },
+          {
+            "id": "b2_le_hy",
+            "x": 250,
+            "y": 300,
+            "label": "Con Lê Hy — không trúng cách"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_le_hy",
+            "to": "b2_le_hy",
+            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
+          },
+          {
+            "from": "b1_quyen_thi",
+            "to": "b2_quyen_thi",
+            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
+          },
+          {
+            "from": "b2_quyen_thi",
+            "to": "b3_loi_can_an",
+            "note": "Quyển thi gian lận → lời cẩn án"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 3,
+      "source_beat": 10,
+      "section": "Lời cẩn án — Cao trào",
+      "title": "Lời cẩn án — Cao trào",
+      "label": "VERIFIED",
+      "narration_display": "Sử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!",
+      "narration_tts": "Sử chép lời cẩn án của Quốc sử quán triều Nguyễn như sau: đặt trong phép nước mà xét thì tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị, còn cha con Lê Hy thì không ai xét hỏi gì đến. Như thế thì còn gọi là phép nước làm sao được nữa!",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient chronicle book open on a wooden desk, candlelight, a brush resting beside it, quiet archive room. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Lời cẩn án — Cao trào"
+      ],
+      "sources": [
+        "Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn"
+      ],
+      "word_count": 57,
+      "word_count_display": 57,
+      "word_count_tts": 57,
+      "start_sec": 30,
+      "end_sec": 45,
+      "evidence": {
+        "doc_image": "CĐ1 pilot A2 beat 10 — tranh sách sử mở trên bàn, ánh nến (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn",
+        "highlight_text": "tội hai người như nhau, vậy mà chỉ mình Sách Tuân bị trị",
+        "highlight_word_range": [
+          20,
+          32
+        ],
+        "pins": [
+          {
+            "id": "b3_loi_can_an",
+            "x": 500,
+            "y": 450,
+            "label": "Lời cẩn án — tội hai người như nhau"
+          },
+          {
+            "id": "b3_sach_tuan",
+            "x": 300,
+            "y": 650,
+            "label": "Sách Tuân bị trị"
+          },
+          {
+            "id": "b3_le_hy",
+            "x": 700,
+            "y": 650,
+            "label": "Cha con Lê Hy không ai xét hỏi"
+          }
+        ],
+        "links": [
+          {
+            "from": "b2_quyen_thi",
+            "to": "b3_loi_can_an",
+            "note": "Quyển thi gian lận → lời cẩn án"
+          },
+          {
+            "from": "b3_loi_can_an",
+            "to": "b4_tuc_bien",
+            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
+          },
+          {
+            "from": "b3_sach_tuan",
+            "to": "b4_sach_tuan",
+            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 4,
+      "source_beat": 11,
+      "section": "Người chép sử",
+      "title": "Người chép sử",
+      "label": "VERIFIED",
+      "narration_display": "Còn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+      "narration_tts": "Còn một điểm đắt mà tập trước chưa xoáy sâu: Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn. Kẻ liên quan lại là người chép sử. Sử ghi Sách Tuân mất năm một nghìn sáu trăm chín mươi bảy, nhưng ngày thi hành án thì không có nguồn nào chép rõ.",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a historian study with stacks of chronicle books, one book open under lamplight, no people in frame. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Người chép sử"
+      ],
+      "sources": [
+        "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn"
+      ],
+      "word_count": 57,
+      "word_count_display": 57,
+      "word_count_tts": 57,
+      "start_sec": 45,
+      "end_sec": 60,
+      "evidence": {
+        "doc_image": "CĐ1 pilot A2 beat 11 — tranh phòng sách sử, chồng sách sử (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn",
+        "highlight_text": "Đại Việt sử ký toàn thư tục biên do chính Lê Hy biên soạn",
+        "highlight_word_range": [
+          10,
+          23
+        ],
+        "pins": [
+          {
+            "id": "b4_tuc_bien",
+            "x": 500,
+            "y": 450,
+            "label": "Toàn thư tục biên — Lê Hy biên soạn"
+          },
+          {
+            "id": "b4_le_hy",
+            "x": 700,
+            "y": 300,
+            "label": "Lê Hy — người chép sử"
+          },
+          {
+            "id": "b4_sach_tuan",
+            "x": 300,
+            "y": 650,
+            "label": "Sách Tuân mất 1697 — ngày thi hành án không rõ"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_le_hy",
+            "to": "b4_le_hy",
+            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
+          },
+          {
+            "from": "b3_loi_can_an",
+            "to": "b4_tuc_bien",
+            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
+          },
+          {
+            "from": "b3_sach_tuan",
+            "to": "b4_sach_tuan",
+            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "ep_id": "sach_vi_nha_gia_kim_sample",
+  "series": "Kênh Sách tiếng Việt — Một ý tưởng đổi đời từ một cuốn sách",
+  "episode": "sample",
+  "title": "Nhà giả kim — Trích đoạn mẫu sơ đồ luận điểm động (Luật hấp dẫn?)",
+  "title_vi": "Nhà giả kim — Trích đoạn mẫu sơ đồ luận điểm động (Luật hấp dẫn?)",
+  "language": "Tiếng Việt có dấu",
+  "ref": "techlead #3931 (từ lệnh #3927 của Quyet) + CĐ0 sach_vi_nha_gia_kim (dossier #2999 của research; đã sửa theo #3001) — narration giữ nguyên 100% từ file fixed3011",
+  "style": "Giọng kể kiểm chứng, ấm, rõ ràng, nhịp vừa phải; câu ngắn; tóm tắt và bình luận bằng lời tự biên, không đọc nguyên văn dài tác phẩm có bản quyền; giọng đọc KorvaTTS huu_dat; mở bài Hook 30–60 giây vào thẳng; kết bài kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh",
+  "style_analysis": {
+    "angle": "Trích đoạn mẫu 60s (4 beat mấu chốt của tập Nhà giả kim) cho video mẫu vẽ tay minh họa + sơ đồ luận điểm động: luận điểm trung tâm → biến tướng luật hấp dẫn → kiểm chứng → verdict. Narration giữ nguyên 100% từ CĐ0 đã kiểm, chỉ bổ sung block argument_map mỗi beat.",
+    "tone": "Giọng kiểm chứng trầm, rõ ràng; câu ngắn; kể bằng lời mình theo dossier, không giật gân",
+    "pace": "Chậm, đều — 4 beats x 15 giây"
+  },
+  "duration_sec": 60,
+  "duration_target_s": 60,
+  "beat_duration_s": 15,
+  "target_word_count": 207,
+  "actual_word_count": 207,
+  "word_count": 207,
+  "beats_count": 4,
+  "sources": [
+    "Paulo Coelho, Nhà giả kim (O Alquimista, 1988) — bản dịch tiếng Việt, Nhã Nam; nguyên tác tiếng Bồ Đào Nha",
+    "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+    "Kỷ lục Guinness: Nhà giả kim là cuốn sách được dịch ra nhiều thứ tiếng nhất của một tác giả còn sống",
+    "Nassim Nicholas Taleb, Fooled by Randomness (2001) — thiên kiến kẻ sống sót (survivorship bias), nguồn đối chứng độc lập 1",
+    "Locke & Latham, lý thuyết đặt mục tiêu (goal-setting theory) — mục tiêu cụ thể, khó vừa sức nâng cao hiệu suất, nguồn đối chứng độc lập 2",
+    "Rhonda Byrne, The Secret (2006) — phổ biến hóa luật hấp dẫn; đối chứng: không có bằng chứng khoa học cho luật hấp dẫn"
+  ],
+  "fact_check_sources": [
+    "Paulo Coelho, Nhà giả kim (O Alquimista, 1988)",
+    "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+    "Kỷ lục Guinness — sách được dịch nhiều nhất của một tác giả còn sống",
+    "Nassim Nicholas Taleb, Fooled by Randomness (2001)",
+    "Locke & Latham, goal-setting theory",
+    "Rhonda Byrne, The Secret (2006)"
+  ],
+  "disclaimer": "Trích đoạn mẫu tóm tắt và bình luận cuốn Nhà giả kim (Paulo Coelho, 1988) bằng lời văn tự biên, theo task #3931 của techlead và dossier pilot #2999 của research; narration giữ nguyên từ CĐ0 đã qua research kiểm 1 lần và sửa theo #3001. Không trích thêm câu nào của sách, không thêm số liệu/luận điểm mới.",
+  "narration_tts": "Vậy ý tưởng trung tâm là gì? Sách nói: khi bạn sống đúng Truyền thuyết Cá nhân của mình, cả vũ trụ hợp lực giúp bạn. Người ta đọc câu này như một quy luật: nghĩ đủ mạnh, vũ trụ sẽ sắp xếp. Nhưng sách không nói đúng như vậy.\n\nNhưng ngành sách self-help sau này đã biến câu này thành luật hấp dẫn: chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến. Cuốn Bí mật, xuất bản năm hai nghìn lẻ sáu, đẩy ý này lên cao nhất. Vấn đề là: có bằng chứng khoa học nào cho luật hấp dẫn không?\n\nCâu trả lời ngắn gọn: không. Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình. Suy nghĩ không dời được núi. Nhưng suy nghĩ thay đổi được một thứ rất thật: cách bạn chú ý, và cách bạn hành động.\n\nĐến lúc đưa verdict, theo chuẩn của kênh: cuốn này có nên đọc không? Câu trả lời của tập này là: nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn.",
+  "beats": [
+    {
+      "beat": 1,
+      "source_beat": 11,
+      "section": "Ý tưởng",
+      "title": "Ý tưởng",
+      "label": "VERIFIED",
+      "narration_display": "Vậy ý tưởng trung tâm là gì? Sách nói: khi bạn sống đúng Truyền thuyết Cá nhân của mình, cả vũ trụ hợp lực giúp bạn. Người ta đọc câu này như một quy luật: nghĩ đủ mạnh, vũ trụ sẽ sắp xếp. Nhưng sách không nói đúng như vậy.",
+      "narration_tts": "Vậy ý tưởng trung tâm là gì? Sách nói: khi bạn sống đúng Truyền thuyết Cá nhân của mình, cả vũ trụ hợp lực giúp bạn. Người ta đọc câu này như một quy luật: nghĩ đủ mạnh, vũ trụ sẽ sắp xếp. Nhưng sách không nói đúng như vậy.",
+      "visual_prompt": "Warm flat illustration, no text, no faces: a compass rose made of stars above a walking traveller. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Ý tưởng"
+      ],
+      "sources": [
+        "Paulo Coelho, Nhà giả kim (O Alquimista, 1988) — bản dịch tiếng Việt, Nhã Nam; nguyên tác tiếng Bồ Đào Nha",
+        "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+        "Kỷ lục Guinness: Nhà giả kim là cuốn sách được dịch ra nhiều thứ tiếng nhất của một tác giả còn sống",
+        "Nassim Nicholas Taleb, Fooled by Randomness (2001) — thiên kiến kẻ sống sót (survivorship bias), nguồn đối chứng độc lập 1",
+        "Locke & Latham, lý thuyết đặt mục tiêu (goal-setting theory) — mục tiêu cụ thể, khó vừa sức nâng cao hiệu suất, nguồn đối chứng độc lập 2",
+        "Rhonda Byrne, The Secret (2006) — phổ biến hóa luật hấp dẫn; đối chứng: không có bằng chứng khoa học cho luật hấp dẫn"
+      ],
+      "word_count": 50,
+      "word_count_display": 50,
+      "word_count_tts": 50,
+      "start_sec": 0,
+      "end_sec": 15,
+      "argument_map": {
+        "thesis": "Luận điểm trung tâm: khi sống đúng Truyền thuyết Cá nhân, cả vũ trụ hợp lực giúp bạn",
+        "highlight_text": "cả vũ trụ hợp lực giúp bạn",
+        "highlight_word_range": [
+          19,
+          25
+        ],
+        "nodes": [
+          {
+            "id": "b1_claim",
+            "x": 500,
+            "y": 300,
+            "label": "Luận điểm: vũ trụ hợp lực"
+          },
+          {
+            "id": "b1_truyen_thuyet",
+            "x": 250,
+            "y": 650,
+            "label": "Truyền thuyết Cá nhân"
+          },
+          {
+            "id": "b1_doc_sai",
+            "x": 750,
+            "y": 650,
+            "label": "Đọc sai: nghĩ đủ mạnh, vũ trụ sắp xếp"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_claim",
+            "to": "b1_truyen_thuyet",
+            "note": "Luận điểm gốc: sống đúng Truyền thuyết Cá nhân"
+          },
+          {
+            "from": "b1_claim",
+            "to": "b1_doc_sai",
+            "note": "Luận điểm bị đọc sai thành quy luật"
+          },
+          {
+            "from": "b1_claim",
+            "to": "b2_law",
+            "note": "Câu vũ trụ hợp lực → luật hấp dẫn"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 2,
+      "source_beat": 13,
+      "section": "Ý tưởng",
+      "title": "Ý tưởng",
+      "label": "VERIFIED",
+      "narration_display": "Nhưng ngành sách self-help sau này đã biến câu này thành luật hấp dẫn: chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến. Cuốn Bí mật, xuất bản năm hai nghìn lẻ sáu, đẩy ý này lên cao nhất. Vấn đề là: có bằng chứng khoa học nào cho luật hấp dẫn không?",
+      "narration_tts": "Nhưng ngành sách self-help sau này đã biến câu này thành luật hấp dẫn: chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến. Cuốn Bí mật, xuất bản năm hai nghìn lẻ sáu, đẩy ý này lên cao nhất. Vấn đề là: có bằng chứng khoa học nào cho luật hấp dẫn không?",
+      "visual_prompt": "Warm flat illustration, no text, no faces: a thought bubble turning into a magnet, pulling small objects, question mark above. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Ý tưởng"
+      ],
+      "sources": [
+        "Paulo Coelho, Nhà giả kim (O Alquimista, 1988) — bản dịch tiếng Việt, Nhã Nam; nguyên tác tiếng Bồ Đào Nha",
+        "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+        "Kỷ lục Guinness: Nhà giả kim là cuốn sách được dịch ra nhiều thứ tiếng nhất của một tác giả còn sống",
+        "Nassim Nicholas Taleb, Fooled by Randomness (2001) — thiên kiến kẻ sống sót (survivorship bias), nguồn đối chứng độc lập 1",
+        "Locke & Latham, lý thuyết đặt mục tiêu (goal-setting theory) — mục tiêu cụ thể, khó vừa sức nâng cao hiệu suất, nguồn đối chứng độc lập 2",
+        "Rhonda Byrne, The Secret (2006) — phổ biến hóa luật hấp dẫn; đối chứng: không có bằng chứng khoa học cho luật hấp dẫn"
+      ],
+      "word_count": 58,
+      "word_count_display": 58,
+      "word_count_tts": 58,
+      "start_sec": 15,
+      "end_sec": 30,
+      "argument_map": {
+        "thesis": "Biến tướng: ngành self-help biến câu này thành luật hấp dẫn",
+        "highlight_text": "chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến",
+        "highlight_word_range": [
+          14,
+          27
+        ],
+        "nodes": [
+          {
+            "id": "b2_selfhelp",
+            "x": 250,
+            "y": 300,
+            "label": "Ngành sách self-help"
+          },
+          {
+            "id": "b2_law",
+            "x": 500,
+            "y": 550,
+            "label": "Luật hấp dẫn"
+          },
+          {
+            "id": "b2_secret",
+            "x": 750,
+            "y": 300,
+            "label": "Cuốn Bí mật (2006) đẩy ý lên cao nhất"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_claim",
+            "to": "b2_law",
+            "note": "Câu vũ trụ hợp lực → luật hấp dẫn"
+          },
+          {
+            "from": "b2_selfhelp",
+            "to": "b2_law",
+            "note": "Self-help biến câu thành luật hấp dẫn"
+          },
+          {
+            "from": "b2_law",
+            "to": "b2_secret",
+            "note": "Luật hấp dẫn → Cuốn Bí mật (2006)"
+          },
+          {
+            "from": "b2_law",
+            "to": "b3_verdict",
+            "note": "Luật hấp dẫn → kiểm chứng: không"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 3,
+      "source_beat": 14,
+      "section": "Ý tưởng",
+      "title": "Ý tưởng",
+      "label": "VERIFIED",
+      "narration_display": "Câu trả lời ngắn gọn: không. Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình. Suy nghĩ không dời được núi. Nhưng suy nghĩ thay đổi được một thứ rất thật: cách bạn chú ý, và cách bạn hành động.",
+      "narration_tts": "Câu trả lời ngắn gọn: không. Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình. Suy nghĩ không dời được núi. Nhưng suy nghĩ thay đổi được một thứ rất thật: cách bạn chú ý, và cách bạn hành động.",
+      "visual_prompt": "Warm flat illustration, no text, no faces: a mountain standing still while a person walks a clear path around it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Ý tưởng"
+      ],
+      "sources": [
+        "Paulo Coelho, Nhà giả kim (O Alquimista, 1988) — bản dịch tiếng Việt, Nhã Nam; nguyên tác tiếng Bồ Đào Nha",
+        "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+        "Kỷ lục Guinness: Nhà giả kim là cuốn sách được dịch ra nhiều thứ tiếng nhất của một tác giả còn sống",
+        "Nassim Nicholas Taleb, Fooled by Randomness (2001) — thiên kiến kẻ sống sót (survivorship bias), nguồn đối chứng độc lập 1",
+        "Locke & Latham, lý thuyết đặt mục tiêu (goal-setting theory) — mục tiêu cụ thể, khó vừa sức nâng cao hiệu suất, nguồn đối chứng độc lập 2",
+        "Rhonda Byrne, The Secret (2006) — phổ biến hóa luật hấp dẫn; đối chứng: không có bằng chứng khoa học cho luật hấp dẫn"
+      ],
+      "word_count": 55,
+      "word_count_display": 55,
+      "word_count_tts": 55,
+      "start_sec": 30,
+      "end_sec": 45,
+      "argument_map": {
+        "thesis": "Kiểm chứng: không có bằng chứng khoa học cho luật hấp dẫn",
+        "highlight_text": "Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình",
+        "highlight_word_range": [
+          6,
+          29
+        ],
+        "nodes": [
+          {
+            "id": "b3_verdict",
+            "x": 500,
+            "y": 300,
+            "label": "Kết luận kiểm chứng: không"
+          },
+          {
+            "id": "b3_evidence",
+            "x": 250,
+            "y": 650,
+            "label": "Không có nghiên cứu khoa học"
+          },
+          {
+            "id": "b3_real",
+            "x": 750,
+            "y": 650,
+            "label": "Cái thật: chú ý + hành động"
+          }
+        ],
+        "links": [
+          {
+            "from": "b2_law",
+            "to": "b3_verdict",
+            "note": "Luật hấp dẫn → kiểm chứng: không"
+          },
+          {
+            "from": "b3_verdict",
+            "to": "b3_evidence",
+            "note": "Kết luận dựa trên: không có nghiên cứu"
+          },
+          {
+            "from": "b3_verdict",
+            "to": "b3_real",
+            "note": "Bác phép màu, giữ cái thật: chú ý + hành động"
+          },
+          {
+            "from": "b3_real",
+            "to": "b4_verdict",
+            "note": "Cái thật → verdict nên đọc"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 4,
+      "source_beat": 35,
+      "section": "Verdict",
+      "title": "Verdict",
+      "label": "VERIFIED",
+      "narration_display": "Đến lúc đưa verdict, theo chuẩn của kênh: cuốn này có nên đọc không? Câu trả lời của tập này là: nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn.",
+      "narration_tts": "Đến lúc đưa verdict, theo chuẩn của kênh: cuốn này có nên đọc không? Câu trả lời của tập này là: nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn.",
+      "visual_prompt": "Warm flat illustration, no text, no faces: a judge gavel resting on an open book, a green check mark beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
+      "on_screen": [
+        "Verdict"
+      ],
+      "sources": [
+        "Paulo Coelho, Nhà giả kim (O Alquimista, 1988) — bản dịch tiếng Việt, Nhã Nam; nguyên tác tiếng Bồ Đào Nha",
+        "Paulo Coelho, The Alchemist, bản dịch tiếng Anh của Alan R. Clarke (HarperCollins, 1993)",
+        "Kỷ lục Guinness: Nhà giả kim là cuốn sách được dịch ra nhiều thứ tiếng nhất của một tác giả còn sống",
+        "Nassim Nicholas Taleb, Fooled by Randomness (2001) — thiên kiến kẻ sống sót (survivorship bias), nguồn đối chứng độc lập 1",
+        "Locke & Latham, lý thuyết đặt mục tiêu (goal-setting theory) — mục tiêu cụ thể, khó vừa sức nâng cao hiệu suất, nguồn đối chứng độc lập 2",
+        "Rhonda Byrne, The Secret (2006) — phổ biến hóa luật hấp dẫn; đối chứng: không có bằng chứng khoa học cho luật hấp dẫn"
+      ],
+      "word_count": 44,
+      "word_count_display": 44,
+      "word_count_tts": 44,
+      "start_sec": 45,
+      "end_sec": 60,
+      "argument_map": {
+        "thesis": "Verdict kênh: nên đọc như truyện ngụ ngôn, không tin theo nghĩa đen",
+        "highlight_text": "nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn",
+        "highlight_word_range": [
+          21,
+          43
+        ],
+        "nodes": [
+          {
+            "id": "b4_verdict",
+            "x": 500,
+            "y": 300,
+            "label": "Verdict: nên đọc"
+          },
+          {
+            "id": "b4_fable",
+            "x": 250,
+            "y": 650,
+            "label": "Đọc như truyện ngụ ngôn"
+          },
+          {
+            "id": "b4_not",
+            "x": 750,
+            "y": 650,
+            "label": "Không phải sách dạy làm giàu / luật hấp dẫn"
+          }
+        ],
+        "links": [
+          {
+            "from": "b3_real",
+            "to": "b4_verdict",
+            "note": "Cái thật → verdict nên đọc"
+          },
+          {
+            "from": "b4_verdict",
+            "to": "b4_fable",
+            "note": "Verdict: đọc như truyện ngụ ngôn"
+          },
+          {
+            "from": "b4_verdict",
+            "to": "b4_not",
+            "note": "Verdict: không phải sách dạy làm giàu"
+          }
+        ]
+      }
+    }
+  ],
+  "full_script": "Vậy ý tưởng trung tâm là gì? Sách nói: khi bạn sống đúng Truyền thuyết Cá nhân của mình, cả vũ trụ hợp lực giúp bạn. Người ta đọc câu này như một quy luật: nghĩ đủ mạnh, vũ trụ sẽ sắp xếp. Nhưng sách không nói đúng như vậy.\n\nNhưng ngành sách self-help sau này đã biến câu này thành luật hấp dẫn: chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến. Cuốn Bí mật, xuất bản năm hai nghìn lẻ sáu, đẩy ý này lên cao nhất. Vấn đề là: có bằng chứng khoa học nào cho luật hấp dẫn không?\n\nCâu trả lời ngắn gọn: không. Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình. Suy nghĩ không dời được núi. Nhưng suy nghĩ thay đổi được một thứ rất thật: cách bạn chú ý, và cách bạn hành động.\n\nĐến lúc đưa verdict, theo chuẩn của kênh: cuốn này có nên đọc không? Câu trả lời của tập này là: nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn.",
+  "full_script_tts": "Vậy ý tưởng trung tâm là gì? Sách nói: khi bạn sống đúng Truyền thuyết Cá nhân của mình, cả vũ trụ hợp lực giúp bạn. Người ta đọc câu này như một quy luật: nghĩ đủ mạnh, vũ trụ sẽ sắp xếp. Nhưng sách không nói đúng như vậy.\n\nNhưng ngành sách self-help sau này đã biến câu này thành luật hấp dẫn: chỉ cần nghĩ tích cực, hình dung rõ ràng, vũ trụ sẽ mang đến. Cuốn Bí mật, xuất bản năm hai nghìn lẻ sáu, đẩy ý này lên cao nhất. Vấn đề là: có bằng chứng khoa học nào cho luật hấp dẫn không?\n\nCâu trả lời ngắn gọn: không. Không có nghiên cứu khoa học nào chứng minh rằng suy nghĩ tích cực, tự nó, làm vật chất sắp xếp theo ý mình. Suy nghĩ không dời được núi. Nhưng suy nghĩ thay đổi được một thứ rất thật: cách bạn chú ý, và cách bạn hành động.\n\nĐến lúc đưa verdict, theo chuẩn của kênh: cuốn này có nên đọc không? Câu trả lời của tập này là: nên đọc, nhưng đọc như một truyện ngụ ngôn, không phải như một cuốn sách dạy làm giàu hay dạy luật hấp dẫn.",
+  "cta_cue": {
+    "cta_cue_display": "Trích đoạn mẫu — xem trọn tập kiểm chứng Nhà giả kim trên kênh Một Ý Đổi Đời.",
+    "cta_cue_tts": "Trích đoạn mẫu — xem trọn tập kiểm chứng Nhà giả kim trên kênh Một Ý Đổi Đời."
+  },
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "mọi năm và số viết thành chữ, không dùng chữ số thô",
+    "không chấm ngắt giữa từ trong narration_tts",
+    "giọng đọc KorvaTTS voice=huu_dat",
+    "CTA trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "voice": {
+    "engine": "KorvaTTS",
+    "voice_id": "huu_dat",
+    "lang": "vi"
+  },
+  "angle": "Trích đoạn mẫu 60s sơ đồ luận điểm động: luận điểm trung tâm → luật hấp dẫn → kiểm chứng → verdict (Nhà giả kim)",
+  "basis_task": 3931,
+  "target_duration_min": [
+    1,
+    1
+  ],
+  "estimated_duration_min": 1.0,
+  "duration_basis": "4 beats x 15 giây, giữ nguyên nhịp tập Nhà giả kim (42 beats x 15s = 630s)",
+  "fact_control": {
+    "rule": "Mọi lời kể giữ nguyên từ CĐ0 Nhà giả kim đã qua research kiểm (dossier #2999 + sửa #3001). Block argument_map chỉ thêm dữ liệu trình bày (highlight/nodes/links), không thêm sự kiện hay luận điểm mới.",
+    "not_asserted": [
+      "Không khẳng định thêm bằng chứng khoa học nào ngoài kết luận đã kiểm: không có nghiên cứu chứng minh luật hấp dẫn.",
+      "Tọa độ nodes là sơ đồ, không phải vị trí đo trên ảnh thật."
+    ]
+  },
+  "tts_notes": {
+    "pronunciation": "Tên riêng giữ nguyên dạng tiếng Việt quen thuộc theo tập Nhà giả kim.",
+    "numbers": "Mọi năm và số viết thành chữ trong narration_tts (chuẩn tập Nhà giả kim); narration_display giống hệt narration_tts.",
+    "style": "Giọng kiểm chứng trầm, rõ ràng; câu ngắn."
+  },
+  "schema_note": "CĐ0 trích đoạn mẫu theo #3931: beats giữ nguyên nhịp tập Nhà giả kim (beat/section/title/label/start_sec/end_sec/narration_display/narration_tts/visual_prompt/on_screen/sources/word_count*) + block argument_map mỗi beat {thesis, highlight_text, highlight_word_range, nodes:[{id,x,y,label}], links:[{from,to,note}]} cho video mẫu vẽ tay + sơ đồ luận điểm động. Links nối nodes xuyên beat, ghi trong beat chứa node đích (from) hoặc node nguồn."
+}

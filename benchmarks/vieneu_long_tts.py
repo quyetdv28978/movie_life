@@ -35,7 +35,8 @@ APPROVED_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
     "an_xua": ("korva-tts", "huu_dat"),
     "sach_vi": ("vieneu-v3-turbo", "Xuân Vĩnh"),
     "ky_an_chau_a": ("vieneu-v3-turbo", "Ngọc Linh"),
-    "bong_da_vi": ("vieneu-v3-turbo", "Hải Đăng"),
+    "bong_da_vi": ("vieneu-v3-turbo", "Thanh Bình"),
+    "moxe": ("vieneu-v3-turbo", "Hải Đăng"),
     "wowfacts": ("vieneu-v3-turbo", "Mỹ Duyên"),
 }
 

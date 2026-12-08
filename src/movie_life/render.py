@@ -1531,6 +1531,72 @@ def check_motion_smoothness(
     }
 
 
+_CJK_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]")
+
+
+def required_reading_seconds(
+    text: str,
+    latin_cps: float = 15.0,
+    cjk_cps: float = 4.5,
+    pad_sec: float = 0.45,
+    min_sec: float = 0.75,
+) -> float:
+    """Minimum seconds an on-screen text/subtitle cue should stay visible (MIT readcheck formula)."""
+    clean = re.sub(r"\s+", "", re.sub(r"\{[^}]*\}", "", str(text or "")))
+    if not clean:
+        return min_sec
+    cjk_count = len(_CJK_CHAR_RE.findall(clean))
+    other_count = max(0, len(clean) - cjk_count)
+    return round(max(min_sec, cjk_count / cjk_cps + other_count / latin_cps + pad_sec), 3)
+
+
+def check_ass_reading_speed(
+    ass_path: Path,
+    max_cps: float = 21.0,
+    latin_cps: float = 15.0,
+    cjk_cps: float = 4.5,
+    pad_sec: float = 0.45,
+    min_sec: float = 0.75,
+) -> dict[str, Any]:
+    """Audit ASS cues for unreadable fast-flashing captions (adapted from MIT readcheck)."""
+    if not ass_path.exists():
+        raise FileNotFoundError(f"ASS subtitle file missing: {ass_path}")
+    _wrap, dialogues, _play_res = _parse_ass_dialogues(ass_path)
+    flashed: list[dict[str, Any]] = []
+    for idx, d in enumerate(dialogues, start=1):
+        dur = round(float(d["end_sec"]) - float(d["start_sec"]), 3)
+        plain = re.sub(r"\{[^}]*\}", "", d["text"].replace(r"\N", " ")).strip()
+        if not plain or dur <= 0:
+            continue
+        cps = round(len(plain) / dur, 1)
+        needed = required_reading_seconds(plain, latin_cps=latin_cps, cjk_cps=cjk_cps, pad_sec=pad_sec, min_sec=min_sec)
+        if cps > max_cps or dur + 1e-6 < min_sec or (len(plain) >= 18 and dur + 1e-6 < needed):
+            flashed.append(
+                {
+                    "cue": idx,
+                    "start_sec": round(float(d["start_sec"]), 2),
+                    "duration_sec": dur,
+                    "needed_sec": needed,
+                    "cps": cps,
+                    "text": plain[:60],
+                }
+            )
+    warnings: list[str] = []
+    if flashed:
+        warnings.append(
+            f"Reading-speed audit flagged {len(flashed)}/{len(dialogues)} fast-flashing ASS cues "
+            f"(first: cue #{flashed[0]['cue']} {flashed[0]['duration_sec']}s @ {flashed[0]['cps']} CPS, needs >={flashed[0]['needed_sec']}s)"
+        )
+    return {
+        "checked": True,
+        "total_cues": len(dialogues),
+        "flashed_count": len(flashed),
+        "flashed_cues": flashed[:15],
+        "status": "warn" if flashed else "pass",
+        "warnings": warnings,
+    }
+
+
 def check_ass_safe_zone(
     ass_path: Path,
     expected_resolution: str = "1080x1920",
@@ -2274,6 +2340,9 @@ def self_review_render(
                 bad_lines.extend(safe_zone_check["violations"])
             for sz_w in safe_zone_check.get("warnings", []):
                 warnings.append(sz_w)
+            reading_speed_check = check_ass_reading_speed(ass_path)
+            for rs_w in reading_speed_check.get("warnings", []):
+                warnings.append(rs_w)
             if bad_lines:
                 errors.append(f"ASS cues failed quality/layout checks: {bad_lines[:5]}")
             sync_check = validate_ass_audio_sync(
@@ -2302,6 +2371,7 @@ def self_review_render(
                 "violations": bad_lines,
                 "sync_check": sync_check,
                 "safe_zone_check": safe_zone_check,
+                "reading_speed_check": reading_speed_check,
             }
             # Pick midpoints of the top-5 longest cues (sorted chronologically) for visual review-frame inspection
             ranked = sorted(dialogues, key=lambda d: len(d["text"]), reverse=True)[:5]

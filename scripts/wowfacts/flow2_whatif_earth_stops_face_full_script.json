@@ -1,0 +1,402 @@
+{
+  "actual_word_count": 543,
+  "beat_duration_s": 7.5,
+  "beats": [
+    {
+      "beat": 1,
+      "end_sec": 7.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat01_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Chuyện gì xảy ra tiếp theo?",
+      "narration_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Chuyện gì xảy ra tiếp theo?",
+      "section": "Một giây đứng yên",
+      "start_sec": 0.0,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 2,
+      "end_sec": 15.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat02_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Mặt đất dừng nhưng cơ thể bạn vẫn lao về phía đông với tốc độ một nghìn sáu trăm bảy mươi ki lô mét một giờ.",
+      "narration_tts": "Mặt đất dừng nhưng cơ thể bạn vẫn lao về phía đông với tốc độ một nghìn sáu trăm bảy mươi ki lô mét một giờ.",
+      "section": "Một giây đứng yên",
+      "start_sec": 7.5,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 3,
+      "end_sec": 22.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat03_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as a supersonic windstorm sweeps through a city street, simple houses, trees and cars tumbling eastward past him in slow motion, dust and debris streaming horizontally, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Gió vượt tốc độ âm thanh, hất tung nhà cửa, cây cối và xe cộ bay ngang mặt đất trong chớp mắt.",
+      "narration_tts": "Gió vượt tốc độ âm thanh, hất tung nhà cửa, cây cối và xe cộ bay ngang mặt đất trong chớp mắt.",
+      "section": "Một giây đứng yên",
+      "start_sec": 15.0,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as a supersonic windstorm sweeps through a city street, simple houses, trees and cars tumbling eastward past him in slow motion, dust and debris streaming horizontally, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 22
+    },
+    {
+      "beat": 4,
+      "end_sec": 30.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat04_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave rise into a towering wall of water and flood inland over a flat coastal plain, grey-green water surging past simple houses, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Khối nước đại dương không kịp dừng, dâng thành bức tường sóng thần khổng lồ tràn sâu vào đất liền, cuốn trôi thành phố ven biển.",
+      "narration_tts": "Khối nước đại dương không kịp dừng, dâng thành bức tường sóng thần khổng lồ tràn sâu vào đất liền, cuốn trôi thành phố ven biển.",
+      "section": "Một giây đứng yên",
+      "start_sec": 22.5,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave rise into a towering wall of water and flood inland over a flat coastal plain, grey-green water surging past simple houses, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 5,
+      "end_sec": 37.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat05_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching and bracing with both hands on the ground as the earth cracks open beneath him, long fissures splitting the street, dust and ash billowing up into a darkened sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Cú phanh đột ngột giữa lớp vỏ và lớp phủ làm mặt đất nứt toác, kích hoạt động đất và bụi tro bốc lên bầu trời.",
+      "narration_tts": "Cú phanh đột ngột giữa lớp vỏ và lớp phủ làm mặt đất nứt toác, kích hoạt động đất và bụi tro bốc lên bầu trời.",
+      "section": "Một giây đứng yên",
+      "start_sec": 30.0,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching and bracing with both hands on the ground as the earth cracks open beneath him, long fissures splitting the street, dust and ash billowing up into a darkened sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 6,
+      "end_sec": 45.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat06_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a high rocky cliff and looking out over a vast ocean horizon as the sea level visibly shifts and surges sideways toward the distant poles, shoreline receding and water sloshing back, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Mất lực ly tâm ở xích đạo khiến nước biển xô lệch mạnh về phía hai cực trước khi dội ngược trở lại.",
+      "narration_tts": "Mất lực ly tâm ở xích đạo khiến nước biển xô lệch mạnh về phía hai cực trước khi dội ngược trở lại.",
+      "section": "Một giây đứng yên",
+      "start_sec": 37.5,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a high rocky cliff and looking out over a vast ocean horizon as the sea level visibly shifts and surges sideways toward the distant poles, shoreline receding and water sloshing back, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 23
+    },
+    {
+      "beat": 7,
+      "end_sec": 52.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat07_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on vast snow-covered polar ground under soft pale light, calm still air, distant ice mountains and a faint aurora glow in the sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Chỉ những ai ở sát Bắc Cực, Nam Cực, nơi tốc độ quay gần bằng không, hoặc trong hầm ngầm sâu mới sống sót.",
+      "narration_tts": "Chỉ những ai ở sát Bắc Cực, Nam Cực, nơi tốc độ quay gần bằng không, hoặc trong hầm ngầm sâu mới sống sót.",
+      "section": "Một giây đứng yên",
+      "start_sec": 45.0,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on vast snow-covered polar ground under soft pale light, calm still air, distant ice mountains and a faint aurora glow in the sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 24
+    },
+    {
+      "beat": 8,
+      "end_sec": 60.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat08_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and looking out over a reshaped coastline at dawn, flooded streets and a new shoreline below, soft morning light breaking through clouds, calm after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới.",
+      "narration_tts": "Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới.",
+      "section": "Một giây đứng yên",
+      "start_sec": 52.5,
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and looking out over a reshaped coastline at dawn, flooded streets and a new shoreline below, soft morning light breaking through clouds, calm after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 9,
+      "start_sec": 60.0,
+      "end_sec": 67.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat09_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on the same high ground at dawn, looking up as the sun hangs frozen in one place in the sky, the world holding its breath, light neither rising nor setting, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Nhưng đó mới là một giây. Nếu Trái Đất không quay trở lại, câu chuyện còn dài hơn nhiều.",
+      "narration_tts": "Nhưng đó mới là một giây. Nếu Trái Đất không quay trở lại, câu chuyện còn dài hơn nhiều.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on the same high ground at dawn, looking up as the sun hangs frozen in one place in the sky, the world holding its breath, light neither rising nor setting, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 19
+    },
+    {
+      "beat": 10,
+      "start_sec": 67.5,
+      "end_sec": 75.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat10_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, shielding his eyes under a blazing sun fixed high overhead at noon, cracked dry earth and shimmering heat haze around simple houses, harsh bright light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Một nửa Trái Đất kẹt mãi trong ban ngày, Mặt Trời đứng yên trên đỉnh đầu, mặt đất nóng dần lên không ngơi nghỉ.",
+      "narration_tts": "Một nửa Trái Đất kẹt mãi trong ban ngày, Mặt Trời đứng yên trên đỉnh đầu, mặt đất nóng dần lên không ngơi nghỉ.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, shielding his eyes under a blazing sun fixed high overhead at noon, cracked dry earth and shimmering heat haze around simple houses, harsh bright light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 24
+    },
+    {
+      "beat": 11,
+      "start_sec": 75.0,
+      "end_sec": 82.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat11_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in endless frozen night under a star-filled sky, breath fogging in the cold air, snow and ice covering silent streets, a faint moon glow, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Nửa còn lại chìm trong đêm vĩnh cửu, Mặt Trời không bao giờ mọc nữa, cái lạnh siết chặt từng tấc đất.",
+      "narration_tts": "Nửa còn lại chìm trong đêm vĩnh cửu, Mặt Trời không bao giờ mọc nữa, cái lạnh siết chặt từng tấc đất.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in endless frozen night under a star-filled sky, breath fogging in the cold air, snow and ice covering silent streets, a faint moon glow, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 22
+    },
+    {
+      "beat": 12,
+      "start_sec": 82.5,
+      "end_sec": 90.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat12_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, walking along a narrow band of perpetual orange twilight between bright day and dark night, long shadows, the sun always low on the horizon, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Chỉ còn vành đai chạng vạng giữa ngày và đêm, nơi hoàng hôn không bao giờ tắt, là nơi sự sống còn bám víu được.",
+      "narration_tts": "Chỉ còn vành đai chạng vạng giữa ngày và đêm, nơi hoàng hôn không bao giờ tắt, là nơi sự sống còn bám víu được.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, walking along a narrow band of perpetual orange twilight between bright day and dark night, long shadows, the sun always low on the horizon, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 25
+    },
+    {
+      "beat": 13,
+      "start_sec": 90.0,
+      "end_sec": 97.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat13_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a cliff above a wide new shoreline where the sea has pulled back toward the poles, exposed seabed stretching out, stranded boats on dry sand, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Không còn lực ly tâm giữ nước phình ở xích đạo, biển rút dần về hai cực, để lộ đáy đại dương thành đất liền mới.",
+      "narration_tts": "Không còn lực ly tâm giữ nước phình ở xích đạo, biển rút dần về hai cực, để lộ đáy đại dương thành đất liền mới.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a cliff above a wide new shoreline where the sea has pulled back toward the poles, exposed seabed stretching out, stranded boats on dry sand, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 14,
+      "start_sec": 97.5,
+      "end_sec": 105.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat14_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in a dry cracked field under a pale still sky, a few scattered clouds hanging motionless, withered crops, dust drifting slowly, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh.",
+      "narration_tts": "Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh.",
+      "section": "Ngày đêm và khí hậu",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in a dry cracked field under a pale still sky, a few scattered clouds hanging motionless, withered crops, dust drifting slowly, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 24
+    },
+    {
+      "beat": 15,
+      "start_sec": 105.0,
+      "end_sec": 112.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat15_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, looking up at a thin pale sky as the invisible shield fades, faint shimmering aurora ribbons spreading far from the poles over a quiet town, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Lõi Trái Đất vẫn nóng, nhưng mất vòng xoáy của chuyển động quay, từ trường che chắn cho chúng ta cứ yếu dần theo thời gian.",
+      "narration_tts": "Lõi Trái Đất vẫn nóng, nhưng mất vòng xoáy của chuyển động quay, từ trường che chắn cho chúng ta cứ yếu dần theo thời gian.",
+      "section": "Từ trường, Mặt Trăng, sự sống",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, looking up at a thin pale sky as the invisible shield fades, faint shimmering aurora ribbons spreading far from the poles over a quiet town, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 16,
+      "start_sec": 112.5,
+      "end_sec": 120.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat16_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing under a sky filled with bright green and purple aurora curtains sweeping over rooftops, charged particles streaming down, the air glowing, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Không còn lá chắn từ trường, gió Mặt Trời và tia vũ trụ tràn xuống bầu trời, cực quang rực sáng cả nơi chưa từng có.",
+      "narration_tts": "Không còn lá chắn từ trường, gió Mặt Trời và tia vũ trụ tràn xuống bầu trời, cực quang rực sáng cả nơi chưa từng có.",
+      "section": "Từ trường, Mặt Trăng, sự sống",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing under a sky filled with bright green and purple aurora curtains sweeping over rooftops, charged particles streaming down, the air glowing, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 17,
+      "start_sec": 120.0,
+      "end_sec": 127.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat17_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gazing up at the moon in a dark sky as the sea swells toward it in a slow tide, the two bodies bound in a long slow dance, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Mặt Trăng cũng đổi nhịp, lực thủy triều kéo nó lại gần dần, rồi hai thiên thể quay cùng nhịp, khóa chặt vào nhau.",
+      "narration_tts": "Mặt Trăng cũng đổi nhịp, lực thủy triều kéo nó lại gần dần, rồi hai thiên thể quay cùng nhịp, khóa chặt vào nhau.",
+      "section": "Từ trường, Mặt Trăng, sự sống",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gazing up at the moon in a dark sky as the sea swells toward it in a slow tide, the two bodies bound in a long slow dance, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 24
+    },
+    {
+      "beat": 18,
+      "start_sec": 127.5,
+      "end_sec": 135.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat18_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching beside a small green shoot growing in the twilight band, hardy plants surviving in the mild strip while scorched land and ice lie on either side, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Cây cối không chịu nổi nửa nóng cháy nửa đóng băng, sự sống thu về vành đai chạng vạng và hầm trú ẩn dưới lòng đất.",
+      "narration_tts": "Cây cối không chịu nổi nửa nóng cháy nửa đóng băng, sự sống thu về vành đai chạng vạng và hầm trú ẩn dưới lòng đất.",
+      "section": "Từ trường, Mặt Trăng, sự sống",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching beside a small green shoot growing in the twilight band, hardy plants surviving in the mild strip while scorched land and ice lie on either side, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 19,
+      "start_sec": 135.0,
+      "end_sec": 142.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat19_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leading a small group of travellers carrying bundles along a road toward the orange twilight horizon, a caravan migrating to the mild band, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Con người bỏ lại phố xá ở hai phía cực đoan, di cư về đường hoàng hôn, dựng nền văn minh dọc vành đai chạng vạng.",
+      "narration_tts": "Con người bỏ lại phố xá ở hai phía cực đoan, di cư về đường hoàng hôn, dựng nền văn minh dọc vành đai chạng vạng.",
+      "section": "Thế giới mới",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leading a small group of travellers carrying bundles along a road toward the orange twilight horizon, a caravan migrating to the mild band, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    },
+    {
+      "beat": 20,
+      "start_sec": 142.5,
+      "end_sec": 150.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat20_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground looking out over a transformed landscape, bright desert on one side and frozen darkness on the other, a thin twilight line between them, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Trái Đất vẫn quay quanh Mặt Trời, nhưng một ngày giờ dài bằng cả năm, hành tinh quen thuộc đã thành một thế giới khác.",
+      "narration_tts": "Trái Đất vẫn quay quanh Mặt Trời, nhưng một ngày giờ dài bằng cả năm, hành tinh quen thuộc đã thành một thế giới khác.",
+      "section": "Thế giới mới",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground looking out over a transformed landscape, bright desert on one side and frozen darkness on the other, a thin twilight line between them, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 25
+    },
+    {
+      "beat": 21,
+      "start_sec": 150.0,
+      "end_sec": 157.5,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat21_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing still in the twilight band, looking down at his own hands and then at the reshaped world around him, quiet reflection, soft orange light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Tất cả bắt đầu từ một giây đứng yên, một giây thôi cũng đủ vẽ lại bản đồ thế giới và số phận muôn loài.",
+      "narration_tts": "Tất cả bắt đầu từ một giây đứng yên, một giây thôi cũng đủ vẽ lại bản đồ thế giới và số phận muôn loài.",
+      "section": "Thế giới mới",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing still in the twilight band, looking down at his own hands and then at the reshaped world around him, quiet reflection, soft orange light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 25
+    },
+    {
+      "beat": 22,
+      "start_sec": 157.5,
+      "end_sec": 165.0,
+      "flow_clip": "flow2_whatif_earth_stops_face_full_beat22_flow.mp4",
+      "flow_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in the twilight band at dawn, looking out over the reshaped coastline, soft morning light breaking through clouds, calm hopeful mood, the world behind him, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "narration_display": "Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+      "narration_tts": "Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+      "section": "Thế giới mới",
+      "visual_prompt": "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in the twilight band at dawn, looking out over the reshaped coastline, soft morning light breaking through clouds, calm hopeful mood, the world behind him, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+      "word_count": 26
+    }
+  ],
+  "beats_count": 22,
+  "brief_from": "editor",
+  "brief_task_id": 4321,
+  "character_style_line": "Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist",
+  "compliance_notes": [
+    "Beats 1–8 giữ nguyên 100% lời đọc + flow_prompt của bản full60 (research ĐẠT #4299, SHA 025f52db488707707f10c04cc9875992c4052b3a54f2da3a452e881e36f2d941) để tái dùng SHA-256 TTS cache (M-10) và không làm trái hồi gió lốc/sóng thần đã duyệt; hồi 2 của bản full60 là beat 2–3, giữ nguyên trong bản đầy đủ này",
+    "Beat 9 là bản lề nêu rõ giả định mở rộng: bản full60 kết ở 'Trái Đất quay tiếp sau 1 giây'; từ beat 9 trở đi kể nhánh 'nếu nó không quay trở lại' — hai nhánh không mâu thuẫn, research kiểm 1 lần ở CĐ0 này",
+    "Các khẳng định định tính mới ở beats 15–17 (từ trường yếu dần khi mất vòng xoáy quay; gió Mặt Trời/tràn tia vũ trụ; Mặt Trăng đổi nhịp rồi khóa chặt với Trái Đất) và beat 20 (một ngày dài bằng cả năm khi Trái Đất ngừng quay nhưng vẫn quay quanh Mặt Trời) CHƯA tự kiểm chứng — writer không tự fact-check nguồn, research kiểm 1 lần ở CĐ0 này trước khi bàn giao editor/AGY",
+    "Không thêm số liệu mới vào lời đọc hay HUD: mọi số viết thành chữ, không chữ số thô, không %, / trong narration_tts; HUD D chỉ giữ 3 beat đã research kiểm ở full60 (beat 2: 1.670 km/h; beat 7: ~0 km/h; beat 8: t = 1,00 giây)",
+    "Chuẩn chung #3422 §0.3: Shorts 9:16 TẮT Intro/Outro card tĩnh — vào thẳng hình ở 0,0s; câu kết + CTA nhúng trong beat 22, không có outro rời",
+    "Khóa cứng dán vào MỌI prompt clip (§0.2 #3422, 6 cảnh báo QC của AGY #3412): no-text + ambient-only; khung dọc 9:16, nhân vật cỡ trung/cận (không nhỏ trong khung), chừa trống ~25% đáy cho phụ đề .ass (MarginV 340–520); máy quay chậm ổn định; kiểm tra watermark \"Veo\" ở clip đầu tiên; tránh quay mặt/cười/chạy (cổng drift #3795)",
+    "Bài học HUD #4092: các beat có nháy HUD D (beat 2, 7, 8) phải chừa thoáng góc trên bên phải (top_right) để HUD không đè đầu/tóc nhân vật; số liệu HUD chỉ hiển thị đồ họa ở CĐ2–CĐ4, không sinh chữ trong clip Flow",
+    "Cổng test drift 3 video liên tiếp (15 beats) #3795: re-roll trung bình ≤2–3 lần/beat, 0 chữ rác/watermark \"Veo\", 0 đảo bên sẹo/vòng, 1/4 dưới khung hình thoáng cho phụ đề; nếu re-roll vượt ngưỡng trên hướng lộ mặt thì nghiêng hẳn sang hướng POV giấu mặt",
+    "Xuất bản gắn containsSyntheticMedia=true (Altered or synthetic content: Yes); mọi clip Flow qua CĐ2–CĐ4 + qc_video kiểm visual bằng mắt người (M-06); không đăng bản thô",
+    "Beat 1–8 là giả định \"ngừng quay tức thì\" — khí quyển và đại dương giữ quán tính nên mới có gió bão/sóng thần; beats 9–22 là nhánh mở rộng \"nếu không quay lại\"; đây là kịch bản giả định, không phải dự báo thật (ghi chú của scout trong brief #3437, research kiểm 1 lần ở CĐ0)",
+    "M-09: beats[].section theo 4 hồi (Một giây đứng yên 60s; Ngày đêm và khí hậu 45s; Từ trường, Mặt Trăng, sự sống 30s; Thế giới mới 30s), mỗi section 2–7 từ, các chương cách nhau ≥25s để pipeline tự sinh YouTube Chapters"
+  ],
+  "contains_synthetic_media": true,
+  "cta_cue": {
+    "cta_cue_display": "Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+    "cta_cue_tts": "Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới."
+  },
+  "disclaimer": "Kịch bản giả định \"ngừng quay tức thì\" — khí quyển và đại dương giữ quán tính nên mới có gió bão/sóng thần; từ beat 9 trở đi là nhánh mở rộng \"nếu Trái Đất không quay trở lại\"; đây là kịch bản giả định, không phải dự báo thật. Số liệu vật lý (tốc độ xích đạo, gió bão mạnh nhất từng đo, thời gian ngừng quay) chỉ hiển thị đồ họa trong trường hud_d_spec để research chốt khi kiểm 1 lần (M-01); lời đọc không chứa số thô.",
+  "duration_sec": 165,
+  "duration_target_s": 165,
+  "ep_id": "flow2_whatif_earth_stops_face_full",
+  "episode": "Short Flow bản đầy đủ (nhánh lộ mặt + HUD D) — 'Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?'",
+  "face_branch_of": "flow2_whatif_earth_stops",
+  "fact_check_sources": [
+    "Task giao #4321 của editor (trả lệnh trực tiếp của Quyet 11:37 VN 08/12/2026) — viết CĐ0 bản đầy đủ trọn câu chuyện 20–24 beats, dọc 9:16, nhánh lộ mặt, giọng huu_dat, gồm 5 hồi: hook + quán tính; siêu gió; sóng thần; ngày/đêm vĩnh cửu; hệ quả dài hạn (từ trường, khí hậu, Mặt Trăng) + kết và CTA",
+    "Bản full60: work/flow_shorts/flow2_whatif_earth_stops_face_full60/flow2_whatif_earth_stops_face_full60_script.json (8 beats, 199 từ, research ĐẠT #4299) — beats 1–8 kế thừa nguyên văn",
+    "Lời đọc beat 1 kế thừa bản POV/nhánh lộ mặt đã research kiểm #3438; research lần này tập trung: tính nhất quán nhánh mở rộng beat 9, số liệu HUD D (đã kiểm ở #4299), các khẳng định định tính mới beats 15–17 + 20, schema + tính khả thi flow_prompt 22 beat"
+  ],
+  "flow_prompts": [
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, sitting up suddenly in bed at dawn in a plain bedroom, freezing mid-motion and looking around as dust hangs motionless in the air, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leaning forward and bracing against a sudden violent windstorm on a quiet street, one hand shielding his face, trees bending and leaves streaming past, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, stumbling to keep his balance as a supersonic windstorm sweeps through a city street, simple houses, trees and cars tumbling eastward past him in slow motion, dust and debris streaming horizontally, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and gripping a plain wooden railing with both hands, watching a huge ocean wave rise into a towering wall of water and flood inland over a flat coastal plain, grey-green water surging past simple houses, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching and bracing with both hands on the ground as the earth cracks open beneath him, long fissures splitting the street, dust and ash billowing up into a darkened sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a high rocky cliff and looking out over a vast ocean horizon as the sea level visibly shifts and surges sideways toward the distant poles, shoreline receding and water sloshing back, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on vast snow-covered polar ground under soft pale light, calm still air, distant ice mountains and a faint aurora glow in the sky, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground and looking out over a reshaped coastline at dawn, flooded streets and a new shoreline below, soft morning light breaking through clouds, calm after the storm, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), clear top_right corner for HUD data overlay, no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on the same high ground at dawn, looking up as the sun hangs frozen in one place in the sky, the world holding its breath, light neither rising nor setting, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, shielding his eyes under a blazing sun fixed high overhead at noon, cracked dry earth and shimmering heat haze around simple houses, harsh bright light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in endless frozen night under a star-filled sky, breath fogging in the cold air, snow and ice covering silent streets, a faint moon glow, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, walking along a narrow band of perpetual orange twilight between bright day and dark night, long shadows, the sun always low on the horizon, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on a cliff above a wide new shoreline where the sea has pulled back toward the poles, exposed seabed stretching out, stranded boats on dry sand, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in a dry cracked field under a pale still sky, a few scattered clouds hanging motionless, withered crops, dust drifting slowly, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, looking up at a thin pale sky as the invisible shield fades, faint shimmering aurora ribbons spreading far from the poles over a quiet town, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing under a sky filled with bright green and purple aurora curtains sweeping over rooftops, charged particles streaming down, the air glowing, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, gazing up at the moon in a dark sky as the sea swells toward it in a slow tide, the two bodies bound in a long slow dance, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, crouching beside a small green shoot growing in the twilight band, hardy plants surviving in the mild strip while scorched land and ice lie on either side, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, leading a small group of travellers carrying bundles along a road toward the orange twilight horizon, a caravan migrating to the mild band, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing on high ground looking out over a transformed landscape, bright desert on one side and frozen darkness on the other, a thin twilight line between them, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing still in the twilight band, looking down at his own hands and then at the reshaped world around him, quiet reflection, soft orange light, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music",
+    "Vertical 9:16, Stylized 3D animated man in Zack D. Films style, same character as the Ingredients character sheet, faint scar on the back of his left hand, braided rope bracelet on his right wrist, standing in the twilight band at dawn, looking out over the reshaped coastline, soft morning light breaking through clouds, calm hopeful mood, the world behind him, medium shot, character clearly visible, steady camera, slow push-in, character in the upper two-thirds of the frame, empty lower quarter for subtitles (safe_zone multiplatform), no text, no letters, no numbers, no written banners, no signage, no Veo watermark, clean surfaces, ambient sound effects only, no speech, no talking, no vocals, no background music"
+  ],
+  "format": "Short Full-Flow 9:16 (bản đầy đủ)",
+  "full60_of": "flow2_whatif_earth_stops_face_full60",
+  "full_script": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Chuyện gì xảy ra tiếp theo? Mặt đất dừng nhưng cơ thể bạn vẫn lao về phía đông với tốc độ một nghìn sáu trăm bảy mươi ki lô mét một giờ. Gió vượt tốc độ âm thanh, hất tung nhà cửa, cây cối và xe cộ bay ngang mặt đất trong chớp mắt. Khối nước đại dương không kịp dừng, dâng thành bức tường sóng thần khổng lồ tràn sâu vào đất liền, cuốn trôi thành phố ven biển. Cú phanh đột ngột giữa lớp vỏ và lớp phủ làm mặt đất nứt toác, kích hoạt động đất và bụi tro bốc lên bầu trời. Mất lực ly tâm ở xích đạo khiến nước biển xô lệch mạnh về phía hai cực trước khi dội ngược trở lại. Chỉ những ai ở sát Bắc Cực, Nam Cực, nơi tốc độ quay gần bằng không, hoặc trong hầm ngầm sâu mới sống sót. Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới. Nhưng đó mới là một giây. Nếu Trái Đất không quay trở lại, câu chuyện còn dài hơn nhiều. Một nửa Trái Đất kẹt mãi trong ban ngày, Mặt Trời đứng yên trên đỉnh đầu, mặt đất nóng dần lên không ngơi nghỉ. Nửa còn lại chìm trong đêm vĩnh cửu, Mặt Trời không bao giờ mọc nữa, cái lạnh siết chặt từng tấc đất. Chỉ còn vành đai chạng vạng giữa ngày và đêm, nơi hoàng hôn không bao giờ tắt, là nơi sự sống còn bám víu được. Không còn lực ly tâm giữ nước phình ở xích đạo, biển rút dần về hai cực, để lộ đáy đại dương thành đất liền mới. Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh. Lõi Trái Đất vẫn nóng, nhưng mất vòng xoáy của chuyển động quay, từ trường che chắn cho chúng ta cứ yếu dần theo thời gian. Không còn lá chắn từ trường, gió Mặt Trời và tia vũ trụ tràn xuống bầu trời, cực quang rực sáng cả nơi chưa từng có. Mặt Trăng cũng đổi nhịp, lực thủy triều kéo nó lại gần dần, rồi hai thiên thể quay cùng nhịp, khóa chặt vào nhau. Cây cối không chịu nổi nửa nóng cháy nửa đóng băng, sự sống thu về vành đai chạng vạng và hầm trú ẩn dưới lòng đất. Con người bỏ lại phố xá ở hai phía cực đoan, di cư về đường hoàng hôn, dựng nền văn minh dọc vành đai chạng vạng. Trái Đất vẫn quay quanh Mặt Trời, nhưng một ngày giờ dài bằng cả năm, hành tinh quen thuộc đã thành một thế giới khác. Tất cả bắt đầu từ một giây đứng yên, một giây thôi cũng đủ vẽ lại bản đồ thế giới và số phận muôn loài. Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+  "full_script_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Chuyện gì xảy ra tiếp theo? Mặt đất dừng nhưng cơ thể bạn vẫn lao về phía đông với tốc độ một nghìn sáu trăm bảy mươi ki lô mét một giờ. Gió vượt tốc độ âm thanh, hất tung nhà cửa, cây cối và xe cộ bay ngang mặt đất trong chớp mắt. Khối nước đại dương không kịp dừng, dâng thành bức tường sóng thần khổng lồ tràn sâu vào đất liền, cuốn trôi thành phố ven biển. Cú phanh đột ngột giữa lớp vỏ và lớp phủ làm mặt đất nứt toác, kích hoạt động đất và bụi tro bốc lên bầu trời. Mất lực ly tâm ở xích đạo khiến nước biển xô lệch mạnh về phía hai cực trước khi dội ngược trở lại. Chỉ những ai ở sát Bắc Cực, Nam Cực, nơi tốc độ quay gần bằng không, hoặc trong hầm ngầm sâu mới sống sót. Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới. Nhưng đó mới là một giây. Nếu Trái Đất không quay trở lại, câu chuyện còn dài hơn nhiều. Một nửa Trái Đất kẹt mãi trong ban ngày, Mặt Trời đứng yên trên đỉnh đầu, mặt đất nóng dần lên không ngơi nghỉ. Nửa còn lại chìm trong đêm vĩnh cửu, Mặt Trời không bao giờ mọc nữa, cái lạnh siết chặt từng tấc đất. Chỉ còn vành đai chạng vạng giữa ngày và đêm, nơi hoàng hôn không bao giờ tắt, là nơi sự sống còn bám víu được. Không còn lực ly tâm giữ nước phình ở xích đạo, biển rút dần về hai cực, để lộ đáy đại dương thành đất liền mới. Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh. Lõi Trái Đất vẫn nóng, nhưng mất vòng xoáy của chuyển động quay, từ trường che chắn cho chúng ta cứ yếu dần theo thời gian. Không còn lá chắn từ trường, gió Mặt Trời và tia vũ trụ tràn xuống bầu trời, cực quang rực sáng cả nơi chưa từng có. Mặt Trăng cũng đổi nhịp, lực thủy triều kéo nó lại gần dần, rồi hai thiên thể quay cùng nhịp, khóa chặt vào nhau. Cây cối không chịu nổi nửa nóng cháy nửa đóng băng, sự sống thu về vành đai chạng vạng và hầm trú ẩn dưới lòng đất. Con người bỏ lại phố xá ở hai phía cực đoan, di cư về đường hoàng hôn, dựng nền văn minh dọc vành đai chạng vạng. Trái Đất vẫn quay quanh Mặt Trời, nhưng một ngày giờ dài bằng cả năm, hành tinh quen thuộc đã thành một thế giới khác. Tất cả bắt đầu từ một giây đứng yên, một giây thôi cũng đủ vẽ lại bản đồ thế giới và số phận muôn loài. Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+  "hud_d_spec": [
+    {
+      "beat": 2,
+      "compare": "≈ 4× gió bão mạnh nhất từng đo 408 km/h",
+      "hud_d": "1.670 km/h",
+      "label_vi": "Tốc độ tự quay ở xích đạo",
+      "placement": "top_right"
+    },
+    {
+      "beat": 7,
+      "hud_d": "~0 km/h",
+      "label_vi": "Tốc độ tự quay gần hai cực",
+      "placement": "top_right"
+    },
+    {
+      "beat": 8,
+      "hud_d": "t = 1,00 giây",
+      "label_vi": "Thời gian Trái Đất ngừng quay",
+      "placement": "top_right"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "narration_tts": "Hãy tưởng tượng sáng nay bạn tỉnh dậy, và Trái Đất đang quay bỗng đứng yên hẳn trong một giây. Chuyện gì xảy ra tiếp theo? Mặt đất dừng nhưng cơ thể bạn vẫn lao về phía đông với tốc độ một nghìn sáu trăm bảy mươi ki lô mét một giờ. Gió vượt tốc độ âm thanh, hất tung nhà cửa, cây cối và xe cộ bay ngang mặt đất trong chớp mắt. Khối nước đại dương không kịp dừng, dâng thành bức tường sóng thần khổng lồ tràn sâu vào đất liền, cuốn trôi thành phố ven biển. Cú phanh đột ngột giữa lớp vỏ và lớp phủ làm mặt đất nứt toác, kích hoạt động đất và bụi tro bốc lên bầu trời. Mất lực ly tâm ở xích đạo khiến nước biển xô lệch mạnh về phía hai cực trước khi dội ngược trở lại. Chỉ những ai ở sát Bắc Cực, Nam Cực, nơi tốc độ quay gần bằng không, hoặc trong hầm ngầm sâu mới sống sót. Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới. Nhưng đó mới là một giây. Nếu Trái Đất không quay trở lại, câu chuyện còn dài hơn nhiều. Một nửa Trái Đất kẹt mãi trong ban ngày, Mặt Trời đứng yên trên đỉnh đầu, mặt đất nóng dần lên không ngơi nghỉ. Nửa còn lại chìm trong đêm vĩnh cửu, Mặt Trời không bao giờ mọc nữa, cái lạnh siết chặt từng tấc đất. Chỉ còn vành đai chạng vạng giữa ngày và đêm, nơi hoàng hôn không bao giờ tắt, là nơi sự sống còn bám víu được. Không còn lực ly tâm giữ nước phình ở xích đạo, biển rút dần về hai cực, để lộ đáy đại dương thành đất liền mới. Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh. Lõi Trái Đất vẫn nóng, nhưng mất vòng xoáy của chuyển động quay, từ trường che chắn cho chúng ta cứ yếu dần theo thời gian. Không còn lá chắn từ trường, gió Mặt Trời và tia vũ trụ tràn xuống bầu trời, cực quang rực sáng cả nơi chưa từng có. Mặt Trăng cũng đổi nhịp, lực thủy triều kéo nó lại gần dần, rồi hai thiên thể quay cùng nhịp, khóa chặt vào nhau. Cây cối không chịu nổi nửa nóng cháy nửa đóng băng, sự sống thu về vành đai chạng vạng và hầm trú ẩn dưới lòng đất. Con người bỏ lại phố xá ở hai phía cực đoan, di cư về đường hoàng hôn, dựng nền văn minh dọc vành đai chạng vạng. Trái Đất vẫn quay quanh Mặt Trời, nhưng một ngày giờ dài bằng cả năm, hành tinh quen thuộc đã thành một thế giới khác. Tất cả bắt đầu từ một giây đứng yên, một giây thôi cũng đủ vẽ lại bản đồ thế giới và số phận muôn loài. Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+  "proper_names_for_pronunciation_glossary": [],
+  "qa_notes_applied": "22 beats x 7,5 giây = 165 giây; mỗi beat 19–26 từ, tổng 543 từ trong khoảng 450–550 theo #4321, ước tính ~162 giây giọng huu_dat (3,36 từ/giây theo bản mẫu); mọi số viết thành chữ, narration_tts thuần tiếng Việt có dấu, không chữ số thô; narration_display == narration_tts ở cả 22 beats; full_script chỉ gồm lời kể 22 beat; câu kết + CTA nhúng trong beat 22, không có outro rời; 1 dòng style cố định + 2 dấu tay (sẹo mu tay trái + vòng dây thừng cổ tay phải) trong MỌI flow_prompt; nhân vật ở upper two-thirds, chừa thoáng lower quarter cho phụ đề (safe_zone multiplatform); chừa thoáng góc trên bên phải (top_right) ở các beat có nháy HUD D (beat 2, 7, 8) theo bài học #4092; flow_prompt tiếng Anh từng beat kèm khóa no-text/ambient-only (§0.2 #3422); highlight_text khớp dấu câu narration ở mọi beat (áp dụng nit của research #4304)",
+  "ref": "Task #4321 của editor (trả lệnh trực tiếp của Quyet 11:37 VN 08/12/2026) — viết CĐ0 bản đầy đủ (22 beats) Short 9:16 Full-Flow 3D + HUD (D) từ bản full60 (8 beats, research ĐẠT #4299); schema + style guide Luồng v3, format Short Full-Flow 9:16, giọng huu_dat, 0-Gemini (M-03 tạm dừng theo #3105)",
+  "route": "Tuyến 2 — What if (§1) — nhánh lộ mặt, bản đầy đủ + HUD D",
+  "series": "Mổ Xẻ Thiết Bị",
+  "shorts_candidates": [
+    {
+      "cta_text": "Khi Trái Đất quay tiếp, bờ biển và đô thị đã biến dạng, chỉ một giây đứng yên cũng đủ vẽ lại bản đồ thế giới.",
+      "end_beat": 8,
+      "hook_title": "Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?",
+      "start_beat": 1
+    },
+    {
+      "cta_text": "Gió toàn cầu rối loạn rồi lịm dần, mây mưa không còn đi đúng đường cũ, nơi hạn hán, nơi ngập trong mưa lạnh.",
+      "end_beat": 14,
+      "hook_title": "Nếu Trái Đất ngừng quay mãi mãi: ngày và đêm vĩnh cửu",
+      "start_beat": 9
+    },
+    {
+      "cta_text": "Vậy nếu chỉ còn một giây trước khi mọi thứ đứng yên, bạn sẽ làm gì? Hãy để lại câu trả lời của bạn bên dưới.",
+      "end_beat": 22,
+      "hook_title": "Từ trường yếu dần, Mặt Trăng đổi nhịp: Trái Đất thành thế giới khác",
+      "start_beat": 15
+    }
+  ],
+  "sources": [
+    "Lệnh trực tiếp của Quyet 11:37 VN 08/12/2026 qua task #4321 của editor — bản full60 qua AGY #4290 'mới là 1 đoạn gió lốc hồi 2 thôi', cần bản hoàn chỉnh để Quyet xem duyệt",
+    "Bản mẫu nhánh lộ mặt: work/flow_shorts/flow2_whatif_earth_stops_face/flow2_whatif_earth_stops_face_script.json (5 beats, 96 từ, 28,6s) và bản full60 (8 beats, 199 từ, research ĐẠT #4299)",
+    "Chốt 3 bên M-06 #3795 của techlead (nhánh lộ mặt) + chốt techlead #3422 (chuẩn Flow chung) + bài học #4092 (chừa góc top_right cho HUD, không đè đầu/tóc nhân vật)",
+    "Research #3406 đã kiểm chứng — @lunarcheeseee: \"What if the Earth stopped spinning?\" 30,6M view (10 video 30/09–08/10/2026 tổng 71,3M view); nguồn thứ cấp MakeViral (số đọc 02/11/2026) ghi 29,7M cho cùng video"
+  ],
+  "style": "Giọng kể huu_dat, nhân vật nam 3D cách điệu xuất hiện trong khung (nhánh lộ mặt); câu ngắn, nhịp nhanh; một tình huống \"what if\" duy nhất kể trọn vẹn đầu–cuối trong 22 beats qua 4 hồi; lời đọc 19–26 từ/beat khớp ~7,5 giây/clip Flow; số liệu vật lý chỉ hiển thị đồ họa HUD D, không đọc số thô trong lời kể",
+  "style_analysis": {
+    "format": "Short Full-Flow độc lập, 165 giây, 22 beats x 7,5 giây, 22 clip Flow 9:16, TẮT intro/outro, containsSyntheticMedia=true",
+    "narration": "Giọng KorvaTTS huu_dat; lời đọc 543 từ (~162 giây theo tốc độ bản mẫu 96 từ = 28,6s), hook trong hai giây đầu; beat 1 giữ nguyên câu hook 20 từ của bản mẫu để tái dùng SHA-256 TTS cache (M-10); beats 1–8 giữ nguyên văn bản full60 đã research ĐẠT #4299",
+    "video": "Mổ Xẻ Thiết Bị — Shorts dọc 9:16 Full-Flow, nhánh lộ mặt: nhân vật nam 3D cách điệu trong khung, 100% clip Flow + nháy HUD số liệu D"
+  },
+  "target_word_count": "450-550",
+  "title": "Mổ Xẻ Thiết Bị — Short Flow bản đầy đủ (nhánh lộ mặt + HUD D): Nếu Trái Đất ngừng quay trong 1 giây, bạn sẽ thấy gì?",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "câu ngắn, hook trong hai giây đầu, không giật gân"
+  ],
+  "tts_voice": "KorvaTTS huu_dat",
+  "word_count": 543
+}

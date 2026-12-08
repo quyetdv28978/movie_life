@@ -209,7 +209,11 @@ function drawCaption(t){
     return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
   });
   ctx.font = '600 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var lines = [], line = [], lineW = 0, maxW = W - 80 - 400; /* leave left gutter for section label */
+  /* Section label owns a fixed 300px column at the left (x 80..380) and
+     wraps to 2 lines, so it can never spill into the caption area, which
+     starts at x 404 (fix #4539: label overlapped caption at t=22.5). */
+  var LABEL_X = 80, LABEL_W = 300, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 80 - CAPTION_X;
   words.forEach(function(wd){
     var ww = ctx.measureText(wd.word + ' ').width;
     if (lineW + ww > maxW && line.length){ lines.push({ words: line, w: lineW }); line = []; lineW = 0; }
@@ -219,7 +223,7 @@ function drawCaption(t){
   var y = barY + 46;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   lines.forEach(function(ln){
-    var x = 400 + (maxW - ln.w) / 2;
+    var x = CAPTION_X + (maxW - ln.w) / 2;
     ln.words.forEach(function(wd){
       var ww = ctx.measureText(wd.word + ' ').width;
       var active = t >= wd.start && t < wd.end;
@@ -233,9 +237,19 @@ function drawCaption(t){
     });
     y += 44;
   });
-  ctx.fillStyle = '#a7f3d0'; ctx.font = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(beat.section.toUpperCase(), 80, barY + 34);
+  ctx.fillStyle = '#a7f3d0';
+  var labelFont = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  ctx.font = labelFont;
+  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  }
+  ctx.textAlign = 'center';
+  var labelY = barY + 63 - (labelLines.length - 1) * 16;
+  labelLines.forEach(function(ln, i){
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 32);
+  });
 }
 function drawChrome(t){
   ctx.fillStyle = '#052e16'; ctx.fillRect(0, 0, W, 96);

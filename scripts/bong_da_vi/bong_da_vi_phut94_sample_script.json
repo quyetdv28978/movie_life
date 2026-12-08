@@ -1,0 +1,232 @@
+{
+  "title": "Chuyện Bóng Đá Việt — Trích đoạn mẫu: Phút 94 Mỹ Đình — Công Vinh và bàn thắng vàng AFF Cup 2008",
+  "series": "Chuyện Bóng Đá Việt",
+  "episode": "Trích đoạn mẫu — Phút 94 Mỹ Đình (AFF Cup 2008, ~38 giây, tái dùng audio #3872)",
+  "ep_id": "bong_da_vi_phut94_sample",
+  "ref": "Task #3931 (techlead, trả #3927 của Quyet): viết CĐ0 trích đoạn mẫu Bóng đá + block formation theo beat để AGY dựng sa bàn B1. Nguồn lời đọc ưu tiên #1: bongda_trial01_job.json #3872 (research ĐẠT #3875), toàn văn + SHA do AGY khôi phục ở #4037 (trả #4013/#4019). Nguồn dự phòng #2: pilot Thường Châu 2018 #3262, SHA 551651f7b5b9cafc11fb4ad5092c801d527161912cb443bf8ca548632b9d8113. Lời đọc giữ nguyên văn 3 beats nguồn (159 từ); beat timing theo WAV Minh Quân thật ở #3872 (13,340s / 8,000s / 13,790s; MP4 37,533s), KHÔNG theo lưới 15s/beat vì mẫu tái dùng audio có sẵn. Tọa độ formation beat 2 lấy nguyên gợi ý AGY ở #4037 (khớp engine B1 #3930).",
+  "style": "Giọng kể thể thao ấm, chậm rãi, giàu hình ảnh; câu ngắn; kể bằng lời mình theo dữ kiện đã kiểm chứng ở #3875; giọng đọc VieNeu-TTS v3 Turbo voice=Minh Quân (giọng đã lưu sẵn WAV gốc trên VPS, tái dùng, không thu lại); mở bài vào thẳng phút bù giờ; kết bài bằng câu hỏi gợi nhớ cho khán giả",
+  "style_analysis": {
+    "video": "Kênh Chuyện Bóng Đá Việt — video mẫu dựng thử sa bàn 2.5D (B1) + bàn hồ sơ động, gửi Quyet duyệt sớm theo lệnh #3927",
+    "format": "Trích đoạn mẫu 3 beats / 38 giây, tái dùng audio Minh Quân #3872 + block formation theo beat cho AGY dựng sa bàn B1",
+    "narration": "Giọng kể thể thao: mở bằng bối cảnh phút bù giờ, cao trào ở quả đá phạt + đánh đầu ngược, kết bằng cảm xúc vỡ òa và câu hỏi gợi nhớ"
+  },
+  "duration_sec": 38,
+  "duration_target_s": 38,
+  "beat_timing_note": "Beats theo thời lượng WAV Minh Quân thật ở #3872 (beat 1: 13,340s; beat 2: 8,000s; beat 3: 13,790s; MP4 37,533s) — không dùng lưới 15s/beat vì mẫu tái dùng audio có sẵn. Không có trường beat_duration_s vì mỗi beat dài khác nhau.",
+  "target_word_count": "159 (nguyên văn nguồn #3872)",
+  "actual_word_count": 159,
+  "word_count": 159,
+  "beats_count": 3,
+  "qa_notes_applied": "3 beats, 38 giây theo WAV thật #3872; lời đọc giữ nguyên văn nguồn đã duyệt #3875 (159 từ); mọi năm và số trong narration_tts đều viết thành chữ, không chữ số thô; CTA tách riêng khỏi narration, không lặp trong full_script_tts; tuyệt đối không dùng footage trận đấu; block formation beat 1 (đội hình trước quả đá phạt) + beat 2 (đường chuyền Minh Phương → Công Vinh → khung thành) theo schema B1 #3930; beat 3 là cảnh khán giả vỡ òa nên không gắn formation. NGOẠI LỆ CÓ LÝ DO: beat 1 có 61 từ, beat 3 có 62 từ (vượt ngưỡng 60 từ/beat) vì giữ nguyên văn lời đọc nguồn #3872 đã duyệt + tái dùng WAV Minh Quân có sẵn (61 từ/13,340s và 62 từ/13,790s là nhịp đọc thật đã thu) — tách beat sẽ lệch khớp audio gốc, nên giữ nguyên và nhờ research xác nhận ở cổng kiểm 1 lần.",
+  "tts_voice": "VieNeu-TTS v3 Turbo — Minh Quân (48 kHz, tái dùng WAV gốc #3872, không thu lại)",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "mọi năm và số viết thành chữ, không dùng chữ số thô",
+    "không chấm ngắt giữa từ trong narration_tts",
+    "giọng đọc VieNeu-TTS v3 Turbo voice=Minh Quân (tái dùng WAV gốc #3872)",
+    "không dùng huu_dat cho kênh này",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)"
+  ],
+  "disclaimer": "Trích đoạn mẫu kể lại bàn thắng phút 90+4 trận chung kết lượt về AFF Suzuki Cup 2008 (28/12/2008, sân Mỹ Đình) theo dữ kiện đã duyệt ở #3875; lời đọc tái dùng nguyên văn kịch bản #3872. Không dùng footage trận đấu dưới mọi hình thức — chỉ stills + minh họa AI + sa bàn 2.5D.",
+  "sources": [
+    "bongda_trial01_job.json #3872 (AGY khôi phục ở #4037) — 2.215 byte, SHA-256 d0e1fc152ea3b7ec65cc67fe786f88fea1c5b05906dfca03194fdca2c5727519",
+    "Chung kết lượt về AFF Suzuki Cup 2008, ngày 28/12/2008 tại SVĐ Quốc gia Mỹ Đình (dữ kiện đính kèm #4037, research ĐẠT #3875)",
+    "Pilot Thường Châu 2018 #3262 (nguồn dự phòng #2, SHA 551651f7b5b9cafc11fb4ad5092c801d527161912cb443bf8ca548632b9d8113)"
+  ],
+  "fact_check_sources": [
+    "Chung kết lượt về AFF Suzuki Cup 2008, 28/12/2008, SVĐ Mỹ Đình: lượt đi tại Bangkok Việt Nam thắng Thái Lan 2–1; lượt về Thái Lan dẫn 1–0 từ phút 21 (tổng 2–2)",
+    "Phút 90+4: Nguyễn Minh Phương đá phạt cánh trái, Lê Công Vinh đánh đầu ngược gỡ hòa 1–1, tổng tỷ số 3–2, Việt Nam vô địch Đông Nam Á lần đầu sau 49 năm chờ đợi",
+    "Khán đài Mỹ Đình ~40.000 khán giả; thủ môn Dương Hồng Sơn được bầu Cầu thủ xuất sắc nhất giải"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lê Công Vinh",
+      "type": "nhân vật",
+      "tts": "Lê Công Vinh",
+      "note": "tiền đạo, tác giả bàn thắng vàng phút 90+4"
+    },
+    {
+      "name": "Nguyễn Minh Phương",
+      "type": "nhân vật",
+      "tts": "Nguyễn Minh Phương",
+      "note": "tiền vệ, người thực hiện quả đá phạt quyết định"
+    },
+    {
+      "name": "Dương Hồng Sơn",
+      "type": "nhân vật",
+      "tts": "Dương Hồng Sơn",
+      "note": "thủ môn, Cầu thủ xuất sắc nhất giải AFF Cup 2008"
+    },
+    {
+      "name": "Mỹ Đình",
+      "type": "địa danh",
+      "tts": "Mỹ Đình",
+      "note": "SVĐ Quốc gia Mỹ Đình, Hà Nội"
+    },
+    {
+      "name": "Băng Cốc",
+      "type": "địa danh",
+      "tts": "Băng Cốc",
+      "note": "thủ đô Thái Lan, nơi diễn ra lượt đi chung kết"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 3931,
+  "previous_episode": "Pilot Thường Châu 2018 (#3262) — tập pilot mở màn kênh Chuyện Bóng Đá Việt; trích đoạn này là mẫu sa bàn B1, không phải tập dài mới.",
+  "compliance_notes": [
+    "TUYỆT ĐỐI không dùng footage trận đấu dưới mọi hình thức — chỉ stills + minh họa AI + sa bàn 2.5D (ràng buộc #3262)",
+    "Lời đọc giữ nguyên văn nguồn #3872 đã duyệt — writer không tự bịa thêm dữ kiện",
+    "M-09: narration_display giữ chữ gốc; glossary có trường tts; beats[].section súc tích 2–7 từ",
+    "shorts_candidates chỉ 1 mục vì đây là trích đoạn mẫu 38 giây tái dùng audio có sẵn, không phải tập dài"
+  ],
+  "audio_reuse": {
+    "source_task": 3872,
+    "source_file_vps": "work/bong_da_vi_phut94_sample/source_phut94_3872/bongda_trial01_job.json",
+    "source_sha256": "d0e1fc152ea3b7ec65cc67fe786f88fea1c5b05906dfca03194fdca2c5727519",
+    "wav_dir_vps": "work/bong_da_vi_phut94_sample/source_phut94_3872/wav_minh_quan/",
+    "beat_wav_sec": [
+      13.34,
+      8.0,
+      13.79
+    ],
+    "beat_wav_sha256": [
+      "0f298f7e30b9e231e5e5c3afddb06ae4ce616b5ca1b80bcd0c48f8b21335e0bc",
+      "5ed0ab2cd574a319427c0b73325dce975d8b7266a6999de81042d4b79725a20c",
+      "247bb1df5b9760d1514792b336050861ed1113224160bfde0a06d4e4c1c290c7"
+    ],
+    "full_wav_sha256": "e57c47734f2cf96b7618b0af948b58e2507885470c980671de72e905122a36f0",
+    "mp4_sec": 37.533
+  },
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Phút 94 Mỹ Đình — bàn thắng vàng của Công Vinh",
+      "cta_text": "Xem trọn tập pilot Thường Châu 2018 trên kênh Chuyện Bóng Đá Việt."
+    }
+  ],
+  "narration_tts": "Ngày hai mươi tám tháng mười hai năm hai nghìn lẻ tám, sân Mỹ Đình. Lượt đi, Việt Nam đã thắng hai một ngay tại Băng Cốc. Nhưng lượt về, Thái Lan dẫn trước một không từ phút hai mươi mốt, tổng tỷ số hai đều. Phút chín mươi cộng bốn, chỉ vài giây nữa thôi là phải đá hiệp phụ. Rồi Minh Phương đá phạt. Công Vinh bật cao, đánh đầu ngược, bóng bay vào lưới. Một đều! Tổng tỷ số ba hai, Việt Nam vô địch Đông Nam Á lần đầu tiên trong lịch sử. Bốn mươi nghìn khán giả ở Mỹ Đình vỡ òa. Sau bốn mươi chín năm chờ đợi, bóng đá Việt Nam lần đầu đứng số một Đông Nam Á. Thủ môn Dương Hồng Sơn được bầu là cầu thủ hay nhất giải. Người ta gọi đó là bàn thắng vàng. Còn bạn, bạn nhớ mình đã xem bàn thắng này ở đâu?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mở: Mỹ Đình phút bù giờ",
+      "start_sec": 0,
+      "end_sec": 14,
+      "narration_display": "Ngày hai mươi tám tháng mười hai năm hai nghìn lẻ tám, sân Mỹ Đình. Lượt đi, Việt Nam đã thắng hai một ngay tại Băng Cốc. Nhưng lượt về, Thái Lan dẫn trước một không từ phút hai mươi mốt, tổng tỷ số hai đều. Phút chín mươi cộng bốn, chỉ vài giây nữa thôi là phải đá hiệp phụ.",
+      "narration_tts": "Ngày hai mươi tám tháng mười hai năm hai nghìn lẻ tám, sân Mỹ Đình. Lượt đi, Việt Nam đã thắng hai một ngay tại Băng Cốc. Nhưng lượt về, Thái Lan dẫn trước một không từ phút hai mươi mốt, tổng tỷ số hai đều. Phút chín mươi cộng bốn, chỉ vài giây nữa thôi là phải đá hiệp phụ.",
+      "visual_prompt": "Documentary-style AI illustration, warm night tones, no text, no close-up faces, no match footage: a packed football stadium at night under floodlights, red home crowd, a free kick about to be taken from the left wing. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 61,
+      "formation": {
+        "title": "SA BÀN 2.5D — PHÚT 90+4 SÂN MỸ ĐÌNH (TRƯỚC QUẢ ĐÁ PHẠT)",
+        "weather": "clear",
+        "home_color": "#C81D25",
+        "away_color": "#1E3A5F",
+        "players": [
+          {
+            "id": "12",
+            "number": 12,
+            "team": "home",
+            "x": 68,
+            "y": 18,
+            "label": "Minh Phương"
+          },
+          {
+            "id": "9",
+            "number": 9,
+            "team": "home",
+            "x": 84,
+            "y": 46,
+            "label": "Công Vinh"
+          },
+          {
+            "id": "gk",
+            "number": 18,
+            "team": "away",
+            "x": 96,
+            "y": 50,
+            "label": "Thủ môn Thái Lan"
+          }
+        ],
+        "passes": []
+      }
+    },
+    {
+      "beat": 2,
+      "section": "Bàn thắng vàng Công Vinh",
+      "start_sec": 14,
+      "end_sec": 23,
+      "narration_display": "Rồi Minh Phương đá phạt. Công Vinh bật cao, đánh đầu ngược, bóng bay vào lưới. Một đều! Tổng tỷ số ba hai, Việt Nam vô địch Đông Nam Á lần đầu tiên trong lịch sử.",
+      "narration_tts": "Rồi Minh Phương đá phạt. Công Vinh bật cao, đánh đầu ngược, bóng bay vào lưới. Một đều! Tổng tỷ số ba hai, Việt Nam vô địch Đông Nam Á lần đầu tiên trong lịch sử.",
+      "visual_prompt": "Documentary-style AI illustration, warm night tones, no text, no close-up faces, no match footage: stylised 2.5D tactical board moment, a header looping backwards into the net, stadium erupting in the background. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 36,
+      "formation": {
+        "title": "SA BÀN 2.5D — PHÚT 90+4 SÂN MỸ ĐÌNH",
+        "weather": "clear",
+        "home_color": "#C81D25",
+        "away_color": "#1E3A5F",
+        "players": [
+          {
+            "id": "12",
+            "number": 12,
+            "team": "home",
+            "x": 68,
+            "y": 18,
+            "label": "Minh Phương"
+          },
+          {
+            "id": "9",
+            "number": 9,
+            "team": "home",
+            "x": 84,
+            "y": 46,
+            "to_x": 88,
+            "to_y": 48,
+            "label": "Công Vinh"
+          },
+          {
+            "id": "gk",
+            "number": 18,
+            "team": "away",
+            "x": 96,
+            "y": 50
+          }
+        ],
+        "passes": [
+          {
+            "from": "12",
+            "to": "9",
+            "at_sec": 0.4,
+            "duration_sec": 1.1,
+            "arc": 0.12,
+            "color": "#FFD400"
+          },
+          {
+            "from": "9",
+            "to": "gk",
+            "at_sec": 1.6,
+            "duration_sec": 0.8,
+            "arc": 0.08,
+            "color": "#FFD400"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 3,
+      "section": "Vỡ òa sau bốn mươi chín năm",
+      "start_sec": 23,
+      "end_sec": 38,
+      "narration_display": "Bốn mươi nghìn khán giả ở Mỹ Đình vỡ òa. Sau bốn mươi chín năm chờ đợi, bóng đá Việt Nam lần đầu đứng số một Đông Nam Á. Thủ môn Dương Hồng Sơn được bầu là cầu thủ hay nhất giải. Người ta gọi đó là bàn thắng vàng. Còn bạn, bạn nhớ mình đã xem bàn thắng này ở đâu?",
+      "narration_tts": "Bốn mươi nghìn khán giả ở Mỹ Đình vỡ òa. Sau bốn mươi chín năm chờ đợi, bóng đá Việt Nam lần đầu đứng số một Đông Nam Á. Thủ môn Dương Hồng Sơn được bầu là cầu thủ hay nhất giải. Người ta gọi đó là bàn thắng vàng. Còn bạn, bạn nhớ mình đã xem bàn thắng này ở đâu?",
+      "visual_prompt": "Documentary-style AI illustration, warm night tones, no text, no close-up faces, no match footage: wide shot of a stadium crowd celebrating under floodlights, red flags waving, golden cup glinting. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore, match footage, TV broadcast",
+      "word_count": 62
+    }
+  ],
+  "full_script": "Ngày hai mươi tám tháng mười hai năm hai nghìn lẻ tám, sân Mỹ Đình. Lượt đi, Việt Nam đã thắng hai một ngay tại Băng Cốc. Nhưng lượt về, Thái Lan dẫn trước một không từ phút hai mươi mốt, tổng tỷ số hai đều. Phút chín mươi cộng bốn, chỉ vài giây nữa thôi là phải đá hiệp phụ. Rồi Minh Phương đá phạt. Công Vinh bật cao, đánh đầu ngược, bóng bay vào lưới. Một đều! Tổng tỷ số ba hai, Việt Nam vô địch Đông Nam Á lần đầu tiên trong lịch sử. Bốn mươi nghìn khán giả ở Mỹ Đình vỡ òa. Sau bốn mươi chín năm chờ đợi, bóng đá Việt Nam lần đầu đứng số một Đông Nam Á. Thủ môn Dương Hồng Sơn được bầu là cầu thủ hay nhất giải. Người ta gọi đó là bàn thắng vàng. Còn bạn, bạn nhớ mình đã xem bàn thắng này ở đâu?",
+  "full_script_tts": "Ngày hai mươi tám tháng mười hai năm hai nghìn lẻ tám, sân Mỹ Đình. Lượt đi, Việt Nam đã thắng hai một ngay tại Băng Cốc. Nhưng lượt về, Thái Lan dẫn trước một không từ phút hai mươi mốt, tổng tỷ số hai đều. Phút chín mươi cộng bốn, chỉ vài giây nữa thôi là phải đá hiệp phụ. Rồi Minh Phương đá phạt. Công Vinh bật cao, đánh đầu ngược, bóng bay vào lưới. Một đều! Tổng tỷ số ba hai, Việt Nam vô địch Đông Nam Á lần đầu tiên trong lịch sử. Bốn mươi nghìn khán giả ở Mỹ Đình vỡ òa. Sau bốn mươi chín năm chờ đợi, bóng đá Việt Nam lần đầu đứng số một Đông Nam Á. Thủ môn Dương Hồng Sơn được bầu là cầu thủ hay nhất giải. Người ta gọi đó là bàn thắng vàng. Còn bạn, bạn nhớ mình đã xem bàn thắng này ở đâu?",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn thấy trích đoạn này hay, hãy nhấn đăng ký để không bỏ lỡ video mẫu đầy đủ, và để lại bình luận cho biết bạn đã xem bàn thắng này ở đâu.",
+    "cta_cue_tts": "Nếu bạn thấy trích đoạn này hay, hãy nhấn đăng ký để không bỏ lỡ video mẫu đầy đủ, và để lại bình luận cho biết bạn đã xem bàn thắng này ở đâu."
+  }
+}

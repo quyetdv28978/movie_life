@@ -525,40 +525,242 @@ def compile_script_to_render_t(
             "dimensions": [{"text": dim_text, "span_px": 132, "at_sec": dm_at, "duration_sec": dm_dur}],
         }
     elif canonical_tpl == "telestrator":
-        players = [
-            {"id": "H1", "name": "Thủ môn", "number": 1, "team": "home", "x": 10, "y": 50},
-            {"id": "H2", "name": "Hậu vệ", "number": 4, "team": "home", "x": 28, "y": 32},
-            {"id": "H3", "name": "Tiền vệ trụ", "number": 8, "team": "home", "x": 44, "y": 52},
-            {"id": "H4", "name": "Nhạc trưởng", "number": 10, "team": "home", "x": 60, "y": 36},
-            {"id": "H5", "name": "Tiền đạo", "number": 9, "team": "home", "x": 78, "y": 48},
-            {"id": "A1", "name": "Trung vệ Đỏ", "number": 5, "team": "away", "x": 72, "y": 38},
-            {"id": "A2", "name": "Hậu vệ Đỏ", "number": 3, "team": "away", "x": 68, "y": 64},
-            {"id": "A3", "name": "Thủ môn Đỏ", "number": 23, "team": "away", "x": 92, "y": 50},
+        raw_beats_src = list(script.get("beats") or [])
+        formations = [
+            (idx, rb.get("formation"))
+            for idx, rb in enumerate(raw_beats_src)
+            if isinstance(rb.get("formation"), dict)
         ]
+        is_vn = any(
+            kw in f"{title} {resolved_channel}".lower()
+            for kw in ("việt", "mỹ đình", "công vinh", "thường châu")
+        )
+        home_color = "#C81D25" if is_vn else "#1d4ed8"
+        away_color = "#1E3A5F" if is_vn else "#dc2626"
+        attack_banner = (
+            "ĐỘI TUYỂN VIỆT NAM  →  HƯỚNG TẤN CÔNG" if is_vn else "ĐỘI CHỦ NHÀ  →  HƯỚNG TẤN CÔNG"
+        )
+
+        players_by_id: dict[str, dict[str, Any]] = {}
+        explicit_passes_by_beat: dict[int, list[dict[str, Any]]] = {}
+
+        for b_idx, form in formations:
+            if b_idx >= len(beats):
+                continue
+            b_info = beats[b_idx]
+            if form.get("home_color"):
+                home_color = str(form["home_color"])
+            if form.get("away_color"):
+                away_color = str(form["away_color"])
+            for fp in form.get("players") or []:
+                pid = str(fp.get("id") or fp.get("number") or f"P{len(players_by_id) + 1}")
+                p_name = str(fp.get("label") or fp.get("name") or "").strip()
+                px_val = float(fp.get("x", 50))
+                py_val = float(fp.get("y", 50))
+                if pid not in players_by_id:
+                    players_by_id[pid] = {
+                        "id": pid,
+                        "name": p_name,
+                        "label": p_name,
+                        "number": int(fp.get("number", len(players_by_id) + 1)),
+                        "team": str(fp.get("team") or "home"),
+                        "x": px_val,
+                        "y": py_val,
+                        "runs": [],
+                    }
+                else:
+                    if p_name and not players_by_id[pid].get("name"):
+                        players_by_id[pid]["name"] = p_name
+                        players_by_id[pid]["label"] = p_name
+                if fp.get("to_x") is not None and fp.get("to_y") is not None:
+                    players_by_id[pid]["runs"].append(
+                        {
+                            "at_sec": round(b_info["start_sec"] + 0.35, 3),
+                            "duration_sec": round(min(2.6, max(1.1, (b_info["end_sec"] - b_info["start_sec"]) * 0.38)), 3),
+                            "from_x": px_val,
+                            "from_y": py_val,
+                            "to_x": float(fp["to_x"]),
+                            "to_y": float(fp["to_y"]),
+                        }
+                    )
+
+            for ps in form.get("passes") or []:
+                p_from = str(ps.get("from") or "")
+                p_to = str(ps.get("to") or "")
+                if p_from and p_to and p_from != p_to:
+                    rel_at = float(ps.get("at_sec", 0.4))
+                    abs_at = round(min(b_info["end_sec"] - 0.8, b_info["start_sec"] + max(0.25, rel_at)), 3)
+                    p_dur = round(max(1.1, float(ps.get("duration_sec", 1.8))), 3)
+                    explicit_passes_by_beat.setdefault(b_idx, []).append(
+                        {
+                            "from": p_from,
+                            "to": p_to,
+                            "at_sec": abs_at,
+                            "duration_sec": p_dur,
+                            "color": str(ps.get("color") or "#facc15"),
+                        }
+                    )
+
+        if players_by_id:
+            support_pool = [
+                {"id": "S_GK", "name": "Hồng Sơn" if is_vn else "Thủ môn", "number": 1, "team": "home", "x": 10.0, "y": 50.0},
+                {"id": "S_CB", "name": "Như Thành" if is_vn else "Trung vệ", "number": 4, "team": "home", "x": 28.0, "y": 36.0},
+                {"id": "S_CM", "name": "Tài Em" if is_vn else "Tiền vệ", "number": 22, "team": "home", "x": 45.0, "y": 42.0},
+                {"id": "S_RW", "name": "Vũ Phong" if is_vn else "Tiền vệ phải", "number": 17, "team": "home", "x": 62.0, "y": 72.0},
+                {"id": "S_D1", "name": "Trung vệ", "number": 5, "team": "away", "x": 79.0, "y": 34.0},
+                {"id": "S_D2", "name": "Hậu vệ", "number": 6, "team": "away", "x": 76.0, "y": 64.0},
+                {"id": "S_AGK", "name": "Thủ môn", "number": 23, "team": "away", "x": 95.0, "y": 50.0},
+            ]
+            used_nums = {(p["team"], p["number"]) for p in players_by_id.values()}
+            has_away_gk = any(p["team"] == "away" and float(p["x"]) >= 88.0 for p in players_by_id.values())
+            for sp in support_pool:
+                if sp["id"] == "S_AGK" and has_away_gk:
+                    continue
+                if (sp["team"], sp["number"]) in used_nums:
+                    continue
+                too_close = any(
+                    ((float(ep["x"]) - sp["x"]) ** 2 + (float(ep["y"]) - sp["y"]) ** 2) ** 0.5 < 13.0
+                    for ep in players_by_id.values()
+                )
+                if too_close:
+                    continue
+                players_by_id[sp["id"]] = {**sp, "label": sp["name"], "runs": []}
+                used_nums.add((sp["team"], sp["number"]))
+            players = list(players_by_id.values())
+        else:
+            players = [
+                {"id": "H1", "name": "Thủ môn", "label": "Thủ môn", "number": 1, "team": "home", "x": 10, "y": 50},
+                {
+                    "id": "H2",
+                    "name": "Hậu vệ",
+                    "label": "Hậu vệ",
+                    "number": 4,
+                    "team": "home",
+                    "x": 26,
+                    "y": 32,
+                    "to_x": 34,
+                    "to_y": 28,
+                    "run_at_sec": 0.5,
+                    "run_duration_sec": 4.0,
+                },
+                {
+                    "id": "H3",
+                    "name": "Tiền vệ trụ",
+                    "label": "Tiền vệ trụ",
+                    "number": 8,
+                    "team": "home",
+                    "x": 43,
+                    "y": 54,
+                    "to_x": 51,
+                    "to_y": 48,
+                    "run_at_sec": round(dur * 0.22, 2),
+                    "run_duration_sec": 4.2,
+                },
+                {
+                    "id": "H4",
+                    "name": "Nhạc trưởng",
+                    "label": "Nhạc trưởng",
+                    "number": 10,
+                    "team": "home",
+                    "x": 59,
+                    "y": 35,
+                    "to_x": 68,
+                    "to_y": 39,
+                    "run_at_sec": round(dur * 0.45, 2),
+                    "run_duration_sec": 4.2,
+                },
+                {
+                    "id": "H5",
+                    "name": "Tiền đạo",
+                    "label": "Tiền đạo",
+                    "number": 9,
+                    "team": "home",
+                    "x": 76,
+                    "y": 50,
+                    "to_x": 85,
+                    "to_y": 47,
+                    "run_at_sec": round(dur * 0.65, 2),
+                    "run_duration_sec": 3.8,
+                },
+                {"id": "A1", "name": "Trung vệ", "label": "Trung vệ", "number": 5, "team": "away", "x": 73, "y": 36},
+                {"id": "A2", "name": "Hậu vệ", "label": "Hậu vệ", "number": 3, "team": "away", "x": 69, "y": 65},
+                {"id": "A3", "name": "Thủ môn", "label": "Thủ môn", "number": 23, "team": "away", "x": 93, "y": 50},
+            ]
+
+        home_outfield = sorted(
+            [p for p in players if p["team"] == "home" and float(p["x"]) > 16.0],
+            key=lambda item: float(item["x"]),
+        )
+        if len(home_outfield) < 2:
+            home_outfield = [p for p in players if p["team"] == "home"]
+
         passes = []
         highlights = []
         labels = []
-        chain = [("H2", "H3"), ("H3", "H4"), ("H4", "H5")]
         for idx, b in enumerate(beats):
-            if idx < len(chain):
-                passes.append(
-                    {
-                        "from": chain[idx][0],
-                        "to": chain[idx][1],
-                        "at_sec": round(b["start_sec"] + 0.4, 3),
-                        "duration_sec": round(min(2.6, (b["end_sec"] - b["start_sec"]) * 0.45), 3),
-                        "label": _short_phrase(b["section"], 4, 26),
-                    }
-                )
-                add_sfx(b["start_sec"] + 0.4, "marker_stroke", gain=0.75, duration=0.45)
-            hl_label = _short_phrase(b["section"], 4, 24)
-            hl_stat = _short_phrase(b["narration_display"], 5, 28)
+            b_len = max(1.5, float(b["end_sec"]) - float(b["start_sec"]))
+            sec_label = _short_phrase(b["section"], 7, 34)
+            beat_passes = explicit_passes_by_beat.get(idx)
+            if beat_passes:
+                for p_i, bp in enumerate(beat_passes):
+                    ps_entry = dict(bp)
+                    if p_i == 0 and not ps_entry.get("label"):
+                        from_obj = next((p for p in players if p["id"] == ps_entry["from"]), None)
+                        to_obj = next((p for p in players if p["id"] == ps_entry["to"]), None)
+                        if from_obj and to_obj and from_obj.get("name") and to_obj.get("name"):
+                            ps_entry["label"] = f"{from_obj['name']} → {to_obj['name']}"
+                        else:
+                            ps_entry["label"] = sec_label
+                    passes.append(ps_entry)
+                    add_sfx(ps_entry["at_sec"], "marker_stroke", gain=0.75, duration=0.45)
+                hl_player_id = beat_passes[0]["to"] if beat_passes[0]["to"] in {p["id"] for p in players} else beat_passes[0]["from"]
+            else:
+                p_from = home_outfield[idx % len(home_outfield)]["id"]
+                p_to = home_outfield[(idx + 1) % len(home_outfield)]["id"]
+                if p_from != p_to:
+                    p_at = round(b["start_sec"] + 0.45, 3)
+                    from_obj = next((p for p in players if p["id"] == p_from), None)
+                    to_obj = next((p for p in players if p["id"] == p_to), None)
+                    p_lbl = (
+                        f"#{from_obj['number']} → #{to_obj['number']}"
+                        if (from_obj and to_obj)
+                        else sec_label
+                    )
+                    passes.append(
+                        {
+                            "from": p_from,
+                            "to": p_to,
+                            "at_sec": p_at,
+                            "duration_sec": round(min(2.6, b_len * 0.42), 3),
+                            "label": p_lbl,
+                        }
+                    )
+                    add_sfx(p_at, "marker_stroke", gain=0.75, duration=0.45)
+                # Add a mid-beat continuation pass on long beats (>10s) so tactical motion stays rich
+                if b_len >= 10.5 and len(home_outfield) >= 3:
+                    p2_from = p_to
+                    p2_to = home_outfield[(idx + 2) % len(home_outfield)]["id"]
+                    if p2_from != p2_to:
+                        p2_at = round(b["start_sec"] + b_len * 0.54, 3)
+                        passes.append(
+                            {
+                                "from": p2_from,
+                                "to": p2_to,
+                                "at_sec": p2_at,
+                                "duration_sec": round(min(2.4, b_len * 0.28), 3),
+                            }
+                        )
+                        add_sfx(p2_at, "whoosh", gain=0.58, duration=0.35)
+                hl_player_id = p_to
+
+            hl_label = _short_phrase(b["section"], 7, 32)
+            hl_stat = _short_phrase(b["narration_display"], 6, 32)
             h_at, h_dur = _fit_hold_window(
-                f"{hl_label} {hl_stat}", b["start_sec"], b["end_sec"] - b["start_sec"], dur
+                f"{hl_label} {hl_stat}", b["start_sec"], b_len, dur
             )
             highlights.append(
                 {
-                    "player": players[min(idx + 1, 4)]["id"],
+                    "player": hl_player_id,
                     "at_sec": h_at,
                     "duration_sec": h_dur,
                     "label": hl_label,
@@ -566,11 +768,15 @@ def compile_script_to_render_t(
                 }
             )
             add_sfx(b["start_sec"] + 0.1, "pop", gain=0.65)
-        lb_txt = _short_phrase(title, 6, 36)
+
+        lb_txt = _short_phrase(resolved_channel or title, 6, 36)
         l_at, l_dur = _fit_hold_window(lb_txt, beats[0]["start_sec"] + 0.5, min(12.0, dur * 0.4), dur)
         labels.append({"text": lb_txt, "at_sec": l_at, "duration_sec": l_dur, "x": 50, "y": 82})
         cues = {
             "freeze_label": {"text": "PHÂN TÍCH SA BÀN", "at_sec": 0.0, "duration_sec": dur},
+            "home_color": home_color,
+            "away_color": away_color,
+            "attack_banner": attack_banner,
             "players": players,
             "passes": passes,
             "highlights": highlights,

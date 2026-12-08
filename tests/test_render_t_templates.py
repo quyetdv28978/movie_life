@@ -334,6 +334,34 @@ class TestRenderTHtmlStaticAndCompiler(unittest.TestCase):
         self.assertNotIn("Để trả lờ", t4)
         self.assertTrue(t4.endswith("là gì."))
 
+    def test_telestrator_formation_compilation_and_no_midphrase_cut(self) -> None:
+        """Regression #4683: telestrator compiler honors CĐ0 beats[].formation, runs, and full section labels."""
+        phut94_path = REPO_ROOT / "scripts" / "bong_da_vi" / "bong_da_vi_phut94_sample_script.json"
+        script = json.loads(phut94_path.read_text(encoding="utf-8"))
+        fx, sfx = compile_script_to_render_t(script, "telestrator", duration_sec=35.84)
+        cues = fx["cues"]
+        self.assertEqual(cues["home_color"], "#C81D25")
+        self.assertEqual(cues["away_color"], "#1E3A5F")
+        by_id = {p["id"]: p for p in cues["players"]}
+        self.assertIn("12", by_id)
+        self.assertIn("9", by_id)
+        self.assertEqual(by_id["12"]["name"], "Minh Phương")
+        self.assertEqual(by_id["9"]["name"], "Công Vinh")
+        self.assertTrue(by_id["9"].get("runs"), "Công Vinh #9 should carry tactical header run from formation.to_x/to_y")
+        self.assertGreaterEqual(len(cues["passes"]), 4)
+        for ps in cues["passes"]:
+            self.assertIn(ps["from"], by_id)
+            self.assertIn(ps["to"], by_id)
+            if ps.get("label"):
+                self.assertNotEqual(ps["label"], "Bàn thắng vàng Công")
+                self.assertNotEqual(ps["label"], "Vỡ òa sau bốn")
+        hl_labels = [hl["label"] for hl in cues["highlights"]]
+        self.assertIn("Bàn thắng vàng Công Vinh", hl_labels)
+        for hl in cues["highlights"]:
+            self.assertGreaterEqual(hl["duration_sec"], required_reading_seconds(hl["label"] + " " + hl["stat"]))
+        for ev in sfx["events"]:
+            self.assertIn(ev["type"], PRESET_BUILDERS)
+
 
 if __name__ == "__main__":
     unittest.main()

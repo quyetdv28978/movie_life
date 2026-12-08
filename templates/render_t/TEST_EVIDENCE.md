@@ -6,12 +6,12 @@ Bao phủ đủ 4 template M-13 (`telestrator`, `visual-investigation` kèm ch�
 
 | template / mode | t (s) | file | sha256 (12 ký tự đầu) | mean | stddev | bytes |
 |---|---|---|---|---|---|---|
-| telestrator | 0.5 | telestrator_t00.5.png | `046009070326` | 61.2 | 44.9 | 130095 |
-| telestrator | 11.0 | telestrator_t11.0.png | `0b9432652a94` | 61.3 | 46.4 | 160512 |
-| telestrator | 22.5 | telestrator_t22.5.png | `33d2ca2dcc41` | 62.5 | 47.1 | 177505 |
-| telestrator | 33.0 | telestrator_t33.0.png | `6a146d2f2cd7` | 62.9 | 48.4 | 200183 |
-| telestrator | 44.5 | telestrator_t44.5.png | `d4dcda2a9ffa` | 62.4 | 46.7 | 174197 |
-| telestrator | 22.5 | telestrator_t22.5_repeat.png | `33d2ca2dcc41` | None | None | 177505 |
+| telestrator | 0.5 | telestrator_t00.5.png | `5d1a8054285b` | 57.9 | 43.5 | 259243 |
+| telestrator | 11.0 | telestrator_t11.0.png | `e1b7d063aa87` | 58.2 | 44.5 | 286810 |
+| telestrator | 22.5 | telestrator_t22.5.png | `9278d76bb3f2` | 58.9 | 44.8 | 297710 |
+| telestrator | 33.0 | telestrator_t33.0.png | `3a85431a8bd6` | 59.1 | 46.2 | 322979 |
+| telestrator | 44.5 | telestrator_t44.5.png | `9f948e45c80a` | 59.1 | 45.6 | 288055 |
+| telestrator | 22.5 | telestrator_t22.5_repeat.png | `9278d76bb3f2` | None | None | 297710 |
 | visual-investigation | 0.5 | visual-investigation_t00.5.png | `b477a69d58d3` | 49.3 | 71.0 | 204111 |
 | visual-investigation | 11.0 | visual-investigation_t11.0.png | `d06a7f6a0ea9` | 50.0 | 70.7 | 216100 |
 | visual-investigation | 22.5 | visual-investigation_t22.5.png | `dd7f3104dbb7` | 50.9 | 71.0 | 239089 |

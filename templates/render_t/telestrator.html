@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Telestrator — Bóng Đá Việt (M-13 #4511)</title>
+<title>Telestrator — Bóng Đá Việt (M-13 #4511 / #4683)</title>
 <style>
-  html,body{margin:0;padding:0;background:#062b16;overflow:hidden}
+  html,body{margin:0;padding:0;background:#052412;overflow:hidden}
   canvas{display:block;width:1920px;height:1080px}
 </style>
 </head>
@@ -12,39 +12,42 @@
 <canvas id="stage" width="1920" height="1080"></canvas>
 <script>
 'use strict';
-/* Telestrator template (M-13, #4511) — Bóng Đá Việt.
+/* Broadcast 2.5D Sports Telestrator template (M-13, #4511 / #4683) — Bóng Đá Việt.
  * window.render(t): pure deterministic 1920x1080 Canvas 2D frame for time t (seconds).
- * Same t => same frame. No wall-clock calls, no unseeded randomness (seeded PRNG only).
- * Input: fixture JSON (default telestrator_fixture.json in this dir) via ?fixture=,
- * time via ?t=. Fixture shape documented in templates/render_t/README.md.
+ * Same t => byte-identical frame. Zero wall-clock calls, zero unseeded randomness.
+ * Compatible with check_frames.py (?t=&fixture=) and Lemo-Opuscar video.mjs (?captions=0).
  */
 var canvas = document.getElementById('stage');
 var ctx = canvas.getContext('2d');
 var W = 1920, H = 1080;
 var FIXTURE = null;
+var SHOW_CAPTIONS = true;
 window.__renderReady = false;
 window.__renderError = null;
+window.READY = false;
+window.DUR = 45;
 
 function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 function lerp(a, b, p){ return a + (b - a) * p; }
-function mulberry32(seed){
-  var s = seed >>> 0;
-  return function(){
-    s = (s + 0x6D2B79F5) >>> 0;
-    var t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+function easeOut(p){ p = clamp(p, 0, 1); return 1 - Math.pow(1 - p, 3); }
 function easeInOut(p){ p = clamp(p, 0, 1); return p * p * (3 - 2 * p); }
+function hashStr(s){
+  var h = 2166136261, str = String(s || '');
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 function fmtClock(t){
   var m = Math.floor(t / 60), s = Math.floor(t % 60);
   return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 }
 function wrapLines(text, maxWidth, font){
   ctx.font = font;
-  var words = String(text).split(/\s+/), lines = [], line = '';
+  var raw = String(text || '').trim();
+  if (!raw) return [];
+  var words = raw.split(/\s+/), lines = [], line = '';
   for (var i = 0; i < words.length; i++){
     var test = line ? line + ' ' + words[i] : words[i];
     if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = words[i]; }
@@ -53,258 +56,988 @@ function wrapLines(text, maxWidth, font){
   if (line) lines.push(line);
   return lines;
 }
-/* Pitch geometry: x/y in fixture are 0..100 across the pitch rect. */
-var PITCH = { x: 80, y: 170, w: 1760, h: 700 };
+function fitSingleLine(text, maxWidth, font){
+  ctx.font = font;
+  var clean = String(text || '').trim();
+  if (ctx.measureText(clean).width <= maxWidth) return clean;
+  var words = clean.split(/\s+/), acc = '';
+  for (var i = 0; i < words.length; i++){
+    var cand = acc ? acc + ' ' + words[i] : words[i];
+    if (ctx.measureText(cand + '…').width > maxWidth){
+      break;
+    }
+    acc = cand;
+  }
+  if (!acc) return clean.slice(0, Math.max(4, Math.floor(maxWidth / 22))) + '…';
+  return acc.replace(/[,;:—–\-]+$/, '') + '…';
+}
+
+/* Tactical viewport (y: 150..828) keeps pitch & badges 100% clear of top header (0..94)
+ * and bottom CĐ4 burned .ass subtitles / HTML caption bar (836..1080). */
+var VIEW = { x: 64, y: 150, w: 1792, h: 678 };
+var PITCH = { x: 96, y: 166, w: 1728, h: 646 };
 function px(x){ return PITCH.x + (x / 100) * PITCH.w; }
 function py(y){ return PITCH.y + (y / 100) * PITCH.h; }
-function playerPos(p){ return { x: px(p.x), y: py(p.y) }; }
 
-function drawPitch(){
-  var g = ctx.createLinearGradient(0, PITCH.y, 0, PITCH.y + PITCH.h);
-  g.addColorStop(0, '#0e6b34'); g.addColorStop(1, '#0a4d24');
-  ctx.fillStyle = g; ctx.fillRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
-  ctx.save();
-  ctx.beginPath(); ctx.rect(PITCH.x, PITCH.y, PITCH.w, PITCH.h); ctx.clip();
-  for (var i = 0; i < 10; i++){
-    if (i % 2 === 0){ ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillRect(PITCH.x + i * PITCH.w / 10, PITCH.y, PITCH.w / 10, PITCH.h); }
-  }
-  ctx.restore();
-  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 4;
-  ctx.strokeRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
-  ctx.beginPath(); ctx.moveTo(PITCH.x + PITCH.w / 2, PITCH.y); ctx.lineTo(PITCH.x + PITCH.w / 2, PITCH.y + PITCH.h); ctx.stroke();
-  ctx.beginPath(); ctx.arc(PITCH.x + PITCH.w / 2, PITCH.y + PITCH.h / 2, 110, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeRect(PITCH.x, PITCH.y + 150, 260, 400);           /* home box  */
-  ctx.strokeRect(PITCH.x + PITCH.w - 260, PITCH.y + 150, 260, 400); /* away box */
-  ctx.strokeRect(PITCH.x, PITCH.y + 260, 110, 180);
-  ctx.strokeRect(PITCH.x + PITCH.w - 110, PITCH.y + 260, 110, 180);
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.font = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('ĐỘI XANH  →  TẤN CÔNG', PITCH.x + PITCH.w / 2, PITCH.y - 14);
-}
-function drawPlayer(p, t){
-  var pos = playerPos(p);
-  var home = p.team === 'home';
-  ctx.beginPath(); ctx.arc(pos.x, pos.y, 34, 0, Math.PI * 2);
-  ctx.fillStyle = home ? '#1d4ed8' : '#dc2626';
-  ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-  ctx.fillStyle = '#ffffff'; ctx.font = '800 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(String(p.number), pos.x, pos.y + 1);
-  ctx.textBaseline = 'alphabetic';
-}
-function quadPoint(a, c, b, p){
-  var u = 1 - p;
-  return { x: u*u*a.x + 2*u*p*c.x + p*p*b.x, y: u*u*a.y + 2*u*p*c.y + p*p*b.y };
-}
-function drawPass(pass, players, t){
-  var from = null, to = null;
-  for (var i = 0; i < players.length; i++){
-    if (players[i].id === pass.from) from = players[i];
-    if (players[i].id === pass.to) to = players[i];
-  }
-  if (!from || !to) return;
-  var a = playerPos(from), b = playerPos(to);
-  var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 230 }; /* high arc: clears midfield players */
-  var p = clamp((t - pass.at_sec) / pass.duration_sec, 0, 1);
-  if (p <= 0) return;
-  var steps = Math.max(2, Math.floor(48 * p));
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-  ctx.shadowColor = 'rgba(250,204,21,0.7)'; ctx.shadowBlur = 12;
-  ctx.beginPath();
-  for (var s = 0; s <= steps; s++){
-    var pt = quadPoint(a, mid, b, s / 48);
-    if (s === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
-  }
-  ctx.stroke(); ctx.shadowBlur = 0;
-  var head = quadPoint(a, mid, b, p);
-  /* Arrowhead stops just short of the receiver so it never covers the shirt number. */
-  var tipP = Math.max(0, p - 0.035);
-  var tip = quadPoint(a, mid, b, tipP);
-  var before = quadPoint(a, mid, b, Math.max(0, tipP - 0.04));
-  var ang = Math.atan2(tip.y - before.y, tip.x - before.x);
-  ctx.fillStyle = '#facc15';
-  ctx.beginPath();
-  ctx.moveTo(tip.x + Math.cos(ang) * 22, tip.y + Math.sin(ang) * 22);
-  ctx.lineTo(tip.x + Math.cos(ang + 2.6) * 20, tip.y + Math.sin(ang + 2.6) * 20);
-  ctx.lineTo(tip.x + Math.cos(ang - 2.6) * 20, tip.y + Math.sin(ang - 2.6) * 20);
-  ctx.closePath(); ctx.fill();
-  /* Ball travels with the arrow head, then settles into the receiver (hidden at p=1). */
-  if (p < 0.97){
-    ctx.beginPath(); ctx.arc(head.x, head.y, 11, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = '#111827'; ctx.stroke();
-  }
-  if (p > 0.35 && pass.label){
-    /* Label shows while the pass draws, then fades 3s after the pass ends
-       so two pass labels never stack on top of each other. */
-    var la = Math.min(clamp((t - (pass.at_sec + 0.35 * pass.duration_sec)) / 0.4, 0, 1),
-                      clamp((pass.at_sec + pass.duration_sec + 3 - t) / 0.5, 0, 1));
-    if (la <= 0) return;
-    ctx.save(); ctx.globalAlpha = la;
-    ctx.font = '700 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    var lw = ctx.measureText(pass.label).width + 36;
-    var lx = clamp(mid.x - lw / 2, PITCH.x + 8, PITCH.x + PITCH.w - lw - 8), ly = mid.y - 66;
-    ctx.fillStyle = 'rgba(0,0,0,0.72)';
-    ctx.beginPath(); ctx.roundRect(lx, ly, lw, 46, 10); ctx.fill();
-    ctx.fillStyle = '#facc15'; ctx.textAlign = 'center';
-    ctx.fillText(pass.label, lx + lw / 2, ly + 33);
-    ctx.restore();
-  }
-}
-function drawHighlight(hl, players, t){
-  var pl = null;
-  for (var i = 0; i < players.length; i++){ if (players[i].id === hl.player) pl = players[i]; }
-  if (!pl) return;
-  var p = clamp((t - hl.at_sec) / 0.6, 0, 1);
-  var vis = clamp((hl.at_sec + hl.duration_sec - t) / 0.6, 0, 1);
-  var a = Math.min(p, vis);
-  if (a <= 0) return;
-  var pos = playerPos(pl);
-  var pulse = 52 + 5 * Math.sin(t * 2.4); /* deterministic: pure function of t */
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.beginPath(); ctx.arc(pos.x, pos.y, pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.beginPath(); ctx.arc(pos.x, pos.y, pulse + 12, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 3; ctx.stroke();
-  var label = hl.label + (hl.stat ? '  ·  ' + hl.stat : '');
-  ctx.font = '700 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var lw = ctx.measureText(label).width + 40;
-  var lx = clamp(pos.x - lw / 2, 60, W - lw - 60), ly = pos.y - 128;
-  ctx.fillStyle = 'rgba(0,0,0,0.78)';
-  ctx.beginPath(); ctx.roundRect(lx, ly, lw, 50, 10); ctx.fill();
-  ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
-  ctx.fillText(label, lx + lw / 2, ly + 35);
-  ctx.restore();
-}
-function drawTimedLabel(lb, t){
-  var a = Math.min(clamp((t - lb.at_sec) / 0.5, 0, 1), clamp((lb.at_sec + lb.duration_sec - t) / 0.5, 0, 1));
-  if (a <= 0) return;
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.font = '700 32px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var w = ctx.measureText(lb.text).width + 44;
-  var x = (lb.x / 100) * W - w / 2, y = (lb.y / 100) * H;
-  ctx.fillStyle = 'rgba(6,43,22,0.85)';
-  ctx.beginPath(); ctx.roundRect(x, y, w, 52, 12); ctx.fill();
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-  ctx.fillText(lb.text, x + w / 2, y + 36);
-  ctx.restore();
-}
 function currentBeat(t){
-  if (!FIXTURE) return null;
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return null;
   for (var i = 0; i < FIXTURE.beats.length; i++){
     var b = FIXTURE.beats[i];
     if (t >= b.start_sec && t < b.end_sec) return b;
   }
   return FIXTURE.beats[FIXTURE.beats.length - 1];
 }
+
+/* Deterministic continuous off-the-ball + explicit run position in pitch coords (0..100). */
+function playerPitchCoords(p, idx, t){
+  var dur = Math.max(1, (FIXTURE && FIXTURE.duration_sec) || 45);
+  var bx = Number(p.x) || 50;
+  var by = Number(p.y) || 50;
+
+  if (Array.isArray(p.runs) && p.runs.length){
+    for (var r = 0; r < p.runs.length; r++){
+      var rn = p.runs[r];
+      var rs = Number(rn.at_sec) || 0;
+      var rd = Math.max(0.2, Number(rn.duration_sec) || 2.5);
+      if (t >= rs){
+        var rp = easeInOut(clamp((t - rs) / rd, 0, 1));
+        var fx = rn.from_x !== undefined ? Number(rn.from_x) : bx;
+        var fy = rn.from_y !== undefined ? Number(rn.from_y) : by;
+        bx = lerp(fx, Number(rn.to_x), rp);
+        by = lerp(fy, Number(rn.to_y), rp);
+      }
+    }
+  } else if (p.to_x !== undefined && p.to_y !== undefined){
+    var rAt = p.run_at_sec !== undefined ? Number(p.run_at_sec) : dur * 0.32;
+    var rDur = Math.max(0.4, p.run_duration_sec !== undefined ? Number(p.run_duration_sec) : 3.2);
+    var prog = easeInOut(clamp((t - rAt) / rDur, 0, 1));
+    bx = lerp(bx, Number(p.to_x), prog);
+    by = lerp(by, Number(p.to_y), prog);
+  }
+
+  /* Continuous tactical formation shift & athletic stride weave so no player ever freezes. */
+  var seed = (hashStr(p.id || ('P' + idx)) % 1000) / 1000 * Math.PI * 2;
+  var attackWave = 0.5 - 0.5 * Math.cos(clamp(t / dur, 0, 1) * Math.PI);
+  var isHome = p.team === 'home';
+  var isGoalie = (isHome && bx < 14) || (!isHome && bx > 89);
+  var shiftX = 0, shiftY = 0;
+  if (isGoalie){
+    shiftX = 0.6 * Math.sin(t * 0.95 + seed);
+    shiftY = 2.0 * Math.cos(t * 0.82 + seed);
+  } else if (isHome){
+    var taper = clamp((85 - bx) / 22, 0.12, 1.0);
+    shiftX = (4.4 * attackWave + 2.0 * Math.sin(t * 0.92 + seed)) * taper;
+    shiftY = 2.4 * Math.cos(t * 0.78 + seed * 1.3);
+  } else {
+    var defTaper = clamp((87 - bx) / 20, 0.12, 1.0);
+    shiftX = 2.5 * attackWave * defTaper + 1.7 * Math.cos(t * 0.88 + seed);
+    shiftY = 2.2 * Math.sin(t * 0.76 + seed * 1.1);
+  }
+  return {
+    x: clamp(bx + shiftX, 6.0, 93.2),
+    y: clamp(by + shiftY, 8.0, 91.5)
+  };
+}
+
+function buildPlayerMap(players, t){
+  var list = [], byId = {};
+  for (var i = 0; i < players.length; i++){
+    var p = players[i];
+    var pc = playerPitchCoords(p, i, t);
+    var entry = {
+      raw: p,
+      id: p.id,
+      team: p.team,
+      number: p.number,
+      name: p.label || p.name || '',
+      pitchX: pc.x,
+      pitchY: pc.y,
+      x: px(pc.x),
+      y: py(pc.y)
+    };
+    list.push(entry);
+    byId[p.id] = entry;
+  }
+  /* Enforce minimum 92px visual separation between player tokens so circles & name tags never collide */
+  var MIN_SEP = 92;
+  var minX = PITCH.x + 68, maxX = PITCH.x + PITCH.w - 86;
+  var minY = PITCH.y + 52, maxY = PITCH.y + PITCH.h - 72;
+  for (var pass = 0; pass < 6; pass++){
+    for (var a = 0; a < list.length; a++){
+      list[a].x = clamp(list[a].x, minX, maxX);
+      list[a].y = clamp(list[a].y, minY, maxY);
+      for (var b = a + 1; b < list.length; b++){
+        var dx = list[b].x - list[a].x;
+        var dy = list[b].y - list[a].y;
+        var d = Math.hypot(dx, dy);
+        if (d < MIN_SEP){
+          if (d < 1){ dx = 1; dy = 0.4; d = 1.08; }
+          var push = (MIN_SEP - d) * 0.52;
+          var ux = dx / d, uy = dy / d;
+          /* Keep outer goalkeeper anchored on x while attacking player separates cleanly */
+          var aIsGk = list[a].pitchX > 89 || list[a].pitchX < 13;
+          var bIsGk = list[b].pitchX > 89 || list[b].pitchX < 13;
+          if (bIsGk && !aIsGk){
+            list[a].x = clamp(list[a].x - ux * push * 1.8, minX, maxX);
+            list[a].y = clamp(list[a].y - uy * push * 1.8, minY, maxY);
+          } else if (aIsGk && !bIsGk){
+            list[b].x = clamp(list[b].x + ux * push * 1.8, minX, maxX);
+            list[b].y = clamp(list[b].y + uy * push * 1.8, minY, maxY);
+          } else {
+            list[a].x = clamp(list[a].x - ux * push, minX, maxX);
+            list[a].y = clamp(list[a].y - uy * push, minY, maxY);
+            list[b].x = clamp(list[b].x + ux * push, minX, maxX);
+            list[b].y = clamp(list[b].y + uy * push, minY, maxY);
+          }
+        }
+      }
+    }
+  }
+  return { list: list, byId: byId };
+}
+
+function quadPoint(a, c, b, p){
+  var u = 1 - p;
+  return {
+    x: u * u * a.x + 2 * u * p * c.x + p * p * b.x,
+    y: u * u * a.y + 2 * u * p * c.y + p * p * b.y
+  };
+}
+
+function passControlPoint(a, b, passObj, idx){
+  var mx = (a.x + b.x) / 2;
+  var my = (a.y + b.y) / 2;
+  var dist = Math.hypot(b.x - a.x, b.y - a.y);
+  var lift = clamp(dist * 0.36, 95, 205);
+  if (passObj && passObj.arc_dir === 'down'){
+    return { x: mx, y: Math.min(PITCH.y + PITCH.h - 48, my + lift * 0.82) };
+  }
+  if (my - lift < PITCH.y + 44){
+    return { x: mx, y: Math.min(PITCH.y + PITCH.h - 48, my + lift * 0.78) };
+  }
+  return { x: mx, y: my - lift };
+}
+
+function computeBallAndFocus(pmap, passes, highlights, t){
+  var list = pmap.list, byId = pmap.byId;
+  var fallback = list.length ? list[0] : { x: PITCH.x + PITCH.w / 2, y: PITCH.y + PITCH.h / 2 };
+  var carrier = fallback;
+  var target = null;
+  var bx = fallback.x, by = fallback.y;
+  var inFlight = false;
+  var flightTrail = null;
+
+  if (passes && passes.length){
+    var firstFrom = byId[passes[0].from];
+    if (firstFrom) carrier = firstFrom;
+    if (passes[0].to && byId[passes[0].to]) target = byId[passes[0].to];
+
+    for (var i = 0; i < passes.length; i++){
+      var ps = passes[i];
+      var fromP = byId[ps.from];
+      var toP = ps.to === 'GOAL'
+        ? { id: 'GOAL', x: px(99.2), y: py(50), team: 'goal' }
+        : byId[ps.to];
+      if (!fromP || !toP) continue;
+      var pDur = Math.max(0.25, Number(ps.duration_sec) || 2.0);
+      if (t >= ps.at_sec && t <= ps.at_sec + pDur){
+        var prog = easeOut(clamp((t - ps.at_sec) / pDur, 0, 1));
+        var ctrl = passControlPoint(fromP, toP, ps, i);
+        var pt = quadPoint(fromP, ctrl, toP, prog);
+        bx = pt.x; by = pt.y;
+        inFlight = true;
+        carrier = fromP;
+        target = toP;
+        flightTrail = { a: fromP, ctrl: ctrl, b: toP, p: prog };
+        break;
+      } else if (t > ps.at_sec + pDur){
+        carrier = toP.id === 'GOAL' ? fromP : toP;
+        var nextPs = passes[i + 1];
+        if (nextPs && byId[nextPs.to]){
+          target = byId[nextPs.to];
+        } else {
+          target = { id: 'GOAL', x: px(99), y: py(50), team: 'goal' };
+        }
+      }
+    }
+  }
+
+  if (!inFlight){
+    bx = carrier.x + 37 + 4.0 * Math.sin(t * 4.4);
+    by = carrier.y + 8 + 5.0 * Math.cos(t * 3.8);
+  }
+
+  var hlFocusX = bx, hlFocusY = by;
+  for (var h = 0; h < (highlights || []).length; h++){
+    var hl = highlights[h];
+    if (t >= hl.at_sec && t <= hl.at_sec + hl.duration_sec && byId[hl.player]){
+      var hp = byId[hl.player];
+      hlFocusX = lerp(bx, hp.x, 0.45);
+      hlFocusY = lerp(by, hp.y, 0.45);
+      break;
+    }
+  }
+
+  return {
+    bx: bx,
+    by: by,
+    inFlight: inFlight,
+    carrier: carrier,
+    target: target,
+    flightTrail: flightTrail,
+    focusX: hlFocusX,
+    focusY: hlFocusY
+  };
+}
+
+function computeCamera(t, ballState){
+  var dur = Math.max(1, (FIXTURE && FIXTURE.duration_sec) || 45);
+  var cx = PITCH.x + PITCH.w / 2;
+  var cy = PITCH.y + PITCH.h / 2;
+  var phase = clamp(t / dur, 0, 1);
+  /* Smooth broadcast tactical camera zoom & pan tracking active play while keeping GK tokens inside VIEW */
+  var zoom = 1.046 + 0.032 * Math.sin(phase * Math.PI) + 0.018 * Math.sin(t * 0.62);
+  var desiredX = lerp(cx, ballState.focusX, 0.24) + 22 * Math.sin(t * 0.48);
+  var desiredY = lerp(cy, ballState.focusY, 0.22) + 15 * Math.cos(t * 0.41);
+
+  var maxShiftX = Math.max(14, PITCH.w * (zoom - 1) * 0.25);
+  var maxShiftY = Math.max(10, PITCH.h * (zoom - 1) * 0.26);
+  var camX = clamp(desiredX, cx - maxShiftX, cx + maxShiftX);
+  var camY = clamp(desiredY, cy - maxShiftY, cy + maxShiftY);
+  return { cx: cx, cy: cy, camX: camX, camY: camY, zoom: zoom };
+}
+
+function drawPitch(t, cues){
+  var g = ctx.createLinearGradient(0, PITCH.y, 0, PITCH.y + PITCH.h);
+  g.addColorStop(0, '#0f6e36');
+  g.addColorStop(0.5, '#0c5c2d');
+  g.addColorStop(1, '#094923');
+  ctx.fillStyle = g;
+  ctx.fillRect(PITCH.x - 120, PITCH.y - 90, PITCH.w + 240, PITCH.h + 180);
+
+  /* Mowed grass stripes */
+  for (var i = 0; i < 12; i++){
+    if (i % 2 === 0){
+      ctx.fillStyle = 'rgba(255,255,255,0.048)';
+      ctx.fillRect(PITCH.x + i * (PITCH.w / 12), PITCH.y, PITCH.w / 12, PITCH.h);
+    }
+  }
+
+  /* Broadcast tactical telemetry grid (subtle 2.5D analytical overlay across pitch) */
+  ctx.save();
+  ctx.strokeStyle = 'rgba(167,243,208,0.09)';
+  ctx.lineWidth = 1.4;
+  for (var gx = 1; gx < 12; gx++){
+    var lx = PITCH.x + gx * (PITCH.w / 12);
+    ctx.beginPath(); ctx.moveTo(lx, PITCH.y); ctx.lineTo(lx, PITCH.y + PITCH.h); ctx.stroke();
+  }
+  for (var gy = 1; gy < 6; gy++){
+    var ly = PITCH.y + gy * (PITCH.h / 6);
+    ctx.beginPath(); ctx.moveTo(PITCH.x, ly); ctx.lineTo(PITCH.x + PITCH.w, ly); ctx.stroke();
+  }
+
+  /* Animated tactical zone sweep line across pitch */
+  var scanX = PITCH.x + ((t * 115) % PITCH.w);
+  var sg = ctx.createLinearGradient(scanX - 70, 0, scanX + 20, 0);
+  sg.addColorStop(0, 'rgba(250,204,21,0)');
+  sg.addColorStop(0.8, 'rgba(250,204,21,0.085)');
+  sg.addColorStop(1, 'rgba(250,204,21,0)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(scanX - 70, PITCH.y, 90, PITCH.h);
+  ctx.restore();
+
+  /* Standard FIFA pitch markings */
+  var midX = PITCH.x + PITCH.w / 2;
+  var midY = PITCH.y + PITCH.h / 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
+  ctx.beginPath(); ctx.moveTo(midX, PITCH.y); ctx.lineTo(midX, PITCH.y + PITCH.h); ctx.stroke();
+  ctx.beginPath(); ctx.arc(midX, midY, 104, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.beginPath(); ctx.arc(midX, midY, 6, 0, Math.PI * 2); ctx.fill();
+
+  /* Penalty & 6-yard boxes + penalty arcs + goals */
+  var boxW = 252, boxH = 376, sixW = 102, sixH = 172;
+  ctx.strokeRect(PITCH.x, midY - boxH / 2, boxW, boxH);
+  ctx.strokeRect(PITCH.x + PITCH.w - boxW, midY - boxH / 2, boxW, boxH);
+  ctx.strokeRect(PITCH.x, midY - sixH / 2, sixW, sixH);
+  ctx.strokeRect(PITCH.x + PITCH.w - sixW, midY - sixH / 2, sixW, sixH);
+
+  ctx.beginPath(); ctx.arc(PITCH.x + 176, midY, 76, -0.68, 0.68); ctx.stroke();
+  ctx.beginPath(); ctx.arc(PITCH.x + PITCH.w - 176, midY, 76, Math.PI - 0.68, Math.PI + 0.68); ctx.stroke();
+
+  /* Goal nets */
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(PITCH.x - 22, midY - 56, 22, 112);
+  ctx.strokeRect(PITCH.x + PITCH.w, midY - 56, 22, 112);
+}
+
+function drawTacticalFieldOverlays(pmap, ballState, t){
+  var carrier = ballState.carrier;
+  var target = ballState.target;
+  if (!carrier) return;
+
+  /* 1. Sweeping tactical vision cone from ball-carrier toward target / attacking goal */
+  var aimX = target ? target.x : px(98);
+  var aimY = target ? target.y : py(50);
+  var baseAng = Math.atan2(aimY - carrier.y, aimX - carrier.x) + 0.08 * Math.sin(t * 1.9);
+  var coneLen = clamp(Math.hypot(aimX - carrier.x, aimY - carrier.y) * 0.85, 160, 420);
+  var spread = 0.24;
+
+  ctx.save();
+  var cg = ctx.createRadialGradient(carrier.x, carrier.y, 18, carrier.x, carrier.y, coneLen);
+  cg.addColorStop(0, 'rgba(250,204,21,0.22)');
+  cg.addColorStop(1, 'rgba(250,204,21,0.0)');
+  ctx.fillStyle = cg;
+  ctx.beginPath();
+  ctx.moveTo(carrier.x, carrier.y);
+  ctx.arc(carrier.x, carrier.y, coneLen, baseAng - spread, baseAng + spread);
+  ctx.closePath();
+  ctx.fill();
+
+  /* 2. Animated pressing line from nearest opposing defender to active ball position */
+  var nearestDef = null, bestD = 1e9;
+  for (var i = 0; i < pmap.list.length; i++){
+    var pl = pmap.list[i];
+    if (pl.team === 'away' && pl.pitchX < 89){
+      var d = Math.hypot(pl.x - ballState.bx, pl.y - ballState.by);
+      if (d < bestD){ bestD = d; nearestDef = pl; }
+    }
+  }
+  if (nearestDef && bestD < 520){
+    ctx.strokeStyle = 'rgba(248,113,113,0.72)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.lineDashOffset = -t * 38;
+    ctx.beginPath();
+    ctx.moveTo(nearestDef.x, nearestDef.y);
+    ctx.lineTo(ballState.bx, ballState.by);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (bestD >= 210){
+      var meters = (bestD / (PITCH.w / 105)).toFixed(1) + 'm';
+      var mx = (nearestDef.x + ballState.bx) / 2;
+      var my = (nearestDef.y + ballState.by) / 2;
+      var mHit = false;
+      for (var pi = 0; pi < pmap.list.length; pi++){
+        var op = pmap.list[pi];
+        if (Math.abs(mx - op.x) < 74 && Math.abs(my - op.y) < 62){ mHit = true; break; }
+      }
+      if (!mHit){
+        ctx.fillStyle = 'rgba(15,23,42,0.84)';
+        ctx.beginPath(); ctx.roundRect(mx - 34, my - 14, 68, 28, 7); ctx.fill();
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(meters, mx, my + 6);
+      }
+    }
+  }
+
+  /* 3. Concentric tactical radar rings centered on live ball */
+  for (var r = 1; r <= 2; r++){
+    var rad = 26 + ((t * 34 + r * 28) % 56);
+    var alpha = clamp(1 - (rad - 26) / 56, 0, 1) * 0.36;
+    ctx.strokeStyle = 'rgba(250,204,21,' + alpha.toFixed(3) + ')';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ballState.bx, ballState.by, rad, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function overlapArea(a, b){
+  var dx = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+  var dy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  return (dx > 0 && dy > 0) ? dx * dy : 0;
+}
+
+function placeCalloutBox(anchorX, anchorY, boxW, boxH, pmap, occupiedBoxes, preferAbove){
+  var candidates = preferAbove
+    ? [
+        { dx: -boxW / 2, dy: -boxH - 66 },
+        { dx: -boxW * 0.78, dy: -boxH - 68 },
+        { dx: -boxW * 0.22, dy: -boxH - 68 },
+        { dx: -boxW / 2, dy: -boxH - 104 },
+        { dx: -boxW * 0.85, dy: -boxH - 104 },
+        { dx: -boxW * 0.15, dy: -boxH - 104 },
+        { dx: -boxW / 2, dy: 72 },
+        { dx: -boxW * 0.82, dy: 72 },
+        { dx: -boxW * 0.18, dy: 72 },
+        { dx: -boxW / 2, dy: 108 },
+        { dx: -boxW - 64, dy: -boxH / 2 },
+        { dx: 64, dy: -boxH / 2 },
+        { dx: -boxW * 0.92, dy: -boxH - 142 },
+        { dx: -boxW * 0.92, dy: 136 }
+      ]
+    : [
+        { dx: -boxW / 2, dy: -boxH - 24 },
+        { dx: -boxW / 2, dy: 26 },
+        { dx: -boxW - 30, dy: -boxH / 2 },
+        { dx: 30, dy: -boxH / 2 },
+        { dx: -boxW / 2, dy: -boxH - 64 },
+        { dx: -boxW / 2, dy: 64 }
+      ];
+
+  var minX = PITCH.x + 16, maxX = PITCH.x + PITCH.w - boxW - 16;
+  var minY = PITCH.y + 14, maxY = PITCH.y + PITCH.h - boxH - 14;
+  var bestBox = null, bestPenalty = 1e15;
+
+  for (var c = 0; c < candidates.length; c++){
+    var x0 = clamp(anchorX + candidates[c].dx, minX, maxX);
+    var y0 = clamp(anchorY + candidates[c].dy, minY, maxY);
+    var rect = { x0: x0, y0: y0, x1: x0 + boxW, y1: y0 + boxH };
+    var penalty = c * 14;
+
+    for (var i = 0; i < pmap.list.length; i++){
+      var pl = pmap.list[i];
+      var pBox = { x0: pl.x - 58, y0: pl.y - 48, x1: pl.x + 58, y1: pl.y + 66 };
+      var oa = overlapArea(rect, pBox);
+      if (oa > 0) penalty += 4000 + oa * 12;
+    }
+    for (var j = 0; j < occupiedBoxes.length; j++){
+      var ob = occupiedBoxes[j];
+      var padOb = { x0: ob.x0 - 12, y0: ob.y0 - 10, x1: ob.x1 + 12, y1: ob.y1 + 10 };
+      var obArea = overlapArea(rect, padOb);
+      if (obArea > 0) penalty += 7000 + obArea * 16;
+    }
+    if (penalty < bestPenalty){
+      bestPenalty = penalty;
+      bestBox = rect;
+      if (penalty < 100) break;
+    }
+  }
+  occupiedBoxes.push(bestBox);
+  return bestBox;
+}
+
+function drawPlayer(entry, cues, isHighlighted, t){
+  var home = entry.team === 'home';
+  var homeCol = (cues && cues.home_color) || '#1d4ed8';
+  var awayCol = (cues && cues.away_color) || '#dc2626';
+
+  /* 2.5D turf ground shadow ellipse */
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.34)';
+  ctx.beginPath();
+  ctx.ellipse(entry.x + 2, entry.y + 28, 30, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  /* Player token circle */
+  var rad = isHighlighted ? 34 + 1.8 * Math.sin(t * 4.0) : 32;
+  ctx.beginPath();
+  ctx.arc(entry.x, entry.y, rad, 0, Math.PI * 2);
+  ctx.fillStyle = home ? homeCol : awayCol;
+  ctx.fill();
+  ctx.lineWidth = isHighlighted ? 4.5 : 3.5;
+  ctx.strokeStyle = isHighlighted ? '#fde047' : '#ffffff';
+  ctx.stroke();
+
+  /* Shirt number */
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(entry.number), entry.x, entry.y + 1);
+  ctx.textBaseline = 'alphabetic';
+
+  /* Compact surname / role tag below token if named */
+  if (entry.name && entry.name.length <= 22){
+    var dispName = entry.name.length > 15 ? fitSingleLine(entry.name, 132, '700 16px "Be Vietnam Pro","DejaVu Sans",sans-serif') : entry.name;
+    ctx.font = '700 16px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var tw = Math.ceil(ctx.measureText(dispName).width) + 16;
+    var tx = clamp(entry.x - tw / 2, PITCH.x + 8, PITCH.x + PITCH.w - tw - 8);
+    ctx.fillStyle = 'rgba(5,36,18,0.84)';
+    ctx.beginPath(); ctx.roundRect(tx, entry.y + 36, tw, 23, 6); ctx.fill();
+    ctx.fillStyle = isHighlighted ? '#fde047' : 'rgba(255,255,255,0.92)';
+    ctx.fillText(dispName, tx + tw / 2, entry.y + 52);
+  }
+  ctx.restore();
+}
+
+function drawPass(pass, idx, allPasses, pmap, occupiedBoxes, textOut, t){
+  var from = pmap.byId[pass.from];
+  var to = pass.to === 'GOAL'
+    ? { id: 'GOAL', x: px(99.2), y: py(50) }
+    : pmap.byId[pass.to];
+  if (!from || !to) return;
+
+  var pDur = Math.max(0.25, Number(pass.duration_sec) || 2.0);
+  var rawP = (t - pass.at_sec) / pDur;
+  if (rawP <= 0) return;
+  var p = clamp(rawP, 0, 1);
+
+  /* Dim older completed passes slightly once a newer pass begins */
+  var newerActive = false;
+  for (var k = idx + 1; k < allPasses.length; k++){
+    if (t >= allPasses[k].at_sec){ newerActive = true; break; }
+  }
+  var baseAlpha = newerActive ? 0.52 : 0.96;
+  var ctrl = passControlPoint(from, to, pass, idx);
+  var steps = Math.max(2, Math.floor(48 * easeOut(p)));
+
+  ctx.save();
+  ctx.globalAlpha = baseAlpha;
+
+  /* Base pass trajectory stroke */
+  ctx.strokeStyle = pass.color || '#facc15';
+  ctx.lineWidth = newerActive ? 5.5 : 7;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(250,204,21,0.65)';
+  ctx.shadowBlur = newerActive ? 4 : 12;
+  ctx.beginPath();
+  for (var s = 0; s <= steps; s++){
+    var pt = quadPoint(from, ctrl, to, s / 48);
+    if (s === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  /* Continuous flowing tactical energy dashes along completed pass so arrow never freezes */
+  if (p >= 0.99){
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 3.2;
+    ctx.setLineDash([14, 18]);
+    ctx.lineDashOffset = -t * 52;
+    ctx.beginPath();
+    for (var s2 = 0; s2 <= 48; s2++){
+      var pt2 = quadPoint(from, ctrl, to, s2 / 48);
+      if (s2 === 0) ctx.moveTo(pt2.x, pt2.y); else ctx.lineTo(pt2.x, pt2.y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Travelling pulse bead cycling along the pass lane */
+    var pulseP = ((t - pass.at_sec) * 0.55) % 1;
+    var bead = quadPoint(from, ctrl, to, pulseP);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(bead.x, bead.y, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* Arrowhead stopping short of receiver number */
+  var ep = easeOut(p);
+  var tipP = Math.max(0.02, ep - 0.045);
+  var tip = quadPoint(from, ctrl, to, tipP);
+  var before = quadPoint(from, ctrl, to, Math.max(0, tipP - 0.045));
+  var ang = Math.atan2(tip.y - before.y, tip.x - before.x);
+  ctx.fillStyle = pass.color || '#facc15';
+  ctx.beginPath();
+  ctx.moveTo(tip.x + Math.cos(ang) * 20, tip.y + Math.sin(ang) * 20);
+  ctx.lineTo(tip.x + Math.cos(ang + 2.58) * 18, tip.y + Math.sin(ang + 2.58) * 18);
+  ctx.lineTo(tip.x + Math.cos(ang - 2.58) * 18, tip.y + Math.sin(ang - 2.58) * 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  /* Pass callout label (collision-free, visible for >= reading speed hold, fades before clutter) */
+  if (ep > 0.30 && pass.label){
+    var holdAfter = Math.max(3.2, 0.45 + String(pass.label).length / 13);
+    var la = Math.min(
+      clamp((t - (pass.at_sec + 0.25 * pDur)) / 0.35, 0, 1),
+      clamp((pass.at_sec + pDur + holdAfter - t) / 0.45, 0, 1)
+    );
+    if (la > 0.02 && !newerActive){
+      ctx.save();
+      ctx.globalAlpha = la;
+      var font = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      ctx.font = font;
+      var txt = fitSingleLine(pass.label, 420, font);
+      var lw = Math.ceil(ctx.measureText(txt).width) + 34;
+      var lh = 44;
+      var apex = quadPoint(from, ctrl, to, 0.5);
+      var box = placeCalloutBox(apex.x, apex.y, lw, lh, pmap, occupiedBoxes, false);
+      ctx.fillStyle = 'rgba(5,25,14,0.88)';
+      ctx.strokeStyle = 'rgba(250,204,21,0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(box.x0, box.y0, lw, lh, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.textAlign = 'center';
+      ctx.fillText(txt, box.x0 + lw / 2, box.y0 + 30);
+      ctx.restore();
+      if (textOut) textOut.push({ id: 'pass_' + idx, text: txt });
+    }
+  }
+}
+
+function drawLiveBall(ballState, t){
+  var bx = ballState.bx, by = ballState.by;
+  ctx.save();
+  if (ballState.inFlight && ballState.flightTrail){
+    var ft = ballState.flightTrail;
+    for (var k = 1; k <= 5; k++){
+      var tp = Math.max(0, ft.p - k * 0.045);
+      var tpt = quadPoint(ft.a, ft.ctrl, ft.b, tp);
+      ctx.fillStyle = 'rgba(254,240,138,' + (0.38 - k * 0.06).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(tpt.x, tpt.y, Math.max(3, 10 - k * 1.4), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.shadowColor = 'rgba(255,255,255,0.85)';
+  ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.arc(bx, by, 11.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 2.2; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+
+  /* Rotating ball seam accent */
+  var spin = t * 6.5;
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(bx + Math.cos(spin) * 3.2, by + Math.sin(spin) * 3.2, 3.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawHighlight(hl, idx, pmap, occupiedBoxes, textOut, t){
+  var pl = pmap.byId[hl.player];
+  if (!pl) return;
+  var p = clamp((t - hl.at_sec) / 0.45, 0, 1);
+  var vis = clamp((hl.at_sec + hl.duration_sec - t) / 0.45, 0, 1);
+  var a = Math.min(p, vis);
+  if (a <= 0.01) return;
+
+  var pulse = 49 + 5.5 * Math.sin(t * 3.1);
+  var rot = t * 1.35;
+  ctx.save();
+  ctx.globalAlpha = a;
+
+  /* Counter-rotating segmented broadcast lock-on reticle */
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 5;
+  for (var seg = 0; seg < 3; seg++){
+    var a0 = rot + seg * (Math.PI * 2 / 3);
+    ctx.beginPath();
+    ctx.arc(pl.x, pl.y, pulse, a0, a0 + 1.35);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(253,224,71,0.52)';
+  ctx.lineWidth = 2.8;
+  for (var seg2 = 0; seg2 < 4; seg2++){
+    var b0 = -rot * 0.75 + seg2 * (Math.PI / 2);
+    ctx.beginPath();
+    ctx.arc(pl.x, pl.y, pulse + 12, b0, b0 + 0.85);
+    ctx.stroke();
+  }
+
+  /* Collision-free highlight callout card with leader line to player */
+  var rawLabel = hl.label + (hl.stat ? '  ·  ' + hl.stat : '');
+  var font = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = font;
+  var label = fitSingleLine(rawLabel, 660, font);
+  var lw = Math.ceil(ctx.measureText(label).width) + 38;
+  var lh = 48;
+  var box = placeCalloutBox(pl.x, pl.y, lw, lh, pmap, occupiedBoxes, true);
+
+  /* Leader line from card edge to lock ring */
+  var cardCx = box.x0 + lw / 2, cardCy = box.y0 + lh / 2;
+  var lAng = Math.atan2(cardCy - pl.y, cardCx - pl.x);
+  ctx.strokeStyle = 'rgba(250,204,21,0.75)';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(pl.x + Math.cos(lAng) * (pulse + 6), pl.y + Math.sin(lAng) * (pulse + 6));
+  ctx.lineTo(cardCx, cardCy);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(6,24,14,0.92)';
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.roundRect(box.x0, box.y0, lw, lh, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fde047';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, box.x0 + lw / 2, box.y0 + 32);
+  ctx.restore();
+  if (textOut) textOut.push({ id: 'hl_' + idx, text: label });
+}
+
+function drawTimedLabels(labels, textOut, t){
+  if (!labels || !labels.length) return;
+  for (var i = 0; i < labels.length; i++){
+    var lb = labels[i];
+    var a = Math.min(
+      clamp((t - lb.at_sec) / 0.45, 0, 1),
+      clamp((lb.at_sec + lb.duration_sec - t) / 0.45, 0, 1)
+    );
+    if (a <= 0.01) continue;
+    ctx.save();
+    ctx.globalAlpha = a;
+    var font = '700 25px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = font;
+    var txt = fitSingleLine(lb.text, 520, font);
+    var w = Math.ceil(ctx.measureText(txt).width) + 36;
+    var h = 42;
+
+    /* When burning external CĐ4 .ass subtitles (!SHOW_CAPTIONS), dock bottom labels
+     * into the top-right tactical HUD strip (y=103) so they NEVER collide with .ass cues. */
+    var x, y;
+    if (!SHOW_CAPTIONS && Number(lb.y) >= 70){
+      x = W - 64 - w;
+      y = 102;
+    } else {
+      x = clamp((Number(lb.x) / 100) * W - w / 2, 72, W - w - 72);
+      y = clamp((Number(lb.y) / 100) * H, 102, SHOW_CAPTIONS ? 878 : 780);
+    }
+    ctx.fillStyle = 'rgba(6,43,22,0.92)';
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 9); ctx.fill();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(txt, x + w / 2, y + 29);
+    ctx.restore();
+    if (textOut) textOut.push({ id: 'lb_' + i, text: txt });
+  }
+}
+
 function drawCaption(t){
+  if (!SHOW_CAPTIONS) return;
   var beat = currentBeat(t);
   var barY = 936, barH = 108;
-  ctx.fillStyle = 'rgba(2,20,10,0.92)'; ctx.fillRect(0, barY, W, barH);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(0, barY, W, 4);
+  ctx.fillStyle = 'rgba(2,20,10,0.94)';
+  ctx.fillRect(0, barY, W, barH);
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(0, barY, W, 4);
   if (!beat) return;
-  var words = FIXTURE.word_timestamps.filter(function(wd){
+
+  var words = (FIXTURE.word_timestamps || []).filter(function(wd){
     return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
   });
-  ctx.font = '600 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  /* Section label owns a fixed 300px column at the left (x 80..380) and
-     wraps to 2 lines, so it can never spill into the caption area, which
-     starts at x 404 (fix #4539: label overlapped caption at t=22.5). */
-  var LABEL_X = 80, LABEL_W = 300, CAPTION_X = LABEL_X + LABEL_W + 24;
-  var lines = [], line = [], lineW = 0, maxW = W - 80 - CAPTION_X;
+  ctx.font = '600 33px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var LABEL_X = 72, LABEL_W = 304, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 72 - CAPTION_X;
   words.forEach(function(wd){
     var ww = ctx.measureText(wd.word + ' ').width;
-    if (lineW + ww > maxW && line.length){ lines.push({ words: line, w: lineW }); line = []; lineW = 0; }
+    if (lineW + ww > maxW && line.length){
+      lines.push({ words: line, w: lineW });
+      line = []; lineW = 0;
+    }
     line.push(wd); lineW += ww;
   });
   if (line.length) lines.push({ words: line, w: lineW });
-  var y = barY + 46;
-  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  lines.forEach(function(ln){
+
+  var shownLines = lines.slice(0, 2);
+  var y = barY + (shownLines.length === 1 ? 64 : 46);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  shownLines.forEach(function(ln){
     var x = CAPTION_X + (maxW - ln.w) / 2;
     ln.words.forEach(function(wd){
       var ww = ctx.measureText(wd.word + ' ').width;
       var active = t >= wd.start && t < wd.end;
       if (active){
         ctx.fillStyle = '#facc15';
-        ctx.fillRect(x - 4, y - 34, ctx.measureText(wd.word).width + 8, 44);
+        ctx.fillRect(x - 4, y - 33, ctx.measureText(wd.word).width + 8, 42);
         ctx.fillStyle = '#111827';
-      } else { ctx.fillStyle = '#ffffff'; }
+      } else {
+        ctx.fillStyle = '#ffffff';
+      }
       ctx.fillText(wd.word, x, y);
       x += ww;
     });
-    y += 44;
+    y += 43;
   });
+
   ctx.fillStyle = '#a7f3d0';
-  var labelFont = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  var labelFont = '700 25px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont);
   ctx.font = labelFont;
-  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
-    labelFont = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  if (labelLines.length > 2 || labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
   }
+  ctx.font = labelFont;
   ctx.textAlign = 'center';
-  var labelY = barY + 63 - (labelLines.length - 1) * 16;
+  var labelY = barY + 62 - (labelLines.length - 1) * 15;
   labelLines.forEach(function(ln, i){
-    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 32);
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 30);
   });
 }
+
 function drawChrome(t){
-  ctx.fillStyle = '#052e16'; ctx.fillRect(0, 0, W, 96);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(0, 92, W, 4);
-  ctx.fillStyle = '#ffffff'; ctx.font = '800 40px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(FIXTURE.title, 80, 60);
+  ctx.fillStyle = '#042211';
+  ctx.fillRect(0, 0, W, 92);
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(0, 88, W, 4);
+
+  /* Measure right clock + channel first so left title NEVER collides with it */
+  var chLabel = String(FIXTURE.channel || 'BÓNG ĐÁ VIỆT').toUpperCase();
+  var rightText = fmtClock(t) + '  ·  ' + chLabel;
+  var rightFont = '800 28px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = rightFont;
+  var rightW = ctx.measureText(rightText).width;
   ctx.textAlign = 'right';
   ctx.fillStyle = '#facc15';
-  ctx.fillText(fmtClock(t) + '  ·  BÓNG ĐÁ VIỆT', W - 80, 60);
-  ctx.textAlign = 'center';
-  var fl = FIXTURE.cues.freeze_label;
-  if (fl){
-    ctx.font = '800 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    var w = ctx.measureText(fl.text).width + 36;
-    ctx.fillStyle = 'rgba(220,38,38,0.92)';
-    ctx.beginPath(); ctx.roundRect(80, 116, w, 42, 9); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(fl.text, 80 + w / 2, 145);
+  ctx.fillText(rightText, W - 64, 58);
+
+  /* Fit left title strictly within remaining width */
+  var maxTitleW = Math.max(480, W - 128 - rightW - 44);
+  var titleSizes = [36, 31, 27];
+  var chosenFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var rawTitle = String(FIXTURE.title || '');
+  for (var s = 0; s < titleSizes.length; s++){
+    var tf = '800 ' + titleSizes[s] + 'px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = tf;
+    chosenFont = tf;
+    if (ctx.measureText(rawTitle).width <= maxTitleW) break;
   }
-  /* progress bar */
-  var p = clamp(t / FIXTURE.duration_sec, 0, 1);
-  ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(0, H - 8, W, 8);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(0, H - 8, W * p, 8);
+  var safeTitle = fitSingleLine(rawTitle, maxTitleW, chosenFont);
+  ctx.font = chosenFont;
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'left';
+  ctx.fillText(safeTitle, 64, 58);
+
+  /* Sub-header tactical strip (y: 102..144) */
+  var cues = FIXTURE.cues || {};
+  var fl = cues.freeze_label;
+  var leftEnd = 64;
+  if (fl && fl.text){
+    ctx.font = '800 23px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var fw = Math.ceil(ctx.measureText(fl.text).width) + 34;
+    ctx.fillStyle = 'rgba(220,38,38,0.94)';
+    ctx.beginPath(); ctx.roundRect(64, 102, fw, 40, 8); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(fl.text, 64 + fw / 2, 129);
+    leftEnd = 64 + fw + 24;
+  }
+
+  /* Center attack direction banner */
+  var banner = String(cues.attack_banner || 'ĐỘI XANH  →  TẤN CÔNG');
+  ctx.font = '700 23px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.fillStyle = 'rgba(236,253,245,0.92)';
+  ctx.textAlign = 'center';
+  var centerBannerX = Math.max(leftEnd + 180, W / 2);
+  ctx.fillText(banner, centerBannerX, 130);
+
+  /* When .ass subtitles are burned (!SHOW_CAPTIONS) and no timed label is occupying top-right,
+   * show current beat chapter pill on the top-right tactical strip. */
+  if (!SHOW_CAPTIONS){
+    var hasActiveBottomLabel = (cues.labels || []).some(function(lb){
+      return Number(lb.y) >= 70 && t >= lb.at_sec && t <= lb.at_sec + lb.duration_sec;
+    });
+    var beat = currentBeat(t);
+    if (!hasActiveBottomLabel && beat && beat.section){
+      var secTxt = fitSingleLine(String(beat.section).toUpperCase(), 440, '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif');
+      ctx.font = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      var sw = Math.ceil(ctx.measureText(secTxt).width) + 32;
+      ctx.fillStyle = 'rgba(6,43,22,0.92)';
+      ctx.strokeStyle = 'rgba(250,204,21,0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(W - 64 - sw, 102, sw, 40, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.textAlign = 'center';
+      ctx.fillText(secTxt, W - 64 - sw / 2, 129);
+    }
+  }
+
+  /* Bottom timeline progress bar */
+  var prog = clamp(t / Math.max(0.1, FIXTURE.duration_sec), 0, 1);
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.fillRect(0, H - 7, W, 7);
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(0, H - 7, W * prog, 7);
 }
+
+var LAST_TEXTS = [];
+window.TEXTS = function(t){
+  window.render(t);
+  return LAST_TEXTS.slice();
+};
+
 window.render = function(t){
   t = clamp(Number(t) || 0, 0, FIXTURE ? FIXTURE.duration_sec : 0);
+  LAST_TEXTS = [];
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#062b16'; ctx.fillRect(0, 0, W, H);
-  if (!FIXTURE){ ctx.fillStyle = '#ff0000'; ctx.font = '700 40px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Fixture chưa tải', W/2, H/2); return; }
-  drawPitch();
-  var players = FIXTURE.cues.players || [];
-  players.forEach(function(p){ drawPlayer(p, t); });
-  (FIXTURE.cues.passes || []).forEach(function(ps){ drawPass(ps, players, t); });
-  (FIXTURE.cues.highlights || []).forEach(function(hl){ drawHighlight(hl, players, t); });
-  (FIXTURE.cues.labels || []).forEach(function(lb){ drawTimedLabel(lb, t); });
+  ctx.fillStyle = '#052412';
+  ctx.fillRect(0, 0, W, H);
+  if (!FIXTURE){
+    ctx.fillStyle = '#ff4444';
+    ctx.font = '700 40px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Fixture chưa tải', W / 2, H / 2);
+    return;
+  }
+
+  var cues = FIXTURE.cues || {};
+  var rawPlayers = cues.players || [];
+  var passes = cues.passes || [];
+  var highlights = cues.highlights || [];
+  var labels = cues.labels || [];
+
+  var pmap = buildPlayerMap(rawPlayers, t);
+  var ballState = computeBallAndFocus(pmap, passes, highlights, t);
+  var cam = computeCamera(t, ballState);
+
+  /* Clipped tactical viewport with purposeful broadcast pan & zoom */
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(VIEW.x, VIEW.y, VIEW.w, VIEW.h, 14);
+  ctx.clip();
+
+  ctx.save();
+  ctx.translate(cam.cx, cam.cy);
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.translate(-cam.camX, -cam.camY);
+
+  drawPitch(t, cues);
+  drawTacticalFieldOverlays(pmap, ballState, t);
+
+  var highlightedIds = {};
+  for (var h = 0; h < highlights.length; h++){
+    var hl = highlights[h];
+    if (t >= hl.at_sec && t <= hl.at_sec + hl.duration_sec) highlightedIds[hl.player] = true;
+  }
+  for (var i = 0; i < pmap.list.length; i++){
+    drawPlayer(pmap.list[i], cues, !!highlightedIds[pmap.list[i].id], t);
+  }
+
+  var occupiedBoxes = [];
+  for (var pIdx = 0; pIdx < passes.length; pIdx++){
+    drawPass(passes[pIdx], pIdx, passes, pmap, occupiedBoxes, LAST_TEXTS, t);
+  }
+  drawLiveBall(ballState, t);
+  for (var hIdx = 0; hIdx < highlights.length; hIdx++){
+    drawHighlight(highlights[hIdx], hIdx, pmap, occupiedBoxes, LAST_TEXTS, t);
+  }
+  ctx.restore();
+
+  /* Crisp tactical viewport frame */
+  ctx.strokeStyle = 'rgba(250,204,21,0.38)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(VIEW.x + 1, VIEW.y + 1, VIEW.w - 2, VIEW.h - 2, 14);
+  ctx.stroke();
+  ctx.restore();
+
   drawChrome(t);
+  drawTimedLabels(labels, LAST_TEXTS, t);
   drawCaption(t);
   window.__renderReady = true;
+  window.READY = true;
 };
+
 function boot(){
   var q = new URLSearchParams(location.search);
   var t0 = parseFloat(q.get('t') || '0');
   var fx = q.get('fixture') || 'telestrator_fixture.json';
+  var capParam = q.get('captions');
+  if (capParam === '0' || capParam === 'false') SHOW_CAPTIONS = false;
   fetch(fx).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status + ' loading ' + fx);
     return r.json();
   }).then(function(data){
     FIXTURE = data;
-    document.title = data.title;
+    window.DUR = Number(data.duration_sec) || 45;
+    document.title = data.title || 'Telestrator';
     window.render(t0);
   }).catch(function(err){
     window.__renderError = String(err);
-    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 36px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#7f1d1d';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 36px sans-serif';
+    ctx.textAlign = 'center';
     ctx.fillText('Không tải được fixture: ' + err, W / 2, H / 2);
   });
 }

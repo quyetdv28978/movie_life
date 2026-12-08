@@ -111,20 +111,46 @@ class TestMotionTemplatesAndThumbnail(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "1 chuyển động chính"):
                 infer_primary_evidence_motion({"primary_motion": "highlight+red_string"})
 
-            # 4. Red-string motion mode when pins + links are supplied
+            # 4. Red-string motion mode when pins + links are supplied (+ #4073 card #02 title clearance & 0..1000 coords)
             ev_red = {
                 "doc_image": doc_img.name,
-                "highlight_text": "Trần Quốc Chẩn",
                 "pins": [
-                    {"id": "a", "x": 0.28, "y": 0.38, "label": "Trần Quốc Chẩn"},
-                    {"id": "b", "x": 0.72, "y": 0.42, "label": "Trần Phẫu (gia nô)"},
+                    {"id": "nst", "x": 230, "y": 360, "label": "Ngô Sách Tuân (Tiến sĩ, Khảo quan)"},
+                    {"id": "tt", "x": 500, "y": 220, "label": "Phủ Tể tướng đương triều"},
+                    {"id": "quyen", "x": 770, "y": 380, "label": "Quyển thi trường Bính Tý 1696"},
                 ],
-                "links": [{"from": "a", "to": "b"}],
+                "links": [{"from": "tt", "to": "nst"}, {"from": "nst", "to": "quyen"}],
             }
             out_red = tmp_path / "beat_a_redstring.mp4"
-            rep_red = render_evidence_beat(ev_red, out_red, duration_sec=2.6, images_dir=tmp_path)
+            rep_red = render_evidence_beat(ev_red, out_red, duration_sec=2.0, fps=15, images_dir=tmp_path)
             self.assertEqual(rep_red["primary_motion"], "red_string")
             self.assertGreater(out_red.stat().st_size, 15_000)
+
+            import subprocess
+
+            last_png = tmp_path / "red_last.png"
+            subprocess.run(
+                ["ffmpeg", "-y", "-sseof", "-0.15", "-i", str(out_red), "-frames:v", "1", "-update", "1", str(last_png)],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            with Image.open(last_png) as lf:
+                rgb_lf = lf.convert("RGB")
+                # Card #02 title ("Phủ Tể tướng đương triều") sits in y=359..389 inside the red-free corridor (y=306..400):
+                # verify full title ink span (>280px wide) is present in y=358..395 AND 0 crimson thread pixels enter it.
+                ink_xs: list[int] = []
+                crimson_overlap = 0
+                for yy in range(358, 396):
+                    for xx in range(745, 1135):
+                        r, g, b = rgb_lf.getpixel((xx, yy))
+                        if r < 65 and g < 60 and b < 55:
+                            ink_xs.append(xx)
+                        if r > 140 and g < 55 and b < 55:
+                            crimson_overlap += 1
+                self.assertGreater(len(ink_xs), 350, "Card #02 title dark ink must render inside the clear corridor")
+                self.assertGreater(max(ink_xs) - min(ink_xs), 280, "Full Card #02 title width from 'Phủ' to 'triều' must be intact")
+                self.assertEqual(crimson_overlap, 0, "Crimson thread must not cross Card #02 title text (#4073)")
 
     def test_template_b1_25d_pitch_and_sidecar_splice_without_touching_render_py(self) -> None:
         with tempfile.TemporaryDirectory() as td:

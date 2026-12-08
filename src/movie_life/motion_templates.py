@@ -390,9 +390,18 @@ def _draw_push_pin(draw: ImageDraw.ImageDraw, x: int, y: int, radius: int = 13, 
     draw.ellipse((x - r_in // 2 - r_sp, y - r_in // 2 - r_sp, x - r_in // 2 + r_sp, y - r_in // 2 + r_sp), fill=spec)
 
 
+_RED_STRING_SAG_PX = 10.0
+
+
 def _norm_pin_xy(raw_x: float, raw_y: float, width: int, height: int) -> tuple[int, int]:
-    px = int(round(raw_x * width)) if raw_x <= 1.5 else (int(round(raw_x / 100.0 * width)) if raw_x <= 100.0 and raw_y <= 100.0 else int(round(raw_x)))
-    py = int(round(raw_y * height)) if raw_y <= 1.5 else (int(round(raw_y / 100.0 * height)) if raw_x <= 100.0 and raw_y <= 100.0 else int(round(raw_y)))
+    if raw_x <= 1.5 and raw_y <= 1.5:
+        px, py = int(round(raw_x * width)), int(round(raw_y * height))
+    elif raw_x <= 100.0 and raw_y <= 100.0:
+        px, py = int(round(raw_x / 100.0 * width)), int(round(raw_y / 100.0 * height))
+    elif raw_x <= 1000.0 and raw_y <= 1000.0:
+        px, py = int(round(raw_x / 1000.0 * width)), int(round(raw_y / 1000.0 * height))
+    else:
+        px, py = int(round(raw_x)), int(round(raw_y))
     # Clamp above bottom 22% ASS subtitle safe zone
     px = max(int(width * 0.08), min(int(width * 0.92), px))
     py = max(int(height * 0.10), min(int(height * 0.77), py))
@@ -486,6 +495,7 @@ def render_evidence_beat(
     pins_raw = evidence.get("pins") or []
     links_raw = evidence.get("links") or []
     pin_coords: dict[str, tuple[int, int]] = {}
+    resolved_links: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
     if primary_motion == "red_string" and len(pins_raw) >= 2:
         # Multi-pin investigation board layout: pinned archival evidence cards connected by crimson thread
@@ -494,11 +504,22 @@ def render_evidence_beat(
         f_lbl = _load_font(_FONT_DOC_BOLD_CANDIDATES, int(height * (0.020 if is_vertical else 0.026)))
         f_sub = _load_font(_FONT_DOC_CANDIDATES, int(height * (0.015 if is_vertical else 0.019)))
 
+        card_origins: list[tuple[str, dict[str, Any], int, int]] = []
         for p_idx, p in enumerate(pins_raw):
             pid = str(p.get("id") or f"p{p_idx + 1}")
             px, py = _norm_pin_xy(float(p.get("x", 0.3)), float(p.get("y", 0.35)), width, height)
-            pin_coords[pid] = (px, py)
+            cx0 = max(20, min(width - card_w - 20, px - card_w // 2))
+            cy0 = max(20, min(safe_bottom_y - card_h, py - 14))
+            pin_coords[pid] = (cx0 + card_w // 2, cy0 + 16)
+            card_origins.append((pid, p, cx0, cy0))
 
+        for lk in links_raw:
+            p_from = pin_coords.get(str(lk.get("from") or ""))
+            p_to = pin_coords.get(str(lk.get("to") or ""))
+            if p_from and p_to and p_from != p_to:
+                resolved_links.append((p_from, p_to))
+
+        for p_idx, (pid, p, cx0, cy0) in enumerate(card_origins):
             p_card = _build_parchment_card(card_w, card_h, seed=101 + p_idx)
             p_draw = ImageDraw.Draw(p_card)
             p_img_path: Path | None = None
@@ -511,32 +532,67 @@ def render_evidence_beat(
                     p_img_path = c_p
 
             inner_pad = 14
-            text_y = 26
+            lbl = str(p.get("label") or (highlight_text if p_idx == 0 and highlight_text else f"Mục tiêu {pid}")).strip()
+            wrapped = _wrap_lines(p_draw, lbl, f_lbl, card_w - inner_pad * 2, max_lines=4)
+            line_step = int(f_lbl.size * 1.25)
+
             if p_img_path is not None:
                 with Image.open(p_img_path) as pim_raw:
                     pim = pim_raw.convert("RGB")
-                ph_h = int(card_h * 0.56)
+                img_top = 34
+                ph_h = int(card_h * 0.50)
                 ph_w = card_w - inner_pad * 2
                 pim_fit = pim.resize((ph_w, ph_h), Image.Resampling.LANCZOS)
                 # Warm sepia tint so photo sits naturally in paper/ink world
                 sepia = Image.new("RGB", (ph_w, ph_h), (225, 208, 178))
                 pim_fit = ImageChops.multiply(pim_fit, sepia)
-                p_card.paste(pim_fit.convert("RGBA"), (inner_pad, 20))
-                p_draw.rectangle((inner_pad, 20, inner_pad + ph_w, 20 + ph_h), outline=(72, 58, 44, 200), width=2)
-                text_y = 26 + ph_h
+                p_card.paste(pim_fit.convert("RGBA"), (inner_pad, img_top))
+                p_draw.rectangle((inner_pad, img_top, inner_pad + ph_w, img_top + ph_h), outline=(72, 58, 44, 200), width=2)
+                text_y = img_top + ph_h + 10
             else:
-                p_draw.line((inner_pad, 48, card_w - inner_pad, 48), fill=(138, 42, 38, 190), width=2)
-                p_draw.text((inner_pad, 26), f"HỒ SƠ #{p_idx + 1:02d}", font=f_sub, fill=(125, 36, 32, 235))
-                text_y = 58
+                hdr_to_line = max(22, int(f_sub.size * 1.15))
+                hdr_to_text = hdr_to_line + 10
+                block_h = hdr_to_text + max(1, len(wrapped)) * line_step
+                lo_lim, hi_lim = 34, max(34 + block_h, card_h - 12)
+                # Place card header + title in the first vertical corridor clear of crossing red threads (#4073)
+                blocked: list[tuple[int, int]] = []
+                span_x0, span_x1 = cx0 + inner_pad - 6, cx0 + card_w - inner_pad + 6
+                for (lx0, ly0), (lx1, ly1) in resolved_links:
+                    ys = [
+                        ly0 + (ly1 - ly0) * (si / 32.0) + _RED_STRING_SAG_PX * 4.0 * (si / 32.0) * (1.0 - si / 32.0) - cy0
+                        for si in range(33)
+                        if span_x0 <= lx0 + (lx1 - lx0) * (si / 32.0) <= span_x1
+                    ]
+                    if ys:
+                        blocked.append((int(math.floor(min(ys) - 12)), int(math.ceil(max(ys) + 11))))
+                blocked.sort()
+                merged: list[tuple[int, int]] = []
+                for b0, b1 in blocked:
+                    if merged and b0 <= merged[-1][1]:
+                        merged[-1] = (merged[-1][0], max(merged[-1][1], b1))
+                    else:
+                        merged.append((b0, b1))
+                gaps: list[tuple[int, int]] = []
+                cur_lo = lo_lim
+                for b0, b1 in merged:
+                    if b0 > cur_lo:
+                        gaps.append((cur_lo, min(hi_lim, b0)))
+                    cur_lo = max(cur_lo, b1)
+                if cur_lo < hi_lim:
+                    gaps.append((cur_lo, hi_lim))
+                fit_gaps = [g for g in gaps if (g[1] - g[0]) >= block_h]
+                chosen = fit_gaps[0] if fit_gaps else (max(gaps, key=lambda g: g[1] - g[0]) if gaps else (lo_lim, hi_lim))
+                hdr_y = max(lo_lim, min(hi_lim - block_h, chosen[0]))
+                line_y = hdr_y + hdr_to_line
+                p_draw.text((inner_pad, hdr_y), f"HỒ SƠ #{p_idx + 1:02d}", font=f_sub, fill=(125, 36, 32, 235))
+                p_draw.line((inner_pad, line_y, card_w - inner_pad, line_y), fill=(138, 42, 38, 190), width=2)
+                text_y = hdr_y + hdr_to_text
 
-            lbl = str(p.get("label") or (highlight_text if p_idx == 0 and highlight_text else f"Mục tiêu {pid}")).strip()
-            wrapped = _wrap_lines(p_draw, lbl, f_lbl, card_w - inner_pad * 2, max_lines=4)
             for li, ln in enumerate(wrapped):
-                p_draw.text((inner_pad, text_y + li * int(f_lbl.size * 1.25)), ln, font=f_lbl, fill=(30, 24, 19, 245))
+                if text_y + (li + 1) * line_step > card_h - 6:
+                    break
+                p_draw.text((inner_pad, text_y + li * line_step), ln, font=f_lbl, fill=(30, 24, 19, 245))
 
-            cx0 = max(20, min(width - card_w - 20, px - card_w // 2))
-            cy0 = max(20, min(safe_bottom_y - card_h, py - 14))
-            pin_coords[pid] = (cx0 + card_w // 2, cy0 + 16)
             _paste_card_with_shadow(fg_layer, p_card, (cx0, cy0), angle_deg=(-1.4 if p_idx % 2 == 0 else 1.3))
     else:
         # Dossier document + optional mounted archival photo layout
@@ -618,13 +674,13 @@ def render_evidence_beat(
             pin_coords[pid] = (px, py)
             _draw_push_pin(fg_draw, px, py, radius=12, crimson=True)
 
-    # Resolved links for red_string
-    resolved_links: list[tuple[tuple[int, int], tuple[int, int]]] = []
-    for lk in links_raw:
-        p_from = pin_coords.get(str(lk.get("from") or ""))
-        p_to = pin_coords.get(str(lk.get("to") or ""))
-        if p_from and p_to and p_from != p_to:
-            resolved_links.append((p_from, p_to))
+    # Resolved links for red_string (if not already resolved in multi-pin branch)
+    if not resolved_links:
+        for lk in links_raw:
+            p_from = pin_coords.get(str(lk.get("from") or ""))
+            p_to = pin_coords.get(str(lk.get("to") or ""))
+            if p_from and p_to and p_from != p_to:
+                resolved_links.append((p_from, p_to))
 
     hl_start_s = float(sync_gate.get("highlight_start_sec", 0.35))
     hl_end_s = float(sync_gate.get("highlight_end_sec", min(dur_s - 0.1, 1.45)))
@@ -706,7 +762,7 @@ def render_evidence_beat(
                             continue
                         ex = x0 + (x1 - x0) * seg_p
                         ey = y0 + (y1 - y0) * seg_p
-                        sag = 16.0 * math.sin(seg_p * math.pi * 0.5)
+                        sag = _RED_STRING_SAG_PX * math.sin(seg_p * math.pi * 0.5)
                         pts_shadow: list[tuple[float, float]] = []
                         pts_core: list[tuple[float, float]] = []
                         pts_hi: list[tuple[float, float]] = []
@@ -715,7 +771,7 @@ def render_evidence_beat(
                             u = si / float(steps)
                             px_u = x0 + (ex - x0) * u
                             py_u = y0 + (ey - y0) * u + sag * 4.0 * u * (1.0 - u)
-                            pts_shadow.append((px_u + 4.0, py_u + 8.0))
+                            pts_shadow.append((px_u + 3.0, py_u + 6.0))
                             pts_core.append((px_u, py_u))
                             pts_hi.append((px_u, py_u - 1.0))
                         sdraw.line(pts_shadow, fill=(8, 5, 4, 130), width=6)

@@ -1,0 +1,477 @@
+{
+  "title": "Trương Tử Cường — Trích đoạn mẫu bàn hồ sơ động (Một quốc gia, hai chế độ)",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Trích đoạn mẫu — Trương Tử Cường (60s, bàn hồ sơ động A)",
+  "ep_id": "ky_an_chau_a_tap1_truong_tu_cuong_sample",
+  "ref": "Task #4247 (agy, trả #3927 của Quyet; AGY tiếp quản gỡ treo #4204): tách kênh Chủ đề 3b — True Crime (Kỳ Án Châu Á), dựng trích đoạn mẫu 60s bàn hồ sơ động (A) từ 4 beat mở đầu CĐ0 chuẩn scripts/ky_an_chau_a/ky_an_chau_a_tap1_truong_tu_cuong_script.json (SHA-256 gốc 3a53ac4270ad9facdfdc1e06482f67a3b1a5e6e4e09f9d7429aa2627915afa66, Dossier M-07 #2871, research duyệt #2884). Narration giữ nguyên 100% 4 beat mở đầu, chỉ bổ sung block evidence mỗi beat theo mẫu ngo_sach_tuan_1696_sample (#3931/#4038).",
+  "style": "Giọng kể hồ sơ lạnh, chậm, đều; câu ngắn; kể bằng lời mình theo báo gốc và hồ sơ tòa án, không giật gân; chi tiết chưa xác minh ghi rõ là chưa xác minh hoặc bỏ; nạn nhân được tôn trọng, không mô tả ghê rợn; ảnh minh họa phong cách tài liệu lưu trữ tối, tông lạnh, góc rộng, không cận mặt, không chữ trong ảnh (ghi rõ \"Ảnh minh họa\")",
+  "style_analysis": {
+    "video": "Series Kỳ Án Châu Á — trích đoạn mẫu 60s bàn hồ sơ động (A) cho Quyet duyệt sớm, không phải tập dài mới",
+    "format": "Trích đoạn mẫu 4 beats x 15s = 60s, 198 từ, lấy nguyên văn 4 beat mở đầu tập 1",
+    "narration": "Giọng hồ sơ lạnh/trầm/cuốn hút; góc kể chốt \"Một quốc gia, hai chế độ\" — vụ bắt cóc tỷ phú chỉ là mồi câu, câu chuyện thật là cuộc đấu trí pháp lý xuyên biên giới; câu ngắn, nhịp đều, phân tầng sự thật đã xác minh / chưa xác minh rõ ràng, không kết luận gắt",
+    "structure": "Mở (hook: đêm 23/05/1996, con trai tỷ phú biến mất) / Thân (Lý Trạch Cự — Trương Tử Cường Đại phú hào) / Kết (câu hỏi pháp lý Một quốc gia, hai chế độ)",
+    "visuals": "Ảnh minh họa phong cách tài liệu lưu trữ tối, tông lạnh, góc rộng/trung cảnh, nhân vật nhỏ trong cảnh lớn hoặc không có người, không cận mặt, không chữ trong ảnh",
+    "tone": "Lạnh, hồ sơ, tôn trọng nạn nhân; không tô vẽ giang hồ, không giật gân; để lại câu hỏi mở về thẩm quyền tư pháp",
+    "applied_to_this_script": "Giữ nguyên 100% lời đọc 4 beat mở đầu đã duyệt; bổ sung block evidence mỗi beat cho template bàn hồ sơ động (A): kéo chỉ đỏ nối sơ đồ quan hệ xuyên 4 beat, highlight khớp PhoWhisper ở 4 beat đinh."
+  },
+  "duration_sec": 60,
+  "duration_target_s": 60,
+  "beat_duration_s": 15,
+  "target_word_count": "198 (nguyên văn 4 beat mở đầu tập 1)",
+  "actual_word_count": 198,
+  "word_count": 198,
+  "beats_count": 4,
+  "qa_notes_applied": "4 beats x 15s = 60s, 198 từ (58+47+44+49); lời đọc giữ nguyên văn 4 beat mở đầu tập 1 đã duyệt #2884 (SHA gốc 3a53ac42…); mọi năm và số trong narration_tts đều viết thành chữ, không chữ số thô; không nhắc tên kênh cũ trong toàn bộ kịch bản (M-07, #2873); CTA tách riêng khỏi narration, không lặp trong full_script_tts; block evidence mỗi beat theo schema mẫu ngo_sach_tuan_1696_sample: highlight_word_range đếm theo từ 0-based trong narration_tts, pins thang 0–1000 là sơ đồ (editor/AGY căn lại theo ảnh CĐ1 thật), links kéo chỉ đỏ nối xuyên 4 beat.",
+  "tts_voice": "KorvaTTS — huu_dat",
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu",
+    "cấm chữ số thô 0-9",
+    "cấm %, / và viết tắt",
+    "mọi năm và số viết thành chữ",
+    "tên riêng giữ nguyên dạng tiếng Việt quen thuộc (xem bảng phát âm)",
+    "đọc chậm, ngắt câu theo dấu chấm"
+  ],
+  "disclaimer": "Trích đoạn mẫu kể lại theo Dossier M-07 của research (task #2871, đã duyệt) dựa trên báo chí gốc (SCMP, Associated Press, VnExpress, Kenh14) và hồ sơ tòa án / thông cáo chính thức (Amnesty International ASA 17/40/98, phán quyết phúc thẩm Quảng Đông 05/12/1998, People's Daily Online, Human Rights Watch), viết lại bằng lời văn mới cho nhịp kể hồ sơ, trích đoạn mẫu 60s bàn hồ sơ động (A) của tập 1 series Kỳ Án Châu Á. Narration giữ nguyên 100% từ bản CĐ0 chuẩn đã duyệt; block evidence là dữ liệu sơ đồ mới cho template (A). Không ảnh thi thể / hiện trường máu thật (M-07).",
+  "sources": [
+    "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013): https://www.scmp.com/news/hong-kong/article/1368203/kidnapper-asked-me-financial-advice-says-tycoon-li-ka-shing",
+    "SCMP — Hong Kong property magnate Walter Kwok dies, aged 68 (Quách Bính Tương bị bắt cóc 1997, giam 6 ngày; Cường bị tử hình 05/12/1998): https://www.scmp.com/news/hong-kong/society/article/2169483/hong-kong-property-magnate-walter-kwok-dies-aged-68",
+    "SCMP — How Hong Kong's extradition bill falls short of the deal we need with mainland China (vụ cướp xe chở tiền Kai Tak bị tòa bác, Cường được thả; sau đó bị kết án ở đại lục): https://www.scmp.com/comment/insight-opinion/article/3004782/how-hong-kongs-extradition-bill-falls-short-deal-we-need",
+    "Associated Press (đăng lại trên The Observer, Đại học Notre Dame, 13/11/1998) — Cường bị tuyên tử hình ngày 12/11/1998 vì bắt cóc và buôn lậu vũ khí: https://archives.nd.edu/observer/1998-11-13_v32_051.pdf",
+    "VnExpress — Vụ bắt cóc con trai tỷ phú giàu nhất Hong Kong Lý Gia Thành (theo SCMP/True Crime): https://vnexpress.net/vu-bat-coc-con-trai-ty-phu-giau-nhat-hong-kong-ly-gia-thanh-4522648.html",
+    "Kenh14 — Vụ án chấn động HongKong: Bắt cóc con trai tỷ phú Lý Gia Thành (con số 1,038 tỷ HKD): https://kenh14.vn/vu-an-chan-dong-hongkong-bat-coc-con-trai-ty-phu-ly-gia-thanh-om-1-ty-hkd-tien-chuoc-roi-goi-dien-xin-chinh-ong-trum-day-cach-de-tieu-215260709151221665.chn",
+    "Amnesty International, PUBLIC AI Index: ASA 17/40/98 (04/12/1998) — Tòa án Trung cấp Nhân dân TP Quảng Châu tuyên tử hình ngày 12/11/1998; phúc thẩm dự kiến do Tòa án Nhân dân Cấp cao Quảng Đông xét xử: https://www.amnesty.org/fr/wp-content/uploads/2021/06/asa170401998en.pdf",
+    "Kam C. Wong, One Country, Two Systems (Routledge) — trích dẫn phán quyết phúc thẩm 05/12/1998: https://www.perlego.com/book/1489622/one-country-two-systems-crossborder-crime-between-hong-kong-and-china-pdf",
+    "People's Daily Online (Tân Hoa Xã hệ thống, 11/08/2000) — Cường bị bắt và bị tuyên tử hình tại Quảng Đông năm 1998; băng nhóm bắt cóc một tài phiệt Hồng Kông đòi hơn 800 triệu HKD năm 1997: http://en.people.cn/english/200008/11/print20000811_47945.html",
+    "Human Rights Watch — Trương Tử Cường bị thi hành án ngày 05/12/1998 sau khi kháng cáo bị bác: https://www.hrw.org/legacy/campaigns/china-98/chron398.htm",
+    "Nguồn tổng hợp đối chiếu (bậc 3, chỉ dùng để kiểm chéo, không tính vào 2 nguồn chính): Wikipedia — Cheung Tze-keung: https://en.wikipedia.org/wiki/Cheung_Tze-keung"
+  ],
+  "fact_check_sources": [
+    "SCMP (3 bài: phỏng vấn Lý Gia Thành 29/11/2013; Walter Kwok; vụ Kai Tak)",
+    "Associated Press / The Observer (13/11/1998)",
+    "VnExpress (theo SCMP/True Crime)",
+    "Kenh14 (con số 1,038 tỷ HKD — chỉ dùng dạng truyền thông sau này)",
+    "Amnesty International ASA 17/40/98 (04/12/1998)",
+    "Kam C. Wong, One Country, Two Systems (Routledge) — trích phán quyết phúc thẩm 05/12/1998",
+    "People's Daily Online (11/08/2000)",
+    "Human Rights Watch (chron398)",
+    "Task #2871 của research (Dossier M-07 đã duyệt, rules_movie_life v2.1)"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Trương Tử Cường",
+      "type": "nhân vật",
+      "note": "đọc 'Trương Tử Cường', nhân vật chính tập 1 Kỳ Án Châu Á",
+      "tts": "Trương Tử Cường"
+    },
+    {
+      "name": "Lý Trạch Cự",
+      "type": "nhân vật",
+      "note": "đọc 'Lý Trạch Cự', con trai cả của Lý Gia Thành, nạn nhân vụ bắt cóc 1996",
+      "tts": "Lý Trạch Cự"
+    },
+    {
+      "name": "Lý Gia Thành",
+      "type": "nhân vật",
+      "note": "đọc 'Lý Gia Thành', tỷ phú giàu nhất Hồng Kông, người đàm phán tiền chuộc",
+      "tts": "Lý Gia Thành"
+    },
+    {
+      "name": "Quách Bính Tương",
+      "type": "nhân vật",
+      "note": "đọc 'Quách Bính Tương', chủ tịch Sun Hung Kai Properties, nạn nhân vụ bắt cóc 1997",
+      "tts": "Quách Bính Tương"
+    },
+    {
+      "name": "Diệp Kế Hoan",
+      "type": "nhân vật",
+      "note": "đọc 'Diệp Kế Hoan', đồng phạm vụ cướp Kai Tak, lĩnh án bốn mươi mốt năm tù",
+      "tts": "Diệp Kế Hoan"
+    },
+    {
+      "name": "Trần Hán Tẩu",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Hán Tẩu', đồng phạm, cùng bị thi hành án 05/12/1998",
+      "tts": "Trần Hán Tẩu"
+    },
+    {
+      "name": "Trần Chí Hạo",
+      "type": "nhân vật",
+      "note": "đọc 'Trần Chí Hạo', đồng phạm, cùng bị thi hành án 05/12/1998",
+      "tts": "Trần Chí Hạo"
+    },
+    {
+      "name": "Mã Thượng Trung",
+      "type": "nhân vật",
+      "note": "đọc 'Mã Thượng Trung', đồng phạm, cùng bị thi hành án 05/12/1998",
+      "tts": "Mã Thượng Trung"
+    },
+    {
+      "name": "Lương Huy",
+      "type": "nhân vật",
+      "note": "đọc 'Lương Huy', đồng phạm, cùng bị thi hành án 05/12/1998",
+      "tts": "Lương Huy"
+    },
+    {
+      "name": "Ivan Tang",
+      "type": "nhân vật",
+      "note": "đọc 'Ivan Tang', luật sư Hồng Kông bào chữa cho Cường",
+      "tts": "Ivan Tang"
+    },
+    {
+      "name": "Trần An Sinh",
+      "type": "nhân vật",
+      "note": "đọc 'Trần An Sinh', Trưởng quan Hành chính Hồng Kông, mục tiêu bắt cóc bất thành",
+      "tts": "Trần An Sinh"
+    },
+    {
+      "name": "Hà Hồng Sân",
+      "type": "nhân vật",
+      "note": "đọc 'Hà Hồng Sân', trùm sòng bạc Macau, mục tiêu tiếp theo được cho là",
+      "tts": "Hà Hồng Sân"
+    },
+    {
+      "name": "Đổng Kiến Hoa",
+      "type": "nhân vật",
+      "note": "đọc 'Đổng Kiến Hoa', Trưởng quan Hồng Kông, yêu cầu rà soát hợp tác tư pháp",
+      "tts": "Đổng Kiến Hoa"
+    },
+    {
+      "name": "Quảng Châu",
+      "type": "địa danh",
+      "note": "đọc 'Quảng Châu', nơi xét xử sơ thẩm và thi hành án",
+      "tts": "Quảng Châu"
+    },
+    {
+      "name": "Quảng Đông",
+      "type": "địa danh",
+      "note": "đọc 'Quảng Đông', tỉnh xét xử phúc thẩm",
+      "tts": "Quảng Đông"
+    },
+    {
+      "name": "Sheung Shui",
+      "type": "địa danh",
+      "note": "đọc 'Sheung Shui', nơi phát hiện tám trăm mười tám ki-lô-gam thuốc nổ",
+      "tts": "Sheung Shui"
+    },
+    {
+      "name": "Deep Water Bay",
+      "type": "địa danh",
+      "note": "đọc 'Deep Water Bay', nơi ở của gia đình họ Lý",
+      "tts": "Deep Water Bay"
+    },
+    {
+      "name": "Kai Tak",
+      "type": "địa danh",
+      "note": "đọc 'Kai Tak', sân bay xảy ra hai vụ cướp xe chở tiền",
+      "tts": "Kai Tak"
+    }
+  ],
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "agy",
+  "brief_task_id": 4247,
+  "previous_episode": "Kỳ Án Châu Á tập 1 — Trương Tử Cường (1996–1998), CĐ0 chuẩn scripts/ky_an_chau_a/ky_an_chau_a_tap1_truong_tu_cuong_script.json, SHA 3a53ac4270ad9facdfdc1e06482f67a3b1a5e6e4e09f9d7429aa2627915afa66",
+  "compliance_notes": [
+    "Áp dụng cập nhật khẩn #2873 (Quyet qua agy): TÁCH KÊNH mới riêng cho Kỳ Án Châu Á — tuyệt đối KHÔNG nhắc tên kênh cũ trong kịch bản (mở đầu, giữa bài, kết bài); mở bài vào thẳng hook 30–60s; outro CTA trung lập không đọc tên kênh cụ thể; giữ nguyên chuẩn M-07",
+    "Góc chính chốt theo Dossier #2871: \"Một quốc gia, hai chế độ\" — vụ bắt cóc tỷ phú chỉ là mồi câu, câu chuyện thật là đấu trí pháp lý xuyên biên giới",
+    "Khung 6 chương Phần 1–6 theo Dossier: P1 mở đầu (beats 1–6), P2 Đại phú hào + Kai Tak (7–13), P3 bắt cóc Lý Trạch Cự (14–21), P4 bắt cóc Quách Bính Tương (22–26), P5 thuốc nổ và sa lưới (27–32), P6 phiên tòa Quảng Châu (33–40)",
+    "3 con số tiền chuộc tách bạch: 2 tỷ đòi ban đầu (mọi nguồn thống nhất, Cường thừa nhận tại tòa); 1 tỷ theo lời Lý Gia Thành (SCMP 2013); 1,38 tỷ theo lời khai của Cường tại tòa; 1,038 tỷ chỉ dạng \"theo truyền thông sau này\" (beat 20); KHÔNG viết cáo trạng ghi tiền chuộc 1,038 tỷ",
+    "Ngày thi hành án 05/12/1998 (SCMP, HRW, sách Kam C. Wong); tuyên án 12/11/1998; không dùng ngày phúc thẩm dự kiến 07/12 trong bản tin Amnesty 04/12/1998",
+    "Cùng thi hành án 05/12/1998 với Cường: Trần Hán Tẩu 42 tuổi, Trần Chí Hạo 36 tuổi, Mã Thượng Trung 33 tuổi, Lương Huy 32 tuổi (tuổi ghi tại compliance notes để giữ beat 34 không vượt 60 từ; thi hành án bằng đội xử bắn tại Quảng Châu)",
+    "Án sơ thẩm vụ Kai Tak 18 tháng (không phải 18 năm); tha bổng 06/1995 do chứng cứ không đủ; nơi sinh chỉ ghi Quảng Tây; thời gian giam Quách Bính Tương 6 ngày theo SCMP",
+    "Cuộc gọi xin lời khuyên đầu tư sau khi nhận tiền là CÓ THẬT theo lời Lý Gia Thành (beat 21); chi tiết \"mua cổ phiếu công ty tôi\" và đối đáp dài dòng KHÔNG có nguồn xác minh nên không kể",
+    "Cảnh karaoke trong lúc đàm phán và đối đáp hư cấu trong dinh thự lấy từ phim Trivisa (2016) — cấm dùng làm sự thật; phim chỉ ghi tên (beats 38–39)",
+    "Tin đồn chỉ đạo cấp cao, chi tiết thua 20 triệu HKD ở Macau, khoản bồi thường sau tha bổng 1995: CHƯA XÁC MINH — không đưa vào kịch bản như sự thật (beat 39)",
+    "Tự quét từ nhạy cảm M-07: không mô tả ghê rợn; nạn nhân được tôn trọng (beat 24); không chấm ngắt giữa từ trong narration_display/narration_tts; giọng huu_dat",
+    "Cần 01 ảnh sơ đồ mối quan hệ nhân vật ở CĐ1 và Timestamp chương (Phần 1–6) + Nguồn tham khảo công khai trong mô tả video (theo Dossier mục 9)",
+    "Trích đoạn mẫu 60s (A): narration giữ nguyên 100% 4 beat mở đầu đã duyệt #2884; writer không tự bịa thêm dữ kiện; block evidence chỉ bổ sung dữ liệu sơ đồ, không đổi lời đọc.",
+    "M-09: narration_display giữ chữ gốc; glossary có trường tts; beats[].section súc tích 2–7 từ (Phần 1 — Mở đầu).",
+    "M-07: tuyệt đối không nhắc tên kênh cũ trong kịch bản; outro CTA trung lập, không đọc tên kênh cụ thể trong narration_tts."
+  ],
+  "narration_tts": "Tối hai mươi ba tháng năm năm một nghìn chín trăm chín mươi sáu, trên đường từ văn phòng ở Trung Hoàn về nhà ở Deep Water Bay, con trai người giàu nhất Hồng Kông biến mất. Không tiếng súng. Không lời đe dọa gửi trước. Chỉ một chiếc xe trống và một gia đình bỗng im lặng. Người biến mất là Lý Trạch Cự, con trai cả của Lý Gia Thành, tỷ phú giàu nhất Hồng Kông thời đó. Gia đình ông giàu đến mức tưởng không ai dám động vào. Đêm ấy chứng minh điều ngược lại: càng giàu, càng là mục tiêu. Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý để mặc cả, với thuốc nổ quấn quanh người. Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn.",
+  "beats": [
+    {
+      "beat": 1,
+      "source_beat": 1,
+      "section": "Phần 1 — Mở đầu",
+      "title": "Chiếc xe trống ở Deep Water Bay",
+      "label": "VERIFIED",
+      "narration_display": "Tối hai mươi ba tháng năm năm một nghìn chín trăm chín mươi sáu, trên đường từ văn phòng ở Trung Hoàn về nhà ở Deep Water Bay, con trai người giàu nhất Hồng Kông biến mất. Không tiếng súng. Không lời đe dọa gửi trước. Chỉ một chiếc xe trống và một gia đình bỗng im lặng.",
+      "narration_tts": "Tối hai mươi ba tháng năm năm một nghìn chín trăm chín mươi sáu, trên đường từ văn phòng ở Trung Hoàn về nhà ở Deep Water Bay, con trai người giàu nhất Hồng Kông biến mất. Không tiếng súng. Không lời đe dọa gửi trước. Chỉ một chiếc xe trống và một gia đình bỗng im lặng.",
+      "visual_prompt": "Dark archival documentary illustration, muted cold tones, wide angle, no faces, no text: a luxury car stopped on a dark Hong Kong hillside road at night, headlights on, empty road, city lights far below. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore",
+      "on_screen": [
+        "Chiếc xe trống ở Deep Water Bay"
+      ],
+      "sources": [
+        "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013)",
+        "VnExpress — Vụ bắt cóc con trai tỷ phú giàu nhất Hong Kong Lý Gia Thành"
+      ],
+      "word_count": 58,
+      "word_count_display": 58,
+      "word_count_tts": 58,
+      "start_sec": 0,
+      "end_sec": 15,
+      "evidence": {
+        "doc_image": "CĐ1 tập 1 beat 1 — tranh xe trống trên đường đồi Deep Water Bay ban đêm (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013); VnExpress — Vụ bắt cóc con trai tỷ phú giàu nhất Hong Kong Lý Gia Thành",
+        "highlight_text": "Chỉ một chiếc xe trống",
+        "highlight_word_range": [
+          46,
+          50
+        ],
+        "pins": [
+          {
+            "id": "b1_xe_trong",
+            "x": 500,
+            "y": 600,
+            "label": "Xe trống — Deep Water Bay"
+          },
+          {
+            "id": "b1_deep_water_bay",
+            "x": 700,
+            "y": 300,
+            "label": "Deep Water Bay — nhà họ Lý"
+          },
+          {
+            "id": "b1_con_trai_ty_phu",
+            "x": 300,
+            "y": 300,
+            "label": "Con trai người giàu nhất Hồng Kông"
+          }
+        ],
+        "links": [
+          {
+            "from": "b1_xe_trong",
+            "to": "b2_ly_trach_cu",
+            "note": "Xe trống → nạn nhân Lý Trạch Cự"
+          },
+          {
+            "from": "b1_deep_water_bay",
+            "to": "b2_deep_water_bay",
+            "note": "Deep Water Bay → dinh thự nhà họ Lý"
+          },
+          {
+            "from": "b1_con_trai_ty_phu",
+            "to": "b2_ly_gia_thanh",
+            "note": "Con trai tỷ phú → cha Lý Gia Thành"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 2,
+      "source_beat": 2,
+      "section": "Phần 1 — Mở đầu",
+      "title": "Lý Trạch Cự — con trai tỷ phú",
+      "label": "VERIFIED",
+      "narration_display": "Người biến mất là Lý Trạch Cự, con trai cả của Lý Gia Thành, tỷ phú giàu nhất Hồng Kông thời đó. Gia đình ông giàu đến mức tưởng không ai dám động vào. Đêm ấy chứng minh điều ngược lại: càng giàu, càng là mục tiêu.",
+      "narration_tts": "Người biến mất là Lý Trạch Cự, con trai cả của Lý Gia Thành, tỷ phú giàu nhất Hồng Kông thời đó. Gia đình ông giàu đến mức tưởng không ai dám động vào. Đêm ấy chứng minh điều ngược lại: càng giàu, càng là mục tiêu.",
+      "visual_prompt": "Dark archival documentary illustration, muted cold tones, wide angle, no faces, no text: a grand mansion on a wooded hillside above a bay at night, a few lit windows, quiet street, distant skyline. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore",
+      "on_screen": [
+        "Lý Trạch Cự — con trai tỷ phú"
+      ],
+      "sources": [
+        "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013)",
+        "VnExpress — Vụ bắt cóc con trai tỷ phú giàu nhất Hong Kong Lý Gia Thành"
+      ],
+      "word_count": 47,
+      "word_count_display": 47,
+      "word_count_tts": 47,
+      "start_sec": 15,
+      "end_sec": 30,
+      "evidence": {
+        "doc_image": "CĐ1 tập 1 beat 2 — tranh dinh thự trên đồi nhìn xuống vịnh ban đêm (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013); VnExpress — Vụ bắt cóc con trai tỷ phú giàu nhất Hong Kong Lý Gia Thành",
+        "highlight_text": "Lý Trạch Cự, con trai cả của Lý Gia Thành",
+        "highlight_word_range": [
+          4,
+          13
+        ],
+        "pins": [
+          {
+            "id": "b2_ly_trach_cu",
+            "x": 400,
+            "y": 400,
+            "label": "Lý Trạch Cự — con trai cả, nạn nhân"
+          },
+          {
+            "id": "b2_ly_gia_thanh",
+            "x": 700,
+            "y": 300,
+            "label": "Lý Gia Thành — tỷ phú giàu nhất Hồng Kông"
+          },
+          {
+            "id": "b2_deep_water_bay",
+            "x": 500,
+            "y": 650,
+            "label": "Deep Water Bay — dinh thự nhà họ Lý"
+          }
+        ],
+        "links": [
+          {
+            "from": "b2_ly_trach_cu",
+            "to": "b3_truong_tu_cuong",
+            "note": "Nạn nhân → kẻ bắt cóc Trương Tử Cường"
+          },
+          {
+            "from": "b2_ly_gia_thanh",
+            "to": "b3_dinh_thu_ly",
+            "note": "Nhà họ Lý → dinh thự nơi mặc cả"
+          },
+          {
+            "from": "b2_deep_water_bay",
+            "to": "b3_dinh_thu_ly",
+            "note": "Dinh thự Deep Water Bay → nơi Cường đến mặc cả"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 3,
+      "source_beat": 3,
+      "section": "Phần 1 — Mở đầu",
+      "title": "Trương Tử Cường — Đại phú hào",
+      "label": "VERIFIED",
+      "narration_display": "Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý để mặc cả, với thuốc nổ quấn quanh người.",
+      "narration_tts": "Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý để mặc cả, với thuốc nổ quấn quanh người.",
+      "visual_prompt": "Dark archival documentary illustration, muted cold tones, wide angle, no faces, no text: a lone man in a dark suit walking toward a large gated mansion at dusk, seen from behind at a distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore",
+      "on_screen": [
+        "Trương Tử Cường — Đại phú hào"
+      ],
+      "sources": [
+        "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013)"
+      ],
+      "word_count": 44,
+      "word_count_display": 44,
+      "word_count_tts": 44,
+      "start_sec": 30,
+      "end_sec": 45,
+      "evidence": {
+        "doc_image": "CĐ1 tập 1 beat 3 — tranh người đàn ông đi về phía dinh thự có cổng lúc chạng vạng, nhìn từ phía sau (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "SCMP — Kidnapper of Li Ka-shing's son rang tycoon to ask where he should invest HK$1 billion ransom (29/11/2013)",
+        "highlight_text": "Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào",
+        "highlight_word_range": [
+          9,
+          23
+        ],
+        "pins": [
+          {
+            "id": "b3_truong_tu_cuong",
+            "x": 400,
+            "y": 400,
+            "label": "Trương Tử Cường — kẻ bắt cóc"
+          },
+          {
+            "id": "b3_dai_phu_hao",
+            "x": 650,
+            "y": 300,
+            "label": "Đại phú hào — biệt danh báo chí"
+          },
+          {
+            "id": "b3_dinh_thu_ly",
+            "x": 500,
+            "y": 650,
+            "label": "Dinh thự nhà họ Lý — nơi mặc cả"
+          },
+          {
+            "id": "b3_thuoc_no",
+            "x": 250,
+            "y": 300,
+            "label": "Thuốc nổ quấn quanh người"
+          }
+        ],
+        "links": [
+          {
+            "from": "b3_truong_tu_cuong",
+            "to": "b4_truong_tu_cuong",
+            "note": "Kẻ bắt cóc → niềm tin không bị tử hình"
+          },
+          {
+            "from": "b3_dai_phu_hao",
+            "to": "b4_mot_quoc_gia",
+            "note": "Biệt danh Đại phú hào → câu hỏi pháp lý"
+          },
+          {
+            "from": "b3_thuoc_no",
+            "to": "b4_tu_hinh",
+            "note": "Thuốc nổ mặc cả → ranh giới tử hình"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 4,
+      "source_beat": 4,
+      "section": "Phần 1 — Mở đầu",
+      "title": "Một quốc gia, hai chế độ",
+      "label": "VERIFIED",
+      "narration_display": "Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn.",
+      "narration_tts": "Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn.",
+      "visual_prompt": "Dark archival documentary illustration, muted cold tones, wide angle, no faces, no text: an old courthouse facade in hazy daylight, scales of justice motif on a wall, empty steps. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, blood, gore",
+      "on_screen": [
+        "Một quốc gia, hai chế độ"
+      ],
+      "sources": [
+        "Amnesty International, PUBLIC AI Index: ASA 17/40/98 (04/12/1998)",
+        "Kam C. Wong, One Country, Two Systems (Routledge) — trích dẫn phán quyết phúc thẩm 05/12/1998",
+        "Human Rights Watch — Trương Tử Cường bị thi hành án ngày 05/12/1998 sau khi kháng cáo bị bác"
+      ],
+      "word_count": 49,
+      "word_count_display": 49,
+      "word_count_tts": 49,
+      "start_sec": 45,
+      "end_sec": 60,
+      "evidence": {
+        "doc_image": "CĐ1 tập 1 beat 4 — tranh mặt tiền tòa án cũ trong nắng mờ, họa tiết cán cân công lý (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Amnesty International, PUBLIC AI Index: ASA 17/40/98 (04/12/1998); Kam C. Wong, One Country, Two Systems (Routledge) — trích dẫn phán quyết phúc thẩm 05/12/1998",
+        "highlight_text": "một kẻ bắt cóc tin rằng mình không thể bị tử hình",
+        "highlight_word_range": [
+          18,
+          29
+        ],
+        "pins": [
+          {
+            "id": "b4_truong_tu_cuong",
+            "x": 350,
+            "y": 350,
+            "label": "Trương Tử Cường — kẻ bắt cóc"
+          },
+          {
+            "id": "b4_tu_hinh",
+            "x": 650,
+            "y": 350,
+            "label": "Ranh giới tử hình — Hồng Kông bỏ tử hình 1993 / Tòa Quảng Châu"
+          },
+          {
+            "id": "b4_mot_quoc_gia",
+            "x": 500,
+            "y": 650,
+            "label": "Một quốc gia, hai chế độ"
+          }
+        ],
+        "links": [
+          {
+            "from": "b4_truong_tu_cuong",
+            "to": "b4_tu_hinh",
+            "note": "Niềm tin không bị tử hình → ranh giới tử hình"
+          },
+          {
+            "from": "b4_mot_quoc_gia",
+            "to": "b4_tu_hinh",
+            "note": "Một quốc gia, hai chế độ → thẩm quyền xét xử"
+          },
+          {
+            "from": "b3_dinh_thu_ly",
+            "to": "b4_mot_quoc_gia",
+            "note": "Vụ bắt cóc ở Hồng Kông → câu hỏi thẩm quyền xuyên biên giới"
+          }
+        ]
+      }
+    }
+  ],
+  "full_script": "Tối hai mươi ba tháng năm năm một nghìn chín trăm chín mươi sáu, trên đường từ văn phòng ở Trung Hoàn về nhà ở Deep Water Bay, con trai người giàu nhất Hồng Kông biến mất. Không tiếng súng. Không lời đe dọa gửi trước. Chỉ một chiếc xe trống và một gia đình bỗng im lặng. Người biến mất là Lý Trạch Cự, con trai cả của Lý Gia Thành, tỷ phú giàu nhất Hồng Kông thời đó. Gia đình ông giàu đến mức tưởng không ai dám động vào. Đêm ấy chứng minh điều ngược lại: càng giàu, càng là mục tiêu. Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý để mặc cả, với thuốc nổ quấn quanh người. Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn.",
+  "full_script_tts": "Tối hai mươi ba tháng năm năm một nghìn chín trăm chín mươi sáu, trên đường từ văn phòng ở Trung Hoàn về nhà ở Deep Water Bay, con trai người giàu nhất Hồng Kông biến mất. Không tiếng súng. Không lời đe dọa gửi trước. Chỉ một chiếc xe trống và một gia đình bỗng im lặng. Người biến mất là Lý Trạch Cự, con trai cả của Lý Gia Thành, tỷ phú giàu nhất Hồng Kông thời đó. Gia đình ông giàu đến mức tưởng không ai dám động vào. Đêm ấy chứng minh điều ngược lại: càng giàu, càng là mục tiêu. Kẻ bắt cóc không giấu mặt lâu. Hắn là Trương Tử Cường, người báo chí Hồng Kông gọi bằng biệt danh Đại phú hào. Hắn không trốn. Hắn đến tận dinh thự nhà họ Lý để mặc cả, với thuốc nổ quấn quanh người. Câu hỏi của tập này không phải hắn đã lấy bao nhiêu tiền. Câu hỏi là vì sao một kẻ bắt cóc tin rằng mình không thể bị tử hình, và cái giá của niềm tin ấy là gì. Để trả lời, phải bắt đầu từ con người hắn.",
+  "cta_cue": {
+    "cta_cue_display": "Hãy nhấn đăng ký kênh để cùng chúng tôi lật mở hồ sơ kỳ án tiếp theo. Hẹn gặp lại ở tập sau của Kỳ Án Châu Á.",
+    "cta_cue_tts": "Hãy nhấn đăng ký kênh để cùng chúng tôi lật mở hồ sơ kỳ án tiếp theo. Hẹn gặp lại ở tập sau của Kỳ Án Châu Á."
+  }
+}

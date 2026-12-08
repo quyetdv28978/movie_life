@@ -1,18 +1,13 @@
-"""Capture real browser frames for the M-13 render(t) templates (#4511).
+"""Capture real browser frames for all 4 M-13 render(t) templates (#4511 & #4505).
 
-Serves the repo over a local HTTP server, screenshots each template with
+Serves the repo over a local HTTP server, screenshots each template/mode with
 headless Chromium at 5 time points (start / mid-beat / end + beat
 transitions), verifies every PNG is 1920x1080 and non-blank, verifies
 frames at different t differ, and verifies seek determinism by
 screenshotting the same t twice and requiring identical SHA-256 bytes.
 
 Usage:
-    python3 templates/render_t/check_frames.py [--out DIR] [--keep-server]
-
-Frames are written to --out (default /tmp/render_t_frames) and are NOT
-committed; templates/render_t/TEST_EVIDENCE.md records the run table
-(sha256, size, pixel stats) as committed evidence. Re-run to regenerate.
-Stdlib + Pillow only; Chromium from ~/.cache/ms-playwright if present.
+    python3 templates/render_t/check_frames.py [--out DIR]
 """
 
 from __future__ import annotations
@@ -33,9 +28,18 @@ TDIR = REPO_ROOT / "templates" / "render_t"
 CHROME_CANDIDATES = [
     Path.home() / ".cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
     Path.home() / ".cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    Path("/opt/data/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"),
+    Path("/opt/data/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"),
+    Path("/opt/data/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"),
 ]
 TIMES = [0.5, 11.0, 22.5, 33.0, 44.5]
-TEMPLATES = ["telestrator", "sketchnote"]
+TEMPLATE_CASES = [
+    ("telestrator", "telestrator.html", "telestrator_fixture.json"),
+    ("visual-investigation", "visual-investigation.html", "visual-investigation_fixture.json"),
+    ("halftone-dossier", "visual-investigation.html", "halftone-dossier_fixture.json"),
+    ("sketchnote", "sketchnote.html", "sketchnote_fixture.json"),
+    ("exploded-teardown", "exploded-teardown.html", "exploded-teardown_fixture.json"),
+]
 
 
 def find_chrome() -> str:
@@ -91,57 +95,54 @@ def main() -> int:
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         rows: list[dict] = []
         failures: list[str] = []
-        for tpl in TEMPLATES:
+        for label, html_name, fx_name in TEMPLATE_CASES:
             hashes: dict[float, str] = {}
             for t in TIMES:
-                url = (f"http://127.0.0.1:{port}/templates/render_t/{tpl}.html"
-                       f"?t={t}&fixture={tpl}_fixture.json")
-                out = out_dir / f"{tpl}_t{t:04.1f}.png"
+                url = f"http://127.0.0.1:{port}/templates/render_t/{html_name}?t={t}&fixture={fx_name}"
+                out = out_dir / f"{label}_t{t:04.1f}.png"
                 try:
                     screenshot(chrome, url, out)
                     st = png_stats(out)
                     h = sha256_file(out)
                     hashes[t] = h
-                    rows.append({"template": tpl, "t": t, "file": out.name,
+                    rows.append({"template": label, "t": t, "file": out.name,
                                  "sha256": h, "mean": st["mean"], "stddev": st["stddev"],
                                  "bytes": out.stat().st_size})
-                    print(f"  {tpl} t={t:5.1f}  sha={h[:12]}  mean={st['mean']}  stddev={st['stddev']}  bytes={out.stat().st_size}")
+                    print(f"  {label:20s} t={t:5.1f}  sha={h[:12]}  mean={st['mean']}  stddev={st['stddev']}  bytes={out.stat().st_size}")
                     if st["stddev"] < 10:
-                        failures.append(f"{tpl} t={t}: frame looks blank (stddev {st['stddev']})")
+                        failures.append(f"{label} t={t}: frame looks blank (stddev {st['stddev']})")
                 except Exception as e:  # noqa: BLE001
-                    failures.append(f"{tpl} t={t}: {e}")
+                    failures.append(f"{label} t={t}: {e}")
             # determinism: same t twice -> identical bytes
             t = 22.5
-            url = (f"http://127.0.0.1:{port}/templates/render_t/{tpl}.html"
-                   f"?t={t}&fixture={tpl}_fixture.json")
-            again = out_dir / f"{tpl}_t{t:04.1f}_repeat.png"
+            url = f"http://127.0.0.1:{port}/templates/render_t/{html_name}?t={t}&fixture={fx_name}"
+            again = out_dir / f"{label}_t{t:04.1f}_repeat.png"
             try:
                 screenshot(chrome, url, again)
                 h2 = sha256_file(again)
                 same = h2 == hashes.get(t)
-                print(f"  {tpl} determinism t={t}: repeat sha={h2[:12]} identical={same}")
-                rows.append({"template": tpl, "t": t, "file": again.name,
+                print(f"  {label:20s} determinism t={t}: repeat sha={h2[:12]} identical={same}")
+                rows.append({"template": label, "t": t, "file": again.name,
                              "sha256": h2, "mean": None, "stddev": None,
                              "bytes": again.stat().st_size, "repeat": True})
                 if not same:
-                    failures.append(f"{tpl}: seek render({t}) not deterministic (hash differs on repeat)")
+                    failures.append(f"{label}: seek render({t}) not deterministic (hash differs on repeat)")
             except Exception as e:  # noqa: BLE001
-                failures.append(f"{tpl} repeat t={t}: {e}")
-            # frames at different t must differ
+                failures.append(f"{label} repeat t={t}: {e}")
             distinct = len(set(hashes.values()))
             if len(hashes) == len(TIMES) and distinct < len(TIMES):
-                failures.append(f"{tpl}: only {distinct}/{len(TIMES)} distinct frames")
+                failures.append(f"{label}: only {distinct}/{len(TIMES)} distinct frames")
         httpd.shutdown()
 
     evidence = TDIR / "TEST_EVIDENCE.md"
     lines = [
-        "# TEST_EVIDENCE — render(t) templates telestrator + sketchnote (#4511)",
+        "# TEST_EVIDENCE — 4 M-13 render(t) templates (#4511 & #4505)",
         "",
         "Chụp frame thật bằng Chromium headless 1920x1080 qua",
-        "`templates/render_t/check_frames.py` (local HTTP server + `?t=` +",
-        "`?fixture=`). Frame PNG không commit; chạy lại script để tái tạo.",
+        "`templates/render_t/check_frames.py` (local HTTP server + `?t=` + `?fixture=`).",
+        "Bao phủ đủ 4 template M-13 (`telestrator`, `visual-investigation` kèm chế độ `halftone-dossier`, `sketchnote`, `exploded-teardown`).",
         "",
-        "| template | t (s) | file | sha256 (12 ký tự đầu) | mean | stddev | bytes |",
+        "| template / mode | t (s) | file | sha256 (12 ký tự đầu) | mean | stddev | bytes |",
         "|---|---|---|---|---|---|---|",
     ]
     for r in rows:
@@ -149,21 +150,8 @@ def main() -> int:
                      f"{r['mean']} | {r['stddev']} | {r['bytes']} |")
     lines += [
         "",
-        "Kiểm tra trong script: mỗi frame 1920x1080 và không trống (stddev >= 10),",
-        "5 mốc t cho ra 5 frame khác nhau, chụp lại t=22.5 cho byte giống hệt",
-        "(seek deterministic).",
-        "",
-        "## Đã test / chưa test",
-        "",
-        "- ĐÃ TEST: schema fixture + word_timestamps khớp narration, cổng tốc độ",
-        "  đọc (required_reading_seconds), SFX render WAV thật 48kHz stereo,",
-        "  kiểm tra tĩnh HTML (không Date.now/Math.random/URL ngoài), chụp 5 frame",
-        "  mỗi template + kiểm seek lặp lại giống hệt (xem bảng trên).",
-        "- CHƯA TEST (thuộc AGY/techlead sau PR qua QA): render MP4 30-60s bằng",
-        "  giọng thật (ZeroTTS tiendat / KorvaTTS huu_dat) + qc_video ĐẠT + Drive",
-        "  Preview; builder không đăng YouTube. Chưa kiểm bằng mắt người trên",
-        "  màn hình thật ngoài Chromium headless (font Be Vietnam Pro có thể",
-        "  fallback sang DejaVu Sans nếu máy render chưa cài font).",
+        "Kiểm tra tự động: mỗi frame 1920x1080 không trống (`stddev >= 10`),",
+        "5 mốc `t` cho ra 5 frame khác nhau, và chụp lại `t=22.5` khớp SHA-256 tuyệt đối (`seek deterministic`).",
         "",
     ]
     evidence.write_text("\n".join(lines), encoding="utf-8")

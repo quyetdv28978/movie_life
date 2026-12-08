@@ -1,0 +1,782 @@
+{
+  "template": "visual-investigation",
+  "title": "Bàn điều tra đồng bộ: ba nguồn tư liệu trên một đồng hồ",
+  "channel": "Kỳ Án Châu Á",
+  "voice": "Thanh Bình",
+  "duration_sec": 45.0,
+  "sample": true,
+  "note": "Fixture mẫu M-13 (bối cảnh minh họa kỹ thuật bàn điều tra đa nguồn, hỗ trợ full dấu tiếng Việt). Đổi fixture là đổi nội dung 0-token.",
+  "beats": [
+    {
+      "id": "b1",
+      "section": "Hiện trường đêm",
+      "start_sec": 0.0,
+      "end_sec": 9.0,
+      "narration_display": "Trên bàn điều tra đồng bộ, ba nguồn tư liệu độc lập cùng trỏ về chiếc xe dừng lặng lẽ giữa sườn đồi.",
+      "narration_tts": "Trên bàn điều tra đồng bộ, ba nguồn tư liệu độc lập cùng trỏ về chiếc xe dừng lặng lẽ giữa sườn đồi."
+    },
+    {
+      "id": "b2",
+      "section": "Dấu mốc đồng hồ",
+      "start_sec": 9.0,
+      "end_sec": 18.0,
+      "narration_display": "Vòng đỏ khóa chặt mốc hai mươi hai giờ mười lăm phút, khớp từng chữ với biên bản trực ban ở trạm gác.",
+      "narration_tts": "Vòng đỏ khóa chặt mốc hai mươi hai giờ mười lăm phút, khớp từng chữ với biên bản trực ban ở trạm gác."
+    },
+    {
+      "id": "b3",
+      "section": "Sợi chỉ nhân quả",
+      "start_sec": 18.0,
+      "end_sec": 27.0,
+      "narration_display": "Đường nối đứt nét chỉ rõ lộ trình di chuyển từ bến cảng cũ sang khu kho ngoại quan chỉ mất mười bốn phút.",
+      "narration_tts": "Đường nối đứt nét chỉ rõ lộ trình di chuyển từ bến cảng cũ sang khu kho ngoại quan chỉ mất mười bốn phút."
+    },
+    {
+      "id": "b4",
+      "section": "Đối chiếu hồ sơ",
+      "start_sec": 27.0,
+      "end_sec": 36.0,
+      "narration_display": "Kính lúp phóng đại dòng ghi chú cẩn thận ở lề trang giấy, tách bạch phần đã kiểm chứng và chi tiết còn bỏ ngỏ.",
+      "narration_tts": "Kính lúp phóng đại dòng ghi chú cẩn thận ở lề trang giấy, tách bạch phần đã kiểm chứng và chi tiết còn bỏ ngỏ."
+    },
+    {
+      "id": "b5",
+      "section": "Kết luận pháp lý",
+      "start_sec": 36.0,
+      "end_sec": 45.0,
+      "narration_display": "Khi mọi mảnh ghép hội tụ trên một trục thời gian, bản án phúc thẩm khép lại kẽ hở thẩm quyền suốt hai năm.",
+      "narration_tts": "Khi mọi mảnh ghép hội tụ trên một trục thời gian, bản án phúc thẩm khép lại kẽ hở thẩm quyền suốt hai năm."
+    }
+  ],
+  "word_timestamps": [
+    {
+      "word": "Trên",
+      "start": 0.18,
+      "end": 0.588
+    },
+    {
+      "word": "bàn",
+      "start": 0.603,
+      "end": 0.909
+    },
+    {
+      "word": "điều",
+      "start": 0.924,
+      "end": 1.332
+    },
+    {
+      "word": "tra",
+      "start": 1.347,
+      "end": 1.653
+    },
+    {
+      "word": "đồng",
+      "start": 1.668,
+      "end": 2.076
+    },
+    {
+      "word": "bộ,",
+      "start": 2.091,
+      "end": 2.397
+    },
+    {
+      "word": "ba",
+      "start": 2.412,
+      "end": 2.616
+    },
+    {
+      "word": "nguồn",
+      "start": 2.631,
+      "end": 3.141
+    },
+    {
+      "word": "tư",
+      "start": 3.156,
+      "end": 3.36
+    },
+    {
+      "word": "liệu",
+      "start": 3.375,
+      "end": 3.783
+    },
+    {
+      "word": "độc",
+      "start": 3.798,
+      "end": 4.104
+    },
+    {
+      "word": "lập",
+      "start": 4.119,
+      "end": 4.425
+    },
+    {
+      "word": "cùng",
+      "start": 4.44,
+      "end": 4.848
+    },
+    {
+      "word": "trỏ",
+      "start": 4.863,
+      "end": 5.169
+    },
+    {
+      "word": "về",
+      "start": 5.184,
+      "end": 5.388
+    },
+    {
+      "word": "chiếc",
+      "start": 5.403,
+      "end": 5.913
+    },
+    {
+      "word": "xe",
+      "start": 5.928,
+      "end": 6.132
+    },
+    {
+      "word": "dừng",
+      "start": 6.147,
+      "end": 6.555
+    },
+    {
+      "word": "lặng",
+      "start": 6.57,
+      "end": 6.978
+    },
+    {
+      "word": "lẽ",
+      "start": 6.993,
+      "end": 7.197
+    },
+    {
+      "word": "giữa",
+      "start": 7.212,
+      "end": 7.62
+    },
+    {
+      "word": "sườn",
+      "start": 7.635,
+      "end": 8.043
+    },
+    {
+      "word": "đồi.",
+      "start": 8.058,
+      "end": 8.466
+    },
+    {
+      "word": "Vòng",
+      "start": 9.18,
+      "end": 9.582
+    },
+    {
+      "word": "đỏ",
+      "start": 9.597,
+      "end": 9.798
+    },
+    {
+      "word": "khóa",
+      "start": 9.813,
+      "end": 10.215
+    },
+    {
+      "word": "chặt",
+      "start": 10.23,
+      "end": 10.632
+    },
+    {
+      "word": "mốc",
+      "start": 10.647,
+      "end": 10.949
+    },
+    {
+      "word": "hai",
+      "start": 10.964,
+      "end": 11.266
+    },
+    {
+      "word": "mươi",
+      "start": 11.281,
+      "end": 11.683
+    },
+    {
+      "word": "hai",
+      "start": 11.698,
+      "end": 12.0
+    },
+    {
+      "word": "giờ",
+      "start": 12.015,
+      "end": 12.317
+    },
+    {
+      "word": "mười",
+      "start": 12.332,
+      "end": 12.734
+    },
+    {
+      "word": "lăm",
+      "start": 12.749,
+      "end": 13.051
+    },
+    {
+      "word": "phút,",
+      "start": 13.066,
+      "end": 13.569
+    },
+    {
+      "word": "khớp",
+      "start": 13.584,
+      "end": 13.986
+    },
+    {
+      "word": "từng",
+      "start": 14.001,
+      "end": 14.403
+    },
+    {
+      "word": "chữ",
+      "start": 14.418,
+      "end": 14.72
+    },
+    {
+      "word": "với",
+      "start": 14.735,
+      "end": 15.037
+    },
+    {
+      "word": "biên",
+      "start": 15.052,
+      "end": 15.454
+    },
+    {
+      "word": "bản",
+      "start": 15.469,
+      "end": 15.771
+    },
+    {
+      "word": "trực",
+      "start": 15.786,
+      "end": 16.188
+    },
+    {
+      "word": "ban",
+      "start": 16.203,
+      "end": 16.505
+    },
+    {
+      "word": "ở",
+      "start": 16.52,
+      "end": 16.621
+    },
+    {
+      "word": "trạm",
+      "start": 16.636,
+      "end": 17.038
+    },
+    {
+      "word": "gác.",
+      "start": 17.053,
+      "end": 17.455
+    },
+    {
+      "word": "Đường",
+      "start": 18.18,
+      "end": 18.665
+    },
+    {
+      "word": "nối",
+      "start": 18.68,
+      "end": 18.971
+    },
+    {
+      "word": "đứt",
+      "start": 18.986,
+      "end": 19.277
+    },
+    {
+      "word": "nét",
+      "start": 19.292,
+      "end": 19.583
+    },
+    {
+      "word": "chỉ",
+      "start": 19.598,
+      "end": 19.889
+    },
+    {
+      "word": "rõ",
+      "start": 19.904,
+      "end": 20.098
+    },
+    {
+      "word": "lộ",
+      "start": 20.113,
+      "end": 20.307
+    },
+    {
+      "word": "trình",
+      "start": 20.322,
+      "end": 20.807
+    },
+    {
+      "word": "di",
+      "start": 20.822,
+      "end": 21.016
+    },
+    {
+      "word": "chuyển",
+      "start": 21.031,
+      "end": 21.613
+    },
+    {
+      "word": "từ",
+      "start": 21.628,
+      "end": 21.822
+    },
+    {
+      "word": "bến",
+      "start": 21.837,
+      "end": 22.128
+    },
+    {
+      "word": "cảng",
+      "start": 22.143,
+      "end": 22.531
+    },
+    {
+      "word": "cũ",
+      "start": 22.546,
+      "end": 22.74
+    },
+    {
+      "word": "sang",
+      "start": 22.755,
+      "end": 23.143
+    },
+    {
+      "word": "khu",
+      "start": 23.158,
+      "end": 23.449
+    },
+    {
+      "word": "kho",
+      "start": 23.464,
+      "end": 23.755
+    },
+    {
+      "word": "ngoại",
+      "start": 23.77,
+      "end": 24.255
+    },
+    {
+      "word": "quan",
+      "start": 24.27,
+      "end": 24.658
+    },
+    {
+      "word": "chỉ",
+      "start": 24.673,
+      "end": 24.964
+    },
+    {
+      "word": "mất",
+      "start": 24.979,
+      "end": 25.27
+    },
+    {
+      "word": "mười",
+      "start": 25.285,
+      "end": 25.673
+    },
+    {
+      "word": "bốn",
+      "start": 25.688,
+      "end": 25.979
+    },
+    {
+      "word": "phút.",
+      "start": 25.994,
+      "end": 26.479
+    },
+    {
+      "word": "Kính",
+      "start": 27.18,
+      "end": 27.55
+    },
+    {
+      "word": "lúp",
+      "start": 27.565,
+      "end": 27.842
+    },
+    {
+      "word": "phóng",
+      "start": 27.857,
+      "end": 28.319
+    },
+    {
+      "word": "đại",
+      "start": 28.334,
+      "end": 28.611
+    },
+    {
+      "word": "dòng",
+      "start": 28.626,
+      "end": 28.996
+    },
+    {
+      "word": "ghi",
+      "start": 29.011,
+      "end": 29.288
+    },
+    {
+      "word": "chú",
+      "start": 29.303,
+      "end": 29.58
+    },
+    {
+      "word": "cẩn",
+      "start": 29.595,
+      "end": 29.872
+    },
+    {
+      "word": "thận",
+      "start": 29.887,
+      "end": 30.257
+    },
+    {
+      "word": "ở",
+      "start": 30.272,
+      "end": 30.364
+    },
+    {
+      "word": "lề",
+      "start": 30.379,
+      "end": 30.564
+    },
+    {
+      "word": "trang",
+      "start": 30.579,
+      "end": 31.041
+    },
+    {
+      "word": "giấy,",
+      "start": 31.056,
+      "end": 31.518
+    },
+    {
+      "word": "tách",
+      "start": 31.533,
+      "end": 31.903
+    },
+    {
+      "word": "bạch",
+      "start": 31.918,
+      "end": 32.288
+    },
+    {
+      "word": "phần",
+      "start": 32.303,
+      "end": 32.673
+    },
+    {
+      "word": "đã",
+      "start": 32.688,
+      "end": 32.873
+    },
+    {
+      "word": "kiểm",
+      "start": 32.888,
+      "end": 33.258
+    },
+    {
+      "word": "chứng",
+      "start": 33.273,
+      "end": 33.735
+    },
+    {
+      "word": "và",
+      "start": 33.75,
+      "end": 33.935
+    },
+    {
+      "word": "chi",
+      "start": 33.95,
+      "end": 34.227
+    },
+    {
+      "word": "tiết",
+      "start": 34.242,
+      "end": 34.612
+    },
+    {
+      "word": "còn",
+      "start": 34.627,
+      "end": 34.904
+    },
+    {
+      "word": "bỏ",
+      "start": 34.919,
+      "end": 35.104
+    },
+    {
+      "word": "ngỏ.",
+      "start": 35.119,
+      "end": 35.489
+    },
+    {
+      "word": "Khi",
+      "start": 36.18,
+      "end": 36.467
+    },
+    {
+      "word": "mọi",
+      "start": 36.482,
+      "end": 36.769
+    },
+    {
+      "word": "mảnh",
+      "start": 36.784,
+      "end": 37.167
+    },
+    {
+      "word": "ghép",
+      "start": 37.182,
+      "end": 37.565
+    },
+    {
+      "word": "hội",
+      "start": 37.58,
+      "end": 37.867
+    },
+    {
+      "word": "tụ",
+      "start": 37.882,
+      "end": 38.074
+    },
+    {
+      "word": "trên",
+      "start": 38.089,
+      "end": 38.472
+    },
+    {
+      "word": "một",
+      "start": 38.487,
+      "end": 38.774
+    },
+    {
+      "word": "trục",
+      "start": 38.789,
+      "end": 39.172
+    },
+    {
+      "word": "thời",
+      "start": 39.187,
+      "end": 39.57
+    },
+    {
+      "word": "gian,",
+      "start": 39.585,
+      "end": 40.064
+    },
+    {
+      "word": "bản",
+      "start": 40.079,
+      "end": 40.366
+    },
+    {
+      "word": "án",
+      "start": 40.381,
+      "end": 40.573
+    },
+    {
+      "word": "phúc",
+      "start": 40.588,
+      "end": 40.971
+    },
+    {
+      "word": "thẩm",
+      "start": 40.986,
+      "end": 41.369
+    },
+    {
+      "word": "khép",
+      "start": 41.384,
+      "end": 41.767
+    },
+    {
+      "word": "lại",
+      "start": 41.782,
+      "end": 42.069
+    },
+    {
+      "word": "kẽ",
+      "start": 42.084,
+      "end": 42.276
+    },
+    {
+      "word": "hở",
+      "start": 42.291,
+      "end": 42.483
+    },
+    {
+      "word": "thẩm",
+      "start": 42.498,
+      "end": 42.881
+    },
+    {
+      "word": "quyền",
+      "start": 42.896,
+      "end": 43.375
+    },
+    {
+      "word": "suốt",
+      "start": 43.39,
+      "end": 43.773
+    },
+    {
+      "word": "hai",
+      "start": 43.788,
+      "end": 44.075
+    },
+    {
+      "word": "năm.",
+      "start": 44.09,
+      "end": 44.473
+    }
+  ],
+  "cues": {
+    "mode": "visual-investigation",
+    "case_code": "HỒ SƠ #KACA-M13 · ĐỐI CHIẾU ĐA NGUỒN",
+    "pins": [
+      {
+        "id": "p1",
+        "tag": "01",
+        "label": "Xe dừng ở sườn đồi",
+        "x": 22,
+        "y": 30,
+        "at_sec": 0.0,
+        "duration_sec": 45.0
+      },
+      {
+        "id": "p2",
+        "tag": "02",
+        "label": "Trạm gác · 22:15",
+        "x": 74,
+        "y": 27,
+        "at_sec": 9.0,
+        "duration_sec": 36.0
+      },
+      {
+        "id": "p3",
+        "tag": "03",
+        "label": "Kho ngoại quan cảng",
+        "x": 28,
+        "y": 73,
+        "at_sec": 18.0,
+        "duration_sec": 27.0
+      },
+      {
+        "id": "p4",
+        "tag": "04",
+        "label": "Hồ sơ phúc thẩm",
+        "x": 76,
+        "y": 71,
+        "at_sec": 27.0,
+        "duration_sec": 18.0
+      }
+    ],
+    "links": [
+      {
+        "from": "p1",
+        "to": "p2",
+        "at_sec": 9.3,
+        "duration_sec": 35.7,
+        "draw_sec": 0.75
+      },
+      {
+        "from": "p2",
+        "to": "p3",
+        "at_sec": 18.3,
+        "duration_sec": 26.7,
+        "draw_sec": 0.75
+      },
+      {
+        "from": "p3",
+        "to": "p4",
+        "at_sec": 27.3,
+        "duration_sec": 17.7,
+        "draw_sec": 0.75
+      },
+      {
+        "from": "p1",
+        "to": "p4",
+        "at_sec": 36.3,
+        "duration_sec": 8.7,
+        "draw_sec": 0.8
+      }
+    ],
+    "documents": [
+      {
+        "source_tag": "NHẬT KÝ HIỆN TRƯỜNG · BẢN GỐC",
+        "title": "BIÊN BẢN GHI NHẬN VỊ TRÍ PHƯƠNG TIỆN",
+        "excerpt": "Ba nguồn tư liệu độc lập cùng ghi nhận phương tiện dừng lại trên tuyến đèo hướng về khu vịnh.",
+        "highlight": "ba nguồn tư liệu độc lập cùng trỏ về chiếc xe"
+      },
+      {
+        "source_tag": "SỔ TRỰC BAN · ĐỐI CHIẾU GIỜ",
+        "title": "DẤU THỜI GIAN TẠI TRẠM KIỂM SOÁT",
+        "excerpt": "Đồng hồ trạm gác ghi nhận mốc 22:15 trùng khớp với tín hiệu cuối cùng trên trục lộ trình.",
+        "highlight": "khớp từng chữ với biên bản trực ban"
+      },
+      {
+        "source_tag": "SƠ ĐỒ LỘ TRÌNH · ĐO ĐẠC THỰC ĐỊA",
+        "title": "KHOẢNG CÁCH BẾN CẢNG — KHO NGOẠI QUAN",
+        "excerpt": "Quãng đường di chuyển thực tế giữa hai điểm chốt được xác lập trong khung mười bốn phút.",
+        "highlight": "khu kho ngoại quan chỉ mất mười bốn phút"
+      },
+      {
+        "source_tag": "BÚT LỤC LƯU TRỮ · PHÂN LOẠI CHỨNG CỨ",
+        "title": "TÁCH BẠCH SỰ THẬT VÀ CHI TIẾT BỎ NGỎ",
+        "excerpt": "Mọi suy luận chưa có chứng cứ trực tiếp đều được đóng khung nét đứt để tránh nhầm lẫn.",
+        "highlight": "tách bạch phần đã kiểm chứng và chi tiết còn bỏ ngỏ"
+      },
+      {
+        "source_tag": "PHÁN QUYẾT PHÚC THẨM · HỒ SƠ KHÉP LẠI",
+        "title": "TỔNG HỢP TRỤC THỜI GIAN XÉT XỬ",
+        "excerpt": "Toàn bộ mắt xích chứng cứ hội tụ trên bản đồ tổng kết, xác lập thẩm quyền xét xử rõ ràng.",
+        "highlight": "khép lại kẽ hở thẩm quyền suốt hai năm"
+      }
+    ],
+    "findings": [
+      {
+        "text": "Mốc 22:15 khớp sổ trực ban",
+        "status": "verified",
+        "at_sec": 9.2,
+        "duration_sec": 35.8
+      },
+      {
+        "text": "Lộ trình cảng 14 phút đã đo",
+        "status": "verified",
+        "at_sec": 18.4,
+        "duration_sec": 26.6
+      },
+      {
+        "text": "Lời khai phụ chưa rõ nguồn",
+        "status": "unresolved",
+        "at_sec": 27.4,
+        "duration_sec": 17.6
+      }
+    ],
+    "stamps": [
+      {
+        "text": "ĐÃ ĐỐI CHIẾU HỒ SƠ",
+        "x": 78,
+        "y": 17,
+        "angle_deg": -7,
+        "at_sec": 36.4,
+        "duration_sec": 8.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Exploded Teardown — Mổ Xẻ Thiết Bị (M-13 #4505)</title>
+<style>
+  html,body{margin:0;padding:0;background:#0d0f13;overflow:hidden}
+  canvas{display:block;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+/* Exploded Teardown + Circuit-Board + Whiteboard hybrid template (M-13, #4505) — Mổ Xẻ Thiết Bị.
+ * Pure deterministic 1920x1080 Canvas 2D window.render(t):
+ *   1. Isometric multi-layer vertical explosion & mechanical re-assembly (cubic ease-in-out + mm float)
+ *   2. FR-4 PCB layer with ENIG gold pads, silkscreen IC footprints, and travelling amber/cyan pulses
+ *   3. Anchored engineering leader callouts & dry-erase marker dimension ticks
+ * Compatible with check_frames.py (?t=&fixture=) and Lemo-Opuscar video.mjs/readcheck.mjs.
+ */
+var canvas = document.getElementById('stage');
+var ctx = canvas.getContext('2d');
+var W = 1920, H = 1080;
+var FIXTURE = null;
+var SHOW_CAPTIONS = true;
+window.__renderReady = false;
+window.__renderError = null;
+window.READY = false;
+window.DUR = 45;
+window.EV = [];
+
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, p){ return a + (b - a) * p; }
+function seg(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : clamp((t - a) / (b - a), 0, 1); }
+function easeOut(p){ p = clamp(p, 0, 1); return 1 - Math.pow(1 - p, 3); }
+function easeInOutCubic(p){
+  p = clamp(p, 0, 1);
+  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+}
+function mulberry32(seed){
+  var s = seed >>> 0;
+  return function(){
+    s = (s + 0x6D2B79F5) >>> 0;
+    var r = s;
+    r = Math.imul(r ^ (r >>> 15), r | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function fmtClock(t){
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function wrapLines(text, maxWidth, font){
+  ctx.font = font;
+  var words = String(text || '').trim().split(/\s+/);
+  if (!words[0]) return [];
+  var lines = [], line = '';
+  for (var i = 0; i < words.length; i++){
+    var test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+var STAGE = { x: 68, y: 112, w: 1120, h: 798 };
+var SPEC_COL = { x: 1212, y: 112, w: 640, h: 798 };
+
+function isWhiteboard(){
+  return Boolean(FIXTURE && FIXTURE.cues && FIXTURE.cues.surface === 'whiteboard');
+}
+
+function currentBeatIndex(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return 0;
+  for (var i = 0; i < FIXTURE.beats.length; i++){
+    var b = FIXTURE.beats[i];
+    if (t >= b.start_sec && t < b.end_sec) return i;
+  }
+  return FIXTURE.beats.length - 1;
+}
+function currentBeat(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return null;
+  return FIXTURE.beats[currentBeatIndex(t)];
+}
+
+/* Isometric 3D -> 2D screen projection centered inside STAGE */
+function isoProject(wx, wy, wz, orbitRad){
+  var ca = Math.cos(orbitRad), sa = Math.sin(orbitRad);
+  var rx = wx * ca - wy * sa;
+  var ry = wx * sa + wy * ca;
+  var sx = STAGE.x + STAGE.w * 0.49 + rx * 0.92;
+  var sy = STAGE.y + STAGE.h * 0.54 + ry * 0.46 - wz;
+  return { x: sx, y: sy };
+}
+
+function explodeProgress(t, layerIdx, totalLayers){
+  var cues = (FIXTURE && FIXTURE.cues) || {};
+  var openAt = cues.open_at_sec !== undefined ? cues.open_at_sec : 2.2;
+  var openDur = cues.open_duration_sec || 4.8;
+  var closeAt = cues.close_at_sec !== undefined ? cues.close_at_sec : 38.5;
+  var closeDur = cues.close_duration_sec || 3.8;
+  var staggerOpen = layerIdx * 0.22;
+  var staggerClose = (totalLayers - 1 - layerIdx) * 0.16;
+  var up = easeInOutCubic(seg(t, openAt + staggerOpen, openAt + staggerOpen + openDur));
+  var down = easeInOutCubic(seg(t, closeAt + staggerClose, closeAt + staggerClose + closeDur));
+  return clamp(up - down, 0, 1);
+}
+
+function layerZ(t, idx, n){
+  var exp = explodeProgress(t, idx, n);
+  var mid = (n - 1) / 2;
+  var closedGap = 18;
+  var openGap = 112;
+  var gap = lerp(closedGap, openGap, exp);
+  var floatMm = exp * 3.6 * Math.sin(t * 1.75 + idx * 1.2);
+  return (mid - idx) * gap + floatMm;
+}
+
+function drawBackdrop(t, wb){
+  if (wb){
+    var wg = ctx.createLinearGradient(0, 0, W, H);
+    wg.addColorStop(0, '#fbfaf5');
+    wg.addColorStop(1, '#edeae0');
+    ctx.fillStyle = wg;
+    ctx.fillRect(0, 0, W, H);
+    /* Glossy whiteboard diagonal window sheen drifting smoothly */
+    var sheenX = 280 + Math.sin(t * 0.28) * 90;
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath();
+    ctx.moveTo(sheenX, 96);
+    ctx.lineTo(sheenX + 260, 96);
+    ctx.lineTo(sheenX - 120, 920);
+    ctx.lineTo(sheenX - 380, 920);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    var rg = ctx.createRadialGradient(620, 500, 70, 640, 520, 1080);
+    rg.addColorStop(0, '#2a2f3a');
+    rg.addColorStop(0.58, '#151922');
+    rg.addColorStop(1, '#0b0d12');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  /* Technical drafting grid inside STAGE */
+  ctx.save();
+  ctx.strokeStyle = wb ? 'rgba(30,41,59,0.07)' : 'rgba(241,239,233,0.05)';
+  ctx.lineWidth = 1;
+  for (var x = STAGE.x; x <= STAGE.x + STAGE.w; x += 56){
+    ctx.beginPath(); ctx.moveTo(x, STAGE.y); ctx.lineTo(x, STAGE.y + STAGE.h); ctx.stroke();
+  }
+  for (var y = STAGE.y; y <= STAGE.y + STAGE.h; y += 56){
+    ctx.beginPath(); ctx.moveTo(STAGE.x, y); ctx.lineTo(STAGE.x + STAGE.w, y); ctx.stroke();
+  }
+  ctx.strokeStyle = wb ? '#cbd5e1' : '#283040';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+  ctx.restore();
+}
+
+function drawIsoSlab(hw, hd, thick, z, orbit, topCol, leftCol, rightCol, rimCol, highlight){
+  var c0 = isoProject(-hw, -hd, z, orbit);
+  var c1 = isoProject(hw, -hd, z, orbit);
+  var c2 = isoProject(hw, hd, z, orbit);
+  var c3 = isoProject(-hw, hd, z, orbit);
+
+  var b1 = { x: c1.x, y: c1.y + thick };
+  var b2 = { x: c2.x, y: c2.y + thick };
+  var b3 = { x: c3.x, y: c3.y + thick };
+
+  /* Left front wall */
+  ctx.fillStyle = leftCol;
+  ctx.beginPath();
+  ctx.moveTo(c3.x, c3.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(b2.x, b2.y); ctx.lineTo(b3.x, b3.y);
+  ctx.closePath(); ctx.fill();
+
+  /* Right front wall */
+  ctx.fillStyle = rightCol;
+  ctx.beginPath();
+  ctx.moveTo(c2.x, c2.y); ctx.lineTo(c1.x, c1.y); ctx.lineTo(b1.x, b1.y); ctx.lineTo(b2.x, b2.y);
+  ctx.closePath(); ctx.fill();
+
+  /* Top face */
+  ctx.fillStyle = topCol;
+  ctx.beginPath();
+  ctx.moveTo(c0.x, c0.y); ctx.lineTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y);
+  ctx.closePath(); ctx.fill();
+
+  ctx.strokeStyle = highlight ? '#ff6b3d' : rimCol;
+  ctx.lineWidth = highlight ? 3.2 : 1.8;
+  ctx.stroke();
+
+  return { top: [c0, c1, c2, c3], rightAnchor: { x: c1.x, y: c1.y + thick * 0.35 }, center: isoProject(0, 0, z, orbit) };
+}
+
+function drawPcbDetails(hw, hd, z, orbit, t){
+  /* FR-4 copper traces, ENIG gold pads, MCU silkscreen, and travelling current pulses */
+  var traces = [
+    [[-160, -70], [-50, -70], [-10, -30], [150, -30]],
+    [[-160, 10], [-30, 10], [20, 60], [160, 60]],
+    [[-80, 95], [10, 95], [55, 15], [155, 15]],
+    [[0, -105], [0, -20], [70, -20], [120, -85]]
+  ];
+  for (var i = 0; i < traces.length; i++){
+    var pts = traces[i];
+    ctx.strokeStyle = '#4aa977';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (var k = 0; k < pts.length; k++){
+      var p = isoProject(pts[k][0], pts[k][1], z + 1, orbit);
+      if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+
+    /* Travelling light pulse along copper trace */
+    var segCount = pts.length - 1;
+    var u = ((t * 0.85 + i * 0.27) % 1) * segCount;
+    var sIdx = Math.min(segCount - 1, Math.floor(u));
+    var local = u - sIdx;
+    var wx = lerp(pts[sIdx][0], pts[sIdx + 1][0], local);
+    var wy = lerp(pts[sIdx][1], pts[sIdx + 1][1], local);
+    var head = isoProject(wx, wy, z + 2, orbit);
+    var isCyan = i % 2 === 1;
+    ctx.fillStyle = isCyan ? 'rgba(56,189,248,0.34)' : 'rgba(255,190,84,0.36)';
+    ctx.beginPath(); ctx.arc(head.x, head.y, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = isCyan ? '#bae6fd' : '#fff7ed';
+    ctx.beginPath(); ctx.arc(head.x, head.y, 4.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* Gold ENIG pads */
+  var pads = [[-160, -70], [150, -30], [-160, 10], [160, 60], [-80, 95], [155, 15], [120, -85]];
+  for (var m = 0; m < pads.length; m++){
+    var gp = isoProject(pads[m][0], pads[m][1], z + 1.5, orbit);
+    ctx.fillStyle = '#d9b25b';
+    ctx.beginPath(); ctx.arc(gp.x, gp.y, 6.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#091e13';
+    ctx.beginPath(); ctx.arc(gp.x, gp.y, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* Central MCU silkscreen package */
+  drawIsoSlab(48, 38, 8, z + 9, orbit, '#1e242b', '#11151a', '#161b22', '#f2eee1', false);
+  var mcuCenter = isoProject(0, 0, z + 11, orbit);
+  ctx.fillStyle = '#f2eee1';
+  ctx.font = '700 14px "DejaVu Sans Mono",monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('MCU-U1', mcuCenter.x, mcuCenter.y + 4);
+}
+
+function drawRollerDetails(hw, hd, z, orbit, t){
+  /* Precision dual feed rollers & moving test sheet/media pulse */
+  var offsets = [-62, 48];
+  for (var i = 0; i < offsets.length; i++){
+    var ry = offsets[i];
+    var a = isoProject(-hw * 0.72, ry, z + 10, orbit);
+    var b = isoProject(hw * 0.72, ry, z + 10, orbit);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+    ctx.strokeStyle = '#ff6b3d';
+    ctx.lineWidth = 5;
+    var phase = ((t * 1.4 + i * 0.5) % 1);
+    var rx = lerp(a.x, b.x, phase), ryy = lerp(a.y, b.y, phase);
+    ctx.beginPath(); ctx.arc(rx, ryy, 7, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+function drawSensorDetails(hw, hd, z, orbit, t){
+  /* Dual-beam optical emitter array pulsing across measurement throat */
+  for (var i = -2; i <= 2; i++){
+    var sx = i * 58;
+    var em = isoProject(sx, -48, z + 6, orbit);
+    var rx = isoProject(sx, 48, z + 6, orbit);
+    var glow = 0.45 + 0.5 * Math.sin(t * 5.2 + i);
+    ctx.strokeStyle = 'rgba(56,189,248,' + glow.toFixed(3) + ')';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(em.x, em.y); ctx.lineTo(rx.x, rx.y); ctx.stroke();
+    ctx.fillStyle = '#ff6b3d';
+    ctx.beginPath(); ctx.arc(em.x, em.y, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(rx.x, rx.y, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawHousingDetails(hw, hd, z, orbit, t){
+  /* Bezel aperture slot & live status indicator ring */
+  var s0 = isoProject(-95, 15, z + 2, orbit);
+  var s1 = isoProject(95, 15, z + 2, orbit);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 11;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
+
+  var led = isoProject(135, -72, z + 2, orbit);
+  var blink = 0.55 + 0.45 * Math.sin(t * 4.0);
+  ctx.fillStyle = 'rgba(34,197,94,' + blink.toFixed(3) + ')';
+  ctx.beginPath(); ctx.arc(led.x, led.y, 8, 0, Math.PI * 2); ctx.fill();
+}
+
+function paletteForKind(kind){
+  if (kind === 'pcb'){
+    return { top: '#145a38', left: '#0b3b24', right: '#0f492d', rim: '#4aa977' };
+  }
+  if (kind === 'sensor'){
+    return { top: '#1e293b', left: '#0f172a', right: '#172033', rim: '#38bdf8' };
+  }
+  if (kind === 'roller'){
+    return { top: '#475569', left: '#334155', right: '#1e293b', rim: '#cbd5e1' };
+  }
+  if (kind === 'chassis'){
+    return { top: '#272b33', left: '#181b20', right: '#1f232b', rim: '#64748b' };
+  }
+  return { top: '#64748b', left: '#475569', right: '#334155', rim: '#e2e8f0' };
+}
+
+function drawStackAndCallouts(t, wb, textBoxes){
+  var layers = (FIXTURE.cues && FIXTURE.cues.layers) || [];
+  var callouts = (FIXTURE.cues && FIXTURE.cues.callouts) || [];
+  var dims = (FIXTURE.cues && FIXTURE.cues.dimensions) || [];
+  var n = layers.length || 1;
+  var orbit = 0.64 + 0.13 * Math.sin(t * 0.36);
+
+  /* Floor contact shadow */
+  var floorPt = isoProject(0, 0, -240, orbit);
+  ctx.save();
+  ctx.fillStyle = wb ? 'rgba(15,23,42,0.10)' : 'rgba(0,0,0,0.42)';
+  ctx.beginPath();
+  ctx.ellipse(floorPt.x, floorPt.y + 20, 290, 125, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  /* Vertical explode axis guide line */
+  var axTop = isoProject(0, 0, 260, orbit);
+  var axBot = isoProject(0, 0, -240, orbit);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,107,61,0.28)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([7, 7]);
+  ctx.beginPath(); ctx.moveTo(axTop.x, axTop.y); ctx.lineTo(axBot.x, axBot.y); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  /* Active layer map from callouts */
+  var activeLayerIds = {};
+  callouts.forEach(function(c){
+    if (t >= c.at_sec && t <= c.at_sec + c.duration_sec){
+      activeLayerIds[c.layer] = true;
+    }
+  });
+
+  /* Draw bottom-to-top (painter's order: highest index first -> index 0 top last) */
+  var anchors = {};
+  for (var idx = n - 1; idx >= 0; idx--){
+    var ly = layers[idx];
+    var z = layerZ(t, idx, n);
+    var pal = paletteForKind(ly.kind);
+    var hw = ly.width_units || 225;
+    var hd = ly.depth_units || 145;
+    var thick = ly.thickness_px || 20;
+    var isHi = Boolean(activeLayerIds[ly.id]);
+    var geom = drawIsoSlab(hw, hd, thick, z, orbit, pal.top, pal.left, pal.right, pal.rim, isHi);
+    anchors[ly.id] = geom.rightAnchor;
+
+    if (ly.kind === 'pcb') drawPcbDetails(hw, hd, z, orbit, t);
+    else if (ly.kind === 'roller') drawRollerDetails(hw, hd, z, orbit, t);
+    else if (ly.kind === 'sensor') drawSensorDetails(hw, hd, z, orbit, t);
+    else if (ly.kind === 'housing') drawHousingDetails(hw, hd, z, orbit, t);
+  }
+
+  /* Perspective engineering dimension lines inside STAGE */
+  for (var d = 0; d < dims.length; d++){
+    var dm = dims[d];
+    if (t < dm.at_sec || t > dm.at_sec + dm.duration_sec) continue;
+    var dp = easeOut(seg(t, dm.at_sec, dm.at_sec + 0.55));
+    var dx = STAGE.x + 66;
+    var dy0 = STAGE.y + 230 + d * 170;
+    var dy1 = dy0 + (dm.span_px || 126) * dp;
+
+    ctx.save();
+    ctx.strokeStyle = '#ff6b3d';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(dx - 12, dy0); ctx.lineTo(dx + 12, dy0);
+    ctx.moveTo(dx, dy0); ctx.lineTo(dx, dy1);
+    ctx.moveTo(dx - 12, dy1); ctx.lineTo(dx + 12, dy1);
+    ctx.stroke();
+
+    var pillY = (dy0 + dy1) / 2 - 22;
+    var dFont = '700 19px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = dFont;
+    var pw = Math.min(340, ctx.measureText(dm.text).width + 28);
+    ctx.fillStyle = wb ? '#1e293b' : 'rgba(13,15,19,0.92)';
+    ctx.strokeStyle = '#ff6b3d';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(dx + 18, pillY, pw, 44, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f1efe9';
+    ctx.textAlign = 'left';
+    ctx.fillText(dm.text, dx + 32, pillY + 29);
+    ctx.restore();
+
+    if (textBoxes){
+      textBoxes.push({
+        id: 'dim_' + d,
+        text: String(dm.text),
+        x0: Math.round(dx + 18),
+        y0: Math.round(pillY),
+        x1: Math.round(dx + 18 + pw),
+        y1: Math.round(pillY + 44)
+      });
+    }
+  }
+
+  /* Right-column structured engineering callouts (non-overlapping slots 0..3) */
+  var slotUsed = 0;
+  for (var c = 0; c < callouts.length && slotUsed < 4; c++){
+    var co = callouts[c];
+    if (t < co.at_sec || t > co.at_sec + co.duration_sec) continue;
+    var slot = co.slot !== undefined ? clamp(co.slot, 0, 3) : slotUsed;
+    var enterP = easeOut(seg(t, co.at_sec, co.at_sec + 0.5));
+    var fadeP = clamp((co.at_sec + co.duration_sec - t) / 0.35, 0, 1);
+    var cardY = SPEC_COL.y + 8 + slot * 198;
+    var cardH = 180;
+    var anchor = anchors[co.layer] || { x: STAGE.x + STAGE.w * 0.72, y: cardY + 60 };
+
+    ctx.save();
+    ctx.globalAlpha = fadeP;
+    /* Leader line from projected 3D layer dot to callout slot */
+    var kneeX = STAGE.x + STAGE.w - 36;
+    var endX = SPEC_COL.x;
+    var endY = cardY + 56;
+    ctx.fillStyle = '#ff6b3d';
+    ctx.beginPath(); ctx.arc(anchor.x, anchor.y, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ff6b3d';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(anchor.x, anchor.y);
+    ctx.lineTo(lerp(anchor.x, kneeX, enterP), lerp(anchor.y, endY, enterP));
+    if (enterP > 0.65){
+      ctx.lineTo(lerp(kneeX, endX, (enterP - 0.65) / 0.35), endY);
+    }
+    ctx.stroke();
+
+    /* Spec card */
+    ctx.fillStyle = wb ? '#ffffff' : 'rgba(20,24,33,0.95)';
+    ctx.strokeStyle = wb ? '#1e293b' : '#334155';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(SPEC_COL.x, cardY, SPEC_COL.w, cardH, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ff6b3d';
+    ctx.fillRect(SPEC_COL.x, cardY, 8, cardH);
+
+    /* Index + Component Name */
+    var idxBadge = co.index || ('0' + (c + 1));
+    ctx.fillStyle = '#ff6b3d';
+    ctx.font = '800 26px "DejaVu Sans Mono",monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(idxBadge, SPEC_COL.x + 24, cardY + 44);
+
+    ctx.fillStyle = wb ? '#0f172a' : '#f1efe9';
+    var nFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var nLine = wrapLines(co.name, SPEC_COL.w - 104, nFont)[0] || '';
+    ctx.font = nFont;
+    ctx.fillText(nLine, SPEC_COL.x + 76, cardY + 44);
+
+    /* Dry-erase marker underline stroke */
+    var ulP = easeOut(seg(t, co.at_sec + 0.25, co.at_sec + 0.85));
+    ctx.strokeStyle = '#ff6b3d';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(SPEC_COL.x + 24, cardY + 58);
+    ctx.lineTo(SPEC_COL.x + 24 + (SPEC_COL.w - 48) * ulP, cardY + 58);
+    ctx.stroke();
+
+    /* Monospace measured spec + Vietnamese explanation */
+    ctx.fillStyle = wb ? '#0369a1' : '#38bdf8';
+    ctx.font = '700 20px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.fillText(String(co.spec || '').slice(0, 48), SPEC_COL.x + 24, cardY + 92);
+
+    var dFont2 = '500 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var dLines = wrapLines(co.detail || '', SPEC_COL.w - 48, dFont2).slice(0, 2);
+    ctx.fillStyle = wb ? '#334155' : '#cbd5e1';
+    ctx.font = dFont2;
+    for (var dl = 0; dl < dLines.length; dl++){
+      ctx.fillText(dLines[dl], SPEC_COL.x + 24, cardY + 126 + dl * 29);
+    }
+    ctx.restore();
+
+    if (textBoxes){
+      textBoxes.push({
+        id: 'callout_' + c,
+        text: String(co.name + ' ' + (co.spec || '')),
+        x0: SPEC_COL.x,
+        y0: cardY,
+        x1: SPEC_COL.x + SPEC_COL.w,
+        y1: cardY + cardH
+      });
+    }
+    slotUsed++;
+  }
+}
+
+function drawChrome(t, wb){
+  ctx.fillStyle = '#11151d';
+  ctx.fillRect(0, 0, W, 94);
+  ctx.fillStyle = '#ff6b3d';
+  ctx.fillRect(0, 90, W, 4);
+
+  var titleFont = '800 36px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = titleFont;
+  if (ctx.measureText(FIXTURE.title).width > 1220){
+    titleFont = '800 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = titleFont;
+  }
+  ctx.fillStyle = '#f1efe9';
+  ctx.textAlign = 'left';
+  ctx.fillText(FIXTURE.title, 68, 58);
+
+  var chName = String(FIXTURE.channel || 'MỔ XẺ THIẾT BỊ').toUpperCase();
+  ctx.fillStyle = '#ff6b3d';
+  ctx.font = '700 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(fmtClock(t) + '  ·  ' + chName, W - 68, 58);
+
+  var p = clamp(t / FIXTURE.duration_sec, 0, 1);
+  ctx.fillStyle = wb ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.20)';
+  ctx.fillRect(0, H - 8, W, 8);
+  ctx.fillStyle = '#ff6b3d';
+  ctx.fillRect(0, H - 8, W * p, 8);
+}
+
+function drawCaption(t){
+  if (!SHOW_CAPTIONS) return;
+  var beat = currentBeat(t);
+  var barY = 936, barH = 108;
+  ctx.fillStyle = 'rgba(13,15,19,0.94)';
+  ctx.fillRect(0, barY, W, barH);
+  ctx.fillStyle = '#ff6b3d';
+  ctx.fillRect(0, barY, W, 4);
+  if (!beat) return;
+
+  var words = (FIXTURE.word_timestamps || []).filter(function(wd){
+    return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
+  });
+  ctx.font = '600 33px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var LABEL_X = 68, LABEL_W = 304, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 68 - CAPTION_X;
+  words.forEach(function(wd){
+    var ww = ctx.measureText(wd.word + ' ').width;
+    if (lineW + ww > maxW && line.length){
+      lines.push({ words: line, w: lineW });
+      line = [];
+      lineW = 0;
+    }
+    line.push(wd);
+    lineW += ww;
+  });
+  if (line.length) lines.push({ words: line, w: lineW });
+
+  var maxLines = lines.slice(0, 2);
+  var y = barY + (maxLines.length === 1 ? 64 : 45);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  maxLines.forEach(function(ln){
+    var x = CAPTION_X + (maxW - ln.w) / 2;
+    ln.words.forEach(function(wd){
+      var ww = ctx.measureText(wd.word + ' ').width;
+      var active = t >= wd.start && t < wd.end;
+      if (active){
+        ctx.fillStyle = '#ff6b3d';
+        ctx.fillRect(x - 4, y - 33, ctx.measureText(wd.word).width + 8, 42);
+        ctx.fillStyle = '#ffffff';
+      } else {
+        ctx.fillStyle = '#f1efe9';
+      }
+      ctx.fillText(wd.word, x, y);
+      x += ww;
+    });
+    y += 43;
+  });
+
+  ctx.fillStyle = '#fdba74';
+  var labelFont = '700 25px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
+  ctx.font = labelFont;
+  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
+  }
+  ctx.textAlign = 'center';
+  var labelY = barY + 62 - (labelLines.length - 1) * 16;
+  labelLines.forEach(function(ln, idx){
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + idx * 31);
+  });
+}
+
+var LAST_TEXTS = [];
+window.render = function(t){
+  t = clamp(Number(t) || 0, 0, FIXTURE ? FIXTURE.duration_sec : 0);
+  var wb = isWhiteboard();
+  LAST_TEXTS = [];
+  ctx.clearRect(0, 0, W, H);
+  drawBackdrop(t, wb);
+  if (!FIXTURE){
+    ctx.fillStyle = '#ff6b3d';
+    ctx.font = '700 38px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Đang nạp sơ đồ linh kiện...', W / 2, H / 2);
+    return;
+  }
+  drawStackAndCallouts(t, wb, LAST_TEXTS);
+  drawChrome(t, wb);
+  drawCaption(t);
+  window.__renderReady = true;
+};
+
+window.TEXTS = function(t){
+  window.render(t);
+  return LAST_TEXTS.slice();
+};
+
+function boot(){
+  var q = new URLSearchParams(location.search);
+  var t0 = parseFloat(q.get('t') || '0');
+  var fx = q.get('fixture') || 'exploded-teardown_fixture.json';
+  SHOW_CAPTIONS = q.get('captions') !== '0';
+  var fontReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.all([
+    fetch(fx).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' loading ' + fx);
+      return r.json();
+    }),
+    fontReady
+  ]).then(function(res){
+    var data = res[0];
+    FIXTURE = data;
+    window.DUR = Number(data.duration_sec) || 45;
+    document.title = data.title || 'Exploded Teardown';
+    window.render(t0);
+    window.READY = true;
+  }).catch(function(err){
+    window.__renderError = String(err);
+    ctx.fillStyle = '#7f1d1d';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Không tải được fixture: ' + err, W / 2, H / 2);
+  });
+}
+boot();
+</script>
+</body>
+</html>

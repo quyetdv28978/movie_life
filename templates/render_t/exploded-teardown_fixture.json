@@ -1,0 +1,783 @@
+{
+  "template": "exploded-teardown",
+  "title": "Mổ xẻ cụm cảm biến tách và đếm quang học năm tầng",
+  "channel": "Mổ Xẻ Thiết Bị",
+  "voice": "Hải Đăng",
+  "duration_sec": 45.0,
+  "sample": true,
+  "note": "Fixture mẫu M-13 kết hợp tách lớp isometric + bo mạch FR-4 xung đồng + thẻ thông số kỹ thuật.",
+  "beats": [
+    {
+      "id": "b1",
+      "section": "Tách lớp cụm máy",
+      "start_sec": 0.0,
+      "end_sec": 9.0,
+      "narration_display": "Nhìn từ bên ngoài khối máy khép kín như một hộp thép, nhưng khi tách năm tầng linh kiện mọi cơ chế lộ rõ.",
+      "narration_tts": "Nhìn từ bên ngoài khối máy khép kín như một hộp thép, nhưng khi tách năm tầng linh kiện mọi cơ chế lộ rõ."
+    },
+    {
+      "id": "b2",
+      "section": "Con lăn tách đơn",
+      "start_sec": 9.0,
+      "end_sec": 18.0,
+      "narration_display": "Tầng thứ hai dùng cặp trục ma sát ngược chiều để bóc từng tờ rời khỏi khay, chặn hiện tượng kéo dính cả xấp.",
+      "narration_tts": "Tầng thứ hai dùng cặp trục ma sát ngược chiều để bóc từng tờ rời khỏi khay, chặn hiện tượng kéo dính cả xấp."
+    },
+    {
+      "id": "b3",
+      "section": "Bo mạch điều khiển",
+      "start_sec": 18.0,
+      "end_sec": 27.0,
+      "narration_display": "Dưới lớp cơ khí là bo mạch xanh mạ vàng, nơi xung ánh sáng chạy dọc đường đồng kiểm tra tín hiệu theo mili giây.",
+      "narration_tts": "Dưới lớp cơ khí là bo mạch xanh mạ vàng, nơi xung ánh sáng chạy dọc đường đồng kiểm tra tín hiệu theo mili giây."
+    },
+    {
+      "id": "b4",
+      "section": "Cầu cảm biến quang",
+      "start_sec": 27.0,
+      "end_sec": 36.0,
+      "narration_display": "Cầu cảm biến hồng ngoại đo độ dày lẫn mật độ xuyên sáng hai lần liên tiếp, đẩy mẫu sai lệch xuống ngăn thu hồi.",
+      "narration_tts": "Cầu cảm biến hồng ngoại đo độ dày lẫn mật độ xuyên sáng hai lần liên tiếp, đẩy mẫu sai lệch xuống ngăn thu hồi."
+    },
+    {
+      "id": "b5",
+      "section": "Khép khối chuẩn xác",
+      "start_sec": 36.0,
+      "end_sec": 45.0,
+      "narration_display": "Năm tầng linh kiện khép lại theo đúng trục lắp ráp, giữ sai số cơ học dưới năm phần trăm mili mét ở mọi chu kỳ.",
+      "narration_tts": "Năm tầng linh kiện khép lại theo đúng trục lắp ráp, giữ sai số cơ học dưới năm phần trăm mili mét ở mọi chu kỳ."
+    }
+  ],
+  "word_timestamps": [
+    {
+      "word": "Nhìn",
+      "start": 0.18,
+      "end": 0.568
+    },
+    {
+      "word": "từ",
+      "start": 0.583,
+      "end": 0.777
+    },
+    {
+      "word": "bên",
+      "start": 0.792,
+      "end": 1.083
+    },
+    {
+      "word": "ngoài",
+      "start": 1.098,
+      "end": 1.583
+    },
+    {
+      "word": "khối",
+      "start": 1.598,
+      "end": 1.986
+    },
+    {
+      "word": "máy",
+      "start": 2.001,
+      "end": 2.292
+    },
+    {
+      "word": "khép",
+      "start": 2.307,
+      "end": 2.695
+    },
+    {
+      "word": "kín",
+      "start": 2.71,
+      "end": 3.001
+    },
+    {
+      "word": "như",
+      "start": 3.016,
+      "end": 3.307
+    },
+    {
+      "word": "một",
+      "start": 3.322,
+      "end": 3.613
+    },
+    {
+      "word": "hộp",
+      "start": 3.628,
+      "end": 3.919
+    },
+    {
+      "word": "thép,",
+      "start": 3.934,
+      "end": 4.419
+    },
+    {
+      "word": "nhưng",
+      "start": 4.434,
+      "end": 4.919
+    },
+    {
+      "word": "khi",
+      "start": 4.934,
+      "end": 5.225
+    },
+    {
+      "word": "tách",
+      "start": 5.24,
+      "end": 5.628
+    },
+    {
+      "word": "năm",
+      "start": 5.643,
+      "end": 5.934
+    },
+    {
+      "word": "tầng",
+      "start": 5.949,
+      "end": 6.337
+    },
+    {
+      "word": "linh",
+      "start": 6.352,
+      "end": 6.74
+    },
+    {
+      "word": "kiện",
+      "start": 6.755,
+      "end": 7.143
+    },
+    {
+      "word": "mọi",
+      "start": 7.158,
+      "end": 7.449
+    },
+    {
+      "word": "cơ",
+      "start": 7.464,
+      "end": 7.658
+    },
+    {
+      "word": "chế",
+      "start": 7.673,
+      "end": 7.964
+    },
+    {
+      "word": "lộ",
+      "start": 7.979,
+      "end": 8.173
+    },
+    {
+      "word": "rõ.",
+      "start": 8.188,
+      "end": 8.479
+    },
+    {
+      "word": "Tầng",
+      "start": 9.18,
+      "end": 9.554
+    },
+    {
+      "word": "thứ",
+      "start": 9.569,
+      "end": 9.85
+    },
+    {
+      "word": "hai",
+      "start": 9.865,
+      "end": 10.146
+    },
+    {
+      "word": "dùng",
+      "start": 10.161,
+      "end": 10.535
+    },
+    {
+      "word": "cặp",
+      "start": 10.55,
+      "end": 10.831
+    },
+    {
+      "word": "trục",
+      "start": 10.846,
+      "end": 11.22
+    },
+    {
+      "word": "ma",
+      "start": 11.235,
+      "end": 11.422
+    },
+    {
+      "word": "sát",
+      "start": 11.437,
+      "end": 11.718
+    },
+    {
+      "word": "ngược",
+      "start": 11.733,
+      "end": 12.201
+    },
+    {
+      "word": "chiều",
+      "start": 12.216,
+      "end": 12.684
+    },
+    {
+      "word": "để",
+      "start": 12.699,
+      "end": 12.886
+    },
+    {
+      "word": "bóc",
+      "start": 12.901,
+      "end": 13.182
+    },
+    {
+      "word": "từng",
+      "start": 13.197,
+      "end": 13.571
+    },
+    {
+      "word": "tờ",
+      "start": 13.586,
+      "end": 13.773
+    },
+    {
+      "word": "rời",
+      "start": 13.788,
+      "end": 14.069
+    },
+    {
+      "word": "khỏi",
+      "start": 14.084,
+      "end": 14.458
+    },
+    {
+      "word": "khay,",
+      "start": 14.473,
+      "end": 14.941
+    },
+    {
+      "word": "chặn",
+      "start": 14.956,
+      "end": 15.33
+    },
+    {
+      "word": "hiện",
+      "start": 15.345,
+      "end": 15.719
+    },
+    {
+      "word": "tượng",
+      "start": 15.734,
+      "end": 16.202
+    },
+    {
+      "word": "kéo",
+      "start": 16.217,
+      "end": 16.498
+    },
+    {
+      "word": "dính",
+      "start": 16.513,
+      "end": 16.887
+    },
+    {
+      "word": "cả",
+      "start": 16.902,
+      "end": 17.089
+    },
+    {
+      "word": "xấp.",
+      "start": 17.104,
+      "end": 17.478
+    },
+    {
+      "word": "Dưới",
+      "start": 18.18,
+      "end": 18.541
+    },
+    {
+      "word": "lớp",
+      "start": 18.556,
+      "end": 18.827
+    },
+    {
+      "word": "cơ",
+      "start": 18.842,
+      "end": 19.023
+    },
+    {
+      "word": "khí",
+      "start": 19.038,
+      "end": 19.309
+    },
+    {
+      "word": "là",
+      "start": 19.324,
+      "end": 19.505
+    },
+    {
+      "word": "bo",
+      "start": 19.52,
+      "end": 19.701
+    },
+    {
+      "word": "mạch",
+      "start": 19.716,
+      "end": 20.077
+    },
+    {
+      "word": "xanh",
+      "start": 20.092,
+      "end": 20.453
+    },
+    {
+      "word": "mạ",
+      "start": 20.468,
+      "end": 20.649
+    },
+    {
+      "word": "vàng,",
+      "start": 20.664,
+      "end": 21.116
+    },
+    {
+      "word": "nơi",
+      "start": 21.131,
+      "end": 21.402
+    },
+    {
+      "word": "xung",
+      "start": 21.417,
+      "end": 21.778
+    },
+    {
+      "word": "ánh",
+      "start": 21.793,
+      "end": 22.064
+    },
+    {
+      "word": "sáng",
+      "start": 22.079,
+      "end": 22.44
+    },
+    {
+      "word": "chạy",
+      "start": 22.455,
+      "end": 22.816
+    },
+    {
+      "word": "dọc",
+      "start": 22.831,
+      "end": 23.102
+    },
+    {
+      "word": "đường",
+      "start": 23.117,
+      "end": 23.569
+    },
+    {
+      "word": "đồng",
+      "start": 23.584,
+      "end": 23.945
+    },
+    {
+      "word": "kiểm",
+      "start": 23.96,
+      "end": 24.321
+    },
+    {
+      "word": "tra",
+      "start": 24.336,
+      "end": 24.607
+    },
+    {
+      "word": "tín",
+      "start": 24.622,
+      "end": 24.893
+    },
+    {
+      "word": "hiệu",
+      "start": 24.908,
+      "end": 25.269
+    },
+    {
+      "word": "theo",
+      "start": 25.284,
+      "end": 25.645
+    },
+    {
+      "word": "mili",
+      "start": 25.66,
+      "end": 26.021
+    },
+    {
+      "word": "giây.",
+      "start": 26.036,
+      "end": 26.488
+    },
+    {
+      "word": "Cầu",
+      "start": 27.18,
+      "end": 27.454
+    },
+    {
+      "word": "cảm",
+      "start": 27.469,
+      "end": 27.743
+    },
+    {
+      "word": "biến",
+      "start": 27.758,
+      "end": 28.123
+    },
+    {
+      "word": "hồng",
+      "start": 28.138,
+      "end": 28.503
+    },
+    {
+      "word": "ngoại",
+      "start": 28.518,
+      "end": 28.975
+    },
+    {
+      "word": "đo",
+      "start": 28.99,
+      "end": 29.173
+    },
+    {
+      "word": "độ",
+      "start": 29.188,
+      "end": 29.371
+    },
+    {
+      "word": "dày",
+      "start": 29.386,
+      "end": 29.66
+    },
+    {
+      "word": "lẫn",
+      "start": 29.675,
+      "end": 29.949
+    },
+    {
+      "word": "mật",
+      "start": 29.964,
+      "end": 30.238
+    },
+    {
+      "word": "độ",
+      "start": 30.253,
+      "end": 30.436
+    },
+    {
+      "word": "xuyên",
+      "start": 30.451,
+      "end": 30.908
+    },
+    {
+      "word": "sáng",
+      "start": 30.923,
+      "end": 31.288
+    },
+    {
+      "word": "hai",
+      "start": 31.303,
+      "end": 31.577
+    },
+    {
+      "word": "lần",
+      "start": 31.592,
+      "end": 31.866
+    },
+    {
+      "word": "liên",
+      "start": 31.881,
+      "end": 32.246
+    },
+    {
+      "word": "tiếp,",
+      "start": 32.261,
+      "end": 32.718
+    },
+    {
+      "word": "đẩy",
+      "start": 32.733,
+      "end": 33.007
+    },
+    {
+      "word": "mẫu",
+      "start": 33.022,
+      "end": 33.296
+    },
+    {
+      "word": "sai",
+      "start": 33.311,
+      "end": 33.585
+    },
+    {
+      "word": "lệch",
+      "start": 33.6,
+      "end": 33.965
+    },
+    {
+      "word": "xuống",
+      "start": 33.98,
+      "end": 34.437
+    },
+    {
+      "word": "ngăn",
+      "start": 34.452,
+      "end": 34.817
+    },
+    {
+      "word": "thu",
+      "start": 34.832,
+      "end": 35.106
+    },
+    {
+      "word": "hồi.",
+      "start": 35.121,
+      "end": 35.486
+    },
+    {
+      "word": "Năm",
+      "start": 36.18,
+      "end": 36.457
+    },
+    {
+      "word": "tầng",
+      "start": 36.472,
+      "end": 36.842
+    },
+    {
+      "word": "linh",
+      "start": 36.857,
+      "end": 37.227
+    },
+    {
+      "word": "kiện",
+      "start": 37.242,
+      "end": 37.612
+    },
+    {
+      "word": "khép",
+      "start": 37.627,
+      "end": 37.997
+    },
+    {
+      "word": "lại",
+      "start": 38.012,
+      "end": 38.289
+    },
+    {
+      "word": "theo",
+      "start": 38.304,
+      "end": 38.674
+    },
+    {
+      "word": "đúng",
+      "start": 38.689,
+      "end": 39.059
+    },
+    {
+      "word": "trục",
+      "start": 39.074,
+      "end": 39.444
+    },
+    {
+      "word": "lắp",
+      "start": 39.459,
+      "end": 39.736
+    },
+    {
+      "word": "ráp,",
+      "start": 39.751,
+      "end": 40.121
+    },
+    {
+      "word": "giữ",
+      "start": 40.136,
+      "end": 40.413
+    },
+    {
+      "word": "sai",
+      "start": 40.428,
+      "end": 40.705
+    },
+    {
+      "word": "số",
+      "start": 40.72,
+      "end": 40.905
+    },
+    {
+      "word": "cơ",
+      "start": 40.92,
+      "end": 41.105
+    },
+    {
+      "word": "học",
+      "start": 41.12,
+      "end": 41.397
+    },
+    {
+      "word": "dưới",
+      "start": 41.412,
+      "end": 41.782
+    },
+    {
+      "word": "năm",
+      "start": 41.797,
+      "end": 42.074
+    },
+    {
+      "word": "phần",
+      "start": 42.089,
+      "end": 42.459
+    },
+    {
+      "word": "trăm",
+      "start": 42.474,
+      "end": 42.844
+    },
+    {
+      "word": "mili",
+      "start": 42.859,
+      "end": 43.229
+    },
+    {
+      "word": "mét",
+      "start": 43.244,
+      "end": 43.521
+    },
+    {
+      "word": "ở",
+      "start": 43.536,
+      "end": 43.628
+    },
+    {
+      "word": "mọi",
+      "start": 43.643,
+      "end": 43.92
+    },
+    {
+      "word": "chu",
+      "start": 43.935,
+      "end": 44.212
+    },
+    {
+      "word": "kỳ.",
+      "start": 44.227,
+      "end": 44.504
+    }
+  ],
+  "cues": {
+    "surface": "studio",
+    "open_at_sec": 1.8,
+    "open_duration_sec": 4.2,
+    "close_at_sec": 38.5,
+    "close_duration_sec": 3.4,
+    "layers": [
+      {
+        "id": "L1",
+        "kind": "housing",
+        "name": "Vỏ mặt & Khe dẫn hướng",
+        "spec": "Nhôm anod · Khe 1,2 mm",
+        "width_units": 226,
+        "depth_units": 146,
+        "thickness_px": 22
+      },
+      {
+        "id": "L2",
+        "kind": "roller",
+        "name": "Cụm trục lăn ma sát kép",
+        "spec": "Tách đơn · 12 đơn vị/giây",
+        "width_units": 220,
+        "depth_units": 140,
+        "thickness_px": 20
+      },
+      {
+        "id": "L3",
+        "kind": "pcb",
+        "name": "Bo mạch chủ FR-4 & MCU-U1",
+        "spec": "Đường đồng mạ vàng ENIG",
+        "width_units": 214,
+        "depth_units": 136,
+        "thickness_px": 16
+      },
+      {
+        "id": "L4",
+        "kind": "sensor",
+        "name": "Cầu cảm biến hồng ngoại kép",
+        "spec": "5 chùm tia · Đo dày + xuyên sáng",
+        "width_units": 218,
+        "depth_units": 138,
+        "thickness_px": 18
+      },
+      {
+        "id": "L5",
+        "kind": "chassis",
+        "name": "Khung đáy & Ngăn thu hồi",
+        "spec": "Thép dập · Van tách mẫu lỗi",
+        "width_units": 228,
+        "depth_units": 148,
+        "thickness_px": 24
+      }
+    ],
+    "callouts": [
+      {
+        "index": "01",
+        "layer": "L1",
+        "slot": 0,
+        "name": "Vỏ mặt & Khe dẫn hướng",
+        "spec": "KHE CHUẨN · 1,20 mm",
+        "detail": "Định tâm luồng đi vào trước khi chạm cụm tách cơ khí.",
+        "at_sec": 1.0,
+        "duration_sec": 42.0
+      },
+      {
+        "index": "02",
+        "layer": "L2",
+        "slot": 1,
+        "name": "Trục lăn ma sát ngược chiều",
+        "spec": "TỐC ĐỘ · 12 ĐƠN VỊ/GIÂY",
+        "detail": "Trục kéo và trục giữ ngược chiều ngăn kẹt dính hai lớp.",
+        "at_sec": 9.2,
+        "duration_sec": 33.8
+      },
+      {
+        "index": "03",
+        "layer": "L3",
+        "slot": 2,
+        "name": "Bo mạch FR-4 & Vi xử lý U1",
+        "spec": "CHU KỲ QUÉT · 0,8 ms",
+        "detail": "Xung tín hiệu truyền dọc mạch đồng mạ vàng xử lý tức thời.",
+        "at_sec": 18.2,
+        "duration_sec": 24.8
+      },
+      {
+        "index": "04",
+        "layer": "L4",
+        "slot": 3,
+        "name": "Cầu cảm biến quang & Ngăn loại",
+        "spec": "ĐO KÉP · DÀY + XUYÊN SÁNG",
+        "detail": "Phát hiện dính đôi và mở van đưa thẳng vào ngăn thu hồi.",
+        "at_sec": 27.2,
+        "duration_sec": 15.8
+      }
+    ],
+    "dimensions": [
+      {
+        "text": "KHE TÁCH ĐƠN · 0,12 mm",
+        "span_px": 132,
+        "at_sec": 9.5,
+        "duration_sec": 33.5
+      },
+      {
+        "text": "SAI SỐ LẮP RÁP < 0,05 mm",
+        "span_px": 124,
+        "at_sec": 27.5,
+        "duration_sec": 16.5
+      }
+    ]
+  }
+}

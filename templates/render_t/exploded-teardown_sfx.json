@@ -1,0 +1,78 @@
+{
+  "template": "exploded-teardown",
+  "duration_sec": 45.0,
+  "note": "Foley cơ khí & bút kỹ thuật từ src/movie_life/tools/procedural_sfx.py.",
+  "events": [
+    {
+      "t": 1.0,
+      "type": "click",
+      "gain": 0.62,
+      "pan": 0.2
+    },
+    {
+      "t": 1.8,
+      "type": "whoosh",
+      "gain": 0.68,
+      "duration": 0.45,
+      "pan": -0.1
+    },
+    {
+      "t": 2.25,
+      "type": "clack",
+      "gain": 0.66,
+      "pan": -0.15
+    },
+    {
+      "t": 9.2,
+      "type": "click",
+      "gain": 0.64,
+      "pan": 0.25
+    },
+    {
+      "t": 9.45,
+      "type": "pen_scratch",
+      "gain": 0.66,
+      "duration": 0.35,
+      "pan": 0.22
+    },
+    {
+      "t": 18.2,
+      "type": "ding",
+      "gain": 0.58,
+      "pan": 0.0
+    },
+    {
+      "t": 18.45,
+      "type": "pen_scratch",
+      "gain": 0.66,
+      "duration": 0.35,
+      "pan": 0.22
+    },
+    {
+      "t": 27.2,
+      "type": "click",
+      "gain": 0.64,
+      "pan": 0.25
+    },
+    {
+      "t": 27.5,
+      "type": "marker_stroke",
+      "gain": 0.68,
+      "duration": 0.34,
+      "pan": -0.2
+    },
+    {
+      "t": 38.5,
+      "type": "whoosh",
+      "gain": 0.65,
+      "duration": 0.4,
+      "pan": 0.0
+    },
+    {
+      "t": 41.8,
+      "type": "thump",
+      "gain": 0.74,
+      "pan": 0.0
+    }
+  ]
+}

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Visual Investigation — Kỳ Án Châu Á &amp; Dấu Vết Xưa (M-13 #4505)</title>
+<style>
+  html,body{margin:0;padding:0;background:#0b0c0e;overflow:hidden}
+  canvas{display:block;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+/* Forensic & Archive Investigation template (M-13, #4505).
+ * Covers 3 switchable modes via cues.mode:
+ *   - "visual-investigation" (cold dark forensic desk + signal red links/rings/stopwatch)
+ *   - "halftone-dossier"     (warm cream case paper + rotated halftone dots + rubber stamp slam)
+ *   - "archive-lighttable"   (cool backlit glass table + signal orange hairlines + gliding loupe)
+ * Pure deterministic 1920x1080 Canvas 2D window.render(t).
+ * Compatible with both check_frames.py (?t=&fixture=) and Lemo-Opuscar video.mjs/readcheck.mjs.
+ */
+var canvas = document.getElementById('stage');
+var ctx = canvas.getContext('2d');
+var W = 1920, H = 1080;
+var FIXTURE = null;
+var IMAGES = {};
+var SHOW_CAPTIONS = true;
+window.__renderReady = false;
+window.__renderError = null;
+window.READY = false;
+window.DUR = 45;
+window.EV = [];
+
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, p){ return a + (b - a) * p; }
+function seg(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : clamp((t - a) / (b - a), 0, 1); }
+function easeOut(p){ p = clamp(p, 0, 1); return 1 - Math.pow(1 - p, 3); }
+function easeInOut(p){ p = clamp(p, 0, 1); return p * p * (3 - 2 * p); }
+function springSettle(p){
+  p = clamp(p, 0, 1);
+  return 1 - Math.exp(-6.5 * p) * Math.cos(11.0 * p);
+}
+function mulberry32(seed){
+  var s = seed >>> 0;
+  return function(){
+    s = (s + 0x6D2B79F5) >>> 0;
+    var r = s;
+    r = Math.imul(r ^ (r >>> 15), r | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s){
+  var h = 2166136261;
+  var str = String(s || '');
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function fmtClock(t, tenths){
+  var m = Math.floor(t / 60);
+  var s = Math.floor(t % 60);
+  var base = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  if (!tenths) return base;
+  var d = Math.floor((t - Math.floor(t)) * 10);
+  return base + '.' + d;
+}
+function wrapLines(text, maxWidth, font){
+  ctx.font = font;
+  var words = String(text || '').trim().split(/\s+/);
+  if (!words[0]) return [];
+  var lines = [], line = '';
+  for (var i = 0; i < words.length; i++){
+    var test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+var THEMES = {
+  'visual-investigation': {
+    bg: '#0b0c0e',
+    panel: '#141619',
+    stageBg: '#101317',
+    border: '#2e3238',
+    grid: 'rgba(236,234,228,0.06)',
+    text: '#eceae4',
+    muted: '#8b9097',
+    accent: '#ff4a2e',
+    accentSoft: 'rgba(255,74,46,0.22)',
+    cardBg: '#e4e0d4',
+    cardInk: '#1d1d1b',
+    pinBg: 'rgba(20,22,25,0.94)',
+    pinText: '#eceae4',
+    chromeBg: '#111317',
+    capBg: 'rgba(11,12,14,0.94)',
+    capText: '#eceae4',
+    capActiveBg: '#ff4a2e',
+    capActiveText: '#ffffff',
+    capLabel: '#ff8a75'
+  },
+  'halftone-dossier': {
+    bg: '#efe6d2',
+    panel: '#e5dac2',
+    stageBg: '#f5eedc',
+    border: '#1e293b',
+    grid: 'rgba(30,41,59,0.09)',
+    text: '#1b2432',
+    muted: '#57534e',
+    accent: '#c83228',
+    accentSoft: 'rgba(200,50,40,0.22)',
+    cardBg: '#fbf7ec',
+    cardInk: '#1b2432',
+    pinBg: '#fbf7ec',
+    pinText: '#1b2432',
+    chromeBg: '#1b2432',
+    capBg: 'rgba(27,36,50,0.95)',
+    capText: '#fbf7ec',
+    capActiveBg: '#f59e0b',
+    capActiveText: '#1b2432',
+    capLabel: '#fcd34d'
+  },
+  'archive-lighttable': {
+    bg: '#eef3f7',
+    panel: '#f8fafc',
+    stageBg: '#f7f9fb',
+    border: '#94a3b8',
+    grid: 'rgba(15,23,42,0.07)',
+    text: '#15171a',
+    muted: '#475569',
+    accent: '#ff5a1f',
+    accentSoft: 'rgba(255,90,31,0.20)',
+    cardBg: '#fffdf7',
+    cardInk: '#15171a',
+    pinBg: 'rgba(21,23,26,0.90)',
+    pinText: '#f8fafc',
+    chromeBg: '#15171a',
+    capBg: 'rgba(21,23,26,0.93)',
+    capText: '#f8fafc',
+    capActiveBg: '#ff5a1f',
+    capActiveText: '#ffffff',
+    capLabel: '#fdba74'
+  }
+};
+
+var BOARD = { x: 68, y: 112, w: 1100, h: 798 };
+var STAGE = { x: 84, y: 168, w: 1068, h: 726 };
+var RIGHT = { x: 1192, y: 112, w: 660, h: 798 };
+
+function getMode(){
+  var m = FIXTURE && FIXTURE.cues && FIXTURE.cues.mode;
+  return THEMES[m] ? m : 'visual-investigation';
+}
+function getTheme(){ return THEMES[getMode()]; }
+
+function currentBeatIndex(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return 0;
+  for (var i = 0; i < FIXTURE.beats.length; i++){
+    var b = FIXTURE.beats[i];
+    if (t >= b.start_sec && t < b.end_sec) return i;
+  }
+  return FIXTURE.beats.length - 1;
+}
+function currentBeat(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return null;
+  return FIXTURE.beats[currentBeatIndex(t)];
+}
+
+function stagePt(px, py){
+  return {
+    x: STAGE.x + clamp(px, 6, 94) / 100 * STAGE.w,
+    y: STAGE.y + clamp(py, 8, 90) / 100 * STAGE.h
+  };
+}
+
+function drawGround(t, th, mode){
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (mode === 'halftone-dossier'){
+    /* Warm archive paper mottling + rotated Ben-Day halftone dot field */
+    var rnd = mulberry32(16961996);
+    ctx.fillStyle = 'rgba(120,88,42,0.055)';
+    for (var i = 0; i < 240; i++){
+      ctx.fillRect(rnd() * W, rnd() * H, 3, 3);
+    }
+    var step = 24;
+    var pulse = 0.5 + 0.5 * Math.sin(t * 1.15);
+    ctx.fillStyle = 'rgba(27,36,50,0.075)';
+    ctx.beginPath();
+    for (var gy = 104; gy < 924; gy += step){
+      for (var gx = 24; gx < W - 24; gx += step){
+        var dx = (gx - 620) / 920, dy = (gy - 510) / 620;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var rad = clamp((0.28 + 0.34 * dist + 0.06 * pulse) * step * 0.42, 1.4, 7.2);
+        ctx.moveTo(gx + rad, gy);
+        ctx.arc(gx, gy, rad, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+    /* Centre paper fold */
+    ctx.strokeStyle = 'rgba(120,88,42,0.16)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(1180, 96); ctx.lineTo(1180, 926); ctx.stroke();
+  } else if (mode === 'archive-lighttable'){
+    var lg = ctx.createRadialGradient(640, 510, 80, 640, 510, 980);
+    lg.addColorStop(0, '#ffffff');
+    lg.addColorStop(1, '#dfe8f0');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 96, W, 832);
+  }
+}
+
+function drawForensicMap(t, th, mode, beatIdx){
+  /* Procedural schematic map + contour lines + scanning playhead inside STAGE */
+  ctx.save();
+  var step = 56;
+  ctx.strokeStyle = th.grid;
+  ctx.lineWidth = 1;
+  for (var x = STAGE.x; x <= STAGE.x + STAGE.w; x += step){
+    ctx.beginPath(); ctx.moveTo(x, STAGE.y); ctx.lineTo(x, STAGE.y + STAGE.h); ctx.stroke();
+  }
+  for (var y = STAGE.y; y <= STAGE.y + STAGE.h; y += step){
+    ctx.beginPath(); ctx.moveTo(STAGE.x, y); ctx.lineTo(STAGE.x + STAGE.w, y); ctx.stroke();
+  }
+
+  /* Topographic / urban sector contours */
+  var cx = STAGE.x + STAGE.w * 0.52 + Math.sin(t * 0.45) * 14;
+  var cy = STAGE.y + STAGE.h * 0.50 + Math.cos(t * 0.37) * 10;
+  for (var r = 90; r <= 420; r += 82){
+    ctx.strokeStyle = mode === 'visual-investigation'
+      ? 'rgba(236,234,228,0.08)'
+      : 'rgba(30,41,59,0.09)';
+    ctx.lineWidth = r === 172 ? 2 : 1.2;
+    ctx.setLineDash(r % 164 === 0 ? [10, 8] : []);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 1.25, r * 0.78, 0.12 * Math.sin(t * 0.2 + r), 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  /* Schematic route / river corridor */
+  ctx.strokeStyle = mode === 'visual-investigation'
+    ? 'rgba(236,234,228,0.16)'
+    : 'rgba(30,41,59,0.16)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(STAGE.x + 40, STAGE.y + STAGE.h * 0.72);
+  ctx.bezierCurveTo(
+    STAGE.x + STAGE.w * 0.30, STAGE.y + STAGE.h * 0.34,
+    STAGE.x + STAGE.w * 0.66, STAGE.y + STAGE.h * 0.68,
+    STAGE.x + STAGE.w - 36, STAGE.y + STAGE.h * 0.24
+  );
+  ctx.stroke();
+
+  /* Giant exhibit numeral watermark for halftone-dossier / archive modes */
+  ctx.fillStyle = mode === 'visual-investigation'
+    ? 'rgba(255,74,46,0.065)'
+    : 'rgba(200,50,40,0.085)';
+  ctx.font = '800 220px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('0' + (beatIdx + 1), STAGE.x + STAGE.w - 28, STAGE.y + STAGE.h - 34);
+
+  /* Continuous forensic radar / bearing sweep across center so frames never stall */
+  var sweepAng = t * 0.85;
+  var sx = cx + Math.cos(sweepAng) * 290;
+  var sy = cy + Math.sin(sweepAng) * 185;
+  ctx.strokeStyle = th.accentSoft;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(sx, sy); ctx.stroke();
+  ctx.restore();
+}
+
+function drawExhibitImage(imgName, th, mode, t){
+  var im = IMAGES[imgName];
+  if (!im || !im.complete || !im.naturalWidth) return;
+  ctx.save();
+  var zoom = 1.02 + 0.035 * Math.sin(t * 0.32);
+  var iw = im.naturalWidth, ih = im.naturalHeight;
+  var scale = Math.max(STAGE.w / iw, STAGE.h / ih) * zoom;
+  var dw = iw * scale, dh = ih * scale;
+  var dx = STAGE.x + (STAGE.w - dw) / 2 + Math.sin(t * 0.27) * 10;
+  var dy = STAGE.y + (STAGE.h - dh) / 2 + Math.cos(t * 0.23) * 7;
+  if (mode === 'visual-investigation'){
+    ctx.filter = 'grayscale(1) contrast(1.18) brightness(0.62)';
+  } else if (mode === 'halftone-dossier'){
+    ctx.filter = 'sepia(0.35) contrast(1.08) brightness(0.88)';
+  } else {
+    ctx.filter = 'contrast(1.06) brightness(0.95)';
+  }
+  ctx.globalAlpha = mode === 'visual-investigation' ? 0.58 : 0.45;
+  ctx.drawImage(im, dx, dy, dw, dh);
+  ctx.filter = 'none';
+  ctx.restore();
+}
+
+function findPin(pins, id){
+  for (var i = 0; i < pins.length; i++){
+    if (pins[i].id === id) return pins[i];
+  }
+  return null;
+}
+
+function drawCausalLinks(links, pins, t, th){
+  for (var i = 0; i < links.length; i++){
+    var lk = links[i];
+    if (t < lk.at_sec) continue;
+    var dur = lk.duration_sec || (FIXTURE.duration_sec - lk.at_sec);
+    if (t > lk.at_sec + dur) continue;
+    var pFrom = findPin(pins, lk.from);
+    var pTo = findPin(pins, lk.to);
+    if (!pFrom || !pTo) continue;
+    var a = stagePt(pFrom.x, pFrom.y);
+    var b = stagePt(pTo.x, pTo.y);
+    var drawP = easeOut(seg(t, lk.at_sec, lk.at_sec + (lk.draw_sec || 0.75)));
+    var arch = (i % 2 === 0 ? -1 : 1) * 54;
+    var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + arch };
+
+    ctx.save();
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([10, 7]);
+    ctx.beginPath();
+    var steps = Math.max(2, Math.floor(36 * drawP));
+    for (var s = 0; s <= steps; s++){
+      var u = s / 36;
+      var iu = 1 - u;
+      var qx = iu * iu * a.x + 2 * iu * u * mid.x + u * u * b.x;
+      var qy = iu * iu * a.y + 2 * iu * u * mid.y + u * u * b.y;
+      if (s === 0) ctx.moveTo(qx, qy); else ctx.lineTo(qx, qy);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Travelling verification pulse along active link */
+    var pulseU = ((t - lk.at_sec) * 0.45) % 1;
+    if (pulseU <= drawP){
+      var piu = 1 - pulseU;
+      var px = piu * piu * a.x + 2 * piu * pulseU * mid.x + pulseU * pulseU * b.x;
+      var py = piu * piu * a.y + 2 * piu * pulseU * mid.y + pulseU * pulseU * b.y;
+      ctx.fillStyle = th.accent;
+      ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+function pinCardBox(pin, idx){
+  var pt = stagePt(pin.x, pin.y);
+  var cardW = 288, cardH = 82;
+  var preferAbove = pin.y > 56;
+  var cx = clamp(pt.x - cardW / 2, STAGE.x + 14, STAGE.x + STAGE.w - cardW - 14);
+  var cy = preferAbove ? (pt.y - 34 - cardH) : (pt.y + 34);
+  cy = clamp(cy, STAGE.y + 14, STAGE.y + STAGE.h - cardH - 14);
+  return { pt: pt, x: cx, y: cy, w: cardW, h: cardH, tag: pin.tag || ('0' + (idx + 1)) };
+}
+
+function drawPins(pins, t, th, textBoxes){
+  for (var i = 0; i < pins.length; i++){
+    var pin = pins[i];
+    if (t < pin.at_sec) continue;
+    var dur = pin.duration_sec || (FIXTURE.duration_sec - pin.at_sec);
+    if (t > pin.at_sec + dur) continue;
+    var ringP = easeOut(seg(t, pin.at_sec, pin.at_sec + 0.55));
+    var fadeOut = clamp((pin.at_sec + dur - t) / 0.35, 0, 1);
+    var box = pinCardBox(pin, i);
+
+    ctx.save();
+    ctx.globalAlpha = fadeOut;
+    /* Clockwise forensic target circle */
+    var pulseR = 24 + 3 * Math.sin(t * 3.2 + i);
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.arc(box.pt.x, box.pt.y, pulseR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringP);
+    ctx.stroke();
+
+    ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(box.pt.x, box.pt.y, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+    if (ringP > 0.45){
+      var cardA = clamp((ringP - 0.45) / 0.55, 0, 1);
+      ctx.globalAlpha = fadeOut * cardA;
+      /* Leader stem */
+      ctx.strokeStyle = th.accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(box.pt.x, box.pt.y);
+      ctx.lineTo(clamp(box.pt.x, box.x + 18, box.x + box.w - 18), box.y < box.pt.y ? box.y + box.h : box.y);
+      ctx.stroke();
+
+      /* Label plate */
+      ctx.fillStyle = th.pinBg;
+      ctx.strokeStyle = th.accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(box.x, box.y, box.w, box.h, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      /* Tag chip */
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(box.x, box.y, 44, box.h);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(box.tag, box.x + 22, box.y + 49);
+
+      /* Wrapped Vietnamese pin label */
+      var lFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      var lLines = wrapLines(pin.label, box.w - 64, lFont).slice(0, 2);
+      ctx.fillStyle = th.pinText;
+      ctx.font = lFont;
+      ctx.textAlign = 'left';
+      var ly = box.y + (lLines.length === 1 ? 48 : 34);
+      for (var k = 0; k < lLines.length; k++){
+        ctx.fillText(lLines[k], box.x + 54, ly + k * 27);
+      }
+      if (textBoxes){
+        textBoxes.push({
+          id: 'pin_' + pin.id,
+          text: String(pin.label),
+          x0: Math.round(box.x),
+          y0: Math.round(box.y),
+          x1: Math.round(box.x + box.w),
+          y1: Math.round(box.y + box.h)
+        });
+      }
+    }
+    ctx.restore();
+  }
+}
+
+function drawLoupe(t, th, mode, pins){
+  /* Gliding magnifying loupe across active evidence pins */
+  if (!pins || !pins.length) return;
+  var active = [];
+  for (var i = 0; i < pins.length; i++){
+    var p = pins[i];
+    var dur = p.duration_sec || (FIXTURE.duration_sec - p.at_sec);
+    if (t >= p.at_sec && t <= p.at_sec + dur) active.push(p);
+  }
+  if (!active.length) active = [pins[0]];
+  var cur = active[active.length - 1];
+  var target = stagePt(cur.x, cur.y);
+  var lx = target.x + Math.cos(t * 0.9) * 28;
+  var ly = target.y + Math.sin(t * 0.9) * 20;
+  var rad = mode === 'archive-lighttable' ? 88 : 72;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(lx, ly, rad, 0, Math.PI * 2);
+  ctx.fillStyle = mode === 'archive-lighttable'
+    ? 'rgba(255,255,255,0.20)'
+    : 'rgba(255,74,46,0.08)';
+  ctx.fill();
+  ctx.lineWidth = mode === 'archive-lighttable' ? 6 : 3;
+  ctx.strokeStyle = mode === 'archive-lighttable' ? '#1e293b' : th.accent;
+  ctx.stroke();
+
+  /* Crosshair & lens scale readout */
+  ctx.strokeStyle = th.accent;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(lx - rad + 12, ly); ctx.lineTo(lx - rad + 28, ly);
+  ctx.moveTo(lx + rad - 28, ly); ctx.lineTo(lx + rad - 12, ly);
+  ctx.moveTo(lx, ly - rad + 12); ctx.lineTo(lx, ly - rad + 28);
+  ctx.moveTo(lx, ly + rad - 28); ctx.lineTo(lx, ly + rad - 12);
+  ctx.stroke();
+
+  ctx.fillStyle = th.accent;
+  ctx.font = '700 15px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'center';
+  var tagY = cur.y > 56 ? Math.min(STAGE.y + STAGE.h - 10, ly + rad + 20) : Math.max(STAGE.y + 20, ly - rad - 8);
+  ctx.fillText('SOI ×2.0', lx, tagY);
+  ctx.restore();
+}
+
+function drawStamps(stamps, t, th, textBoxes){
+  for (var i = 0; i < stamps.length; i++){
+    var st = stamps[i];
+    if (t < st.at_sec) continue;
+    var dur = st.duration_sec || (FIXTURE.duration_sec - st.at_sec);
+    if (t > st.at_sec + dur) continue;
+    var slamP = seg(t, st.at_sec, st.at_sec + 0.28);
+    var scale = slamP < 1 ? lerp(2.2, 1.0, springSettle(slamP)) : 1.0;
+    ctx.font = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var sw = Math.max(336, Math.ceil(ctx.measureText(st.text).width) + 54);
+    var sh = 78;
+    var cx = STAGE.x + (st.x || 78) / 100 * STAGE.w;
+    var cy = STAGE.y + (st.y || 18) / 100 * STAGE.h;
+    cx = clamp(cx, STAGE.x + sw / 2 + 20, STAGE.x + STAGE.w - sw / 2 - 20);
+    cy = clamp(cy, STAGE.y + sh / 2 + 20, STAGE.y + STAGE.h - sh / 2 - 20);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((st.angle_deg || -7) * Math.PI / 180);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = 0.94;
+    ctx.fillStyle = 'rgba(200,50,40,0.12)';
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.roundRect(-sw / 2, -sh / 2, sw, sh, 10); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-sw / 2 + 8, -sh / 2 + 8, sw - 16, sh - 16, 6); ctx.stroke();
+    ctx.fillStyle = th.accent;
+    ctx.font = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(st.text, 0, 10);
+    ctx.restore();
+
+    if (textBoxes){
+      textBoxes.push({
+        id: 'stamp_' + i,
+        text: String(st.text),
+        x0: Math.round(cx - sw / 2 - 12),
+        y0: Math.round(cy - sh / 2 - 12),
+        x1: Math.round(cx + sw / 2 + 12),
+        y1: Math.round(cy + sh / 2 + 12)
+      });
+    }
+  }
+}
+
+function drawBoardPanel(t, th, mode, textBoxes){
+  var bIdx = currentBeatIndex(t);
+  var beat = currentBeat(t);
+  /* Outer board frame */
+  ctx.fillStyle = th.panel;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.fillRect(BOARD.x, BOARD.y, BOARD.w, BOARD.h);
+  ctx.strokeRect(BOARD.x, BOARD.y, BOARD.w, BOARD.h);
+
+  /* Board header strip */
+  var caseCode = (FIXTURE.cues && FIXTURE.cues.case_code) || 'HỒ SƠ ĐỐI CHIẾU NGUỒN';
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(BOARD.x + 16, BOARD.y + 16, 10, 28);
+  ctx.fillStyle = th.text;
+  ctx.font = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(caseCode, BOARD.x + 36, BOARD.y + 38);
+
+  ctx.fillStyle = th.muted;
+  ctx.font = '600 19px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'right';
+  var modeLabel = mode === 'halftone-dossier'
+    ? 'BẢN IN HỒ SƠ'
+    : (mode === 'archive-lighttable' ? 'BÀN ĐÈN SOI TƯ LIỆU' : 'BÀN ĐIỀU TRA ĐỒNG BỘ');
+  ctx.fillText(modeLabel + ' · MỤC 0' + (bIdx + 1), BOARD.x + BOARD.w - 18, BOARD.y + 38);
+
+  /* Stage clip */
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+  ctx.clip();
+  ctx.fillStyle = th.stageBg;
+  ctx.fillRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+
+  var docs = (FIXTURE.cues && FIXTURE.cues.documents) || [];
+  var activeDoc = docs[bIdx] || docs[0] || null;
+  if (activeDoc && activeDoc.image){
+    drawExhibitImage(activeDoc.image, th, mode, t);
+  }
+  drawForensicMap(t, th, mode, bIdx);
+
+  var pins = (FIXTURE.cues && FIXTURE.cues.pins) || [];
+  var links = (FIXTURE.cues && FIXTURE.cues.links) || [];
+  var stamps = (FIXTURE.cues && FIXTURE.cues.stamps) || [];
+  drawCausalLinks(links, pins, t, th);
+  drawLoupe(t, th, mode, pins);
+  drawPins(pins, t, th, textBoxes);
+  drawStamps(stamps, t, th, textBoxes);
+
+  /* Subtle flash at exact beat cut (capped at 0.32 alpha per Lemo rule) */
+  if (beat){
+    var sinceCut = t - beat.start_sec;
+    if (sinceCut >= 0 && sinceCut < 0.14){
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.30 * (1 - sinceCut / 0.14)).toFixed(3) + ')';
+      ctx.fillRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+    }
+  }
+  ctx.restore();
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+}
+
+function drawRightColumn(t, th, mode, textBoxes){
+  var bIdx = currentBeatIndex(t);
+  var beat = currentBeat(t);
+  var docs = (FIXTURE.cues && FIXTURE.cues.documents) || [];
+  var doc = docs[bIdx] || docs[0] || {
+    source_tag: 'TƯ LIỆU LƯU TRỮ',
+    title: FIXTURE.title,
+    excerpt: beat ? beat.narration_display : '',
+    highlight: beat ? beat.narration_display : ''
+  };
+
+  /* 1. Archival Document Card (y: 112..524) */
+  var docY = RIGHT.y, docH = 412;
+  ctx.fillStyle = th.cardBg;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(RIGHT.x, docY, RIGHT.w, docH, 10); ctx.fill(); ctx.stroke();
+
+  /* Source chip */
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(RIGHT.x + 24, docY + 22, 12, 22);
+  ctx.fillStyle = mode === 'visual-investigation' ? '#4b5563' : th.muted;
+  ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(String(doc.source_tag || 'HỒ SƠ GỐC').slice(0, 44), RIGHT.x + 46, docY + 40);
+
+  /* Document heading (with subtle misregistration shadow in halftone mode) */
+  var hFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var hLines = wrapLines(doc.title, RIGHT.w - 48, hFont).slice(0, 2);
+  ctx.font = hFont;
+  for (var i = 0; i < hLines.length; i++){
+    if (mode === 'halftone-dossier'){
+      ctx.fillStyle = 'rgba(200,50,40,0.22)';
+      ctx.fillText(hLines[i], RIGHT.x + 28, docY + 84 + i * 34);
+    }
+    ctx.fillStyle = th.cardInk;
+    ctx.fillText(hLines[i], RIGHT.x + 24, docY + 80 + i * 34);
+  }
+
+  /* Excerpt lines */
+  var exFont = '500 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var exLines = wrapLines(doc.excerpt, RIGHT.w - 48, exFont).slice(0, 4);
+  ctx.font = exFont;
+  ctx.fillStyle = '#334155';
+  var exStartY = docY + 162;
+  for (var j = 0; j < exLines.length; j++){
+    ctx.fillText(exLines[j], RIGHT.x + 24, exStartY + j * 31);
+  }
+
+  /* Progressive left-to-right highlighted quote box */
+  var hlY = docY + 296, hlH = 96;
+  ctx.fillStyle = 'rgba(15,23,42,0.06)';
+  ctx.beginPath(); ctx.roundRect(RIGHT.x + 20, hlY, RIGHT.w - 40, hlH, 8); ctx.fill();
+  var beatStart = beat ? beat.start_sec : 0;
+  var beatDur = beat ? Math.max(1, beat.end_sec - beat.start_sec) : 9;
+  var wipeP = easeInOut(seg(t, beatStart + 0.4, beatStart + Math.min(2.4, beatDur * 0.45)));
+  ctx.fillStyle = th.accentSoft;
+  ctx.beginPath();
+  ctx.roundRect(RIGHT.x + 20, hlY, Math.max(12, (RIGHT.w - 40) * wipeP), hlH, 8);
+  ctx.fill();
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(RIGHT.x + 20, hlY, 6, hlH);
+
+  var qFont = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var qLines = wrapLines('“' + (doc.highlight || '') + '”', RIGHT.w - 72, qFont).slice(0, 2);
+  ctx.font = qFont;
+  ctx.fillStyle = th.cardInk;
+  var qy = hlY + (qLines.length === 1 ? 56 : 40);
+  for (var q = 0; q < qLines.length; q++){
+    ctx.fillText(qLines[q], RIGHT.x + 38, qy + q * 30);
+  }
+
+  if (textBoxes && doc.highlight){
+    textBoxes.push({
+      id: 'doc_hl_' + bIdx,
+      text: String(doc.highlight),
+      x0: RIGHT.x + 20,
+      y0: hlY,
+      x1: RIGHT.x + RIGHT.w - 20,
+      y1: hlY + hlH
+    });
+  }
+
+  /* 2. Waveform & Sync Playhead Box (y: 540..672) */
+  var wfY = 540, wfH = 132;
+  ctx.fillStyle = th.panel;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(RIGHT.x, wfY, RIGHT.w, wfH, 10); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = th.muted;
+  ctx.font = '700 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('ĐỒNG BỘ LỜI KỂ & DẤU THỜI GIAN', RIGHT.x + 22, wfY + 30);
+  ctx.fillStyle = th.accent;
+  ctx.font = '700 19px "DejaVu Sans Mono","Be Vietnam Pro",monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('T+' + fmtClock(t, true), RIGHT.x + RIGHT.w - 22, wfY + 30);
+
+  var bars = 52;
+  var bx0 = RIGHT.x + 24, bwTotal = RIGHT.w - 48;
+  var barStep = bwTotal / bars;
+  var prog = clamp(t / FIXTURE.duration_sec, 0, 1);
+  for (var b = 0; b < bars; b++){
+    var u = b / bars;
+    var amp = 0.25 + 0.72 * Math.abs(Math.sin(b * 1.37 + 0.9) * Math.cos(b * 0.61));
+    var bh = 12 + amp * 52;
+    var by = wfY + 86 - bh / 2;
+    ctx.fillStyle = u <= prog ? th.accent : (mode === 'visual-investigation' ? '#2e3238' : '#cbd5e1');
+    ctx.fillRect(bx0 + b * barStep, by, Math.max(3, barStep - 4), bh);
+  }
+  var phX = bx0 + bwTotal * prog;
+  ctx.strokeStyle = th.accent;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(phX, wfY + 44); ctx.lineTo(phX, wfY + 118); ctx.stroke();
+
+  /* 3. Known / Unresolved Verification Ledger (y: 688..910) */
+  var ldY = 688, ldH = 222;
+  ctx.fillStyle = th.panel;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(RIGHT.x, ldY, RIGHT.w, ldH, 10); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = th.text;
+  ctx.font = '700 19px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('BẢNG KIỂM CHỨNG ĐỘC LẬP', RIGHT.x + 22, ldY + 34);
+
+  var findings = (FIXTURE.cues && FIXTURE.cues.findings) || [];
+  var shown = 0;
+  for (var f = 0; f < findings.length && shown < 3; f++){
+    var fd = findings[f];
+    if (t < fd.at_sec) continue;
+    var fDur = fd.duration_sec || (FIXTURE.duration_sec - fd.at_sec);
+    if (t > fd.at_sec + fDur) continue;
+    var rowY = ldY + 54 + shown * 52;
+    var verified = fd.status !== 'unresolved';
+
+    ctx.save();
+    if (verified){
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(RIGHT.x + 22, rowY, 28, 28);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(RIGHT.x + 28, rowY + 15);
+      ctx.lineTo(RIGHT.x + 34, rowY + 21);
+      ctx.lineTo(RIGHT.x + 45, rowY + 8);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = th.muted;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(RIGHT.x + 22, rowY, 28, 28);
+      ctx.setLineDash([]);
+      ctx.fillStyle = th.muted;
+      ctx.font = '700 20px "DejaVu Sans Mono",monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('≈', RIGHT.x + 36, rowY + 21);
+    }
+
+    var fFont = '600 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var fLine = wrapLines(fd.text, RIGHT.w - 86, fFont)[0] || '';
+    ctx.fillStyle = th.text;
+    ctx.font = fFont;
+    ctx.textAlign = 'left';
+    ctx.fillText(fLine, RIGHT.x + 64, rowY + 22);
+    ctx.restore();
+
+    if (textBoxes){
+      textBoxes.push({
+        id: 'finding_' + f,
+        text: String(fLine),
+        x0: RIGHT.x + 22,
+        y0: rowY,
+        x1: RIGHT.x + RIGHT.w - 18,
+        y1: rowY + 34
+      });
+    }
+    shown++;
+  }
+}
+
+function drawChrome(t, th){
+  ctx.fillStyle = th.chromeBg;
+  ctx.fillRect(0, 0, W, 94);
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(0, 90, W, 4);
+
+  var titleFont = '800 36px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = titleFont;
+  if (ctx.measureText(FIXTURE.title).width > 1220){
+    titleFont = '800 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = titleFont;
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'left';
+  ctx.fillText(FIXTURE.title, 68, 58);
+
+  var chName = String(FIXTURE.channel || 'KỲ ÁN CHÂU Á').toUpperCase();
+  ctx.fillStyle = th.accent;
+  ctx.font = '700 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(fmtClock(t, false) + '  ·  ' + chName, W - 68, 58);
+
+  var p = clamp(t / FIXTURE.duration_sec, 0, 1);
+  ctx.fillStyle = 'rgba(148,163,184,0.25)';
+  ctx.fillRect(0, H - 8, W, 8);
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(0, H - 8, W * p, 8);
+}
+
+function drawCaption(t, th){
+  if (!SHOW_CAPTIONS) return;
+  var beat = currentBeat(t);
+  var barY = 936, barH = 108;
+  ctx.fillStyle = th.capBg;
+  ctx.fillRect(0, barY, W, barH);
+  ctx.fillStyle = th.accent;
+  ctx.fillRect(0, barY, W, 4);
+  if (!beat) return;
+
+  var words = (FIXTURE.word_timestamps || []).filter(function(wd){
+    return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
+  });
+  ctx.font = '600 33px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var LABEL_X = 68, LABEL_W = 304, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 68 - CAPTION_X;
+  words.forEach(function(wd){
+    var ww = ctx.measureText(wd.word + ' ').width;
+    if (lineW + ww > maxW && line.length){
+      lines.push({ words: line, w: lineW });
+      line = [];
+      lineW = 0;
+    }
+    line.push(wd);
+    lineW += ww;
+  });
+  if (line.length) lines.push({ words: line, w: lineW });
+
+  var maxLines = lines.slice(0, 2);
+  var y = barY + (maxLines.length === 1 ? 64 : 45);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  maxLines.forEach(function(ln){
+    var x = CAPTION_X + (maxW - ln.w) / 2;
+    ln.words.forEach(function(wd){
+      var ww = ctx.measureText(wd.word + ' ').width;
+      var active = t >= wd.start && t < wd.end;
+      if (active){
+        ctx.fillStyle = th.capActiveBg;
+        ctx.fillRect(x - 4, y - 33, ctx.measureText(wd.word).width + 8, 42);
+        ctx.fillStyle = th.capActiveText;
+      } else {
+        ctx.fillStyle = th.capText;
+      }
+      ctx.fillText(wd.word, x, y);
+      x += ww;
+    });
+    y += 43;
+  });
+
+  ctx.fillStyle = th.capLabel;
+  var labelFont = '700 25px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
+  ctx.font = labelFont;
+  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
+  }
+  ctx.textAlign = 'center';
+  var labelY = barY + 62 - (labelLines.length - 1) * 16;
+  labelLines.forEach(function(ln, idx){
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + idx * 31);
+  });
+}
+
+var LAST_TEXTS = [];
+window.render = function(t){
+  t = clamp(Number(t) || 0, 0, FIXTURE ? FIXTURE.duration_sec : 0);
+  var mode = getMode();
+  var th = getTheme();
+  LAST_TEXTS = [];
+  ctx.clearRect(0, 0, W, H);
+  drawGround(t, th, mode);
+  if (!FIXTURE){
+    ctx.fillStyle = '#ff4a2e';
+    ctx.font = '700 38px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Đang nạp hồ sơ fixture...', W / 2, H / 2);
+    return;
+  }
+  drawBoardPanel(t, th, mode, LAST_TEXTS);
+  drawRightColumn(t, th, mode, LAST_TEXTS);
+  drawChrome(t, th);
+  drawCaption(t, th);
+  window.__renderReady = true;
+};
+
+window.TEXTS = function(t){
+  window.render(t);
+  return LAST_TEXTS.slice();
+};
+
+function preloadImages(data){
+  var urls = [];
+  var docs = (data.cues && data.cues.documents) || [];
+  docs.forEach(function(d){ if (d.image && urls.indexOf(d.image) < 0) urls.push(d.image); });
+  if (!urls.length) return Promise.resolve();
+  return Promise.all(urls.map(function(u){
+    return new Promise(function(resolve){
+      var im = new Image();
+      im.onload = function(){ IMAGES[u] = im; resolve(); };
+      im.onerror = function(){ resolve(); };
+      im.src = u;
+    });
+  }));
+}
+
+function boot(){
+  var q = new URLSearchParams(location.search);
+  var t0 = parseFloat(q.get('t') || '0');
+  var fx = q.get('fixture') || 'visual-investigation_fixture.json';
+  SHOW_CAPTIONS = q.get('captions') !== '0';
+  var fontReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.all([
+    fetch(fx).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' loading ' + fx);
+      return r.json();
+    }),
+    fontReady
+  ]).then(function(res){
+    var data = res[0];
+    return preloadImages(data).then(function(){ return data; });
+  }).then(function(data){
+    FIXTURE = data;
+    window.DUR = Number(data.duration_sec) || 45;
+    document.title = data.title || 'Visual Investigation';
+    window.render(t0);
+    window.READY = true;
+  }).catch(function(err){
+    window.__renderError = String(err);
+    ctx.fillStyle = '#7f1d1d';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Không tải được fixture: ' + err, W / 2, H / 2);
+  });
+}
+boot();
+</script>
+</body>
+</html>

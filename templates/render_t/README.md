@@ -1,138 +1,40 @@
-# render(t) templates — M-13 (#4511)
+# Bộ 4 Template `window.render(t)` `0-Token` — M-13 (`#4511` & `#4505`)
 
-Hai template `window.render(t)` 0-token, đúc theo M-13: đổi fixture là đổi
-nội dung, không sửa code template. Mỗi template là **một file HTML tự chứa**
-(Canvas 2D, 1920x1080, không phụ thuộc ngoài, không gọi mạng), nhận fixture
-JSON qua `?fixture=` và thời gian qua `?t=`.
+Bộ 4 template HTML5 Canvas 2D (`1920x1080`, thuần deterministic `window.render(t)`, không gọi mạng, không dùng `Date.now()` / `Math.random()` không seed) đúc từ Lemo-Opuscar theo luật **M-13 (`movie_life` v3.1)**: đổi fixture JSON là đổi nội dung tập mới với **0 token LLM**.
 
-| Template | Kênh | Giọng (M-11) | File | Fixture mẫu 45s |
+| Template (`window.render(t)`) | Nhóm kênh áp dụng | Giọng khóa (M-11) | File HTML | Fixture mẫu 45s |
 |---|---|---|---|---|
-| `telestrator` | Bóng Đá Việt | ZeroTTS · Tiến Đạt (`tiendat`) | `telestrator.html` | `telestrator_fixture.json` |
-| `sketchnote` | Một Ý Đổi Đời | KorvaTTS · Hữu Đạt (`huu_dat`) | `sketchnote.html` | `sketchnote_fixture.json` |
+| `telestrator` | **Bóng Đá Việt** | ZeroTTS · Tiến Đạt (`tiendat`) | `telestrator.html` | `telestrator_fixture.json` |
+| `visual-investigation` (`mode`: `visual-investigation` / `halftone-dossier` / `archive-lighttable`) | **Kỳ Án Châu Á** & **Dấu Vết Xưa** | VieNeu · Thanh Bình (`Thanh Bình`) & KorvaTTS · Hữu Đạt (`huu_dat`) | `visual-investigation.html` | `visual-investigation_fixture.json` / `halftone-dossier_fixture.json` |
+| `sketchnote` | **Một Ý Đổi Đời** | KorvaTTS · Hữu Đạt (`huu_dat`) | `sketchnote.html` | `sketchnote_fixture.json` |
+| `exploded-teardown` (tách lớp isometric + mạch đồng `circuit-board` + nhãn `whiteboard`) | **Mổ Xẻ Thiết Bị** | VieNeu · Hải Đăng (`Hải Đăng`) | `exploded-teardown.html` | `exploded-teardown_fixture.json` |
 
-Không chạm các template của AGY (#4505): `visual-investigation`,
-`halftone-dossier`, `archive-lighttable`, `exploded-teardown`.
-
-## Chạy thử fixture
-
-```sh
-# từ gốc repo movie_life
-python3 -m http.server 8123 &
-# mở trình duyệt:
-# http://127.0.0.1:8123/templates/render_t/telestrator.html?t=22.5
-# http://127.0.0.1:8123/templates/render_t/sketchnote.html?t=22.5
-```
-
-Chụp 5 frame + kiểm seek deterministic (Chromium headless):
+## 1. Kiểm tra nhanh 5 mốc frame + Seek Determinism
 
 ```sh
-python3 templates/render_t/check_frames.py   # frame PNG ra /tmp/render_t_frames
+PYTHONPATH=src python3 -m unittest tests.test_render_t_templates tests.test_opuscar_upgrades
+python3 templates/render_t/check_frames.py   # xuất PNG 1920x1080 ra /tmp/render_t_frames + cập nhật TEST_EVIDENCE.md
 ```
 
-Kết quả chạy xem `TEST_EVIDENCE.md` (bảng sha256 + pixel stats).
+## 2. Trình biên dịch `0-Token` & Render CĐ4 qua Lemo-Opuscar (`render_t_runner.py`)
 
-## Schema fixture (chung cả 2 template)
+Từ tập số 2 trở đi, `src/movie_life/tools/render_t_runner.py` tự biên dịch thẳng `script.json` + `phowhisper_stt.json` (hoặc `tts_report.json`) + sidecar thành `(fixture.json, sfx.json)`, gọi `/opt/data/workspace/lemo-opuscar/core/render/video.mjs --fps 30`, trộn giọng M-11 thật với Foley toán học `procedural_sfx.py` (`-16 dB`), chuẩn hóa `-14 LUFS / TP <= -1.0 dBTP` và đốt phụ đề `.ass` (tự tắt thanh caption HTML khi đốt `.ass` để không chồng chữ):
 
-```json
-{
-  "template": "telestrator",
-  "title": "Tiêu đề hiện trên thanh đầu",
-  "channel": "Bóng Đá Việt",
-  "voice": "tiendat",
-  "duration_sec": 45.0,
-  "sample": true,
-  "beats": [
-    {"id": "b1", "section": "Mở đầu", "start_sec": 0, "end_sec": 9,
-     "narration_display": "Câu thoại tiếng Việt có dấu đầy đủ.",
-     "narration_tts": "Câu thoại tiếng Việt có dấu đầy đủ."}
-  ],
-  "word_timestamps": [
-    {"word": "Câu", "start": 0.2, "end": 0.55}
-  ],
-  "cues": { "...theo từng template..." }
-}
+```sh
+PYTHONPATH=src python3 -m movie_life.tools.render_t_runner \
+  --template visual-investigation \
+  --script work/ky_an_chau_a_tap1_truong_tu_cuong_sample/ky_an_chau_a_tap1_truong_tu_cuong_sample_script.json \
+  --tts-report work/ky_an_chau_a_tap1_truong_tu_cuong_sample/tts_report.json \
+  --sidecar work/ky_an_chau_a_tap1_truong_tu_cuong_sample/evidence_aligned_sidecar.json \
+  --assets-dir work/ky_an_chau_a_tap1_truong_tu_cuong_sample/cd1_images \
+  --narration-wav work/ky_an_chau_a_tap1_truong_tu_cuong_sample/ky_an_chau_a_tap1_truong_tu_cuong_sample_thanh_binh.wav \
+  --ass infra/vps/out/ky_an_chau_a_tap1_truong_tu_cuong_sample/ky_an_chau_a_tap1_truong_tu_cuong_sample_episode.ass \
+  --out-mp4 /tmp/kaca_m13_sample.mp4
 ```
 
-Quy ước bắt buộc (test trong `tests/test_render_t_templates.py` kiểm):
+## 3. Hợp đồng trang HTML & Cổng tốc độ đọc (`readcheck`)
 
-- `beats` liền mạch từ 0 tới `duration_sec`; `word_timestamps` đơn điệu tăng,
-  nằm trong beat, và nối lại đúng `narration_display` từng beat (dạng
-  PhoWhisper `word/start/end`).
-- Mọi chữ hiện trên hình phải ở đủ lâu theo cổng tốc độ đọc
-  (`render.required_reading_seconds`, công thức `latin/15 + 0.45s`, ngưỡng
-  `> 21 CPS` là lỗi): beat 9s cho ~100 ký tự, nhãn/node theo `duration_sec`
-  của chính nó.
-- Giọng khóa theo M-11: telestrator `tiendat`, sketchnote `huu_dat`.
-
-### Cues riêng telestrator
-
-```json
-"cues": {
-  "freeze_label": {"text": "ĐÓNG BĂNG KHUNG HÌNH", "at_sec": 0.0, "duration_sec": 45.0},
-  "players": [{"id": "X3", "name": "Tuấn Anh", "number": 8, "team": "home", "x": 42, "y": 50}],
-  "passes": [{"from": "X3", "to": "X5", "at_sec": 18.0, "duration_sec": 2.5, "label": "Chuyền xuyên tuyến"}],
-  "highlights": [{"player": "X4", "at_sec": 9.0, "duration_sec": 9.0, "label": "Quốc Bảo · số 10", "stat": "Chuyền chính xác 92%"}],
-  "labels": [{"text": "Phản công 3 chạm", "at_sec": 18.0, "duration_sec": 9.0, "x": 50, "y": 81}]
-}
-```
-
-- `players`: `x/y` 0–100 trên sa bàn; `team` `home` (xanh) / `away` (đỏ).
-- `passes`: mũi tên cong Bézier vẽ dần theo `t`, bóng chạy theo đầu mũi tên,
-  nhãn hiện trong lúc chuyền + 3s sau.
-- `highlights`: vòng vàng khóa cầu thủ (nhịp đập là hàm sin thuần của `t`),
-  nhãn tên + số liệu.
-- Sa bàn là freeze-frame tĩnh; mọi chuyển động chỉ là chú thích vẽ thêm.
-
-### Cues riêng sketchnote
-
-```json
-"cues": {
-  "title": {"text": "Bắt đầu nhỏ, đều đặn mỗi ngày", "at_sec": 0.0, "duration_sec": 45.0},
-  "nodes": [{"id": "n1", "title": "1 · Bắt đầu nhỏ", "text": "Chỉ cần 10 phút...",
-             "x": 20, "y": 62, "at_sec": 9.0, "duration_sec": 36.0}],
-  "edges": [{"from": "n0", "to": "n1", "at_sec": 9.0, "duration_sec": 2.0}]
-}
-```
-
-- `nodes`: `x/y` 0–100 trên trang giấy; khung vẽ tay vẽ dần (nét marker),
-  chữ hiện sau khi khung vẽ xong; node `n0` là ý chính ở giữa-trên.
-- `edges`: mũi tên cong nối các node, vẽ dần theo `t`.
-
-## SFX cue (timeline Foley)
-
-`telestrator_sfx.json` / `sketchnote_sfx.json`: danh sách
-`{t, type, gain?, duration?, pan?}` — **chỉ dùng tên preset có sẵn** trong
-`src/movie_life/tools/procedural_sfx.py` (`PRESET_BUILDERS`: `click`,
-`clack`, `whoosh`, `thump`, `ding`, `pop`, `heartbeat`, `pen_scratch`,
-`marker_stroke`, `dossier_stamp`). Render WAV thật bằng:
-
-```python
-from movie_life.tools.procedural_sfx import render_sfx_timeline_wav
-render_sfx_timeline_wav(events, total_duration_sec=45.0, out_wav=Path("foley.wav"))
-# -> 48kHz stereo PCM16, test kiểm events_rendered + độ dài trong test_render_t_templates.py
-```
-
-## Tính deterministic của `window.render(t)`
-
-- Cùng `t` cho cùng frame: mọi chuyển động là hàm thuần của `t`
-  (nội suy, `sin(t)`, PRNG seed cố định `mulberry32`); **không**
-  `Date.now()`, không random không seed, không timer.
-- Seek được bất kỳ `t`: gọi `window.render(t)` trực tiếp sau khi fixture tải
-  xong (`window.__renderReady === true`, lỗi tải fixture ghi vào
-  `window.__renderError`).
-- Kiểm chứng: `check_frames.py` chụp lại `t=22.5` hai lần, yêu cầu SHA-256
-  của PNG giống hệt nhau.
-
-## Render MP4 trên VPS (dành cho AGY, #4505)
-
-Template chỉ đúc khung hình; AGY tích hợp vào render VPS (khung
-`window.render(t)` frame-by-frame, giọng thật CĐ2 + SFX timeline trên +
-`qc_video` ĐẠT + Drive Preview). Builder không render MP4 mẫu bằng giọng
-thật và không đăng YouTube. Font: template dùng stack
-`"Be Vietnam Pro", "DejaVu Sans", sans-serif` — máy render nên cài
-Be Vietnam Pro từ `assets/fonts/` để chữ khớp thiết kế (nếu không sẽ
-fallback sang DejaVu Sans, dấu tiếng Việt vẫn đúng).
-
-## Đã test / chưa test
-
-Xem `TEST_EVIDENCE.md` (tự sinh lại bởi `check_frames.py` mỗi lần chạy).
+- Mỗi trang HTML hỗ trợ đồng thời hợp đồng `check_frames.py` (`window.__renderReady`, `?t=`, `?fixture=`) và hợp đồng `lemo-opuscar` (`window.READY = true`, `window.DUR`, `window.render(t)`, `window.TEXTS(t)`).
+- Tham số `?captions=0` tắt thanh phụ đề nội bộ của Canvas khi xuất bản CĐ4 có đốt phụ đề `.ass` chuẩn `<= 44` ký tự/dòng.
+- Mọi chữ/nhãn/thẻ trên hình tuân thủ `render.required_reading_seconds` (`cjk/4.5 + latin/15 + 0.45s`, cấm nháy `> 21 CPS`).
+- Kho Foley chỉ dùng các preset MIT trong `src/movie_life/tools/procedural_sfx.py` (`pen_scratch`, `marker_stroke`, `dossier_stamp`, `whoosh`, `click`, `clack`, `ding`, `pop`, `thump`, `heartbeat`).

@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Sketchnote — Một Ý Đổi Đời (M-13 #4511)</title>
+<title>Sketchnote — Một Ý Đổi Đời (M-13 #4511 / #4692)</title>
 <style>
-  html,body{margin:0;padding:0;background:#f3e9c8;overflow:hidden}
+  html,body{margin:0;padding:0;background:#1c1917;overflow:hidden}
   canvas{display:block;width:1920px;height:1080px}
 </style>
 </head>
@@ -12,264 +12,1125 @@
 <canvas id="stage" width="1920" height="1080"></canvas>
 <script>
 'use strict';
-/* Sketchnote template (M-13, #4511) — Một Ý Đổi Đời.
+/* Hand-Drawn Dynamic Sketchnote & Argument-Map template (M-13, #4511 / #4692) — Một Ý Đổi Đời.
  * window.render(t): pure deterministic 1920x1080 Canvas 2D frame for time t (seconds).
- * Same t => same frame. No wall-clock calls, no unseeded randomness (seeded PRNG only).
- * Input: fixture JSON (default sketchnote_fixture.json in this dir) via ?fixture=,
- * time via ?t=. Fixture shape documented in templates/render_t/README.md.
+ * Same t => byte-identical frame. Zero wall-clock calls, zero unseeded randomness.
+ * Compatible with check_frames.py (?t=&fixture=) and Lemo-Opuscar video.mjs (?captions=0).
  */
 var canvas = document.getElementById('stage');
 var ctx = canvas.getContext('2d');
 var W = 1920, H = 1080;
 var FIXTURE = null;
+var SHOW_CAPTIONS = true;
 window.__renderReady = false;
 window.__renderError = null;
+window.READY = false;
+window.DUR = 45;
 
 function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 function lerp(a, b, p){ return a + (b - a) * p; }
+function easeOut(p){ p = clamp(p, 0, 1); return 1 - Math.pow(1 - p, 3); }
+function easeInOut(p){ p = clamp(p, 0, 1); return p * p * (3 - 2 * p); }
 function mulberry32(seed){
   var s = seed >>> 0;
   return function(){
     s = (s + 0x6D2B79F5) >>> 0;
-    var t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    var r = s;
+    r = Math.imul(r ^ (r >>> 15), r | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
   };
 }
-function hashStr(s){ var h = 2166136261; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function easeInOut(p){ p = clamp(p, 0, 1); return p * p * (3 - 2 * p); }
+function hashStr(s){
+  var h = 2166136261, str = String(s || '');
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 function fmtClock(t){
   var m = Math.floor(t / 60), s = Math.floor(t % 60);
   return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 }
 function wrapLines(text, maxWidth, font){
   ctx.font = font;
-  var words = String(text).split(/\s+/), lines = [], line = '';
+  var raw = String(text || '').trim();
+  if (!raw) return [];
+  var words = raw.split(/\s+/), lines = [], line = '';
   for (var i = 0; i < words.length; i++){
     var test = line ? line + ' ' + words[i] : words[i];
-    if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = words[i]; }
-    else { line = test; }
+    if (ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
   }
   if (line) lines.push(line);
   return lines;
 }
-/* Hand-drawn wobbly rounded rect path (deterministic jitter from a fixed seed). */
-function wobblyRectPath(x, y, w, h, r, seed){
+function wrapLinesClamped(text, maxWidth, font, maxLines){
+  var lines = wrapLines(text, maxWidth, font);
+  if (lines.length <= maxLines) return lines;
+  var out = lines.slice(0, maxLines);
+  ctx.font = font;
+  var last = out[maxLines - 1].replace(/[,;:—–\-]+$/, '');
+  while (last && ctx.measureText(last + '…').width > maxWidth){
+    var sp = last.lastIndexOf(' ');
+    if (sp <= 0) break;
+    last = last.slice(0, sp).replace(/[,;:—–\-]+$/, '');
+  }
+  out[maxLines - 1] = (last || out[maxLines - 1]) + '…';
+  return out;
+}
+function fitSingleLine(text, maxWidth, font){
+  ctx.font = font;
+  var clean = String(text || '').trim();
+  if (ctx.measureText(clean).width <= maxWidth) return clean;
+  var words = clean.split(/\s+/), acc = '';
+  for (var i = 0; i < words.length; i++){
+    var cand = acc ? acc + ' ' + words[i] : words[i];
+    if (ctx.measureText(cand + '…').width > maxWidth) break;
+    acc = cand;
+  }
+  if (!acc) return clean.slice(0, Math.max(4, Math.floor(maxWidth / 20))) + '…';
+  return acc.replace(/[,;:—–\-]+$/, '') + '…';
+}
+
+/* Notebook viewport (y: 170..842) stays 100% clear of top header + thesis strip (0..160)
+ * and bottom CĐ4 burned .ass subtitles / HTML caption bar (852..1080). */
+var VIEW = { x: 64, y: 170, w: 1792, h: 672 };
+var PAGE = { x: 132, y: 186, w: 1692, h: 640 };
+var NODE_PALETTE = [
+  { ink: '#1e3a8a', badge: '#dbeafe', tape: 'rgba(245,158,11,0.34)', hi: 'rgba(253,224,71,0.62)' },
+  { ink: '#9a3412', badge: '#ffedd5', tape: 'rgba(234,88,12,0.28)', hi: 'rgba(254,215,170,0.72)' },
+  { ink: '#0f766e', badge: '#ccfbf1', tape: 'rgba(13,148,136,0.28)', hi: 'rgba(167,243,208,0.65)' },
+  { ink: '#6d28d9', badge: '#ede9fe', tape: 'rgba(124,58,237,0.26)', hi: 'rgba(221,214,254,0.68)' }
+];
+
+function currentBeatIndex(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return 0;
+  for (var i = 0; i < FIXTURE.beats.length; i++){
+    var b = FIXTURE.beats[i];
+    if (t >= b.start_sec && t < b.end_sec) return i;
+  }
+  return FIXTURE.beats.length - 1;
+}
+function currentBeat(t){
+  if (!FIXTURE || !FIXTURE.beats || !FIXTURE.beats.length) return null;
+  return FIXTURE.beats[currentBeatIndex(t)];
+}
+function currentSpread(t){
+  var spreads = FIXTURE && FIXTURE.cues && FIXTURE.cues.spreads;
+  if (Array.isArray(spreads) && spreads.length){
+    for (var i = 0; i < spreads.length; i++){
+      var sp = spreads[i];
+      if (t >= sp.start_sec && t < sp.end_sec) return sp;
+    }
+    return spreads[spreads.length - 1];
+  }
+  return null;
+}
+
+function inferIconKind(node, idx){
+  if (node.icon) return node.icon;
+  var low = String((node.title || '') + ' ' + (node.text || '')).toLowerCase();
+  if (low.indexOf('không phải') >= 0 || low.indexOf('đọc sai') >= 0) return 'ban';
+  if (low.indexOf('hấp dẫn') >= 0 || low.indexOf('nam châm') >= 0) return 'magnet';
+  if (low.indexOf('kiểm chứng') >= 0 || low.indexOf('nghiên cứu') >= 0) return 'scale';
+  if (low.indexOf('nên đọc') >= 0 || low.indexOf('kết') >= 0) return 'check';
+  if (low.indexOf('bước') >= 0 || low.indexOf('hành động') >= 0 || low.indexOf('núi') >= 0) return 'mountain';
+  if (low.indexOf('sách') >= 0 || low.indexOf('ghi') >= 0 || low.indexOf('ngụ ngôn') >= 0) return 'book';
+  if (low.indexOf('ý chính') >= 0 || low.indexOf('đổi đời') >= 0) return 'bulb';
+  return ['compass', 'book', 'bulb', 'mountain', 'check'][idx % 5];
+}
+
+function wobblyRectPoints(x, y, w, h, r, seed){
   var rnd = mulberry32(seed);
   function j(v){ return (rnd() - 0.5) * v; }
+  return [
+    { x: x + r + j(3.5), y: y + j(2.8) },
+    { x: x + w - r + j(3.5), y: y + j(2.8) },
+    { x: x + w + j(2.8), y: y + r + j(3.5) },
+    { x: x + w + j(2.8), y: y + h - r + j(3.5) },
+    { x: x + w - r + j(3.5), y: y + h + j(2.8) },
+    { x: x + r + j(3.5), y: y + h + j(2.8) },
+    { x: x + j(2.8), y: y + h - r + j(3.5) },
+    { x: x + j(2.8), y: y + r + j(3.5) }
+  ];
+}
+function traceWobblyRect(pts){
   ctx.beginPath();
-  ctx.moveTo(x + r + j(4), y + j(3));
-  ctx.lineTo(x + w - r + j(4), y + j(3));
-  ctx.quadraticCurveTo(x + w + j(3), y + j(3), x + w + j(3), y + r + j(4));
-  ctx.lineTo(x + w + j(3), y + h - r + j(4));
-  ctx.quadraticCurveTo(x + w + j(3), y + h + j(3), x + w - r + j(4), y + h + j(3));
-  ctx.lineTo(x + r + j(4), y + h + j(3));
-  ctx.quadraticCurveTo(x + j(3), y + h + j(3), x + j(3), y + h - r + j(4));
-  ctx.lineTo(x + j(3), y + r + j(4));
-  ctx.quadraticCurveTo(x + j(3), y + j(3), x + r + j(4), y + j(3));
+  ctx.moveTo(pts[0].x, pts[0].y);
+  ctx.lineTo(pts[1].x, pts[1].y);
+  ctx.quadraticCurveTo(pts[2].x, pts[0].y, pts[2].x, pts[2].y);
+  ctx.lineTo(pts[3].x, pts[3].y);
+  ctx.quadraticCurveTo(pts[3].x, pts[4].y, pts[4].x, pts[4].y);
+  ctx.lineTo(pts[5].x, pts[5].y);
+  ctx.quadraticCurveTo(pts[6].x, pts[5].y, pts[6].x, pts[6].y);
+  ctx.lineTo(pts[7].x, pts[7].y);
+  ctx.quadraticCurveTo(pts[7].x, pts[0].y, pts[0].x, pts[0].y);
   ctx.closePath();
 }
-var NODE_W = 480, NODE_H = 200;
-var NODE_COLORS = ['#1d4ed8', '#b45309', '#0f766e'];
-function nodeRect(n, idx){
-  var w = n.id === 'n0' ? 620 : NODE_W;
-  var h = n.id === 'n0' ? 190 : NODE_H;
-  return { x: (n.x / 100) * W - w / 2, y: (n.y / 100) * H - h / 2, w: w, h: h,
-           color: NODE_COLORS[idx % NODE_COLORS.length] };
+function perimeterPoint(x, y, w, h, p){
+  var u = ((p % 1) + 1) % 1;
+  var per = 2 * (w + h), d = u * per;
+  if (d <= w) return { x: x + d, y: y };
+  d -= w;
+  if (d <= h) return { x: x + w, y: y + d };
+  d -= h;
+  if (d <= w) return { x: x + w - d, y: y + h };
+  d -= w;
+  return { x: x, y: y + h - d };
 }
-function drawPaper(){
-  ctx.fillStyle = '#fdf6df'; ctx.fillRect(0, 0, W, H);
-  var rnd = mulberry32(20261208); /* fixed seed: same speckles every frame */
-  ctx.fillStyle = 'rgba(120,90,40,0.05)';
-  for (var i = 0; i < 260; i++){ ctx.fillRect(rnd() * W, rnd() * H, 3, 3); }
-  ctx.strokeStyle = 'rgba(29,78,216,0.10)'; ctx.lineWidth = 2;
-  for (var x = 120; x < W; x += 120){
-    ctx.beginPath(); ctx.moveTo(x, 130); ctx.lineTo(x, 920); ctx.stroke();
+
+/* Build collision-free active & all-node layout inside PAGE */
+function buildNodeMap(nodes, t){
+  var list = [], byId = {};
+  for (var i = 0; i < nodes.length; i++){
+    var n = nodes[i];
+    var isBridge = n.kind === 'bridge';
+    var isRoot = n.id === 'n0' || n.kind === 'primary';
+    var nw = isBridge ? 392 : (n.id === 'n0' ? 520 : (isRoot ? 484 : 458));
+    var nh = isBridge ? 82 : 158;
+    var strokeDur = isBridge ? 0.60 : 0.92;
+    var strokeP = easeInOut((t - n.at_sec) / strokeDur);
+    var fadeIn = clamp((t - n.at_sec) / 0.28, 0, 1);
+    var endSec = n.at_sec + n.duration_sec;
+    var fadeOut = clamp((endSec - t) / 0.40, 0, 1);
+    var vis = Math.min(fadeIn, fadeOut);
+    var active = strokeP > 0.001 && vis > 0.001;
+
+    /* Subtle deterministic living-paper micro-drift on active cards */
+    var ph = (hashStr(n.id || ('N' + i)) % 1000) / 1000 * Math.PI * 2;
+    var floatX = active ? 2.6 * Math.sin(t * 0.85 + ph) : 0;
+    var floatY = active ? 2.2 * Math.cos(t * 0.74 + ph * 1.2) : 0;
+
+    var cx = PAGE.x + (clamp(Number(n.x) || 50, 12, 88) / 100) * PAGE.w + floatX;
+    var cy = PAGE.y + (clamp(Number(n.y) || 50, 12, 88) / 100) * PAGE.h + floatY;
+    var entry = {
+      raw: n,
+      id: n.id,
+      idx: i,
+      kind: n.kind || (isRoot ? 'primary' : 'detail'),
+      isBridge: isBridge,
+      icon: inferIconKind(n, i),
+      palette: NODE_PALETTE[i % NODE_PALETTE.length],
+      cx: cx,
+      cy: cy,
+      w: nw,
+      h: nh,
+      strokeDur: strokeDur,
+      strokeP: strokeP,
+      vis: vis,
+      active: active
+    };
+    list.push(entry);
+    byId[n.id] = entry;
   }
-  ctx.strokeStyle = 'rgba(220,38,38,0.28)'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(150, 130); ctx.lineTo(150, 920); ctx.stroke();
-  /* spiral binding holes, left edge */
-  ctx.fillStyle = '#e7d9ae';
-  for (var y = 170; y < 900; y += 90){ ctx.beginPath(); ctx.arc(52, y, 16, 0, Math.PI * 2); ctx.fill(); }
+
+  /* Deterministic AABB separation across co-visible nodes so cards NEVER overlap */
+  var activeList = list.filter(function(e){ return e.active; });
+  var PAD_X = 28, PAD_Y = 22;
+  for (var pass = 0; pass < 8; pass++){
+    for (var a = 0; a < activeList.length; a++){
+      var ea = activeList[a];
+      ea.cx = clamp(ea.cx, PAGE.x + ea.w / 2 + 12, PAGE.x + PAGE.w - ea.w / 2 - 14);
+      ea.cy = clamp(ea.cy, PAGE.y + ea.h / 2 + 8, PAGE.y + PAGE.h - ea.h / 2 - 12);
+      for (var b = a + 1; b < activeList.length; b++){
+        var eb = activeList[b];
+        var reqX = (ea.w + eb.w) / 2 + PAD_X;
+        var reqY = (ea.h + eb.h) / 2 + PAD_Y;
+        var dx = eb.cx - ea.cx;
+        var dy = eb.cy - ea.cy;
+        var ox = reqX - Math.abs(dx);
+        var oy = reqY - Math.abs(dy);
+        if (ox > 0 && oy > 0){
+          if (ox < oy){
+            var sx = (dx >= 0 ? 1 : -1) * (ox * 0.52);
+            ea.cx -= sx; eb.cx += sx;
+          } else {
+            var sy = (dy >= 0 ? 1 : -1) * (oy * 0.52);
+            ea.cy -= sy; eb.cy += sy;
+          }
+          ea.cx = clamp(ea.cx, PAGE.x + ea.w / 2 + 12, PAGE.x + PAGE.w - ea.w / 2 - 14);
+          ea.cy = clamp(ea.cy, PAGE.y + ea.h / 2 + 8, PAGE.y + PAGE.h - ea.h / 2 - 12);
+          eb.cx = clamp(eb.cx, PAGE.x + eb.w / 2 + 12, PAGE.x + PAGE.w - eb.w / 2 - 14);
+          eb.cy = clamp(eb.cy, PAGE.y + eb.h / 2 + 8, PAGE.y + PAGE.h - eb.h / 2 - 12);
+        }
+      }
+    }
+  }
+  for (var k = 0; k < list.length; k++){
+    list[k].x = list[k].cx - list[k].w / 2;
+    list[k].y = list[k].cy - list[k].h / 2;
+  }
+  return { list: list, active: activeList, byId: byId };
 }
-function drawTitle(t){
-  var title = FIXTURE.cues.title;
-  var a = clamp(t / 0.8, 0, 1);
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = '#1e3a8a';
-  ctx.font = '800 64px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(title.text, 880, 96);
-  var tw = ctx.measureText(title.text).width;
-  var p = clamp((t - 0.4) / 0.9, 0, 1); /* marker underline sweeps in */
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+
+function edgeAnchors(fr, tr){
+  var dx = tr.cx - fr.cx, dy = tr.cy - fr.cy;
+  var a, b;
+  if (Math.abs(dy) >= Math.abs(dx) * 0.68){
+    if (dy >= 0){
+      a = { x: fr.cx + clamp(dx * 0.16, -fr.w * 0.28, fr.w * 0.28), y: fr.y + fr.h + 2 };
+      b = { x: tr.cx - clamp(dx * 0.14, -tr.w * 0.26, tr.w * 0.26), y: tr.y - 6 };
+    } else {
+      a = { x: fr.cx + clamp(dx * 0.16, -fr.w * 0.28, fr.w * 0.28), y: fr.y - 2 };
+      b = { x: tr.cx - clamp(dx * 0.14, -tr.w * 0.26, tr.w * 0.26), y: tr.y + tr.h + 6 };
+    }
+  } else {
+    if (dx >= 0){
+      a = { x: fr.x + fr.w + 2, y: fr.cy + clamp(dy * 0.18, -fr.h * 0.25, fr.h * 0.25) };
+      b = { x: tr.x - 6, y: tr.cy - clamp(dy * 0.18, -tr.h * 0.25, tr.h * 0.25) };
+    } else {
+      a = { x: fr.x - 2, y: fr.cy + clamp(dy * 0.18, -fr.h * 0.25, fr.h * 0.25) };
+      b = { x: tr.x + tr.w + 6, y: tr.cy - clamp(dy * 0.18, -tr.h * 0.25, tr.h * 0.25) };
+    }
+  }
+  var bend = (dx >= 0 ? 38 : -38) + (Math.abs(dx) < 80 ? 34 : 0);
+  var mid = {
+    x: (a.x + b.x) / 2 + (Math.abs(dy) > Math.abs(dx) * 0.5 ? bend : 0),
+    y: (a.y + b.y) / 2 - (Math.abs(dx) > Math.abs(dy) ? 42 : 0)
+  };
+  return { a: a, mid: mid, b: b };
+}
+function quadPt(a, c, b, p){
+  var u = 1 - p;
+  return {
+    x: u * u * a.x + 2 * u * p * c.x + p * p * b.x,
+    y: u * u * a.y + 2 * u * p * c.y + p * p * b.y
+  };
+}
+
+/* Determine live fountain-pen nib target & camera focus at timestamp t */
+function computePenAndFocus(nmap, edges, t){
+  var center = { x: PAGE.x + PAGE.w / 2, y: PAGE.y + PAGE.h / 2 };
+  var penX = center.x, penY = center.y;
+  var penMode = 'annotate';
+  var focusedNode = null;
+
+  /* 1. Latest active node is current focus */
+  for (var i = 0; i < nmap.active.length; i++){
+    var nd = nmap.active[i];
+    if (!focusedNode || nd.raw.at_sec >= focusedNode.raw.at_sec){
+      focusedNode = nd;
+    }
+  }
+
+  /* 2. Check if any node border is actively drawing right now */
+  for (var j = 0; j < nmap.active.length; j++){
+    var dn = nmap.active[j];
+    var rawStroke = (t - dn.raw.at_sec) / dn.strokeDur;
+    if (rawStroke >= 0 && rawStroke < 1.0){
+      var ppt = perimeterPoint(dn.x, dn.y, dn.w, dn.h, easeInOut(rawStroke));
+      return {
+        penX: ppt.x,
+        penY: ppt.y,
+        penMode: 'sketch_box',
+        focusedId: dn.id,
+        focusX: lerp(center.x, dn.cx, 0.34),
+        focusY: lerp(center.y, dn.cy, 0.30)
+      };
+    }
+  }
+
+  /* 3. Check if any causal arrow is actively drawing right now */
+  for (var e = 0; e < edges.length; e++){
+    var ed = edges[e];
+    var fr = nmap.byId[ed.from], tr = nmap.byId[ed.to];
+    if (!fr || !tr || !fr.active || !tr.active) continue;
+    var eDur = Math.max(0.35, Number(ed.draw_sec || ed.duration_sec) || 1.15);
+    var ep = (t - ed.at_sec) / eDur;
+    if (ep >= 0 && ep < 1.0){
+      var anc = edgeAnchors(fr, tr);
+      var tip = quadPt(anc.a, anc.mid, anc.b, easeOut(ep));
+      return {
+        penX: tip.x,
+        penY: tip.y,
+        penMode: 'sketch_arrow',
+        focusedId: tr.id,
+        focusX: lerp(center.x, tip.x, 0.32),
+        focusY: lerp(center.y, tip.y, 0.28)
+      };
+    }
+  }
+
+  /* 4. Continuous active-card keyword underlining & central diagram annotation sweep */
+  if (focusedNode){
+    var elapsed = Math.max(0, t - (focusedNode.raw.at_sec + focusedNode.strokeDur));
+    var cycle = elapsed % 4.4;
+    var uProg = 1.0;
+    if (cycle < 2.4){
+      /* Pen glides across active card's emphasis underline bar (barrel trails below-right, clear of text) */
+      uProg = easeInOut(cycle / 2.4);
+      var ux0 = focusedNode.x + 88;
+      var ux1 = focusedNode.x + focusedNode.w - 20;
+      penX = lerp(ux0, ux1, uProg);
+      penY = focusedNode.y + focusedNode.h - 18 + 1.6 * Math.sin(uProg * Math.PI * 3);
+      penMode = 'underline';
+    } else {
+      /* Pen orbits smoothly toward central mind-map compass ring between cards */
+      var oProg = easeInOut((cycle - 2.4) / 2.0);
+      var ang = t * 1.45;
+      var hubX = lerp(focusedNode.cx, center.x, 0.58) + 42 * Math.cos(ang);
+      var hubY = lerp(focusedNode.cy, center.y, 0.58) + 26 * Math.sin(ang);
+      penX = lerp(focusedNode.x + focusedNode.w - 22, hubX, Math.sin(oProg * Math.PI));
+      penY = lerp(focusedNode.y + focusedNode.h - 18, hubY, Math.sin(oProg * Math.PI));
+      penMode = 'annotate';
+    }
+    return {
+      penX: penX,
+      penY: penY,
+      penMode: penMode,
+      underlineProg: uProg,
+      focusedId: focusedNode.id,
+      focusX: lerp(center.x, lerp(focusedNode.cx, penX, 0.35), 0.30),
+      focusY: lerp(center.y, lerp(focusedNode.cy, penY, 0.35), 0.28)
+    };
+  }
+
+  return {
+    penX: center.x + 36 * Math.cos(t * 1.1),
+    penY: center.y + 24 * Math.sin(t * 0.9),
+    penMode: 'annotate',
+    focusedId: null,
+    focusX: center.x,
+    focusY: center.y
+  };
+}
+
+function computeCamera(t){
+  var dur = Math.max(1, (FIXTURE && FIXTURE.duration_sec) || 45);
+  var cx = VIEW.x + VIEW.w / 2;
+  var cy = VIEW.y + VIEW.h / 2;
+  var phase = clamp(t / dur, 0, 1);
+  /* C-infinity smooth 2.5D overhead desk camera (zero single-frame jumps across beat/pen transitions) */
+  var zoom = 1.044 + 0.022 * Math.sin(phase * Math.PI) + 0.014 * Math.sin(t * 0.62);
+  var desiredX = cx + 26 * Math.sin(t * 0.48) + 11 * Math.cos(t * 0.81);
+  var desiredY = cy + 16 * Math.cos(t * 0.41) + 7 * Math.sin(t * 0.73);
+
+  var maxShiftX = Math.max(14, VIEW.w * (zoom - 1) * 0.36);
+  var maxShiftY = Math.max(10, VIEW.h * (zoom - 1) * 0.36);
+  return {
+    cx: cx,
+    cy: cy,
+    camX: clamp(desiredX, cx - maxShiftX, cx + maxShiftX),
+    camY: clamp(desiredY, cy - maxShiftY, cy + maxShiftY),
+    zoom: zoom
+  };
+}
+
+function drawNotebookPage(t){
+  /* Warm archival Moleskine ivory paper */
+  var pg = ctx.createLinearGradient(VIEW.x, VIEW.y, VIEW.x + VIEW.w, VIEW.y + VIEW.h);
+  pg.addColorStop(0, '#fef9e7');
+  pg.addColorStop(0.55, '#fdf6df');
+  pg.addColorStop(1, '#f8ecd0');
+  ctx.fillStyle = pg;
+  ctx.fillRect(VIEW.x - 140, VIEW.y - 100, VIEW.w + 280, VIEW.h + 200);
+
+  /* Deterministic paper fiber speckles */
+  var rnd = mulberry32(20261208);
+  ctx.fillStyle = 'rgba(120,86,38,0.055)';
+  for (var i = 0; i < 280; i++){
+    ctx.fillRect(VIEW.x + rnd() * VIEW.w, VIEW.y + rnd() * VIEW.h, 3, 3);
+  }
+
+  /* Faint ruled horizontal notebook lines + blueprint sketchnote dot grid */
+  ctx.strokeStyle = 'rgba(30,64,175,0.095)';
+  ctx.lineWidth = 1.4;
+  for (var y = VIEW.y + 44; y < VIEW.y + VIEW.h + 40; y += 44){
+    ctx.beginPath();
+    ctx.moveTo(VIEW.x - 80, y);
+    ctx.lineTo(VIEW.x + VIEW.w + 80, y);
+    ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(146,64,14,0.16)';
+  for (var gx = PAGE.x + 24; gx < PAGE.x + PAGE.w; gx += 44){
+    for (var gy = VIEW.y + 44; gy < VIEW.y + VIEW.h; gy += 44){
+      ctx.fillRect(gx - 1.3, gy - 1.3, 2.6, 2.6);
+    }
+  }
+
+  /* Classic red double margin rule + spiral wire holes on left edge */
+  ctx.strokeStyle = 'rgba(220,38,38,0.32)';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(880 - tw / 2, 122);
-  ctx.lineTo(880 - tw / 2 + tw * p, 122 + 4 * Math.sin(p * 3));
+  ctx.moveTo(PAGE.x - 10, VIEW.y - 60);
+  ctx.lineTo(PAGE.x - 10, VIEW.y + VIEW.h + 60);
+  ctx.moveTo(PAGE.x - 4, VIEW.y - 60);
+  ctx.lineTo(PAGE.x - 4, VIEW.y + VIEW.h + 60);
+  ctx.stroke();
+
+  for (var hy = VIEW.y + 46; hy < VIEW.y + VIEW.h - 20; hy += 78){
+    ctx.fillStyle = '#d6c59a';
+    ctx.beginPath(); ctx.arc(VIEW.x + 32, hy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(68,64,60,0.55)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(VIEW.x + 18, hy, 16, -0.75, 0.75); ctx.stroke();
+  }
+
+  /* Central hand-sketched mind-map compass watermark ring (anchors center 256x256 visual depth) */
+  var midX = PAGE.x + PAGE.w / 2;
+  var midY = PAGE.y + PAGE.h / 2 + 12;
+  ctx.save();
+  ctx.translate(midX, midY);
+  ctx.rotate(t * 0.16);
+  ctx.strokeStyle = 'rgba(180,83,9,0.16)';
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
+  ctx.rotate(-t * 0.30);
+  ctx.strokeStyle = 'rgba(30,58,138,0.14)';
+  ctx.setLineDash([6, 12]);
+  ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  /* Subtle compass crosshairs */
+  ctx.strokeStyle = 'rgba(180,83,9,0.14)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(-114, 0); ctx.lineTo(-76, 0);
+  ctx.moveTo(76, 0); ctx.lineTo(114, 0);
+  ctx.moveTo(0, -114); ctx.lineTo(0, -76);
+  ctx.moveTo(0, 76); ctx.lineTo(0, 114);
   ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = '#92400e'; ctx.font = '700 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('MỘT Ý ĐỔI ĐỜI  ·  ' + fmtClock(t), W - 90, 60);
+
+  /* Gentle warm study-lamp beam sweeping across the notebook spread */
+  var sweepX = PAGE.x + ((t * 96) % PAGE.w);
+  var lg = ctx.createLinearGradient(sweepX - 130, 0, sweepX + 130, 0);
+  lg.addColorStop(0, 'rgba(245,158,11,0)');
+  lg.addColorStop(0.5, 'rgba(245,158,11,0.065)');
+  lg.addColorStop(1, 'rgba(245,158,11,0)');
+  ctx.fillStyle = lg;
+  ctx.fillRect(sweepX - 130, VIEW.y, 260, VIEW.h);
 }
-function drawEdge(edge, nodes, t){
-  var from = null, to = null;
-  nodes.forEach(function(n){ if (n.id === edge.from) from = n; if (n.id === edge.to) to = n; });
-  if (!from || !to) return;
-  var fr = nodeRect(from, nodes.indexOf(from)), tr = nodeRect(to, nodes.indexOf(to));
-  var a = { x: fr.x + fr.w / 2, y: fr.y + fr.h };
-  var b = { x: tr.x + tr.w / 2, y: tr.y };
-  var mid = { x: (a.x + b.x) / 2 + (b.x > a.x ? 40 : -40), y: (a.y + b.y) / 2 };
-  var p = clamp((t - edge.at_sec) / edge.duration_sec, 0, 1);
-  if (p <= 0) return;
-  function qp(pp){
-    var u = 1 - pp;
-    return { x: u*u*a.x + 2*u*pp*mid.x + pp*pp*b.x, y: u*u*a.y + 2*u*pp*mid.y + pp*pp*b.y };
+
+/* Hand-drawn vector sketchnote icon inside each card (48x48 centered at ix, iy) */
+function drawSketchIcon(kind, ix, iy, color, drawP, t){
+  ctx.save();
+  ctx.translate(ix, iy);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 3.0;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  var dashLen = 180;
+  ctx.setLineDash([dashLen, dashLen]);
+  ctx.lineDashOffset = dashLen * (1 - clamp(drawP, 0, 1));
+
+  if (kind === 'compass'){
+    ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.stroke();
+    var needleAng = -0.65 + 0.28 * Math.sin(t * 2.2);
+    ctx.rotate(needleAng);
+    ctx.beginPath();
+    ctx.moveTo(0, -15); ctx.lineTo(5, 0); ctx.lineTo(0, 15); ctx.lineTo(-5, 0);
+    ctx.closePath(); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+  } else if (kind === 'magnet'){
+    ctx.beginPath();
+    ctx.arc(0, 2, 13, Math.PI, 0, false);
+    ctx.lineTo(13, 15); ctx.moveTo(-13, 2); ctx.lineTo(-13, 15);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    var wave = 0.5 + 0.5 * Math.sin(t * 3.4);
+    ctx.globalAlpha *= (0.45 + 0.45 * wave);
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(0, -11, 7 + 3 * wave, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+  } else if (kind === 'scale'){
+    var tilt = 0.10 * Math.sin(t * 2.0);
+    ctx.beginPath();
+    ctx.moveTo(-12, 18); ctx.lineTo(12, 18);
+    ctx.moveTo(0, 18); ctx.lineTo(0, -14);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(0, -10);
+    ctx.rotate(tilt);
+    ctx.beginPath();
+    ctx.moveTo(-16, 0); ctx.lineTo(16, 0);
+    ctx.moveTo(-15, 0); ctx.lineTo(-19, 11); ctx.lineTo(-11, 11); ctx.closePath();
+    ctx.moveTo(15, 0); ctx.lineTo(11, 11); ctx.lineTo(19, 11); ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  } else if (kind === 'mountain'){
+    ctx.beginPath();
+    ctx.moveTo(-20, 16); ctx.lineTo(-5, -12); ctx.lineTo(4, 3); ctx.lineTo(12, -7); ctx.lineTo(20, 16);
+    ctx.closePath();
+    ctx.stroke();
+    /* Flag waving on peak */
+    ctx.setLineDash([]);
+    var flap = 2.5 * Math.sin(t * 4.0);
+    ctx.beginPath();
+    ctx.moveTo(-5, -12); ctx.lineTo(-5, -21);
+    ctx.lineTo(6, -18 + flap * 0.4); ctx.lineTo(-5, -15);
+    ctx.stroke();
+  } else if (kind === 'ban'){
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-12, -12); ctx.lineTo(12, 12); ctx.stroke();
+  } else if (kind === 'check'){
+    ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 3.8;
+    ctx.beginPath(); ctx.moveTo(-9, 1); ctx.lineTo(-2, 9); ctx.lineTo(11, -7); ctx.stroke();
+  } else if (kind === 'bulb'){
+    ctx.beginPath();
+    ctx.arc(0, -4, 12, Math.PI * 0.78, Math.PI * 0.22, false);
+    ctx.lineTo(5, 11); ctx.lineTo(-5, 11); ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    var glow = 0.5 + 0.5 * Math.sin(t * 3.2);
+    ctx.lineWidth = 2.2;
+    for (var r = 0; r < 5; r++){
+      var a = -Math.PI + (r / 4) * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 16, -4 + Math.sin(a) * 16);
+      ctx.lineTo(Math.cos(a) * (20 + 2.5 * glow), -4 + Math.sin(a) * (20 + 2.5 * glow));
+      ctx.stroke();
+    }
+  } else {
+    /* Open book with turning page */
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.quadraticCurveTo(-10, -15, -19, -10);
+    ctx.lineTo(-19, 13);
+    ctx.quadraticCurveTo(-10, 9, 0, 13);
+    ctx.quadraticCurveTo(10, 9, 19, 13);
+    ctx.lineTo(19, -10);
+    ctx.quadraticCurveTo(10, -15, 0, -12);
+    ctx.lineTo(0, 13);
+    ctx.stroke();
   }
-  ctx.strokeStyle = '#b45309'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawEdge(edge, idx, nmap, textOut, t){
+  var fr = nmap.byId[edge.from], tr = nmap.byId[edge.to];
+  if (!fr || !tr || !fr.active || !tr.active) return;
+
+  var drawDur = Math.max(0.35, Number(edge.draw_sec || edge.duration_sec) || 1.15);
+  var rawP = (t - edge.at_sec) / drawDur;
+  if (rawP <= 0) return;
+  var p = clamp(rawP, 0, 1);
+  var ep = easeOut(p);
+  var alpha = Math.min(fr.vis, tr.vis);
+  var anc = edgeAnchors(fr, tr);
+
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.95;
+
+  /* Hand-drawn amber/sienna ink arrow curve */
+  var col = fr.isBridge ? '#0f766e' : '#b45309';
+  ctx.strokeStyle = col;
+  ctx.lineWidth = fr.isBridge ? 5.0 : 5.8;
+  ctx.lineCap = 'round';
   ctx.beginPath();
-  var steps = Math.max(2, Math.floor(40 * p));
+  var steps = Math.max(2, Math.floor(44 * ep));
   for (var s = 0; s <= steps; s++){
-    var pt = qp(s / 40);
+    var pt = quadPt(anc.a, anc.mid, anc.b, s / 44);
     if (s === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
   }
   ctx.stroke();
-  var head = qp(p), before = qp(Math.max(0, p - 0.05));
-  var ang = Math.atan2(head.y - before.y, head.x - before.x);
-  ctx.fillStyle = '#b45309';
-  ctx.beginPath();
-  ctx.moveTo(head.x + Math.cos(ang) * 24, head.y + Math.sin(ang) * 24);
-  ctx.lineTo(head.x + Math.cos(ang + 2.6) * 20, head.y + Math.sin(ang + 2.6) * 20);
-  ctx.lineTo(head.x + Math.cos(ang - 2.6) * 20, head.y + Math.sin(ang - 2.6) * 20);
-  ctx.closePath(); ctx.fill();
-}
-function drawNode(n, idx, t){
-  var r = nodeRect(n, idx);
-  var strokeP = easeInOut((t - n.at_sec) / 0.9);
-  var vis = clamp((n.at_sec + n.duration_sec - t) / 0.6, 0, 1);
-  if (strokeP <= 0 || vis <= 0) return;
-  var per = 2 * (r.w + r.h);
-  ctx.save(); ctx.globalAlpha = Math.min(1, vis);
-  /* fill fades in once the marker stroke is mostly drawn */
-  var fillA = clamp((strokeP - 0.55) / 0.45, 0, 1) * 0.92;
-  if (fillA > 0){
-    ctx.globalAlpha = Math.min(1, vis) * fillA;
-    ctx.fillStyle = '#ffffff';
-    wobblyRectPath(r.x, r.y, r.w, r.h, 22, hashStr(n.id));
-    ctx.fill();
-    ctx.globalAlpha = Math.min(1, vis);
+
+  /* Once completed, animate flowing sketchnote ink dashes + travelling idea pulse along arrow */
+  if (p >= 0.99){
+    ctx.strokeStyle = fr.isBridge ? '#5eead4' : '#fbbf24';
+    ctx.lineWidth = 2.8;
+    ctx.setLineDash([12, 16]);
+    ctx.lineDashOffset = -t * 46;
+    ctx.beginPath();
+    for (var s2 = 0; s2 <= 44; s2++){
+      var pt2 = quadPt(anc.a, anc.mid, anc.b, s2 / 44);
+      if (s2 === 0) ctx.moveTo(pt2.x, pt2.y); else ctx.lineTo(pt2.x, pt2.y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    var pulseU = ((t - edge.at_sec) * 0.48 + idx * 0.23) % 1;
+    var bead = quadPt(anc.a, anc.mid, anc.b, pulseU);
+    ctx.fillStyle = '#fef08a';
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(bead.x, bead.y, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
-  /* draw-on stroke via dash offset */
-  ctx.strokeStyle = r.color; ctx.lineWidth = 6; ctx.lineJoin = 'round';
-  wobblyRectPath(r.x, r.y, r.w, r.h, 22, hashStr(n.id));
-  ctx.setLineDash([per, per]);
-  ctx.lineDashOffset = per * (1 - strokeP);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  var textA = clamp((strokeP - 0.7) / 0.3, 0, 1);
-  if (textA > 0){
-    ctx.globalAlpha = Math.min(1, vis) * textA;
-    ctx.fillStyle = r.color; ctx.textAlign = 'center';
-    ctx.font = '800 36px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    ctx.fillText(n.title, r.x + r.w / 2, r.y + 52);
-    ctx.fillStyle = '#292524';
-    var lines = wrapLines(n.text, r.w - 56, '600 30px "Be Vietnam Pro","DejaVu Sans",sans-serif');
-    var y = r.y + 100;
-    lines.forEach(function(ln){ ctx.fillText(ln, r.x + r.w / 2, y); y += 40; });
+
+  /* Hand-inked arrowhead */
+  var tip = quadPt(anc.a, anc.mid, anc.b, ep);
+  var prev = quadPt(anc.a, anc.mid, anc.b, Math.max(0, ep - 0.055));
+  var ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(tip.x + Math.cos(ang) * 14, tip.y + Math.sin(ang) * 14);
+  ctx.lineTo(tip.x + Math.cos(ang + 2.55) * 16, tip.y + Math.sin(ang + 2.55) * 16);
+  ctx.lineTo(tip.x + Math.cos(ang - 2.55) * 16, tip.y + Math.sin(ang - 2.55) * 16);
+  ctx.closePath();
+  ctx.fill();
+
+  /* Optional concise edge tag if non-empty and clear of active cards */
+  if (ep > 0.55 && edge.label){
+    var midPt = quadPt(anc.a, anc.mid, anc.b, 0.5);
+    var font = '700 20px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = font;
+    var lbl = fitSingleLine(edge.label, 290, font);
+    var lw = Math.ceil(ctx.measureText(lbl).width) + 24, lh = 34;
+    var lx0 = midPt.x - lw / 2, ly0 = midPt.y - lh / 2;
+    var hitsCard = nmap.active.some(function(nd){
+      return lx0 < nd.x + nd.w + 8 && lx0 + lw > nd.x - 8 && ly0 < nd.y + nd.h + 8 && ly0 + lh > nd.y - 8;
+    });
+    if (!hitsCard){
+      ctx.fillStyle = 'rgba(254,249,231,0.95)';
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(lx0, ly0, lw, lh, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#78350f';
+      ctx.textAlign = 'center';
+      ctx.fillText(lbl, lx0 + lw / 2, ly0 + 23);
+      if (textOut) textOut.push({ id: 'edge_' + idx, text: lbl });
+    }
   }
   ctx.restore();
 }
-function currentBeat(t){
-  if (!FIXTURE) return null;
-  for (var i = 0; i < FIXTURE.beats.length; i++){
-    var b = FIXTURE.beats[i];
-    if (t >= b.start_sec && t < b.end_sec) return b;
+
+function drawNode(entry, isFocused, penState, textOut, t){
+  if (!entry.active) return;
+  var n = entry.raw;
+  var pal = entry.palette;
+  var per = 2 * (entry.w + entry.h);
+  var pts = wobblyRectPoints(entry.x, entry.y, entry.w, entry.h, entry.isBridge ? 16 : 20, hashStr(entry.id));
+
+  ctx.save();
+  ctx.globalAlpha = entry.vis;
+
+  /* Soft paper elevation shadow + focused amber glow */
+  var fillA = clamp((entry.strokeP - 0.38) / 0.52, 0, 1);
+  if (fillA > 0){
+    ctx.save();
+    ctx.globalAlpha = entry.vis * fillA;
+    ctx.shadowColor = isFocused ? 'rgba(217,119,6,0.32)' : 'rgba(28,25,23,0.14)';
+    ctx.shadowBlur = isFocused ? 22 : 12;
+    ctx.shadowOffsetX = 3;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = entry.isBridge ? '#f0fdfa' : '#fffdf7';
+    traceWobblyRect(pts);
+    ctx.fill();
+    ctx.restore();
+
+    /* Washi-tape strip at top center of full sketchnote cards */
+    if (!entry.isBridge){
+      ctx.save();
+      ctx.globalAlpha = entry.vis * fillA * 0.92;
+      ctx.translate(entry.cx, entry.y + 2);
+      ctx.rotate(((hashStr(entry.id) % 9) - 4) * 0.012);
+      ctx.fillStyle = pal.tape;
+      ctx.fillRect(-52, -10, 104, 18);
+      ctx.restore();
+    }
   }
-  return FIXTURE.beats[FIXTURE.beats.length - 1];
+
+  /* Hand-drawn wobbly ink border via progressive dash offset */
+  ctx.strokeStyle = entry.isBridge ? '#0f766e' : pal.ink;
+  ctx.lineWidth = isFocused ? 5.8 : (entry.isBridge ? 3.8 : 4.8);
+  ctx.lineJoin = 'round';
+  traceWobblyRect(pts);
+  ctx.setLineDash([per, per]);
+  ctx.lineDashOffset = per * (1 - entry.strokeP);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* Secondary sketchy pencil double-outline on focused primary/detail cards */
+  if (!entry.isBridge && entry.strokeP >= 0.92){
+    var pts2 = wobblyRectPoints(entry.x - 2, entry.y - 2, entry.w + 4, entry.h + 4, 22, hashStr(entry.id + '_outer'));
+    ctx.save();
+    ctx.globalAlpha = entry.vis * (isFocused ? 0.36 : 0.18);
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.8;
+    traceWobblyRect(pts2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  var textA = clamp((entry.strokeP - 0.48) / 0.42, 0, 1);
+  if (textA > 0){
+    ctx.save();
+    ctx.globalAlpha = entry.vis * textA;
+
+    if (entry.isBridge){
+      /* Compact incoming bridge pill layout */
+      drawSketchIcon('compass', entry.x + 38, entry.cy, '#0f766e', textA, t);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f766e';
+      ctx.font = '800 18px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      ctx.fillText(String(n.title || 'MẠCH TRƯỚC').toUpperCase(), entry.x + 70, entry.y + 30);
+      var brFont = '600 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      var brTxt = fitSingleLine(n.text || '', entry.w - 86, brFont);
+      ctx.font = brFont;
+      ctx.fillStyle = '#1c1917';
+      ctx.fillText(brTxt, entry.x + 70, entry.y + 60);
+      if (textOut) textOut.push({ id: entry.id, text: (n.title || '') + ' ' + brTxt });
+    } else {
+      /* Left hand-drawn icon medallion */
+      var iconCx = entry.x + 48, iconCy = entry.y + 68;
+      ctx.fillStyle = pal.badge;
+      ctx.beginPath(); ctx.arc(iconCx, iconCy, 29, 0, Math.PI * 2); ctx.fill();
+      drawSketchIcon(entry.icon, iconCx, iconCy, pal.ink, clamp((t - n.at_sec - 0.25) / 0.85, 0, 1), t);
+
+      /* Right text column (x + 88 .. x + w - 20) */
+      var textX = entry.x + 88;
+      var maxTextW = entry.w - 108;
+      ctx.textAlign = 'left';
+
+      var titleFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      var titleLines = wrapLinesClamped(n.title || '', maxTextW, titleFont, 1);
+      if (ctx.measureText(n.title || '').width > maxTextW){
+        titleFont = '800 24px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+        titleLines = wrapLinesClamped(n.title || '', maxTextW, titleFont, 1);
+      }
+      ctx.font = titleFont;
+      ctx.fillStyle = pal.ink;
+      ctx.fillText(titleLines[0] || '', textX, entry.y + 42);
+
+      /* Body lines (up to 2 lines, clean word boundary) */
+      var bodyFont = '600 23px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+      var bodyLines = wrapLinesClamped(n.text || '', maxTextW, bodyFont, 2);
+      ctx.font = bodyFont;
+      var by = entry.y + 80;
+      for (var li = 0; li < bodyLines.length; li++){
+        var lnTxt = bodyLines[li];
+        /* Progressive yellow marker highlight under first key body line once card settles */
+        if (li === 0){
+          var hlProg = easeOut(clamp((t - (n.at_sec + 0.85)) / 1.4, 0, 1));
+          if (hlProg > 0.02){
+            var lw = Math.min(maxTextW, ctx.measureText(lnTxt).width);
+            ctx.fillStyle = pal.hi;
+            ctx.fillRect(textX - 4, by - 21, (lw + 8) * hlProg, 27);
+          }
+        }
+        ctx.fillStyle = '#1c1917';
+        ctx.fillText(lnTxt, textX, by);
+        by += 33;
+      }
+
+      /* Animated ink emphasis underline along bottom of card (trails pen tip directly) */
+      var barProg = isFocused
+        ? (penState && penState.underlineProg !== undefined ? clamp(0.08 + 0.92 * penState.underlineProg, 0.08, 1.0) : 0.6)
+        : 1.0;
+      ctx.strokeStyle = isFocused ? '#d97706' : 'rgba(120,113,108,0.32)';
+      ctx.lineWidth = isFocused ? 4.2 : 2.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(textX, entry.y + entry.h - 18);
+      ctx.lineTo(textX + maxTextW * barProg, entry.y + entry.h - 18);
+      ctx.stroke();
+
+      if (textOut) textOut.push({ id: entry.id, text: (titleLines[0] || '') + ' ' + bodyLines.join(' ') });
+    }
+    ctx.restore();
+  }
+  ctx.restore();
 }
+
+/* Crisp angled fountain-pen / felt-tip sketchnote marker nib (angled down-right from lower-right hand so barrel NEVER covers card text) */
+function drawLivePenNib(penState, t){
+  var px = penState.penX, py = penState.penY;
+  ctx.save();
+
+  /* Subtle ink contact ripple at pen tip */
+  var rip = 6.5 + 3.2 * (0.5 + 0.5 * Math.sin(t * 7.5));
+  ctx.strokeStyle = 'rgba(217,119,6,0.48)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(px, py, rip, 0, Math.PI * 2); ctx.stroke();
+
+  /* Right-handed artist posture (+38 deg lower-right barrel) with subtle writing micro-tilt */
+  var tilt = 0.68 + 0.04 * Math.sin(t * 8.2);
+  ctx.translate(px, py);
+  ctx.rotate(tilt);
+
+  /* Soft desk shadow under pen */
+  ctx.fillStyle = 'rgba(28,25,23,0.18)';
+  ctx.beginPath();
+  ctx.moveTo(4, 7); ctx.lineTo(24, -1); ctx.lineTo(94, -1); ctx.lineTo(94, 15); ctx.lineTo(24, 15);
+  ctx.closePath(); ctx.fill();
+
+  /* Felt/fountain nib + brass collar + walnut barrel */
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(16, -6); ctx.lineTo(16, 6);
+  ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(16, -7, 9, 14);
+
+  ctx.fillStyle = '#292524';
+  ctx.beginPath(); ctx.roundRect(24, -9, 68, 18, 6); ctx.fill();
+  ctx.strokeStyle = '#fafaf9';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(78, -9, 8, 18);
+  ctx.restore();
+}
+
+/* Top header + live word-timestamp-synced Thesis & Marker Strip (y: 0..162) */
+function drawHeaderAndThesisStrip(t, textOut){
+  /* 1. Dark walnut notebook header bar (0..86) */
+  ctx.fillStyle = '#1c1917';
+  ctx.fillRect(0, 0, W, 86);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(0, 82, W, 4);
+
+  /* Measure right clock + channel first so left book title NEVER overlaps */
+  var chName = String(FIXTURE.channel || 'MỘT Ý ĐỔI ĐỜI').toUpperCase();
+  if (chName.length > 26) chName = 'MỘT Ý ĐỔI ĐỜI';
+  var rightText = fmtClock(t) + '  ·  ' + chName;
+  var rightFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.font = rightFont;
+  var rightW = ctx.measureText(rightText).width;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillText(rightText, W - 64, 54);
+
+  var titleObj = (FIXTURE.cues && FIXTURE.cues.title) || { text: FIXTURE.title || '' };
+  var rawTitle = String(titleObj.text || FIXTURE.title || '');
+  var maxTitleW = Math.max(480, W - 128 - rightW - 44);
+  var sizes = [36, 31, 27];
+  var chosenFont = '800 27px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  for (var s = 0; s < sizes.length; s++){
+    var tf = '800 ' + sizes[s] + 'px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    ctx.font = tf;
+    chosenFont = tf;
+    if (ctx.measureText(rawTitle).width <= maxTitleW) break;
+  }
+  var safeTitle = fitSingleLine(rawTitle, maxTitleW, chosenFont);
+  ctx.font = chosenFont;
+  ctx.fillStyle = '#fef3c7';
+  ctx.textAlign = 'left';
+  ctx.fillText(safeTitle, 64, 55);
+
+  /* 2. Washi-taped Thesis & Live Word-Synced Highlighter Strip (y: 96..158) */
+  var beatIdx = currentBeatIndex(t);
+  var beat = currentBeat(t);
+  var spread = currentSpread(t);
+  var totalBeats = (FIXTURE.beats && FIXTURE.beats.length) || 1;
+
+  var stripX = 64, stripY = 96, stripW = W - 128, stripH = 62;
+  ctx.fillStyle = '#fef9e7';
+  ctx.strokeStyle = 'rgba(180,83,9,0.52)';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.roundRect(stripX, stripY, stripW, stripH, 12); ctx.fill(); ctx.stroke();
+
+  /* Left chapter pill */
+  var secRaw = (spread && spread.section) || (beat && beat.section) || ('Phần ' + (beatIdx + 1));
+  var badgeTxt = 'MỤC ' + (beatIdx + 1) + '/' + totalBeats + ' · ' + fitSingleLine(secRaw.toUpperCase(), 210, '800 20px "Be Vietnam Pro","DejaVu Sans",sans-serif');
+  ctx.font = '800 20px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var badgeW = Math.ceil(ctx.measureText(badgeTxt).width) + 32;
+  ctx.fillStyle = '#92400e';
+  ctx.beginPath(); ctx.roundRect(stripX + 12, stripY + 11, badgeW, 40, 8); ctx.fill();
+  ctx.fillStyle = '#fef3c7';
+  ctx.textAlign = 'center';
+  ctx.fillText(badgeTxt, stripX + 12 + badgeW / 2, stripY + 38);
+
+  /* Thesis text + real-time yellow marker highlight synced to word_timestamps */
+  var thesisRaw = (spread && spread.thesis) || (beat && beat.narration_display) || '';
+  var tx0 = stripX + badgeW + 30;
+  var maxThesisW = stripX + stripW - tx0 - 24;
+  var tFont = '700 24px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var thesisLine = fitSingleLine(thesisRaw, maxThesisW, tFont);
+  ctx.font = tFont;
+  var actualW = ctx.measureText(thesisLine).width;
+
+  /* Compute continuous spoken progress inside current beat from word_timestamps */
+  var hlProg = 0;
+  if (beat){
+    var bWords = (FIXTURE.word_timestamps || []).filter(function(w){
+      return w.start >= beat.start_sec - 0.02 && w.end <= beat.end_sec + 0.02;
+    });
+    if (bWords.length){
+      var spokenCount = 0;
+      for (var wi = 0; wi < bWords.length; wi++){
+        var wObj = bWords[wi];
+        if (t >= wObj.end) spokenCount += 1;
+        else if (t > wObj.start){
+          spokenCount += clamp((t - wObj.start) / Math.max(0.05, wObj.end - wObj.start), 0, 1);
+        }
+      }
+      hlProg = clamp(spokenCount / bWords.length, 0, 1);
+    } else {
+      hlProg = clamp((t - beat.start_sec) / Math.max(0.5, beat.end_sec - beat.start_sec), 0, 1);
+    }
+  }
+
+  /* Yellow chisel highlighter sweep + moving marker tip */
+  var sweepW = actualW * clamp(0.08 + 0.92 * hlProg, 0, 1);
+  ctx.fillStyle = 'rgba(250,204,21,0.52)';
+  ctx.beginPath(); ctx.roundRect(tx0 - 6, stripY + 14, sweepW + 12, 34, 6); ctx.fill();
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(tx0 + sweepW + 3, stripY + 13, 5, 36);
+
+  ctx.fillStyle = '#1c1917';
+  ctx.textAlign = 'left';
+  ctx.fillText(thesisLine, tx0, stripY + 39);
+  if (textOut && thesisLine) textOut.push({ id: 'thesis_' + beatIdx, text: thesisLine });
+
+  /* Bottom timeline progress bar */
+  var pAll = clamp(t / Math.max(0.1, FIXTURE.duration_sec), 0, 1);
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fillRect(0, H - 7, W, 7);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(0, H - 7, W * pAll, 7);
+}
+
 function drawCaption(t){
+  if (!SHOW_CAPTIONS) return;
   var beat = currentBeat(t);
   var barY = 936, barH = 108;
-  ctx.fillStyle = 'rgba(253,246,223,0.96)'; ctx.fillRect(0, barY, W, barH);
-  ctx.fillStyle = '#b45309'; ctx.fillRect(0, barY, W, 4);
+  ctx.fillStyle = 'rgba(253,246,223,0.96)';
+  ctx.fillRect(0, barY, W, barH);
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(0, barY, W, 4);
   if (!beat) return;
-  var words = FIXTURE.word_timestamps.filter(function(wd){
+
+  var words = (FIXTURE.word_timestamps || []).filter(function(wd){
     return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
   });
-  ctx.font = '600 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  /* Section label owns a fixed 300px column at the left (x 80..380) and
-     wraps to 2 lines, so it can never spill into the caption area, which
-     starts at x 404 (same latent overlap as telestrator #4539). */
-  var LABEL_X = 80, LABEL_W = 300, CAPTION_X = LABEL_X + LABEL_W + 24;
-  var lines = [], line = [], lineW = 0, maxW = W - 80 - CAPTION_X;
+  ctx.font = '600 33px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var LABEL_X = 76, LABEL_W = 300, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 76 - CAPTION_X;
   words.forEach(function(wd){
     var ww = ctx.measureText(wd.word + ' ').width;
-    if (lineW + ww > maxW && line.length){ lines.push({ words: line, w: lineW }); line = []; lineW = 0; }
+    if (lineW + ww > maxW && line.length){
+      lines.push({ words: line, w: lineW });
+      line = []; lineW = 0;
+    }
     line.push(wd); lineW += ww;
   });
   if (line.length) lines.push({ words: line, w: lineW });
-  var y = barY + 46;
-  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  lines.forEach(function(ln){
+
+  var shown = lines.slice(0, 2);
+  var y = barY + (shown.length === 1 ? 64 : 46);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  shown.forEach(function(ln){
     var x = CAPTION_X + (maxW - ln.w) / 2;
     ln.words.forEach(function(wd){
       var ww = ctx.measureText(wd.word + ' ').width;
       var active = t >= wd.start && t < wd.end;
       if (active){
         ctx.fillStyle = '#fde68a';
-        ctx.fillRect(x - 4, y - 34, ctx.measureText(wd.word).width + 8, 44);
+        ctx.fillRect(x - 4, y - 33, ctx.measureText(wd.word).width + 8, 42);
         ctx.fillStyle = '#92400e';
-      } else { ctx.fillStyle = '#292524'; }
+      } else {
+        ctx.fillStyle = '#292524';
+      }
       ctx.fillText(wd.word, x, y);
       x += ww;
     });
-    y += 44;
+    y += 43;
   });
+
   ctx.fillStyle = '#92400e';
-  var labelFont = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  var labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  var labelFont = '700 25px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont);
   ctx.font = labelFont;
-  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
-    labelFont = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-    labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  if (labelLines.length > 2 || labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(String(beat.section || '').toUpperCase(), LABEL_W, labelFont).slice(0, 2);
   }
+  ctx.font = labelFont;
   ctx.textAlign = 'center';
-  var labelY = barY + 63 - (labelLines.length - 1) * 16;
+  var labelY = barY + 62 - (labelLines.length - 1) * 15;
   labelLines.forEach(function(ln, i){
-    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 32);
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 30);
   });
 }
+
+var LAST_TEXTS = [];
+window.TEXTS = function(t){
+  window.render(t);
+  return LAST_TEXTS.slice();
+};
+
 window.render = function(t){
   t = clamp(Number(t) || 0, 0, FIXTURE ? FIXTURE.duration_sec : 0);
+  LAST_TEXTS = [];
   ctx.clearRect(0, 0, W, H);
-  drawPaper();
-  if (!FIXTURE){ ctx.fillStyle = '#ff0000'; ctx.font = '700 40px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Fixture chưa tải', W/2, H/2); return; }
-  drawTitle(t);
-  var nodes = FIXTURE.cues.nodes || [];
-  (FIXTURE.cues.edges || []).forEach(function(e){ drawEdge(e, nodes, t); });
-  nodes.forEach(function(n, i){ drawNode(n, i, t); });
+  ctx.fillStyle = '#1c1917';
+  ctx.fillRect(0, 0, W, H);
+  if (!FIXTURE){
+    ctx.fillStyle = '#ff4444';
+    ctx.font = '700 40px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Fixture chưa tải', W / 2, H / 2);
+    return;
+  }
+
+  var cues = FIXTURE.cues || {};
+  var nodes = cues.nodes || [];
+  var edges = cues.edges || [];
+
+  var nmap = buildNodeMap(nodes, t);
+  var penState = computePenAndFocus(nmap, edges, t);
+  var cam = computeCamera(t);
+
+  /* Clipped sketchnote desk viewport with smooth 2.5D overhead pan & zoom */
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(VIEW.x, VIEW.y, VIEW.w, VIEW.h, 16);
+  ctx.clip();
+
+  ctx.save();
+  ctx.translate(cam.cx, cam.cy);
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.translate(-cam.camX, -cam.camY);
+
+  drawNotebookPage(t);
+  for (var eIdx = 0; eIdx < edges.length; eIdx++){
+    drawEdge(edges[eIdx], eIdx, nmap, LAST_TEXTS, t);
+  }
+  for (var nIdx = 0; nIdx < nmap.list.length; nIdx++){
+    var entry = nmap.list[nIdx];
+    drawNode(entry, entry.id === penState.focusedId, penState, LAST_TEXTS, t);
+  }
+  drawLivePenNib(penState, t);
+  ctx.restore();
+
+  /* Crisp notebook border frame */
+  ctx.strokeStyle = 'rgba(245,158,11,0.52)';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.roundRect(VIEW.x + 1, VIEW.y + 1, VIEW.w - 2, VIEW.h - 2, 16);
+  ctx.stroke();
+  ctx.restore();
+
+  drawHeaderAndThesisStrip(t, LAST_TEXTS);
   drawCaption(t);
-  var p = clamp(t / FIXTURE.duration_sec, 0, 1);
-  ctx.fillStyle = 'rgba(41,37,36,0.25)'; ctx.fillRect(0, H - 8, W, 8);
-  ctx.fillStyle = '#b45309'; ctx.fillRect(0, H - 8, W * p, 8);
   window.__renderReady = true;
+  window.READY = true;
 };
+
 function boot(){
   var q = new URLSearchParams(location.search);
   var t0 = parseFloat(q.get('t') || '0');
   var fx = q.get('fixture') || 'sketchnote_fixture.json';
+  var capParam = q.get('captions');
+  if (capParam === '0' || capParam === 'false') SHOW_CAPTIONS = false;
   fetch(fx).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status + ' loading ' + fx);
     return r.json();
   }).then(function(data){
     FIXTURE = data;
-    document.title = data.title;
+    window.DUR = Number(data.duration_sec) || 45;
+    document.title = data.title || 'Sketchnote';
     window.render(t0);
   }).catch(function(err){
     window.__renderError = String(err);
-    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 36px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#7f1d1d';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 36px sans-serif';
+    ctx.textAlign = 'center';
     ctx.fillText('Không tải được fixture: ' + err, W / 2, H / 2);
   });
 }

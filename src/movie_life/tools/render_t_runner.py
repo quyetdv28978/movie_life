@@ -783,41 +783,393 @@ def compile_script_to_render_t(
             "labels": labels,
         }
     else:  # sketchnote
-        node_coords = [(50, 28), (22, 62), (50, 62), (78, 62), (50, 81)]
-        nodes = []
-        edges = []
-        for idx, b in enumerate(beats[: len(node_coords)]):
-            nx, ny = node_coords[idx]
-            n_title = f"{idx + 1} · {_short_phrase(b['section'], 4, 24)}" if idx > 0 else _short_phrase(b["section"], 5, 28)
-            n_text = _short_phrase(b["narration_display"], 7, 42)
-            n_at, n_dur = _fit_hold_window(f"{n_title} {n_text}", b["start_sec"], dur - b["start_sec"], dur)
-            nid = f"n{idx}"
-            nodes.append(
-                {
-                    "id": nid,
-                    "title": n_title,
-                    "text": n_text,
-                    "x": nx,
-                    "y": ny,
-                    "at_sec": n_at,
-                    "duration_sec": n_dur,
-                }
-            )
-            add_sfx(n_at + 0.08, "pen_scratch", gain=0.7, duration=0.4)
+        raw_beats_src = list(script.get("beats") or [])
+        sketch_stopwords = {
+            "của", "cho", "với", "như", "này", "khi", "một", "các", "những",
+            "trong", "hay", "được", "phải", "rằng", "theo", "trên", "dưới",
+        }
+
+        def _infer_sketch_icon(txt: str, fallback_idx: int) -> str:
+            low = txt.lower()
+            if any(k in low for k in ("không phải", "đọc sai", "sai lầm", "ngụy biện")):
+                return "ban"
+            if any(k in low for k in ("kiểm chứng", "nghiên cứu", "khoa học", "bằng chứng", "đối chứng")):
+                return "scale"
+            if any(k in low for k in ("vũ trụ", "la bàn", "trung tâm", "định hướng")):
+                return "compass"
+            if any(k in low for k in ("núi", "hành động", "bước", "chú ý", "thói quen")):
+                return "mountain"
+            if any(k in low for k in ("ngụ ngôn", "bí mật", "truyền thuyết", "cuốn sách", "chương", "trang")):
+                return "book"
+            if any(k in low for k in ("hấp dẫn", "nam châm", "thu hút")):
+                return "magnet"
+            if any(k in low for k in ("nên đọc", "verdict", "kết luận")):
+                return "check"
+            return ("compass", "book", "bulb", "mountain", "check")[fallback_idx % 5]
+
+        def _format_am_node_text(raw_label: str, rel_note: str, beat_num: int, is_primary: bool) -> tuple[str, str]:
+            clean_lbl = re.sub(r"\s+", " ", str(raw_label or "").strip())
+            clean_note = re.sub(r"\s+", " ", str(rel_note or "").strip())
+            prefix = f"{beat_num} · " if is_primary else ""
+            if ":" in clean_lbl:
+                head, tail = [p.strip() for p in clean_lbl.split(":", 1)]
+                n_title = _word_truncate(f"{prefix}{head}", 30)
+                cap_tail = tail[:1].upper() + tail[1:] if tail else ""
+                if len(cap_tail) <= 18 and clean_note:
+                    note_tail = clean_note.split(":", 1)[-1].strip() if ":" in clean_note else clean_note
+                    if note_tail.lower() != cap_tail.lower() and cap_tail.lower() not in note_tail.lower():
+                        n_text = _word_truncate(f"{cap_tail} — {note_tail}", 52)
+                    else:
+                        n_text = _word_truncate(clean_note, 52)
+                else:
+                    n_text = _word_truncate(cap_tail or clean_note or clean_lbl, 52)
+                return n_title, n_text
+
+            if len(clean_lbl) <= 26:
+                n_title = _word_truncate(f"{prefix}{clean_lbl}", 30)
+                if clean_note and clean_note.lower() != clean_lbl.lower():
+                    n_text = _word_truncate(clean_note, 52)
+                else:
+                    n_text = _word_truncate(clean_lbl, 52)
+                return n_title, n_text
+
+            if clean_note and ":" in clean_note:
+                note_head = clean_note.split(":", 1)[0].strip()
+                n_title = _word_truncate(f"{prefix}{note_head}", 30)
+            else:
+                m_paren = re.match(r"^(.+?\(\d{4}\))", clean_lbl)
+                short_head = m_paren.group(1) if m_paren else _short_phrase(clean_lbl, 3, 22)
+                n_title = _word_truncate(f"{prefix}{short_head}", 30)
+            n_text = _word_truncate(clean_lbl, 54)
+            return n_title, n_text
+
+        nodes: list[dict[str, Any]] = []
+        edges: list[dict[str, Any]] = []
+        spreads: list[dict[str, Any]] = []
+        known_prev_nodes: dict[str, dict[str, Any]] = {}
+
+        for idx, b in enumerate(beats):
+            raw_b = raw_beats_src[idx] if idx < len(raw_beats_src) else {}
+            am = raw_b.get("argument_map") if isinstance(raw_b.get("argument_map"), dict) else None
+            bs = float(b["start_sec"])
+            be = float(b["end_sec"])
+            b_len = max(1.2, be - bs)
+            beat_words = [
+                w for w in words if bs - 0.02 <= float(w["start"]) and float(w["end"]) <= be + 0.02
+            ]
             if idx > 0:
-                edges.append(
+                add_sfx(bs + 0.04, "whoosh", gain=0.46, duration=0.28)
+
+            if am and isinstance(am.get("nodes"), list) and am["nodes"]:
+                am_nodes = [nd for nd in am["nodes"] if isinstance(nd, dict)]
+                am_links = [lk for lk in (am.get("links") or []) if isinstance(lk, dict)]
+                scale_div = 10.0 if any(
+                    float(nd.get("x", 0)) > 100.0 or float(nd.get("y", 0)) > 100.0 for nd in am_nodes
+                ) else 1.0
+                cur_orig_ids = {str(nd.get("id") or f"b{idx + 1}_n{j}") for j, nd in enumerate(am_nodes)}
+
+                # Index helpful link notes per node id
+                note_for_node: dict[str, str] = {}
+                for lk in am_links:
+                    lf = str(lk.get("from") or "")
+                    lt = str(lk.get("to") or "")
+                    lnote = str(lk.get("note") or "").strip()
+                    if lnote:
+                        if lt in cur_orig_ids and lt not in note_for_node:
+                            note_for_node[lt] = lnote
+                        if lf in cur_orig_ids and lf not in note_for_node:
+                            note_for_node[lf] = lnote
+
+                raw_coords = [
+                    (
+                        round(clamp_num(float(nd.get("x", 50.0 * scale_div)) / scale_div, 22.0, 78.0), 1),
+                        round(clamp_num(float(nd.get("y", 50.0 * scale_div)) / scale_div, 28.0, 74.0), 1),
+                    )
+                    for nd in am_nodes
+                ]
+
+                # Check incoming cross-beat links so previous beat connects visually into this spread
+                incoming_links = [
+                    lk
+                    for lk in am_links
+                    if str(lk.get("from") or "") in known_prev_nodes
+                    and str(lk.get("to") or "") in cur_orig_ids
+                ]
+                bridge_map: dict[str, str] = {}
+                if incoming_links:
+                    src_orig = str(incoming_links[0].get("from"))
+                    top_center_busy = any(abs(cx - 50.0) < 18.0 and cy < 44.0 for cx, cy in raw_coords)
+                    if top_center_busy:
+                        bx_pos, by_pos = 19.5, 20.0
+                        raw_coords = [
+                            (round(max(55.0, cx), 1) if (abs(cx - 50.0) < 16.0 and cy < 44.0) else cx, cy)
+                            for cx, cy in raw_coords
+                        ]
+                    else:
+                        bx_pos, by_pos = 50.0, 17.5
+                        raw_coords = [
+                            (cx, round(max(36.0, cy), 1) if cy < 35.0 else cy)
+                            for cx, cy in raw_coords
+                        ]
+                    br_id = f"b{idx + 1}_bridge"
+                    br_title = "Mạch trước"
+                    br_text = _word_truncate(known_prev_nodes[src_orig]["short"], 36)
+                    br_need = max(2.0, ml_render.required_reading_seconds(f"{br_title} {br_text}") + 0.2)
+                    if b_len >= br_need + 0.1:
+                        br_at, br_dur = round(bs + 0.04, 3), round(be - (bs + 0.04), 3)
+                    else:
+                        br_at, br_dur = _fit_hold_window(f"{br_title} {br_text}", bs, b_len, dur)
+                    nodes.append(
+                        {
+                            "id": br_id,
+                            "beat_id": b["id"],
+                            "kind": "bridge",
+                            "icon": "compass",
+                            "title": br_title,
+                            "text": br_text,
+                            "x": bx_pos,
+                            "y": by_pos,
+                            "at_sec": br_at,
+                            "duration_sec": br_dur,
+                        }
+                    )
+                    bridge_map[src_orig] = br_id
+
+                mapped_ids: dict[str, str] = {}
+                node_lookup: dict[str, dict[str, Any]] = {}
+                prev_at = bs
+                for j, (nd, (nx, ny)) in enumerate(zip(am_nodes, raw_coords)):
+                    orig_id = str(nd.get("id") or f"b{idx + 1}_n{j + 1}")
+                    nid = f"b{idx + 1}_{orig_id}" if not orig_id.startswith(f"b{idx + 1}_") else orig_id
+                    raw_lbl = str(nd.get("label") or b["section"]).strip()
+                    n_title, n_text = _format_am_node_text(
+                        raw_lbl, note_for_node.get(orig_id, ""), idx + 1, j == 0
+                    )
+                    needed = max(2.2, ml_render.required_reading_seconds(f"{n_title} {n_text}") + 0.25)
+
+                    if j == 0:
+                        cand_at = bs + (0.28 if bridge_map else 0.06)
+                    else:
+                        kw_norms = [
+                            _norm_token(tok)
+                            for tok in raw_lbl.split()
+                            if len(_norm_token(tok)) >= 3 and _norm_token(tok) not in sketch_stopwords
+                        ]
+                        matched_t: float | None = None
+                        if kw_norms and beat_words:
+                            bw_norms = [_norm_token(w["word"]) for w in beat_words]
+                            # Prefer 2-word phrase match after prev_at + 0.8s
+                            if len(kw_norms) >= 2:
+                                for wi in range(len(beat_words) - 1):
+                                    if float(beat_words[wi]["start"]) < prev_at + 0.8:
+                                        continue
+                                    pair = (bw_norms[wi], bw_norms[wi + 1])
+                                    if any(
+                                        pair == (kw_norms[ki], kw_norms[ki + 1])
+                                        for ki in range(len(kw_norms) - 1)
+                                    ):
+                                        matched_t = float(beat_words[wi]["start"]) - 0.12
+                                        break
+                            if matched_t is None:
+                                for wi, bwn in enumerate(bw_norms):
+                                    if float(beat_words[wi]["start"]) < prev_at + 1.0:
+                                        continue
+                                    if len(bwn) >= 3 and bwn in kw_norms:
+                                        matched_t = float(beat_words[wi]["start"]) - 0.12
+                                        break
+                        prop_at = bs + (j / max(2, len(am_nodes))) * (b_len * 0.60)
+                        cand_at = min(bs + b_len * 0.68, matched_t) if matched_t is not None else prop_at
+                        cand_at = max(prev_at + min(2.0, b_len * 0.18), cand_at)
+
+                    if b_len >= needed + 0.12:
+                        n_at = round(clamp_num(cand_at, bs, be - needed), 3)
+                        n_dur = round(be - n_at, 3)
+                    else:
+                        n_at, n_dur = _fit_hold_window(f"{n_title} {n_text}", cand_at, max(needed, b_len * 0.5), dur)
+                    prev_at = n_at
+
+                    node_obj = {
+                        "id": nid,
+                        "beat_id": b["id"],
+                        "kind": "primary" if j == 0 else "detail",
+                        "icon": _infer_sketch_icon(f"{raw_lbl} {n_text}", idx + j),
+                        "title": n_title,
+                        "text": n_text,
+                        "x": nx,
+                        "y": ny,
+                        "at_sec": n_at,
+                        "duration_sec": n_dur,
+                    }
+                    nodes.append(node_obj)
+                    mapped_ids[orig_id] = nid
+                    node_lookup[nid] = node_obj
+                    known_prev_nodes[orig_id] = {"short": raw_lbl, "mapped_id": nid}
+                    add_sfx(
+                        n_at + 0.06,
+                        "pen_scratch",
+                        gain=0.68,
+                        duration=0.40,
+                        pan=-0.18 if nx < 40 else (0.18 if nx > 60 else 0.0),
+                    )
+
+                seen_edges: set[tuple[str, str]] = set()
+                for lk in am_links:
+                    lf_raw = str(lk.get("from") or "")
+                    lt_raw = str(lk.get("to") or "")
+                    src_id = mapped_ids.get(lf_raw) or bridge_map.get(lf_raw)
+                    dst_id = mapped_ids.get(lt_raw)
+                    if not src_id or not dst_id or src_id == dst_id or (src_id, dst_id) in seen_edges:
+                        continue
+                    seen_edges.add((src_id, dst_id))
+                    dst_at = float(node_lookup[dst_id]["at_sec"])
+                    src_at = float(node_lookup[src_id]["at_sec"]) if src_id in node_lookup else bs
+                    e_at = round(min(be - 0.7, max(src_at, dst_at) + 0.12), 3)
+                    raw_note = str(lk.get("note") or "").strip()
+                    dst_txt = f"{node_lookup[dst_id]['title']} {node_lookup[dst_id]['text']}".lower()
+                    src_txt = (
+                        f"{node_lookup[src_id]['title']} {node_lookup[src_id]['text']}".lower()
+                        if src_id in node_lookup
+                        else ""
+                    )
+                    note_tail = raw_note.split(":", 1)[-1].strip().lower() if ":" in raw_note else raw_note.lower()
+                    e_note = (
+                        ""
+                        if (not raw_note or (note_tail and (note_tail in dst_txt or note_tail in src_txt)))
+                        else _word_truncate(raw_note, 34)
+                    )
+                    edges.append(
+                        {
+                            "from": src_id,
+                            "to": dst_id,
+                            "beat_id": b["id"],
+                            "at_sec": e_at,
+                            "duration_sec": 1.15,
+                            "label": e_note,
+                        }
+                    )
+                    add_sfx(e_at, "marker_stroke", gain=0.64, duration=0.32)
+
+                hl_range = am.get("highlight_word_range")
+                if (
+                    isinstance(hl_range, list)
+                    and len(hl_range) == 2
+                    and beat_words
+                    and 0 <= int(hl_range[0]) < len(beat_words)
+                ):
+                    hi0 = max(0, int(hl_range[0]))
+                    hi1 = min(len(beat_words) - 1, max(hi0, int(hl_range[1])))
+                    hl_s = round(float(beat_words[hi0]["start"]), 3)
+                    hl_e = round(float(beat_words[hi1]["end"]), 3)
+                else:
+                    hl_s = round(bs + b_len * 0.25, 3)
+                    hl_e = round(bs + b_len * 0.78, 3)
+                add_sfx(hl_s, "pop", gain=0.52)
+
+                spreads.append(
                     {
-                        "from": "n0" if idx <= 3 else "n2",
-                        "to": nid,
-                        "at_sec": round(n_at + 0.15, 3),
-                        "duration_sec": 1.4,
+                        "beat_id": b["id"],
+                        "beat_index": idx + 1,
+                        "total_beats": len(beats),
+                        "start_sec": bs,
+                        "end_sec": be,
+                        "section": b["section"],
+                        "thesis": _word_truncate(str(am.get("thesis") or b["narration_display"]), 96),
+                        "highlight_text": _word_truncate(str(am.get("highlight_text") or ""), 88),
+                        "highlight_start_sec": hl_s,
+                        "highlight_end_sec": hl_e,
                     }
                 )
-                add_sfx(n_at + 0.15, "marker_stroke", gain=0.68, duration=0.32)
+            else:
+                # 0-Token fallback for scripts without explicit argument_map: split beat into 2-3 progressive clauses
+                clauses = [
+                    c.strip()
+                    for c in re.split(r"(?<=[.!?;:])\s+", b["narration_display"])
+                    if c.strip()
+                ]
+                if len(clauses) == 1 and len(clauses[0]) > 54 and "," in clauses[0]:
+                    parts = [p.strip() for p in clauses[0].split(",") if p.strip()]
+                    if len(parts) >= 2:
+                        mid = max(1, len(parts) // 2)
+                        clauses = [", ".join(parts[:mid]), ", ".join(parts[mid:])]
+                clauses = clauses[:3] if b_len >= 9.0 else clauses[:2]
+                if not clauses:
+                    clauses = [b["narration_display"]]
+
+                slot_sets = {
+                    1: [(50.0, 48.0)],
+                    2: [(33.0, 34.0), (67.0, 68.0)],
+                    3: [(50.0, 28.0), (24.0, 72.0), (76.0, 72.0)],
+                }
+                slots = slot_sets[min(3, len(clauses))]
+                beat_nids: list[str] = []
+                prev_at = bs
+                for j, (cl, (nx, ny)) in enumerate(zip(clauses, slots)):
+                    nid = f"b{idx + 1}_n{j + 1}"
+                    if j == 0:
+                        n_title = _word_truncate(f"{idx + 1} · {b['section']}", 28)
+                    else:
+                        n_title = _word_truncate(f"Ý {idx + 1}.{j + 1}", 24)
+                    n_text = _word_truncate(cl, 52)
+                    needed = max(2.2, ml_render.required_reading_seconds(f"{n_title} {n_text}") + 0.25)
+                    cand_at = bs + (0.06 if j == 0 else (j / len(clauses)) * (b_len * 0.58))
+                    cand_at = max(prev_at + (0.0 if j == 0 else min(1.8, b_len * 0.22)), cand_at)
+                    if b_len >= needed + 0.12:
+                        n_at = round(clamp_num(cand_at, bs, be - needed), 3)
+                        n_dur = round(be - n_at, 3)
+                    else:
+                        n_at, n_dur = _fit_hold_window(f"{n_title} {n_text}", cand_at, max(needed, b_len * 0.5), dur)
+                    prev_at = n_at
+                    nodes.append(
+                        {
+                            "id": nid,
+                            "beat_id": b["id"],
+                            "kind": "primary" if j == 0 else "detail",
+                            "icon": _infer_sketch_icon(f"{b['section']} {cl}", idx + j),
+                            "title": n_title,
+                            "text": n_text,
+                            "x": nx,
+                            "y": ny,
+                            "at_sec": n_at,
+                            "duration_sec": n_dur,
+                        }
+                    )
+                    beat_nids.append(nid)
+                    add_sfx(n_at + 0.06, "pen_scratch", gain=0.68, duration=0.38)
+                    if j > 0:
+                        e_at = round(min(be - 0.6, n_at + 0.12), 3)
+                        edges.append(
+                            {
+                                "from": beat_nids[0],
+                                "to": nid,
+                                "beat_id": b["id"],
+                                "at_sec": e_at,
+                                "duration_sec": 1.1,
+                                "label": "",
+                            }
+                        )
+                        add_sfx(e_at, "marker_stroke", gain=0.64, duration=0.30)
+
+                spreads.append(
+                    {
+                        "beat_id": b["id"],
+                        "beat_index": idx + 1,
+                        "total_beats": len(beats),
+                        "start_sec": bs,
+                        "end_sec": be,
+                        "section": b["section"],
+                        "thesis": _word_truncate(clauses[0], 92),
+                        "highlight_text": _word_truncate(clauses[-1], 84),
+                        "highlight_start_sec": round(bs + b_len * 0.22, 3),
+                        "highlight_end_sec": round(bs + b_len * 0.80, 3),
+                    }
+                )
+
+        clean_book_title = re.split(r"\s+[—–]\s+Trích đoạn", title)[0].strip()
         cues = {
-            "title": {"text": _short_phrase(title, 6, 38), "at_sec": 0.0, "duration_sec": dur},
+            "title": {"text": _word_truncate(clean_book_title, 54), "at_sec": 0.0, "duration_sec": dur},
             "nodes": nodes,
             "edges": edges,
+            "spreads": spreads,
         }
 
     events.sort(key=lambda e: float(e["t"]))

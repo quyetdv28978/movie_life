@@ -1,0 +1,694 @@
+{
+  "template": "telestrator",
+  "title": "Sa bàn phản công: đội Xanh chuyển trạng thái trong hai giây",
+  "channel": "Bóng Đá Việt",
+  "voice": "tiendat",
+  "duration_sec": 45.0,
+  "sample": true,
+  "note": "Fixture mẫu minh họa (đội và số liệu giả định, không phải trận đấu thật). Đổi fixture là đổi nội dung, không sửa code template.",
+  "beats": [
+    {
+      "id": "b1",
+      "section": "Mở đầu",
+      "start_sec": 0,
+      "end_sec": 9,
+      "narration_display": "Sa bàn này đóng băng đúng khoảnh khắc đội Xanh chuyển trạng thái từ phòng ngự sang phản công.",
+      "narration_tts": "Sa bàn này đóng băng đúng khoảnh khắc đội Xanh chuyển trạng thái từ phòng ngự sang phản công."
+    },
+    {
+      "id": "b2",
+      "section": "Vòng khóa cầu thủ",
+      "start_sec": 9,
+      "end_sec": 18,
+      "narration_display": "Vòng vàng khóa chặt số 10 Quốc Bảo, cầu thủ chạm bóng nhiều nhất và chuyền chính xác tới 92 phần trăm.",
+      "narration_tts": "Vòng vàng khóa chặt số 10 Quốc Bảo, cầu thủ chạm bóng nhiều nhất và chuyền chính xác tới 92 phần trăm."
+    },
+    {
+      "id": "b3",
+      "section": "Đường chuyền xuyên tuyến",
+      "start_sec": 18,
+      "end_sec": 27,
+      "narration_display": "Mũi tên cong vẽ đường chuyền xuyên tuyến của Tuấn Anh, bóng đi từ giữa sân ra biên trong hai giây.",
+      "narration_tts": "Mũi tên cong vẽ đường chuyền xuyên tuyến của Tuấn Anh, bóng đi từ giữa sân ra biên trong hai giây."
+    },
+    {
+      "id": "b4",
+      "section": "Băng vào dứt điểm",
+      "start_sec": 27,
+      "end_sec": 36,
+      "narration_display": "Hoàng Nam băng vào khoảng trống sau lưng hậu vệ, sẵn sàng dứt điểm một chạm từ đường căng ngang.",
+      "narration_tts": "Hoàng Nam băng vào khoảng trống sau lưng hậu vệ, sẵn sàng dứt điểm một chạm từ đường căng ngang."
+    },
+    {
+      "id": "b5",
+      "section": "Kết luận",
+      "start_sec": 36,
+      "end_sec": 45,
+      "narration_display": "Một ý đồ rõ ràng, một đường chuyền đúng nhịp, và bàn thắng mở ra từ sự kiên nhẫn của cả đội.",
+      "narration_tts": "Một ý đồ rõ ràng, một đường chuyền đúng nhịp, và bàn thắng mở ra từ sự kiên nhẫn của cả đội."
+    }
+  ],
+  "word_timestamps": [
+    {
+      "word": "Sa",
+      "start": 0.2,
+      "end": 0.474
+    },
+    {
+      "word": "bàn",
+      "start": 0.474,
+      "end": 0.84
+    },
+    {
+      "word": "này",
+      "start": 0.84,
+      "end": 1.206
+    },
+    {
+      "word": "đóng",
+      "start": 1.206,
+      "end": 1.664
+    },
+    {
+      "word": "băng",
+      "start": 1.664,
+      "end": 2.121
+    },
+    {
+      "word": "đúng",
+      "start": 2.121,
+      "end": 2.579
+    },
+    {
+      "word": "khoảnh",
+      "start": 2.579,
+      "end": 3.219
+    },
+    {
+      "word": "khắc",
+      "start": 3.219,
+      "end": 3.677
+    },
+    {
+      "word": "đội",
+      "start": 3.677,
+      "end": 4.043
+    },
+    {
+      "word": "Xanh",
+      "start": 4.043,
+      "end": 4.5
+    },
+    {
+      "word": "chuyển",
+      "start": 4.5,
+      "end": 5.14
+    },
+    {
+      "word": "trạng",
+      "start": 5.14,
+      "end": 5.689
+    },
+    {
+      "word": "thái",
+      "start": 5.689,
+      "end": 6.147
+    },
+    {
+      "word": "từ",
+      "start": 6.147,
+      "end": 6.421
+    },
+    {
+      "word": "phòng",
+      "start": 6.421,
+      "end": 6.97
+    },
+    {
+      "word": "ngự",
+      "start": 6.97,
+      "end": 7.336
+    },
+    {
+      "word": "sang",
+      "start": 7.336,
+      "end": 7.794
+    },
+    {
+      "word": "phản",
+      "start": 7.794,
+      "end": 8.251
+    },
+    {
+      "word": "công.",
+      "start": 8.251,
+      "end": 8.8
+    },
+    {
+      "word": "Vòng",
+      "start": 9.2,
+      "end": 9.617
+    },
+    {
+      "word": "vàng",
+      "start": 9.617,
+      "end": 10.035
+    },
+    {
+      "word": "khóa",
+      "start": 10.035,
+      "end": 10.452
+    },
+    {
+      "word": "chặt",
+      "start": 10.452,
+      "end": 10.87
+    },
+    {
+      "word": "số",
+      "start": 10.87,
+      "end": 11.12
+    },
+    {
+      "word": "10",
+      "start": 11.12,
+      "end": 11.371
+    },
+    {
+      "word": "Quốc",
+      "start": 11.371,
+      "end": 11.788
+    },
+    {
+      "word": "Bảo,",
+      "start": 11.788,
+      "end": 12.206
+    },
+    {
+      "word": "cầu",
+      "start": 12.206,
+      "end": 12.54
+    },
+    {
+      "word": "thủ",
+      "start": 12.54,
+      "end": 12.874
+    },
+    {
+      "word": "chạm",
+      "start": 12.874,
+      "end": 13.291
+    },
+    {
+      "word": "bóng",
+      "start": 13.291,
+      "end": 13.709
+    },
+    {
+      "word": "nhiều",
+      "start": 13.709,
+      "end": 14.21
+    },
+    {
+      "word": "nhất",
+      "start": 14.21,
+      "end": 14.627
+    },
+    {
+      "word": "và",
+      "start": 14.627,
+      "end": 14.878
+    },
+    {
+      "word": "chuyền",
+      "start": 14.878,
+      "end": 15.462
+    },
+    {
+      "word": "chính",
+      "start": 15.462,
+      "end": 15.963
+    },
+    {
+      "word": "xác",
+      "start": 15.963,
+      "end": 16.297
+    },
+    {
+      "word": "tới",
+      "start": 16.297,
+      "end": 16.631
+    },
+    {
+      "word": "92",
+      "start": 16.631,
+      "end": 16.882
+    },
+    {
+      "word": "phần",
+      "start": 16.882,
+      "end": 17.299
+    },
+    {
+      "word": "trăm.",
+      "start": 17.299,
+      "end": 17.8
+    },
+    {
+      "word": "Mũi",
+      "start": 18.2,
+      "end": 18.547
+    },
+    {
+      "word": "tên",
+      "start": 18.547,
+      "end": 18.895
+    },
+    {
+      "word": "cong",
+      "start": 18.895,
+      "end": 19.329
+    },
+    {
+      "word": "vẽ",
+      "start": 19.329,
+      "end": 19.59
+    },
+    {
+      "word": "đường",
+      "start": 19.59,
+      "end": 20.111
+    },
+    {
+      "word": "chuyền",
+      "start": 20.111,
+      "end": 20.719
+    },
+    {
+      "word": "xuyên",
+      "start": 20.719,
+      "end": 21.24
+    },
+    {
+      "word": "tuyến",
+      "start": 21.24,
+      "end": 21.762
+    },
+    {
+      "word": "của",
+      "start": 21.762,
+      "end": 22.109
+    },
+    {
+      "word": "Tuấn",
+      "start": 22.109,
+      "end": 22.543
+    },
+    {
+      "word": "Anh,",
+      "start": 22.543,
+      "end": 22.978
+    },
+    {
+      "word": "bóng",
+      "start": 22.978,
+      "end": 23.412
+    },
+    {
+      "word": "đi",
+      "start": 23.412,
+      "end": 23.673
+    },
+    {
+      "word": "từ",
+      "start": 23.673,
+      "end": 23.933
+    },
+    {
+      "word": "giữa",
+      "start": 23.933,
+      "end": 24.368
+    },
+    {
+      "word": "sân",
+      "start": 24.368,
+      "end": 24.715
+    },
+    {
+      "word": "ra",
+      "start": 24.715,
+      "end": 24.976
+    },
+    {
+      "word": "biên",
+      "start": 24.976,
+      "end": 25.41
+    },
+    {
+      "word": "trong",
+      "start": 25.41,
+      "end": 25.931
+    },
+    {
+      "word": "hai",
+      "start": 25.931,
+      "end": 26.279
+    },
+    {
+      "word": "giây.",
+      "start": 26.279,
+      "end": 26.8
+    },
+    {
+      "word": "Hoàng",
+      "start": 27.2,
+      "end": 27.732
+    },
+    {
+      "word": "Nam",
+      "start": 27.732,
+      "end": 28.087
+    },
+    {
+      "word": "băng",
+      "start": 28.087,
+      "end": 28.53
+    },
+    {
+      "word": "vào",
+      "start": 28.53,
+      "end": 28.885
+    },
+    {
+      "word": "khoảng",
+      "start": 28.885,
+      "end": 29.505
+    },
+    {
+      "word": "trống",
+      "start": 29.505,
+      "end": 30.037
+    },
+    {
+      "word": "sau",
+      "start": 30.037,
+      "end": 30.392
+    },
+    {
+      "word": "lưng",
+      "start": 30.392,
+      "end": 30.835
+    },
+    {
+      "word": "hậu",
+      "start": 30.835,
+      "end": 31.19
+    },
+    {
+      "word": "vệ,",
+      "start": 31.19,
+      "end": 31.544
+    },
+    {
+      "word": "sẵn",
+      "start": 31.544,
+      "end": 31.899
+    },
+    {
+      "word": "sàng",
+      "start": 31.899,
+      "end": 32.342
+    },
+    {
+      "word": "dứt",
+      "start": 32.342,
+      "end": 32.697
+    },
+    {
+      "word": "điểm",
+      "start": 32.697,
+      "end": 33.14
+    },
+    {
+      "word": "một",
+      "start": 33.14,
+      "end": 33.495
+    },
+    {
+      "word": "chạm",
+      "start": 33.495,
+      "end": 33.938
+    },
+    {
+      "word": "từ",
+      "start": 33.938,
+      "end": 34.204
+    },
+    {
+      "word": "đường",
+      "start": 34.204,
+      "end": 34.736
+    },
+    {
+      "word": "căng",
+      "start": 34.736,
+      "end": 35.179
+    },
+    {
+      "word": "ngang.",
+      "start": 35.179,
+      "end": 35.8
+    },
+    {
+      "word": "Một",
+      "start": 36.2,
+      "end": 36.57
+    },
+    {
+      "word": "ý",
+      "start": 36.57,
+      "end": 36.755
+    },
+    {
+      "word": "đồ",
+      "start": 36.755,
+      "end": 37.032
+    },
+    {
+      "word": "rõ",
+      "start": 37.032,
+      "end": 37.31
+    },
+    {
+      "word": "ràng,",
+      "start": 37.31,
+      "end": 37.865
+    },
+    {
+      "word": "một",
+      "start": 37.865,
+      "end": 38.234
+    },
+    {
+      "word": "đường",
+      "start": 38.234,
+      "end": 38.789
+    },
+    {
+      "word": "chuyền",
+      "start": 38.789,
+      "end": 39.437
+    },
+    {
+      "word": "đúng",
+      "start": 39.437,
+      "end": 39.899
+    },
+    {
+      "word": "nhịp,",
+      "start": 39.899,
+      "end": 40.454
+    },
+    {
+      "word": "và",
+      "start": 40.454,
+      "end": 40.731
+    },
+    {
+      "word": "bàn",
+      "start": 40.731,
+      "end": 41.101
+    },
+    {
+      "word": "thắng",
+      "start": 41.101,
+      "end": 41.656
+    },
+    {
+      "word": "mở",
+      "start": 41.656,
+      "end": 41.933
+    },
+    {
+      "word": "ra",
+      "start": 41.933,
+      "end": 42.211
+    },
+    {
+      "word": "từ",
+      "start": 42.211,
+      "end": 42.488
+    },
+    {
+      "word": "sự",
+      "start": 42.488,
+      "end": 42.766
+    },
+    {
+      "word": "kiên",
+      "start": 42.766,
+      "end": 43.228
+    },
+    {
+      "word": "nhẫn",
+      "start": 43.228,
+      "end": 43.69
+    },
+    {
+      "word": "của",
+      "start": 43.69,
+      "end": 44.06
+    },
+    {
+      "word": "cả",
+      "start": 44.06,
+      "end": 44.338
+    },
+    {
+      "word": "đội.",
+      "start": 44.338,
+      "end": 44.8
+    }
+  ],
+  "cues": {
+    "freeze_label": {
+      "text": "ĐÓNG BĂNG KHUNG HÌNH",
+      "at_sec": 0.0,
+      "duration_sec": 45.0
+    },
+    "players": [
+      {
+        "id": "X1",
+        "name": "Văn An",
+        "number": 1,
+        "team": "home",
+        "x": 8,
+        "y": 50
+      },
+      {
+        "id": "X2",
+        "name": "Đức Huy",
+        "number": 6,
+        "team": "home",
+        "x": 30,
+        "y": 70
+      },
+      {
+        "id": "X3",
+        "name": "Tuấn Anh",
+        "number": 8,
+        "team": "home",
+        "x": 42,
+        "y": 50
+      },
+      {
+        "id": "X4",
+        "name": "Quốc Bảo",
+        "number": 10,
+        "team": "home",
+        "x": 55,
+        "y": 42
+      },
+      {
+        "id": "X5",
+        "name": "Hoàng Nam",
+        "number": 9,
+        "team": "home",
+        "x": 72,
+        "y": 50
+      },
+      {
+        "id": "D1",
+        "name": "Hậu vệ Đỏ",
+        "number": 4,
+        "team": "away",
+        "x": 62,
+        "y": 68
+      },
+      {
+        "id": "D2",
+        "name": "Hậu vệ Đỏ",
+        "number": 5,
+        "team": "away",
+        "x": 78,
+        "y": 30
+      },
+      {
+        "id": "D3",
+        "name": "Thủ môn Đỏ",
+        "number": 1,
+        "team": "away",
+        "x": 92,
+        "y": 50
+      }
+    ],
+    "passes": [
+      {
+        "from": "X3",
+        "to": "X5",
+        "at_sec": 18.0,
+        "duration_sec": 2.5,
+        "label": "Chuyền xuyên tuyến"
+      },
+      {
+        "from": "X5",
+        "to": "X4",
+        "at_sec": 27.0,
+        "duration_sec": 2.0,
+        "label": "Căng ngang"
+      }
+    ],
+    "highlights": [
+      {
+        "player": "X4",
+        "at_sec": 9.0,
+        "duration_sec": 9.0,
+        "label": "Quốc Bảo · số 10",
+        "stat": "Chuyền chính xác 92%"
+      },
+      {
+        "player": "X5",
+        "at_sec": 27.0,
+        "duration_sec": 9.0,
+        "label": "Hoàng Nam · số 9",
+        "stat": "Băng vào khoảng trống"
+      }
+    ],
+    "labels": [
+      {
+        "text": "Phản công 3 chạm",
+        "at_sec": 18.0,
+        "duration_sec": 9.0,
+        "x": 50,
+        "y": 81
+      },
+      {
+        "text": "Khoảng trống sau lưng hậu vệ",
+        "at_sec": 27.0,
+        "duration_sec": 9.0,
+        "x": 68,
+        "y": 81
+      }
+    ]
+  }
+}

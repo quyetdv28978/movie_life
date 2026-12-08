@@ -1,0 +1,546 @@
+{
+  "template": "sketchnote",
+  "title": "Một ý đổi đời: bắt đầu nhỏ, đều đặn mỗi ngày",
+  "channel": "Một Ý Đổi Đời",
+  "voice": "huu_dat",
+  "duration_sec": 45.0,
+  "sample": true,
+  "note": "Fixture mẫu minh họa, lời văn tự biên soạn (không trích nguyên văn sách có bản quyền). Đổi fixture là đổi nội dung, không sửa code template.",
+  "beats": [
+    {
+      "id": "b1",
+      "section": "Ý chính",
+      "start_sec": 0,
+      "end_sec": 9,
+      "narration_display": "Một ý đổi đời hôm nay: đừng đợi hoàn hảo, hãy bắt đầu nhỏ và đều đặn mỗi ngày.",
+      "narration_tts": "Một ý đổi đời hôm nay: đừng đợi hoàn hảo, hãy bắt đầu nhỏ và đều đặn mỗi ngày."
+    },
+    {
+      "id": "b2",
+      "section": "Bắt đầu nhỏ",
+      "start_sec": 9,
+      "end_sec": 18,
+      "narration_display": "Bước đầu tiên chỉ cần mười phút, nhỏ tới mức không thể viện cớ trì hoãn.",
+      "narration_tts": "Bước đầu tiên chỉ cần mười phút, nhỏ tới mức không thể viện cớ trì hoãn."
+    },
+    {
+      "id": "b3",
+      "section": "Đều đặn",
+      "start_sec": 18,
+      "end_sec": 27,
+      "narration_display": "Đều đặn thắng bùng nổ: một trang mỗi ngày thành một cuốn sách sau một năm.",
+      "narration_tts": "Đều đặn thắng bùng nổ: một trang mỗi ngày thành một cuốn sách sau một năm."
+    },
+    {
+      "id": "b4",
+      "section": "Ghi lại",
+      "start_sec": 27,
+      "end_sec": 36,
+      "narration_display": "Ghi lại mỗi tối ba dòng: hôm nay làm gì, học gì, và mai làm gì tiếp theo.",
+      "narration_tts": "Ghi lại mỗi tối ba dòng: hôm nay làm gì, học gì, và mai làm gì tiếp theo."
+    },
+    {
+      "id": "b5",
+      "section": "Kết",
+      "start_sec": 36,
+      "end_sec": 45,
+      "narration_display": "Đổi đời không phải một cú nhảy, mà là một nghìn bước nhỏ đi đúng hướng.",
+      "narration_tts": "Đổi đời không phải một cú nhảy, mà là một nghìn bước nhỏ đi đúng hướng."
+    }
+  ],
+  "word_timestamps": [
+    {
+      "word": "Một",
+      "start": 0.2,
+      "end": 0.635
+    },
+    {
+      "word": "ý",
+      "start": 0.635,
+      "end": 0.853
+    },
+    {
+      "word": "đổi",
+      "start": 0.853,
+      "end": 1.289
+    },
+    {
+      "word": "đời",
+      "start": 1.289,
+      "end": 1.724
+    },
+    {
+      "word": "hôm",
+      "start": 1.724,
+      "end": 2.159
+    },
+    {
+      "word": "nay:",
+      "start": 2.159,
+      "end": 2.704
+    },
+    {
+      "word": "đừng",
+      "start": 2.704,
+      "end": 3.248
+    },
+    {
+      "word": "đợi",
+      "start": 3.248,
+      "end": 3.684
+    },
+    {
+      "word": "hoàn",
+      "start": 3.684,
+      "end": 4.228
+    },
+    {
+      "word": "hảo,",
+      "start": 4.228,
+      "end": 4.772
+    },
+    {
+      "word": "hãy",
+      "start": 4.772,
+      "end": 5.208
+    },
+    {
+      "word": "bắt",
+      "start": 5.208,
+      "end": 5.643
+    },
+    {
+      "word": "đầu",
+      "start": 5.643,
+      "end": 6.078
+    },
+    {
+      "word": "nhỏ",
+      "start": 6.078,
+      "end": 6.514
+    },
+    {
+      "word": "và",
+      "start": 6.514,
+      "end": 6.841
+    },
+    {
+      "word": "đều",
+      "start": 6.841,
+      "end": 7.276
+    },
+    {
+      "word": "đặn",
+      "start": 7.276,
+      "end": 7.711
+    },
+    {
+      "word": "mỗi",
+      "start": 7.711,
+      "end": 8.147
+    },
+    {
+      "word": "ngày.",
+      "start": 8.147,
+      "end": 8.8
+    },
+    {
+      "word": "Bước",
+      "start": 9.2,
+      "end": 9.789
+    },
+    {
+      "word": "đầu",
+      "start": 9.789,
+      "end": 10.26
+    },
+    {
+      "word": "tiên",
+      "start": 10.26,
+      "end": 10.849
+    },
+    {
+      "word": "chỉ",
+      "start": 10.849,
+      "end": 11.321
+    },
+    {
+      "word": "cần",
+      "start": 11.321,
+      "end": 11.792
+    },
+    {
+      "word": "mười",
+      "start": 11.792,
+      "end": 12.381
+    },
+    {
+      "word": "phút,",
+      "start": 12.381,
+      "end": 13.088
+    },
+    {
+      "word": "nhỏ",
+      "start": 13.088,
+      "end": 13.559
+    },
+    {
+      "word": "tới",
+      "start": 13.559,
+      "end": 14.03
+    },
+    {
+      "word": "mức",
+      "start": 14.03,
+      "end": 14.501
+    },
+    {
+      "word": "không",
+      "start": 14.501,
+      "end": 15.208
+    },
+    {
+      "word": "thể",
+      "start": 15.208,
+      "end": 15.679
+    },
+    {
+      "word": "viện",
+      "start": 15.679,
+      "end": 16.268
+    },
+    {
+      "word": "cớ",
+      "start": 16.268,
+      "end": 16.622
+    },
+    {
+      "word": "trì",
+      "start": 16.622,
+      "end": 17.093
+    },
+    {
+      "word": "hoãn.",
+      "start": 17.093,
+      "end": 17.8
+    },
+    {
+      "word": "Đều",
+      "start": 18.2,
+      "end": 18.659
+    },
+    {
+      "word": "đặn",
+      "start": 18.659,
+      "end": 19.117
+    },
+    {
+      "word": "thắng",
+      "start": 19.117,
+      "end": 19.805
+    },
+    {
+      "word": "bùng",
+      "start": 19.805,
+      "end": 20.379
+    },
+    {
+      "word": "nổ:",
+      "start": 20.379,
+      "end": 20.837
+    },
+    {
+      "word": "một",
+      "start": 20.837,
+      "end": 21.296
+    },
+    {
+      "word": "trang",
+      "start": 21.296,
+      "end": 21.984
+    },
+    {
+      "word": "mỗi",
+      "start": 21.984,
+      "end": 22.443
+    },
+    {
+      "word": "ngày",
+      "start": 22.443,
+      "end": 23.016
+    },
+    {
+      "word": "thành",
+      "start": 23.016,
+      "end": 23.704
+    },
+    {
+      "word": "một",
+      "start": 23.704,
+      "end": 24.163
+    },
+    {
+      "word": "cuốn",
+      "start": 24.163,
+      "end": 24.736
+    },
+    {
+      "word": "sách",
+      "start": 24.736,
+      "end": 25.309
+    },
+    {
+      "word": "sau",
+      "start": 25.309,
+      "end": 25.768
+    },
+    {
+      "word": "một",
+      "start": 25.768,
+      "end": 26.227
+    },
+    {
+      "word": "năm.",
+      "start": 26.227,
+      "end": 26.8
+    },
+    {
+      "word": "Ghi",
+      "start": 27.2,
+      "end": 27.665
+    },
+    {
+      "word": "lại",
+      "start": 27.665,
+      "end": 28.13
+    },
+    {
+      "word": "mỗi",
+      "start": 28.13,
+      "end": 28.595
+    },
+    {
+      "word": "tối",
+      "start": 28.595,
+      "end": 29.059
+    },
+    {
+      "word": "ba",
+      "start": 29.059,
+      "end": 29.408
+    },
+    {
+      "word": "dòng:",
+      "start": 29.408,
+      "end": 30.105
+    },
+    {
+      "word": "hôm",
+      "start": 30.105,
+      "end": 30.57
+    },
+    {
+      "word": "nay",
+      "start": 30.57,
+      "end": 31.035
+    },
+    {
+      "word": "làm",
+      "start": 31.035,
+      "end": 31.5
+    },
+    {
+      "word": "gì,",
+      "start": 31.5,
+      "end": 31.965
+    },
+    {
+      "word": "học",
+      "start": 31.965,
+      "end": 32.43
+    },
+    {
+      "word": "gì,",
+      "start": 32.43,
+      "end": 32.895
+    },
+    {
+      "word": "và",
+      "start": 32.895,
+      "end": 33.243
+    },
+    {
+      "word": "mai",
+      "start": 33.243,
+      "end": 33.708
+    },
+    {
+      "word": "làm",
+      "start": 33.708,
+      "end": 34.173
+    },
+    {
+      "word": "gì",
+      "start": 34.173,
+      "end": 34.522
+    },
+    {
+      "word": "tiếp",
+      "start": 34.522,
+      "end": 35.103
+    },
+    {
+      "word": "theo.",
+      "start": 35.103,
+      "end": 35.8
+    },
+    {
+      "word": "Đổi",
+      "start": 36.2,
+      "end": 36.678
+    },
+    {
+      "word": "đời",
+      "start": 36.678,
+      "end": 37.156
+    },
+    {
+      "word": "không",
+      "start": 37.156,
+      "end": 37.872
+    },
+    {
+      "word": "phải",
+      "start": 37.872,
+      "end": 38.469
+    },
+    {
+      "word": "một",
+      "start": 38.469,
+      "end": 38.947
+    },
+    {
+      "word": "cú",
+      "start": 38.947,
+      "end": 39.306
+    },
+    {
+      "word": "nhảy,",
+      "start": 39.306,
+      "end": 40.022
+    },
+    {
+      "word": "mà",
+      "start": 40.022,
+      "end": 40.381
+    },
+    {
+      "word": "là",
+      "start": 40.381,
+      "end": 40.739
+    },
+    {
+      "word": "một",
+      "start": 40.739,
+      "end": 41.217
+    },
+    {
+      "word": "nghìn",
+      "start": 41.217,
+      "end": 41.933
+    },
+    {
+      "word": "bước",
+      "start": 41.933,
+      "end": 42.531
+    },
+    {
+      "word": "nhỏ",
+      "start": 42.531,
+      "end": 43.008
+    },
+    {
+      "word": "đi",
+      "start": 43.008,
+      "end": 43.367
+    },
+    {
+      "word": "đúng",
+      "start": 43.367,
+      "end": 43.964
+    },
+    {
+      "word": "hướng.",
+      "start": 43.964,
+      "end": 44.8
+    }
+  ],
+  "cues": {
+    "title": {
+      "text": "Bắt đầu nhỏ, đều đặn mỗi ngày",
+      "at_sec": 0.0,
+      "duration_sec": 45.0
+    },
+    "nodes": [
+      {
+        "id": "n0",
+        "title": "Ý chính",
+        "text": "Bắt đầu nhỏ, đều đặn mỗi ngày",
+        "x": 50,
+        "y": 26,
+        "at_sec": 0.0,
+        "duration_sec": 45.0
+      },
+      {
+        "id": "n1",
+        "title": "1 · Bắt đầu nhỏ",
+        "text": "Chỉ cần 10 phút, nhỏ tới mức không thể trì hoãn",
+        "x": 20,
+        "y": 62,
+        "at_sec": 9.0,
+        "duration_sec": 36.0
+      },
+      {
+        "id": "n2",
+        "title": "2 · Đều đặn",
+        "text": "Một trang mỗi ngày thành một cuốn sách sau một năm",
+        "x": 50,
+        "y": 68,
+        "at_sec": 18.0,
+        "duration_sec": 27.0
+      },
+      {
+        "id": "n3",
+        "title": "3 · Ghi lại",
+        "text": "Mỗi tối 3 dòng: làm gì, học gì, mai làm gì",
+        "x": 80,
+        "y": 62,
+        "at_sec": 27.0,
+        "duration_sec": 18.0
+      }
+    ],
+    "edges": [
+      {
+        "from": "n0",
+        "to": "n1",
+        "at_sec": 9.0,
+        "duration_sec": 2.0,
+        "label": ""
+      },
+      {
+        "from": "n0",
+        "to": "n2",
+        "at_sec": 18.0,
+        "duration_sec": 2.0,
+        "label": ""
+      },
+      {
+        "from": "n0",
+        "to": "n3",
+        "at_sec": 27.0,
+        "duration_sec": 2.0,
+        "label": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Telestrator — Bóng Đá Việt (M-13 #4511)</title>
+<style>
+  html,body{margin:0;padding:0;background:#062b16;overflow:hidden}
+  canvas{display:block;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+/* Telestrator template (M-13, #4511) — Bóng Đá Việt.
+ * window.render(t): pure deterministic 1920x1080 Canvas 2D frame for time t (seconds).
+ * Same t => same frame. No wall-clock calls, no unseeded randomness (seeded PRNG only).
+ * Input: fixture JSON (default telestrator_fixture.json in this dir) via ?fixture=,
+ * time via ?t=. Fixture shape documented in templates/render_t/README.md.
+ */
+var canvas = document.getElementById('stage');
+var ctx = canvas.getContext('2d');
+var W = 1920, H = 1080;
+var FIXTURE = null;
+window.__renderReady = false;
+window.__renderError = null;
+
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, p){ return a + (b - a) * p; }
+function mulberry32(seed){
+  var s = seed >>> 0;
+  return function(){
+    s = (s + 0x6D2B79F5) >>> 0;
+    var t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function easeInOut(p){ p = clamp(p, 0, 1); return p * p * (3 - 2 * p); }
+function fmtClock(t){
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function wrapLines(text, maxWidth, font){
+  ctx.font = font;
+  var words = String(text).split(/\s+/), lines = [], line = '';
+  for (var i = 0; i < words.length; i++){
+    var test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = words[i]; }
+    else { line = test; }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+/* Pitch geometry: x/y in fixture are 0..100 across the pitch rect. */
+var PITCH = { x: 80, y: 170, w: 1760, h: 700 };
+function px(x){ return PITCH.x + (x / 100) * PITCH.w; }
+function py(y){ return PITCH.y + (y / 100) * PITCH.h; }
+function playerPos(p){ return { x: px(p.x), y: py(p.y) }; }
+
+function drawPitch(){
+  var g = ctx.createLinearGradient(0, PITCH.y, 0, PITCH.y + PITCH.h);
+  g.addColorStop(0, '#0e6b34'); g.addColorStop(1, '#0a4d24');
+  ctx.fillStyle = g; ctx.fillRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PITCH.x, PITCH.y, PITCH.w, PITCH.h); ctx.clip();
+  for (var i = 0; i < 10; i++){
+    if (i % 2 === 0){ ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillRect(PITCH.x + i * PITCH.w / 10, PITCH.y, PITCH.w / 10, PITCH.h); }
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 4;
+  ctx.strokeRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
+  ctx.beginPath(); ctx.moveTo(PITCH.x + PITCH.w / 2, PITCH.y); ctx.lineTo(PITCH.x + PITCH.w / 2, PITCH.y + PITCH.h); ctx.stroke();
+  ctx.beginPath(); ctx.arc(PITCH.x + PITCH.w / 2, PITCH.y + PITCH.h / 2, 110, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeRect(PITCH.x, PITCH.y + 150, 260, 400);           /* home box  */
+  ctx.strokeRect(PITCH.x + PITCH.w - 260, PITCH.y + 150, 260, 400); /* away box */
+  ctx.strokeRect(PITCH.x, PITCH.y + 260, 110, 180);
+  ctx.strokeRect(PITCH.x + PITCH.w - 110, PITCH.y + 260, 110, 180);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('ĐỘI XANH  →  TẤN CÔNG', PITCH.x + PITCH.w / 2, PITCH.y - 14);
+}
+function drawPlayer(p, t){
+  var pos = playerPos(p);
+  var home = p.team === 'home';
+  ctx.beginPath(); ctx.arc(pos.x, pos.y, 34, 0, Math.PI * 2);
+  ctx.fillStyle = home ? '#1d4ed8' : '#dc2626';
+  ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(p.number), pos.x, pos.y + 1);
+  ctx.textBaseline = 'alphabetic';
+}
+function quadPoint(a, c, b, p){
+  var u = 1 - p;
+  return { x: u*u*a.x + 2*u*p*c.x + p*p*b.x, y: u*u*a.y + 2*u*p*c.y + p*p*b.y };
+}
+function drawPass(pass, players, t){
+  var from = null, to = null;
+  for (var i = 0; i < players.length; i++){
+    if (players[i].id === pass.from) from = players[i];
+    if (players[i].id === pass.to) to = players[i];
+  }
+  if (!from || !to) return;
+  var a = playerPos(from), b = playerPos(to);
+  var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 230 }; /* high arc: clears midfield players */
+  var p = clamp((t - pass.at_sec) / pass.duration_sec, 0, 1);
+  if (p <= 0) return;
+  var steps = Math.max(2, Math.floor(48 * p));
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(250,204,21,0.7)'; ctx.shadowBlur = 12;
+  ctx.beginPath();
+  for (var s = 0; s <= steps; s++){
+    var pt = quadPoint(a, mid, b, s / 48);
+    if (s === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+  }
+  ctx.stroke(); ctx.shadowBlur = 0;
+  var head = quadPoint(a, mid, b, p);
+  /* Arrowhead stops just short of the receiver so it never covers the shirt number. */
+  var tipP = Math.max(0, p - 0.035);
+  var tip = quadPoint(a, mid, b, tipP);
+  var before = quadPoint(a, mid, b, Math.max(0, tipP - 0.04));
+  var ang = Math.atan2(tip.y - before.y, tip.x - before.x);
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath();
+  ctx.moveTo(tip.x + Math.cos(ang) * 22, tip.y + Math.sin(ang) * 22);
+  ctx.lineTo(tip.x + Math.cos(ang + 2.6) * 20, tip.y + Math.sin(ang + 2.6) * 20);
+  ctx.lineTo(tip.x + Math.cos(ang - 2.6) * 20, tip.y + Math.sin(ang - 2.6) * 20);
+  ctx.closePath(); ctx.fill();
+  /* Ball travels with the arrow head, then settles into the receiver (hidden at p=1). */
+  if (p < 0.97){
+    ctx.beginPath(); ctx.arc(head.x, head.y, 11, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#111827'; ctx.stroke();
+  }
+  if (p > 0.35 && pass.label){
+    /* Label shows while the pass draws, then fades 3s after the pass ends
+       so two pass labels never stack on top of each other. */
+    var la = Math.min(clamp((t - (pass.at_sec + 0.35 * pass.duration_sec)) / 0.4, 0, 1),
+                      clamp((pass.at_sec + pass.duration_sec + 3 - t) / 0.5, 0, 1));
+    if (la <= 0) return;
+    ctx.save(); ctx.globalAlpha = la;
+    ctx.font = '700 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var lw = ctx.measureText(pass.label).width + 36;
+    var lx = clamp(mid.x - lw / 2, PITCH.x + 8, PITCH.x + PITCH.w - lw - 8), ly = mid.y - 66;
+    ctx.fillStyle = 'rgba(0,0,0,0.72)';
+    ctx.beginPath(); ctx.roundRect(lx, ly, lw, 46, 10); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.textAlign = 'center';
+    ctx.fillText(pass.label, lx + lw / 2, ly + 33);
+    ctx.restore();
+  }
+}
+function drawHighlight(hl, players, t){
+  var pl = null;
+  for (var i = 0; i < players.length; i++){ if (players[i].id === hl.player) pl = players[i]; }
+  if (!pl) return;
+  var p = clamp((t - hl.at_sec) / 0.6, 0, 1);
+  var vis = clamp((hl.at_sec + hl.duration_sec - t) / 0.6, 0, 1);
+  var a = Math.min(p, vis);
+  if (a <= 0) return;
+  var pos = playerPos(pl);
+  var pulse = 52 + 5 * Math.sin(t * 2.4); /* deterministic: pure function of t */
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.beginPath(); ctx.arc(pos.x, pos.y, pulse, 0, Math.PI * 2);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.beginPath(); ctx.arc(pos.x, pos.y, pulse + 12, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 3; ctx.stroke();
+  var label = hl.label + (hl.stat ? '  ·  ' + hl.stat : '');
+  ctx.font = '700 30px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var lw = ctx.measureText(label).width + 40;
+  var lx = clamp(pos.x - lw / 2, 60, W - lw - 60), ly = pos.y - 128;
+  ctx.fillStyle = 'rgba(0,0,0,0.78)';
+  ctx.beginPath(); ctx.roundRect(lx, ly, lw, 50, 10); ctx.fill();
+  ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+  ctx.fillText(label, lx + lw / 2, ly + 35);
+  ctx.restore();
+}
+function drawTimedLabel(lb, t){
+  var a = Math.min(clamp((t - lb.at_sec) / 0.5, 0, 1), clamp((lb.at_sec + lb.duration_sec - t) / 0.5, 0, 1));
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.font = '700 32px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var w = ctx.measureText(lb.text).width + 44;
+  var x = (lb.x / 100) * W - w / 2, y = (lb.y / 100) * H;
+  ctx.fillStyle = 'rgba(6,43,22,0.85)';
+  ctx.beginPath(); ctx.roundRect(x, y, w, 52, 12); ctx.fill();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+  ctx.fillText(lb.text, x + w / 2, y + 36);
+  ctx.restore();
+}
+function currentBeat(t){
+  if (!FIXTURE) return null;
+  for (var i = 0; i < FIXTURE.beats.length; i++){
+    var b = FIXTURE.beats[i];
+    if (t >= b.start_sec && t < b.end_sec) return b;
+  }
+  return FIXTURE.beats[FIXTURE.beats.length - 1];
+}
+function drawCaption(t){
+  var beat = currentBeat(t);
+  var barY = 936, barH = 108;
+  ctx.fillStyle = 'rgba(2,20,10,0.92)'; ctx.fillRect(0, barY, W, barH);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(0, barY, W, 4);
+  if (!beat) return;
+  var words = FIXTURE.word_timestamps.filter(function(wd){
+    return wd.start >= beat.start_sec - 0.01 && wd.end <= beat.end_sec + 0.01;
+  });
+  ctx.font = '600 34px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  /* Section label owns a fixed 300px column at the left (x 80..380) and
+     wraps to 2 lines, so it can never spill into the caption area, which
+     starts at x 404 (fix #4539: label overlapped caption at t=22.5). */
+  var LABEL_X = 80, LABEL_W = 300, CAPTION_X = LABEL_X + LABEL_W + 24;
+  var lines = [], line = [], lineW = 0, maxW = W - 80 - CAPTION_X;
+  words.forEach(function(wd){
+    var ww = ctx.measureText(wd.word + ' ').width;
+    if (lineW + ww > maxW && line.length){ lines.push({ words: line, w: lineW }); line = []; lineW = 0; }
+    line.push(wd); lineW += ww;
+  });
+  if (line.length) lines.push({ words: line, w: lineW });
+  var y = barY + 46;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  lines.forEach(function(ln){
+    var x = CAPTION_X + (maxW - ln.w) / 2;
+    ln.words.forEach(function(wd){
+      var ww = ctx.measureText(wd.word + ' ').width;
+      var active = t >= wd.start && t < wd.end;
+      if (active){
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(x - 4, y - 34, ctx.measureText(wd.word).width + 8, 44);
+        ctx.fillStyle = '#111827';
+      } else { ctx.fillStyle = '#ffffff'; }
+      ctx.fillText(wd.word, x, y);
+      x += ww;
+    });
+    y += 44;
+  });
+  ctx.fillStyle = '#a7f3d0';
+  var labelFont = '700 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  var labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  ctx.font = labelFont;
+  if (labelLines.some(function(ln){ return ctx.measureText(ln).width > LABEL_W; })){
+    labelFont = '700 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    labelLines = wrapLines(beat.section.toUpperCase(), LABEL_W, labelFont);
+  }
+  ctx.textAlign = 'center';
+  var labelY = barY + 63 - (labelLines.length - 1) * 16;
+  labelLines.forEach(function(ln, i){
+    ctx.fillText(ln, LABEL_X + LABEL_W / 2, labelY + i * 32);
+  });
+}
+function drawChrome(t){
+  ctx.fillStyle = '#052e16'; ctx.fillRect(0, 0, W, 96);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(0, 92, W, 4);
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 40px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(FIXTURE.title, 80, 60);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#facc15';
+  ctx.fillText(fmtClock(t) + '  ·  BÓNG ĐÁ VIỆT', W - 80, 60);
+  ctx.textAlign = 'center';
+  var fl = FIXTURE.cues.freeze_label;
+  if (fl){
+    ctx.font = '800 26px "Be Vietnam Pro","DejaVu Sans",sans-serif';
+    var w = ctx.measureText(fl.text).width + 36;
+    ctx.fillStyle = 'rgba(220,38,38,0.92)';
+    ctx.beginPath(); ctx.roundRect(80, 116, w, 42, 9); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(fl.text, 80 + w / 2, 145);
+  }
+  /* progress bar */
+  var p = clamp(t / FIXTURE.duration_sec, 0, 1);
+  ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(0, H - 8, W, 8);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(0, H - 8, W * p, 8);
+}
+window.render = function(t){
+  t = clamp(Number(t) || 0, 0, FIXTURE ? FIXTURE.duration_sec : 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#062b16'; ctx.fillRect(0, 0, W, H);
+  if (!FIXTURE){ ctx.fillStyle = '#ff0000'; ctx.font = '700 40px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Fixture chưa tải', W/2, H/2); return; }
+  drawPitch();
+  var players = FIXTURE.cues.players || [];
+  players.forEach(function(p){ drawPlayer(p, t); });
+  (FIXTURE.cues.passes || []).forEach(function(ps){ drawPass(ps, players, t); });
+  (FIXTURE.cues.highlights || []).forEach(function(hl){ drawHighlight(hl, players, t); });
+  (FIXTURE.cues.labels || []).forEach(function(lb){ drawTimedLabel(lb, t); });
+  drawChrome(t);
+  drawCaption(t);
+  window.__renderReady = true;
+};
+function boot(){
+  var q = new URLSearchParams(location.search);
+  var t0 = parseFloat(q.get('t') || '0');
+  var fx = q.get('fixture') || 'telestrator_fixture.json';
+  fetch(fx).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' loading ' + fx);
+    return r.json();
+  }).then(function(data){
+    FIXTURE = data;
+    document.title = data.title;
+    window.render(t0);
+  }).catch(function(err){
+    window.__renderError = String(err);
+    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 36px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Không tải được fixture: ' + err, W / 2, H / 2);
+  });
+}
+boot();
+</script>
+</body>
+</html>

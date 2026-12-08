@@ -1,0 +1,79 @@
+{
+  "template": "telestrator",
+  "duration_sec": 45.0,
+  "note": "Chỉ dùng tên preset có sẵn trong src/movie_life/tools/procedural_sfx.py (PRESET_BUILDERS). Render bằng render_sfx_timeline_wav(events, total_duration_sec).",
+  "events": [
+    {
+      "t": 0.1,
+      "type": "thump",
+      "gain": 0.7,
+      "pan": 0.0
+    },
+    {
+      "t": 0.2,
+      "type": "click",
+      "gain": 0.6,
+      "pan": 0.0
+    },
+    {
+      "t": 9.0,
+      "type": "pop",
+      "gain": 0.7,
+      "pan": -0.2
+    },
+    {
+      "t": 9.2,
+      "type": "marker_stroke",
+      "gain": 0.7,
+      "duration": 0.5,
+      "pan": -0.2
+    },
+    {
+      "t": 18.0,
+      "type": "whoosh",
+      "gain": 0.6,
+      "duration": 0.4,
+      "pan": -0.3
+    },
+    {
+      "t": 18.2,
+      "type": "marker_stroke",
+      "gain": 0.75,
+      "duration": 0.6,
+      "pan": 0.0
+    },
+    {
+      "t": 27.0,
+      "type": "whoosh",
+      "gain": 0.6,
+      "duration": 0.35,
+      "pan": 0.3
+    },
+    {
+      "t": 27.2,
+      "type": "marker_stroke",
+      "gain": 0.75,
+      "duration": 0.5,
+      "pan": 0.2
+    },
+    {
+      "t": 32.0,
+      "type": "ding",
+      "gain": 0.7,
+      "pan": 0.0
+    },
+    {
+      "t": 36.0,
+      "type": "click",
+      "gain": 0.6,
+      "pan": 0.0
+    },
+    {
+      "t": 44.0,
+      "type": "whoosh",
+      "gain": 0.5,
+      "duration": 0.5,
+      "pan": 0.0
+    }
+  ]
+}

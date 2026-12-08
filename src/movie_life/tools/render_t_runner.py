@@ -1,0 +1,858 @@
+"""0-Token M-13 `window.render(t)` Compiler & Lemo-Opuscar VPS CĐ4 Runner.
+
+Bridges `movie_life` (`script.json` + CĐ2 M-11 voice WAV + PhoWhisper `word_timestamps`
++ `procedural_sfx.py` + CĐ3 `.ass` + `self_review_render`) with `/opt/data/workspace/lemo-opuscar`
+(`core/render/video.mjs`) across all 4 channel-family templates:
+  1. `telestrator`          — Bóng Đá Việt (`ZeroTTS · Tiến Đạt`)
+  2. `visual-investigation` — Kỳ Án Châu Á (`VieNeu · Thanh Bình`) & Dấu Vết Xưa (`KorvaTTS · Hữu Đạt`)
+  3. `sketchnote`           — Một Ý Đổi Đời (`KorvaTTS · Hữu Đạt`)
+  4. `exploded-teardown`    — Mổ Xẻ Thiết Bị (`VieNeu · Hải Đăng`)
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unicodedata
+from pathlib import Path
+from typing import Any
+
+from movie_life import render as ml_render
+from movie_life.tools.procedural_sfx import PRESET_BUILDERS, render_sfx_timeline_wav
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+TEMPLATES_DIR = REPO_ROOT / "templates" / "render_t"
+DEFAULT_LEMO_ROOT = Path(os.environ.get("LEMO_OPUSCAR_HOME", "/opt/data/workspace/lemo-opuscar"))
+DEFAULT_BROWSERS_PATH = os.environ.get("PLAYWRIGHT_BROWSERS_PATH_LEMO", "/opt/data/.cache/ms-playwright")
+
+TEMPLATE_META: dict[str, dict[str, str]] = {
+    "telestrator": {
+        "html": "telestrator.html",
+        "channel": "Bóng Đá Việt",
+        "voice": "tiendat",
+    },
+    "visual-investigation": {
+        "html": "visual-investigation.html",
+        "channel": "Kỳ Án Châu Á",
+        "voice": "Thanh Bình",
+    },
+    "halftone-dossier": {
+        "html": "visual-investigation.html",
+        "channel": "Dấu Vết Xưa",
+        "voice": "huu_dat",
+    },
+    "archive-lighttable": {
+        "html": "visual-investigation.html",
+        "channel": "Dấu Vết Xưa",
+        "voice": "huu_dat",
+    },
+    "sketchnote": {
+        "html": "sketchnote.html",
+        "channel": "Một Ý Đổi Đời",
+        "voice": "huu_dat",
+    },
+    "exploded-teardown": {
+        "html": "exploded-teardown.html",
+        "channel": "Mổ Xẻ Thiết Bị",
+        "voice": "Hải Đăng",
+    },
+}
+
+
+def _norm_token(word: str) -> str:
+    s = unicodedata.normalize("NFC", str(word or "")).lower()
+    return re.sub(r"[^\w]+", "", s, flags=re.UNICODE)
+
+
+def _short_phrase(text: str, max_words: int = 7, max_chars: int = 44) -> str:
+    clean = re.sub(r"\s+", " ", str(text or "").strip())
+    if not clean:
+        return "Chi tiết trọng tâm"
+    first_clause = re.split(r"[.!?;:—–]", clean)[0].strip() or clean
+    words = first_clause.split()
+    out: list[str] = []
+    for w in words[:max_words]:
+        cand = " ".join([*out, w])
+        if len(cand) > max_chars and out:
+            break
+        out.append(w)
+    return " ".join(out).strip(", ") or words[0][:max_chars]
+
+
+def _fit_hold_window(text: str, at_sec: float, min_hold: float, total_dur: float) -> tuple[float, float]:
+    """Ensure `duration_sec >= required_reading_seconds(text)` inside `[0, total_dur]`."""
+    needed = max(float(min_hold), ml_render.required_reading_seconds(text) + 0.25)
+    needed = round(min(total_dur, needed), 3)
+    start = round(max(0.0, min(float(at_sec), total_dur - needed)), 3)
+    dur = round(min(total_dur - start, needed), 3)
+    return start, dur
+
+
+def align_script_beats_and_words(
+    script: dict[str, Any],
+    stt_words: list[dict[str, Any]] | None = None,
+    tts_report: dict[str, Any] | None = None,
+    total_duration_sec: float | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], float]:
+    """Build seamless `beats` (0..D) and PhoWhisper-aligned `word_timestamps` matching `narration_display`."""
+    raw_beats = list(script.get("beats") or [])
+    if not raw_beats:
+        raise ValueError("script.json must contain non-empty beats[]")
+
+    flat_stt: list[dict[str, Any]] = []
+    for w in stt_words or []:
+        tok = str(w.get("word") or "").strip()
+        if not tok:
+            continue
+        s = float(w.get("start", w.get("start_sec", 0.0)))
+        e = float(w.get("end", w.get("end_sec", s + 0.15)))
+        if e > s:
+            flat_stt.append({"word": tok, "norm": _norm_token(tok), "start": s, "end": e})
+
+    if total_duration_sec is not None and total_duration_sec > 0:
+        dur = round(float(total_duration_sec), 3)
+    elif flat_stt:
+        dur = round(max(float(raw_beats[-1].get("end_sec", 0.0)), flat_stt[-1]["end"] + 0.35), 3)
+    elif tts_report and float(tts_report.get("total_duration_sec") or 0) > 0:
+        dur = round(float(tts_report["total_duration_sec"]), 3)
+    else:
+        dur = round(float(script.get("duration_sec") or raw_beats[-1].get("end_sec") or 45.0), 3)
+
+    # Tokenize display narration per beat
+    beat_tokens: list[list[str]] = []
+    all_disp_tokens: list[tuple[int, int, str, str]] = []
+    for b_idx, b in enumerate(raw_beats):
+        disp = re.sub(r"\s+", " ", str(b.get("narration_display") or b.get("narration_tts") or "").strip())
+        toks = disp.split()
+        beat_tokens.append(toks)
+        for w_idx, tok in enumerate(toks):
+            all_disp_tokens.append((b_idx, w_idx, tok, _norm_token(tok)))
+
+    # Map display tokens onto PhoWhisper word timestamps via SequenceMatcher if available
+    mapped_times: list[tuple[float, float] | None] = [None] * len(all_disp_tokens)
+    if flat_stt and all_disp_tokens:
+        a_norms = [t[3] for t in all_disp_tokens]
+        b_norms = [w["norm"] for w in flat_stt]
+        sm = difflib.SequenceMatcher(a=a_norms, b=b_norms, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                for k in range(i2 - i1):
+                    sw = flat_stt[j1 + k]
+                    mapped_times[i1 + k] = (sw["start"], sw["end"])
+            elif tag == "replace" and (i2 - i1) == (j2 - j1):
+                for k in range(i2 - i1):
+                    sw = flat_stt[j1 + k]
+                    mapped_times[i1 + k] = (sw["start"], sw["end"])
+
+    # Determine seamless beat boundaries [0 .. dur]
+    n_beats = len(raw_beats)
+    beat_bounds: list[tuple[float, float]] = []
+    if any(m is not None for m in mapped_times):
+        # Infer beat start from first mapped token of each beat, falling back to proportional weights
+        total_words = max(1, len(all_disp_tokens))
+        starts: list[float] = [0.0] * n_beats
+        offset = 0
+        for b_idx, toks in enumerate(beat_tokens):
+            if b_idx == 0:
+                starts[0] = 0.0
+            else:
+                found: float | None = None
+                for k in range(len(toks)):
+                    mt = mapped_times[offset + k]
+                    if mt is not None:
+                        found = max(starts[b_idx - 1] + 1.0, mt[0] - 0.08)
+                        break
+                if found is None:
+                    found = dur * (offset / total_words)
+                starts[b_idx] = round(min(dur - (n_beats - b_idx) * 1.0, found), 3)
+            offset += len(toks)
+        for b_idx in range(n_beats):
+            s = 0.0 if b_idx == 0 else starts[b_idx]
+            e = dur if b_idx == n_beats - 1 else starts[b_idx + 1]
+            beat_bounds.append((round(s, 3), round(e, 3)))
+    else:
+        nom_total = sum(
+            max(1.0, float(b.get("end_sec", 0)) - float(b.get("start_sec", 0)))
+            for b in raw_beats
+        )
+        acc = 0.0
+        for b_idx, b in enumerate(raw_beats):
+            w_dur = max(1.0, float(b.get("end_sec", 0)) - float(b.get("start_sec", 0)))
+            s = 0.0 if b_idx == 0 else round(dur * (acc / nom_total), 3)
+            acc += w_dur
+            e = dur if b_idx == n_beats - 1 else round(dur * (acc / nom_total), 3)
+            beat_bounds.append((s, e))
+
+    beats_out: list[dict[str, Any]] = []
+    words_out: list[dict[str, Any]] = []
+    flat_offset = 0
+    for b_idx, (b, toks, (bs, be)) in enumerate(zip(raw_beats, beat_tokens, beat_bounds), start=1):
+        disp_str = " ".join(toks)
+        tts_str = re.sub(r"\s+", " ", str(b.get("narration_tts") or disp_str).strip())
+        sec_name = str(b.get("section") or f"Phần {b_idx}").strip()
+        beats_out.append(
+            {
+                "id": f"b{b_idx}",
+                "section": sec_name,
+                "start_sec": bs,
+                "end_sec": be,
+                "narration_display": disp_str,
+                "narration_tts": tts_str,
+            }
+        )
+        if not toks:
+            continue
+        pad_s = min(0.18, (be - bs) * 0.04)
+        win_s = bs + pad_s
+        win_e = be - pad_s
+        char_weights = [max(1, len(w)) for w in toks]
+        total_chars = sum(char_weights)
+        cur_t = win_s
+        for k, tok in enumerate(toks):
+            mt = mapped_times[flat_offset + k]
+            rem_tokens = len(toks) - k - 1
+            max_end = win_e - rem_tokens * 0.04
+            if mt is not None and win_s - 0.05 <= mt[0] < max_end:
+                ws = round(max(cur_t, mt[0]), 3)
+                we = round(min(max_end, max(ws + 0.04, mt[1])), 3)
+            else:
+                share = (win_e - win_s) * (char_weights[k] / total_chars)
+                ws = round(cur_t, 3)
+                we = round(min(max_end, max(ws + 0.04, ws + share * 0.92)), 3)
+            words_out.append({"word": tok, "start": ws, "end": we})
+            cur_t = round(min(max_end, we + 0.015), 3)
+        flat_offset += len(toks)
+
+    return beats_out, words_out, dur
+
+
+def compile_script_to_render_t(
+    script: dict[str, Any],
+    template: str,
+    *,
+    stt_words: list[dict[str, Any]] | None = None,
+    tts_report: dict[str, Any] | None = None,
+    duration_sec: float | None = None,
+    sidecar: dict[str, Any] | None = None,
+    mode: str | None = None,
+    voice: str | None = None,
+    channel: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """0-Token compiler: `script.json` (+ optional sidecar/PhoWhisper) -> `(fixture, sfx)`."""
+    if template not in TEMPLATE_META:
+        raise ValueError(f"Unknown render_t template {template!r}; expected {sorted(TEMPLATE_META)}")
+    meta = TEMPLATE_META[template]
+    beats, words, dur = align_script_beats_and_words(
+        script,
+        stt_words=stt_words,
+        tts_report=tts_report,
+        total_duration_sec=duration_sec,
+    )
+    resolved_voice = voice or meta["voice"]
+    resolved_channel = channel or str(script.get("series") or meta["channel"])
+    title = str(script.get("title_vi") or script.get("title") or resolved_channel).strip()
+    canonical_tpl = (
+        "visual-investigation"
+        if template in ("visual-investigation", "halftone-dossier", "archive-lighttable")
+        else template
+    )
+
+    events: list[dict[str, Any]] = []
+
+    def add_sfx(at_t: float, kind: str, gain: float = 0.7, duration: float | None = None, pan: float = 0.0) -> None:
+        if kind not in PRESET_BUILDERS:
+            raise ValueError(f"Invalid SFX preset {kind!r}")
+        t_clamped = round(max(0.02, min(dur - 0.15, float(at_t))), 3)
+        ev: dict[str, Any] = {"t": t_clamped, "type": kind, "gain": round(gain, 2), "pan": round(pan, 2)}
+        if duration is not None:
+            ev["duration"] = round(duration, 2)
+        events.append(ev)
+
+    cues: dict[str, Any]
+    if canonical_tpl == "visual-investigation":
+        vis_mode = mode or (
+            template if template in ("halftone-dossier", "archive-lighttable") else "visual-investigation"
+        )
+        ep_code = str(script.get("ep_id") or "CASE").upper()[:24]
+        sc_beats = {int(b.get("beat", i + 1)): b for i, b in enumerate((sidecar or {}).get("beats") or [])}
+        pins: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        docs: list[dict[str, Any]] = []
+        findings: list[dict[str, Any]] = []
+        stamps: list[dict[str, Any]] = []
+        pin_slots = [(24, 28), (74, 26), (26, 72), (75, 70), (50, 48)]
+
+        for idx, b in enumerate(beats):
+            sc_b = sc_beats.get(idx + 1, {})
+            ev_b = sc_b.get("evidence") or {}
+            px, py = pin_slots[idx % len(pin_slots)]
+            raw_anchors = sc_b.get("cd1_pin_anchors_1000") or ev_b.get("pins") or []
+            if raw_anchors:
+                px = round(clamp_num(float(raw_anchors[0].get("x", px * 10)) / 10.0, 14.0, 86.0), 1)
+                py = round(clamp_num(float(raw_anchors[0].get("y", py * 10)) / 10.0, 14.0, 82.0), 1)
+                p_label = _short_phrase(str(raw_anchors[0].get("label") or b["section"]), 6, 38)
+            else:
+                p_label = _short_phrase(f"{b['section']}: {b['narration_display']}", 6, 38)
+
+            p_at, p_dur = _fit_hold_window(p_label, b["start_sec"], dur - b["start_sec"], dur)
+            pin_id = f"p{idx + 1}"
+            pins.append(
+                {
+                    "id": pin_id,
+                    "tag": f"0{idx + 1}",
+                    "label": p_label,
+                    "x": px,
+                    "y": py,
+                    "at_sec": p_at,
+                    "duration_sec": p_dur,
+                }
+            )
+            add_sfx(b["start_sec"] + 0.08, "click", gain=0.62, pan=-0.2 if px < 50 else 0.2)
+            add_sfx(b["start_sec"] + 0.42, "marker_stroke", gain=0.68, duration=0.35, pan=0.15)
+
+            if idx > 0:
+                links.append(
+                    {
+                        "from": f"p{idx}",
+                        "to": pin_id,
+                        "at_sec": round(b["start_sec"] + 0.2, 3),
+                        "duration_sec": round(max(1.5, dur - (b["start_sec"] + 0.2)), 3),
+                        "draw_sec": 0.75,
+                    }
+                )
+                add_sfx(b["start_sec"] + 0.2, "whoosh", gain=0.55, duration=0.32)
+
+            hl_txt = str(ev_b.get("highlight_text") or _short_phrase(b["narration_display"], 9, 54)).strip()
+            doc_entry: dict[str, Any] = {
+                "source_tag": _short_phrase(str(ev_b.get("doc_source") or resolved_channel), 6, 40).upper(),
+                "title": _short_phrase(str(ev_b.get("doc_title") or b["section"]), 8, 48).upper(),
+                "excerpt": b["narration_display"][:170],
+                "highlight": hl_txt,
+            }
+            if sc_b.get("cd1_image"):
+                doc_entry["image"] = str(sc_b["cd1_image"])
+            docs.append(doc_entry)
+
+            f_txt = _short_phrase(hl_txt, 6, 38)
+            f_at, f_dur = _fit_hold_window(f_txt, b["start_sec"] + 0.3, dur - b["start_sec"] - 0.3, dur)
+            findings.append(
+                {
+                    "text": f_txt,
+                    "status": "unresolved" if ("không rõ" in b["narration_display"].lower() or "chưa" in b["narration_display"].lower()) else "verified",
+                    "at_sec": f_at,
+                    "duration_sec": f_dur,
+                }
+            )
+
+        stamp_txt = "ĐÃ ĐỐI CHIẾU HỒ SƠ" if vis_mode != "halftone-dossier" else "HỒ SƠ LƯU TRỮ"
+        st_at, st_dur = _fit_hold_window(stamp_txt, max(0.5, beats[-1]["start_sec"] + 0.35), 6.0, dur)
+        stamps.append({"text": stamp_txt, "x": 79, "y": 18, "angle_deg": -7, "at_sec": st_at, "duration_sec": st_dur})
+        add_sfx(st_at, "dossier_stamp", gain=0.88, pan=0.18)
+        if dur >= 12.0:
+            add_sfx(min(dur - 1.0, beats[-1]["start_sec"]), "heartbeat", gain=0.55)
+
+        cues = {
+            "mode": vis_mode,
+            "case_code": f"HỒ SƠ #{ep_code}",
+            "pins": pins,
+            "links": links,
+            "documents": docs,
+            "findings": findings,
+            "stamps": stamps,
+        }
+    elif canonical_tpl == "exploded-teardown":
+        layer_kinds = ["housing", "roller", "pcb", "sensor", "chassis"]
+        layer_Defaults = [
+            ("Vỏ mặt & Khe dẫn hướng", "Hợp kim nhôm · Khe chuẩn 1,2 mm"),
+            ("Cụm con lăn tách đơn", "Ma sát kép · Tách từng đơn vị"),
+            ("Bo mạch điều khiển FR-4", "Vi xử lý MCU-U1 · Xung kiểm tra"),
+            ("Cầu cảm biến quang kép", "Thu phát hồng ngoại · Đo 2 lớp"),
+            ("Khung đáy & Ngăn thu hồi", "Thép dập · Cách ly mẫu lỗi"),
+        ]
+        layers = []
+        callouts = []
+        for idx, (kind, (def_name, def_spec)) in enumerate(zip(layer_kinds, layer_Defaults)):
+            lid = f"L{idx + 1}"
+            layers.append(
+                {
+                    "id": lid,
+                    "kind": kind,
+                    "name": def_name,
+                    "spec": def_spec,
+                    "width_units": 225 - (10 if kind == "pcb" else 0),
+                    "depth_units": 145 - (8 if kind == "pcb" else 0),
+                    "thickness_px": 16 if kind == "pcb" else 22,
+                }
+            )
+        add_sfx(2.2, "whoosh", gain=0.68, duration=0.45)
+        add_sfx(2.6, "clack", gain=0.65, pan=-0.15)
+
+        for idx, b in enumerate(beats[:4]):
+            lid = f"L{min(idx + 1, len(layers))}"
+            c_name = _short_phrase(b["section"], 5, 32)
+            c_spec = layer_Defaults[min(idx, len(layer_Defaults) - 1)][1]
+            c_detail = _short_phrase(b["narration_display"], 9, 54)
+            c_at, c_dur = _fit_hold_window(
+                f"{c_name} {c_spec}",
+                b["start_sec"] + 0.2,
+                max(6.5, b["end_sec"] - b["start_sec"] - 0.2),
+                dur,
+            )
+            callouts.append(
+                {
+                    "index": f"0{idx + 1}",
+                    "layer": lid,
+                    "slot": idx % 4,
+                    "name": c_name,
+                    "spec": c_spec,
+                    "detail": c_detail,
+                    "at_sec": c_at,
+                    "duration_sec": c_dur,
+                }
+            )
+            add_sfx(c_at, "click", gain=0.62, pan=0.22)
+            add_sfx(c_at + 0.25, "pen_scratch", gain=0.65, duration=0.35, pan=0.25)
+
+        dim_text = "SAI SỐ ĐO < 0,05 mm"
+        dm_at, dm_dur = _fit_hold_window(dim_text, max(3.0, dur * 0.25), max(8.0, dur * 0.55), dur)
+        close_at = round(max(dur - 5.2, dur * 0.84), 2)
+        add_sfx(close_at, "whoosh", gain=0.62, duration=0.38)
+        add_sfx(min(dur - 0.6, close_at + 2.2), "thump", gain=0.72)
+        cues = {
+            "surface": mode if mode in ("studio", "whiteboard") else "studio",
+            "open_at_sec": 2.0,
+            "open_duration_sec": 4.2,
+            "close_at_sec": close_at,
+            "close_duration_sec": 3.4,
+            "layers": layers,
+            "callouts": callouts,
+            "dimensions": [{"text": dim_text, "span_px": 132, "at_sec": dm_at, "duration_sec": dm_dur}],
+        }
+    elif canonical_tpl == "telestrator":
+        players = [
+            {"id": "H1", "name": "Thủ môn", "number": 1, "team": "home", "x": 10, "y": 50},
+            {"id": "H2", "name": "Hậu vệ", "number": 4, "team": "home", "x": 28, "y": 32},
+            {"id": "H3", "name": "Tiền vệ trụ", "number": 8, "team": "home", "x": 44, "y": 52},
+            {"id": "H4", "name": "Nhạc trưởng", "number": 10, "team": "home", "x": 60, "y": 36},
+            {"id": "H5", "name": "Tiền đạo", "number": 9, "team": "home", "x": 78, "y": 48},
+            {"id": "A1", "name": "Trung vệ Đỏ", "number": 5, "team": "away", "x": 72, "y": 38},
+            {"id": "A2", "name": "Hậu vệ Đỏ", "number": 3, "team": "away", "x": 68, "y": 64},
+            {"id": "A3", "name": "Thủ môn Đỏ", "number": 23, "team": "away", "x": 92, "y": 50},
+        ]
+        passes = []
+        highlights = []
+        labels = []
+        chain = [("H2", "H3"), ("H3", "H4"), ("H4", "H5")]
+        for idx, b in enumerate(beats):
+            if idx < len(chain):
+                passes.append(
+                    {
+                        "from": chain[idx][0],
+                        "to": chain[idx][1],
+                        "at_sec": round(b["start_sec"] + 0.4, 3),
+                        "duration_sec": round(min(2.6, (b["end_sec"] - b["start_sec"]) * 0.45), 3),
+                        "label": _short_phrase(b["section"], 4, 26),
+                    }
+                )
+                add_sfx(b["start_sec"] + 0.4, "marker_stroke", gain=0.75, duration=0.45)
+            hl_label = _short_phrase(b["section"], 4, 24)
+            hl_stat = _short_phrase(b["narration_display"], 5, 28)
+            h_at, h_dur = _fit_hold_window(
+                f"{hl_label} {hl_stat}", b["start_sec"], b["end_sec"] - b["start_sec"], dur
+            )
+            highlights.append(
+                {
+                    "player": players[min(idx + 1, 4)]["id"],
+                    "at_sec": h_at,
+                    "duration_sec": h_dur,
+                    "label": hl_label,
+                    "stat": hl_stat,
+                }
+            )
+            add_sfx(b["start_sec"] + 0.1, "pop", gain=0.65)
+        lb_txt = _short_phrase(title, 6, 36)
+        l_at, l_dur = _fit_hold_window(lb_txt, beats[0]["start_sec"] + 0.5, min(12.0, dur * 0.4), dur)
+        labels.append({"text": lb_txt, "at_sec": l_at, "duration_sec": l_dur, "x": 50, "y": 82})
+        cues = {
+            "freeze_label": {"text": "PHÂN TÍCH SA BÀN", "at_sec": 0.0, "duration_sec": dur},
+            "players": players,
+            "passes": passes,
+            "highlights": highlights,
+            "labels": labels,
+        }
+    else:  # sketchnote
+        node_coords = [(50, 28), (22, 62), (50, 62), (78, 62), (50, 81)]
+        nodes = []
+        edges = []
+        for idx, b in enumerate(beats[: len(node_coords)]):
+            nx, ny = node_coords[idx]
+            n_title = f"{idx + 1} · {_short_phrase(b['section'], 4, 24)}" if idx > 0 else _short_phrase(b["section"], 5, 28)
+            n_text = _short_phrase(b["narration_display"], 7, 42)
+            n_at, n_dur = _fit_hold_window(f"{n_title} {n_text}", b["start_sec"], dur - b["start_sec"], dur)
+            nid = f"n{idx}"
+            nodes.append(
+                {
+                    "id": nid,
+                    "title": n_title,
+                    "text": n_text,
+                    "x": nx,
+                    "y": ny,
+                    "at_sec": n_at,
+                    "duration_sec": n_dur,
+                }
+            )
+            add_sfx(n_at + 0.08, "pen_scratch", gain=0.7, duration=0.4)
+            if idx > 0:
+                edges.append(
+                    {
+                        "from": "n0" if idx <= 3 else "n2",
+                        "to": nid,
+                        "at_sec": round(n_at + 0.15, 3),
+                        "duration_sec": 1.4,
+                    }
+                )
+                add_sfx(n_at + 0.15, "marker_stroke", gain=0.68, duration=0.32)
+        cues = {
+            "title": {"text": _short_phrase(title, 6, 38), "at_sec": 0.0, "duration_sec": dur},
+            "nodes": nodes,
+            "edges": edges,
+        }
+
+    events.sort(key=lambda e: float(e["t"]))
+    fixture = {
+        "template": canonical_tpl,
+        "title": title,
+        "channel": resolved_channel,
+        "voice": resolved_voice,
+        "duration_sec": dur,
+        "sample": True,
+        "beats": beats,
+        "word_timestamps": words,
+        "cues": cues,
+    }
+    sfx = {
+        "template": canonical_tpl,
+        "duration_sec": dur,
+        "events": events,
+    }
+    return fixture, sfx
+
+
+def clamp_num(val: float, lo: float, hi: float) -> float:
+    return lo if val < lo else (hi if val > hi else val)
+
+
+def stage_lemo_demo(
+    template: str,
+    fixture: dict[str, Any],
+    demo_dir: Path,
+    *,
+    templates_dir: Path = TEMPLATES_DIR,
+    assets_dir: Path | None = None,
+    show_captions: bool = False,
+) -> Path:
+    """Stage `<demo_dir>/index.html` + `fixture.json` compatible with Lemo-Opuscar `video.mjs`."""
+    if template not in TEMPLATE_META:
+        raise ValueError(f"Unknown template {template!r}")
+    demo_dir.mkdir(parents=True, exist_ok=True)
+    html_src = (templates_dir / TEMPLATE_META[template]["html"]).read_text(encoding="utf-8")
+
+    # Ensure Builder's PR #38 templates (telestrator.html / sketchnote.html) also satisfy Lemo-Opuscar's
+    # window.READY / window.DUR contract and suppress built-in caption bar when CĐ4 burns .ass subtitles.
+    adapter_snippet = (
+        f"\n<script>\n"
+        f"/* Lemo-Opuscar M-13 stage adapter */\n"
+        f"(function(){{\n"
+        f"  window.DUR = {float(fixture['duration_sec']):.3f};\n"
+        f"  var _ hideCap = {'true' if not show_captions else 'false'};\n"
+        .replace("_ hideCap", "_hideCap")
+        + "  if (_hideCap && typeof window.drawCaption === 'function') {\n"
+        "    window.drawCaption = function(){};\n"
+        "  }\n"
+        "  var _origRender = window.render;\n"
+        "  if (typeof _origRender === 'function') {\n"
+        "    window.render = function(t){\n"
+        "      if (_hideCap && typeof window.drawCaption === 'function') { window.drawCaption = function(){}; }\n"
+        "      var r = _origRender(t);\n"
+        "      if (window.__renderReady) { window.READY = true; }\n"
+        "      return r;\n"
+        "    };\n"
+        "  }\n"
+        "  if (window.__renderReady) { window.READY = true; }\n"
+        "})();\n"
+        "</script>\n"
+    )
+    patched_html = html_src.replace("</body>", adapter_snippet + "</body>")
+    index_path = demo_dir / "index.html"
+    index_path.write_text(patched_html, encoding="utf-8")
+
+    fx_path = demo_dir / "fixture.json"
+    fx_path.write_text(json.dumps(fixture, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if assets_dir and assets_dir.is_dir():
+        for item in assets_dir.iterdir():
+            if item.is_file():
+                dst = demo_dir / item.name
+                if not dst.exists():
+                    shutil.copy2(item, dst)
+    return index_path
+
+
+def render_lemo_video_bed(
+    demo_dir: Path,
+    out_video_mp4: Path,
+    *,
+    fps: int = 30,
+    workers: int = 3,
+    size: str = "1920x1080",
+    show_captions: bool = False,
+    lemo_root: Path = DEFAULT_LEMO_ROOT,
+) -> dict[str, Any]:
+    """Render deterministic frame-by-frame MP4 using Lemo-Opuscar `core/render/video.mjs`."""
+    video_mjs = lemo_root / "core" / "render" / "video.mjs"
+    if not video_mjs.is_file():
+        raise FileNotFoundError(f"Lemo-Opuscar video.mjs missing at {video_mjs}")
+    out_video_mp4.parent.mkdir(parents=True, exist_ok=True)
+    query = f"fixture=fixture.json&captions={'1' if show_captions else '0'}"
+    env = os.environ.copy()
+    if Path(DEFAULT_BROWSERS_PATH).is_dir():
+        env["PLAYWRIGHT_BROWSERS_PATH"] = DEFAULT_BROWSERS_PATH
+
+    cmd = [
+        "node",
+        str(video_mjs),
+        str(demo_dir.resolve()),
+        "--fps",
+        str(fps),
+        "--workers",
+        str(workers),
+        "--size",
+        size,
+        "--q",
+        query,
+        "--out",
+        str(out_video_mp4.resolve()),
+    ]
+    res = subprocess.run(cmd, cwd=str(lemo_root), env=env, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"Lemo-Opuscar video.mjs failed (exit {res.returncode}):\n"
+            f"STDOUT: {res.stdout[-600:]}\nSTDERR: {res.stderr[-800:]}"
+        )
+    return {
+        "video_mp4": str(out_video_mp4),
+        "bytes": out_video_mp4.stat().st_size,
+        "fps": fps,
+        "workers": workers,
+    }
+
+
+def mix_narration_with_sfx(
+    narration_wav: Path,
+    sfx_events: list[dict[str, Any]],
+    duration_sec: float,
+    out_mix_wav: Path,
+    *,
+    sfx_gain_db: float = -16.0,
+) -> dict[str, Any]:
+    """Render procedural Foley timeline WAV (MIT) and mix gently under narration WAV."""
+    out_mix_wav.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        foley_wav = Path(td) / "foley_48k.wav"
+        sfx_rep = render_sfx_timeline_wav(
+            events=sfx_events,
+            total_duration_sec=duration_sec,
+            out_wav=foley_wav,
+        )
+        af = (
+            f"[0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+            f"apad=whole_dur={duration_sec:.3f}[vo];"
+            f"[1:a]volume={sfx_gain_db:.1f}dB[fx];"
+            f"[vo][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(narration_wav),
+                "-i",
+                str(foley_wav),
+                "-filter_complex",
+                af,
+                "-map",
+                "[aout]",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                "-t",
+                f"{duration_sec:.3f}",
+                str(out_mix_wav),
+            ],
+            check=True,
+        )
+    return {
+        "mix_wav": str(out_mix_wav),
+        "sfx_events_rendered": sfx_rep["events_rendered"],
+        "sfx_gain_db": sfx_gain_db,
+        "bytes": out_mix_wav.stat().st_size,
+    }
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Compile & render 0-token M-13 window.render(t) episode")
+    ap.add_argument("--template", required=True, choices=sorted(TEMPLATE_META))
+    ap.add_argument("--script", type=Path, help="Path to CĐ0 script.json (optional if --fixture given)")
+    ap.add_argument("--fixture", type=Path, help="Pre-built fixture JSON")
+    ap.add_argument("--sfx", type=Path, help="Pre-built SFX JSON")
+    ap.add_argument("--stt-json", type=Path, help="Optional PhoWhisper phowhisper_stt.json")
+    ap.add_argument("--tts-report", type=Path, help="Optional CĐ2 tts_report.json")
+    ap.add_argument("--sidecar", type=Path, help="Optional aligned evidence/formation sidecar JSON")
+    ap.add_argument("--assets-dir", type=Path, help="Optional CĐ1 images directory")
+    ap.add_argument("--narration-wav", type=Path, help="Real CĐ2 M-11 voice WAV")
+    ap.add_argument("--ass", type=Path, help="Optional CĐ3 .ass subtitle file to burn & verify")
+    ap.add_argument("--out-mp4", type=Path, required=True, help="Output MP4 path")
+    ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--mode", default=None, help="Optional visual sub-mode")
+    args = ap.parse_args(argv)
+
+    if args.fixture:
+        fixture = json.loads(args.fixture.read_text(encoding="utf-8"))
+        sfx = (
+            json.loads(args.sfx.read_text(encoding="utf-8"))
+            if args.sfx and args.sfx.is_file()
+            else {"template": args.template, "duration_sec": fixture["duration_sec"], "events": []}
+        )
+    else:
+        if not args.script:
+            raise SystemExit("Either --script or --fixture is required")
+        script = json.loads(args.script.read_text(encoding="utf-8"))
+        stt_words = None
+        if args.stt_json and args.stt_json.is_file():
+            stt_data = json.loads(args.stt_json.read_text(encoding="utf-8"))
+            stt_words = stt_data.get("words") if isinstance(stt_data, dict) else stt_data
+        tts_rep = json.loads(args.tts_report.read_text(encoding="utf-8")) if args.tts_report and args.tts_report.is_file() else None
+        sidecar = json.loads(args.sidecar.read_text(encoding="utf-8")) if args.sidecar and args.sidecar.is_file() else None
+        wav_dur = ml_render.probe_media_duration(args.narration_wav) if args.narration_wav and args.narration_wav.is_file() else None
+        fixture, sfx = compile_script_to_render_t(
+            script,
+            args.template,
+            stt_words=stt_words,
+            tts_report=tts_rep,
+            duration_sec=wav_dur,
+            sidecar=sidecar,
+            mode=args.mode,
+        )
+
+    dur = float(fixture["duration_sec"])
+    burn_ass = bool(args.ass and args.ass.is_file())
+    out_dir = args.out_mp4.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="m13_lemo_") as td:
+        tdir = Path(td)
+        demo_dir = tdir / "demo"
+        stage_lemo_demo(
+            args.template,
+            fixture,
+            demo_dir,
+            assets_dir=args.assets_dir,
+            show_captions=not burn_ass,
+        )
+        raw_bed = tdir / "raw_bed.mp4"
+        render_lemo_video_bed(
+            demo_dir,
+            raw_bed,
+            fps=args.fps,
+            workers=args.workers,
+            show_captions=not burn_ass,
+        )
+        # Add subtle Lemo temporal grain (c0s=2) so H.264 blocks stay smooth & 0 exact-dup frames
+        grained_bed = tdir / "grained_bed.mp4"
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(raw_bed),
+                "-vf",
+                "noise=c0s=2:allf=t,format=yuv420p",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                "17",
+                str(grained_bed),
+            ],
+            check=True,
+        )
+        if args.narration_wav and args.narration_wav.is_file():
+            mix_wav = tdir / "narration_plus_foley.wav"
+            mix_narration_with_sfx(args.narration_wav, sfx["events"], dur, mix_wav)
+            norm_m4a = tdir / "audio_norm.m4a"
+            ml_render.pre_normalize_audio(audio_in=mix_wav, out_audio=norm_m4a)
+            ml_render.render_b2_episode(
+                video_in=grained_bed,
+                audio_in=norm_m4a,
+                out_mp4=args.out_mp4,
+                ass_path=args.ass if burn_ass else None,
+                vertical=False,
+                audio_pre_normalized=True,
+            )
+        else:
+            foley_wav = tdir / "foley_only.wav"
+            render_sfx_timeline_wav(sfx["events"], dur, foley_wav)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(grained_bed),
+                    "-i",
+                    str(foley_wav),
+                    "-c:v",
+                    "copy",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-movflags",
+                    "+faststart",
+                    "-shortest",
+                    str(args.out_mp4),
+                ],
+                check=True,
+            )
+
+    print(json.dumps({"ok": True, "out_mp4": str(args.out_mp4), "sha256": sha256_file(args.out_mp4)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

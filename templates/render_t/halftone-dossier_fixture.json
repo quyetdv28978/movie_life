@@ -1,0 +1,740 @@
+{
+  "template": "visual-investigation",
+  "title": "Hồ sơ sử liệu: lời cẩn án trên bàn khảo cứu cổ",
+  "channel": "Dấu Vết Xưa",
+  "voice": "huu_dat",
+  "duration_sec": 45.0,
+  "sample": true,
+  "note": "Fixture mẫu chế độ halftone-dossier cho kênh Dấu Vết Xưa (KorvaTTS · huu_dat).",
+  "beats": [
+    {
+      "id": "b1",
+      "section": "Mở quyển sử cũ",
+      "start_sec": 0.0,
+      "end_sec": 9.0,
+      "narration_display": "Trên mặt giấy hồ sơ cổ in tram chấm, từng trang sử liệu hiện ra rõ nét cùng dấu mục lục khảo cứu.",
+      "narration_tts": "Trên mặt giấy hồ sơ cổ in tram chấm, từng trang sử liệu hiện ra rõ nét cùng dấu mục lục khảo cứu."
+    },
+    {
+      "id": "b2",
+      "section": "Quyển thi trường Hương",
+      "start_sec": 9.0,
+      "end_sec": 18.0,
+      "narration_display": "Mắt xích đầu tiên nằm ở ký hiệu giấy đóng quyển thi, chi tiết nhỏ làm xoay chuyển cả kỳ khảo hạch.",
+      "narration_tts": "Mắt xích đầu tiên nằm ở ký hiệu giấy đóng quyển thi, chi tiết nhỏ làm xoay chuyển cả kỳ khảo hạch."
+    },
+    {
+      "id": "b3",
+      "section": "Đường dây phê duyệt",
+      "start_sec": 18.0,
+      "end_sec": 27.0,
+      "narration_display": "Sợi chỉ đỏ nối từ lời gửi gắm trước ngày lên đường tới bản danh sách trúng cách nơi trường thi.",
+      "narration_tts": "Sợi chỉ đỏ nối từ lời gửi gắm trước ngày lên đường tới bản danh sách trúng cách nơi trường thi."
+    },
+    {
+      "id": "b4",
+      "section": "Lời cẩn án thẳng thắn",
+      "start_sec": 27.0,
+      "end_sec": 36.0,
+      "narration_display": "Sử quan đời sau đặt câu hỏi nghiêm cẩn về phép nước khi hai bên cùng dự phần mà trách nhiệm chẳng cân.",
+      "narration_tts": "Sử quan đời sau đặt câu hỏi nghiêm cẩn về phép nước khi hai bên cùng dự phần mà trách nhiệm chẳng cân."
+    },
+    {
+      "id": "b5",
+      "section": "Dấu mộc khép hồ sơ",
+      "start_sec": 36.0,
+      "end_sec": 45.0,
+      "narration_display": "Con dấu lưu trữ đóng xuống khép lại trang án xưa, giữ nguyên ranh giới giữa chính sử và điều chưa chép rõ.",
+      "narration_tts": "Con dấu lưu trữ đóng xuống khép lại trang án xưa, giữ nguyên ranh giới giữa chính sử và điều chưa chép rõ."
+    }
+  ],
+  "word_timestamps": [
+    {
+      "word": "Trên",
+      "start": 0.18,
+      "end": 0.604
+    },
+    {
+      "word": "mặt",
+      "start": 0.619,
+      "end": 0.937
+    },
+    {
+      "word": "giấy",
+      "start": 0.952,
+      "end": 1.376
+    },
+    {
+      "word": "hồ",
+      "start": 1.391,
+      "end": 1.603
+    },
+    {
+      "word": "sơ",
+      "start": 1.618,
+      "end": 1.83
+    },
+    {
+      "word": "cổ",
+      "start": 1.845,
+      "end": 2.057
+    },
+    {
+      "word": "in",
+      "start": 2.072,
+      "end": 2.284
+    },
+    {
+      "word": "tram",
+      "start": 2.299,
+      "end": 2.723
+    },
+    {
+      "word": "chấm,",
+      "start": 2.738,
+      "end": 3.268
+    },
+    {
+      "word": "từng",
+      "start": 3.283,
+      "end": 3.707
+    },
+    {
+      "word": "trang",
+      "start": 3.722,
+      "end": 4.252
+    },
+    {
+      "word": "sử",
+      "start": 4.267,
+      "end": 4.479
+    },
+    {
+      "word": "liệu",
+      "start": 4.494,
+      "end": 4.918
+    },
+    {
+      "word": "hiện",
+      "start": 4.933,
+      "end": 5.357
+    },
+    {
+      "word": "ra",
+      "start": 5.372,
+      "end": 5.584
+    },
+    {
+      "word": "rõ",
+      "start": 5.599,
+      "end": 5.811
+    },
+    {
+      "word": "nét",
+      "start": 5.826,
+      "end": 6.144
+    },
+    {
+      "word": "cùng",
+      "start": 6.159,
+      "end": 6.583
+    },
+    {
+      "word": "dấu",
+      "start": 6.598,
+      "end": 6.916
+    },
+    {
+      "word": "mục",
+      "start": 6.931,
+      "end": 7.249
+    },
+    {
+      "word": "lục",
+      "start": 7.264,
+      "end": 7.582
+    },
+    {
+      "word": "khảo",
+      "start": 7.597,
+      "end": 8.021
+    },
+    {
+      "word": "cứu.",
+      "start": 8.036,
+      "end": 8.46
+    },
+    {
+      "word": "Mắt",
+      "start": 9.18,
+      "end": 9.49
+    },
+    {
+      "word": "xích",
+      "start": 9.505,
+      "end": 9.918
+    },
+    {
+      "word": "đầu",
+      "start": 9.933,
+      "end": 10.243
+    },
+    {
+      "word": "tiên",
+      "start": 10.258,
+      "end": 10.671
+    },
+    {
+      "word": "nằm",
+      "start": 10.686,
+      "end": 10.996
+    },
+    {
+      "word": "ở",
+      "start": 11.011,
+      "end": 11.114
+    },
+    {
+      "word": "ký",
+      "start": 11.129,
+      "end": 11.335
+    },
+    {
+      "word": "hiệu",
+      "start": 11.35,
+      "end": 11.763
+    },
+    {
+      "word": "giấy",
+      "start": 11.778,
+      "end": 12.191
+    },
+    {
+      "word": "đóng",
+      "start": 12.206,
+      "end": 12.619
+    },
+    {
+      "word": "quyển",
+      "start": 12.634,
+      "end": 13.15
+    },
+    {
+      "word": "thi,",
+      "start": 13.165,
+      "end": 13.578
+    },
+    {
+      "word": "chi",
+      "start": 13.593,
+      "end": 13.903
+    },
+    {
+      "word": "tiết",
+      "start": 13.918,
+      "end": 14.331
+    },
+    {
+      "word": "nhỏ",
+      "start": 14.346,
+      "end": 14.656
+    },
+    {
+      "word": "làm",
+      "start": 14.671,
+      "end": 14.981
+    },
+    {
+      "word": "xoay",
+      "start": 14.996,
+      "end": 15.409
+    },
+    {
+      "word": "chuyển",
+      "start": 15.424,
+      "end": 16.043
+    },
+    {
+      "word": "cả",
+      "start": 16.058,
+      "end": 16.264
+    },
+    {
+      "word": "kỳ",
+      "start": 16.279,
+      "end": 16.485
+    },
+    {
+      "word": "khảo",
+      "start": 16.5,
+      "end": 16.913
+    },
+    {
+      "word": "hạch.",
+      "start": 16.928,
+      "end": 17.444
+    },
+    {
+      "word": "Sợi",
+      "start": 18.18,
+      "end": 18.498
+    },
+    {
+      "word": "chỉ",
+      "start": 18.513,
+      "end": 18.831
+    },
+    {
+      "word": "đỏ",
+      "start": 18.846,
+      "end": 19.058
+    },
+    {
+      "word": "nối",
+      "start": 19.073,
+      "end": 19.391
+    },
+    {
+      "word": "từ",
+      "start": 19.406,
+      "end": 19.618
+    },
+    {
+      "word": "lời",
+      "start": 19.633,
+      "end": 19.951
+    },
+    {
+      "word": "gửi",
+      "start": 19.966,
+      "end": 20.284
+    },
+    {
+      "word": "gắm",
+      "start": 20.299,
+      "end": 20.617
+    },
+    {
+      "word": "trước",
+      "start": 20.632,
+      "end": 21.162
+    },
+    {
+      "word": "ngày",
+      "start": 21.177,
+      "end": 21.601
+    },
+    {
+      "word": "lên",
+      "start": 21.616,
+      "end": 21.934
+    },
+    {
+      "word": "đường",
+      "start": 21.949,
+      "end": 22.479
+    },
+    {
+      "word": "tới",
+      "start": 22.494,
+      "end": 22.812
+    },
+    {
+      "word": "bản",
+      "start": 22.827,
+      "end": 23.145
+    },
+    {
+      "word": "danh",
+      "start": 23.16,
+      "end": 23.584
+    },
+    {
+      "word": "sách",
+      "start": 23.599,
+      "end": 24.023
+    },
+    {
+      "word": "trúng",
+      "start": 24.038,
+      "end": 24.568
+    },
+    {
+      "word": "cách",
+      "start": 24.583,
+      "end": 25.007
+    },
+    {
+      "word": "nơi",
+      "start": 25.022,
+      "end": 25.34
+    },
+    {
+      "word": "trường",
+      "start": 25.355,
+      "end": 25.991
+    },
+    {
+      "word": "thi.",
+      "start": 26.006,
+      "end": 26.43
+    },
+    {
+      "word": "Sử",
+      "start": 27.18,
+      "end": 27.379
+    },
+    {
+      "word": "quan",
+      "start": 27.394,
+      "end": 27.791
+    },
+    {
+      "word": "đời",
+      "start": 27.806,
+      "end": 28.104
+    },
+    {
+      "word": "sau",
+      "start": 28.119,
+      "end": 28.417
+    },
+    {
+      "word": "đặt",
+      "start": 28.432,
+      "end": 28.73
+    },
+    {
+      "word": "câu",
+      "start": 28.745,
+      "end": 29.043
+    },
+    {
+      "word": "hỏi",
+      "start": 29.058,
+      "end": 29.356
+    },
+    {
+      "word": "nghiêm",
+      "start": 29.371,
+      "end": 29.967
+    },
+    {
+      "word": "cẩn",
+      "start": 29.982,
+      "end": 30.28
+    },
+    {
+      "word": "về",
+      "start": 30.295,
+      "end": 30.494
+    },
+    {
+      "word": "phép",
+      "start": 30.509,
+      "end": 30.906
+    },
+    {
+      "word": "nước",
+      "start": 30.921,
+      "end": 31.318
+    },
+    {
+      "word": "khi",
+      "start": 31.333,
+      "end": 31.631
+    },
+    {
+      "word": "hai",
+      "start": 31.646,
+      "end": 31.944
+    },
+    {
+      "word": "bên",
+      "start": 31.959,
+      "end": 32.257
+    },
+    {
+      "word": "cùng",
+      "start": 32.272,
+      "end": 32.669
+    },
+    {
+      "word": "dự",
+      "start": 32.684,
+      "end": 32.883
+    },
+    {
+      "word": "phần",
+      "start": 32.898,
+      "end": 33.295
+    },
+    {
+      "word": "mà",
+      "start": 33.31,
+      "end": 33.509
+    },
+    {
+      "word": "trách",
+      "start": 33.524,
+      "end": 34.021
+    },
+    {
+      "word": "nhiệm",
+      "start": 34.036,
+      "end": 34.533
+    },
+    {
+      "word": "chẳng",
+      "start": 34.548,
+      "end": 35.045
+    },
+    {
+      "word": "cân.",
+      "start": 35.06,
+      "end": 35.457
+    },
+    {
+      "word": "Con",
+      "start": 36.18,
+      "end": 36.464
+    },
+    {
+      "word": "dấu",
+      "start": 36.479,
+      "end": 36.763
+    },
+    {
+      "word": "lưu",
+      "start": 36.778,
+      "end": 37.062
+    },
+    {
+      "word": "trữ",
+      "start": 37.077,
+      "end": 37.361
+    },
+    {
+      "word": "đóng",
+      "start": 37.376,
+      "end": 37.755
+    },
+    {
+      "word": "xuống",
+      "start": 37.77,
+      "end": 38.243
+    },
+    {
+      "word": "khép",
+      "start": 38.258,
+      "end": 38.637
+    },
+    {
+      "word": "lại",
+      "start": 38.652,
+      "end": 38.936
+    },
+    {
+      "word": "trang",
+      "start": 38.951,
+      "end": 39.424
+    },
+    {
+      "word": "án",
+      "start": 39.439,
+      "end": 39.628
+    },
+    {
+      "word": "xưa,",
+      "start": 39.643,
+      "end": 40.022
+    },
+    {
+      "word": "giữ",
+      "start": 40.037,
+      "end": 40.321
+    },
+    {
+      "word": "nguyên",
+      "start": 40.336,
+      "end": 40.904
+    },
+    {
+      "word": "ranh",
+      "start": 40.919,
+      "end": 41.298
+    },
+    {
+      "word": "giới",
+      "start": 41.313,
+      "end": 41.692
+    },
+    {
+      "word": "giữa",
+      "start": 41.707,
+      "end": 42.086
+    },
+    {
+      "word": "chính",
+      "start": 42.101,
+      "end": 42.574
+    },
+    {
+      "word": "sử",
+      "start": 42.589,
+      "end": 42.778
+    },
+    {
+      "word": "và",
+      "start": 42.793,
+      "end": 42.982
+    },
+    {
+      "word": "điều",
+      "start": 42.997,
+      "end": 43.376
+    },
+    {
+      "word": "chưa",
+      "start": 43.391,
+      "end": 43.77
+    },
+    {
+      "word": "chép",
+      "start": 43.785,
+      "end": 44.164
+    },
+    {
+      "word": "rõ.",
+      "start": 44.179,
+      "end": 44.463
+    }
+  ],
+  "cues": {
+    "mode": "halftone-dossier",
+    "case_code": "SỬ LIỆU #ANXUA-1696 · BẢN IN TRAM HỒ SƠ",
+    "pins": [
+      {
+        "id": "h1",
+        "tag": "01",
+        "label": "Ký hiệu giấy quyển thi",
+        "x": 24,
+        "y": 29,
+        "at_sec": 0.0,
+        "duration_sec": 45.0
+      },
+      {
+        "id": "h2",
+        "tag": "02",
+        "label": "Lời gửi gắm trước kỳ thi",
+        "x": 73,
+        "y": 28,
+        "at_sec": 9.0,
+        "duration_sec": 36.0
+      },
+      {
+        "id": "h3",
+        "tag": "03",
+        "label": "Bản phê lấy trúng cách",
+        "x": 27,
+        "y": 72,
+        "at_sec": 18.0,
+        "duration_sec": 27.0
+      },
+      {
+        "id": "h4",
+        "tag": "04",
+        "label": "Lời cẩn án quyển 34",
+        "x": 75,
+        "y": 71,
+        "at_sec": 27.0,
+        "duration_sec": 18.0
+      }
+    ],
+    "links": [
+      {
+        "from": "h1",
+        "to": "h2",
+        "at_sec": 9.3,
+        "duration_sec": 35.7,
+        "draw_sec": 0.75
+      },
+      {
+        "from": "h2",
+        "to": "h3",
+        "at_sec": 18.3,
+        "duration_sec": 26.7,
+        "draw_sec": 0.75
+      },
+      {
+        "from": "h3",
+        "to": "h4",
+        "at_sec": 27.3,
+        "duration_sec": 17.7,
+        "draw_sec": 0.75
+      }
+    ],
+    "documents": [
+      {
+        "source_tag": "CƯƠNG MỤC · QUYỂN 34",
+        "title": "HỒ SƠ KHOA THI HƯƠNG NĂM BÍNH TÝ",
+        "excerpt": "Trang hồ sơ mở đầu đối chiếu các bản chép chính sử về kỳ khảo hạch tại trường thi xưa.",
+        "highlight": "từng trang sử liệu hiện ra rõ nét"
+      },
+      {
+        "source_tag": "KHẢO CỨU QUYỂN THI · TƯ LIỆU GỐC",
+        "title": "DẤU HIỆU NHẬN DIỆN GIẤY ĐÓNG QUYỂN",
+        "excerpt": "Chi tiết giấy đóng quyển thi trở thành đầu mối mấu chốt được sử cũ ghi chép lại.",
+        "highlight": "ký hiệu giấy đóng quyển thi"
+      },
+      {
+        "source_tag": "SƠ ĐỒ QUAN HỆ · ĐỐI CHIẾU SỬ CŨ",
+        "title": "MẠCH LIÊN HỆ TRƯỚC VÀ TRONG TRƯỜNG THI",
+        "excerpt": "Các mắt xích nhân vật được nối lại theo đúng trình tự thời gian ghi trong chính sử.",
+        "highlight": "tới bản danh sách trúng cách nơi trường thi"
+      },
+      {
+        "source_tag": "QUỐC SỬ QUÁN · LỜI CẨN ÁN",
+        "title": "NHẬN ĐỊNH VỀ PHÉP NƯỚC VÀ TRÁCH NHIỆM",
+        "excerpt": "Lời bàn của sử quan đặt trọng tâm vào sự công bằng và kỷ cương nơi chốn quan trường.",
+        "highlight": "câu hỏi nghiêm cẩn về phép nước"
+      },
+      {
+        "source_tag": "MỤC LỤC LƯU TRỮ · KẾT SỔ",
+        "title": "PHÂN ĐỊNH CHÍNH SỬ VÀ CHI TIẾT BỎ NGỎ",
+        "excerpt": "Những mốc ngày tháng không chép rõ trong nguồn gốc được giữ nguyên trạng thái chưa xác minh.",
+        "highlight": "giữ nguyên ranh giới giữa chính sử và điều chưa chép rõ"
+      }
+    ],
+    "findings": [
+      {
+        "text": "Chính sử chép rõ kỳ thi 1696",
+        "status": "verified",
+        "at_sec": 9.2,
+        "duration_sec": 35.8
+      },
+      {
+        "text": "Lời cẩn án nằm ở quyển 34",
+        "status": "verified",
+        "at_sec": 18.4,
+        "duration_sec": 26.6
+      },
+      {
+        "text": "Ngày thi hành án không chép rõ",
+        "status": "unresolved",
+        "at_sec": 27.4,
+        "duration_sec": 17.6
+      }
+    ],
+    "stamps": [
+      {
+        "text": "SỬ LIỆU ĐÃ ĐỐI CHIẾU",
+        "x": 77,
+        "y": 18,
+        "angle_deg": -8,
+        "at_sec": 36.3,
+        "duration_sec": 8.7
+      }
+    ]
+  }
+}

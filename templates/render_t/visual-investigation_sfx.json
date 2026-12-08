@@ -1,0 +1,72 @@
+{
+  "template": "visual-investigation",
+  "duration_sec": 45.0,
+  "note": "Chỉ dùng preset chuẩn trong src/movie_life/tools/procedural_sfx.py.",
+  "events": [
+    {
+      "t": 0.12,
+      "type": "click",
+      "gain": 0.65,
+      "pan": -0.25
+    },
+    {
+      "t": 0.45,
+      "type": "marker_stroke",
+      "gain": 0.7,
+      "duration": 0.35,
+      "pan": 0.15
+    },
+    {
+      "t": 9.05,
+      "type": "click",
+      "gain": 0.65,
+      "pan": 0.25
+    },
+    {
+      "t": 9.3,
+      "type": "whoosh",
+      "gain": 0.55,
+      "duration": 0.32,
+      "pan": 0.0
+    },
+    {
+      "t": 9.55,
+      "type": "marker_stroke",
+      "gain": 0.72,
+      "duration": 0.38,
+      "pan": 0.2
+    },
+    {
+      "t": 18.05,
+      "type": "clack",
+      "gain": 0.62,
+      "pan": -0.2
+    },
+    {
+      "t": 18.3,
+      "type": "whoosh",
+      "gain": 0.58,
+      "duration": 0.34,
+      "pan": -0.1
+    },
+    {
+      "t": 27.08,
+      "type": "pen_scratch",
+      "gain": 0.68,
+      "duration": 0.36,
+      "pan": 0.2
+    },
+    {
+      "t": 35.6,
+      "type": "heartbeat",
+      "gain": 0.55,
+      "pan": 0.0
+    },
+    {
+      "t": 36.4,
+      "type": "dossier_stamp",
+      "gain": 0.9,
+      "pan": 0.2
+    }
+  ]
+}

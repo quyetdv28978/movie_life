@@ -1,0 +1,47 @@
+{
+  "template": "visual-investigation",
+  "duration_sec": 45.0,
+  "note": "Foley hồ sơ sử liệu dùng preset procedural_sfx.py.",
+  "events": [
+    {
+      "t": 0.15,
+      "type": "pen_scratch",
+      "gain": 0.68,
+      "duration": 0.35,
+      "pan": -0.2
+    },
+    {
+      "t": 9.05,
+      "type": "click",
+      "gain": 0.62,
+      "pan": 0.2
+    },
+    {
+      "t": 9.35,
+      "type": "marker_stroke",
+      "gain": 0.7,
+      "duration": 0.36,
+      "pan": 0.15
+    },
+    {
+      "t": 18.1,
+      "type": "whoosh",
+      "gain": 0.56,
+      "duration": 0.32,
+      "pan": -0.15
+    },
+    {
+      "t": 27.1,
+      "type": "pen_scratch",
+      "gain": 0.7,
+      "duration": 0.38,
+      "pan": 0.2
+    },
+    {
+      "t": 36.3,
+      "type": "dossier_stamp",
+      "gain": 0.9,
+      "pan": 0.18
+    }
+  ]
+}

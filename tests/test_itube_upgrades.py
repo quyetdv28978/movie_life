@@ -1,15 +1,18 @@
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
 from movie_life.render import (
     _align_norm_tokens,
     assess_narration_coverage,
+    assess_waveform_silence,
     build_youtube_chapters,
     format_youtube_chapters,
     dedupe_overlapping_highlights,
     render_b3_shorts,
+    self_review_render,
     snap_highlight_window,
     write_ass_subtitles,
 )
@@ -73,6 +76,93 @@ class TestITubeUpgrades(unittest.TestCase):
         self.assertEqual(cov["body_duration_sec"], 54.0)
         self.assertEqual(cov["max_silent_gap_sec"], 14.0)
         self.assertTrue(any("Long silent/unvoiced gap" in w for w in cov["warnings"]))
+
+    @staticmethod
+    def _make_gap_mp4(mp4_path: Path) -> None:
+        """6s 320x180 MP4: 440 Hz tone, digital silence 2.0–4.0s, tone again."""
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=15:d=6",
+                "-f", "lavfi", "-i", "sine=frequency=440:duration=6",
+                "-filter_complex", "[1:a]volume=0:enable='between(t,2,4)'[a]",
+                "-map", "0:v", "-map", "[a]",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-shortest",
+                str(mp4_path),
+            ],
+            check=True,
+        )
+
+    def test_assess_waveform_silence_finds_real_gap(self) -> None:
+        # #4195: silencedetect on the waveform finds the true 2s gap.
+        with tempfile.TemporaryDirectory() as td:
+            mp4 = Path(td) / "gap.mp4"
+            self._make_gap_mp4(mp4)
+            wave = assess_waveform_silence(mp4, total_duration_sec=6.0)
+            self.assertTrue(wave["checked"])
+            self.assertEqual(wave["noise_db"], -50.0)
+            self.assertEqual(wave["min_silence_sec"], 0.5)
+            self.assertAlmostEqual(wave["max_silent_gap_sec"], 2.0, delta=0.35)
+            self.assertAlmostEqual(wave["max_gap_at_sec"], 2.0, delta=0.35)
+            self.assertEqual(len(wave["silent_gaps"]), 1)
+            self.assertFalse(wave["warnings"])
+
+    def test_assess_waveform_silence_respects_body_window(self) -> None:
+        # Same file, body window starting after the gap: no silence left inside.
+        with tempfile.TemporaryDirectory() as td:
+            mp4 = Path(td) / "gap.mp4"
+            self._make_gap_mp4(mp4)
+            wave = assess_waveform_silence(mp4, total_duration_sec=6.0, intro_sec=4.5)
+            self.assertTrue(wave["checked"])
+            self.assertEqual(wave["max_silent_gap_sec"], 0.0)
+            self.assertEqual(wave["silent_gaps"], [])
+
+    def test_assess_waveform_silence_unchecked_without_audio(self) -> None:
+        # Video-only file: no raise, checked False (self-review keeps old behaviour).
+        with tempfile.TemporaryDirectory() as td:
+            mp4 = Path(td) / "silent.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=15:d=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    str(mp4),
+                ],
+                check=True,
+            )
+            wave = assess_waveform_silence(mp4, total_duration_sec=2.0)
+            self.assertFalse(wave["checked"])
+
+    def test_self_review_reports_waveform_check_beside_cue_coverage(self) -> None:
+        # #4195 / #4191 repro at small scale: cues butt-jointed 0->3s, 3->6s
+        # (cue-based max gap 0.00, like flow2 0.00->28.58s) while the waveform
+        # really is silent 2.0-4.0s. Both metrics must appear; gate still passes.
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            mp4 = td_p / "gap.mp4"
+            self._make_gap_mp4(mp4)
+            ass = write_ass_subtitles(
+                [
+                    {"start_sec": 0.0, "end_sec": 3.0, "text": "Câu thứ nhất nói liên tục không ngừng nghỉ."},
+                    {"start_sec": 3.0, "end_sec": 6.0, "text": "Câu thứ hai nối ngay sau câu thứ nhất luôn."},
+                ],
+                td_p / "gap.ass",
+                play_res=(320, 180),
+                auto_split=False,
+            )
+            rev = self_review_render(mp4, expected_resolution="320x180", ass_path=ass, fail_on_error=False)
+            self.assertEqual(rev["status"], "pass")
+            # Cue-based metric unchanged: back-to-back cues, no gap.
+            self.assertEqual(rev["narration_coverage"]["max_silent_gap_sec"], 0.0)
+            # New waveform metric: the real 2s silence is visible.
+            wave = rev["waveform_silence_check"]
+            self.assertTrue(wave["checked"])
+            self.assertAlmostEqual(wave["max_silent_gap_sec"], 2.0, delta=0.35)
+            self.assertAlmostEqual(wave["max_gap_at_sec"], 2.0, delta=0.35)
+            # Disagreement is called out so self-review cannot misread the cue gap.
+            self.assertIn("note", wave)
+            self.assertIn("authoritative", wave["note"])
 
 
 

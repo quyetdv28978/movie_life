@@ -275,13 +275,7 @@ function drawForensicMap(t, th, mode, beatIdx){
   );
   ctx.stroke();
 
-  /* Giant exhibit numeral watermark for halftone-dossier / archive modes */
-  ctx.fillStyle = mode === 'visual-investigation'
-    ? 'rgba(255,74,46,0.065)'
-    : 'rgba(200,50,40,0.085)';
-  ctx.font = '800 220px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('0' + (beatIdx + 1), STAGE.x + STAGE.w - 28, STAGE.y + STAGE.h - 34);
+  /* #4730 (Quyet 08/12): no numeral watermark on artwork for Dấu Vết Xưa / Kỳ Án Châu Á. */
 
   /* Continuous forensic radar / bearing sweep across center so frames never stall */
   var sweepAng = t * 0.85;
@@ -654,23 +648,19 @@ function drawPins(pins, t, th, textBoxes){
       ctx.fill();
       ctx.stroke();
 
-      /* Tag chip */
+      /* Accent bar only — #4730: no 01/02/03 number markers on artwork */
       ctx.fillStyle = th.accent;
-      ctx.fillRect(box.x, box.y, 44, box.h);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 22px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(box.tag, box.x + 22, box.y + 49);
+      ctx.fillRect(box.x, box.y, 10, box.h);
 
       /* Wrapped Vietnamese pin label */
       var lFont = '700 21px "Be Vietnam Pro","DejaVu Sans",sans-serif';
-      var lLines = wrapLinesClamped(pin.label, box.w - 64, lFont, 2);
+      var lLines = wrapLinesClamped(pin.label, box.w - 40, lFont, 2);
       ctx.fillStyle = th.pinText;
       ctx.font = lFont;
       ctx.textAlign = 'left';
       var ly = box.y + (lLines.length === 1 ? 48 : 34);
       for (var k = 0; k < lLines.length; k++){
-        ctx.fillText(lLines[k], box.x + 54, ly + k * 27);
+        ctx.fillText(lLines[k], box.x + 26, ly + k * 27);
       }
       if (textBoxes){
         textBoxes.push({

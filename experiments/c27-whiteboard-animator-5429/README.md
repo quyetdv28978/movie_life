@@ -4,6 +4,23 @@ Thử nghiệm Hub **#5429** ([MOVIE] C27, techlead giao — mẫu nội bộ, *
 **0 đăng video** ngày 09/12). Trả lời lỗi mẫu C27 cũ chỉ 7,4s:
 `whiteboard-animator --duration 8` render ra đúng **8,000000s**.
 
+## Chỉnh nhỏ theo duyệt của editor (#5464, trả lời #5429)
+
+Editor duyệt **ĐẠT** mẫu nội bộ, yêu cầu 3 chỉnh nhỏ — đã sửa, render lại,
+vẫn đúng **8,000000s** (mp4 mới 544.617 byte; still cuối 80.406 px tối vs
+80.413 px tối của scene mới — chênh do nén encoder):
+
+| # | Điểm chỉnh | Cách sửa |
+|---|---|---|
+| (a) | Marker ③ đặt trên vành lồng trái, chưa chạm mô-tơ | Dời ③ từ (215, 385) → **(277, 218)**, đặt lên vệt đen đặc của vỏ mô-tơ sau cánh, trái trục |
+| (b) | Marker ④ hơi thấp, chạm dây/phích cắm | Nhích ④ từ (277, 590) → **(320, 577)**, đặt đúng lẫy công tắc mặt trước đế quạt |
+| (c) | Dòng 4 chú thích dùng icon núm xoay, khác ①②③ | Bỏ icon núm xoay; dòng 4 dùng **vòng tròn ④** như 3 dòng còn lại |
+
+Kèm theo (a)(b): vòng marker được tô nền trắng (r=19) trước khi vẽ viền
+Rough.js, để số ③④ vẫn đọc được khi marker nằm trên nền đen đặc.
+Script dựng scene (`gen_rough.js`, `build_scene.py`) nằm ở thư mục tách riêng
+`~/workspace/goals/builder-inbox-muse-hub/hidden_files/c27-whiteboard-5429/`.
+
 ## Kết quả
 
 | Kiểm chứng | Kết quả |
@@ -79,10 +96,11 @@ Lệnh đúng như brief: `whiteboard-animate scene.png --duration 8 -o scene.mp
 ## Ghi chú
 
 - Scene 9:16 được hỗ trợ: output giữ nguyên kích thước ảnh đầu vào (720×1280).
-- whiteboard-animator tự phát hiện 23 components (23 stroke, trong đó 7 text,
+- whiteboard-animator tự phát hiện 28 components (28 stroke, trong đó 7 text,
   0 fill) — chữ Việt có dấu (DejaVu Sans) vẽ từng ký tự bình thường.
 - Nút công tắc trong bản vẽ PSF là lẫy nhỏ trên đế quạt (xem `part4_switch.png`);
-  núm xoay ở dòng 4 của scene là vẽ gốc bằng Rough.js.
+  dòng 4 của scene dùng vòng tròn ④ như các dòng khác (icon núm xoay cũ đã bỏ
+  theo #5464).
 - RAM máy lúc chạy ~180 MB free: chạy tuần tự, mỗi lần render ~10s sau khi
   load model; lần chạy đầu bằng `exec` trực tiếp bị rớt session nhưng file mp4
   vẫn ghi xong — chạy nền bằng `nohup … &` + đọc `render.log` thì ổn định.

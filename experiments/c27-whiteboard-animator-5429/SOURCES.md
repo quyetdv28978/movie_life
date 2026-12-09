@@ -10,7 +10,7 @@ Storyset bản miễn phí (phải ghi nguồn Freepik).
 |---|---|---|---|
 | `sources/psf-fan-electric.png` | Wikimedia Commons — `File:Fan (Electric) (PSF).png`, Pearson Scott Foresman, https://commons.wikimedia.org/wiki/File:Fan_(Electric)_(PSF).png | **Public Domain** (`PD-ScottForesman`, `PD-author`) | Bản vẽ quạt bàn 4 cánh, nét đen trắng. Toàn bộ scene dựng từ ảnh này (threshold B/W + resize); 4 bộ phận tách ra thành `part1..4_*.png` |
 | `sources/lucide-fan.svg` | Lucide — icon `fan`, https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/fan.svg | **ISC** | Khung cánh quạt (pinwheel 3 cánh); render thành emblem góc trái trên của `scene.png` |
-| Nét vẽ tay Rough.js | Rough.js — https://github.com/rough-stuff/rough, `npm install roughjs` | **MIT** | Vòng tròn đánh số ①②③④, gạch dưới tiêu đề, núm công tắc xoay ở dòng 4 — sinh ops JSON rồi vẽ bằng PIL (`gen_rough.js` → `rough_ops.json`) |
+| Nét vẽ tay Rough.js | Rough.js — https://github.com/rough-stuff/rough, `npm install roughjs` | **MIT** | Vòng tròn đánh số ①②③④, gạch dưới tiêu đề — sinh ops JSON rồi vẽ bằng PIL (`gen_rough.js` → `rough_ops.json`); vòng marker tô nền trắng để số đọc được trên nền đen |
 | Chữ (DejaVu Sans) | Font hệ thống `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` | **Bitstream Vera / Arev** (tự do) | Tiêu đề + nhãn 4 bộ phận |
 
 ## 4 bộ phận (tách từ bản vẽ PSF, Public Domain)
@@ -35,8 +35,8 @@ không cần phương án dự phòng nhờ editor vẽ mới 4 stills.
   mẫu nội bộ nên không trích thêm từ PDF.
 - **Wikimedia Commons, tìm "rotary switch diagram"**: kết quả là sơ đồ HAER / bằng
   sáng chế / ký hiệu IEEE 315, không có hình công tắc quạt rời rạc phù hợp.
-  Công tắc trong mẫu = lẫy trên đế quạt PSF (crop part4) + núm xoay vẽ bằng
-  Rough.js (vẽ gốc, không nguồn ngoài).
+  Công tắc trong mẫu = lẫy trên đế quạt PSF (crop part4); dòng 4 chú thích
+  dùng vòng tròn ④ (icon núm xoay Rough.js cũ đã bỏ theo #5464).
 - **IconPark**: không dùng — đường dẫn SVG thử (`packages/iconpark/svg/fan.svg`)
   trả 404; Lucide đã đủ làm khung cánh quạt.
 - **Storyset / VideoScribe / Doodly / DrawKit Pro**: không dùng, không mua

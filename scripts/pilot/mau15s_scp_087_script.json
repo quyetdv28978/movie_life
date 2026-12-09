@@ -1,0 +1,91 @@
+{
+  "title": "SCP — Mẫu 15s: SCP-087 — Cầu thang không có đáy",
+  "series": "SCP (kênh mới, chưa tạo tài khoản)",
+  "episode": "Mẫu 15s đợt 1 — SCP-087 (giọng audition, chưa khóa)",
+  "ep_id": "mau15s_scp_087",
+  "ref": "Task #5707 của techlead (trả #5702/#5703): viết 10 kịch bản CĐ0 15s đợt 1 theo bảng kênh–mẫu đã chốt; luồng v3, research kiểm 1 lần; 0 đăng kênh.",
+  "style": "Giọng tạm audition, trầm, chậm; bàn hồ sơ + motion comic + silhouette.",
+  "style_analysis": {
+    "video": "Giọng tạm audition, trầm, chậm; bàn hồ sơ + motion comic + silhouette.",
+    "format": "Mẫu 15s dọc 9:16, đợt 1 (#5707)",
+    "narration": "Giọng tạm: audition (hoang_nam / thanh_phong / Minh Quân — AGY làm clip audition, Quyet chọn sau)"
+  },
+  "format": "Mẫu 15s 9:16 (đợt 1 #5707)",
+  "duration_sec": 15,
+  "duration_target_s": 15,
+  "target_word_count": "35-40",
+  "actual_word_count": 38,
+  "word_count": 38,
+  "beats_count": 3,
+  "tts_voice": "Giọng tạm: audition (hoang_nam / thanh_phong / Minh Quân — AGY làm clip audition, Quyet chọn sau)",
+  "language": "Tiếng Việt có dấu",
+  "brief_from": "techlead",
+  "brief_task_id": 5707,
+  "tts_rules": [
+    "narration_tts thuần tiếng Việt có dấu, mọi số viết thành chữ, cấm chữ số thô 0-9 trong lời đọc tiếng Việt"
+  ],
+  "disclaimer": "Kịch bản mẫu 15s viết mới, hư cấu theo SCP Wiki CC BY-SA; research kiểm 1 lần.",
+  "sources": [
+    "SCP Wiki, hồ sơ SCP-087 'The Stairwell' (cầu thang tối không có đáy, càng xuống càng nghe tiếng trẻ con khóc, gương mặt SCP-087-1 trong bóng tối) — nội dung hư cấu theo giấy phép CC BY-SA; research kiểm tra giấy phép trên scp-wiki.net trước tập đầu (M-12)"
+  ],
+  "fact_check_sources": [
+    "Research kiểm 1 lần (fact-check + schema + giấy phép CC BY-SA) theo luồng v3"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "SCP-087",
+      "tts": "ét-xê-pê không tám bảy"
+    }
+  ],
+  "compliance_notes": [
+    "Kênh SCP chưa tạo tên/tài khoản/Brand Account cho tới khi Quyet chốt (M-12); 0 đăng kênh.",
+    "Giọng chưa khóa — bản mẫu dùng 1 giọng tạm, ghi rõ audition; AGY làm clip audition 3 giọng cùng 1 câu mẫu (#5708).",
+    "Nội dung hư cấu SCP Wiki, bắt buộc ghi nguồn SCP Wiki + tuân thủ share-alike (M-12).",
+    "narration_tts của beat 2 viết 'ét-xê-pê không tám bảy' theo glossary M-09 để TTS không đọc chữ số thô; narration_display giữ nguyên 'SCP-087'.",
+    "TTS 41 token, display 38 từ",
+    "Beat 2: 21 token TTS/5s (41 token là tổng toàn bài 15s) — CĐ2 kiểm TTS đọc kịp ở beat 2."
+  ],
+  "narration_tts": "Cầu thang này không có đáy. ét-xê-pê không tám bảy, một cầu thang tối, cứ đi xuống mãi. Càng xuống sâu, càng nghe tiếng trẻ con khóc. Và trong bóng tối, có một gương mặt đang nhìn bạn. Đừng đi tiếp.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mở",
+      "start_sec": 0,
+      "end_sec": 5,
+      "narration_display": "Cầu thang này không có đáy.",
+      "narration_tts": "Cầu thang này không có đáy.",
+      "visual_prompt": "Motion comic + dossier: a dark stairwell descending into black, a flashlight beam, silhouette style, 9:16 vertical, no text in image.",
+      "on_screen_text": "SCP-087 — CẦU THANG KHÔNG ĐÁY",
+      "sfx_music": "Tiếng bước chân vang, ambience tối; nhạc trầm.",
+      "word_count": 6
+    },
+    {
+      "beat": 2,
+      "section": "Xuống sâu",
+      "start_sec": 5,
+      "end_sec": 10,
+      "narration_display": "SCP-087, một cầu thang tối, cứ đi xuống mãi. Càng xuống sâu, càng nghe tiếng trẻ con khóc.",
+      "narration_tts": "ét-xê-pê không tám bảy, một cầu thang tối, cứ đi xuống mãi. Càng xuống sâu, càng nghe tiếng trẻ con khóc.",
+      "visual_prompt": "Motion comic: stairs going down endlessly, a small crying figure far below as a silhouette, 9:16 vertical, no text in image.",
+      "on_screen_text": "CÀNG XUỐNG SÂU, CÀNG NGHE TIẾNG KHÓC",
+      "sfx_music": "Tiếng khóc trẻ con xa dần, tim đập nhẹ theo beat.",
+      "word_count": 18
+    },
+    {
+      "beat": 3,
+      "section": "Gương mặt",
+      "start_sec": 10,
+      "end_sec": 15,
+      "narration_display": "Và trong bóng tối, có một gương mặt đang nhìn bạn. Đừng đi tiếp.",
+      "narration_tts": "Và trong bóng tối, có một gương mặt đang nhìn bạn. Đừng đi tiếp.",
+      "visual_prompt": "Motion comic: a pale face emerging from the dark, no mouth, staring, then cut to black, 9:16 vertical, no text in image.",
+      "on_screen_text": "ĐỪNG ĐI TIẾP",
+      "sfx_music": "Stinger hù nhẹ, cắt đen ở 15 giây.",
+      "word_count": 14
+    }
+  ],
+  "full_script": "Cầu thang này không có đáy. SCP-087, một cầu thang tối, cứ đi xuống mãi. Càng xuống sâu, càng nghe tiếng trẻ con khóc. Và trong bóng tối, có một gương mặt đang nhìn bạn. Đừng đi tiếp.",
+  "full_script_tts": "Cầu thang này không có đáy. ét-xê-pê không tám bảy, một cầu thang tối, cứ đi xuống mãi. Càng xuống sâu, càng nghe tiếng trẻ con khóc. Và trong bóng tối, có một gương mặt đang nhìn bạn. Đừng đi tiếp.",
+  "cta_cue": null,
+  "sample_batch": "mau15s_dot1_5707"
+}

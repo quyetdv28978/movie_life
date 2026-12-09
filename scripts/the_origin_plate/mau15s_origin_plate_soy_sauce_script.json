@@ -1,0 +1,88 @@
+{
+  "title": "The Origin Plate — Sample 15s: Soy Sauce — A Way to Stretch Salt",
+  "series": "The Origin Plate",
+  "episode": "Sample 15s batch 1 — Soy Sauce",
+  "ep_id": "mau15s_origin_plate_soy_sauce",
+  "ref": "Task #5707 của techlead (trả #5702/#5703): viết 10 kịch bản CĐ0 15s đợt 1 theo bảng kênh–mẫu đã chốt; luồng v3, research kiểm 1 lần; 0 đăng kênh.",
+  "style": "Kokoro bm_george, warm documentary English; hand-drawn cel + paper-cut, origin timeline/map B2-lite.",
+  "style_analysis": {
+    "video": "Kokoro bm_george, warm documentary English; hand-drawn cel + paper-cut, origin timeline/map B2-lite.",
+    "format": "Mẫu 15s dọc 9:16, đợt 1 (#5707)",
+    "narration": "Kokoro-82M bm_george"
+  },
+  "format": "Mẫu 15s 9:16 (đợt 1 #5707)",
+  "duration_sec": 15,
+  "duration_target_s": 15,
+  "target_word_count": "35-40",
+  "actual_word_count": 35,
+  "word_count": 35,
+  "beats_count": 3,
+  "tts_voice": "Kokoro-82M bm_george",
+  "language": "English (en-GB)",
+  "brief_from": "techlead",
+  "brief_task_id": 5707,
+  "tts_rules": [
+    "Kokoro-82M en-GB, lời đọc tiếng Anh, số đọc thành chữ"
+  ],
+  "disclaimer": "Kịch bản mẫu 15s viết mới; research kiểm 1 lần, chưa tự fact-check nguồn.",
+  "sources": [
+    "Traditional soy sauce process (soybeans, wheat, salt, water, fermented for months; dark, salty, umami): general food-history knowledge — research to verify once under v3; writer did not self fact-check sources"
+  ],
+  "fact_check_sources": [
+    "Research kiểm 1 lần (fact-check + schema) theo luồng v3"
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "umami",
+      "tts": "umami"
+    }
+  ],
+  "compliance_notes": [
+    "AGY sửa tiêu đề bản đồ tràn mép (#4673) trước khi cắt mẫu, theo #5708.",
+    "Không nêu niên đại cụ thể vì chưa có nguồn trong tay writer — research chốt khi kiểm.",
+    "Sửa beat 3 theo [FIX] #5723 (trả #5753): 22 từ → 17 từ, CPS 22,0 → 18,0 (90 ký tự/5s)."
+  ],
+  "narration_tts": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 5,
+      "narration_display": "It started as a way to stretch salt.",
+      "narration_tts": "It started as a way to stretch salt.",
+      "visual_prompt": "Hand-drawn cel: a small bowl of dark soy sauce, salt crystals beside it, warm kitchen tones, 9:16 vertical, no text in image.",
+      "on_screen_text": "SOY SAUCE",
+      "sfx_music": "Soft kitchen ambience, gentle music; no voice over music.",
+      "word_count": 8
+    },
+    {
+      "beat": 2,
+      "section": "Ferment",
+      "start_sec": 5,
+      "end_sec": 10,
+      "narration_display": "Soybeans, wheat, salt and water, left to ferment for months.",
+      "narration_tts": "Soybeans, wheat, salt and water, left to ferment for months.",
+      "visual_prompt": "Hand-drawn cel + paper-cut: soybeans and wheat pouring into a wooden barrel, a simple timeline showing months passing, 9:16 vertical, no text in image.",
+      "on_screen_text": "FERMENTED FOR MONTHS",
+      "sfx_music": "Music holds, a soft pouring sound.",
+      "word_count": 10
+    },
+    {
+      "beat": 3,
+      "section": "Umami",
+      "start_sec": 10,
+      "end_sec": 15,
+      "narration_display": "Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
+      "narration_tts": "Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
+      "visual_prompt": "Hand-drawn cel: a splash of soy sauce over a dish, steam rising, 9:16 vertical, no text in image.",
+      "on_screen_text": "UMAMI",
+      "sfx_music": "Music resolves, one soft note at the end.",
+      "word_count": 17
+    }
+  ],
+  "full_script": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
+  "full_script_tts": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
+  "cta_cue": null,
+  "sample_batch": "mau15s_dot1_5707"
+}

@@ -40,6 +40,42 @@ APPROVED_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
     "wowfacts": ("vieneu-v3-turbo", "Hải Đăng"),
 }
 
+VIENEU_V3_TURBO_BACKBONE_REPO = "pnnbao-ump/VieNeu-TTS-v3-Turbo"
+ALLOWED_COMMERCIAL_BACKBONE_REPOS = frozenset({VIENEU_V3_TURBO_BACKBONE_REPO})
+FORBIDDEN_NONCOMMERCIAL_MODEL_MARKERS = ("0.3b", "0.3-b", "v2", "v4", "proprietary")
+# Legacy voices.json (v1/v2/0.3B) carries CC BY-NC 4.0 — strictly banned for commercial monetization.
+FORBIDDEN_LEGACY_CC_BY_NC_VOICES = frozenset({"Binh", "Tuyen", "Vinh", "Doan", "Ly", "Ngoc"})
+VIENEU_V3_TURBO_ATTRIBUTION = "Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0) — github.com/pnnbao97/VieNeu-TTS"
+
+
+def assert_commercial_vieneu_guard(
+    voice: str,
+    *,
+    tts: Any | None = None,
+    backbone_repo: str | None = None,
+) -> str:
+    """Fail-closed commercial license guard: allow ONLY VieNeu-TTS v3 Turbo (Apache-2.0).
+
+    Explicitly blocks 0.3B / v1 / v2 (CC BY-NC 4.0), legacy voices.json preset IDs,
+    and v4 proprietary models from entering the commercial pipeline.
+    """
+    v_clean = (voice or "").strip()
+    if v_clean in FORBIDDEN_LEGACY_CC_BY_NC_VOICES:
+        raise ValueError(
+            f"Blocked non-commercial legacy VieNeu voice {v_clean!r} (voices.json CC BY-NC 4.0). "
+            "Use official VieNeu-TTS v3 Turbo (Apache-2.0) presets from voices_v3_turbo.json only."
+        )
+    repo = (backbone_repo or (getattr(tts, "backbone_repo", None) if tts is not None else None) or "").strip()
+    if repo:
+        repo_low = repo.lower()
+        if any(m in repo_low for m in FORBIDDEN_NONCOMMERCIAL_MODEL_MARKERS) or repo not in ALLOWED_COMMERCIAL_BACKBONE_REPOS:
+            raise ValueError(
+                f"Blocked non-commercial/unsupported VieNeu backbone {repo!r}. "
+                f"Commercial pipeline strictly allows ONLY {sorted(ALLOWED_COMMERCIAL_BACKBONE_REPOS)} "
+                "(0.3B/v2 CC BY-NC and v4 proprietary are forbidden)."
+            )
+    return repo or VIENEU_V3_TURBO_BACKBONE_REPO
+
 
 def _safe_voice_slug(voice_id: str) -> str:
     norm = unicodedata.normalize("NFKD", str(voice_id or "")).encode("ascii", "ignore").decode("ascii")
@@ -157,6 +193,7 @@ def run_chunked_vieneu(
     voice = voice.strip()
     if not voice:
         raise ValueError("Voice name cannot be empty")
+    assert_commercial_vieneu_guard(voice)
 
     norm_text = normalize_vi_tts(text, glossary_path=glossary_path) if glossary_path else normalize_vi_tts(text)
     assert_no_raw_digits(norm_text)
@@ -295,6 +332,7 @@ def run_chunked_vieneu(
                 from vieneu import Vieneu  # type: ignore[import-not-found]
 
                 tts = Vieneu()
+            assert_commercial_vieneu_guard(voice, tts=tts)
             voice_obj = _resolve_vieneu_voice(tts, voice, voices_dir=voices_dir)
             load_sec = round(time.monotonic() - t_load, 2)
             rss_now = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
@@ -345,6 +383,9 @@ def run_chunked_vieneu(
     rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
     report: dict[str, object] = {
         "provider": "vieneu-v3-turbo",
+        "backbone_repo": VIENEU_V3_TURBO_BACKBONE_REPO,
+        "license": "Apache-2.0",
+        "description_attribution": VIENEU_V3_TURBO_ATTRIBUTION,
         "voice": voice,
         "out_wav": str(out_wav),
         "checkpoint_dir": str(ckpt_dir),

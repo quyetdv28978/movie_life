@@ -21,6 +21,7 @@ Lật mở những đại án hình sự, kỳ án chấn động và hồ sơ �
 Mỗi tập phim trên kênh đều được đối chiếu từ hồ sơ tòa án, thông cáo điều tra và các nguồn báo chí chính thống, tái hiện góc nhìn pháp y – tâm lý tội phạm khách quan, mạch lạc và tôn trọng sự thật.
 
 📌 Lịch phát sóng: Tối thứ 4, thứ 6 & Chủ Nhật hằng tuần.
+🎙️ Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0) — github.com/pnnbao97/VieNeu-TTS
 ⚠️ Lưu ý: Toàn bộ nội dung mang tính chất tư liệu pháp luật và cảnh tỉnh xã hội; hình ảnh trong video là ảnh minh họa tái dựng, không cổ xúy bạo lực.
 ```
 

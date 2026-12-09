@@ -22,7 +22,9 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 
 # B1 TTS shootout (KorvaTTS / VieNeu v3 Turbo / ZeroTTS inside isolated container)
 ./run-job.sh b1_korva py312-job bash -lc "pip install -q korvatts && python /repo/benchmarks/b1_tts_shootout.py --provider korva --voices-dir /repo/voices"
-./run-job.sh b1_vieneu py312-job bash -lc "pip install -q vieneu==3.7.1 && python /repo/benchmarks/b1_tts_shootout.py --provider vieneu --voices-dir /repo/voices"
+./run-job.sh b1_vieneu py312-job bash -lc "pip install -q 'vieneu>=3.8.7' && python /repo/benchmarks/b1_tts_shootout.py --provider vieneu --voices-dir /repo/voices"
+# Commercial guard: ONLY pnnbao-ump/VieNeu-TTS-v3-Turbo (Apache-2.0, voices_v3_turbo.json) is allowed.
+# STRICTLY FORBIDDEN in commercial pipeline: VieNeu-TTS-0.3B / v1 / v2 (CC BY-NC 4.0, voices.json) and v4 (proprietary).
 ./run-job.sh b1_zerotts py312-job bash -lc "pip install -q zerotts && python /repo/benchmarks/b1_tts_shootout.py --provider zerotts --voice maichi --voices-dir /repo/voices"
 
 # B1b PhoWhisper STT benchmark (small -> medium -> large int8)

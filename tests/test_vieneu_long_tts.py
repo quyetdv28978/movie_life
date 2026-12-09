@@ -96,6 +96,26 @@ class TestVieneuLongTts(unittest.TestCase):
             self.assertEqual(r2["num_chunks"], 3)
             self.assertEqual(r2["synthesized_chunks"], 1)
             self.assertGreaterEqual(int(r2["cache_hit_chunks"]), 2)
+            self.assertEqual(r2["backbone_repo"], vlt.VIENEU_V3_TURBO_BACKBONE_REPO)
+            self.assertEqual(r2["description_attribution"], vlt.VIENEU_V3_TURBO_ATTRIBUTION)
+
+    def test_commercial_license_guard_blocks_03b_v2_v4_and_legacy_voices(self) -> None:
+        self.assertEqual(
+            vlt.assert_commercial_vieneu_guard("Hải Đăng", backbone_repo="pnnbao-ump/VieNeu-TTS-v3-Turbo"),
+            "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+        )
+        for bad_repo in (
+            "pnnbao-ump/VieNeu-TTS-0.3B",
+            "pnnbao-ump/VieNeu-TTS-0.3B-q4-gguf",
+            "pnnbao-ump/VieNeu-TTS-v2",
+            "pnnbao-ump/VieNeu-TTS-v4",
+            "pnnbao-ump/VieNeu-TTS",
+        ):
+            with self.assertRaises(ValueError):
+                vlt.assert_commercial_vieneu_guard("Thanh Bình", backbone_repo=bad_repo)
+        for legacy_voice in ("Binh", "Tuyen", "Vinh", "Doan", "Ly", "Ngoc"):
+            with self.assertRaises(ValueError):
+                vlt.assert_commercial_vieneu_guard(legacy_voice)
 
 
 if __name__ == "__main__":

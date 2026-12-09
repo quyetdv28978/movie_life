@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -55,6 +56,67 @@ B3_LAYOUTS = ("framed", "full_bleed")
 # -14 LUFS narration; the SFX bed is mixed at this level via render_b2_episode's
 # existing bgm duck path (bgm_duck_db=HYBRID_SFX_DUCK_DB).
 HYBRID_SFX_DUCK_DB = -18.0
+
+
+@dataclass(frozen=True)
+class SidechainDuckingConfig:
+    """Config for FFmpeg sidechain ducking of BGM under narration (#5623).
+
+    Unlike the static ``bgm_duck_db`` cut (BGM held at one fixed level for
+    the whole mix), sidechain ducking lets the BGM breathe: it dips while
+    the narration speaks and rises again in the gaps, driven by
+    ``sidechaincompress`` with the voice track as the sidechain source.
+
+    Defaults target the ~65% duck reference from research #5622: with
+    threshold -30 dB and ratio 8, a voice peaking ~10 dB over the
+    threshold pulls the BGM down ~8-9 dB (to ~35% amplitude, i.e. a ~65%
+    duck) while it speaks. All parameters live here — never hard-code
+    them into a filter string elsewhere.
+
+    ``enabled`` is False by default: existing callers keep the old static
+    behaviour until QA passes the ducked render. Voice loudness is still
+    normalised to -14 LUFS / TP <= -1.0 dBTP by the loudnorm stage that
+    follows the mix, in both modes.
+
+    ``threshold_db`` is in dB for humans; ffmpeg's ``sidechaincompress``
+    takes a *linear* threshold, so :func:`sidechaincompress_filter`
+    converts it (``10 ** (db / 20)``) when building the filter string.
+    """
+
+    enabled: bool = False
+    threshold_db: float = -30.0
+    ratio: float = 8.0
+    attack_ms: float = 20.0
+    release_ms: float = 250.0
+    makeup_db: float = 0.0
+    detection: str = "rms"
+
+
+#: Default ducking: OFF, so every existing caller keeps the static
+#: ``bgm_duck_db`` behaviour until QA passes a ducked render (#5623).
+DEFAULT_SIDECHAIN_DUCKING = SidechainDuckingConfig()
+
+
+def sidechaincompress_filter(cfg: SidechainDuckingConfig) -> str:
+    """Build the ffmpeg ``sidechaincompress`` filter string for ``cfg``.
+
+    The filter takes the BGM stream as its main input and the voice
+    track as its sidechain input: ``[bgm][vo]sidechaincompress=...``.
+    Note ffmpeg wants the threshold as a *linear* amplitude (range
+    ~0.001–1) and the makeup as a *linear* gain factor (range 1–64),
+    so the config's dB values are converted here.
+    """
+    threshold_linear = 10 ** (cfg.threshold_db / 20)
+    makeup_linear = 10 ** (cfg.makeup_db / 20)
+    return (
+        "sidechaincompress="
+        f"threshold={threshold_linear:g}:"
+        f"ratio={cfg.ratio:g}:"
+        f"attack={cfg.attack_ms:g}:"
+        f"release={cfg.release_ms:g}:"
+        f"makeup={makeup_linear:g}:"
+        f"detection={cfg.detection}"
+    )
 _COMPOUND_SET: frozenset[str] = frozenset(unicodedata.normalize("NFC", w).lower() for w in VI_COMPOUND_WORDS)
 _MAX_COMPOUND_WORDS: int = max((len(w.split()) for w in _COMPOUND_SET), default=1)
 _CLAUSE_STARTERS: frozenset[str] = frozenset(
@@ -2695,6 +2757,7 @@ def pre_normalize_audio(
     bgm_duck_db: float = -26.0,
     audio_bitrate: str = "128k",
     pre_filter: str | None = None,
+    ducking: SidechainDuckingConfig | None = None,
 ) -> dict[str, Any]:
     """Pre-normalize audio (and optional ducked BGM) to -14 LUFS / TP <= -1.0 dBTP AAC (.m4a).
 
@@ -2705,8 +2768,17 @@ def pre_normalize_audio(
     predicted output falls below -14.9 LUFS, ``EN_COMPRESSOR_FILTER`` is
     applied before 2-pass loudnorm (CĐ2 #3323 — VieNeu/Korva voices with sharp
     peaks, previously English-only). An explicit ``pre_filter`` always wins.
+
+    BGM ducking (#5623): by default the BGM is mixed at one fixed level
+    (``bgm_duck_db``, the old static cut). Pass
+    ``ducking=SidechainDuckingConfig(enabled=True, ...)`` to duck with
+    ``sidechaincompress`` instead: the BGM dips while the narration speaks
+    and rises again in the gaps. The static ``bgm_duck_db`` cut is NOT
+    applied on top of the sidechain path. Ducking is OFF by default, so
+    existing callers keep byte-identical behaviour until QA passes it.
     """
     out_audio.parent.mkdir(parents=True, exist_ok=True)
+    duck = ducking or DEFAULT_SIDECHAIN_DUCKING
     vol = _probe_audio_volume(audio_in)
     max_db = vol.get("max_volume_db")
     has_audio = max_db is not None and max_db > -80.0
@@ -2740,12 +2812,25 @@ def pre_normalize_audio(
             cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
             ln_filter = _loudnorm_filter(None, tp_ceiling)
             vo_chain = f"{pre_filter},aresample=44100" if pre_filter else "aresample=44100"
-            filter_complex = (
-                f"[0:a]{vo_chain}[vo];"
-                f"[1:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
-                f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
-                f"[mix]{ln_filter}[aout]"
-            )
+            if duck.enabled:
+                # Sidechain ducking (#5623): BGM dips while the voice speaks.
+                # Both chains are normalised to 44.1k stereo first so the
+                # sidechaincompress inputs match; the static bgm_duck_db
+                # cut is NOT applied on this path.
+                filter_complex = (
+                    f"[0:a]{vo_chain},aformat=channel_layouts=stereo[vo];"
+                    f"[1:a]aresample=44100,aformat=channel_layouts=stereo[bgm];"
+                    f"[bgm][vo]{sidechaincompress_filter(duck)}[bgm_ducked];"
+                    f"[vo][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
+                    f"[mix]{ln_filter}[aout]"
+                )
+            else:
+                filter_complex = (
+                    f"[0:a]{vo_chain}[vo];"
+                    f"[1:a]aresample=44100,volume={bgm_duck_db:g}dB[bgm];"
+                    f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[mix];"
+                    f"[mix]{ln_filter}[aout]"
+                )
             cmd += ["-filter_complex", filter_complex, "-map", "[aout]"]
         else:
             cmd += ["-map", "0:a:0"]
@@ -2765,7 +2850,21 @@ def pre_normalize_audio(
         "duration_sec": probe_media_duration(out_audio),
         "has_audio": has_audio,
         "bgm_mixed": use_bgm,
-        "bgm_duck_db": bgm_duck_db if use_bgm else None,
+        # Static cut does not apply on the sidechain path (#5623).
+        "bgm_duck_db": (None if (use_bgm and duck.enabled) else (bgm_duck_db if use_bgm else None)),
+        "ducking_enabled": bool(use_bgm and duck.enabled),
+        "ducking": (
+            {
+                "threshold_db": duck.threshold_db,
+                "ratio": duck.ratio,
+                "attack_ms": duck.attack_ms,
+                "release_ms": duck.release_ms,
+                "makeup_db": duck.makeup_db,
+                "detection": duck.detection,
+            }
+            if (use_bgm and duck.enabled)
+            else None
+        ),
         "crest_db": round(crest_db, 2) if crest_db is not None else None,
         "probe_output_i_lufs": probe_output_i,
         "compressor_auto_triggered": compressor_auto,
@@ -2784,12 +2883,15 @@ def render_b2_episode(
     bgm_path: Path | None = None,
     bgm_duck_db: float = -26.0,
     audio_pre_normalized: bool = False,
+    ducking: SidechainDuckingConfig | None = None,
 ) -> dict[str, Any]:
     """B2 thin-layer render: loop visual bed to match TTS audio length + optional BGM ducking + optional ASS.
 
     Pre-normalizes audio to -14 LUFS / TP <= -1.0 dBTP AAC before muxing (unless
     ``audio_pre_normalized=True`` is passed with an already-normalized ``.m4a``),
     so video is encoded only once even if the AAC encoder requires TP retries.
+    Pass ``ducking=SidechainDuckingConfig(enabled=True, ...)`` for sidechain
+    ducking (#5623); default is the old static ``bgm_duck_db`` cut.
     """
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     target_w, target_h = (1080, 1920) if vertical else (1920, 1080)
@@ -2848,6 +2950,10 @@ def render_b2_episode(
             "true_peak_dbtp": tp,
             "tp_rounds": 0,
             "true_peak_status": status,
+            # Ducking only happens in the pre-normalize step below; an
+            # already-normalized input is muxed as-is (#5623).
+            "ducking_enabled": False,
+            "ducking": None,
         }
         use_bgm = bgm_path is not None
     else:
@@ -2858,6 +2964,7 @@ def render_b2_episode(
                 out_audio=norm_m4a,
                 bgm_path=bgm_path,
                 bgm_duck_db=bgm_duck_db,
+                ducking=ducking,
             )
             use_bgm = bool(norm_res["bgm_mixed"])
             _mux_video_and_audio(norm_m4a, copy_audio=True)
@@ -2866,6 +2973,8 @@ def render_b2_episode(
                 "true_peak_dbtp": norm_res.get("true_peak_dbtp"),
                 "tp_rounds": norm_res.get("tp_rounds", 0),
                 "true_peak_status": norm_res.get("true_peak_status", "pass"),
+                "ducking_enabled": norm_res.get("ducking_enabled", False),
+                "ducking": norm_res.get("ducking"),
             }
 
     elapsed = round(time.monotonic() - t0, 2)
@@ -2876,7 +2985,12 @@ def render_b2_episode(
         "duration_sec": probe_media_duration(out_mp4),
         "resolution": f"{target_w}x{target_h}",
         "bgm_mixed": use_bgm,
-        "bgm_duck_db": bgm_duck_db if use_bgm else None,
+        # Static cut does not apply on the sidechain path (#5623).
+        "bgm_duck_db": (
+            None
+            if (use_bgm and loud.get("ducking_enabled"))
+            else (bgm_duck_db if use_bgm else None)
+        ),
         "audio_pre_normalized": True,
         "elapsed_sec": elapsed,
         **loud,

@@ -995,7 +995,7 @@ def probe_media_streams(path: Path) -> dict[str, Any]:
             "-v",
             "error",
             "-show_entries",
-            "stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels:format=duration,size",
+            "stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels,duration,nb_frames:format=duration,size",
             "-of",
             "json",
             str(path),
@@ -2215,6 +2215,7 @@ def self_review_render(
     max_sync_drift_sec: float = 1.0,
     narration_duration_sec: float | None = None,
     fail_on_slideshow_risk: bool = False,
+    expected_video_frames: int | None = None,
 ) -> dict[str, Any]:
     """Post-render self-review gate: ffprobe + audio volume + ASS layout/sync checks + review frames."""
     errors: list[str] = []
@@ -2240,6 +2241,13 @@ def self_review_render(
             errors.append(f"Resolution mismatch: got {actual_res}, expected {expected_resolution}")
         if v.get("codec_name") != "h264":
             warnings.append(f"Unexpected video codec: {v.get('codec_name')}")
+        if expected_video_frames is not None:
+            if str(v.get("nb_frames")) != str(expected_video_frames):
+                errors.append(f"Video track frame count: got {v.get('nb_frames')}, expected {expected_video_frames}")
+            if expected_duration_sec is not None:
+                track_duration = v.get("duration")
+                if track_duration in (None, "N/A") or abs(float(track_duration) - expected_duration_sec) > 0.001:
+                    errors.append(f"Video track duration: got {track_duration}s, expected {expected_duration_sec}s")
 
     if not a:
         errors.append("Missing audio stream")

@@ -362,6 +362,51 @@ class TestRenderTHtmlStaticAndCompiler(unittest.TestCase):
         for ev in sfx["events"]:
             self.assertIn(ev["type"], PRESET_BUILDERS)
 
+    def test_sketchnote_argument_map_compilation_stagger_and_readcheck(self) -> None:
+        """Regression #4692: sketchnote compiler honors CĐ0 beats[].argument_map, staggers nodes, and avoids mid-phrase cuts."""
+        sach_path = REPO_ROOT / "scripts" / "sach_vi" / "sach_vi_nha_gia_kim_sample_script.json"
+        script = json.loads(sach_path.read_text(encoding="utf-8"))
+        fx, sfx = compile_script_to_render_t(script, "sketchnote", duration_sec=57.48)
+        self.assertEqual(fx["voice"], "huu_dat")
+        cues = fx["cues"]
+        nodes = cues["nodes"]
+        edges = cues["edges"]
+        spreads = cues["spreads"]
+        self.assertGreaterEqual(len(nodes), 12, "4 beats x 3 argument_map nodes (+ cross-beat bridges)")
+        self.assertGreaterEqual(len(edges), 8)
+        self.assertEqual(len(spreads), 4)
+
+        node_by_id = {n["id"]: n for n in nodes}
+        for e in edges:
+            self.assertIn(e["from"], node_by_id)
+            self.assertIn(e["to"], node_by_id)
+            self.assertNotEqual(e["from"], e["to"])
+
+        # Every node must respect required_reading_seconds and never retain old mid-clause truncations
+        for n in nodes:
+            need = required_reading_seconds(f"{n['title']} {n['text']}")
+            self.assertGreaterEqual(
+                n["duration_sec"],
+                need,
+                f"node {n['id']} hold {n['duration_sec']}s < required {need}s",
+            )
+            self.assertNotEqual(n["text"], "Nhưng ngành sách self-help sau này đã")
+            self.assertNotEqual(n["text"], "Đến lúc đưa verdict, theo chuẩn của")
+
+        # Each beat must stagger node draw-ons across time and keep active co-visible cards <= 4
+        for b in fx["beats"]:
+            b_nodes = [n for n in nodes if n.get("beat_id") == b["id"] and n.get("kind") != "bridge"]
+            self.assertGreaterEqual(len(b_nodes), 3)
+            starts = [n["at_sec"] for n in b_nodes]
+            self.assertEqual(starts, sorted(starts))
+            self.assertGreater(starts[-1] - starts[0], 3.0, f"beat {b['id']} nodes should unfold progressively")
+            mid_t = (b["start_sec"] + b["end_sec"]) / 2.0
+            co_vis = [n for n in nodes if n["at_sec"] <= mid_t < n["at_sec"] + n["duration_sec"]]
+            self.assertLessEqual(len(co_vis), 4)
+
+        for ev in sfx["events"]:
+            self.assertIn(ev["type"], PRESET_BUILDERS)
+
 
 if __name__ == "__main__":
     unittest.main()

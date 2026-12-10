@@ -132,19 +132,27 @@ window.render = (t) => {
   ctx.lineTo(1146, 78);
   ctx.stroke();
 
-  const drawDuration = Math.min(1.45, duration * 0.35);
-  const drift = 1 - Math.exp(-local * 0.17);
+  const drawDuration = Math.min(2.35, duration * 0.5);
+  const washIn = ease(local / Math.min(1.7, duration * 0.45));
+  const flow = local * 0.72 + index * 1.7;
+  const spread = 1 - Math.exp(-local * 0.30);
+  // Wet pigment keeps spreading underneath the ink as the narration continues.
+  wash(550 + 111 * Math.cos(flow), 337 + 36 * Math.sin(flow),
+       350 + 160 * spread, 165 + 58 * spread,
+       shade, washIn * (0.28 + 0.15 * Math.sin(flow)));
+  wash(713 - 98 * Math.sin(flow), 397 + 32 * Math.cos(flow),
+       310 + 104 * spread, 137 + 45 * spread,
+       glow, washIn * (0.23 + 0.12 * Math.cos(flow)));
+
   ctx.save();
-  ctx.translate(600, 360);
-  ctx.scale(1 + 0.026 * drift, 1 + 0.026 * drift);
-  ctx.translate(-600, -360);
   ctx.translate(0, 42);
   ctx.scale(1, 0.76);
   scene.objects.forEach(([name, x, y, size], order) => {
     const phase = local / drawDuration - order * 0.13;
+    const bloom = spread * Math.sin(flow + order * 1.4);
     const pigment = order % 2 ? glow : shade;
-    wash(x, y, Math.max(128, size * 0.66), Math.min(190, size * 0.5),
-         pigment, ease(phase - 0.14) * 0.36);
+    wash(x + 24 * bloom, y - 16 * bloom, Math.max(128, size * (0.66 + 0.09 * bloom)),
+         Math.min(190, size * 0.5), pigment, ease(phase - 0.14) * (0.34 + 0.08 * bloom));
     ink(name, x, y, size, ease(phase), line);
   });
   ctx.restore();

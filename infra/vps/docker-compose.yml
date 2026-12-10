@@ -17,8 +17,11 @@ services:
   # B1 (KorvaTTS / VieNeu v3 Turbo ONNX CPU) & B1b (PhoWhisper faster-whisper int8)
   py312-job:
     <<: *job-limits
-    image: python:3.12-slim
+    build:
+      context: .
+      dockerfile: Dockerfile.py312-job
     environment:
+      - PYTHONPATH=/repo/src
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - TMDB_API_KEY=${TMDB_API_KEY:-}
       - EPISODE_ID=${EPISODE_ID:-default}

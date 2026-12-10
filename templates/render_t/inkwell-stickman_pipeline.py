@@ -192,6 +192,14 @@ def make_subtitles(script, words, narration, stage):
         cues, ass, font_name="Be Vietnam Pro", max_chars_per_line=44,
         safe_zone="multiplatform",
     )
+    # Choice cards end at y=1400. The caption occupies the space below them.
+    lines = ass.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("Style: Default,"):
+            style, _old_margin, encoding = line.rsplit(",", 2)
+            lines[i] = f"{style},420,{encoding}"
+            break
+    ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return ass, bounded
 
 

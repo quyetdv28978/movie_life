@@ -218,6 +218,34 @@
       "width": 1920
     },
     {
+      "beat": 20,
+      "bytes": 3217344,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat20.png",
+      "height": 1080,
+      "section": "Án phạt",
+      "sha256": "ad2566008b0f0e5b5ec728e717fc7ae06fbed99cba8008d2adc7622cc166b584",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a dark ancient Vietnamese prison cell with a single beam of light, no faces, no text",
+      "width": 1920,
+      "source": "Anh minh hoa tao bang AGY image-generator theo dung visual_prompt CĐ0 va style mau beat08/12/16/25 (tranh thuy mac giay do, tong am co, khong chu, khong mat nguoi)",
+      "created_by": "agy (tiep quan task treo #6117/#6148 cua editor)",
+      "task": 6117
+    },
+    {
+      "beat": 22,
+      "bytes": 3553440,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat22.png",
+      "height": 1080,
+      "section": "Án phạt",
+      "sha256": "0bc4a8bb994ae5e82bc360fcbc69e7e61f85a0c14bb521f19600c192e0e97499",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese official receiving a scroll in a courtyard, no faces, no text",
+      "width": 1920,
+      "source": "Anh minh hoa tao bang AGY image-generator theo dung visual_prompt CĐ0 va style mau beat08/12/16/25 (tranh thuy mac giay do, tong am co, khong chu, khong mat nguoi)",
+      "created_by": "agy (tiep quan task treo #6117/#6148 cua editor)",
+      "task": 6117
+    },
+    {
       "beat": 25,
       "bytes": 3321301,
       "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn",
@@ -233,7 +261,7 @@
   "images_dir_repo": "scripts/an_xua/cd1_1696",
   "images_dir_vps": "work/ep1_6027/ngo_sach_tuan_1696/cd1_images",
   "license": "Anh minh hoa tu tao cho du an movie_life — khong dung tu lieu co ban quyen, khong anh mang, khong can ghi nguon ngoai. Tu do su dung trong tap ngo_sach_tuan_1696.",
-  "note": "Goi CĐ1 that, tao moi theo dung visual_prompt CĐ0 tung beat (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). Beat 08/12/16/25 tu #6062 theo visual_prompt mau da duyet; beat 01-04 tu #6091 (dot 1), beat 05-07, 09 tu #6091 (dot 2) va beat 10, 11, 13, 14 tu #6091 (dot 3) theo visual_prompt CĐ0. KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi. Tien do #6091 dot 3: 16/40 anh (con thieu 24 beat: 15, 17-24, 26-40).",
+  "note": "Goi CĐ1 that, tao moi theo dung visual_prompt CĐ0 tung beat (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). Beat 08/12/16/25 tu #6062 theo visual_prompt mau da duyet; beat 01-04 tu #6091 (dot 1), beat 05-07, 09 tu #6091 (dot 2) va beat 10, 11, 13, 14 tu #6091 (dot 3) theo visual_prompt CĐ0. KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi. Beat 15, 17–19 bổ sung theo #6091. Beat 20 và 22 do AGY bàn giao đợt 1 (#6117, #6153). Tiến độ 22/40 ảnh, còn thiếu beat 21, 23, 24 và 26–40.",
   "script": "scripts/an_xua/ngo_sach_tuan_1696_script.json",
   "script_sha256": "a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969",
   "series": "Dau Vet Xua",

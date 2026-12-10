@@ -138,6 +138,8 @@ window.render = (t) => {
   ctx.translate(600, 360);
   ctx.scale(1 + 0.026 * drift, 1 + 0.026 * drift);
   ctx.translate(-600, -360);
+  ctx.translate(0, 42);
+  ctx.scale(1, 0.76);
   scene.objects.forEach(([name, x, y, size], order) => {
     const phase = local / drawDuration - order * 0.13;
     const pigment = order % 2 ? glow : shade;

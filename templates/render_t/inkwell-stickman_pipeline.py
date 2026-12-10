@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import shutil
 import site
 import subprocess
@@ -120,10 +121,10 @@ def mix_audio(narration, stage):
         gain += error
     else:
         raise ValueError(f"Encoded audio misses target loudness: {loudness}")
-    return encoded, loudness, result
+    return encoded, result
 
 
-def make_subtitles(script, audio, stage, cache):
+def transcribe(audio, stage, cache):
     site.addsitedir(str(cache / "venv/lib/python3.12/site-packages"))
     from faster_whisper import WhisperModel
 
@@ -142,19 +143,56 @@ def make_subtitles(script, audio, stage, cache):
         for segment in segments for word in (segment.words or [])
     ]
     write_json(stage / "phowhisper_stt.json", {"model": "PhoWhisper-medium int8", "words": words})
-    cues, _ = render.align_captions_with_stt(script, words, max_chars_per_line=42, audio_dur=DURATION)
-    for i, cue in enumerate(cues):
-        text = cue["text"].replace("\n", " ")
-        # A cue can use up to 0.28s after its last spoken word, within the sync gate.
-        end = max(cue["end_sec"], cue["start_sec"] + render.required_reading_seconds(text) + 0.01)
-        next_start = cues[i + 1]["start_sec"] if i + 1 < len(cues) else DURATION
-        cue["end_sec"] = min(end, cue["end_sec"] + 0.28, next_start)
+    return words
+
+
+def make_subtitles(script, words, narration, stage):
+    # Whisper occasionally stretches words across the intentionally silent beat gaps.
+    # Bound its timings with the measured speech edges on the isolated narration.
+    result = subprocess.run([
+        "ffmpeg", "-nostdin", "-hide_banner", "-i", str(narration),
+        "-af", "silencedetect=noise=-42dB:d=0.24", "-f", "null", "-",
+    ], check=True, capture_output=True, text=True)
+    silences = re.findall(r"silence_(?:start|end): ([0-9.]+)", result.stderr)
+    edges = [float(value) for value in silences[1:-1]]
+    windows = list(zip(edges[::2], edges[1::2]))
+    beats = script["beats"]
+    if len(windows) != len(beats) or len(edges) != len(beats) * 2:
+        raise ValueError(f"Expected four separate narration phrases, got {windows}")
+    cuts = [(left[1] + right[0]) / 2 for left, right in zip(windows, windows[1:])]
+    bounded = []
+    for word in words:
+        midpoint = (word["start"] + word["end"]) / 2
+        i = sum(midpoint >= cut for cut in cuts)
+        onset, offset = windows[i]
+        start, end = max(word["start"], onset), min(word["end"], offset)
+        if end > start:
+            bounded.append({**word, "start": start, "end": end})
+    cues, _ = render.align_captions_with_stt(script, bounded, max_chars_per_line=42, audio_dur=DURATION)
+    if len(cues) != len(windows):
+        raise ValueError("Each beat must fit one subtitle cue")
+    evidence = []
+    for cue, (onset, offset) in zip(cues, windows):
+        if abs(cue["start_sec"] - onset) > 0.3 or abs(cue["end_sec"] - offset) > 0.3:
+            raise ValueError(f"PhoWhisper cue did not align with narration: {cue}")
+        duration = render.required_reading_seconds(cue["text"].replace("\n", " "))
+        start = round(max(0, cue["start_sec"] - 0.12), 2)
+        end = round(max(cue["end_sec"], start + duration + 0.02), 2)
+        cue.update(start_sec=start, end_sec=end)
+        delta = max(abs(start - onset), abs(end - offset))
+        evidence.append({
+            "text": cue["text"], "voice_start": onset, "voice_end": offset,
+            "sub_start": start, "sub_end": end, "max_abs_delta_sec": round(delta, 3),
+        })
+        if delta > 0.3:
+            raise ValueError(f"Cue drift exceeds 0.3s: {evidence[-1]}")
+    write_json(stage / "cue_sync.json", {"max_abs_delta_sec": max(c["max_abs_delta_sec"] for c in evidence), "cues": evidence})
     ass = stage / "subtitles.ass"
     render.write_ass_subtitles(
         cues, ass, font_name="Be Vietnam Pro", max_chars_per_line=44,
         safe_zone="multiplatform",
     )
-    return ass, words, cues
+    return ass, bounded
 
 
 def main():
@@ -183,11 +221,12 @@ def main():
     (demo / "script.json").write_bytes(raw_script)
 
     narration = voice_track(script, stage, args.cache)
-    audio, loudness, sfx = mix_audio(narration, stage)
-    ass, words, cues = make_subtitles(script, audio, stage, args.cache)
-    print(json.dumps({"cues": cues, "readcheck": render.check_ass_reading_speed(ass)}, ensure_ascii=False), flush=True)
+    audio, sfx = mix_audio(narration, stage)
+    words = transcribe(audio, stage, args.cache)
     if not words:
         raise RuntimeError("PhoWhisper returned no speech timestamps")
+    ass, words = make_subtitles(script, words, narration, stage)
+    print(json.dumps(render.check_ass_reading_speed(ass), ensure_ascii=False), flush=True)
 
     with (stage / "canvas_readcheck.log").open("w", encoding="utf-8") as log:
         subprocess.run([
@@ -197,6 +236,10 @@ def main():
             stdout=log, stderr=subprocess.STDOUT, check=True)
     bed = stage / "canvas.mp4"
     render_lemo_video_bed(demo, bed, fps=30, workers=1, size="1080x1920")
+    finish(script, stage, fonts, bed, audio, ass, words, sfx)
+
+
+def finish(script, stage, fonts, bed, audio, ass, words, sfx):
     output = stage / f"{script['ep_id']}.mp4"
     ffmpeg(
         "-i", bed, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
@@ -205,6 +248,10 @@ def main():
         "-pix_fmt", "yuv420p", "-g", 60, "-frames:v", 450,
         "-c:a", "copy", "-movflags", "+faststart", output,
     )
+    review_video(script, stage, output, ass, words, sfx)
+
+
+def review_video(script, stage, output, ass, words, sfx):
     review = render.self_review_render(
         output, "1080x1920", expected_duration_sec=DURATION, expected_video_frames=450,
         ass_path=ass, max_chars_per_line=44, stt_words=words, script_spec=script,
@@ -219,7 +266,10 @@ def main():
     write_json(stage / "ffprobe.json", probe)
     video = next(stream for stream in probe["streams"] if stream["codec_type"] == "video")
     measured_output = render._measure_loudness(output)
-    review.update({"readcheck": readcheck, "encoded_loudness": measured_output, "sfx": sfx})
+    review.update({
+        "readcheck": readcheck, "encoded_loudness": measured_output, "sfx": sfx,
+        "cue_sync": json.loads((stage / "cue_sync.json").read_text()),
+    })
     write_json(stage / "render_report.json", review)
     if (
         review["status"] != "pass" or review["slideshow_risk"] != "low"
@@ -230,7 +280,7 @@ def main():
         or measured_output["tp"] > -1.0 or abs(measured_output["lufs"] + 14) > 0.2
     ):
         raise RuntimeError(f"Quality check failed. See {stage / 'render_report.json'}")
-    print(json.dumps({"output": str(output), "loudness": loudness, "sync": review["sync_check"]}), flush=True)
+    print(json.dumps({"output": str(output), "loudness": measured_output, "sync": review["sync_check"]}), flush=True)
 
 
 if __name__ == "__main__":

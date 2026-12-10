@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Một Ý Đổi Đời · Pen &amp; Wash</title>
+<style>
+html, body { margin: 0; background: #f5ecda; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+<body>
+<canvas width="1920" height="1080"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d', {alpha: false});
+const paths = {
+  star: 'M0 -46 L9 -12 43 0 9 12 0 46 -9 12 -43 0 -9 -12 Z M-36 -34l7 7 M36 34l-7 -7',
+  sun: 'M29 0 A29 29 0 1 0 -29 0 A29 29 0 1 0 29 0 M0 -42v-8 M0 42v8 M-42 0h-8 M42 0h8 M-30 -30l-7 -7 M30 30l7 7',
+  road: 'M-48 44 C-14 38 -12 30 3 21 S37 4 21 -15 S-2 -34 23 -46 M-18 44 C1 39 10 31 20 22 S50 1 35 -16 S23 -34 33 -46',
+  person: 'M-7 -33a7 7 0 1 1 14 0a7 7 0 1 1 -14 0 M0 -25 L-10 13 11 13 0 -25 M-5 -15l-15 22 M5 -15l20 19 M-5 13l-9 25 M5 13l12 25',
+  hills: 'M-50 5 Q-35 -32 -19 -16 T13 -18 Q26 -41 50 -5 M-50 27 Q-21 4 0 21 T50 15 M-50 39 Q-15 31 7 35 T50 28',
+  chapel: 'M-35 31 V-14 L-10 -40 15 -14 36 -14 V31 Z M15 -14 V31 M-20 31 V13 Q-10 -2 0 13 V31 M-10 -40v-9 M-16 -45h12',
+  sheep: 'M-45 0q-5 -9 4 -10q6 -8 14 -1q10 -1 10 9l4 4l-6 6h-21z M-40 8v9m13 -9v9 M2 4q-6 -12 5 -13q5 -8 14 -2q10 -1 11 9l5 6l-6 7H7z M11 11v9m14 -9v9',
+  dunes: 'M-50 -8 Q-23 -42 1 -13 T50 -22 M-50 10 Q-25 -8 -4 7 T50 -1 M-50 35 Q-27 19 -5 28 T50 21',
+  pyramid: 'M-50 31 L-13 -26 24 31 Z M-13 -26 L0 31 M14 15 L31 -12 50 31 H24 M31 -12l8 43',
+  book: 'M0 -23 Q-25 -39 -45 -29 V25 Q-19 18 0 37 Q19 18 45 25 V-29 Q25 -39 0 -23 V37 M-34 -17q16 -4 25 4 M-34 -5q16 -4 25 4 M10 -13q13 -6 24 -4 M10 -1q13 -6 24 -4',
+  lens: 'M22 -14a24 24 0 1 0 -48 0a24 24 0 1 0 48 0 M16 4l25 34l-8 6L8 10',
+  palm: 'M-5 43 Q-3 5 4 -17 Q-18 -35 -42 -15 Q-16 -23 4 -17 Q-4 -45 -30 -43 Q-4 -42 4 -17 Q20 -45 42 -40 Q17 -34 4 -17 Q36 -29 48 -9 Q29 -20 4 -17 L7 43',
+  stones: 'M-42 8l7 -19 18 -7 15 13l-5 17l-23 5z M12 12l8 -23l18 -6l8 13l-4 17l-18 7z',
+  market: 'M-50 35v-67h42v67 M40 35v-67H8v67 M-48 -21h38m20 0h28 M-48 -10l-8 15h50l-4 -15 M10 -10L5 5h40l-7 -15 M-43 8v24m28 -24v24 M14 8v24m21 -24v24',
+  crystal: 'M-30 17l-5 -18 17 -26 13 25 -6 18z M4 27l-3 -21 19 -32 17 13 -6 28z M-18 -27v44 M20 -26L13 23',
+  branch: 'M-40 40 Q-4 38 2 18 Q6 -1 -36 -27 M2 18 Q21 -3 46 -36 M-14 5l-2 -43',
+  tent: 'M-50 30 L0 -35 48 30 Z M0 -35l8 65 M8 30l14 -29 18 29 M-50 30l-7 6 M48 30l8 6',
+  tree: 'M-10 42l5 -32 -11 -15 M9 42L4 9l13 -17 M-16 -5 Q-50 0 -45 -23 Q-44 -41 -24 -38 Q-12 -55 5 -44 Q26 -52 34 -35 Q58 -29 47 -10 Q45 5 17 -8 M-10 42l-20 9 M9 42l23 9',
+  chest: 'M-38 2q0 -24 17 -24h42q17 0 17 24v24h-76z M-38 2h76 M-7 2v11h14V2',
+  mountain: 'M-50 34 L-16 -27 -6 -12 14 -39 50 34 M-28 -5l12 8 10 -15 M3 -24l11 11 11 -6',
+  tracks: 'M-39 29q-8 -10 -1 -15q8 -2 9 8z M-20 19q-7 -11 0 -15q8 -2 8 9z M-3 8q-8 -10 -1 -15q8 -2 9 8z M16 -5q-7 -11 0 -15q8 -2 8 9z M33 -18q-7 -10 0 -14q8 -2 8 9z',
+  bubble: 'M-43 -1q0 -24 43 -24t43 24q0 24 -39 24l-15 13l3 -13q-35 -2 -35 -24z',
+  magnet: 'M-29 -31v33a29 29 0 0 0 58 0v-33H15v33a15 15 0 0 1 -30 0v-33Z M-29 -14h14 M15 -14h14',
+  stage: 'M-49 33h98v12h-98z M-38 -42L-21 -20 20 32H-40z M25 -42L38 -25 42 32H-9z',
+  crowd: 'M-45 17q7 -18 14 0m-19 11q12 -13 25 0 M-21 12q7 -18 14 0m-19 11q12 -13 25 0 M3 10q7 -18 14 0m-19 11q12 -13 25 0 M28 18q7 -18 14 0m-19 11q12 -13 25 0',
+  flag: 'M-14 43v-86q26 21 54 5v26q-23 17 -54 -3',
+  shelf: 'M-50 1H50v8H-50z M-40 9v15 M40 9v15',
+  stack: 'M-47 34h86V18h-86z M-35 18h83V2h-83z M-44 2h80v-15h-80z M-31 -13h66v-15h-66z M-22 -28h61v-14h-61z',
+  target: 'M42 0a42 42 0 1 0 -84 0a42 42 0 1 0 84 0 M26 0a26 26 0 1 0 -52 0a26 26 0 1 0 52 0 M10 0a10 10 0 1 0 -20 0a10 10 0 1 0 20 0',
+  arrow: 'M-44 23 L44 -21 M22 -23l22 2l-8 18 M-44 23l3 -14 M-44 23l16 2',
+  door: 'M-32 41V-42h64v83 M-22 41V-33H22v74 M10 2h4 M-39 41H39',
+  key: 'M-8 -17a16 16 0 1 0 -32 0a16 16 0 1 0 32 0 M-12 -5l46 43l9 -8l-8 -9l-8 7',
+  bench: 'M-46 -20h92v18h-92z M-50 13h100v8H-50z M-38 21v14m76 -14v14 M-38 -2v15m76 -15v15',
+  lantern: 'M-10 -33a10 10 0 1 1 20 0 M-21 -27h42l-4 48h-34z M-23 24h46v9h-46z M0 -8q17 14 0 22q-13 -4 0 -22z',
+  map: 'M-47 -25l29 -13 36 13l29 -13v67l-29 13l-36 -13l-29 13z M-18 -38v67 M18 -25v67 M-35 20q24 -42 61 -16 M28 -5l9 10m0 -10l-9 10',
+  fire: 'M-3 -42 Q9 -19 4 -8 Q23 -24 20 -34 Q52 23 5 27 Q-36 26 -21 -6 Q-11 -12 -3 -42 Z M-30 27l61 15 M-31 43l64 -15',
+  scale: 'M0 -40v78 M-19 38H19 M-44 -22H44 M-44 -22l-10 25h20z M44 -22l-10 25h20z',
+  page: 'M-31 39v-80H16l15 15v65z M16 -41v15h15 M-20 -17h39m-39 12h30m-30 12h36m-36 12h27',
+  chart: 'M-42 -35v72h84 M-28 37V15h10v22m13 0V2H5v35m13 0V-15h10v52 M-29 -11L-8 -21 13 -17 36 -34',
+  check: 'M-35 -2L-11 25 38 -28 M-36 5l25 24l50 -53',
+  puzzle: 'M-40 -40H0v14q14 -11 14 0q0 9 -14 4V0h17q-10 14 2 14q11 0 6 -14H40v40h-80z M0 -40h40V0 M-40 0h16q-6 12 5 12q10 0 7 -12h12v15q13 -7 13 3q0 11 -13 5v17',
+  stairs: 'M-48 39h20V23h18V7H8v-16h18v-16h21 M-45 25L39 -40 M24 -40h15v15'
+};
+const palettes = {
+  night: ['#36528a', '#d2a956', '#2b2840'],
+  meadow: ['#7e974a', '#e9b64f', '#37442d'],
+  sand: ['#d18838', '#e5b85f', '#533622'],
+  rose: ['#ad6255', '#dba771', '#53343d']
+};
+const paper = ctx.createLinearGradient(0, 0, 1920, 1080);
+paper.addColorStop(0, '#fbf6ec');
+paper.addColorStop(1, '#f2e7d3');
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => 1 - (1 - clamp(x)) ** 3;
+const strokes = Object.fromEntries(Object.entries(paths).map(([name, d]) => {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d);
+  return [name, {shape: new Path2D(d), length: path.getTotalLength()}];
+}));
+let fixture;
+
+function wash(x, y, width, height, color, opacity) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(width, height);
+  ctx.globalAlpha *= opacity;
+  const gradient = ctx.createRadialGradient(-0.17, -0.18, 0.06, 0, 0, 1);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(0.57, color + '70');
+  gradient.addColorStop(1, color + '00');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 1, 1, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function ink(name, x, y, size, progress, color) {
+  if (progress <= 0) return;
+  const {shape, length} = strokes[name];
+  ctx.save();
+  ctx.translate(x, y);
+  const scale = size / 100;
+  ctx.scale(scale, scale);
+  ctx.lineWidth = Math.max(0.55, 3.8 / scale);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = color;
+  if (progress < 1) {
+    ctx.setLineDash([length * progress, length]);
+  }
+  ctx.stroke(shape);
+  ctx.restore();
+}
+
+window.render = (t) => {
+  const beats = fixture.beats;
+  const index = Math.max(0, beats.findLastIndex(beat => beat.start_sec <= t));
+  const beat = beats[index];
+  const scene = fixture.cues.scenes[index];
+  const [shade, glow, line] = palettes[scene.palette];
+  const local = Math.max(0, t - beat.start_sec);
+  const duration = beat.end_sec - beat.start_sec;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#96794e55';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(59, 50, 1802, 978);
+  ctx.translate(60, 0);
+  ctx.scale(1.5, 1.5);
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.fillStyle = '#533622';
+  ctx.fillText('MỘT Ý ĐỔI ĐỜI  ·  NHÀ GIẢ KIM', 54, 63);
+  ctx.strokeStyle = '#a36126';
+  ctx.beginPath();
+  ctx.moveTo(54, 78);
+  ctx.lineTo(1146, 78);
+  ctx.stroke();
+
+  const drawDuration = Math.min(1.45, duration * 0.35);
+  const drift = 1 - Math.exp(-local * 0.17);
+  ctx.save();
+  ctx.translate(600, 360);
+  ctx.scale(1 + 0.026 * drift, 1 + 0.026 * drift);
+  ctx.translate(-600, -360);
+  scene.objects.forEach(([name, x, y, size], order) => {
+    const phase = local / drawDuration - order * 0.13;
+    const pigment = order % 2 ? glow : shade;
+    wash(x, y, Math.max(128, size * 0.66), Math.min(190, size * 0.5),
+         pigment, ease(phase - 0.14) * 0.36);
+    ink(name, x, y, size, ease(phase), line);
+  });
+  ctx.restore();
+
+  ctx.globalAlpha = ease(local / 0.50 - 0.35);
+  ctx.fillStyle = '#593b2b';
+  ctx.font = 'italic bold 25px Georgia, serif';
+  ctx.fillText(scene.title, 55, 622, 1080);
+  ctx.globalAlpha = 1;
+  return true;
+};
+
+(async () => {
+  const filename = new URLSearchParams(window.location.search).get('fixture') || 'fixture.json';
+  const response = await fetch(filename);
+  if (!response.ok) throw new Error('Missing R51 fixture');
+  fixture = await response.json();
+  const scenes = fixture.cues.scenes;
+  if (scenes.length !== fixture.beats.length ||
+      scenes.some(scene => !palettes[scene.palette] ||
+        !scene.objects.length || scene.objects.some(([name]) => !strokes[name]))) {
+    throw new Error('Invalid R51 scene data');
+  }
+  window.DUR = fixture.duration_sec;
+  window.render(0);
+  window.__renderReady = true;
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

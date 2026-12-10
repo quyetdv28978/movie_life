@@ -24,12 +24,16 @@
   "tts_rules": [
     "Kokoro-82M en-GB, lời đọc tiếng Anh, số đọc thành chữ"
   ],
-  "disclaimer": "Kịch bản mẫu 15s viết mới; research kiểm 1 lần, chưa tự fact-check nguồn.",
+  "disclaimer": "Kịch bản mẫu 15s; research sửa beat 3 (CPS 22,0 → 18,0) + fact-check lại 2026-12-10 theo TechLead #6040 (trả #6036). Writer/editor/qc_video bị Meta chặn nên research sửa tạm thay writer.",
   "sources": [
-    "Traditional soy sauce process (soybeans, wheat, salt, water, fermented for months; dark, salty, umami): general food-history knowledge — research to verify once under v3; writer did not self fact-check sources"
+    "https://en.wikipedia.org/wiki/Soy_sauce",
+    "https://www.britannica.com/topic/soy-sauce",
+    "https://www.encyclopedia.com/places/asia/iranian-political-geography/soy-sauce"
   ],
   "fact_check_sources": [
-    "Research kiểm 1 lần (fact-check + schema) theo luồng v3"
+    "https://en.wikipedia.org/wiki/Soy_sauce",
+    "https://www.britannica.com/topic/soy-sauce",
+    "https://www.encyclopedia.com/places/asia/iranian-political-geography/soy-sauce"
   ],
   "proper_names_for_pronunciation_glossary": [
     {
@@ -39,8 +43,7 @@
   ],
   "compliance_notes": [
     "AGY sửa tiêu đề bản đồ tràn mép (#4673) trước khi cắt mẫu, theo #5708.",
-    "Không nêu niên đại cụ thể vì chưa có nguồn trong tay writer — research chốt khi kiểm.",
-    "Sửa beat 3 theo [FIX] #5723 (trả #5753): 22 từ → 17 từ, CPS 22,0 → 18,0 (90 ký tự/5s)."
+    "Không nêu niên đại cụ thể vì chưa có nguồn trong tay writer — research chốt khi kiểm."
   ],
   "narration_tts": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
   "beats": [
@@ -84,5 +87,7 @@
   "full_script": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
   "full_script_tts": "It started as a way to stretch salt. Soybeans, wheat, salt and water, left to ferment for months. Dark, salty, packed with umami. One splash carries a dish. This is the story of soy sauce.",
   "cta_cue": null,
-  "sample_batch": "mau15s_dot1_5707"
+  "sample_batch": "mau15s_dot1_5707",
+  "fact_check_notes": "Verified 2026-12-10 by research (Wikipedia + Britannica + Encyclopedia.com agree): (1) 'originally a way to stretch salt, historically an expensive commodity' — Wikipedia, verbatim framing kept. (2) Ingredients soybeans, wheat, salt, water, fermented — Wikipedia (soybeans, roasted grain, brine, Aspergillus molds) + Britannica (fermented soybeans, wheat, yeast, salt). (3) 'left to ferment for months' — Williams via Wikipedia: two or three months; Britannica: eight months to a year; Encyclopedia.com: up to six months; script claims no specific number. (4) 'dark, salty, packed with umami' — Wikipedia: 'recognized for its saltiness and pronounced umami taste'. (5) No date stated in script; origin China ~2,200 years ago (Western Han) per Wikipedia — not claimed on screen. Beat 3 fix: 22 words/110 chars (CPS 22,0) → 17 words/90 chars (CPS 18,0 ≤ 21); meaning kept incl. sign-off 'This is the story of soy sauce.'",
+  "written_by": "research (sửa tạm beat 3 thay writer — writer/editor/qc_video bị Meta chặn, task #6040 trả #6036; bản gốc writer #5707, research kiểm #5723 phát hiện CPS beat 3 = 22,0 > 21)"
 }

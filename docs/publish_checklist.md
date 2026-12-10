@@ -21,11 +21,14 @@ Chạy đủ checklist này trước khi chuyển video từ `Unlisted` sang `Pu
 - [ ] Không spoil đoạn kết vô duyên nếu là phim trinh thám/twist.
 
 ## 3. Chất Lượng Kỹ Thuật & Checklist CĐ5 (`qc_video`)
+
+Video render từ 20:29 ngày 10/12/2026 vào thẳng nội dung và kết thúc ở cảnh cuối. Thiếu intro/outro không phải lý do trả `[FIX]` (#6212).
+
 - [ ] Âm lượng voiceover `−14 LUFS` (`±1.0 LU`), `True Peak ≤ −1.0 dBTP`, không rè/clip/rớt tiếng; nhạc nền (nếu có) duck chuẩn.
 - [ ] Phụ đề `.ass`: `WrapStyle: 0`, tối đa `2` dòng/cue, `≤ 44` ký tự/dòng (`16:9`) / `≤ 28` ký tự/dòng (`9:16`), safe margin Shorts không bị che bởi UI.
 - [ ] Gate tự động `self_review_render`: `sync_check.status == "pass"` — đối chiếu `.ass` với `tts_report.json` chunks (hoặc STT anchors), độ lệch `|Δ| = |t_sub − t_voice| ≤ 1,0s` ở mọi chunk (nếu `|Δ| > 1,0s` thì FAIL ngay).
 - [ ] **Nghe kiểm khớp chữ–tiếng bắt buộc (`qc_video` — quyết `#2897`):** Nghe trực tiếp và kiểm tra khớp chữ burn-in với giọng đọc thật tại **tối thiểu 4 mốc `30s`, `150s`, `300s`, `450s`** (hoặc mốc sát cuối tập nếu thời lượng `< 450s`). Phát hiện bất kỳ mốc nào **lệch `> 1,0s`** phải **DỪNG NGAY và trả `[FIX]`** về `agy` (CĐ3/CĐ4), tuyệt đối không kết luận `ĐẠT`.
-- [ ] 3 giây đầu (sau intro kênh nếu có) có hook rõ ràng cả hình lẫn tiếng; keyframe/chuyển động mượt (`motion_check == "pass"`).
+- [ ] 3 giây đầu có hook rõ ràng cả hình lẫn tiếng; keyframe/chuyển động mượt (`motion_check == "pass"`).
 - [ ] Đã kiểm tra `Copyright Check` của YouTube Studio ở chế độ `Unlisted` -> 0 cảnh báo.
 
 ## 4. Dọn Dẹp VPS (B0b) & Lưu Trữ CĐ6

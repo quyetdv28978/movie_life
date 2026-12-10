@@ -7,7 +7,7 @@ Tài liệu chuẩn bị sẵn theo quyết định của Quyet ngày `04/12/202
 ## 1. Tạo Brand Account trong 60 giây
 1. Mở `https://www.youtube.com/account` bằng tài khoản Google hiện tại.
 2. Bấm **Add or manage your channel(s)** (*Thêm hoặc quản lý các kênh của bạn*) → **Create a channel** (*Tạo kênh*).
-3. Chọn **1 trong 3 phương án Tên kênh & Handle** dễ nhớ, đúng tệp tìm kiếm (nhắn lại tên bạn chọn để `editor`/`agy` gắn lên Banner & thẻ Intro hình ảnh):
+3. Chọn **1 trong 3 phương án Tên kênh & Handle** dễ nhớ, đúng tệp tìm kiếm (nhắn lại tên bạn chọn để `editor`/`agy` gắn lên banner):
    - **Phương án 1 (Gợi ý #1 — chuẩn chất điều tra hồ sơ):** **`Mật Hồ Sơ`** (`@MatHoSo` hoặc `@MatHoSoKyAn`)
    - **Phương án 2 (Sát từ khóa tìm kiếm trực diện):** **`Hồ Sơ Kỳ Án`** (`@HoSoKyAnChauA`)
    - **Phương án 3 (Chất kể chuyện đêm khuya):** **`Án Đêm`** (`@AnDemHoSo`)

@@ -213,6 +213,8 @@ class TTS:
                     "--height", "360",
                     "--fps", "15",
                     "--skip-self-review",
+                    "--intro-sec", "4",
+                    "--outro-sec", "12",
                 ],
                 check=True,
                 capture_output=True,
@@ -221,6 +223,9 @@ class TTS:
             self.assertTrue(out_mp4.exists())
             rep = json.loads((work_dir / "render_report.json").read_text(encoding="utf-8"))
             self.assertEqual(rep["beat_cuts_count"], 4)
+            self.assertFalse(rep["branding"]["enabled"])
+            self.assertEqual(rep["total_duration_sec"], 4.0)
+            self.assertFalse((work_dir / "endscreen_cta.png").exists())
             self.assertEqual(rep["pre_normalize"]["true_peak_status"], "pass")
             self.assertEqual(rep["render"]["true_peak_status"], "pass")
 

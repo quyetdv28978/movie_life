@@ -146,7 +146,7 @@ def _make_textured_test_image(path: Path, base_rgb: tuple[int, int, int]) -> Non
     im.save(path)
 
 
-def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
+def test_end_to_end_cd4_without_intro_outro(tmp_path: Path):
     images_dir = tmp_path / "images"
     images_dir.mkdir()
     _make_textured_test_image(images_dir / "img_01.png", (35, 45, 65))
@@ -156,7 +156,7 @@ def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
     script_path.write_text(
         json.dumps(
             {
-                "ep_id": "smoke_en_intro_outro",
+                "ep_id": "smoke_en_no_bookends",
                 "series": "pilot_en",
                 "language": "English (en-GB)",
                 "title": "Smoke Test Case",
@@ -180,29 +180,25 @@ def test_end_to_end_cd4_with_intro_outro(tmp_path: Path):
         width=1920,
         height=1080,
         fps=30,
-        intro_sec=4.0,
-        outro_sec=12.0,
         render_shorts=False,
     )
 
     assert report["branding"]["channel"] == "the_nameless_dead"
-    assert report["branding"]["enabled"] is True
-    assert report["branding"]["intro_sec"] == 4.0
-    assert report["branding"]["outro_sec"] == 12.0
+    assert report["branding"]["enabled"] is False
+    assert report["branding"]["intro_sec"] == 0.0
+    assert report["branding"]["outro_sec"] == 0.0
     assert report["self_review"]["status"] == "pass"
 
     actual_dur = probe_media_duration(out_mp4)
-    assert actual_dur is not None and abs(actual_dur - 22.0) <= 1.0
+    assert actual_dur is not None and abs(actual_dur - 6.0) <= 1.0
 
-    # Loudness & True Peak compliance across whole video (including intro/outro)
     tp = report["pre_normalize"].get("true_peak_dbtp")
     lufs = report["pre_normalize"].get("loudness_lufs")
     assert tp is not None and tp <= -0.9
     assert lufs is not None and -16.0 <= lufs <= -12.0
 
-    # Subtitles shifted by +4.0s so intro has no subtitles
     cues = parse_ass_cues(tmp_path / "work" / "smoke_en.ass")
-    assert cues and cues[0]["start_sec"] >= 3.95
+    assert cues and cues[0]["start_sec"] <= 0.05
 
 
 def test_render_branded_card_clip_smooth_motion(tmp_path: Path):

@@ -33,20 +33,9 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from movie_life.branding import (  # noqa: E402
-    DEFAULT_CROSSFADE_SEC,
-    DEFAULT_FADE_IN_SEC,
-    DEFAULT_FADE_OUT_SEC,
-    DEFAULT_INTRO_SEC,
-    DEFAULT_OUTRO_SEC,
-    INTRO_ZOOM_RANGE,
-    OUTRO_ZOOM_RANGE,
-    build_intro_card,
-    build_outro_card,
     detect_channel,
     fade_from_black,
     gentle_zoom_ease,
-    pad_audio_for_intro_outro,
-    shift_ass_timestamps,
     smoothstep,
     subpixel_crop_box,
 )
@@ -1113,7 +1102,7 @@ def run_long_episode_render(
     beat_map_json: Path | None = None,
     cta_title: str | None = None,
     cta_subtitle: str = "ĐĂNG KÝ KÊNH ĐỂ XEM TẬP MỚI!",
-    enable_cta: bool = True,
+    enable_cta: bool = False,
     width: int = 1920,
     height: int = 1080,
     fps: int = 30,
@@ -1124,11 +1113,6 @@ def run_long_episode_render(
     max_shorts: int = 6,
     shorts_safe_zone: str = "auto",
     channel: str = "auto",
-    enable_intro_outro: bool = True,
-    intro_sec: float = DEFAULT_INTRO_SEC,
-    outro_sec: float = DEFAULT_OUTRO_SEC,
-    next_episode_title: str | None = None,
-    branding_dir: Path | None = None,
     tts_report_json: Path | None = None,
     stt_json: Path | None = None,
     stt_mode: str = "auto",
@@ -1144,8 +1128,6 @@ def run_long_episode_render(
     wdir.mkdir(parents=True, exist_ok=True)
 
     channel_key = detect_channel(script, explicit_channel=channel)
-    effective_intro = max(0.0, float(intro_sec)) if enable_intro_outro else 0.0
-    effective_outro = max(0.0, float(outro_sec)) if enable_intro_outro else 0.0
 
     tts_report_data = _discover_tts_report(audio_path, wdir, explicit_path=tts_report_json)
     stt_words_for_gate: list[dict[str, Any]] | None = None
@@ -1160,7 +1142,6 @@ def run_long_episode_render(
             work_dir=wdir,
             width=width,
             height=height,
-            intro_sec=effective_intro,
             target_minutes=target_minutes,
             tts_report=tts_report_data,
             stt_json=stt_json,
@@ -1194,18 +1175,13 @@ def run_long_episode_render(
         if stt_json is not None and stt_json.is_file():
             raw_stt = json.loads(stt_json.read_text(encoding="utf-8"))
             stt_words_for_gate = raw_stt.get("words") if isinstance(raw_stt, dict) else raw_stt
-        if effective_intro > 0:
-            ass_file = wdir / f"{out_mp4.stem}_shifted.ass"
-            shift_ass_timestamps(ass_path, ass_file, effective_intro)
-        else:
-            ass_file = ass_path
+        ass_file = ass_path
         if not skip_self_review:
             ext_sync = validate_ass_audio_sync(
                 ass_file,
                 tts_report=tts_report_data,
                 stt_words=stt_words_for_gate,
                 script_spec=script,
-                intro_offset_sec=effective_intro,
                 max_drift_sec=max_sync_drift_sec,
                 audio_dur=audio_dur,
             )
@@ -1221,8 +1197,7 @@ def run_long_episode_render(
     beat_map = json.loads(beat_map_json.read_text(encoding="utf-8")) if beat_map_json else None
     beat_images = resolve_beat_images(beats, images_dir, beat_map=beat_map)
 
-    # Legacy CTA overlay only applies when branded outro end-card is disabled
-    if enable_cta and not (enable_intro_outro and effective_outro > 0):
+    if enable_cta:
         title = cta_title or str(script.get("title") or "TẬP REVIEW HOÀN THÀNH")
         cta_png = build_endscreen_cta(
             beat_images[-1],
@@ -1234,53 +1209,7 @@ def run_long_episode_render(
         )
         beat_images[-1] = cta_png
 
-    intro_meta: dict[str, Any] | None = None
-    outro_meta: dict[str, Any] | None = None
-    bed_images = list(beat_images)
     bed_durations = [float(t["duration_sec"]) for t in timings]
-    static_indices: set[int] = set()
-    motion_profiles: dict[int, dict[str, Any]] = {}
-
-    if effective_intro > 0:
-        intro_png = wdir / "intro_card.png"
-        intro_meta = build_intro_card(
-            channel_key=channel_key,
-            out_png=intro_png,
-            width=width,
-            height=height,
-            branding_dir=branding_dir,
-        )
-        bed_images.insert(0, intro_png)
-        bed_durations.insert(0, effective_intro)
-        motion_profiles[0] = {
-            "zoom_start": INTRO_ZOOM_RANGE[0],
-            "zoom_end": INTRO_ZOOM_RANGE[1],
-            "fade_in_sec": min(DEFAULT_FADE_IN_SEC, effective_intro * 0.25),
-            "crossfade_out_sec": min(DEFAULT_CROSSFADE_SEC, effective_intro * 0.25),
-        }
-
-    if effective_outro > 0:
-        outro_png = wdir / "outro_card.png"
-        resolved_next = next_episode_title or (str(script.get("next_episode_title") or "").strip() or None)
-        outro_meta = build_outro_card(
-            channel_key=channel_key,
-            out_png=outro_png,
-            next_episode_title=resolved_next,
-            width=width,
-            height=height,
-            branding_dir=branding_dir,
-        )
-        bed_images.append(outro_png)
-        bed_durations.append(effective_outro)
-        motion_profiles[len(bed_images) - 1] = {
-            "zoom_start": OUTRO_ZOOM_RANGE[0],
-            "zoom_end": OUTRO_ZOOM_RANGE[1],
-            "crossfade_in_sec": min(DEFAULT_CROSSFADE_SEC, effective_outro * 0.15),
-            "fade_out_sec": min(DEFAULT_FADE_OUT_SEC, effective_outro * 0.2),
-            "fade_out_end_sec": effective_outro,
-        }
-    elif enable_cta:
-        static_indices.add(len(bed_images) - 1)
 
     # Export .srt from .ass (keeping .ass as word-by-word source, #2457)
     srt_out_path: Path | None = None
@@ -1294,21 +1223,10 @@ def run_long_episode_render(
         srt_out_path = out_srt
         print(f"[sub] Exported SRT: {out_srt}", flush=True)
 
-    # Step 1: Pad audio for intro/outro (if enabled) and pre-normalize full track
-    # (+ optional BGM ducking) to -14 LUFS / TP <= -1.0 dBTP AAC BEFORE muxing.
-    audio_for_norm = audio_path
-    if effective_intro > 0 or effective_outro > 0:
-        audio_for_norm = wdir / "audio_padded.wav"
-        pad_audio_for_intro_outro(
-            audio_in=audio_path,
-            out_wav=audio_for_norm,
-            intro_sec=effective_intro,
-            outro_sec=effective_outro,
-        )
-
+    # Step 1: Pre-normalize narration and optional BGM before muxing.
     norm_m4a = wdir / "audio_norm.m4a"
     norm_report = pre_normalize_audio(
-        audio_in=audio_for_norm,
+        audio_in=audio_path,
         out_audio=norm_m4a,
         bgm_path=bgm_path,
         bgm_duck_db=bgm_duck_db,
@@ -1316,18 +1234,16 @@ def run_long_episode_render(
     print(f"[audio] Pre-normalized: {norm_report}", flush=True)
 
     # Step 2: Build 1080p visual bed (pad final segment slightly so video never ends before audio)
-    bed_durations[-1] += 1.0 if effective_outro > 0 else 2.0
+    bed_durations[-1] += 2.0
     bed_mp4 = wdir / "visual_bed.mp4"
     bed_report = build_fast_visual_bed(
-        beat_images=bed_images,
+        beat_images=beat_images,
         beat_durations=bed_durations,
         out_mp4=bed_mp4,
         width=width,
         height=height,
         fps=fps,
-        static_last_beat=False,
-        static_beat_indices=static_indices,
-        beat_motion_profiles=motion_profiles,
+        static_last_beat=enable_cta,
     )
 
     # Step 3: Single-pass mux + ASS burn-in (audio_pre_normalized=True -> -c:a copy, zero video re-encode)
@@ -1342,7 +1258,7 @@ def run_long_episode_render(
         audio_pre_normalized=True,
     )
 
-    total_expected_dur = round(effective_intro + float(audio_dur) + effective_outro, 3)
+    total_expected_dur = round(float(audio_dur), 3)
     review_report: dict[str, Any] | None = None
     if not skip_self_review:
         review_dir = wdir / "review_frames"
@@ -1356,8 +1272,6 @@ def run_long_episode_render(
             tts_report=tts_report_data,
             stt_words=stt_words_for_gate,
             script_spec=script,
-            intro_offset_sec=effective_intro,
-            outro_offset_sec=effective_outro,
             max_sync_drift_sec=max_sync_drift_sec,
             narration_duration_sec=audio_dur,
         )
@@ -1383,15 +1297,6 @@ def run_long_episode_render(
             max_shorts=max_shorts,
             channel_key=channel_key,
         )
-        if effective_intro > 0:
-            highlights = [
-                {
-                    **h,
-                    "start_sec": round(float(h["start_sec"]) + effective_intro, 3),
-                    "end_sec": round(float(h["end_sec"]) + effective_intro, 3),
-                }
-                for h in highlights
-            ]
         if highlights:
             clean_master = wdir / "clean_master.mp4"
             try:
@@ -1428,7 +1333,7 @@ def run_long_episode_render(
                     except OSError:
                         pass
 
-    yt_chapters = build_youtube_chapters(beats, timings, intro_sec=effective_intro)
+    yt_chapters = build_youtube_chapters(beats, timings)
     chapters_txt_path: Path | None = None
     if yt_chapters:
         chapters_txt_path = out_mp4.with_name(f"{out_mp4.stem}_chapters.txt")
@@ -1441,11 +1346,11 @@ def run_long_episode_render(
         "total_duration_sec": total_expected_dur,
         "branding": {
             "channel": channel_key,
-            "enabled": enable_intro_outro,
-            "intro_sec": effective_intro,
-            "outro_sec": effective_outro,
-            "intro_card": intro_meta,
-            "outro_card": outro_meta,
+            "enabled": False,
+            "intro_sec": 0.0,
+            "outro_sec": 0.0,
+            "intro_card": None,
+            "outro_card": None,
         },
         "beat_cuts_count": len(beats),
         "timing_method": timing_method,
@@ -1480,7 +1385,7 @@ def main() -> None:
     parser.add_argument("--ass", type=Path, default=None)
     parser.add_argument("--beat-map", type=Path, default=None)
     parser.add_argument("--cta-title", default=None)
-    parser.add_argument("--cta-subtitle", default="ĐĂNG KÝ KÊNH ĐỂ XEM TẬP MỚI!")
+    parser.add_argument("--cta-subtitle")
     parser.add_argument("--no-cta", action="store_true")
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
@@ -1511,11 +1416,12 @@ def main() -> None:
         default="auto",
         help="Kênh branding: auto | dau_vet_xua | the_nameless_dead | the_origin_plate (mặc định: auto từ script.json)",
     )
-    parser.add_argument("--intro-sec", type=float, default=DEFAULT_INTRO_SEC, help="Thời lượng intro (mặc định 4.0s)")
-    parser.add_argument("--outro-sec", type=float, default=DEFAULT_OUTRO_SEC, help="Thời lượng outro (mặc định 12.0s)")
-    parser.add_argument("--no-intro-outro", action="store_true", help="Tắt intro/outro chuẩn của kênh")
-    parser.add_argument("--next-episode-title", default=None, help="Tiêu đề tập tiếp theo hiển thị trên outro card")
-    parser.add_argument("--branding-dir", type=Path, default=None, help="Thư mục chứa logo kênh (mặc định assets/branding)")
+    # Accept legacy render arguments without inserting intro/outro.
+    parser.add_argument("--intro-sec", type=float, help=argparse.SUPPRESS)
+    parser.add_argument("--outro-sec", type=float, help=argparse.SUPPRESS)
+    parser.add_argument("--no-intro-outro", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--next-episode-title", help=argparse.SUPPRESS)
+    parser.add_argument("--branding-dir", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--tts-report", type=Path, default=None, help="Đường dẫn tts_report.json (tự tìm cạnh file audio nếu bỏ trống)")
     parser.add_argument("--stt-json", type=Path, default=None, help="File JSON lưu/đọc word timestamps PhoWhisper-medium")
     parser.add_argument(
@@ -1546,8 +1452,8 @@ def main() -> None:
         ass_path=args.ass,
         beat_map_json=args.beat_map,
         cta_title=args.cta_title,
-        cta_subtitle=args.cta_subtitle,
-        enable_cta=not args.no_cta,
+        cta_subtitle=args.cta_subtitle or "ĐĂNG KÝ KÊNH ĐỂ XEM TẬP MỚI!",
+        enable_cta=not args.no_cta and (args.cta_title is not None or args.cta_subtitle is not None),
         width=args.width,
         height=args.height,
         fps=args.fps,
@@ -1558,11 +1464,6 @@ def main() -> None:
         max_shorts=args.max_shorts,
         shorts_safe_zone=args.shorts_safe_zone,
         channel=args.channel,
-        enable_intro_outro=not args.no_intro_outro,
-        intro_sec=args.intro_sec,
-        outro_sec=args.outro_sec,
-        next_episode_title=args.next_episode_title,
-        branding_dir=args.branding_dir,
         tts_report_json=args.tts_report,
         stt_json=args.stt_json,
         stt_mode=args.stt_mode,

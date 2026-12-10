@@ -1,0 +1,226 @@
+{
+  "ep_id": "ngo_sach_tuan_1696",
+  "template": "A",
+  "template_name": "Template A Highlight — Ban ho so (motion_templates.render_evidence_beat)",
+  "script": "scripts/an_xua/ngo_sach_tuan_1696_script.json",
+  "script_sha256": "a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969",
+  "approved_sample_script": "scripts/an_xua/ngo_sach_tuan_1696_sample_script.json",
+  "approved_sample_script_sha256": "10c817c0e23e2028e51176cebc4f9253c97e05503c7abf1010151d04f5d343e4",
+  "approved_sample_mp4": "sample_a_highlight_1696_2s5_1080p30.mp4",
+  "voice": "KorvaTTS huu_dat",
+  "format": "Long 16:9, 40 beats x 15s = 600s",
+  "cap_note": "Toi da 4 beat (A)/tap (#3922/#3930) — 4 beat tren la 4 diem mau chot da duyet; 36 beat con lai dung visual bed goc (build_b4_visual_bed) + anh CĐ1.",
+  "images_dir_vps": "work/ep1_6027/ngo_sach_tuan_1696/cd1_images",
+  "images_note": "doc_image la ten file CĐ1 du kien trong images_dir; editor doi chieu file CĐ1 that tren VPS theo doc_image_note (neu ten that khac thi sua doc_image trong sidecar nay, KHONG sua script CĐ0 khoa M-01). Neu file anh chua co, render_evidence_beat van chay (dossier khong anh) dung nhu mau da duyet.",
+  "sync_gate_note": "Khong co STT thi gate dung Tier-2 tts_beat_phrase_fallback; tren VPS truyen --stt-json (PhoWhisper) de gate len Tier-1 phowhisper_word_timestamps, nguong |Δ| <= 1.0s.",
+  "beats": [
+    {
+      "beat": 8,
+      "section": "Nhân vật",
+      "source_sample_beat": 4,
+      "evidence": {
+        "doc_image": "beat08.png",
+        "doc_image_note": "CĐ1 pilot A2 beat 11 — tranh phòng sách sử, chồng sách sử (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn",
+        "highlight_text": "Ông biên soạn phần sau bộ Đại Việt sử ký toàn thư, Bản kỷ tục biên",
+        "highlight_word_range": [
+          18,
+          33
+        ],
+        "pins": [
+          {
+            "id": "b8_tuc_bien",
+            "x": 500,
+            "y": 450,
+            "label": "Toàn thư tục biên — Lê Hy biên soạn"
+          },
+          {
+            "id": "b8_le_hy",
+            "x": 700,
+            "y": 300,
+            "label": "Lê Hy — người chép sử"
+          },
+          {
+            "id": "b8_sach_tuan",
+            "x": 300,
+            "y": 650,
+            "label": "Sách Tuân mất 1697 — ngày thi hành án không rõ"
+          }
+        ],
+        "links": [
+          {
+            "from": "b12_le_hy",
+            "to": "b8_le_hy",
+            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
+          },
+          {
+            "from": "b25_loi_can_an",
+            "to": "b8_tuc_bien",
+            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
+          },
+          {
+            "from": "b25_sach_tuan",
+            "to": "b8_sach_tuan",
+            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 12,
+      "section": "Gửi gắm",
+      "source_sample_beat": 1,
+      "evidence": {
+        "doc_image": "beat12.png",
+        "doc_image_note": "CĐ1 pilot A2 beat 5 — tranh trường thi Thanh Hóa (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+        "highlight_text": "đem hình dáng giấy đóng quyển thi của con mình cho Sách Tuân biết",
+        "highlight_word_range": [
+          13,
+          26
+        ],
+        "pins": [
+          {
+            "id": "b12_le_hy",
+            "x": 700,
+            "y": 300,
+            "label": "Lê Hy — Tham tụng, người nhờ vả"
+          },
+          {
+            "id": "b12_quyen_thi",
+            "x": 500,
+            "y": 650,
+            "label": "Quyển thi — hình dáng giấy đóng"
+          },
+          {
+            "id": "b12_sach_tuan",
+            "x": 300,
+            "y": 300,
+            "label": "Ngô Sách Tuân — Phó chủ khảo"
+          }
+        ],
+        "links": [
+          {
+            "from": "b12_le_hy",
+            "to": "b16_le_hy",
+            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
+          },
+          {
+            "from": "b12_quyen_thi",
+            "to": "b16_quyen_thi",
+            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
+          },
+          {
+            "from": "b12_le_hy",
+            "to": "b8_le_hy",
+            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 16,
+      "section": "Kỳ thi",
+      "source_sample_beat": 2,
+      "evidence": {
+        "doc_image": "beat16.png",
+        "doc_image_note": "CĐ1 pilot A2 beat 6 — tranh trao quyển thi trên bàn gỗ (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+        "highlight_text": "lấy những quyển thi bị đánh hỏng của con trai Lê Hy, đưa cho các quan giám khảo, bảo họ phê lấy đỗ",
+        "highlight_word_range": [
+          6,
+          28
+        ],
+        "pins": [
+          {
+            "id": "b16_quyen_thi",
+            "x": 500,
+            "y": 600,
+            "label": "Quyển thi giấy Thanh Hoa"
+          },
+          {
+            "id": "b16_giam_khao",
+            "x": 750,
+            "y": 350,
+            "label": "Quan giám khảo — phê lấy đỗ"
+          },
+          {
+            "id": "b16_le_hy",
+            "x": 250,
+            "y": 300,
+            "label": "Con Lê Hy — không trúng cách"
+          }
+        ],
+        "links": [
+          {
+            "from": "b12_le_hy",
+            "to": "b16_le_hy",
+            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
+          },
+          {
+            "from": "b12_quyen_thi",
+            "to": "b16_quyen_thi",
+            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
+          },
+          {
+            "from": "b16_quyen_thi",
+            "to": "b25_loi_can_an",
+            "note": "Quyển thi gian lận → lời cẩn án"
+          }
+        ]
+      }
+    },
+    {
+      "beat": 25,
+      "section": "Lời phê",
+      "source_sample_beat": 3,
+      "evidence": {
+        "doc_image": "beat25.png",
+        "doc_image_note": "CĐ1 pilot A2 beat 10 — tranh sách sử mở trên bàn, ánh nến (editor đối chiếu file CĐ1 thật trên VPS)",
+        "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn",
+        "highlight_text": "tội hai người như nhau, vậy mà chỉ mình Ngô Sách Tuân bị trị",
+        "highlight_word_range": [
+          26,
+          39
+        ],
+        "pins": [
+          {
+            "id": "b25_loi_can_an",
+            "x": 500,
+            "y": 450,
+            "label": "Lời cẩn án — tội hai người như nhau"
+          },
+          {
+            "id": "b25_sach_tuan",
+            "x": 300,
+            "y": 650,
+            "label": "Sách Tuân bị trị"
+          },
+          {
+            "id": "b25_le_hy",
+            "x": 700,
+            "y": 650,
+            "label": "Cha con Lê Hy không ai xét hỏi"
+          }
+        ],
+        "links": [
+          {
+            "from": "b16_quyen_thi",
+            "to": "b25_loi_can_an",
+            "note": "Quyển thi gian lận → lời cẩn án"
+          },
+          {
+            "from": "b25_loi_can_an",
+            "to": "b8_tuc_bien",
+            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
+          },
+          {
+            "from": "b25_sach_tuan",
+            "to": "b8_sach_tuan",
+            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+          }
+        ]
+      }
+    }
+  ]
+}

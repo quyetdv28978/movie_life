@@ -162,6 +162,17 @@
       "width": 1920
     },
     {
+      "beat": 15,
+      "bytes": 3608911,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat15.png",
+      "height": 1080,
+      "section": "Kỳ thi",
+      "sha256": "e579c04e8f0a52d9b4d41662f5f26c2d0498650a1037900589ca55801e50ef72",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: examination papers with red marks on a desk in an old Vietnamese hall, no faces, no text",
+      "width": 1920
+    },
+    {
       "beat": 16,
       "bytes": 3430088,
       "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
@@ -171,6 +182,39 @@
       "sha256": "4d2c1f6b255ee34a28a80ca13ceb3d4189f6ff8b2c3122df52e369377b07264a",
       "source_sample_beat": 2,
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand passing a sealed exam paper across a wooden desk to examiners, wide angle, no faces.",
+      "width": 1920
+    },
+    {
+      "beat": 17,
+      "bytes": 3541417,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat17.png",
+      "height": 1080,
+      "section": "Phát giác",
+      "sha256": "569e17cf723c85c97cddbea4c63220d26138504eb990d1d029b869030c7716d6",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese mandarin standing alone in a corridor, head bowed, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 18,
+      "bytes": 3637402,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat18.png",
+      "height": 1080,
+      "section": "Phát giác",
+      "sha256": "f503841755bd89aea0f1cc0323e057a79e3f85a4555ea3de90d57febc97f8e3a",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a messenger on horseback on an old Vietnamese country road at dawn, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 19,
+      "bytes": 3958249,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat19.png",
+      "height": 1080,
+      "section": "Phát giác",
+      "sha256": "2a91637d7138053c1d55daa10b753b12a719ea160a9fbc3e0fa3c0cbfc97feed",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese royal court hall with officials gathered in rows, no faces, no text",
       "width": 1920
     },
     {

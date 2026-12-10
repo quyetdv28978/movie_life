@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "ep_id": "an_xua_test",
+  "script_sha256": "SCRIPT_SHA256",
+  "lane": "an_xua",
+  "format": "Vẽ tay / Paper-cut + Bàn Hồ Sơ Động (A)",
+  "status": "approved",
+  "approved_by": "editor",
+  "approved_at": "2026-12-10T17:00:00+00:00",
+  "approval_task_id": 1234,
+  "items": [
+    {
+      "beat_index": 0,
+      "kind": "motion_sidecar",
+      "sidecar": "beat01.json",
+      "sha256": "ASSET_SHA256"
+    },
+    {
+      "beat_id": 42,
+      "kind": "motion_clip",
+      "clip": "beat02.mp4",
+      "sha256": "ASSET_SHA256"
+    }
+  ]
+}

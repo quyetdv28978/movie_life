@@ -1,1 +1,113 @@
-{"approved_sample_script":"scripts/an_xua/ngo_sach_tuan_1696_sample_script.json","approved_sample_script_sha256":"10c817c0e23e2028e51176cebc4f9253c97e05503c7abf1010151d04f5d343e4","created":"2026-12-10","created_by":"builder (Héo (Dev)) — task #6062 theo giao TechLead #6061","ep_id":"ngo_sach_tuan_1696","images":[{"beat":8,"bytes":3538732,"doc_source":"Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn","file":"beat08.png","height":1080,"section":"Nhân vật","sha256":"6cad2a2d5d9badcc883f7d01a66b8ed7c7dfc02409ef328c4f1361d4491e9041","source_sample_beat":4,"visual_prompt":"Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a historian study with stacks of chronicle books, one book open under lamplight, no people in frame.","width":1920},{"beat":12,"bytes":3542502,"doc_source":"Khâm định Việt sử thông giám cương mục, quyển 34","file":"beat12.png","height":1080,"section":"Gửi gắm","sha256":"c79a0772ec76db4bc519d91422a85d9af4e80515b6cd7b01f7c6bbdcf0a85e0e","source_sample_beat":1,"visual_prompt":"Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall, rows of candidates writing at low desks, a sealed exam paper in the foreground, morning light.","width":1920},{"beat":16,"bytes":3430088,"doc_source":"Khâm định Việt sử thông giám cương mục, quyển 34","file":"beat16.png","height":1080,"section":"Kỳ thi","sha256":"4d2c1f6b255ee34a28a80ca13ceb3d4189f6ff8b2c3122df52e369377b07264a","source_sample_beat":2,"visual_prompt":"Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand passing a sealed exam paper across a wooden desk to examiners, wide angle, no faces.","width":1920},{"beat":25,"bytes":3321301,"doc_source":"Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn","file":"beat25.png","height":1080,"section":"Lời phê","sha256":"029f491b441f963e81cbfcc45c8233a720a3f35afab8a90de9266e8589ee339a","source_sample_beat":3,"visual_prompt":"Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient chronicle book open on a wooden desk, candlelight, a brush resting beside it, quiet archive room.","width":1920}],"images_dir_repo":"scripts/an_xua/cd1_1696","images_dir_vps":"work/ep1_6027/ngo_sach_tuan_1696/cd1_images","license":"Anh minh hoa tu tao cho du an movie_life — khong dung tu lieu co ban quyen, khong anh mang, khong can ghi nguon ngoai. Tu do su dung trong tap ngo_sach_tuan_1696.","note":"Goi CĐ1 that, tao moi theo dung visual_prompt mau da duyet (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi.","script":"scripts/an_xua/ngo_sach_tuan_1696_script.json","script_sha256":"a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969","series":"Dau Vet Xua","sidecar":"scripts/an_xua/ngo_sach_tuan_1696_evidence_sidecar.json","source":"Anh minh hoa tao bang Muse (image generation) theo visual_prompt mau da duyet cua tung beat trong approved_sample_script","task":6062,"template":"A","template_name":"Template A Highlight — Ban ho so (motion_templates.render_evidence_beat)"}
+{
+  "approved_sample_script": "scripts/an_xua/ngo_sach_tuan_1696_sample_script.json",
+  "approved_sample_script_sha256": "10c817c0e23e2028e51176cebc4f9253c97e05503c7abf1010151d04f5d343e4",
+  "created": "2026-12-10",
+  "created_by": "builder (Héo (Dev)) — task #6062 theo giao TechLead #6061",
+  "ep_id": "ngo_sach_tuan_1696",
+  "images": [
+    {
+      "beat": 1,
+      "bytes": 3616955,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat01.png",
+      "height": 1080,
+      "section": "Hook",
+      "sha256": "7bfc8ea762fde869b0535c006d161a76843d69fd52be6e7ef5348e3dd1ebba21",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a quiet ancient Vietnamese examination hall at dawn, mist over tiled roofs, a lone lantern, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 2,
+      "bytes": 3793372,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat02.png",
+      "height": 1080,
+      "section": "Hook",
+      "sha256": "f3712842ac7e15e16a13984bd0340c26fbef96c4aea744509435330fc590dac0",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an old Vietnamese village road at dusk, a scholar walking with a paper lantern, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 3,
+      "bytes": 3994636,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat03.png",
+      "height": 1080,
+      "section": "Bối cảnh",
+      "sha256": "68a8b259d95f52a2fd8059da72374eb9173fd0961511f2988a0784774849af45",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a grand ancient Vietnamese examination ground in Thanh Hoa, rows of small thatched cells, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 4,
+      "bytes": 3774561,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat04.png",
+      "height": 1080,
+      "section": "Bối cảnh",
+      "sha256": "51f01f0da0ad8a7db6f175dd2c25bf9eaca56ba2cedc11a2b4149ccaf845c74d",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a peaceful northern Vietnamese village with a communal house and banyan tree, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 8,
+      "bytes": 3538732,
+      "doc_source": "Đại Việt sử ký toàn thư tục biên — do chính Lê Hy biên soạn",
+      "file": "beat08.png",
+      "height": 1080,
+      "section": "Nhân vật",
+      "sha256": "6cad2a2d5d9badcc883f7d01a66b8ed7c7dfc02409ef328c4f1361d4491e9041",
+      "source_sample_beat": 4,
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a historian study with stacks of chronicle books, one book open under lamplight, no people in frame.",
+      "width": 1920
+    },
+    {
+      "beat": 12,
+      "bytes": 3542502,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat12.png",
+      "height": 1080,
+      "section": "Gửi gắm",
+      "sha256": "c79a0772ec76db4bc519d91422a85d9af4e80515b6cd7b01f7c6bbdcf0a85e0e",
+      "source_sample_beat": 1,
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall, rows of candidates writing at low desks, a sealed exam paper in the foreground, morning light.",
+      "width": 1920
+    },
+    {
+      "beat": 16,
+      "bytes": 3430088,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat16.png",
+      "height": 1080,
+      "section": "Kỳ thi",
+      "sha256": "4d2c1f6b255ee34a28a80ca13ceb3d4189f6ff8b2c3122df52e369377b07264a",
+      "source_sample_beat": 2,
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a hand passing a sealed exam paper across a wooden desk to examiners, wide angle, no faces.",
+      "width": 1920
+    },
+    {
+      "beat": 25,
+      "bytes": 3321301,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34 — Lời cẩn án, Quốc sử quán triều Nguyễn",
+      "file": "beat25.png",
+      "height": 1080,
+      "section": "Lời phê",
+      "sha256": "029f491b441f963e81cbfcc45c8233a720a3f35afab8a90de9266e8589ee339a",
+      "source_sample_beat": 3,
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient chronicle book open on a wooden desk, candlelight, a brush resting beside it, quiet archive room.",
+      "width": 1920
+    }
+  ],
+  "images_dir_repo": "scripts/an_xua/cd1_1696",
+  "images_dir_vps": "work/ep1_6027/ngo_sach_tuan_1696/cd1_images",
+  "license": "Anh minh hoa tu tao cho du an movie_life — khong dung tu lieu co ban quyen, khong anh mang, khong can ghi nguon ngoai. Tu do su dung trong tap ngo_sach_tuan_1696.",
+  "note": "Goi CĐ1 that, tao moi theo dung visual_prompt CĐ0 tung beat (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). Beat 08/12/16/25 tu #6062 theo visual_prompt mau da duyet; beat 01-04 tu #6091 (dot 1) theo visual_prompt CĐ0. KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi. Tien do #6091 dot 1: 8/40 anh (con thieu 32 beat: 05-07, 09-11, 13-15, 17-24, 26-40).",
+  "script": "scripts/an_xua/ngo_sach_tuan_1696_script.json",
+  "script_sha256": "a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969",
+  "series": "Dau Vet Xua",
+  "sidecar": "scripts/an_xua/ngo_sach_tuan_1696_evidence_sidecar.json",
+  "source": "Anh minh hoa tao bang Muse (image generation) theo visual_prompt mau da duyet cua tung beat trong approved_sample_script",
+  "task": 6062,
+  "template": "A",
+  "template_name": "Template A Highlight — Ban ho so (motion_templates.render_evidence_beat)"
+}

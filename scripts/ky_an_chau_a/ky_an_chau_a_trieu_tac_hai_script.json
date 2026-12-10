@@ -1,0 +1,866 @@
+{
+  "title": "Người chết trở về: 4.019 ngày tù oan của Triệu Tác Hải",
+  "series": "Kỳ Án Châu Á",
+  "episode": "ep2",
+  "ep_id": "ky_an_chau_a_trieu_tac_hai",
+  "format": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A)",
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "target_word_count": 1400,
+  "actual_word_count": 1324,
+  "beats_count": 40,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng đọc theo glossary",
+    "CTA đăng ký trung lập, không đọc tên kênh."
+  ],
+  "sources": [
+    {
+      "type": "official_court",
+      "publisher": "Tối cao Pháp viện Trung Quốc",
+      "title": "Án lệ điển hình 25 năm Luật Bồi thường nhà nước (mục 9: Triệu Tác Hải)",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/281861.html",
+      "note": "Khung chính: án tử treo 05/12/2002, chuẩn y 13/02/2003, nạn nhân về 30/04/2010, tuyên vô tội 08/05/2010, thả 09/05/2010, bồi thường 650.000 NDT (500.000 + 150.000)."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "CECC",
+      "title": "Case of Wrongful Conviction in Henan Captures National Attention",
+      "url": "https://www.cecc.gov/publications/commission-analysis/case-of-wrongful-conviction-in-henan-captures-national-attention",
+      "note": "Tổng hợp Tân Hoa Xã/China Daily/Beijing News/Procuratorial Daily/Southern Metropolis."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "China Daily",
+      "title": "Senior judge suspended for miscarriage of justice (19/05/2010)",
+      "url": "http://www.chinadaily.com.cn/china/2010-05/19/content_9868838.htm"
+    },
+    {
+      "type": "independent_report",
+      "publisher": "Beijing Review",
+      "title": "Progressive Justice (2012)",
+      "url": "http://www.bjreview.com.cn/special/2012-10/20/content_492822.htm",
+      "note": "Cảnh sát bị kết án tù vì bức cung (2012); kịch bản không nêu con số gộp."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "Beijing Review",
+      "title": "14/05/2010",
+      "url": "https://www.bjreview.com/print/txt/2010-05/14/content_272822.htm"
+    },
+    {
+      "type": "news",
+      "publisher": "Tân Hoa Xã qua Sohu",
+      "title": "Triệu Tác Hải nhận 65 vạn (18/05/2010)",
+      "url": "http://news.sohu.com/20100518/n272179835.shtml"
+    },
+    {
+      "type": "news",
+      "publisher": "Sohu",
+      "title": "Phỏng vấn Triệu Tác Hải (14/05/2010)",
+      "url": "http://news.sohu.com/20100514/n272127412.shtml",
+      "note": "Tình trạng thi thể không nguyên vẹn theo mô tả của Sohu."
+    },
+    {
+      "type": "news",
+      "publisher": "Tân Hoa Xã (03/06/2010, qua BBC Monitoring)",
+      "title": "ADN xác định thi thể là Cao Tông Chí",
+      "url": "https://wikileaks.org/gifiles/docs/79/790080_bbc-monitoring-alert-china-.html"
+    },
+    {
+      "type": "news",
+      "publisher": "China.org.cn",
+      "title": "Tuyên vô tội (09/05/2010)",
+      "url": "http://www.china.org.cn/china/2010-05/09/content_20001248.htm"
+    },
+    {
+      "type": "news",
+      "publisher": "China.org.cn",
+      "title": "Lệnh bắt cảnh sát (13/05/2010)",
+      "url": "http://www.china.org.cn/china/2010-05/13/content_20032841.htm"
+    },
+    {
+      "type": "news",
+      "publisher": "Economic Observer",
+      "title": "13/05/2010",
+      "url": "https://www.eeo.com.cn/ens/homepage/briefs/2010/05/13/169940.shtml"
+    },
+    {
+      "type": "academic",
+      "publisher": "Human Rights Watch",
+      "title": "Tiger Chairs and Cell Bosses (2015)",
+      "url": "https://www.hrw.org/report/2015/05/13/tiger-chairs-and-cell-bosses/police-torture-of-criminal-suspects-in-china"
+    },
+    {
+      "type": "academic",
+      "publisher": "Cambridge",
+      "title": "Justice for Some, ch.9 (Zhao Zuohai)",
+      "url": "https://www.cambridge.org/core/books/justice-for-some/china/1151C5A6FF9DBE2B38B41BFF9DD2F992"
+    },
+    {
+      "type": "news_later",
+      "publisher": "China Daily",
+      "title": "23/07/2015 (nghèo khó/đa cấp)",
+      "url": "https://usa.chinadaily.com.cn/2015-07/23/content_21391492.htm"
+    },
+    {
+      "type": "news_later",
+      "publisher": "China Daily",
+      "title": "24/11/2014",
+      "url": "http://usa.chinadaily.com.cn/china/2014-11/24/content_18964072_3.htm"
+    },
+    {
+      "type": "unverified_coda",
+      "publisher": "zh.wikipedia dẫn Tân Kinh Báo",
+      "title": "赵作海案 — ngày mất 23/03/2025",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B5%B5%E4%BD%9C%E6%B5%B7%E6%A1%88",
+      "note": "CHƯA XÁC MINH từ bài gốc; chỉ dùng làm coda có ghi rõ nguồn dẫn lại trong narration."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official_court",
+      "publisher": "Tối cao Pháp viện Trung Quốc",
+      "title": "Án lệ điển hình 25 năm Luật Bồi thường nhà nước (mục 9: Triệu Tác Hải)",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/281861.html",
+      "note": "Khung chính: án tử treo 05/12/2002, chuẩn y 13/02/2003, nạn nhân về 30/04/2010, tuyên vô tội 08/05/2010, thả 09/05/2010, bồi thường 650.000 NDT (500.000 + 150.000)."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "CECC",
+      "title": "Case of Wrongful Conviction in Henan Captures National Attention",
+      "url": "https://www.cecc.gov/publications/commission-analysis/case-of-wrongful-conviction-in-henan-captures-national-attention",
+      "note": "Tổng hợp Tân Hoa Xã/China Daily/Beijing News/Procuratorial Daily/Southern Metropolis."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "China Daily",
+      "title": "Senior judge suspended for miscarriage of justice (19/05/2010)",
+      "url": "http://www.chinadaily.com.cn/china/2010-05/19/content_9868838.htm"
+    },
+    {
+      "type": "independent_report",
+      "publisher": "Beijing Review",
+      "title": "Progressive Justice (2012)",
+      "url": "http://www.bjreview.com.cn/special/2012-10/20/content_492822.htm",
+      "note": "Cảnh sát bị kết án tù vì bức cung (2012); kịch bản không nêu con số gộp."
+    },
+    {
+      "type": "independent_report",
+      "publisher": "Beijing Review",
+      "title": "14/05/2010",
+      "url": "https://www.bjreview.com/print/txt/2010-05/14/content_272822.htm"
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Triệu Tác Hải",
+      "original": "赵作海 / Zhao Zuohai",
+      "tts": "Triệu Tác Hải"
+    },
+    {
+      "name": "Triệu Chấn Hưởng",
+      "original": "赵振晌 / Zhao Zhenxiang",
+      "tts": "Triệu Chấn Hưởng"
+    },
+    {
+      "name": "Cao Tông Chí",
+      "original": "高宗志 / Gao Zongzhi",
+      "tts": "Cao Tông Chí"
+    },
+    {
+      "name": "Thương Khâu",
+      "original": "商丘 / Shangqiu",
+      "tts": "Thương Khâu"
+    },
+    {
+      "name": "Trạch Thành",
+      "original": "柘城 / Zhecheng",
+      "tts": "Trạch Thành"
+    },
+    {
+      "name": "Hà Nam",
+      "original": "河南 / Henan",
+      "tts": "Hà Nam"
+    },
+    {
+      "name": "thôn Triệu Lâu",
+      "original": "Zhao Lou",
+      "tts": "thôn Triệu Lâu"
+    },
+    {
+      "name": "Tối cao Pháp viện",
+      "original": "Supreme People's Court of China",
+      "tts": "Tối cao Pháp viện"
+    },
+    {
+      "name": "ADN",
+      "original": "DNA",
+      "tts": "a đê en"
+    },
+    {
+      "name": "Beijing Review",
+      "original": "Beijing Review",
+      "tts": "Beijing Review"
+    },
+    {
+      "name": "China Daily",
+      "original": "China Daily",
+      "tts": "China Daily"
+    },
+    {
+      "name": "Sohu",
+      "original": "Sohu",
+      "tts": "Sohu"
+    }
+  ],
+  "narration_tts": "Ngày ba mươi tháng tư năm hai nghìn mười, một người đàn ông gầy gò đạp xe trở về thôn Triệu Lâu, tỉnh Hà Nam. Cả thôn sững sờ, bởi theo hồ sơ tòa án, ông đã chết từ hơn mười năm trước. Người được cho là nạn nhân ấy là Triệu Chấn Hưởng. Còn người đang ngồi tù vì tội giết ông, Triệu Tác Hải, đã bị giam bốn nghìn không trăm mười chín ngày theo cách đếm của báo chí Trung Quốc. Triệu Tác Hải từng bị tuyên tử hình treo vì một vụ giết người. Nhưng khi nạn nhân bước về làng còn sống, toàn bộ bản án sụp đổ chỉ trong ít ngày. Đây là vụ oan sai do bức cung nổi tiếng bậc nhất Trung Quốc: một thi thể không tên, chín lần nhận tội, và mười một năm tự do không bao giờ lấy lại được. Mọi chuyện bắt đầu ngày ba mươi tháng mười năm một nghìn chín trăm chín mươi bảy tại thôn Triệu Lâu, xã Lão Vương Tập, huyện Trạch Thành, thành phố Thương Khâu, tỉnh Hà Nam. Hôm đó, Triệu Tác Hải cãi nhau với người hàng xóm Triệu Chấn Hưởng. Sau cuộc cãi vã, Chấn Hưởng rời thôn và biệt tích; lý do thật sự chưa được xác minh thống nhất. Nhiều tháng trôi qua không tin tức. Ngày mười lăm tháng hai năm một nghìn chín trăm chín mươi tám, gia đình Chấn Hưởng báo mất tích, sau hơn bốn tháng mất liên lạc, theo hồ sơ Tối cao Pháp viện Trung Quốc. Trong thôn, sự vắng mặt kéo dài dần biến thành lời đồn. Nhưng lúc ấy chưa có thi thể, chưa có hiện trường, và cũng chưa có bằng chứng nào về một vụ giết người. Đến ngày tám tháng năm năm một nghìn chín trăm chín mươi chín, khi đào giếng trong thôn, người ta phát hiện một thi thể không nguyên vẹn. Theo Sohu, thi thể thiếu phần đầu và phần chân từ đầu gối trở xuống. Công an cho rằng thi thể ấy chính là Triệu Chấn Hưởng đã mất tích. Nhận định này trở thành mắt xích đầu tiên, cũng là mắt xích sai lầm nhất của vụ án. Tháng năm năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải bị bắt giữ hình sự với tư cách nghi phạm số một. Cuộc cãi vã năm xưa bỗng bị nhìn lại như động cơ của một vụ giết người. Nhưng cần nhớ: thi thể chưa được xác định chắc chắn là ai. Khi danh tính nạn nhân còn là giả định, mọi kết luận sau đó đều đứng trên nền đất rất mong manh. Từ ngày mười tháng năm đến ngày mười tám tháng sáu năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải trải qua ba mươi ba ngày bức cung liên tục, với ba tổ thay phiên nhau, theo hồ sơ đã được duyệt. Trong quãng thời gian ấy, ông nhận tội chín lần. Lời nhận tội đến sau nhiều ngày bị ép cung không thể tự nó chứng minh sự thật đã xảy ra. Một vụ án vững chắc cần chứng cứ độc lập: danh tính thi thể, hung khí, nhân chứng, dấu vết. Ở đây, lời thú tội dường như được đặt lên trên tất cả những điều còn thiếu. Nhiều năm sau, các tổ chức nhân quyền và nghiên cứu học thuật vẫn nhắc vụ Triệu Tác Hải như ví dụ điển hình về nguy cơ của bức cung trong điều tra. Ngày hai mươi hai tháng mười năm hai nghìn không trăm hai, viện kiểm sát truy tố Triệu Tác Hải về tội cố ý giết người. Từ một nghi phạm, ông bước vào phiên tòa với bản án nặng nhất đang chờ phía trước. Ngày năm tháng mười hai năm hai nghìn không trăm hai, Tòa án nhân dân trung cấp Thương Khâu tuyên án tử hình treo hai năm, tước quyền chính trị chung thân đối với Triệu Tác Hải. Ngày mười ba tháng hai năm hai nghìn không trăm ba, Tòa án cấp cao Hà Nam chuẩn y bản án. Cánh cửa kháng cáo khép lại, còn người đàn ông bị kết tội giết hàng xóm tiếp tục ở sau song sắt. Về sau, án tử hình treo được giảm dần nhờ cải tạo tốt. Nhưng dù mức án thay đổi, ông vẫn mang danh kẻ giết người trong mắt pháp luật và cả cộng đồng. Thời gian trôi qua trong trại giam. Trong hồ sơ, Triệu Chấn Hưởng vẫn là người đã chết, còn Triệu Tác Hải vẫn là thủ phạm; không ai biết sự thật đang chờ ngày tự bước trở về. Ngày ấy đến vào ngày ba mươi tháng tư năm hai nghìn mười. Triệu Chấn Hưởng trở về thôn bằng xe đạp, thân hình gầy gò, sau mười ba năm biệt tích kể từ cuộc cãi vã năm một nghìn chín trăm chín mươi bảy. Tin tức lan nhanh: nạn nhân trong bản án giết người vẫn còn sống. Nếu Chấn Hưởng chưa chết, Triệu Tác Hải không thể đã giết ông như bản án đã tuyên. Ngày năm tháng năm năm hai nghìn mười, Tòa án cấp cao Hà Nam nghe báo cáo và ra lệnh tái thẩm vụ án. Bộ máy tư pháp buộc phải mở lại hồ sơ tưởng đã khép kín từ lâu. Ngày bảy tháng năm năm hai nghìn mười, danh tính Triệu Chấn Hưởng được xác nhận. Người đàn ông trở về đúng là nạn nhân trong vụ án, không phải một sự nhầm lẫn tên tuổi. Ngày tám tháng năm năm hai nghìn mười, tòa tuyên Triệu Tác Hải vô tội, hủy bản án năm hai nghìn không trăm ba và bản án năm hai nghìn không trăm hai. Hai bản án từng định đoạt số phận ông chính thức bị xóa bỏ. Sáng ngày chín tháng năm năm hai nghìn mười, khoảng chín giờ, Triệu Tác Hải được trả tự do. Ông bước ra sau bốn nghìn không trăm mười chín ngày bị giam theo cách đếm của báo chí Trung Quốc. Mười một năm đã mất không thể hoàn lại bằng một tờ giấy tuyên vô tội. Nhưng ít nhất, lần đầu tiên sau rất lâu, pháp luật gọi ông bằng hai chữ: vô tội. Ngày mười một tháng năm năm hai nghìn mười, Triệu Tác Hải nộp đơn yêu cầu bồi thường nhà nước. Câu hỏi tiếp theo là nhà nước sẽ định giá mười một năm tự do đã mất như thế nào. Ngày mười hai đến ngày mười ba tháng năm năm hai nghìn mười, thỏa thuận bồi thường đạt sáu trăm năm mươi nghìn nhân dân tệ, gồm năm trăm nghìn bồi thường nhà nước và một trăm năm mươi nghìn trợ cấp khó khăn, theo Tối cao Pháp viện. Ngày mười ba tháng năm năm hai nghìn mười, viện trưởng Tòa án nhân dân trung cấp Thương Khâu trao tiền bồi thường; ngày mười bảy tháng năm, Triệu Tác Hải nhận tiền tại ngân hàng. Nhưng vẫn còn một câu hỏi chưa lời đáp: nếu thi thể trong giếng không phải Chấn Hưởng, vậy đó là ai, và chuyện gì đã thật sự xảy ra với người ấy? Ngày ba tháng sáu năm hai nghìn mười, Tân Hoa Xã đưa tin xét nghiệm a đê en xác định thi thể là Cao Tông Chí. Ba người bị bắt vì liên quan việc giết Cao Tông Chí do tranh chấp làm ăn. Hồ sơ ghi rõ chưa rõ bản án cuối cùng của ba người này, nên câu chuyện không suy đoán thêm về kết cục của họ. Điều chắc chắn là danh tính ban đầu đã sai. Sai lầm ấy không chỉ nằm ở một nhận dạng vội vàng. Nó kéo theo bức cung, lời thú tội, bản án tử hình treo và mười một năm tù oan. Nhiều cảnh sát liên quan sau đó bị bắt và xử lý vì hành vi bức cung; đến năm hai nghìn mười hai, một số người bị kết án tù, theo Beijing Review. Tự do trở lại, nhưng cuộc sống không tự nhiên lành lại. Giai đoạn hai nghìn mười một đến hai nghìn mười hai, Triệu Tác Hải mất một trăm bảy mươi lăm nghìn nhân dân tệ vì tham gia đa cấp, theo các nguồn hậu kỳ. Đến năm hai nghìn mười lăm, China Daily ghi nhận ông rơi vào nghèo khó, làm lao công tại Thương Khâu với lương khoảng một nghìn nhân dân tệ mỗi tháng. Theo Wikipedia dẫn Tân Kinh Báo, Triệu Tác Hải qua đời vì bệnh tại Thương Khâu ngày hai mươi ba tháng ba năm hai nghìn hai mươi lăm, hưởng thọ bảy mươi hai tuổi; chi tiết này chưa được đọc từ bài gốc. Vụ án khép lại, nhưng bài học còn nguyên: khi lời thú tội bị ép ra thay cho chứng cứ, công lý có thể giam một người vô tội suốt mười một năm. Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Người chết trở về",
+      "start_sec": 0,
+      "duration_sec": 15,
+      "narration_display": "Ngày 30/4/2010, một người đàn ông gầy gò đạp xe trở về thôn Triệu Lâu, tỉnh Hà Nam. Cả thôn sững sờ, bởi theo hồ sơ tòa án, ông đã chết từ hơn mười năm trước.",
+      "narration_tts": "Ngày ba mươi tháng tư năm hai nghìn mười, một người đàn ông gầy gò đạp xe trở về thôn Triệu Lâu, tỉnh Hà Nam. Cả thôn sững sờ, bởi theo hồ sơ tòa án, ông đã chết từ hơn mười năm trước.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 15,
+      "t_start": 0,
+      "t_end": 15,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: người đàn ông gầy gò đạp xe đạp cũ trên đường đất vào thôn quê Hà Nam buổi sáng, dân làng đứng sững hai bên đường nhìn theo, trên Bàn Hồ Sơ một thẻ ảnh chân dung vẽ tay bị gạch chéo đỏ dần mờ đi; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 2,
+      "section": "Người chết trở về",
+      "start_sec": 15,
+      "duration_sec": 15,
+      "narration_display": "Người được cho là nạn nhân ấy là Triệu Chấn Hưởng. Còn người đang ngồi tù vì tội giết ông, Triệu Tác Hải, đã bị giam 4.019 ngày theo cách đếm của báo chí Trung Quốc.",
+      "narration_tts": "Người được cho là nạn nhân ấy là Triệu Chấn Hưởng. Còn người đang ngồi tù vì tội giết ông, Triệu Tác Hải, đã bị giam bốn nghìn không trăm mười chín ngày theo cách đếm của báo chí Trung Quốc.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 30,
+      "t_start": 15,
+      "t_end": 30,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: Bàn Hồ Sơ với hai thẻ nhân vật vẽ tay đặt cạnh nhau, một thẻ gắn nhãn trống phía nạn nhân, một thẻ phía sau song sắt nhà giam, sợi dây đỏ nối hai thẻ, lịch giấy lật nhanh phía nền; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 3,
+      "section": "Người chết trở về",
+      "start_sec": 30,
+      "duration_sec": 15,
+      "narration_display": "Triệu Tác Hải từng bị tuyên tử hình treo vì một vụ giết người. Nhưng khi nạn nhân bước về làng còn sống, toàn bộ bản án sụp đổ chỉ trong ít ngày.",
+      "narration_tts": "Triệu Tác Hải từng bị tuyên tử hình treo vì một vụ giết người. Nhưng khi nạn nhân bước về làng còn sống, toàn bộ bản án sụp đổ chỉ trong ít ngày.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 45,
+      "t_start": 30,
+      "t_end": 45,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tòa án vẽ tay với cột trụ lớn, tờ bản án khổ lớn trên bàn hồ sơ nứt vỡ thành nhiều mảnh giấy bay lên, bóng người đạp xe đạp hiện ra ở cửa sáng phía sau; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 4,
+      "section": "Người chết trở về",
+      "start_sec": 45,
+      "duration_sec": 15,
+      "narration_display": "Đây là vụ oan sai do bức cung nổi tiếng bậc nhất Trung Quốc: một thi thể không tên, chín lần nhận tội, và mười một năm tự do không bao giờ lấy lại được.",
+      "narration_tts": "Đây là vụ oan sai do bức cung nổi tiếng bậc nhất Trung Quốc: một thi thể không tên, chín lần nhận tội, và mười một năm tự do không bao giờ lấy lại được.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 60,
+      "t_start": 45,
+      "t_end": 60,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: Bàn Hồ Sơ tổng quan vụ án: thẻ thi thể vô danh chỉ là dấu hỏi lớn trên giấy, chín tờ giấy nhận tội xếp chồng, đồng hồ cát cạn cát, dây đỏ rối nối các thẻ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 5,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 60,
+      "duration_sec": 15,
+      "narration_display": "Mọi chuyện bắt đầu ngày 30/10/1997 tại thôn Triệu Lâu, xã Lão Vương Tập, huyện Trạch Thành, thành phố Thương Khâu, tỉnh Hà Nam.",
+      "narration_tts": "Mọi chuyện bắt đầu ngày ba mươi tháng mười năm một nghìn chín trăm chín mươi bảy tại thôn Triệu Lâu, xã Lão Vương Tập, huyện Trạch Thành, thành phố Thương Khâu, tỉnh Hà Nam.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 75,
+      "t_start": 60,
+      "t_end": 75,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: bản đồ vẽ tay vùng nông thôn Hà Nam thu dần về một thôn nhỏ, nhà ngói thấp, ruộng lúa, thẻ mốc thời gian trống cắm trên bản đồ ở vị trí thôn Triệu Lâu; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 6,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 75,
+      "duration_sec": 15,
+      "narration_display": "Hôm đó, Triệu Tác Hải cãi nhau với người hàng xóm Triệu Chấn Hưởng. Sau cuộc cãi vã, Chấn Hưởng rời thôn và biệt tích; lý do thật sự chưa được xác minh thống nhất.",
+      "narration_tts": "Hôm đó, Triệu Tác Hải cãi nhau với người hàng xóm Triệu Chấn Hưởng. Sau cuộc cãi vã, Chấn Hưởng rời thôn và biệt tích; lý do thật sự chưa được xác minh thống nhất.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 90,
+      "t_start": 75,
+      "t_end": 90,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: hai người hàng xóm bóng lưng đối diện nhau trước cổng nhà quê, bong bóng tranh cãi trống không chữ, rồi một bóng người quay lưng đi xa dần trên đường đất lúc hoàng hôn; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 7,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 90,
+      "duration_sec": 15,
+      "narration_display": "Nhiều tháng trôi qua không tin tức. Ngày 15/2/1998, gia đình Chấn Hưởng báo mất tích, sau hơn bốn tháng mất liên lạc, theo hồ sơ Tối cao Pháp viện Trung Quốc.",
+      "narration_tts": "Nhiều tháng trôi qua không tin tức. Ngày mười lăm tháng hai năm một nghìn chín trăm chín mươi tám, gia đình Chấn Hưởng báo mất tích, sau hơn bốn tháng mất liên lạc, theo hồ sơ Tối cao Pháp viện Trung Quốc.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 105,
+      "t_start": 90,
+      "t_end": 105,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: gia đình nông thôn đứng trước bàn tiếp nhận tin báo mất tích, tờ đơn trống trên bàn, khung cửa nhà trống vắng phía sau, lịch treo tường lật qua nhiều tháng; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 8,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 105,
+      "duration_sec": 15,
+      "narration_display": "Trong thôn, sự vắng mặt kéo dài dần biến thành lời đồn. Nhưng lúc ấy chưa có thi thể, chưa có hiện trường, và cũng chưa có bằng chứng nào về một vụ giết người.",
+      "narration_tts": "Trong thôn, sự vắng mặt kéo dài dần biến thành lời đồn. Nhưng lúc ấy chưa có thi thể, chưa có hiện trường, và cũng chưa có bằng chứng nào về một vụ giết người.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 120,
+      "t_start": 105,
+      "t_end": 120,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: ngõ thôn vắng người lúc chạng vạng, vài bóng dân làng thì thầm sau hàng rào, Bàn Hồ Sơ trống trơn chỉ có dấu hỏi và sợi dây đỏ chưa nối tới thẻ nào; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 9,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 120,
+      "duration_sec": 15,
+      "narration_display": "Đến ngày 8/5/1999, khi đào giếng trong thôn, người ta phát hiện một thi thể không nguyên vẹn. Theo Sohu, thi thể thiếu phần đầu và phần chân từ đầu gối trở xuống.",
+      "narration_tts": "Đến ngày tám tháng năm năm một nghìn chín trăm chín mươi chín, khi đào giếng trong thôn, người ta phát hiện một thi thể không nguyên vẹn. Theo Sohu, thi thể thiếu phần đầu và phần chân từ đầu gối trở xuống.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 135,
+      "t_start": 120,
+      "t_end": 135,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: giếng nước thôn nhìn từ xa, dây thừng và xô gỗ bên miệng giếng, nhóm người đào giếng đứng lùi lại, dải băng phong tỏa căng quanh khu vực, tuyệt đối không vẽ thi thể; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 10,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 135,
+      "duration_sec": 15,
+      "narration_display": "Công an cho rằng thi thể ấy chính là Triệu Chấn Hưởng đã mất tích. Nhận định này trở thành mắt xích đầu tiên, cũng là mắt xích sai lầm nhất của vụ án.",
+      "narration_tts": "Công an cho rằng thi thể ấy chính là Triệu Chấn Hưởng đã mất tích. Nhận định này trở thành mắt xích đầu tiên, cũng là mắt xích sai lầm nhất của vụ án.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 150,
+      "t_start": 135,
+      "t_end": 150,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: thẻ hồ sơ thi thể vô danh trên Bàn Hồ Sơ bị ghim nhãn tên bằng ghim đỏ vội vàng, sợi dây đỏ nối thẳng tới thẻ người mất tích, dấu hỏi lớn mờ phía nền; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 11,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 150,
+      "duration_sec": 15,
+      "narration_display": "Tháng 5/1999, Triệu Tác Hải bị bắt giữ hình sự với tư cách nghi phạm số một. Cuộc cãi vã năm xưa bỗng bị nhìn lại như động cơ của một vụ giết người.",
+      "narration_tts": "Tháng năm năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải bị bắt giữ hình sự với tư cách nghi phạm số một. Cuộc cãi vã năm xưa bỗng bị nhìn lại như động cơ của một vụ giết người.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 165,
+      "t_start": 150,
+      "t_end": 165,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: xe công an vẽ tay dừng trước nhà quê, bóng người bị dẫn đi với tay bị còng nhìn từ sau lưng, thẻ cuộc cãi vã cũ trên Bàn Hồ Sơ bị khoanh tròn đỏ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 12,
+      "section": "Cuộc cãi vã định mệnh",
+      "start_sec": 165,
+      "duration_sec": 15,
+      "narration_display": "Nhưng cần nhớ: thi thể chưa được xác định chắc chắn là ai. Khi danh tính nạn nhân còn là giả định, mọi kết luận sau đó đều đứng trên nền đất rất mong manh.",
+      "narration_tts": "Nhưng cần nhớ: thi thể chưa được xác định chắc chắn là ai. Khi danh tính nạn nhân còn là giả định, mọi kết luận sau đó đều đứng trên nền đất rất mong manh.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 180,
+      "t_start": 165,
+      "t_end": 180,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: nền đất nứt khô dưới chồng hồ sơ vụ án cao dần, thẻ danh tính nạn nhân vẫn là dấu hỏi chưa điền, chồng giấy nghiêng sắp đổ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 13,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 180,
+      "duration_sec": 15,
+      "narration_display": "Từ ngày 10/5 đến 18/6/1999, Triệu Tác Hải trải qua 33 ngày bức cung liên tục, với ba tổ thay phiên nhau, theo dossier đã được research duyệt.",
+      "narration_tts": "Từ ngày mười tháng năm đến ngày mười tám tháng sáu năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải trải qua ba mươi ba ngày bức cung liên tục, với ba tổ thay phiên nhau, theo hồ sơ đã được duyệt.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 195,
+      "t_start": 180,
+      "t_end": 195,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng thẩm vấn tối, một bóng người ngồi gục bên bàn, đồng hồ treo tường quay nhanh, ba bóng người thay phiên đứng ở cửa, lịch lật liên tục nhiều trang; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 14,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 195,
+      "duration_sec": 15,
+      "narration_display": "Trong quãng thời gian ấy, ông nhận tội chín lần. Lời nhận tội đến sau nhiều ngày bị ép cung không thể tự nó chứng minh sự thật đã xảy ra.",
+      "narration_tts": "Trong quãng thời gian ấy, ông nhận tội chín lần. Lời nhận tội đến sau nhiều ngày bị ép cung không thể tự nó chứng minh sự thật đã xảy ra.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 210,
+      "t_start": 195,
+      "t_end": 210,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: chín tờ giấy nhận tội xếp thành hàng trên Bàn Hồ Sơ, bàn tay mệt mỏi đặt bút xuống tờ cuối, bóng song sắt đổ dài trên mặt bàn; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 15,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 210,
+      "duration_sec": 15,
+      "narration_display": "Một vụ án vững chắc cần chứng cứ độc lập: danh tính thi thể, hung khí, nhân chứng, dấu vết. Ở đây, lời thú tội dường như được đặt lên trên tất cả những điều còn thiếu.",
+      "narration_tts": "Một vụ án vững chắc cần chứng cứ độc lập: danh tính thi thể, hung khí, nhân chứng, dấu vết. Ở đây, lời thú tội dường như được đặt lên trên tất cả những điều còn thiếu.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 225,
+      "t_start": 210,
+      "t_end": 225,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: Bàn Hồ Sơ với bốn ô chứng cứ trống: thẻ danh tính, hung khí, nhân chứng, dấu vết đều chỉ có dấu hỏi, riêng chồng giấy thú tội chất cao ở giữa; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 16,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 225,
+      "duration_sec": 15,
+      "narration_display": "Nhiều năm sau, các tổ chức nhân quyền và nghiên cứu học thuật vẫn nhắc vụ Triệu Tác Hải như ví dụ điển hình về nguy cơ của bức cung trong điều tra.",
+      "narration_tts": "Nhiều năm sau, các tổ chức nhân quyền và nghiên cứu học thuật vẫn nhắc vụ Triệu Tác Hải như ví dụ điển hình về nguy cơ của bức cung trong điều tra.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 240,
+      "t_start": 225,
+      "t_end": 240,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: kệ sách nghiên cứu và hồ sơ nhân quyền vẽ tay, một thẻ vụ án được ghim giữa nhiều thẻ vụ án khác trên bảng lớn, kính lúp soi vào thẻ ở giữa; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 17,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 240,
+      "duration_sec": 15,
+      "narration_display": "Ngày 22/10/2002, viện kiểm sát truy tố Triệu Tác Hải về tội cố ý giết người. Từ một nghi phạm, ông bước vào phiên tòa với bản án nặng nhất đang chờ phía trước.",
+      "narration_tts": "Ngày hai mươi hai tháng mười năm hai nghìn không trăm hai, viện kiểm sát truy tố Triệu Tác Hải về tội cố ý giết người. Từ một nghi phạm, ông bước vào phiên tòa với bản án nặng nhất đang chờ phía trước.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 255,
+      "t_start": 240,
+      "t_end": 255,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tòa nhà viện kiểm sát vẽ tay, chồng hồ sơ truy tố được đặt lên bàn, bóng người bị cáo bước qua hành lang dài hướng về phòng xử án sáng đèn; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 18,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 255,
+      "duration_sec": 15,
+      "narration_display": "Ngày 5/12/2002, Tòa án nhân dân trung cấp Thương Khâu tuyên án tử hình treo hai năm, tước quyền chính trị chung thân đối với Triệu Tác Hải.",
+      "narration_tts": "Ngày năm tháng mười hai năm hai nghìn không trăm hai, Tòa án nhân dân trung cấp Thương Khâu tuyên án tử hình treo hai năm, tước quyền chính trị chung thân đối với Triệu Tác Hải.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 270,
+      "t_start": 255,
+      "t_end": 270,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng xử án vẽ tay nhìn từ sau lưng bị cáo, thẩm phán trên bục cao gõ búa, tờ bản án khổ lớn buông xuống che nửa khung hình; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 19,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 270,
+      "duration_sec": 15,
+      "narration_display": "Ngày 13/2/2003, Tòa án cấp cao Hà Nam chuẩn y bản án. Cánh cửa kháng cáo khép lại, còn người đàn ông bị kết tội giết hàng xóm tiếp tục ở sau song sắt.",
+      "narration_tts": "Ngày mười ba tháng hai năm hai nghìn không trăm ba, Tòa án cấp cao Hà Nam chuẩn y bản án. Cánh cửa kháng cáo khép lại, còn người đàn ông bị kết tội giết hàng xóm tiếp tục ở sau song sắt.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 285,
+      "t_start": 270,
+      "t_end": 285,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tòa nhà tòa án cấp cao, con dấu đỏ đóng xuống tờ bản án trên Bàn Hồ Sơ, cánh cổng sắt nhà giam khép lại phía nền; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 20,
+      "section": "Ba mươi ba ngày bức cung",
+      "start_sec": 285,
+      "duration_sec": 15,
+      "narration_display": "Về sau, án tử hình treo được giảm dần nhờ cải tạo tốt. Nhưng dù mức án thay đổi, ông vẫn mang danh kẻ giết người trong mắt pháp luật và cả cộng đồng.",
+      "narration_tts": "Về sau, án tử hình treo được giảm dần nhờ cải tạo tốt. Nhưng dù mức án thay đổi, ông vẫn mang danh kẻ giết người trong mắt pháp luật và cả cộng đồng.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 300,
+      "t_start": 285,
+      "t_end": 300,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: song sắt nhà giam với vệt sáng thay đổi qua nhiều mùa, cây ngoài sân thay lá nhiều lần, thẻ bản án trên hồ sơ được sửa mức án bằng nét bút mới; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 21,
+      "section": "Ngày người chết trở về",
+      "start_sec": 300,
+      "duration_sec": 15,
+      "narration_display": "Thời gian trôi qua trong trại giam. Trong hồ sơ, Triệu Chấn Hưởng vẫn là người đã chết, còn Triệu Tác Hải vẫn là thủ phạm; không ai biết sự thật đang chờ ngày tự bước trở về.",
+      "narration_tts": "Thời gian trôi qua trong trại giam. Trong hồ sơ, Triệu Chấn Hưởng vẫn là người đã chết, còn Triệu Tác Hải vẫn là thủ phạm; không ai biết sự thật đang chờ ngày tự bước trở về.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 315,
+      "t_start": 300,
+      "t_end": 315,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng giam yên tĩnh, người tù bóng lưng nhìn qua cửa sổ nhỏ, Bàn Hồ Sơ phía nền vẫn ghim hai thẻ nạn nhân đã chết và thủ phạm, vệt sáng sớm lọt qua song sắt; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 22,
+      "section": "Ngày người chết trở về",
+      "start_sec": 315,
+      "duration_sec": 15,
+      "narration_display": "Ngày ấy đến vào 30/4/2010. Triệu Chấn Hưởng trở về thôn bằng xe đạp, thân hình gầy gò, sau mười ba năm biệt tích kể từ cuộc cãi vã năm 1997.",
+      "narration_tts": "Ngày ấy đến vào ngày ba mươi tháng tư năm hai nghìn mười. Triệu Chấn Hưởng trở về thôn bằng xe đạp, thân hình gầy gò, sau mười ba năm biệt tích kể từ cuộc cãi vã năm một nghìn chín trăm chín mươi bảy.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 330,
+      "t_start": 315,
+      "t_end": 330,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: người đàn ông gầy gò đạp xe đạp trở về cổng thôn sau nhiều năm, nhà cũ và hàng cây quen thuộc, dân làng tụ lại nhìn sững, ánh sáng buổi sáng rõ dần; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 23,
+      "section": "Ngày người chết trở về",
+      "start_sec": 330,
+      "duration_sec": 15,
+      "narration_display": "Tin tức lan nhanh: nạn nhân trong bản án giết người vẫn còn sống. Nếu Chấn Hưởng chưa chết, Triệu Tác Hải không thể đã giết ông như bản án đã tuyên.",
+      "narration_tts": "Tin tức lan nhanh: nạn nhân trong bản án giết người vẫn còn sống. Nếu Chấn Hưởng chưa chết, Triệu Tác Hải không thể đã giết ông như bản án đã tuyên.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 345,
+      "t_start": 330,
+      "t_end": 345,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tin tức lan khắp thôn, dân làng tụm lại trước sân nhà, điện thoại và tờ báo vẽ tay truyền tay nhau, thẻ nạn nhân trên Bàn Hồ Sơ sáng lên bất ngờ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 24,
+      "section": "Ngày người chết trở về",
+      "start_sec": 345,
+      "duration_sec": 15,
+      "narration_display": "Ngày 5/5/2010, Tòa án cấp cao Hà Nam nghe báo cáo và ra lệnh tái thẩm vụ án. Bộ máy tư pháp buộc phải mở lại hồ sơ tưởng đã khép kín từ lâu.",
+      "narration_tts": "Ngày năm tháng năm năm hai nghìn mười, Tòa án cấp cao Hà Nam nghe báo cáo và ra lệnh tái thẩm vụ án. Bộ máy tư pháp buộc phải mở lại hồ sơ tưởng đã khép kín từ lâu.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 360,
+      "t_start": 345,
+      "t_end": 360,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tòa nhà tòa án cấp cao, bàn tay mở lại tập hồ sơ dày phủ bụi trên bàn, con dấu tái thẩm đóng xuống trang đầu, dây đỏ trên Bàn Hồ Sơ được tháo gỡ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 25,
+      "section": "Ngày người chết trở về",
+      "start_sec": 360,
+      "duration_sec": 15,
+      "narration_display": "Ngày 7/5/2010, danh tính Triệu Chấn Hưởng được xác nhận. Người đàn ông trở về đúng là nạn nhân trong vụ án, không phải một sự nhầm lẫn tên tuổi.",
+      "narration_tts": "Ngày bảy tháng năm năm hai nghìn mười, danh tính Triệu Chấn Hưởng được xác nhận. Người đàn ông trở về đúng là nạn nhân trong vụ án, không phải một sự nhầm lẫn tên tuổi.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 375,
+      "t_start": 360,
+      "t_end": 375,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng xác nhận danh tính, người đàn ông trở về ngồi đối diện cán bộ hồ sơ nhìn từ sau lưng, thẻ nhân vật trên Bàn Hồ Sơ được gỡ dấu gạch chéo; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 26,
+      "section": "Ngày người chết trở về",
+      "start_sec": 375,
+      "duration_sec": 15,
+      "narration_display": "Ngày 8/5/2010, tòa tuyên Triệu Tác Hải vô tội, hủy bản án năm 2003 và bản án năm 2002. Hai bản án từng định đoạt số phận ông chính thức bị xóa bỏ.",
+      "narration_tts": "Ngày tám tháng năm năm hai nghìn mười, tòa tuyên Triệu Tác Hải vô tội, hủy bản án năm hai nghìn không trăm ba và bản án năm hai nghìn không trăm hai. Hai bản án từng định đoạt số phận ông chính thức bị xóa bỏ.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 390,
+      "t_start": 375,
+      "t_end": 390,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng xử án sáng, búa thẩm phán gõ xuống, hai tờ bản án cũ trên Bàn Hồ Sơ bị gạch chéo lớn và lật úp, ánh sáng tràn qua cửa sổ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 27,
+      "section": "Ngày người chết trở về",
+      "start_sec": 390,
+      "duration_sec": 15,
+      "narration_display": "Sáng 9/5/2010, khoảng chín giờ, Triệu Tác Hải được trả tự do. Ông bước ra sau 4.019 ngày bị giam theo cách đếm của báo chí Trung Quốc.",
+      "narration_tts": "Sáng ngày chín tháng năm năm hai nghìn mười, khoảng chín giờ, Triệu Tác Hải được trả tự do. Ông bước ra sau bốn nghìn không trăm mười chín ngày bị giam theo cách đếm của báo chí Trung Quốc.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 405,
+      "t_start": 390,
+      "t_end": 405,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: cổng trại giam mở ra buổi sáng, người đàn ông bước ra với túi đồ nhỏ trên vai, bóng đổ dài trên sân, lịch giấy phía nền dừng lật; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 28,
+      "section": "Ngày người chết trở về",
+      "start_sec": 405,
+      "duration_sec": 15,
+      "narration_display": "Mười một năm đã mất không thể hoàn lại bằng một tờ giấy tuyên vô tội. Nhưng ít nhất, lần đầu tiên sau rất lâu, pháp luật gọi ông bằng hai chữ: vô tội.",
+      "narration_tts": "Mười một năm đã mất không thể hoàn lại bằng một tờ giấy tuyên vô tội. Nhưng ít nhất, lần đầu tiên sau rất lâu, pháp luật gọi ông bằng hai chữ: vô tội.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 420,
+      "t_start": 405,
+      "t_end": 420,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: tờ giấy tuyên vô tội đặt trên Bàn Hồ Sơ cạnh đồng hồ cát đã cạn, người đàn ông bóng lưng đứng trước cánh đồng rộng, khoảng trống lớn phía trước; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 29,
+      "section": "Ngày người chết trở về",
+      "start_sec": 420,
+      "duration_sec": 15,
+      "narration_display": "Ngày 11/5/2010, Triệu Tác Hải nộp đơn yêu cầu bồi thường nhà nước. Câu hỏi tiếp theo là nhà nước sẽ định giá mười một năm tự do đã mất như thế nào.",
+      "narration_tts": "Ngày mười một tháng năm năm hai nghìn mười, Triệu Tác Hải nộp đơn yêu cầu bồi thường nhà nước. Câu hỏi tiếp theo là nhà nước sẽ định giá mười một năm tự do đã mất như thế nào.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 435,
+      "t_start": 420,
+      "t_end": 435,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: bàn tiếp nhận đơn bồi thường, tờ đơn trống được đặt lên bàn, cán bộ hồ sơ tiếp nhận, thẻ mười một năm trên Bàn Hồ Sơ cạnh dấu hỏi lớn; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 30,
+      "section": "Ngày người chết trở về",
+      "start_sec": 435,
+      "duration_sec": 15,
+      "narration_display": "Ngày 12 đến 13/5/2010, thỏa thuận bồi thường đạt 650.000 nhân dân tệ, gồm 500.000 bồi thường nhà nước và 150.000 trợ cấp khó khăn, theo Tối cao Pháp viện.",
+      "narration_tts": "Ngày mười hai đến ngày mười ba tháng năm năm hai nghìn mười, thỏa thuận bồi thường đạt sáu trăm năm mươi nghìn nhân dân tệ, gồm năm trăm nghìn bồi thường nhà nước và một trăm năm mươi nghìn trợ cấp khó khăn, theo Tối cao Pháp viện.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 450,
+      "t_start": 435,
+      "t_end": 450,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: hai chồng thẻ bồi thường trên Bàn Hồ Sơ đặt cạnh nhau, một chồng lớn một chồng nhỏ hơn, bàn tay hai bên bắt tay qua mặt bàn hồ sơ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 31,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 450,
+      "duration_sec": 15,
+      "narration_display": "Ngày 13/5/2010, viện trưởng Tòa án nhân dân trung cấp Thương Khâu trao tiền bồi thường; ngày 17/5, Triệu Tác Hải nhận tiền tại ngân hàng.",
+      "narration_tts": "Ngày mười ba tháng năm năm hai nghìn mười, viện trưởng Tòa án nhân dân trung cấp Thương Khâu trao tiền bồi thường; ngày mười bảy tháng năm, Triệu Tác Hải nhận tiền tại ngân hàng.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 465,
+      "t_start": 450,
+      "t_end": 465,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng trao tiền bồi thường trang trọng nhìn từ xa, phong bì hồ sơ được trao qua bàn, cảnh tiếp theo quầy ngân hàng với sổ tiết kiệm trống không chữ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 32,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 465,
+      "duration_sec": 15,
+      "narration_display": "Nhưng vẫn còn một câu hỏi chưa lời đáp: nếu thi thể trong giếng không phải Chấn Hưởng, vậy đó là ai, và chuyện gì đã thật sự xảy ra với người ấy?",
+      "narration_tts": "Nhưng vẫn còn một câu hỏi chưa lời đáp: nếu thi thể trong giếng không phải Chấn Hưởng, vậy đó là ai, và chuyện gì đã thật sự xảy ra với người ấy?",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 480,
+      "t_start": 465,
+      "t_end": 480,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: Bàn Hồ Sơ quay lại thẻ thi thể trong giếng với dấu hỏi lớn nhất ở trung tâm, sợi dây đỏ cũ bị cắt đứt, các thẻ khác mờ dần xung quanh; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 33,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 480,
+      "duration_sec": 15,
+      "narration_display": "Ngày 3/6/2010, Tân Hoa Xã đưa tin xét nghiệm ADN xác định thi thể là Cao Tông Chí. Ba người bị bắt vì liên quan việc giết Cao Tông Chí do tranh chấp làm ăn.",
+      "narration_tts": "Ngày ba tháng sáu năm hai nghìn mười, Tân Hoa Xã đưa tin xét nghiệm a đê en xác định thi thể là Cao Tông Chí. Ba người bị bắt vì liên quan việc giết Cao Tông Chí do tranh chấp làm ăn.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 495,
+      "t_start": 480,
+      "t_end": 495,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng xét nghiệm ADN vẽ tay, ống nghiệm và biểu đồ sóng gen trừu tượng không chữ trên màn hình, thẻ danh tính mới được ghim lên Bàn Hồ Sơ thay dấu hỏi; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 34,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 495,
+      "duration_sec": 15,
+      "narration_display": "Hồ sơ ghi rõ chưa rõ bản án cuối cùng của ba người này, nên câu chuyện không suy đoán thêm về kết cục của họ. Điều chắc chắn là danh tính ban đầu đã sai.",
+      "narration_tts": "Hồ sơ ghi rõ chưa rõ bản án cuối cùng của ba người này, nên câu chuyện không suy đoán thêm về kết cục của họ. Điều chắc chắn là danh tính ban đầu đã sai.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 510,
+      "t_start": 495,
+      "t_end": 510,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: ba thẻ nhân vật mới trên Bàn Hồ Sơ còn để trống phần kết cục, dấu hỏi nhỏ trên mỗi thẻ, thẻ danh tính ban đầu bị gạch bỏ rõ ràng; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 35,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 510,
+      "duration_sec": 15,
+      "narration_display": "Sai lầm ấy không chỉ nằm ở một nhận dạng vội vàng. Nó kéo theo bức cung, lời thú tội, bản án tử hình treo và mười một năm tù oan.",
+      "narration_tts": "Sai lầm ấy không chỉ nằm ở một nhận dạng vội vàng. Nó kéo theo bức cung, lời thú tội, bản án tử hình treo và mười một năm tù oan.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 525,
+      "t_start": 510,
+      "t_end": 525,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: chuỗi domino hồ sơ đổ liên hoàn: thẻ nhận dạng sai, giấy thú tội, bản án, song sắt nhà giam nối nhau bằng dây đỏ trên Bàn Hồ Sơ; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 36,
+      "section": "Thi thể ấy là ai",
+      "start_sec": 525,
+      "duration_sec": 15,
+      "narration_display": "Nhiều cảnh sát liên quan sau đó bị bắt và xử lý vì hành vi bức cung; đến năm 2012, một số người bị kết án tù, theo Beijing Review.",
+      "narration_tts": "Nhiều cảnh sát liên quan sau đó bị bắt và xử lý vì hành vi bức cung; đến năm hai nghìn mười hai, một số người bị kết án tù, theo Beijing Review.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 540,
+      "t_start": 525,
+      "t_end": 540,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: phòng xử án nhỏ, vài thẻ cán bộ điều tra bị gạch chéo trên Bàn Hồ Sơ, con dấu xử lý đóng xuống hồ sơ kỷ luật, song sắt mờ phía nền; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 37,
+      "section": "Tự do không trọn vẹn",
+      "start_sec": 540,
+      "duration_sec": 15,
+      "narration_display": "Tự do trở lại, nhưng cuộc sống không tự nhiên lành lại. Giai đoạn 2011 đến 2012, Triệu Tác Hải mất 175.000 nhân dân tệ vì tham gia đa cấp, theo các nguồn hậu kỳ.",
+      "narration_tts": "Tự do trở lại, nhưng cuộc sống không tự nhiên lành lại. Giai đoạn hai nghìn mười một đến hai nghìn mười hai, Triệu Tác Hải mất một trăm bảy mươi lăm nghìn nhân dân tệ vì tham gia đa cấp, theo các nguồn hậu kỳ.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 555,
+      "t_start": 540,
+      "t_end": 555,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: căn nhà quê giản dị sau ngày tự do, chồng giấy tờ đầu tư rối ren trên bàn gỗ, người đàn ông bóng lưng ngồi lặng nhìn ra sân; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 38,
+      "section": "Tự do không trọn vẹn",
+      "start_sec": 555,
+      "duration_sec": 15,
+      "narration_display": "Đến năm 2015, China Daily ghi nhận ông rơi vào nghèo khó, làm lao công tại Thương Khâu với lương khoảng 1.000 nhân dân tệ mỗi tháng.",
+      "narration_tts": "Đến năm hai nghìn mười lăm, China Daily ghi nhận ông rơi vào nghèo khó, làm lao công tại Thương Khâu với lương khoảng một nghìn nhân dân tệ mỗi tháng.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 570,
+      "t_start": 555,
+      "t_end": 570,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: người đàn ông lớn tuổi quét dọn đường phố Thương Khâu lúc bình minh, chổi tre và xe rác nhỏ, thành phố vẽ tay mờ phía nền, ánh sáng nhạt; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 39,
+      "section": "Tự do không trọn vẹn",
+      "start_sec": 570,
+      "duration_sec": 15,
+      "narration_display": "Theo Wikipedia dẫn Tân Kinh Báo, Triệu Tác Hải qua đời vì bệnh tại Thương Khâu ngày 23/3/2025, hưởng thọ bảy mươi hai tuổi; chi tiết này chưa được research đọc từ bài gốc.",
+      "narration_tts": "Theo Wikipedia dẫn Tân Kinh Báo, Triệu Tác Hải qua đời vì bệnh tại Thương Khâu ngày hai mươi ba tháng ba năm hai nghìn hai mươi lăm, hưởng thọ bảy mươi hai tuổi; chi tiết này chưa được đọc từ bài gốc.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 585,
+      "t_start": 570,
+      "t_end": 585,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: khung ảnh trống trên bàn thờ gia đình quê nhìn từ xa, nén hương khói mỏng, cửa sổ mở nhìn ra cánh đồng, không khí lặng và trang nghiêm; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 40,
+      "section": "Tự do không trọn vẹn",
+      "start_sec": 585,
+      "duration_sec": 15,
+      "narration_display": "Vụ án khép lại, nhưng bài học còn nguyên: khi lời thú tội bị ép ra thay cho chứng cứ, công lý có thể giam một người vô tội suốt mười một năm. Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+      "narration_tts": "Vụ án khép lại, nhưng bài học còn nguyên: khi lời thú tội bị ép ra thay cho chứng cứ, công lý có thể giam một người vô tội suốt mười một năm. Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13; không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 600,
+      "t_start": 585,
+      "t_end": 600,
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13: Bàn Hồ Sơ khép lại, tập hồ sơ vụ án được đóng lại nhẹ nhàng, vệt sáng cuối ngày trên mặt bàn, thẻ bài học để trống ở giữa khung hình cho phần kết và CTA; không chữ trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh"
+    }
+  ],
+  "full_script": "Ngày 30/4/2010, một người đàn ông gầy gò đạp xe trở về thôn Triệu Lâu, tỉnh Hà Nam. Cả thôn sững sờ, bởi theo hồ sơ tòa án, ông đã chết từ hơn mười năm trước. Người được cho là nạn nhân ấy là Triệu Chấn Hưởng. Còn người đang ngồi tù vì tội giết ông, Triệu Tác Hải, đã bị giam 4.019 ngày theo cách đếm của báo chí Trung Quốc. Triệu Tác Hải từng bị tuyên tử hình treo vì một vụ giết người. Nhưng khi nạn nhân bước về làng còn sống, toàn bộ bản án sụp đổ chỉ trong ít ngày. Đây là vụ oan sai do bức cung nổi tiếng bậc nhất Trung Quốc: một thi thể không tên, chín lần nhận tội, và mười một năm tự do không bao giờ lấy lại được. Mọi chuyện bắt đầu ngày 30/10/1997 tại thôn Triệu Lâu, xã Lão Vương Tập, huyện Trạch Thành, thành phố Thương Khâu, tỉnh Hà Nam. Hôm đó, Triệu Tác Hải cãi nhau với người hàng xóm Triệu Chấn Hưởng. Sau cuộc cãi vã, Chấn Hưởng rời thôn và biệt tích; lý do thật sự chưa được xác minh thống nhất. Nhiều tháng trôi qua không tin tức. Ngày 15/2/1998, gia đình Chấn Hưởng báo mất tích, sau hơn bốn tháng mất liên lạc, theo hồ sơ Tối cao Pháp viện Trung Quốc. Trong thôn, sự vắng mặt kéo dài dần biến thành lời đồn. Nhưng lúc ấy chưa có thi thể, chưa có hiện trường, và cũng chưa có bằng chứng nào về một vụ giết người. Đến ngày 8/5/1999, khi đào giếng trong thôn, người ta phát hiện một thi thể không nguyên vẹn. Theo Sohu, thi thể thiếu phần đầu và phần chân từ đầu gối trở xuống. Công an cho rằng thi thể ấy chính là Triệu Chấn Hưởng đã mất tích. Nhận định này trở thành mắt xích đầu tiên, cũng là mắt xích sai lầm nhất của vụ án. Tháng 5/1999, Triệu Tác Hải bị bắt giữ hình sự với tư cách nghi phạm số một. Cuộc cãi vã năm xưa bỗng bị nhìn lại như động cơ của một vụ giết người. Nhưng cần nhớ: thi thể chưa được xác định chắc chắn là ai. Khi danh tính nạn nhân còn là giả định, mọi kết luận sau đó đều đứng trên nền đất rất mong manh. Từ ngày 10/5 đến 18/6/1999, Triệu Tác Hải trải qua 33 ngày bức cung liên tục, với ba tổ thay phiên nhau, theo dossier đã được research duyệt. Trong quãng thời gian ấy, ông nhận tội chín lần. Lời nhận tội đến sau nhiều ngày bị ép cung không thể tự nó chứng minh sự thật đã xảy ra. Một vụ án vững chắc cần chứng cứ độc lập: danh tính thi thể, hung khí, nhân chứng, dấu vết. Ở đây, lời thú tội dường như được đặt lên trên tất cả những điều còn thiếu. Nhiều năm sau, các tổ chức nhân quyền và nghiên cứu học thuật vẫn nhắc vụ Triệu Tác Hải như ví dụ điển hình về nguy cơ của bức cung trong điều tra. Ngày 22/10/2002, viện kiểm sát truy tố Triệu Tác Hải về tội cố ý giết người. Từ một nghi phạm, ông bước vào phiên tòa với bản án nặng nhất đang chờ phía trước. Ngày 5/12/2002, Tòa án nhân dân trung cấp Thương Khâu tuyên án tử hình treo hai năm, tước quyền chính trị chung thân đối với Triệu Tác Hải. Ngày 13/2/2003, Tòa án cấp cao Hà Nam chuẩn y bản án. Cánh cửa kháng cáo khép lại, còn người đàn ông bị kết tội giết hàng xóm tiếp tục ở sau song sắt. Về sau, án tử hình treo được giảm dần nhờ cải tạo tốt. Nhưng dù mức án thay đổi, ông vẫn mang danh kẻ giết người trong mắt pháp luật và cả cộng đồng. Thời gian trôi qua trong trại giam. Trong hồ sơ, Triệu Chấn Hưởng vẫn là người đã chết, còn Triệu Tác Hải vẫn là thủ phạm; không ai biết sự thật đang chờ ngày tự bước trở về. Ngày ấy đến vào 30/4/2010. Triệu Chấn Hưởng trở về thôn bằng xe đạp, thân hình gầy gò, sau mười ba năm biệt tích kể từ cuộc cãi vã năm 1997. Tin tức lan nhanh: nạn nhân trong bản án giết người vẫn còn sống. Nếu Chấn Hưởng chưa chết, Triệu Tác Hải không thể đã giết ông như bản án đã tuyên. Ngày 5/5/2010, Tòa án cấp cao Hà Nam nghe báo cáo và ra lệnh tái thẩm vụ án. Bộ máy tư pháp buộc phải mở lại hồ sơ tưởng đã khép kín từ lâu. Ngày 7/5/2010, danh tính Triệu Chấn Hưởng được xác nhận. Người đàn ông trở về đúng là nạn nhân trong vụ án, không phải một sự nhầm lẫn tên tuổi. Ngày 8/5/2010, tòa tuyên Triệu Tác Hải vô tội, hủy bản án năm 2003 và bản án năm 2002. Hai bản án từng định đoạt số phận ông chính thức bị xóa bỏ. Sáng 9/5/2010, khoảng chín giờ, Triệu Tác Hải được trả tự do. Ông bước ra sau 4.019 ngày bị giam theo cách đếm của báo chí Trung Quốc. Mười một năm đã mất không thể hoàn lại bằng một tờ giấy tuyên vô tội. Nhưng ít nhất, lần đầu tiên sau rất lâu, pháp luật gọi ông bằng hai chữ: vô tội. Ngày 11/5/2010, Triệu Tác Hải nộp đơn yêu cầu bồi thường nhà nước. Câu hỏi tiếp theo là nhà nước sẽ định giá mười một năm tự do đã mất như thế nào. Ngày 12 đến 13/5/2010, thỏa thuận bồi thường đạt 650.000 nhân dân tệ, gồm 500.000 bồi thường nhà nước và 150.000 trợ cấp khó khăn, theo Tối cao Pháp viện. Ngày 13/5/2010, viện trưởng Tòa án nhân dân trung cấp Thương Khâu trao tiền bồi thường; ngày 17/5, Triệu Tác Hải nhận tiền tại ngân hàng. Nhưng vẫn còn một câu hỏi chưa lời đáp: nếu thi thể trong giếng không phải Chấn Hưởng, vậy đó là ai, và chuyện gì đã thật sự xảy ra với người ấy? Ngày 3/6/2010, Tân Hoa Xã đưa tin xét nghiệm ADN xác định thi thể là Cao Tông Chí. Ba người bị bắt vì liên quan việc giết Cao Tông Chí do tranh chấp làm ăn. Hồ sơ ghi rõ chưa rõ bản án cuối cùng của ba người này, nên câu chuyện không suy đoán thêm về kết cục của họ. Điều chắc chắn là danh tính ban đầu đã sai. Sai lầm ấy không chỉ nằm ở một nhận dạng vội vàng. Nó kéo theo bức cung, lời thú tội, bản án tử hình treo và mười một năm tù oan. Nhiều cảnh sát liên quan sau đó bị bắt và xử lý vì hành vi bức cung; đến năm 2012, một số người bị kết án tù, theo Beijing Review. Tự do trở lại, nhưng cuộc sống không tự nhiên lành lại. Giai đoạn 2011 đến 2012, Triệu Tác Hải mất 175.000 nhân dân tệ vì tham gia đa cấp, theo các nguồn hậu kỳ. Đến năm 2015, China Daily ghi nhận ông rơi vào nghèo khó, làm lao công tại Thương Khâu với lương khoảng 1.000 nhân dân tệ mỗi tháng. Theo Wikipedia dẫn Tân Kinh Báo, Triệu Tác Hải qua đời vì bệnh tại Thương Khâu ngày 23/3/2025, hưởng thọ bảy mươi hai tuổi; chi tiết này chưa được research đọc từ bài gốc. Vụ án khép lại, nhưng bài học còn nguyên: khi lời thú tội bị ép ra thay cho chứng cứ, công lý có thể giam một người vô tội suốt mười một năm. Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+  "full_script_tts": "Ngày ba mươi tháng tư năm hai nghìn mười, một người đàn ông gầy gò đạp xe trở về thôn Triệu Lâu, tỉnh Hà Nam. Cả thôn sững sờ, bởi theo hồ sơ tòa án, ông đã chết từ hơn mười năm trước. Người được cho là nạn nhân ấy là Triệu Chấn Hưởng. Còn người đang ngồi tù vì tội giết ông, Triệu Tác Hải, đã bị giam bốn nghìn không trăm mười chín ngày theo cách đếm của báo chí Trung Quốc. Triệu Tác Hải từng bị tuyên tử hình treo vì một vụ giết người. Nhưng khi nạn nhân bước về làng còn sống, toàn bộ bản án sụp đổ chỉ trong ít ngày. Đây là vụ oan sai do bức cung nổi tiếng bậc nhất Trung Quốc: một thi thể không tên, chín lần nhận tội, và mười một năm tự do không bao giờ lấy lại được. Mọi chuyện bắt đầu ngày ba mươi tháng mười năm một nghìn chín trăm chín mươi bảy tại thôn Triệu Lâu, xã Lão Vương Tập, huyện Trạch Thành, thành phố Thương Khâu, tỉnh Hà Nam. Hôm đó, Triệu Tác Hải cãi nhau với người hàng xóm Triệu Chấn Hưởng. Sau cuộc cãi vã, Chấn Hưởng rời thôn và biệt tích; lý do thật sự chưa được xác minh thống nhất. Nhiều tháng trôi qua không tin tức. Ngày mười lăm tháng hai năm một nghìn chín trăm chín mươi tám, gia đình Chấn Hưởng báo mất tích, sau hơn bốn tháng mất liên lạc, theo hồ sơ Tối cao Pháp viện Trung Quốc. Trong thôn, sự vắng mặt kéo dài dần biến thành lời đồn. Nhưng lúc ấy chưa có thi thể, chưa có hiện trường, và cũng chưa có bằng chứng nào về một vụ giết người. Đến ngày tám tháng năm năm một nghìn chín trăm chín mươi chín, khi đào giếng trong thôn, người ta phát hiện một thi thể không nguyên vẹn. Theo Sohu, thi thể thiếu phần đầu và phần chân từ đầu gối trở xuống. Công an cho rằng thi thể ấy chính là Triệu Chấn Hưởng đã mất tích. Nhận định này trở thành mắt xích đầu tiên, cũng là mắt xích sai lầm nhất của vụ án. Tháng năm năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải bị bắt giữ hình sự với tư cách nghi phạm số một. Cuộc cãi vã năm xưa bỗng bị nhìn lại như động cơ của một vụ giết người. Nhưng cần nhớ: thi thể chưa được xác định chắc chắn là ai. Khi danh tính nạn nhân còn là giả định, mọi kết luận sau đó đều đứng trên nền đất rất mong manh. Từ ngày mười tháng năm đến ngày mười tám tháng sáu năm một nghìn chín trăm chín mươi chín, Triệu Tác Hải trải qua ba mươi ba ngày bức cung liên tục, với ba tổ thay phiên nhau, theo hồ sơ đã được duyệt. Trong quãng thời gian ấy, ông nhận tội chín lần. Lời nhận tội đến sau nhiều ngày bị ép cung không thể tự nó chứng minh sự thật đã xảy ra. Một vụ án vững chắc cần chứng cứ độc lập: danh tính thi thể, hung khí, nhân chứng, dấu vết. Ở đây, lời thú tội dường như được đặt lên trên tất cả những điều còn thiếu. Nhiều năm sau, các tổ chức nhân quyền và nghiên cứu học thuật vẫn nhắc vụ Triệu Tác Hải như ví dụ điển hình về nguy cơ của bức cung trong điều tra. Ngày hai mươi hai tháng mười năm hai nghìn không trăm hai, viện kiểm sát truy tố Triệu Tác Hải về tội cố ý giết người. Từ một nghi phạm, ông bước vào phiên tòa với bản án nặng nhất đang chờ phía trước. Ngày năm tháng mười hai năm hai nghìn không trăm hai, Tòa án nhân dân trung cấp Thương Khâu tuyên án tử hình treo hai năm, tước quyền chính trị chung thân đối với Triệu Tác Hải. Ngày mười ba tháng hai năm hai nghìn không trăm ba, Tòa án cấp cao Hà Nam chuẩn y bản án. Cánh cửa kháng cáo khép lại, còn người đàn ông bị kết tội giết hàng xóm tiếp tục ở sau song sắt. Về sau, án tử hình treo được giảm dần nhờ cải tạo tốt. Nhưng dù mức án thay đổi, ông vẫn mang danh kẻ giết người trong mắt pháp luật và cả cộng đồng. Thời gian trôi qua trong trại giam. Trong hồ sơ, Triệu Chấn Hưởng vẫn là người đã chết, còn Triệu Tác Hải vẫn là thủ phạm; không ai biết sự thật đang chờ ngày tự bước trở về. Ngày ấy đến vào ngày ba mươi tháng tư năm hai nghìn mười. Triệu Chấn Hưởng trở về thôn bằng xe đạp, thân hình gầy gò, sau mười ba năm biệt tích kể từ cuộc cãi vã năm một nghìn chín trăm chín mươi bảy. Tin tức lan nhanh: nạn nhân trong bản án giết người vẫn còn sống. Nếu Chấn Hưởng chưa chết, Triệu Tác Hải không thể đã giết ông như bản án đã tuyên. Ngày năm tháng năm năm hai nghìn mười, Tòa án cấp cao Hà Nam nghe báo cáo và ra lệnh tái thẩm vụ án. Bộ máy tư pháp buộc phải mở lại hồ sơ tưởng đã khép kín từ lâu. Ngày bảy tháng năm năm hai nghìn mười, danh tính Triệu Chấn Hưởng được xác nhận. Người đàn ông trở về đúng là nạn nhân trong vụ án, không phải một sự nhầm lẫn tên tuổi. Ngày tám tháng năm năm hai nghìn mười, tòa tuyên Triệu Tác Hải vô tội, hủy bản án năm hai nghìn không trăm ba và bản án năm hai nghìn không trăm hai. Hai bản án từng định đoạt số phận ông chính thức bị xóa bỏ. Sáng ngày chín tháng năm năm hai nghìn mười, khoảng chín giờ, Triệu Tác Hải được trả tự do. Ông bước ra sau bốn nghìn không trăm mười chín ngày bị giam theo cách đếm của báo chí Trung Quốc. Mười một năm đã mất không thể hoàn lại bằng một tờ giấy tuyên vô tội. Nhưng ít nhất, lần đầu tiên sau rất lâu, pháp luật gọi ông bằng hai chữ: vô tội. Ngày mười một tháng năm năm hai nghìn mười, Triệu Tác Hải nộp đơn yêu cầu bồi thường nhà nước. Câu hỏi tiếp theo là nhà nước sẽ định giá mười một năm tự do đã mất như thế nào. Ngày mười hai đến ngày mười ba tháng năm năm hai nghìn mười, thỏa thuận bồi thường đạt sáu trăm năm mươi nghìn nhân dân tệ, gồm năm trăm nghìn bồi thường nhà nước và một trăm năm mươi nghìn trợ cấp khó khăn, theo Tối cao Pháp viện. Ngày mười ba tháng năm năm hai nghìn mười, viện trưởng Tòa án nhân dân trung cấp Thương Khâu trao tiền bồi thường; ngày mười bảy tháng năm, Triệu Tác Hải nhận tiền tại ngân hàng. Nhưng vẫn còn một câu hỏi chưa lời đáp: nếu thi thể trong giếng không phải Chấn Hưởng, vậy đó là ai, và chuyện gì đã thật sự xảy ra với người ấy? Ngày ba tháng sáu năm hai nghìn mười, Tân Hoa Xã đưa tin xét nghiệm a đê en xác định thi thể là Cao Tông Chí. Ba người bị bắt vì liên quan việc giết Cao Tông Chí do tranh chấp làm ăn. Hồ sơ ghi rõ chưa rõ bản án cuối cùng của ba người này, nên câu chuyện không suy đoán thêm về kết cục của họ. Điều chắc chắn là danh tính ban đầu đã sai. Sai lầm ấy không chỉ nằm ở một nhận dạng vội vàng. Nó kéo theo bức cung, lời thú tội, bản án tử hình treo và mười một năm tù oan. Nhiều cảnh sát liên quan sau đó bị bắt và xử lý vì hành vi bức cung; đến năm hai nghìn mười hai, một số người bị kết án tù, theo Beijing Review. Tự do trở lại, nhưng cuộc sống không tự nhiên lành lại. Giai đoạn hai nghìn mười một đến hai nghìn mười hai, Triệu Tác Hải mất một trăm bảy mươi lăm nghìn nhân dân tệ vì tham gia đa cấp, theo các nguồn hậu kỳ. Đến năm hai nghìn mười lăm, China Daily ghi nhận ông rơi vào nghèo khó, làm lao công tại Thương Khâu với lương khoảng một nghìn nhân dân tệ mỗi tháng. Theo Wikipedia dẫn Tân Kinh Báo, Triệu Tác Hải qua đời vì bệnh tại Thương Khâu ngày hai mươi ba tháng ba năm hai nghìn hai mươi lăm, hưởng thọ bảy mươi hai tuổi; chi tiết này chưa được đọc từ bài gốc. Vụ án khép lại, nhưng bài học còn nguyên: khi lời thú tội bị ép ra thay cho chứng cứ, công lý có thể giam một người vô tội suốt mười một năm. Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+    "cta_cue_tts": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo.",
+    "position": "Cuối beat 40",
+    "note": "Cuối beat 40: kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Người chết trở về sau 4.019 ngày",
+  "written_by": "writer",
+  "ref": "Hub #6180 (research chốt chủ đề) + #6182 (dossier tái lập); scout #6173",
+  "style": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); cấm người que, cấm origami, cấm slideshow ảnh tĩnh",
+  "style_analysis": "Góc kể 'Người chết trở về' theo dossier: hook nạn nhân trở về, hồi tưởng cãi vã/mất tích/thi thể, 33 ngày bức cung, bản án, tái thẩm, danh tính thật của thi thể, coda hậu kỳ.",
+  "brief_from": "research",
+  "brief_task_id": "6180/6182",
+  "dossier_key": "dossier:ky_an_chau_a_trieu_tac_hai",
+  "shorts_candidates": [
+    {
+      "title": "Nạn nhân đạp xe trở về",
+      "beat_range": [
+        1,
+        3
+      ],
+      "start_sec": 0,
+      "end_sec": 45,
+      "duration_sec": 45,
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Nạn nhân đạp xe trở về",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    },
+    {
+      "title": "Thi thể trong giếng là ai",
+      "beat_range": [
+        9,
+        11
+      ],
+      "start_sec": 120,
+      "end_sec": 165,
+      "duration_sec": 45,
+      "start_beat": 9,
+      "end_beat": 11,
+      "hook_title": "Thi thể trong giếng là ai",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    },
+    {
+      "title": "33 ngày bức cung, 9 lần nhận tội",
+      "beat_range": [
+        13,
+        15
+      ],
+      "start_sec": 180,
+      "end_sec": 225,
+      "duration_sec": 45,
+      "start_beat": 13,
+      "end_beat": 15,
+      "hook_title": "33 ngày bức cung, 9 lần nhận tội",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    },
+    {
+      "title": "Tuyên vô tội sau 11 năm",
+      "beat_range": [
+        25,
+        27
+      ],
+      "start_sec": 360,
+      "end_sec": 405,
+      "duration_sec": 45,
+      "start_beat": 25,
+      "end_beat": 27,
+      "hook_title": "Tuyên vô tội sau 11 năm",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    },
+    {
+      "title": "ADN lật lại danh tính thi thể",
+      "beat_range": [
+        32,
+        34
+      ],
+      "start_sec": 465,
+      "end_sec": 510,
+      "duration_sec": 45,
+      "start_beat": 32,
+      "end_beat": 34,
+      "hook_title": "ADN lật lại danh tính thi thể",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    },
+    {
+      "title": "Tự do không trọn vẹn",
+      "beat_range": [
+        37,
+        39
+      ],
+      "start_sec": 540,
+      "end_sec": 585,
+      "duration_sec": 45,
+      "start_beat": 37,
+      "end_beat": 39,
+      "hook_title": "Tự do không trọn vẹn",
+      "cta_text": "Nếu thấy câu chuyện này đáng suy ngẫm, hãy đăng ký kênh để theo dõi những hồ sơ tiếp theo."
+    }
+  ],
+  "disclaimer": "Kịch bản dựa trên dossier tái lập 10/12/2026 của research (key dossier:ky_an_chau_a_trieu_tac_hai) từ nguồn gốc; chi tiết chưa xác minh được ghi rõ trong narration hoặc bỏ qua.",
+  "compliance_notes": [
+    "M-07: dossier đã được research duyệt (gốc #2876, tái lập #6182); kiểm trùng 30 ngày: không trùng theo research 10/12/2026.",
+    "10 mục mâu thuẫn không viết thành sự thật: bồi thường chỉ dùng 650.000 NDT (không 170.000/600.000/450.000); ngày bắt chỉ nói tháng 5/1999 + 4.019 ngày theo cách đếm báo chí TQ; 9 lần nhận tội gắn mốc 33 ngày; thi thể theo Sohu, không tả thêm; tên thống nhất Triệu Chấn Hưởng; không khẳng định động cơ bỏ trốn; số cảnh sát không gộp một con số; tuyên vô tội 08/05, thả sáng 09/05/2010; không nêu số năm án sau giảm.",
+    "Ngoài 10 mục: không viết chi tiết vợ bị bức cung; ngày mất 23/03/2025 chỉ làm coda ghi rõ Wikipedia dẫn Tân Kinh Báo, chưa đọc bài gốc; không viết kết cục 3 người bị bắt vụ Cao Tông Chí.",
+    "Không nhắc tên kênh khác bị cấm trong kịch bản; hook 4 beats đầu = 60s; CTA đăng ký trung lập.",
+    "Giọng M-11 VieNeu Thanh Bình; ghi nguồn giọng VieNeu v3 Turbo (Apache-2.0) trong mô tả video khi đăng.",
+    "Không lên kế hoạch clip motion (ngoại lệ tạm dừng theo #3105 trong #6180)."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "assert không chữ số trong narration_tts khi dựng file",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "6 chương: 0s, 60s, 180s, 300s, 450s, 540s (cách nhau >=25s); section 4-6 từ",
+    "gate5_glossary_tts": "12 mục đều có tts",
+    "gate6_sources": "16 sources, 5 fact_check_sources (>=2 báo độc lập + >=1 hồ sơ tòa chính thức)",
+    "gate7_ky_an": "dossier duyệt + không trùng 30 ngày + không nhắc tên bị cấm + hook 60s",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "dùng 'thi thể không nguyên vẹn', 'không qua khỏi' không cần dùng; không tả chi tiết graphic ngoài mô tả nguồn Sohu ở beat 9",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  }
+}

@@ -595,7 +595,7 @@ def render_evidence_beat(
 
             _paste_card_with_shadow(fg_layer, p_card, (cx0, cy0), angle_deg=(-1.4 if p_idx % 2 == 0 else 1.3))
     else:
-        # Dossier document + optional mounted archival photo layout
+        # Dossier document + optional mounted illustration layout
         has_photo = doc_img_path is not None and not is_vertical
         if has_photo and doc_img_path is not None:
             ph_card_w = int(width * 0.36)
@@ -614,7 +614,7 @@ def render_evidence_beat(
             pdraw = ImageDraw.Draw(ph_frame)
             pdraw.rectangle((18, 18, 18 + iw, 18 + ih), outline=(68, 54, 42, 210), width=2)
             f_cap = _load_font(_FONT_DOC_CANDIDATES, int(height * 0.019))
-            pdraw.text((22, 24 + ih), "TƯ LIỆU LƯU TRỮ · HỒ SƠ GỐC", font=f_cap, fill=(78, 62, 48, 225))
+            pdraw.text((22, 24 + ih), "Ảnh minh họa", font=f_cap, fill=(78, 62, 48, 225))
             _paste_card_with_shadow(fg_layer, ph_frame, (ph_x, ph_y), angle_deg=-1.6)
             _draw_push_pin(fg_draw, ph_x + ph_card_w // 2, ph_y + 14, radius=13, crimson=False)
 

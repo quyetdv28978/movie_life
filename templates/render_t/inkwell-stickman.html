@@ -207,8 +207,8 @@ function card(i, x, focus, chosen) {
 }
 const label = (id, text, x0, y0, x1, y1) => ({ id, text, x0, y0, x1, y1 });
 const stillLabels = [
-  label("series", "YOU DECIDE", 151, 245, 350, 283),
-  label("title", script.title, 88, 302, 920, 390),
+  label("series", "YOU DECIDE", 151, 199, 350, 240),
+  label("title", script.title, 88, 243, 920, 331),
   label("doorA", "A", 255, 458, 350, 520),
   label("doorB", "B", 735, 458, 846, 520),
   label("cardA", `A ${script.choice.options[0]}`, 105, 1307, 477, 1371),
@@ -240,9 +240,9 @@ window.render = (t) => {
   header.addColorStop(1, "#0b0e1400");
   ctx.fillStyle = header;
   ctx.fillRect(0, 0, W, 430);
-  line([[91, 265], [130, 265]], "#7ce8e6", 4);
-  text("YOU DECIDE", 151, 264, 25, "#9ae1e5");
-  text(script.title, 88, 345, 66, "#f8f9fc", "left", 832);
+  line([[91, 221], [130, 221]], "#7ce8e6", 4);
+  text("YOU DECIDE", 151, 220, 25, "#9ae1e5");
+  text(script.title, 88, 288, 66, "#f8f9fc", "left", 832);
   card(0, 88, pointA, t >= 13.8 && selected === 0);
   card(1, 515, pointB, t >= 13.8 && selected === 1);
 

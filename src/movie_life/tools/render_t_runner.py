@@ -53,6 +53,11 @@ TEMPLATE_META: dict[str, dict[str, str]] = {
         "channel": "Dấu Vết Xưa",
         "voice": "huu_dat",
     },
+    "pen-wash": {
+        "html": "pen-wash.html",
+        "channel": "Một Ý Đổi Đời",
+        "voice": "huu_dat",
+    },
     "sketchnote": {
         "html": "sketchnote.html",
         "channel": "Một Ý Đổi Đời",
@@ -318,7 +323,21 @@ def compile_script_to_render_t(
         events.append(ev)
 
     cues: dict[str, Any]
-    if canonical_tpl == "visual-investigation":
+    if canonical_tpl == "pen-wash":
+        scenes = (sidecar or {}).get("scenes", {})
+        expected = [str(beat.get("beat", i)) for i, beat in enumerate(script["beats"], 1)]
+        missing = [number for number in expected if not scenes.get(number)]
+        if missing:
+            raise ValueError(f"R51 sidecar missing scenes for beats: {', '.join(missing)}")
+        if tts_report and not stt_words:
+            _, windows = ml_render.align_captions_with_tts_chunks(script, tts_report, audio_dur=dur)
+            for index, beat in enumerate(beats):
+                beat["start_sec"] = round(windows[index][0], 3) if index else 0.0
+                beat["end_sec"] = round(windows[index + 1][0], 3) if index + 1 < len(beats) else dur
+        cues = {"scenes": [scenes[number] for number in expected]}
+        for beat in beats:
+            add_sfx(beat["start_sec"] + 0.12, "pen_scratch", gain=0.32, duration=0.65)
+    elif canonical_tpl == "visual-investigation":
         vis_mode = mode or (
             template if template in ("halftone-dossier", "archive-lighttable") else "visual-investigation"
         )

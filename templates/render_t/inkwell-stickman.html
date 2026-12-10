@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>You Decide</title>
+<style>
+@font-face { font-family: BeVietnam; src: url(BeVietnamPro-Bold.ttf); font-weight: 700; }
+body { margin: 0; background: #0b0e14; }
+canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="scene" width="1080" height="1920"></canvas>
+<script type="module">
+const W = 1080, H = 1920;
+const ctx = document.querySelector("canvas").getContext("2d", { alpha: false });
+const script = await (await fetch("script.json")).json();
+await document.fonts.load("700 44px BeVietnam");
+const colors = ["#ffad73", "#7ce8e6"];
+const selected = script.choice.selected === "A" ? 0 : 1;
+const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+const mix = (a, b, x) => a + (b - a) * x;
+const ease = x => { const u = clamp(x); return u * u * (3 - 2 * u); };
+const ramp = (t, a, b) => ease((t - a) / (b - a));
+const pulse = (t, a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d));
+
+function polygon(points, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  for (const [x, y] of points) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function line(points, color, width = 2) {
+  ctx.beginPath();
+  for (const [x, y] of points) ctx.lineTo(x, y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function box(x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+}
+function glow(x, y, r, color) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "transparent");
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+function text(value, x, y, size, color, align = "left", maxWidth) {
+  ctx.fillStyle = color;
+  ctx.font = `700 ${size}px BeVietnam, sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(value, x, y, maxWidth);
+}
+function circle(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+// Repeatable paper texture, generated once outside the time-dependent render.
+const paper = document.createElement("canvas");
+paper.width = paper.height = 256;
+const pc = paper.getContext("2d");
+const grains = pc.createImageData(256, 256);
+let seed = 5947;
+for (let i = 0; i < grains.data.length; i += 4) {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+  const gray = seed >>> 24;
+  grains.data.set([gray, gray, gray, 17], i);
+}
+pc.putImageData(grains, 0, 0);
+const grain = ctx.createPattern(paper, "repeat");
+
+function door(x, side, active, t) {
+  const color = colors[side];
+  const w = 238, y = 546, h = 538;
+  glow(x + w / 2, y + h * .55, 305, color + (active > .5 ? "47" : "26"));
+  polygon([[x, y + h], [x + w, y + h], [x + w + 174, H], [x - 170, H]], color + "12");
+  const beam = ctx.createLinearGradient(0, y + h, 0, 1670);
+  beam.addColorStop(0, color + "3f");
+  beam.addColorStop(1, "transparent");
+  polygon([[x + 14, y + h], [x + w - 14, y + h], [x + w + 87, 1670], [x - 91, 1670]], beam);
+  box(x - 19, y - 24, w + 38, h + 26, 10, "#0a0e16", "#46506a");
+  box(x, y, w, h, 4, color + "17", color + "a8");
+  const panel = ctx.createLinearGradient(x, 0, x + w, 0);
+  panel.addColorStop(0, "#131825");
+  panel.addColorStop(.48, "#252d40");
+  panel.addColorStop(.5, "#131823");
+  panel.addColorStop(1, "#20283a");
+  ctx.fillStyle = panel;
+  ctx.fillRect(x + 10, y + 12, w - 20, h - 16);
+  const seam = x + w / 2;
+  ctx.globalAlpha = .48 + .36 * active + .09 * Math.sin(4 * t + side);
+  line([[seam, y + 13], [seam, y + h - 11]], color, 3 + 4 * active);
+  ctx.globalAlpha = 1;
+  line([[x + 5, y + h], [x + w - 5, y + h]], color, 4);
+  line([[x + 22, y + 72], [x + 22, y + h - 59]], "#7789a355");
+  box(x + 90, y - 69, 58, 37, 5, "#101522", color + "80");
+  text(side === 0 ? "A" : "B", seam, y - 49, 24, color, "center");
+  if (side === 1) {
+    box(x - 51, y + 237, 24, 65, 5, "#1e2836", "#4f616d");
+    circle(x - 39, y + 261, 5 + 3 * active, color);
+  }
+}
+function room(t, focus) {
+  const wall = ctx.createLinearGradient(0, 280, 0, 1250);
+  wall.addColorStop(0, "#0b0e14");
+  wall.addColorStop(.6, "#161c2c");
+  wall.addColorStop(1, "#0b0e14");
+  ctx.fillStyle = wall;
+  ctx.fillRect(-100, -100, W + 200, H + 200);
+  polygon([[0, 0], [1080, 0], [924, 430], [154, 430]], "#111726");
+  polygon([[0, 120], [154, 430], [154, 1020], [0, 1370]], "#101622");
+  polygon([[1080, 120], [924, 430], [924, 1020], [1080, 1370]], "#141b2a");
+  polygon([[154, 1020], [924, 1020], [1130, 1920], [-50, 1920]], "#151c2a");
+  for (const x of [0, 135, 292, 465, 621, 788, 944, 1080]) {
+    const k = mix(400, 680, x / W);
+    line([[k, 1020], [540 + (x - 540) * 1.43, 1920]], "#2b3649");
+    line([[540 + (x - 540) * 1.1, 0], [k, 439]], "#222b40");
+  }
+  for (const y of [1061, 1120, 1194, 1289, 1412, 1570, 1770]) line([[0, y], [W, y]], "#2b3548");
+  for (const x of [151, 447, 633, 929]) line([[x, 426], [x, 1020]], "#39445d", 2);
+  for (const x of [40, 984]) {
+    for (let i = 0; i < 6; i++) line([[x, 665 + 14 * i], [x + 53, 650 + 14 * i]], "#344055", 3);
+  }
+  line([[0, 1360], [154, 1020], [924, 1020], [1080, 1360]], "#56647d", 4);
+  box(374, 405, 332, 13, 4, "#c7d6f0");
+  glow(540, 415, 280, "#89b2f237");
+  polygon([[374, 415], [706, 415], [856, 1100], [224, 1100]], "#8aacff08");
+  door(195, 0, focus[0], t);
+  door(650, 1, focus[1], t);
+  for (let i = 0; i < 32; i++) {
+    const x = (i * 73 + t * (5 + i % 5)) % W;
+    const y = 445 + (i * 199 - t * 13 + 900) % 900;
+    circle(x, y, 1 + i % 3 * .44, "#d5e6ff36");
+  }
+}
+
+// Solve a two-bone limb with fixed link lengths and a signed bend.
+function limb(root, target, upper, lower, bend, color, width) {
+  const [x, y] = root;
+  const dx = target[0] - x, dy = target[1] - y;
+  const angle = Math.atan2(dy, dx);
+  const d = clamp(Math.hypot(dx, dy), Math.abs(upper - lower) + .01, upper + lower - .01);
+  const inner = Math.acos(clamp((upper * upper + d * d - lower * lower) / (2 * upper * d), -1, 1));
+  const joint = [x + upper * Math.cos(angle + bend * inner), y + upper * Math.sin(angle + bend * inner)];
+  const end = [x + d * Math.cos(angle), y + d * Math.sin(angle)];
+  line([root, joint, end], "#0a0d14", width + 7);
+  line([root, joint, end], color, width);
+  circle(joint[0], joint[1], 5, "#d3deee");
+  circle(end[0], end[1], width * .53, color);
+}
+function actor(t, pointA, pointB, decision) {
+  const walk = 1 - ramp(t, 2.15, 3.0);
+  const cycle = t * 2 * Math.PI / 1.2;
+  const direction = selected ? 1 : -1;
+  const advancing = ramp(t, 13.65, 14.95);
+  const x = mix(447, 535, ramp(t, 0, 2.85)) + (pointB - pointA) * 14 + advancing * 70 * direction;
+  const hip = mix(1050, 1011, ramp(t, 0, 2.5)) + 7 * Math.sin(cycle * 2) * walk + 5 * Math.sin(4 * t);
+  const shoulder = [x + (pointB - pointA) * 12 + advancing * 10 * direction, hip - 119];
+  const pelvis = [x, hip];
+  const feetY = hip + 163;
+  ctx.lineCap = ctx.lineJoin = "round";
+  ctx.save();
+  ctx.translate(x, feetY + 8);
+  ctx.scale(1, .24);
+  glow(0, 0, 226, "#000000d9");
+  ctx.restore();
+  polygon([[x - 39, feetY], [x + 37, feetY], [x + 112 - decision * 218, feetY + 135]], "#090c1680");
+  for (const side of [-1, 1]) {
+    const gait = Math.sin(cycle) * side;
+    const lastStep = advancing * 24 * side;
+    const foot = [x + 47 * side + 58 * gait * walk + lastStep, feetY - 49 * Math.max(0, gait) * walk];
+    limb([x + side * 11, hip], foot, 87, 91, -side, side < 0 ? "#bfcde2" : "#f5f7ff", 16);
+  }
+  line([pelvis, [mix(x, shoulder[0], .54) - 3, hip - 57], shoulder], "#0a0d14", 32);
+  line([pelvis, [mix(x, shoulder[0], .54) - 3, hip - 57], shoulder], "#f4f6ff", 23);
+  for (const side of [-1, 1]) {
+    const reach = side < 0 ? pointA : pointB;
+    const start = [shoulder[0] + side * 13, shoulder[1] + 12];
+    const hand = [start[0] + side * (38 + 116 * reach) + side * 25 * Math.sin(cycle) * walk,
+      start[1] + 135 - 151 * reach + 6 * Math.sin(t * 5 + side)];
+    limb(start, hand, 83, 80, side, side < 0 ? "#d8e1ef" : "#f5f7ff", 14);
+  }
+  const look = Math.sin(t * 3.4) * 10 + (pointB - pointA) * 25;
+  const head = [shoulder[0] + look, shoulder[1] - 70];
+  circle(head[0], head[1], 72, "#0a0d14");
+  circle(head[0], head[1], 66, "#fcfcff");
+}
+
+function card(i, x, focus, chosen) {
+  const color = colors[i];
+  const y = 1277;
+  box(x, y, 407, 123, 18, chosen ? "#173436" : "#101827", color + (focus > .3 ? "ff" : "75"));
+  box(x + 17, y + 30, 55, 62, 9, color);
+  text(i === 0 ? "A" : "B", x + 44, y + 62, 30, "#101823", "center");
+  text(script.choice.options[i], x + 89, y + 62, 36, "#f6f8ff", "left", 290);
+}
+const label = (id, text, x0, y0, x1, y1) => ({ id, text, x0, y0, x1, y1 });
+const stillLabels = [
+  label("series", "YOU DECIDE", 151, 199, 350, 240),
+  label("title", script.title, 88, 243, 920, 331),
+  label("doorA", "A", 255, 458, 350, 520),
+  label("doorB", "B", 735, 458, 846, 520),
+  label("cardA", `A ${script.choice.options[0]}`, 105, 1307, 477, 1371),
+  label("cardB", `B ${script.choice.options[1]}`, 532, 1307, 904, 1371),
+];
+window.TEXTS = t => t < 12 ? stillLabels : [
+  ...stillLabels,
+  label("prompt", t >= 13.8 ? `ĐÃ CHỌN ${script.choice.selected}` : "BẠN CHỌN GÌ?", 88, 1486, 380, 1528),
+  label("remaining", String(Math.max(1, Math.ceil(15 - t))), 883, 1476, 922, 1538),
+];
+window.DUR = script.duration_sec;
+window.render = (t) => {
+  const final = ramp(t, 13.2, 13.9);
+  const pointA = pulse(t, 3.4, 4.35, 5.2, 6.35) + (selected === 0 ? final : 0);
+  const pointB = pulse(t, 6.1, 7.05, 8.8, 10.3) + (selected === 1 ? final : 0);
+  ctx.save();
+  ctx.translate(540 - 19 * Math.sin(t * .77), 960 - 13 * Math.cos(t * .8));
+  const scale = 1.05 + .034 * Math.sin(t * .53) + t * .003;
+  ctx.scale(scale, scale);
+  ctx.translate(-540, -960);
+  room(t, [pointA, pointB]);
+  actor(t, pointA, pointB, final);
+  ctx.restore();
+  ctx.fillStyle = grain;
+  ctx.fillRect(0, 0, W, H);
+
+  const header = ctx.createLinearGradient(0, 0, 0, 430);
+  header.addColorStop(0, "#0b0e14");
+  header.addColorStop(1, "#0b0e1400");
+  ctx.fillStyle = header;
+  ctx.fillRect(0, 0, W, 430);
+  line([[91, 221], [130, 221]], "#7ce8e6", 4);
+  text("YOU DECIDE", 151, 220, 25, "#9ae1e5");
+  text(script.title, 88, 288, 66, "#f8f9fc", "left", 832);
+  card(0, 88, pointA, t >= 13.8 && selected === 0);
+  card(1, 515, pointB, t >= 13.8 && selected === 1);
+
+  if (t >= 12) {
+    const remain = clamp((15 - t) / 3);
+    const color = colors[selected];
+    const number = Math.max(1, Math.ceil(15 - t));
+    box(88, 1445, 834, 17, 8, "#27334a");
+    box(88, 1445, 834 * remain, 17, 5, color);
+    text(t >= 13.8 ? `ĐÃ CHỌN ${script.choice.selected}` : "BẠN CHỌN GÌ?", 88, 1507, 27, color);
+    text(String(number), 921, 1507, 45, "#ffffff", "right");
+  }
+};
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "ep_id": "sample_m13_inkwell_stickman_15s",
+  "language": "vi",
+  "title": "Kẹt trong thang máy",
+  "duration_sec": 15,
+  "choice": {
+    "options": ["Cậy cửa", "Gọi cứu hộ"],
+    "selected": "B"
+  },
+  "beats": [
+    {"section": "Mất điện", "start_sec": 0.3, "end_sec": 3.45, "narration_display": "Mất điện. Bạn kẹt trong thang máy."},
+    {"section": "Cửa thang", "start_sec": 4.05, "end_sec": 5.95, "narration_display": "Cậy cửa thoát ra?"},
+    {"section": "Nút cứu hộ", "start_sec": 6.6, "end_sec": 8.9, "narration_display": "Hay bấm nút gọi cứu hộ?"},
+    {"section": "Đếm ngược", "start_sec": 9.55, "end_sec": 11.95, "narration_display": "Bạn có ba giây để chọn."}
+  ]
+}

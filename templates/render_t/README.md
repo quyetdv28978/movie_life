@@ -38,3 +38,19 @@ PYTHONPATH=src python3 -m movie_life.tools.render_t_runner \
 - Tham số `?captions=0` tắt thanh phụ đề nội bộ của Canvas khi xuất bản CĐ4 có đốt phụ đề `.ass` chuẩn `<= 44` ký tự/dòng.
 - Mọi chữ/nhãn/thẻ trên hình tuân thủ `render.required_reading_seconds` (`cjk/4.5 + latin/15 + 0.45s`, cấm nháy `> 21 CPS`).
 - Kho Foley chỉ dùng các preset MIT trong `src/movie_life/tools/procedural_sfx.py` (`pen_scratch`, `marker_stroke`, `dossier_stamp`, `whoosh`, `click`, `clack`, `ding`, `pop`, `thump`, `heartbeat`).
+
+## Mẫu dọc Inkwell Stickman 15 giây (#5947)
+
+Thay nội dung trong `inkwell-stickman_script.json` để dùng lại hành lang, nhân vật IK và hai thẻ A/B. Giữ bốn beat theo thứ tự mở tình huống, phương án A, phương án B, lời mời chọn. Đặt thoại trong 12 giây đầu để ba giây cuối dành cho đồng hồ. `choice.options` chứa hai nhãn ngắn theo thứ tự A/B và `choice.selected` là lựa chọn của nhân vật.
+
+Chạy trong môi trường VPS có Python 3.12, VieNeu v3 Turbo, bộ nhớ đệm CĐ3 PhoWhisper-medium, Lemo-Opuscar và FFmpeg. Dùng job CĐ2–CĐ4 detached qua `infra/vps/run-job.sh` với cùng khóa render của dự án. Đặt `VIENEU_SITE_PACKAGES` thành đường dẫn `site-packages` của venv VieNeu rồi chạy lệnh bên trong job.
+
+```sh
+PYTHONPATH="src:${VIENEU_SITE_PACKAGES}" python3.12 \
+  templates/render_t/inkwell-stickman_pipeline.py \
+  --script templates/render_t/inkwell-stickman_script.json \
+  --stage /duong-dan/work/sample_m13_inkwell_stickman_15s \
+  --cache /duong-dan/work/_shared_cd34_cache
+```
+
+Thư mục staging chứa MP4, phụ đề ASS, mốc từ PhoWhisper, kết quả ffprobe và self-review.

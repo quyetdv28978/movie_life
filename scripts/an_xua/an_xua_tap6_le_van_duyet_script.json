@@ -12,7 +12,7 @@
     "structure": "Mở (hook: Lăng Ông Bà Chiểu hôm nay, bia đá 8 chữ đã không còn) / Thân (ngôi mộ còn yên 1832 -> nhắc tập 5 -> loạn Lê Văn Khôi -> bản án cho người chết -> ngôi mộ bị xử tội) / Kết (ba mươi năm rửa án 1841 -> 1848-1849 -> 1868 -> Lăng Ông hôm nay, hai bản án trái ngược, câu hỏi khép serial)",
     "visuals": "Ảnh minh họa vẽ tay theo từng đoạn, góc rộng/trung cảnh, tông ấm cổ, nhân vật nhỏ trong cảnh lớn, không cận mặt, không chữ trong ảnh",
     "tone": "Tĩnh, ấm, buồn ngủ nhẹ; không giật gân, không kết luận gắt; để lại dư âm và câu hỏi mở",
-    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1-3: mở bằng hook theo góc chốt của brief, thân kể theo trình tự thời gian, kết bằng câu hỏi mở + CTA đăng ký + câu khép toàn serial (6 vụ án, 1328 → 1868); tuyệt đối không đóng khung oan tuyệt đối hay minh oan — kể theo hướng bản án cho người đã chết và vòng nhân quả với tập 5"
+    "applied_to_this_script": "Giữ cấu trúc mở/thân/kết của kênh và giọng tập 1-3: mở bằng hook theo góc chốt của brief, thân kể theo trình tự thời gian, kết bằng câu hỏi mở + CTA ru ngủ không kêu gọi đăng ký + câu khép toàn serial (6 vụ án, 1328 → 1868); tuyệt đối không đóng khung oan tuyệt đối hay minh oan — kể theo hướng bản án cho người đã chết và vòng nhân quả với tập 5"
   },
   "duration_sec": 600,
   "duration_target_s": 600,
@@ -46,147 +46,176 @@
     {
       "name": "Lê Văn Duyệt",
       "type": "nhân vật",
-      "note": "đọc 'Lê Văn Duyệt', nhân vật chính tập 6"
+      "note": "đọc 'Lê Văn Duyệt', nhân vật chính tập 6",
+      "tts": "Lê Văn Duyệt"
     },
     {
       "name": "Đỗ Thị Phẫn",
       "type": "nhân vật",
-      "note": "đọc 'Đỗ Thị Phẫn', phu nhân của Lê Văn Duyệt"
+      "note": "đọc 'Đỗ Thị Phẫn', phu nhân của Lê Văn Duyệt",
+      "tts": "Đỗ Thị Phẫn"
     },
     {
       "name": "Lê Văn Khôi",
       "type": "nhân vật",
-      "note": "đọc 'Lê Văn Khôi', con nuôi Duyệt, chiếm thành Phiên An 1833"
+      "note": "đọc 'Lê Văn Khôi', con nuôi Duyệt, chiếm thành Phiên An 1833",
+      "tts": "Lê Văn Khôi"
     },
     {
       "name": "Lê Văn Cù",
       "type": "nhân vật",
-      "note": "đọc 'Lê Văn Cù', con trai Lê Văn Khôi, nối quyền lúc tám tuổi"
+      "note": "đọc 'Lê Văn Cù', con trai Lê Văn Khôi, nối quyền lúc tám tuổi",
+      "tts": "Lê Văn Cù"
     },
     {
       "name": "Bạch Xuân Nguyên",
       "type": "nhân vật",
-      "note": "đọc 'Bạch Xuân Nguyên', Bố chính bị Khôi giết năm 1833"
+      "note": "đọc 'Bạch Xuân Nguyên', Bố chính bị Khôi giết năm 1833",
+      "tts": "Bạch Xuân Nguyên"
     },
     {
       "name": "Phan Bá Đạt",
       "type": "nhân vật",
-      "note": "đọc 'Phan Bá Đạt', quan dâng sớ kể tội Duyệt năm 1835"
+      "note": "đọc 'Phan Bá Đạt', quan dâng sớ kể tội Duyệt năm 1835",
+      "tts": "Phan Bá Đạt"
     },
     {
       "name": "Võ Xuân Cẩn",
       "type": "nhân vật",
-      "note": "đọc 'Võ Xuân Cẩn', dâng sớ xin phục hồi quan tước cuối thập niên 1840"
+      "note": "đọc 'Võ Xuân Cẩn', dâng sớ xin phục hồi quan tước cuối thập niên 1840",
+      "tts": "Võ Xuân Cẩn"
     },
     {
       "name": "Nguyễn Văn Thành",
       "type": "nhân vật",
-      "note": "đọc 'Nguyễn Văn Thành', nhân vật chính tập 5"
+      "note": "đọc 'Nguyễn Văn Thành', nhân vật chính tập 5",
+      "tts": "Nguyễn Văn Thành"
     },
     {
       "name": "Nguyễn Văn Thuyên",
       "type": "nhân vật",
-      "note": "đọc 'Nguyễn Văn Thuyên', con trai Nguyễn Văn Thành"
+      "note": "đọc 'Nguyễn Văn Thuyên', con trai Nguyễn Văn Thành",
+      "tts": "Nguyễn Văn Thuyên"
     },
     {
       "name": "Lê Chất",
       "type": "nhân vật",
-      "note": "đọc 'Lê Chất', công thần cùng được phục hồi với Duyệt và Thành"
+      "note": "đọc 'Lê Chất', công thần cùng được phục hồi với Duyệt và Thành",
+      "tts": "Lê Chất"
     },
     {
       "name": "Minh Mạng",
       "type": "nhân vật",
-      "note": "đọc 'Minh Mạng', vua chuẩn y bản án năm 1835"
+      "note": "đọc 'Minh Mạng', vua chuẩn y bản án năm 1835",
+      "tts": "Minh Mạng"
     },
     {
       "name": "Thiệu Trị",
       "type": "nhân vật",
-      "note": "đọc 'Thiệu Trị', tha tội thân thuộc của Duyệt năm 1841"
+      "note": "đọc 'Thiệu Trị', tha tội thân thuộc của Duyệt năm 1841",
+      "tts": "Thiệu Trị"
     },
     {
       "name": "Tự Đức",
       "type": "nhân vật",
-      "note": "đọc 'Tự Đức', đời vua truy phong và phục nguyên hàm Tả Quân 1868"
+      "note": "đọc 'Tự Đức', đời vua truy phong và phục nguyên hàm Tả Quân 1868",
+      "tts": "Tự Đức"
     },
     {
       "name": "Gia Long",
       "type": "nhân vật",
-      "note": "đọc 'Gia Long', vua thời Duyệt làm Tổng trấn lần đầu"
+      "note": "đọc 'Gia Long', vua thời Duyệt làm Tổng trấn lần đầu",
+      "tts": "Gia Long"
     },
     {
       "name": "An Hòa",
       "type": "nhân vật",
-      "note": "đọc 'An Hòa', con hoàng tử Cảnh, được Khôi tôn lên làm chủ"
+      "note": "đọc 'An Hòa', con hoàng tử Cảnh, được Khôi tôn lên làm chủ",
+      "tts": "An Hòa"
     },
     {
       "name": "Phiên An",
       "type": "địa danh",
-      "note": "đọc 'Phiên An', thành Bát Quái ở Gia Định"
+      "note": "đọc 'Phiên An', thành Bát Quái ở Gia Định",
+      "tts": "Phiên An"
     },
     {
       "name": "Bát Quái",
       "type": "địa danh",
-      "note": "đọc 'Bát Quái', tên khác của thành Phiên An"
+      "note": "đọc 'Bát Quái', tên khác của thành Phiên An",
+      "tts": "Bát Quái"
     },
     {
       "name": "Bình Hòa",
       "type": "địa danh",
-      "note": "đọc 'Bình Hòa', làng nơi an táng Lê Văn Duyệt"
+      "note": "đọc 'Bình Hòa', làng nơi an táng Lê Văn Duyệt",
+      "tts": "Bình Hòa"
     },
     {
       "name": "Lăng Ông Bà Chiểu",
       "type": "địa danh",
-      "note": "đọc 'Lăng Ông Bà Chiểu', lăng mộ và miếu thờ Lê Văn Duyệt ở Sài Gòn"
+      "note": "đọc 'Lăng Ông Bà Chiểu', lăng mộ và miếu thờ Lê Văn Duyệt ở Sài Gòn",
+      "tts": "Lăng Ông Bà Chiểu"
     },
     {
       "name": "Gia Định",
       "type": "địa danh",
-      "note": "đọc 'Gia Định', đất phương Nam Duyệt làm Tổng trấn"
+      "note": "đọc 'Gia Định', đất phương Nam Duyệt làm Tổng trấn",
+      "tts": "Gia Định"
     },
     {
       "name": "Hòa Khánh",
       "type": "địa danh",
-      "note": "đọc 'Hòa Khánh', làng quê Lê Văn Duyệt"
+      "note": "đọc 'Hòa Khánh', làng quê Lê Văn Duyệt",
+      "tts": "Hòa Khánh"
     },
     {
       "name": "Cái Bè",
       "type": "địa danh",
-      "note": "đọc 'Cái Bè', nay thuộc Tiền Giang"
+      "note": "đọc 'Cái Bè', nay thuộc Tiền Giang",
+      "tts": "Cái Bè"
     },
     {
       "name": "Tiền Giang",
       "type": "địa danh",
-      "note": "đọc 'Tiền Giang'"
+      "note": "đọc 'Tiền Giang'",
+      "tts": "Tiền Giang"
     },
     {
       "name": "Xiêm",
       "type": "địa danh",
-      "note": "đọc 'Xiêm', nước Xiêm (Thái Lan xưa)"
+      "note": "đọc 'Xiêm', nước Xiêm (Thái Lan xưa)",
+      "tts": "Xiêm"
     },
     {
       "name": "Diến Điện",
       "type": "địa danh",
-      "note": "đọc 'Diến Điện', nước Diến Điện (Miến Điện xưa)"
+      "note": "đọc 'Diến Điện', nước Diến Điện (Miến Điện xưa)",
+      "tts": "Diến Điện"
     },
     {
       "name": "Trần Quốc Chẩn",
       "type": "nhân vật",
-      "note": "đọc 'Trần Quốc Chẩn', nhân vật chính tập 1"
+      "note": "đọc 'Trần Quốc Chẩn', nhân vật chính tập 1",
+      "tts": "Trần Quốc Chẩn"
     },
     {
       "name": "Trần Nguyên Hãn",
       "type": "nhân vật",
-      "note": "đọc 'Trần Nguyên Hãn', nhân vật chính tập 2"
+      "note": "đọc 'Trần Nguyên Hãn', nhân vật chính tập 2",
+      "tts": "Trần Nguyên Hãn"
     },
     {
       "name": "Lê Sát",
       "type": "nhân vật",
-      "note": "đọc 'Lê Sát', nhân vật chính tập 3"
+      "note": "đọc 'Lê Sát', nhân vật chính tập 3",
+      "tts": "Lê Sát"
     },
     {
       "name": "Lệ Chi Viên",
       "type": "địa danh",
-      "note": "đọc 'Lệ Chi Viên', vụ án tập 4"
+      "note": "đọc 'Lệ Chi Viên', vụ án tập 4",
+      "tts": "Lệ Chi Viên"
     }
   ],
   "language": "Tiếng Việt có dấu",
@@ -208,33 +237,39 @@
   "beats": [
     {
       "beat": 1,
-      "section": "Hook",
+      "section": "Hook mở đầu",
       "start_sec": 0,
       "end_sec": 15,
       "narration_display": "Ở Sài Gòn hôm nay, có một ngôi mộ mà người ta vẫn đến thắp nhang mỗi ngày. Nhưng gần hai trăm năm trước, chính ngôi mộ ấy từng bị đưa ra xử án. San bằng, xiềng lại, dựng bia kết tội. Đây là câu chuyện của ngôi mộ bị xử tội.",
       "narration_tts": "Ở Sài Gòn hôm nay, có một ngôi mộ mà người ta vẫn đến thắp nhang mỗi ngày. Nhưng gần hai trăm năm trước, chính ngôi mộ ấy từng bị đưa ra xử án. San bằng, xiềng lại, dựng bia kết tội. Đây là câu chuyện của ngôi mộ bị xử tội.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old tomb and shrine in Saigon at dawn, incense smoke curling, worshippers with joss sticks seen from behind at a distance. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 52
+      "word_count": 52,
+      "t_start": 0,
+      "t_end": 15
     },
     {
       "beat": 2,
-      "section": "Hook",
+      "section": "Hook mở đầu",
       "start_sec": 15,
       "end_sec": 30,
       "narration_display": "Ngôi mộ ấy nằm ở Lăng Ông Bà Chiểu, nơi dân vẫn thờ cúng đông nhất nhì Sài Gòn. Tấm bia đá tám chữ ngày xưa đã không còn. Nhưng câu chuyện của nó vẫn còn. Đêm nay, ta kể lại hành trình của ngôi mộ ấy. Nó đã yên, rồi bị xử, rồi được phục hồi.",
       "narration_tts": "Ngôi mộ ấy nằm ở Lăng Ông Bà Chiểu, nơi dân vẫn thờ cúng đông nhất nhì Sài Gòn. Tấm bia đá tám chữ ngày xưa đã không còn. Nhưng câu chuyện của nó vẫn còn. Đêm nay, ta kể lại hành trình của ngôi mộ ấy. Nó đã yên, rồi bị xử, rồi được phục hồi.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the Lang Ong Ba Chieu shrine at dusk, tiled roofs and old trees, a stone tomb in the courtyard, lanterns glowing. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 57
+      "word_count": 57,
+      "t_start": 15,
+      "t_end": 30
     },
     {
       "beat": 3,
-      "section": "Hook",
+      "section": "Hook mở đầu",
       "start_sec": 30,
       "end_sec": 45,
       "narration_display": "Trước hết, ta định vị lại câu chuyện. Đây là tập cuối của serial Án xưa Việt Nam. Năm tập trước, ta đã đi qua năm vụ án, từ năm một nghìn ba trăm hai mươi tám đến đầu triều Nguyễn. Tập này khép lại tất cả, bằng bản án nặng nhất của cả serial.",
       "narration_tts": "Trước hết, ta định vị lại câu chuyện. Đây là tập cuối của serial Án xưa Việt Nam. Năm tập trước, ta đã đi qua năm vụ án, từ năm một nghìn ba trăm hai mươi tám đến đầu triều Nguyễn. Tập này khép lại tất cả, bằng bản án nặng nhất của cả serial.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a long scroll unrolling across a wooden table, five small seals along its length, candlelight, a brush resting beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 55
+      "word_count": 55,
+      "t_start": 30,
+      "t_end": 45
     },
     {
       "beat": 4,
@@ -244,7 +279,9 @@
       "narration_display": "Lê Văn Duyệt sinh năm một nghìn bảy trăm sáu mươi tư, trong một gia đình nông dân ở làng Hòa Khánh, nay thuộc Cái Bè, Tiền Giang. Ông là Tả quân, khai quốc công thần, người giữ phương Nam qua hai triều vua. Quyền uy của ông, hiển hách một thời.",
       "narration_tts": "Lê Văn Duyệt sinh năm một nghìn bảy trăm sáu mươi tư, trong một gia đình nông dân ở làng Hòa Khánh, nay thuộc Cái Bè, Tiền Giang. Ông là Tả quân, khai quốc công thần, người giữ phương Nam qua hai triều vua. Quyền uy của ông, hiển hách một thời.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet farming village by a wide river in the Mekong delta, rice fields, stilt houses, a boy watching boats pass. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 52
+      "word_count": 52,
+      "t_start": 45,
+      "t_end": 60
     },
     {
       "beat": 5,
@@ -254,7 +291,9 @@
       "narration_display": "Ông làm Tổng trấn Gia Định hai lần. Lần đầu từ năm một nghìn tám trăm mười hai đến năm một nghìn tám trăm mười lăm, dưới thời vua Gia Long. Lần sau từ năm một nghìn tám trăm hai mươi đến năm một nghìn tám trăm ba mươi hai, dưới thời vua Minh Mạng.",
       "narration_tts": "Ông làm Tổng trấn Gia Định hai lần. Lần đầu từ năm một nghìn tám trăm mười hai đến năm một nghìn tám trăm mười lăm, dưới thời vua Gia Long. Lần sau từ năm một nghìn tám trăm hai mươi đến năm một nghìn tám trăm ba mươi hai, dưới thời vua Minh Mạng.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the old Gia Dinh citadel at sunrise, palace roofs and banners, officials walking toward the great hall. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 55
+      "word_count": 55,
+      "t_start": 60,
+      "t_end": 75
     },
     {
       "beat": 6,
@@ -264,7 +303,9 @@
       "narration_display": "Ở Gia Định, ông là người quyết định mọi việc lớn nhỏ. Dân phương Nam kính trọng ông, gọi ông là Tả quân. Nhưng ở kinh đô, vua Minh Mạng không yên lòng với một quyền thần quá lớn ở xa. Mâu thuẫn ngầm, lớn dần theo năm tháng.",
       "narration_tts": "Ở Gia Định, ông là người quyết định mọi việc lớn nhỏ. Dân phương Nam kính trọng ông, gọi ông là Tả quân. Nhưng ở kinh đô, vua Minh Mạng không yên lòng với một quyền thần quá lớn ở xa. Mâu thuẫn ngầm, lớn dần theo năm tháng.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a mandarin residence courtyard in the south, guards standing at the gate, a distant view of the capital far to the north. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 75,
+      "t_end": 90
     },
     {
       "beat": 7,
@@ -274,7 +315,9 @@
       "narration_display": "Đêm ba mươi tháng bảy năm một nghìn tám trăm ba mươi hai, sau một cơn bạo bệnh, Lê Văn Duyệt mất, thọ sáu mươi chín tuổi. Ông được an táng ở làng Bình Hòa, đất Gia Định. Người ta tưởng câu chuyện của ông đã khép lại ở đó. Nhưng chưa.",
       "narration_tts": "Đêm ba mươi tháng bảy năm một nghìn tám trăm ba mươi hai, sau một cơn bạo bệnh, Lê Văn Duyệt mất, thọ sáu mươi chín tuổi. Ông được an táng ở làng Bình Hòa, đất Gia Định. Người ta tưởng câu chuyện của ông đã khép lại ở đó. Nhưng chưa.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a funeral procession at night, white banners, mourners walking slowly behind a coffin toward a village cemetery. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 52
+      "word_count": 52,
+      "t_start": 90,
+      "t_end": 105
     },
     {
       "beat": 8,
@@ -284,7 +327,9 @@
       "narration_display": "Ba năm trước khi mộ bị xử, ngôi mộ ấy vẫn còn yên. Miếu thờ vẫn có người hương khói. Thân thuộc vẫn giữ phẩm hàm. Không ai ngờ, chỉ ba năm sau, chính ngôi mộ ấy sẽ bị đưa ra xử án. Câu chuyện bắt đầu từ đó.",
       "narration_tts": "Ba năm trước khi mộ bị xử, ngôi mộ ấy vẫn còn yên. Miếu thờ vẫn có người hương khói. Thân thuộc vẫn giữ phẩm hàm. Không ai ngờ, chỉ ba năm sau, chính ngôi mộ ấy sẽ bị đưa ra xử án. Câu chuyện bắt đầu từ đó.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a peaceful family shrine in a village, incense smoke rising, an old tomb shaded by a banyan tree. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 105,
+      "t_end": 120
     },
     {
       "beat": 9,
@@ -294,7 +339,9 @@
       "narration_display": "Nhưng trước khi kể tiếp, ta cần nhắc lại một người. Ở tập trước, chính Lê Văn Duyệt là người dâng bài thơ lên vua, rồi thúc ép xét xử cha con Nguyễn Văn Thành. Người từng đưa người khác ra xét xử. Rồi đến lượt mình, ông bị xét xử.",
       "narration_tts": "Nhưng trước khi kể tiếp, ta cần nhắc lại một người. Ở tập trước, chính Lê Văn Duyệt là người dâng bài thơ lên vua, rồi thúc ép xét xử cha con Nguyễn Văn Thành. Người từng đưa người khác ra xét xử. Rồi đến lượt mình, ông bị xét xử.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a folded poem on a lacquered tray being carried into the palace, a hand reaching for it, the hall silent. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 51
+      "word_count": 51,
+      "t_start": 120,
+      "t_end": 135
     },
     {
       "beat": 10,
@@ -304,7 +351,9 @@
       "narration_display": "Tháng năm, năm một nghìn tám trăm ba mươi ba, Bố chính Bạch Xuân Nguyên phụng mật chỉ, trị tội những thủ hạ cũ của Duyệt. Việc làm ấy châm ngòi cho một cuộc nổi dậy. Ngọn lửa bùng lên ở thành Phiên An, đất Gia Định.",
       "narration_tts": "Tháng năm, năm một nghìn tám trăm ba mươi ba, Bố chính Bạch Xuân Nguyên phụng mật chỉ, trị tội những thủ hạ cũ của Duyệt. Việc làm ấy châm ngòi cho một cuộc nổi dậy. Ngọn lửa bùng lên ở thành Phiên An, đất Gia Định.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a sealed secret edict being opened by lamplight, a messenger riding fast through a dark street. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 47
+      "word_count": 47,
+      "t_start": 135,
+      "t_end": 150
     },
     {
       "beat": 11,
@@ -314,7 +363,9 @@
       "narration_display": "Đêm mười tám tháng năm âm lịch, tức ngày mùng năm tháng bảy năm một nghìn tám trăm ba mươi ba, con nuôi của Duyệt là Lê Văn Khôi cùng hai mươi bảy lính hồi lương giết Bạch Xuân Nguyên. Họ chiếm thành Phiên An, còn gọi là thành Bát Quái.",
       "narration_tts": "Đêm mười tám tháng năm âm lịch, tức ngày mùng năm tháng bảy năm một nghìn tám trăm ba mươi ba, con nuôi của Duyệt là Lê Văn Khôi cùng hai mươi bảy lính hồi lương giết Bạch Xuân Nguyên. Họ chiếm thành Phiên An, còn gọi là thành Bát Quái.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: soldiers with torches storming a citadel gate at night, banners falling, the city in alarm. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 51
+      "word_count": 51,
+      "t_start": 150,
+      "t_end": 165
     },
     {
       "beat": 12,
@@ -324,7 +375,9 @@
       "narration_display": "Khôi tôn An Hòa, con của hoàng tử Cảnh, lên làm chủ. Ông ta muốn dựng lại một triều đình khác ở phương Nam. Nhưng cuộc nổi dậy ấy, từ đầu đã đứng trên một nền móng mong manh. Vì người đứng đầu nó, sắp không còn sống lâu.",
       "narration_tts": "Khôi tôn An Hòa, con của hoàng tử Cảnh, lên làm chủ. Ông ta muốn dựng lại một triều đình khác ở phương Nam. Nhưng cuộc nổi dậy ấy, từ đầu đã đứng trên một nền móng mong manh. Vì người đứng đầu nó, sắp không còn sống lâu.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a young prince in ceremonial robes standing on a citadel wall, seen from behind, the southern plains stretching below. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 165,
+      "t_end": 180
     },
     {
       "beat": 13,
@@ -334,7 +387,9 @@
       "narration_display": "Đầu năm một nghìn tám trăm ba mươi tư, Lê Văn Khôi chết vì bệnh phù thũng. Người nối quyền là con trai ông, Lê Văn Cù, khi ấy mới tám tuổi. Một đứa trẻ tám tuổi, giữ một thành đang bị vây. Câu chuyện càng lúc càng nặng nề.",
       "narration_tts": "Đầu năm một nghìn tám trăm ba mươi tư, Lê Văn Khôi chết vì bệnh phù thũng. Người nối quyền là con trai ông, Lê Văn Cù, khi ấy mới tám tuổi. Một đứa trẻ tám tuổi, giữ một thành đang bị vây. Câu chuyện càng lúc càng nặng nề.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an empty commander chair in a besieged citadel, a small boy silhouette standing beside it at dusk. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 50
+      "word_count": 50,
+      "t_start": 180,
+      "t_end": 195
     },
     {
       "beat": 14,
@@ -344,7 +399,9 @@
       "narration_display": "Quân triều đình vây thành Phiên An hơn hai năm trời. Bên trong thành, lương thực cạn dần, người chết dần. Bên ngoài thành, vòng vây siết chặt từng ngày. Thành không vỡ vì một trận đánh lớn. Thành vỡ vì kiệt sức.",
       "narration_tts": "Quân triều đình vây thành Phiên An hơn hai năm trời. Bên trong thành, lương thực cạn dần, người chết dần. Bên ngoài thành, vòng vây siết chặt từng ngày. Thành không vỡ vì một trận đánh lớn. Thành vỡ vì kiệt sức.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a besieged citadel seen from a distant hill, siege camps and banners all around, smoke rising, the river beyond. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 43
+      "word_count": 43,
+      "t_start": 195,
+      "t_end": 210
     },
     {
       "beat": 15,
@@ -354,7 +411,9 @@
       "narration_display": "Ngày mùng tám tháng chín năm một nghìn tám trăm ba mươi lăm, tức ngày mười sáu tháng bảy âm lịch, thành Phiên An vỡ. Hơn một nghìn tám trăm người bị bắt, cả già trẻ trai gái. Cuộc nổi dậy kéo dài hơn hai năm, khép lại trong một ngày.",
       "narration_tts": "Ngày mùng tám tháng chín năm một nghìn tám trăm ba mươi lăm, tức ngày mười sáu tháng bảy âm lịch, thành Phiên An vỡ. Hơn một nghìn tám trăm người bị bắt, cả già trẻ trai gái. Cuộc nổi dậy kéo dài hơn hai năm, khép lại trong một ngày.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the gates of a fallen citadel standing open, soldiers leading captives away along a dusty road at sunrise. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 51
+      "word_count": 51,
+      "t_start": 210,
+      "t_end": 225
     },
     {
       "beat": 16,
@@ -364,7 +423,9 @@
       "narration_display": "Khi thành vỡ, câu hỏi lớn nhất không còn là chuyện quân Khôi nữa. Mà là chuyện người đã chết ba năm trước. Lê Văn Duyệt. Triều đình bắt đầu nhìn lại ngôi mộ ở làng Bình Hòa. Và một bản án, đang được chuẩn bị cho người đã chết.",
       "narration_tts": "Khi thành vỡ, câu hỏi lớn nhất không còn là chuyện quân Khôi nữa. Mà là chuyện người đã chết ba năm trước. Lê Văn Duyệt. Triều đình bắt đầu nhìn lại ngôi mộ ở làng Bình Hòa. Và một bản án, đang được chuẩn bị cho người đã chết.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet village tomb at dawn, officials on horseback approaching along the road, mist over the fields. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 50
+      "word_count": 50,
+      "t_start": 225,
+      "t_end": 240
     },
     {
       "beat": 17,
@@ -374,7 +435,9 @@
       "narration_display": "Năm một nghìn tám trăm ba mươi lăm, quan Phan Bá Đạt dâng sớ kể tội Lê Văn Duyệt. Sớ kể dài, tội kể nhiều. Đình thần được lệnh nghị xử một người đã chết ba năm. Chuyện chưa từng có tiền lệ, bắt đầu từ tờ sớ ấy.",
       "narration_tts": "Năm một nghìn tám trăm ba mươi lăm, quan Phan Bá Đạt dâng sớ kể tội Lê Văn Duyệt. Sớ kể dài, tội kể nhiều. Đình thần được lệnh nghị xử một người đã chết ba năm. Chuyện chưa từng có tiền lệ, bắt đầu từ tờ sớ ấy.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a court official kneeling to present a long memorial scroll, the throne hall silent, candles burning low. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 240,
+      "t_end": 255
     },
     {
       "beat": 18,
@@ -384,7 +447,9 @@
       "narration_display": "Đình thần nghị rằng, Duyệt có bảy tội đáng chém, hai tội đáng thắt cổ, một tội sung quân. Mười tội, cộng lại thành một bản án cho người đã chết. Sử chép theo Đại Nam thực lục, quyển một trăm sáu mươi hai, năm Minh Mạng thứ mười sáu.",
       "narration_tts": "Đình thần nghị rằng, Duyệt có bảy tội đáng chém, hai tội đáng thắt cổ, một tội sung quân. Mười tội, cộng lại thành một bản án cho người đã chết. Sử chép theo Đại Nam thực lục, quyển một trăm sáu mươi hai, năm Minh Mạng thứ mười sáu.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old chronicle open on a desk, a brush and inkstone beside it, a row of tall bookshelves in shadow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 50
+      "word_count": 50,
+      "t_start": 255,
+      "t_end": 270
     },
     {
       "beat": 19,
@@ -394,7 +459,9 @@
       "narration_display": "Bảy tội đáng chém. Một, sai người riêng sang Diến Điện, kết ngoại giao. Hai, xin đưa thuyền Anh Cát Lợi đến Gia Định, tỏ mình có quyền. Ba, xin giết thị vệ Trần Văn Tình, để khóa miệng người khác. Bốn, dâng sớ chống mệnh vua, xin giữ quan đã bổ thụ đi nơi khác.",
       "narration_tts": "Bảy tội đáng chém. Một, sai người riêng sang Diến Điện, kết ngoại giao. Hai, xin đưa thuyền Anh Cát Lợi đến Gia Định, tỏ mình có quyền. Ba, xin giết thị vệ Trần Văn Tình, để khóa miệng người khác. Bốn, dâng sớ chống mệnh vua, xin giữ quan đã bổ thụ đi nơi khác.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: foreign ships anchored off a southern port, small boats going back and forth, merchants and officials on the quay. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 56
+      "word_count": 56,
+      "t_start": 270,
+      "t_end": 285
     },
     {
       "beat": 20,
@@ -404,7 +471,9 @@
       "narration_display": "Tiếp theo tội thứ tư, xin điều một quan khác đi làm việc khác, dù đã có chiếu tuyên triệu. Năm, kết bè đảng, xin cho Lê Chất được thêm tuổi thọ. Sáu, giấu riêng những giấy đóng sẵn ấn ngự bảo. Bảy, gọi mộ tiên nhân là lăng, tự xưng là cô.",
       "narration_tts": "Tiếp theo tội thứ tư, xin điều một quan khác đi làm việc khác, dù đã có chiếu tuyên triệu. Năm, kết bè đảng, xin cho Lê Chất được thêm tuổi thọ. Sáu, giấu riêng những giấy đóng sẵn ấn ngự bảo. Bảy, gọi mộ tiên nhân là lăng, tự xưng là cô.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a judge desk with a brush and a red seal, a sentence scroll unrolled, the hall empty and still. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 53
+      "word_count": 53,
+      "t_start": 285,
+      "t_end": 300
     },
     {
       "beat": 21,
@@ -414,7 +483,9 @@
       "narration_display": "Hai tội đáng thắt cổ. Một, cố xin dung nạp sứ giả nước Diến Điện, để bào chữa việc mình đã sai. Hai, nói về thơ tiên giáng bút, có câu Trần Kiều và Hoàng Bào. Ngoài ra, còn một tội sung quân, sử chỉ ghi khung tội, không nêu tên.",
       "narration_tts": "Hai tội đáng thắt cổ. Một, cố xin dung nạp sứ giả nước Diến Điện, để bào chữa việc mình đã sai. Hai, nói về thơ tiên giáng bút, có câu Trần Kiều và Hoàng Bào. Ngoài ra, còn một tội sung quân, sử chỉ ghi khung tội, không nêu tên.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a pair of scales tipped heavily to one side in a dark hall, a candle burning low beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 51
+      "word_count": 51,
+      "t_start": 300,
+      "t_end": 315
     },
     {
       "beat": 22,
@@ -424,7 +495,9 @@
       "narration_display": "Vua Minh Mạng chuẩn y bản án. Người chết không thể ra pháp trường, nhưng ngôi mộ thì có thể. Bản án giáng xuống mộ, như giáng xuống người sống. Một triều đình, có xử được một người chết không. Sử không trả lời, chỉ ghi những gì họ làm với ngôi mộ.",
       "narration_tts": "Vua Minh Mạng chuẩn y bản án. Người chết không thể ra pháp trường, nhưng ngôi mộ thì có thể. Bản án giáng xuống mộ, như giáng xuống người sống. Một triều đình, có xử được một người chết không. Sử không trả lời, chỉ ghi những gì họ làm với ngôi mộ.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a royal seal being pressed onto a yellow edict, silk cloth, brush and inkstone on a lacquered table. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 53
+      "word_count": 53,
+      "t_start": 315,
+      "t_end": 330
     },
     {
       "beat": 23,
@@ -434,7 +507,9 @@
       "narration_display": "Lệnh ban xuống. Mộ của Lê Văn Duyệt bị san bằng. Trên nền mộ cũ, triều đình dựng một tấm bia đá, khắc tám chữ. Quyền yểm Lê Văn Duyệt phục pháp xứ. Tám chữ ấy, là bản án khắc vào đá.",
       "narration_tts": "Lệnh ban xuống. Mộ của Lê Văn Duyệt bị san bằng. Trên nền mộ cũ, triều đình dựng một tấm bia đá, khắc tám chữ. Quyền yểm Lê Văn Duyệt phục pháp xứ. Tám chữ ấy, là bản án khắc vào đá.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: workers levelling an old tomb mound, a tall stone stele being raised on the bare ground, dust in the light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 42
+      "word_count": 42,
+      "t_start": 330,
+      "t_end": 345
     },
     {
       "beat": 24,
@@ -444,7 +519,9 @@
       "narration_display": "Tám chữ ấy có nghĩa là, nơi đây là chỗ một kẻ có tội phải chịu phép nước. Người đời sau đọc bia, sẽ biết chủ mộ là ai, và tội gì. Bia không chỉ để ghi nhớ. Bia để sỉ nhục, để răn đe những ai còn sống.",
       "narration_tts": "Tám chữ ấy có nghĩa là, nơi đây là chỗ một kẻ có tội phải chịu phép nước. Người đời sau đọc bia, sẽ biết chủ mộ là ai, và tội gì. Bia không chỉ để ghi nhớ. Bia để sỉ nhục, để răn đe những ai còn sống.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a weathered stone stele standing alone in an empty field, long shadows, a traveller pausing to read it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 345,
+      "t_end": 360
     },
     {
       "beat": 25,
@@ -454,7 +531,9 @@
       "narration_display": "Người đời sau còn kể rằng, mộ còn bị xiềng xích khóa lại. Nhưng ta phải nói rõ, chi tiết xiềng xích ấy không có trong chỉ dụ của vua ghi trong Thực lục. Nó chỉ là lời kể đời sau. Sử chính chỉ ghi san bằng mộ, dựng bia đá tám chữ.",
       "narration_tts": "Người đời sau còn kể rằng, mộ còn bị xiềng xích khóa lại. Nhưng ta phải nói rõ, chi tiết xiềng xích ấy không có trong chỉ dụ của vua ghi trong Thực lục. Nó chỉ là lời kể đời sau. Sử chính chỉ ghi san bằng mộ, dựng bia đá tám chữ.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: rusted chains lying on bare earth beside a tomb, an old storyteller gesturing as villagers listen in a circle. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 53
+      "word_count": 53,
+      "t_start": 360,
+      "t_end": 375
     },
     {
       "beat": 26,
@@ -464,7 +543,9 @@
       "narration_display": "Vạ lây cả thân tộc. Phẩm hàm của người nhà bị tước. Ruộng điền bị tịch thu. Nhà thờ họ tộc bị phá. Một bản án cho người chết, nhưng người sống phải gánh. Đó là cái nặng nhất của vụ án này.",
       "narration_tts": "Vạ lây cả thân tộc. Phẩm hàm của người nhà bị tước. Ruộng điền bị tịch thu. Nhà thờ họ tộc bị phá. Một bản án cho người chết, nhưng người sống phải gánh. Đó là cái nặng nhất của vụ án này.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a clan temple with its roof tiles scattered, an empty courtyard, chests and papers left behind in the dust. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 43
+      "word_count": 43,
+      "t_start": 375,
+      "t_end": 390
     },
     {
       "beat": 27,
@@ -474,7 +555,9 @@
       "narration_display": "Từ đây, ngôi mộ không còn là nơi yên nghỉ nữa. Nó thành một bản án bằng đá, đứng giữa đất Gia Định. Người đi qua đọc tám chữ, rồi đi tiếp. Ngôi mộ bị xử tội, và câu chuyện của nó, tưởng đã khép lại ở đó.",
       "narration_tts": "Từ đây, ngôi mộ không còn là nơi yên nghỉ nữa. Nó thành một bản án bằng đá, đứng giữa đất Gia Định. Người đi qua đọc tám chữ, rồi đi tiếp. Ngôi mộ bị xử tội, và câu chuyện của nó, tưởng đã khép lại ở đó.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a stone stele standing by a country road, travellers passing without stopping, the land wide and quiet around it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 48
+      "word_count": 48,
+      "t_start": 390,
+      "t_end": 405
     },
     {
       "beat": 28,
@@ -484,7 +567,9 @@
       "narration_display": "Nhưng câu chuyện chưa khép. Sáu năm sau, năm một nghìn tám trăm bốn mươi mốt, vua Thiệu Trị lên ngôi. Vua ban lệnh tha tội cho các thân thuộc của Duyệt và Lê Chất. Mộ được đắp lại, hương khói lại ấm lên. Ngôi mộ bắt đầu thở lại.",
       "narration_tts": "Nhưng câu chuyện chưa khép. Sáu năm sau, năm một nghìn tám trăm bốn mươi mốt, vua Thiệu Trị lên ngôi. Vua ban lệnh tha tội cho các thân thuộc của Duyệt và Lê Chất. Mộ được đắp lại, hương khói lại ấm lên. Ngôi mộ bắt đầu thở lại.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a new king enthronement hall at dawn, golden light through tall pillars, officials bowing in rows. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 50
+      "word_count": 50,
+      "t_start": 405,
+      "t_end": 420
     },
     {
       "beat": 29,
@@ -494,7 +579,9 @@
       "narration_display": "Đến đời vua Tự Đức, cuối thập niên một nghìn tám trăm bốn mươi, Đông các đại học sĩ Võ Xuân Cẩn dâng sớ xin phục hồi quan tước cho ba công thần. Thành, Duyệt, Lê Chất. Ba cái tên, một tờ sớ. Vua chuẩn y.",
       "narration_tts": "Đến đời vua Tự Đức, cuối thập niên một nghìn tám trăm bốn mươi, Đông các đại học sĩ Võ Xuân Cẩn dâng sớ xin phục hồi quan tước cho ba công thần. Thành, Duyệt, Lê Chất. Ba cái tên, một tờ sớ. Vua chuẩn y.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a senior scholar presenting a memorial in the palace, three name tablets laid side by side on a desk. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 46
+      "word_count": 46,
+      "t_start": 420,
+      "t_end": 435
     },
     {
       "beat": 30,
@@ -504,7 +591,9 @@
       "narration_display": "Năm dâng sớ ấy, các nguồn ghi lệch nhau. Có nguồn ghi năm một nghìn tám trăm bốn mươi tám. Có nguồn ghi năm một nghìn tám trăm bốn mươi chín. Ta không chốt cứng một năm. Ta chỉ nói, cuối thập niên một nghìn tám trăm bốn mươi, tờ sớ được dâng lên.",
       "narration_tts": "Năm dâng sớ ấy, các nguồn ghi lệch nhau. Có nguồn ghi năm một nghìn tám trăm bốn mươi tám. Có nguồn ghi năm một nghìn tám trăm bốn mươi chín. Ta không chốt cứng một năm. Ta chỉ nói, cuối thập niên một nghìn tám trăm bốn mươi, tờ sớ được dâng lên.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two old chronicles lying open side by side, their pages fluttering, a brush paused above the paper. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 54
+      "word_count": 54,
+      "t_start": 435,
+      "t_end": 450
     },
     {
       "beat": 31,
@@ -514,7 +603,9 @@
       "narration_display": "Nhà vua truy phong cả ba người, ban phẩm hàm cho con cháu, cho nhổ bia tám chữ, sửa sang mộ phần và miếu thờ. Tấm bia kết tội, sau hơn mười năm đứng đó, cuối cùng cũng được nhổ đi. Ngôi mộ được trả lại sự yên tĩnh.",
       "narration_tts": "Nhà vua truy phong cả ba người, ban phẩm hàm cho con cháu, cho nhổ bia tám chữ, sửa sang mộ phần và miếu thờ. Tấm bia kết tội, sau hơn mười năm đứng đó, cuối cùng cũng được nhổ đi. Ngôi mộ được trả lại sự yên tĩnh.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: workers removing a stone stele from a tomb, the ground being smoothed, a shrine roof being repaired in the background. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 49
+      "word_count": 49,
+      "t_start": 450,
+      "t_end": 465
     },
     {
       "beat": 32,
@@ -524,7 +615,9 @@
       "narration_display": "Nhưng phải đến năm một nghìn tám trăm sáu mươi tám, Duyệt mới được phục nguyên hàm Tả Quân. Ba mươi ba năm sau bản án. Một đời người. Và năm ấy, trùng hợp đẹp, cũng là năm Nguyễn Văn Thành được minh oan. Hai người, một năm, cùng khép lại.",
       "narration_tts": "Nhưng phải đến năm một nghìn tám trăm sáu mươi tám, Duyệt mới được phục nguyên hàm Tả Quân. Ba mươi ba năm sau bản án. Một đời người. Và năm ấy, trùng hợp đẹp, cũng là năm Nguyễn Văn Thành được minh oan. Hai người, một năm, cùng khép lại.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: two stone steles standing side by side in a temple courtyard at sunset, incense smoke rising between them. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 51
+      "word_count": 51,
+      "t_start": 465,
+      "t_end": 480
     },
     {
       "beat": 33,
@@ -534,7 +627,9 @@
       "narration_display": "Ba mươi ba năm, từ bản án đến phục nguyên. Ngôi mộ đi một vòng dài. Yên, rồi bị xử, rồi được phục hồi. Đó là hành trình của ngôi mộ này. Và cũng là hành trình của cả serial, từ vụ án đầu tiên đến vụ án cuối cùng.",
       "narration_tts": "Ba mươi ba năm, từ bản án đến phục nguyên. Ngôi mộ đi một vòng dài. Yên, rồi bị xử, rồi được phục hồi. Đó là hành trình của ngôi mộ này. Và cũng là hành trình của cả serial, từ vụ án đầu tiên đến vụ án cuối cùng.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a winding path through old trees leading to a shrine, morning mist, a traveller walking slowly along it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 50
+      "word_count": 50,
+      "t_start": 480,
+      "t_end": 495
     },
     {
       "beat": 34,
@@ -544,7 +639,9 @@
       "narration_display": "Lăng Ông Bà Chiểu hôm nay, mộ và miếu thờ Tả quân cùng phu nhân Đỗ Thị Phẫn, song táng bên nhau. Năm một nghìn chín trăm tám mươi tám, nơi đây được công nhận là di tích lịch sử văn hóa cấp quốc gia. Dân vẫn đến thắp nhang mỗi ngày.",
       "narration_tts": "Lăng Ông Bà Chiểu hôm nay, mộ và miếu thờ Tả quân cùng phu nhân Đỗ Thị Phẫn, song táng bên nhau. Năm một nghìn chín trăm tám mươi tám, nơi đây được công nhận là di tích lịch sử văn hóa cấp quốc gia. Dân vẫn đến thắp nhang mỗi ngày.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: the Lang Ong Ba Chieu shrine, twin tombs under old trees, worshippers with incense seen from behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 52
+      "word_count": 52,
+      "t_start": 495,
+      "t_end": 510
     },
     {
       "beat": 35,
@@ -554,7 +651,9 @@
       "narration_display": "Hai bản án, trái ngược nhau, cho cùng một con người. Triều đình ngày xưa dựng bia đá, khắc tám chữ kết tội. Dân gian ngày nay dựng lăng thờ, thắp nhang tưởng nhớ. Một bên là án của vua. Một bên là án của lòng dân.",
       "narration_tts": "Hai bản án, trái ngược nhau, cho cùng một con người. Triều đình ngày xưa dựng bia đá, khắc tám chữ kết tội. Dân gian ngày nay dựng lăng thờ, thắp nhang tưởng nhớ. Một bên là án của vua. Một bên là án của lòng dân.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a stone stele and a shrine standing across from each other in one courtyard, candlelight on both sides. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 47
+      "word_count": 47,
+      "t_start": 510,
+      "t_end": 525
     },
     {
       "beat": 36,
@@ -564,7 +663,9 @@
       "narration_display": "Sáu vụ án, từ năm một nghìn ba trăm hai mươi tám đến năm một nghìn tám trăm sáu mươi tám. Trần Quốc Chẩn, Trần Nguyên Hãn, Lê Sát, Lệ Chi Viên, Nguyễn Văn Thành, Lê Văn Duyệt. Sáu câu chuyện, một sợi dây chung. Quyền lực, và cái giá của nó.",
       "narration_tts": "Sáu vụ án, từ năm một nghìn ba trăm hai mươi tám đến năm một nghìn tám trăm sáu mươi tám. Trần Quốc Chẩn, Trần Nguyên Hãn, Lê Sát, Lệ Chi Viên, Nguyễn Văn Thành, Lê Văn Duyệt. Sáu câu chuyện, một sợi dây chung. Quyền lực, và cái giá của nó.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: six old scrolls laid in a row on a wooden table, each with a different seal, candlelight along the table. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 52
+      "word_count": 52,
+      "t_start": 525,
+      "t_end": 540
     },
     {
       "beat": 37,
@@ -574,7 +675,9 @@
       "narration_display": "Mỗi vụ án, ta đã kể bằng một góc khác nhau. Có vụ là án oan. Có vụ không phải oan. Có vụ, người chết rồi vẫn bị đưa ra xử. Nhưng tất cả đều hỏi cùng một câu. Quyền lực, đến đâu thì dừng lại.",
       "narration_tts": "Mỗi vụ án, ta đã kể bằng một góc khác nhau. Có vụ là án oan. Có vụ không phải oan. Có vụ, người chết rồi vẫn bị đưa ra xử. Nhưng tất cả đều hỏi cùng một câu. Quyền lực, đến đâu thì dừng lại.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a long palace corridor at night, six doorways opening one after another, a single lantern carried along. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 46
+      "word_count": 46,
+      "t_start": 540,
+      "t_end": 555
     },
     {
       "beat": 38,
@@ -584,7 +687,9 @@
       "narration_display": "Đêm nay, ta khép lại serial ở chính nơi ta đã mở đầu. Trước ngôi mộ ở Lăng Ông Bà Chiểu. Bia đá tám chữ đã không còn. Nhưng câu hỏi của nó vẫn còn. Một bản án, có xử được một người đã chết không.",
       "narration_tts": "Đêm nay, ta khép lại serial ở chính nơi ta đã mở đầu. Trước ngôi mộ ở Lăng Ông Bà Chiểu. Bia đá tám chữ đã không còn. Nhưng câu hỏi của nó vẫn còn. Một bản án, có xử được một người đã chết không.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an old tomb and shrine at night, the moon high, incense smoke curling up into the dark sky. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 46
+      "word_count": 46,
+      "t_start": 555,
+      "t_end": 570
     },
     {
       "beat": 39,
@@ -594,7 +699,9 @@
       "narration_display": "Hay bản án ấy, chỉ xử được người sống còn nhớ ông. Người sống nhớ, thì người chết vẫn còn sống trong lòng họ. Người sống quên, thì bia đá cũng chỉ là đá. Câu trả lời, ta để lại cho bạn, trong giấc ngủ đêm nay.",
       "narration_tts": "Hay bản án ấy, chỉ xử được người sống còn nhớ ông. Người sống nhớ, thì người chết vẫn còn sống trong lòng họ. Người sống quên, thì bia đá cũng chỉ là đá. Câu trả lời, ta để lại cho bạn, trong giấc ngủ đêm nay.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a single candle burning beside a stone tomb, its flame steady, the night quiet all around. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 47
+      "word_count": 47,
+      "t_start": 570,
+      "t_end": 585
     },
     {
       "beat": 40,
@@ -604,13 +711,32 @@
       "narration_display": "Sáu vụ án đã khép. Serial Án xưa Việt Nam xin dừng lại ở đây. Cảm ơn bạn đã đi cùng ta, từ năm một nghìn ba trăm hai mươi tám đến hôm nay. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
       "narration_tts": "Sáu vụ án đã khép. Serial Án xưa Việt Nam xin dừng lại ở đây. Cảm ơn bạn đã đi cùng ta, từ năm một nghìn ba trăm hai mươi tám đến hôm nay. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: a quiet shrine at first light, incense smoke rising, the city waking softly beyond the old trees. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-      "word_count": 48
+      "word_count": 48,
+      "t_start": 585,
+      "t_end": 600
     }
   ],
   "full_script": "Ở Sài Gòn hôm nay, có một ngôi mộ mà người ta vẫn đến thắp nhang mỗi ngày. Nhưng gần hai trăm năm trước, chính ngôi mộ ấy từng bị đưa ra xử án. San bằng, xiềng lại, dựng bia kết tội. Đây là câu chuyện của ngôi mộ bị xử tội. Ngôi mộ ấy nằm ở Lăng Ông Bà Chiểu, nơi dân vẫn thờ cúng đông nhất nhì Sài Gòn. Tấm bia đá tám chữ ngày xưa đã không còn. Nhưng câu chuyện của nó vẫn còn. Đêm nay, ta kể lại hành trình của ngôi mộ ấy. Nó đã yên, rồi bị xử, rồi được phục hồi. Trước hết, ta định vị lại câu chuyện. Đây là tập cuối của serial Án xưa Việt Nam. Năm tập trước, ta đã đi qua năm vụ án, từ năm một nghìn ba trăm hai mươi tám đến đầu triều Nguyễn. Tập này khép lại tất cả, bằng bản án nặng nhất của cả serial. Lê Văn Duyệt sinh năm một nghìn bảy trăm sáu mươi tư, trong một gia đình nông dân ở làng Hòa Khánh, nay thuộc Cái Bè, Tiền Giang. Ông là Tả quân, khai quốc công thần, người giữ phương Nam qua hai triều vua. Quyền uy của ông, hiển hách một thời. Ông làm Tổng trấn Gia Định hai lần. Lần đầu từ năm một nghìn tám trăm mười hai đến năm một nghìn tám trăm mười lăm, dưới thời vua Gia Long. Lần sau từ năm một nghìn tám trăm hai mươi đến năm một nghìn tám trăm ba mươi hai, dưới thời vua Minh Mạng. Ở Gia Định, ông là người quyết định mọi việc lớn nhỏ. Dân phương Nam kính trọng ông, gọi ông là Tả quân. Nhưng ở kinh đô, vua Minh Mạng không yên lòng với một quyền thần quá lớn ở xa. Mâu thuẫn ngầm, lớn dần theo năm tháng. Đêm ba mươi tháng bảy năm một nghìn tám trăm ba mươi hai, sau một cơn bạo bệnh, Lê Văn Duyệt mất, thọ sáu mươi chín tuổi. Ông được an táng ở làng Bình Hòa, đất Gia Định. Người ta tưởng câu chuyện của ông đã khép lại ở đó. Nhưng chưa. Ba năm trước khi mộ bị xử, ngôi mộ ấy vẫn còn yên. Miếu thờ vẫn có người hương khói. Thân thuộc vẫn giữ phẩm hàm. Không ai ngờ, chỉ ba năm sau, chính ngôi mộ ấy sẽ bị đưa ra xử án. Câu chuyện bắt đầu từ đó. Nhưng trước khi kể tiếp, ta cần nhắc lại một người. Ở tập trước, chính Lê Văn Duyệt là người dâng bài thơ lên vua, rồi thúc ép xét xử cha con Nguyễn Văn Thành. Người từng đưa người khác ra xét xử. Rồi đến lượt mình, ông bị xét xử. Tháng năm, năm một nghìn tám trăm ba mươi ba, Bố chính Bạch Xuân Nguyên phụng mật chỉ, trị tội những thủ hạ cũ của Duyệt. Việc làm ấy châm ngòi cho một cuộc nổi dậy. Ngọn lửa bùng lên ở thành Phiên An, đất Gia Định. Đêm mười tám tháng năm âm lịch, tức ngày mùng năm tháng bảy năm một nghìn tám trăm ba mươi ba, con nuôi của Duyệt là Lê Văn Khôi cùng hai mươi bảy lính hồi lương giết Bạch Xuân Nguyên. Họ chiếm thành Phiên An, còn gọi là thành Bát Quái. Khôi tôn An Hòa, con của hoàng tử Cảnh, lên làm chủ. Ông ta muốn dựng lại một triều đình khác ở phương Nam. Nhưng cuộc nổi dậy ấy, từ đầu đã đứng trên một nền móng mong manh. Vì người đứng đầu nó, sắp không còn sống lâu. Đầu năm một nghìn tám trăm ba mươi tư, Lê Văn Khôi chết vì bệnh phù thũng. Người nối quyền là con trai ông, Lê Văn Cù, khi ấy mới tám tuổi. Một đứa trẻ tám tuổi, giữ một thành đang bị vây. Câu chuyện càng lúc càng nặng nề. Quân triều đình vây thành Phiên An hơn hai năm trời. Bên trong thành, lương thực cạn dần, người chết dần. Bên ngoài thành, vòng vây siết chặt từng ngày. Thành không vỡ vì một trận đánh lớn. Thành vỡ vì kiệt sức. Ngày mùng tám tháng chín năm một nghìn tám trăm ba mươi lăm, tức ngày mười sáu tháng bảy âm lịch, thành Phiên An vỡ. Hơn một nghìn tám trăm người bị bắt, cả già trẻ trai gái. Cuộc nổi dậy kéo dài hơn hai năm, khép lại trong một ngày. Khi thành vỡ, câu hỏi lớn nhất không còn là chuyện quân Khôi nữa. Mà là chuyện người đã chết ba năm trước. Lê Văn Duyệt. Triều đình bắt đầu nhìn lại ngôi mộ ở làng Bình Hòa. Và một bản án, đang được chuẩn bị cho người đã chết. Năm một nghìn tám trăm ba mươi lăm, quan Phan Bá Đạt dâng sớ kể tội Lê Văn Duyệt. Sớ kể dài, tội kể nhiều. Đình thần được lệnh nghị xử một người đã chết ba năm. Chuyện chưa từng có tiền lệ, bắt đầu từ tờ sớ ấy. Đình thần nghị rằng, Duyệt có bảy tội đáng chém, hai tội đáng thắt cổ, một tội sung quân. Mười tội, cộng lại thành một bản án cho người đã chết. Sử chép theo Đại Nam thực lục, quyển một trăm sáu mươi hai, năm Minh Mạng thứ mười sáu. Bảy tội đáng chém. Một, sai người riêng sang Diến Điện, kết ngoại giao. Hai, xin đưa thuyền Anh Cát Lợi đến Gia Định, tỏ mình có quyền. Ba, xin giết thị vệ Trần Văn Tình, để khóa miệng người khác. Bốn, dâng sớ chống mệnh vua, xin giữ quan đã bổ thụ đi nơi khác. Tiếp theo tội thứ tư, xin điều một quan khác đi làm việc khác, dù đã có chiếu tuyên triệu. Năm, kết bè đảng, xin cho Lê Chất được thêm tuổi thọ. Sáu, giấu riêng những giấy đóng sẵn ấn ngự bảo. Bảy, gọi mộ tiên nhân là lăng, tự xưng là cô. Hai tội đáng thắt cổ. Một, cố xin dung nạp sứ giả nước Diến Điện, để bào chữa việc mình đã sai. Hai, nói về thơ tiên giáng bút, có câu Trần Kiều và Hoàng Bào. Ngoài ra, còn một tội sung quân, sử chỉ ghi khung tội, không nêu tên. Vua Minh Mạng chuẩn y bản án. Người chết không thể ra pháp trường, nhưng ngôi mộ thì có thể. Bản án giáng xuống mộ, như giáng xuống người sống. Một triều đình, có xử được một người chết không. Sử không trả lời, chỉ ghi những gì họ làm với ngôi mộ. Lệnh ban xuống. Mộ của Lê Văn Duyệt bị san bằng. Trên nền mộ cũ, triều đình dựng một tấm bia đá, khắc tám chữ. Quyền yểm Lê Văn Duyệt phục pháp xứ. Tám chữ ấy, là bản án khắc vào đá. Tám chữ ấy có nghĩa là, nơi đây là chỗ một kẻ có tội phải chịu phép nước. Người đời sau đọc bia, sẽ biết chủ mộ là ai, và tội gì. Bia không chỉ để ghi nhớ. Bia để sỉ nhục, để răn đe những ai còn sống. Người đời sau còn kể rằng, mộ còn bị xiềng xích khóa lại. Nhưng ta phải nói rõ, chi tiết xiềng xích ấy không có trong chỉ dụ của vua ghi trong Thực lục. Nó chỉ là lời kể đời sau. Sử chính chỉ ghi san bằng mộ, dựng bia đá tám chữ. Vạ lây cả thân tộc. Phẩm hàm của người nhà bị tước. Ruộng điền bị tịch thu. Nhà thờ họ tộc bị phá. Một bản án cho người chết, nhưng người sống phải gánh. Đó là cái nặng nhất của vụ án này. Từ đây, ngôi mộ không còn là nơi yên nghỉ nữa. Nó thành một bản án bằng đá, đứng giữa đất Gia Định. Người đi qua đọc tám chữ, rồi đi tiếp. Ngôi mộ bị xử tội, và câu chuyện của nó, tưởng đã khép lại ở đó. Nhưng câu chuyện chưa khép. Sáu năm sau, năm một nghìn tám trăm bốn mươi mốt, vua Thiệu Trị lên ngôi. Vua ban lệnh tha tội cho các thân thuộc của Duyệt và Lê Chất. Mộ được đắp lại, hương khói lại ấm lên. Ngôi mộ bắt đầu thở lại. Đến đời vua Tự Đức, cuối thập niên một nghìn tám trăm bốn mươi, Đông các đại học sĩ Võ Xuân Cẩn dâng sớ xin phục hồi quan tước cho ba công thần. Thành, Duyệt, Lê Chất. Ba cái tên, một tờ sớ. Vua chuẩn y. Năm dâng sớ ấy, các nguồn ghi lệch nhau. Có nguồn ghi năm một nghìn tám trăm bốn mươi tám. Có nguồn ghi năm một nghìn tám trăm bốn mươi chín. Ta không chốt cứng một năm. Ta chỉ nói, cuối thập niên một nghìn tám trăm bốn mươi, tờ sớ được dâng lên. Nhà vua truy phong cả ba người, ban phẩm hàm cho con cháu, cho nhổ bia tám chữ, sửa sang mộ phần và miếu thờ. Tấm bia kết tội, sau hơn mười năm đứng đó, cuối cùng cũng được nhổ đi. Ngôi mộ được trả lại sự yên tĩnh. Nhưng phải đến năm một nghìn tám trăm sáu mươi tám, Duyệt mới được phục nguyên hàm Tả Quân. Ba mươi ba năm sau bản án. Một đời người. Và năm ấy, trùng hợp đẹp, cũng là năm Nguyễn Văn Thành được minh oan. Hai người, một năm, cùng khép lại. Ba mươi ba năm, từ bản án đến phục nguyên. Ngôi mộ đi một vòng dài. Yên, rồi bị xử, rồi được phục hồi. Đó là hành trình của ngôi mộ này. Và cũng là hành trình của cả serial, từ vụ án đầu tiên đến vụ án cuối cùng. Lăng Ông Bà Chiểu hôm nay, mộ và miếu thờ Tả quân cùng phu nhân Đỗ Thị Phẫn, song táng bên nhau. Năm một nghìn chín trăm tám mươi tám, nơi đây được công nhận là di tích lịch sử văn hóa cấp quốc gia. Dân vẫn đến thắp nhang mỗi ngày. Hai bản án, trái ngược nhau, cho cùng một con người. Triều đình ngày xưa dựng bia đá, khắc tám chữ kết tội. Dân gian ngày nay dựng lăng thờ, thắp nhang tưởng nhớ. Một bên là án của vua. Một bên là án của lòng dân. Sáu vụ án, từ năm một nghìn ba trăm hai mươi tám đến năm một nghìn tám trăm sáu mươi tám. Trần Quốc Chẩn, Trần Nguyên Hãn, Lê Sát, Lệ Chi Viên, Nguyễn Văn Thành, Lê Văn Duyệt. Sáu câu chuyện, một sợi dây chung. Quyền lực, và cái giá của nó. Mỗi vụ án, ta đã kể bằng một góc khác nhau. Có vụ là án oan. Có vụ không phải oan. Có vụ, người chết rồi vẫn bị đưa ra xử. Nhưng tất cả đều hỏi cùng một câu. Quyền lực, đến đâu thì dừng lại. Đêm nay, ta khép lại serial ở chính nơi ta đã mở đầu. Trước ngôi mộ ở Lăng Ông Bà Chiểu. Bia đá tám chữ đã không còn. Nhưng câu hỏi của nó vẫn còn. Một bản án, có xử được một người đã chết không. Hay bản án ấy, chỉ xử được người sống còn nhớ ông. Người sống nhớ, thì người chết vẫn còn sống trong lòng họ. Người sống quên, thì bia đá cũng chỉ là đá. Câu trả lời, ta để lại cho bạn, trong giấc ngủ đêm nay. Sáu vụ án đã khép. Serial Án xưa Việt Nam xin dừng lại ở đây. Cảm ơn bạn đã đi cùng ta, từ năm một nghìn ba trăm hai mươi tám đến hôm nay. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
   "full_script_tts": "Ở Sài Gòn hôm nay, có một ngôi mộ mà người ta vẫn đến thắp nhang mỗi ngày. Nhưng gần hai trăm năm trước, chính ngôi mộ ấy từng bị đưa ra xử án. San bằng, xiềng lại, dựng bia kết tội. Đây là câu chuyện của ngôi mộ bị xử tội. Ngôi mộ ấy nằm ở Lăng Ông Bà Chiểu, nơi dân vẫn thờ cúng đông nhất nhì Sài Gòn. Tấm bia đá tám chữ ngày xưa đã không còn. Nhưng câu chuyện của nó vẫn còn. Đêm nay, ta kể lại hành trình của ngôi mộ ấy. Nó đã yên, rồi bị xử, rồi được phục hồi. Trước hết, ta định vị lại câu chuyện. Đây là tập cuối của serial Án xưa Việt Nam. Năm tập trước, ta đã đi qua năm vụ án, từ năm một nghìn ba trăm hai mươi tám đến đầu triều Nguyễn. Tập này khép lại tất cả, bằng bản án nặng nhất của cả serial. Lê Văn Duyệt sinh năm một nghìn bảy trăm sáu mươi tư, trong một gia đình nông dân ở làng Hòa Khánh, nay thuộc Cái Bè, Tiền Giang. Ông là Tả quân, khai quốc công thần, người giữ phương Nam qua hai triều vua. Quyền uy của ông, hiển hách một thời. Ông làm Tổng trấn Gia Định hai lần. Lần đầu từ năm một nghìn tám trăm mười hai đến năm một nghìn tám trăm mười lăm, dưới thời vua Gia Long. Lần sau từ năm một nghìn tám trăm hai mươi đến năm một nghìn tám trăm ba mươi hai, dưới thời vua Minh Mạng. Ở Gia Định, ông là người quyết định mọi việc lớn nhỏ. Dân phương Nam kính trọng ông, gọi ông là Tả quân. Nhưng ở kinh đô, vua Minh Mạng không yên lòng với một quyền thần quá lớn ở xa. Mâu thuẫn ngầm, lớn dần theo năm tháng. Đêm ba mươi tháng bảy năm một nghìn tám trăm ba mươi hai, sau một cơn bạo bệnh, Lê Văn Duyệt mất, thọ sáu mươi chín tuổi. Ông được an táng ở làng Bình Hòa, đất Gia Định. Người ta tưởng câu chuyện của ông đã khép lại ở đó. Nhưng chưa. Ba năm trước khi mộ bị xử, ngôi mộ ấy vẫn còn yên. Miếu thờ vẫn có người hương khói. Thân thuộc vẫn giữ phẩm hàm. Không ai ngờ, chỉ ba năm sau, chính ngôi mộ ấy sẽ bị đưa ra xử án. Câu chuyện bắt đầu từ đó. Nhưng trước khi kể tiếp, ta cần nhắc lại một người. Ở tập trước, chính Lê Văn Duyệt là người dâng bài thơ lên vua, rồi thúc ép xét xử cha con Nguyễn Văn Thành. Người từng đưa người khác ra xét xử. Rồi đến lượt mình, ông bị xét xử. Tháng năm, năm một nghìn tám trăm ba mươi ba, Bố chính Bạch Xuân Nguyên phụng mật chỉ, trị tội những thủ hạ cũ của Duyệt. Việc làm ấy châm ngòi cho một cuộc nổi dậy. Ngọn lửa bùng lên ở thành Phiên An, đất Gia Định. Đêm mười tám tháng năm âm lịch, tức ngày mùng năm tháng bảy năm một nghìn tám trăm ba mươi ba, con nuôi của Duyệt là Lê Văn Khôi cùng hai mươi bảy lính hồi lương giết Bạch Xuân Nguyên. Họ chiếm thành Phiên An, còn gọi là thành Bát Quái. Khôi tôn An Hòa, con của hoàng tử Cảnh, lên làm chủ. Ông ta muốn dựng lại một triều đình khác ở phương Nam. Nhưng cuộc nổi dậy ấy, từ đầu đã đứng trên một nền móng mong manh. Vì người đứng đầu nó, sắp không còn sống lâu. Đầu năm một nghìn tám trăm ba mươi tư, Lê Văn Khôi chết vì bệnh phù thũng. Người nối quyền là con trai ông, Lê Văn Cù, khi ấy mới tám tuổi. Một đứa trẻ tám tuổi, giữ một thành đang bị vây. Câu chuyện càng lúc càng nặng nề. Quân triều đình vây thành Phiên An hơn hai năm trời. Bên trong thành, lương thực cạn dần, người chết dần. Bên ngoài thành, vòng vây siết chặt từng ngày. Thành không vỡ vì một trận đánh lớn. Thành vỡ vì kiệt sức. Ngày mùng tám tháng chín năm một nghìn tám trăm ba mươi lăm, tức ngày mười sáu tháng bảy âm lịch, thành Phiên An vỡ. Hơn một nghìn tám trăm người bị bắt, cả già trẻ trai gái. Cuộc nổi dậy kéo dài hơn hai năm, khép lại trong một ngày. Khi thành vỡ, câu hỏi lớn nhất không còn là chuyện quân Khôi nữa. Mà là chuyện người đã chết ba năm trước. Lê Văn Duyệt. Triều đình bắt đầu nhìn lại ngôi mộ ở làng Bình Hòa. Và một bản án, đang được chuẩn bị cho người đã chết. Năm một nghìn tám trăm ba mươi lăm, quan Phan Bá Đạt dâng sớ kể tội Lê Văn Duyệt. Sớ kể dài, tội kể nhiều. Đình thần được lệnh nghị xử một người đã chết ba năm. Chuyện chưa từng có tiền lệ, bắt đầu từ tờ sớ ấy. Đình thần nghị rằng, Duyệt có bảy tội đáng chém, hai tội đáng thắt cổ, một tội sung quân. Mười tội, cộng lại thành một bản án cho người đã chết. Sử chép theo Đại Nam thực lục, quyển một trăm sáu mươi hai, năm Minh Mạng thứ mười sáu. Bảy tội đáng chém. Một, sai người riêng sang Diến Điện, kết ngoại giao. Hai, xin đưa thuyền Anh Cát Lợi đến Gia Định, tỏ mình có quyền. Ba, xin giết thị vệ Trần Văn Tình, để khóa miệng người khác. Bốn, dâng sớ chống mệnh vua, xin giữ quan đã bổ thụ đi nơi khác. Tiếp theo tội thứ tư, xin điều một quan khác đi làm việc khác, dù đã có chiếu tuyên triệu. Năm, kết bè đảng, xin cho Lê Chất được thêm tuổi thọ. Sáu, giấu riêng những giấy đóng sẵn ấn ngự bảo. Bảy, gọi mộ tiên nhân là lăng, tự xưng là cô. Hai tội đáng thắt cổ. Một, cố xin dung nạp sứ giả nước Diến Điện, để bào chữa việc mình đã sai. Hai, nói về thơ tiên giáng bút, có câu Trần Kiều và Hoàng Bào. Ngoài ra, còn một tội sung quân, sử chỉ ghi khung tội, không nêu tên. Vua Minh Mạng chuẩn y bản án. Người chết không thể ra pháp trường, nhưng ngôi mộ thì có thể. Bản án giáng xuống mộ, như giáng xuống người sống. Một triều đình, có xử được một người chết không. Sử không trả lời, chỉ ghi những gì họ làm với ngôi mộ. Lệnh ban xuống. Mộ của Lê Văn Duyệt bị san bằng. Trên nền mộ cũ, triều đình dựng một tấm bia đá, khắc tám chữ. Quyền yểm Lê Văn Duyệt phục pháp xứ. Tám chữ ấy, là bản án khắc vào đá. Tám chữ ấy có nghĩa là, nơi đây là chỗ một kẻ có tội phải chịu phép nước. Người đời sau đọc bia, sẽ biết chủ mộ là ai, và tội gì. Bia không chỉ để ghi nhớ. Bia để sỉ nhục, để răn đe những ai còn sống. Người đời sau còn kể rằng, mộ còn bị xiềng xích khóa lại. Nhưng ta phải nói rõ, chi tiết xiềng xích ấy không có trong chỉ dụ của vua ghi trong Thực lục. Nó chỉ là lời kể đời sau. Sử chính chỉ ghi san bằng mộ, dựng bia đá tám chữ. Vạ lây cả thân tộc. Phẩm hàm của người nhà bị tước. Ruộng điền bị tịch thu. Nhà thờ họ tộc bị phá. Một bản án cho người chết, nhưng người sống phải gánh. Đó là cái nặng nhất của vụ án này. Từ đây, ngôi mộ không còn là nơi yên nghỉ nữa. Nó thành một bản án bằng đá, đứng giữa đất Gia Định. Người đi qua đọc tám chữ, rồi đi tiếp. Ngôi mộ bị xử tội, và câu chuyện của nó, tưởng đã khép lại ở đó. Nhưng câu chuyện chưa khép. Sáu năm sau, năm một nghìn tám trăm bốn mươi mốt, vua Thiệu Trị lên ngôi. Vua ban lệnh tha tội cho các thân thuộc của Duyệt và Lê Chất. Mộ được đắp lại, hương khói lại ấm lên. Ngôi mộ bắt đầu thở lại. Đến đời vua Tự Đức, cuối thập niên một nghìn tám trăm bốn mươi, Đông các đại học sĩ Võ Xuân Cẩn dâng sớ xin phục hồi quan tước cho ba công thần. Thành, Duyệt, Lê Chất. Ba cái tên, một tờ sớ. Vua chuẩn y. Năm dâng sớ ấy, các nguồn ghi lệch nhau. Có nguồn ghi năm một nghìn tám trăm bốn mươi tám. Có nguồn ghi năm một nghìn tám trăm bốn mươi chín. Ta không chốt cứng một năm. Ta chỉ nói, cuối thập niên một nghìn tám trăm bốn mươi, tờ sớ được dâng lên. Nhà vua truy phong cả ba người, ban phẩm hàm cho con cháu, cho nhổ bia tám chữ, sửa sang mộ phần và miếu thờ. Tấm bia kết tội, sau hơn mười năm đứng đó, cuối cùng cũng được nhổ đi. Ngôi mộ được trả lại sự yên tĩnh. Nhưng phải đến năm một nghìn tám trăm sáu mươi tám, Duyệt mới được phục nguyên hàm Tả Quân. Ba mươi ba năm sau bản án. Một đời người. Và năm ấy, trùng hợp đẹp, cũng là năm Nguyễn Văn Thành được minh oan. Hai người, một năm, cùng khép lại. Ba mươi ba năm, từ bản án đến phục nguyên. Ngôi mộ đi một vòng dài. Yên, rồi bị xử, rồi được phục hồi. Đó là hành trình của ngôi mộ này. Và cũng là hành trình của cả serial, từ vụ án đầu tiên đến vụ án cuối cùng. Lăng Ông Bà Chiểu hôm nay, mộ và miếu thờ Tả quân cùng phu nhân Đỗ Thị Phẫn, song táng bên nhau. Năm một nghìn chín trăm tám mươi tám, nơi đây được công nhận là di tích lịch sử văn hóa cấp quốc gia. Dân vẫn đến thắp nhang mỗi ngày. Hai bản án, trái ngược nhau, cho cùng một con người. Triều đình ngày xưa dựng bia đá, khắc tám chữ kết tội. Dân gian ngày nay dựng lăng thờ, thắp nhang tưởng nhớ. Một bên là án của vua. Một bên là án của lòng dân. Sáu vụ án, từ năm một nghìn ba trăm hai mươi tám đến năm một nghìn tám trăm sáu mươi tám. Trần Quốc Chẩn, Trần Nguyên Hãn, Lê Sát, Lệ Chi Viên, Nguyễn Văn Thành, Lê Văn Duyệt. Sáu câu chuyện, một sợi dây chung. Quyền lực, và cái giá của nó. Mỗi vụ án, ta đã kể bằng một góc khác nhau. Có vụ là án oan. Có vụ không phải oan. Có vụ, người chết rồi vẫn bị đưa ra xử. Nhưng tất cả đều hỏi cùng một câu. Quyền lực, đến đâu thì dừng lại. Đêm nay, ta khép lại serial ở chính nơi ta đã mở đầu. Trước ngôi mộ ở Lăng Ông Bà Chiểu. Bia đá tám chữ đã không còn. Nhưng câu hỏi của nó vẫn còn. Một bản án, có xử được một người đã chết không. Hay bản án ấy, chỉ xử được người sống còn nhớ ông. Người sống nhớ, thì người chết vẫn còn sống trong lòng họ. Người sống quên, thì bia đá cũng chỉ là đá. Câu trả lời, ta để lại cho bạn, trong giấc ngủ đêm nay. Sáu vụ án đã khép. Serial Án xưa Việt Nam xin dừng lại ở đây. Cảm ơn bạn đã đi cùng ta, từ năm một nghìn ba trăm hai mươi tám đến hôm nay. Chúc bạn ngủ ngon, và hẹn gặp lại ở một câu chuyện xưa khác.",
   "cta_cue": {
-    "cta_cue_display": "Nếu bạn còn thức, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác, rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Sáu vụ án đã khép, nhưng sử xưa thì chưa bao giờ hết. Chúc bạn ngủ ngon.",
-    "cta_cue_tts": "Nếu bạn còn thức, hãy nhấn đăng ký để không bỏ lỡ những câu chuyện xưa khác, rồi thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Sáu vụ án đã khép, nhưng sử xưa thì chưa bao giờ hết. Chúc bạn ngủ ngon."
+    "cta_cue_display": "Hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Sáu vụ án đã khép, nhưng sử xưa thì chưa bao giờ hết. Chúc bạn ngủ ngon.",
+    "cta_cue_tts": "Hãy thả lỏng, thở chậm, và để giấc ngủ đưa ta về một đêm xưa khác. Sáu vụ án đã khép, nhưng sử xưa thì chưa bao giờ hết. Chúc bạn ngủ ngon."
+  },
+  "format": "Vẽ tay / paper-cut + Bàn Hồ Sơ động (A)",
+  "tts_voice": "KorvaTTS huu_dat",
+  "hook_title": "Ngôi mộ bị xử tội",
+  "written_by": "writer",
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Ngôi mộ bị xử tội",
+      "cta_text": "Chúc bạn ngủ ngon."
+    }
+  ],
+  "qa_check": {
+    "cta_fix": "Bỏ kêu gọi đăng ký theo #6275/#6288, thay CTA ru ngủ; narration beats giữ nguyên bản gốc",
+    "original_sha256": "27611edcb7ace94aed19ef86f7a442c5f3c2493c9a0b631a03ae54623afe7f87",
+    "schema_note": "Bổ sung cơ học trường Gate 1 còn thiếu (format/tts_voice/hook_title/written_by/t_start/t_end/glossary tts/shorts_candidates), không đổi narration"
   }
 }

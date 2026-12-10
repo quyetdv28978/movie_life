@@ -106,6 +106,28 @@
       "width": 1920
     },
     {
+      "beat": 10,
+      "bytes": 3576967,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat10.png",
+      "height": 1080,
+      "section": "Hiềm khích",
+      "sha256": "c9d0db2e6a7c844850ba5e9b72c6d6fd7185008d7d3434c796e5f9d1a084da4d",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: two ancient Vietnamese mandarins talking in a shadowed courtyard, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 11,
+      "bytes": 3348656,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat11.png",
+      "height": 1080,
+      "section": "Gửi gắm",
+      "sha256": "4d073ce99cf8c411a1279408b50638ab4a3ee806b69d578ee9dd7be9ebc08e66",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese lord palace gate at dusk, guards standing far away, no faces, no text",
+      "width": 1920
+    },
+    {
       "beat": 12,
       "bytes": 3542502,
       "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
@@ -115,6 +137,28 @@
       "sha256": "c79a0772ec76db4bc519d91422a85d9af4e80515b6cd7b01f7c6bbdcf0a85e0e",
       "source_sample_beat": 1,
       "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle, no faces, no text: an ancient examination hall, rows of candidates writing at low desks, a sealed exam paper in the foreground, morning light.",
+      "width": 1920
+    },
+    {
+      "beat": 13,
+      "bytes": 3193942,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat13.png",
+      "height": 1080,
+      "section": "Gửi gắm",
+      "sha256": "121f317510fbf8428fddffd6087b7d23ae6cbac4f2016b0393b7fe1296c6577e",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: a lone scholar sitting quietly in a dark ancient room, a letter in hand, no faces, no text",
+      "width": 1920
+    },
+    {
+      "beat": 14,
+      "bytes": 3639681,
+      "doc_source": "Khâm định Việt sử thông giám cương mục, quyển 34",
+      "file": "beat14.png",
+      "height": 1080,
+      "section": "Kỳ thi",
+      "sha256": "4315cdff25d77322c6b5bdf6485fa6475fb89ac0fb628f733be45a22d848cfe6",
+      "visual_prompt": "Watercolor and ink on do paper, warm antique tones, wide angle: an ancient Vietnamese examination field under a grey sky, empty cells in rows, no faces, no text",
       "width": 1920
     },
     {
@@ -145,7 +189,7 @@
   "images_dir_repo": "scripts/an_xua/cd1_1696",
   "images_dir_vps": "work/ep1_6027/ngo_sach_tuan_1696/cd1_images",
   "license": "Anh minh hoa tu tao cho du an movie_life — khong dung tu lieu co ban quyen, khong anh mang, khong can ghi nguon ngoai. Tu do su dung trong tap ngo_sach_tuan_1696.",
-  "note": "Goi CĐ1 that, tao moi theo dung visual_prompt CĐ0 tung beat (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). Beat 08/12/16/25 tu #6062 theo visual_prompt mau da duyet; beat 01-04 tu #6091 (dot 1) va beat 05-07, 09 tu #6091 (dot 2) theo visual_prompt CĐ0. KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi. Tien do #6091 dot 2: 12/40 anh (con thieu 28 beat: 10-11, 13-15, 17-24, 26-40).",
+  "note": "Goi CĐ1 that, tao moi theo dung visual_prompt CĐ0 tung beat (Quyet duyet 14:43 10/12, sample_a_highlight_1696_2s5_1080p30.mp4). Beat 08/12/16/25 tu #6062 theo visual_prompt mau da duyet; beat 01-04 tu #6091 (dot 1), beat 05-07, 09 tu #6091 (dot 2) va beat 10, 11, 13, 14 tu #6091 (dot 3) theo visual_prompt CĐ0. KHONG tai dung/keo gian goi mau — goi mau truoc day chi co ten du kien trong sidecar, chua co file that tren VPS hay trong repo. Ten file khop doc_image trong sidecar (beat 08/12/16/25), CĐ0 khong doi. Tien do #6091 dot 3: 16/40 anh (con thieu 24 beat: 15, 17-24, 26-40).",
   "script": "scripts/an_xua/ngo_sach_tuan_1696_script.json",
   "script_sha256": "a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969",
   "series": "Dau Vet Xua",

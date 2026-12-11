@@ -13,7 +13,6 @@ Features:
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import json
 import os
 import subprocess
@@ -21,6 +20,8 @@ import sys
 import time
 from pathlib import Path
 from typing import Any
+
+from modal_budget import BudgetError, ModalBudget, RECONCILIATION_SOURCES
 
 ROOT = Path(__file__).resolve().parents[2]
 for cand in (ROOT / "src", ROOT / "benchmarks"):
@@ -31,9 +32,6 @@ from korva_long_tts import chunk_vietnamese_text  # noqa: E402
 from movie_life.text_norm import assert_no_raw_digits, normalize_vi_tts  # noqa: E402
 
 APP_NAME = "movie-life-gpu"
-# Conservative T4 rate ($/sec) including GPU + CPU + RAM overhead (real ~$0.00018/s).
-T4_USD_PER_SEC = 0.00025
-DEFAULT_MONTHLY_CAP_USD = float(os.environ.get("MODAL_MONTHLY_CAP_USD", "25.0"))
 DEFAULT_LEDGER_PATH = Path(
     os.environ.get(
         "MODAL_USAGE_LEDGER",
@@ -49,52 +47,10 @@ def _write_atomic(path: Path, data: bytes) -> None:
     os.replace(tmp, path)
 
 
-def _month_key(now: dt.datetime | None = None) -> str:
-    cur = now or dt.datetime.now(dt.timezone.utc)
-    return cur.strftime("%Y-%m")
+def _call_modal(function: str, **kwargs: Any) -> dict[str, Any]:
+    import modal
 
-
-def read_monthly_spend(ledger_path: Path, month: str | None = None) -> float:
-    mkey = month or _month_key()
-    if not ledger_path.is_file():
-        return 0.0
-    try:
-        data = json.loads(ledger_path.read_text(encoding="utf-8"))
-        return float(data.get("months", {}).get(mkey, {}).get("est_usd", 0.0))
-    except Exception:
-        return 0.0
-
-
-def record_monthly_spend(
-    ledger_path: Path,
-    gpu_sec: float,
-    action: str,
-    month: str | None = None,
-) -> tuple[float, float]:
-    """Record GPU runtime into monthly ledger; return (call_usd, month_total_usd)."""
-    mkey = month or _month_key()
-    call_usd = round(max(0.0, float(gpu_sec)) * T4_USD_PER_SEC, 6)
-    data: dict[str, Any] = {"months": {}}
-    if ledger_path.is_file():
-        try:
-            loaded = json.loads(ledger_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict) and isinstance(loaded.get("months"), dict):
-                data = loaded
-        except Exception:
-            data = {"months": {}}
-    entry = data["months"].setdefault(mkey, {"gpu_sec": 0.0, "est_usd": 0.0, "calls": 0})
-    entry["gpu_sec"] = round(float(entry.get("gpu_sec", 0.0)) + max(0.0, float(gpu_sec)), 2)
-    entry["est_usd"] = round(float(entry.get("est_usd", 0.0)) + call_usd, 6)
-    entry["calls"] = int(entry.get("calls", 0)) + 1
-    entry["last_action"] = action
-    entry["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    _write_atomic(ledger_path, (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    return call_usd, float(entry["est_usd"])
-
-
-def can_use_modal(ledger_path: Path, cap_usd: float, month: str | None = None) -> tuple[bool, float]:
-    spent = read_monthly_spend(ledger_path, month=month)
-    return (spent < cap_usd), spent
+    return modal.Function.from_name(APP_NAME, function).remote(**kwargs)
 
 
 def _extract_narration_from_script(script_path: Path) -> str:
@@ -151,9 +107,9 @@ def _run_local_cpu_tts(
             str(pause_ms),
         ]
         if out_report:
-            cmd.extend(["--out-report", str(out_report)])
+            cmd.extend(["--report-json", str(out_report)])
         print(f"[modal_guard] Running local CPU fallback: {' '.join(cmd)}", flush=True)
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, env={**os.environ, "MODAL_TTS_ENABLED": "0"})
     finally:
         tmp_txt.unlink(missing_ok=True)
 
@@ -194,16 +150,36 @@ def main() -> None:
     parser.add_argument("--out-wav", type=Path, help="Output PCM16 WAV path")
     parser.add_argument("--out-tts-report", type=Path, help="Output tts_report.json path")
     parser.add_argument("--run-stt", action="store_true", help="Also run PhoWhisper STT on GPU")
-    parser.add_argument("--stt-tier", default="medium", choices=("small", "medium", "large"))
+    parser.add_argument("--stt-tier", default="medium", choices=("medium", "large"))
     parser.add_argument("--out-stt-json", type=Path, help="Output phowhisper_stt.json path")
-    parser.add_argument("--cap-usd", type=float, default=DEFAULT_MONTHLY_CAP_USD, help="Monthly cap USD (default 25.0)")
+    parser.add_argument("--cap-usd", default=os.environ.get("MODAL_MONTHLY_CAP_USD", "25.00"),
+                        help="Monthly cap in USD (default and maximum: 25.00)")
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER_PATH, help="Monthly spend ledger JSON path")
     parser.add_argument(
         "--no-fallback-cpu",
         action="store_true",
         help="Fail instead of falling back to local CPU if Modal is unavailable or over cap",
     )
+    parser.add_argument("--reconcile-spent-usd", help="Verified current UTC month spend including resolved holds")
+    parser.add_argument("--reconcile-source", choices=RECONCILIATION_SOURCES)
+    parser.add_argument("--reconcile-evidence", help="Reference to usage/billing or verified AGY record")
+    parser.add_argument("--reconciled-by", help="Operator who verified all usage, including outstanding holds")
     args = parser.parse_args()
+    try:
+        budget = ModalBudget(args.ledger, args.cap_usd)
+        if args.reconcile_spent_usd is not None:
+            if not all((args.reconcile_source, args.reconcile_evidence, args.reconciled_by)):
+                parser.error("Reconciliation requires source, evidence and operator")
+            if args.provider or any(getattr(args, attr) is not None for attr in (
+                "text_file", "script_json", "text", "stt_only_wav", "batch_pool_json",
+            )):
+                parser.error("Run reconciliation separately from TTS/STT")
+            budget.reconcile(args.reconcile_spent_usd, args.reconcile_source,
+                             args.reconcile_evidence, args.reconciled_by)
+            print("[modal_guard] Verified usage reconciled for the current UTC month.", flush=True)
+            return
+    except BudgetError as exc:
+        parser.error(str(exc))
 
     t0 = time.monotonic()
     wav_bytes: bytes | None = None
@@ -217,30 +193,20 @@ def main() -> None:
         items = list(req.get("items") or [])
         if not items:
             return
-        allowed, spent = can_use_modal(args.ledger, args.cap_usd)
-        if not allowed:
-            print(
-                f"[modal_guard] Monthly cap ${args.cap_usd:.2f} reached (spent ~${spent:.4f}) — fallback to CPU.",
-                flush=True,
-            )
-            raise SystemExit(2)
-        import modal
-
         texts = [str(it["text"]) for it in items]
         shas = [str(it["sha"]) for it in items]
-        print(
-            f"[modal_tts] Batch-filling {len(items)} uncached chunks -> {provider} ({voice}) on Modal T4 "
-            f"(month ~${spent:.4f}/${args.cap_usd:.2f})...",
-            flush=True,
-        )
-        synth_fn = modal.Function.from_name(APP_NAME, "synthesize_chunks")
-        res = synth_fn.remote(
-            provider=provider,
-            voice=voice,
-            chunks=texts,
-            pause_ms=0,
-            return_per_chunk_wavs=True,
-        )
+        try:
+            res, call_usd, month_usd = budget.call(
+                f"batch_tts:{provider}",
+                lambda: _call_modal(
+                    "synthesize_chunks", provider=provider, voice=voice, chunks=texts,
+                    pause_ms=0, return_per_chunk_wavs=True,
+                ),
+                lambda result: result["report"]["total_synth_sec"],
+            )
+        except BudgetError as exc:
+            print(f"[modal_guard] {exc}; falling back to CPU.", flush=True)
+            raise SystemExit(2) from exc
         chunk_wavs = res.get("chunk_wavs") or []
         if len(chunk_wavs) != len(shas):
             raise RuntimeError(f"Expected {len(shas)} chunk WAVs from Modal, got {len(chunk_wavs)}")
@@ -248,13 +214,10 @@ def main() -> None:
         for sha, wav_b in zip(shas, chunk_wavs):
             _write_atomic(pool_dir / f"{sha}.wav", wav_b)
         report = res["report"]
-        call_usd, month_usd = record_monthly_spend(
-            args.ledger, float(report.get("total_synth_sec", 0.0)), f"batch_tts:{provider}"
-        )
         print(
             f"[modal_tts] Filled {len(shas)} pool chunks ({report['total_duration_sec']}s audio) in "
             f"{report['total_synth_sec']}s GPU (RTF={report['overall_rtf']}x, device={report['device']}, "
-            f"est=${call_usd:.4f}, month=${month_usd:.4f}/${args.cap_usd:.2f})",
+            f"est=${call_usd:.4f}, month=${month_usd:.4f}/${budget.cap / 1_000_000:.2f})",
             flush=True,
         )
         return
@@ -279,95 +242,54 @@ def main() -> None:
         if not chunks:
             raise ValueError("Input text produced 0 chunks")
 
-        allowed, spent = can_use_modal(args.ledger, args.cap_usd)
-        used_modal = False
-        if not allowed:
+        try:
+            res, call_usd, month_usd = budget.call(
+                f"tts:{args.provider}",
+                lambda: _call_modal(
+                    "synthesize_chunks", provider=args.provider, voice=args.voice,
+                    chunks=chunks, pause_ms=args.pause_ms,
+                ),
+                lambda result: result["report"]["total_synth_sec"],
+            )
+            wav_bytes = res["wav_bytes"]
+            report = res["report"]
+            report.update(out_wav=str(args.out_wav), wall_sec=round(time.monotonic() - t0, 2),
+                          est_cost_usd=call_usd, month_est_usd=month_usd)
+            _write_atomic(args.out_wav, wav_bytes)
+            if args.out_tts_report:
+                _write_atomic(
+                    args.out_tts_report,
+                    (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+                )
             print(
-                f"[modal_guard] Monthly cap ${args.cap_usd:.2f} reached (spent ~${spent:.4f}) — skipping Modal.",
+                f"[modal_tts] Done: {report['total_duration_sec']}s audio in {report['total_synth_sec']}s GPU "
+                f"(wall {report['wall_sec']}s, RTF={report['overall_rtf']}x, device={report['device']}, "
+                f"est=${call_usd:.4f}, month=${month_usd:.4f}).",
                 flush=True,
             )
+        except Exception as exc:
             if args.no_fallback_cpu:
-                raise SystemExit(2)
+                if isinstance(exc, BudgetError):
+                    print(f"[modal_guard] {exc}", file=sys.stderr)
+                    raise SystemExit(2) from exc
+                raise
+            print(f"[modal_guard] {type(exc).__name__}: {exc}; falling back to CPU TTS.", flush=True)
             _run_local_cpu_tts(
                 args.provider, args.voice, norm_text, args.out_wav, args.out_tts_report, args.max_chars, args.pause_ms
             )
             wav_bytes = args.out_wav.read_bytes()
-        else:
-            try:
-                import modal
-
-                print(
-                    f"[modal_tts] Dispatching {len(chunks)} chunks -> {args.provider} ({args.voice}) on Modal T4 "
-                    f"(month spend ~${spent:.4f}/${args.cap_usd:.2f})...",
-                    flush=True,
-                )
-                synth_fn = modal.Function.from_name(APP_NAME, "synthesize_chunks")
-                res = synth_fn.remote(
-                    provider=args.provider,
-                    voice=args.voice,
-                    chunks=chunks,
-                    pause_ms=args.pause_ms,
-                )
-                wav_bytes = res["wav_bytes"]
-                report = res["report"]
-                report["out_wav"] = str(args.out_wav)
-                report["wall_sec"] = round(time.monotonic() - t0, 2)
-                call_usd, month_usd = record_monthly_spend(
-                    args.ledger, float(report.get("total_synth_sec", 0.0)), f"tts:{args.provider}"
-                )
-                report["est_cost_usd"] = call_usd
-                report["month_est_usd"] = month_usd
-                _write_atomic(args.out_wav, wav_bytes)
-                if args.out_tts_report:
-                    _write_atomic(
-                        args.out_tts_report,
-                        (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-                    )
-                print(
-                    f"[modal_tts] Done: {report['total_duration_sec']}s audio in {report['total_synth_sec']}s GPU "
-                    f"(wall {report['wall_sec']}s, RTF={report['overall_rtf']}x, device={report['device']}, "
-                    f"est=${call_usd:.4f}, month=${month_usd:.4f}/${args.cap_usd:.2f})",
-                    flush=True,
-                )
-                used_modal = True
-            except Exception as exc:
-                if args.no_fallback_cpu:
-                    raise
-                print(f"[modal_guard] Modal TTS error ({type(exc).__name__}: {exc}) — falling back to CPU.", flush=True)
-                _run_local_cpu_tts(
-                    args.provider, args.voice, norm_text, args.out_wav, args.out_tts_report, args.max_chars, args.pause_ms
-                )
-                wav_bytes = args.out_wav.read_bytes()
-
-        if not used_modal and wav_path_for_stt is None:
-            wav_path_for_stt = args.out_wav
 
     if args.run_stt or args.stt_only_wav:
         if wav_bytes is None:
             raise RuntimeError("No WAV audio available for STT")
-        allowed, spent = can_use_modal(args.ledger, args.cap_usd)
-        if not allowed:
-            print(
-                f"[modal_guard] Monthly cap ${args.cap_usd:.2f} reached (spent ~${spent:.4f}) — skipping Modal STT.",
-                flush=True,
-            )
-            if args.no_fallback_cpu:
-                raise SystemExit(2)
-            assert wav_path_for_stt is not None
-            _run_local_cpu_stt(wav_path_for_stt, args.stt_tier, args.out_stt_json)
-            return
-
         try:
-            import modal
-
             t_stt = time.monotonic()
-            print(f"[modal_stt] Dispatching PhoWhisper-{args.stt_tier} on Modal T4...", flush=True)
-            stt_fn = modal.Function.from_name(APP_NAME, "transcribe_phowhisper")
-            stt_res = stt_fn.remote(wav_bytes=wav_bytes, tier=args.stt_tier)
-            stt_res["wall_sec"] = round(time.monotonic() - t_stt, 2)
-            call_usd, month_usd = record_monthly_spend(
-                args.ledger, float(stt_res.get("elapsed_sec", 0.0)), f"stt:{args.stt_tier}"
+            stt_res, call_usd, month_usd = budget.call(
+                f"stt:{args.stt_tier}",
+                lambda: _call_modal("transcribe_phowhisper", wav_bytes=wav_bytes, tier=args.stt_tier),
+                lambda result: result["elapsed_sec"],
             )
+            stt_res["wall_sec"] = round(time.monotonic() - t_stt, 2)
             stt_res["est_cost_usd"] = call_usd
             stt_res["month_est_usd"] = month_usd
             if args.out_stt_json:
@@ -378,11 +300,14 @@ def main() -> None:
             print(
                 f"[modal_stt] Done: {stt_res['audio_duration_sec']}s -> {stt_res['word_count']} words in "
                 f"{stt_res['elapsed_sec']}s GPU (wall {stt_res['wall_sec']}s, RTF={stt_res['rtf']}x, "
-                f"est=${call_usd:.4f}, month=${month_usd:.4f}/${args.cap_usd:.2f})",
+                f"est=${call_usd:.4f}, month=${month_usd:.4f}/${budget.cap / 1_000_000:.2f})",
                 flush=True,
             )
         except Exception as exc:
             if args.no_fallback_cpu:
+                if isinstance(exc, BudgetError):
+                    print(f"[modal_guard] {exc}", file=sys.stderr)
+                    raise SystemExit(2) from exc
                 raise
             print(f"[modal_guard] Modal STT error ({type(exc).__name__}: {exc}) — falling back to CPU.", flush=True)
             assert wav_path_for_stt is not None

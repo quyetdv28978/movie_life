@@ -28,7 +28,6 @@ APP_NAME = "movie-life-gpu"
 CACHE_MOUNT = "/cache"
 FORBIDDEN_LEGACY_VIENEU_VOICES = frozenset({"Binh", "Tuyen", "Vinh", "Doan", "Ly", "Ngoc"})
 PHOWHISPER_MODELS = {
-    "small": "qbsmlabs/PhoWhisper-small",
     "medium": "qbsmlabs/PhoWhisper-medium",
     "large": "kiendt/PhoWhisper-large-ct2",
 }
@@ -125,6 +124,7 @@ def _pcm_to_wav_bytes(pcm: bytes, sample_rate: int) -> bytes:
     gpu="T4",
     volumes={CACHE_MOUNT: hf_volume},
     timeout=600,
+    retries=0,
     scaledown_window=60,
 )
 def synthesize_chunks(
@@ -294,6 +294,7 @@ def synthesize_chunks(
     gpu="T4",
     volumes={CACHE_MOUNT: hf_volume},
     timeout=600,
+    retries=0,
     scaledown_window=60,
 )
 def transcribe_phowhisper(

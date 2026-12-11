@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from modal_budget import modal_enabled
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODAL_PY = Path("/opt/agy-runtime/.local/share/uv/tools/modal/bin/python")
 
@@ -40,7 +42,7 @@ def prefill_missing_chunks_via_modal(
     Returns True if Modal filled missing chunks (or nothing was missing),
     False if skipped/failed so caller proceeds with local CPU loop.
     """
-    if os.environ.get("MODAL_TTS_ENABLED", "1").strip() in ("0", "false", "False", "no"):
+    if not modal_enabled():
         return False
 
     seen: set[str] = set()

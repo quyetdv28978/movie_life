@@ -36,11 +36,17 @@ On-demand Docker isolation (`docker compose --profile job run --rm`), hard resou
 # Offload & clean (chuẩn thư mục Drive: Dự án / Tập / 4 thư mục con)
 RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh an_xua_tap3_... \
   --project "Án xưa Việt Nam" \
-  --episode-dir "Tập 03 - <Tên tập>"
+  --episode-dir "Tập 03 - <Tên tập>" \
+  --qc-task-id <phiếu-qc_video-ĐẠT>
 
 # Kiểm tra phân loại trước khi đẩy (--dry-run, không sửa đĩa/Drive)
 RCLONE_REMOTE=gdrive:movie_life/out ./sync-and-clean.sh ep01 --project "Án xưa Việt Nam" --episode-dir "Tập 03 - Demo" --dry-run
 ```
+
+CĐ6 kiểm bằng chứng CĐ5 cùng SHA trước khi copy, đọc bytes từng file từ
+Drive để kiểm SHA-256, rồi mở cổng Chờ duyệt. Chỉ dọn local khi đã xác minh
+và ghi cả /pipeline lẫn /lich-hom-nay. Phiếu `[AUTO-CD6]` dùng cùng script,
+với dòng `QC_VIDEO_TASK_ID: <ID>`.
 
 ## Cấu trúc thư mục Google Drive chuẩn (`gdrive:movie_life/out`)
 ```

@@ -492,6 +492,39 @@ class TTS:
             self.assertTrue((dest / "03_Kich_Ban_Code" / "manifest_cd1.json").is_file())
             self.assertFalse((repo_work_root / ep).exists())
 
+    def test_sync_and_clean_keeps_local_bundle_on_remote_hash_mismatch(self) -> None:
+        rclone_bin = Path("/opt/data/.local/bin/rclone")
+        if not rclone_bin.is_file():
+            self.skipTest("rclone binary not installed in test environment")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ep = "an_xua_bad_remote_test"
+            out = root / "out" / ep
+            out.mkdir(parents=True)
+            local = out / f"{ep}.mp4"
+            local.write_bytes(b"approved bytes")
+            fake = root / "rclone"
+            fake.write_text(
+                f'#!/bin/bash\nif [[ "$1" == cat ]]; then printf "corrupt bytes"; else exec "{rclone_bin}" "$@"; fi\n',
+                encoding="utf-8",
+            )
+            fake.chmod(0o700)
+            work = root / "work" / ep
+            work.mkdir(parents=True)
+            env = {
+                **os.environ, "RCLONE_REMOTE": str(root / "remote"), "RCLONE_BIN": str(fake),
+                "OUT_ROOT": str(out.parent), "WORK_ROOT": str(work.parent),
+                "REPO_WORK_ROOT": str(root / "repo_work"),
+            }
+            check = subprocess.run(
+                ["bash", str(REPO / "infra/vps/sync-and-clean.sh"), ep],
+                env=env, capture_output=True, text=True,
+            )
+            self.assertNotEqual(check.returncode, 0)
+            self.assertIn("SHA-256 nguồn/đích không khớp", check.stderr)
+            self.assertEqual((out / "01_Video_MP4" / local.name).read_bytes(), b"approved bytes")
+            self.assertTrue(work.is_dir())
+
 
 if __name__ == "__main__":
     unittest.main()

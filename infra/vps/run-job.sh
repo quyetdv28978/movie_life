@@ -30,12 +30,13 @@ MIN_FREE_GB="${MIN_FREE_GB:-14}"
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
   echo "ERROR: Another movie_life job is already running (concurrency=1)." >&2
-  exit 1
+  exit 75
 fi
 
 # 2. Disk guard (keep >= 14GB free for OS/Docker/Vault)
-AVAIL_GB=$(df -BG --output=avail "$SCRIPT_DIR" | tail -n 1 | tr -dc '0-9')
-if [[ -z "$AVAIL_GB" || "$AVAIL_GB" -lt "$MIN_FREE_GB" ]]; then
+AVAIL_BYTES=$(df -B1 --output=avail "$SCRIPT_DIR" | tail -n 1 | tr -dc '0-9')
+AVAIL_GB=$((${AVAIL_BYTES:-0} / 1073741824))
+if [[ "$AVAIL_GB" -lt "$MIN_FREE_GB" ]]; then
   echo "ERROR: Low disk space (${AVAIL_GB:-0}GB free < ${MIN_FREE_GB}GB required). Clean up before running." >&2
   exit 1
 fi
@@ -67,7 +68,12 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 # 4. Run on-demand container with low CPU/IO priority; --rm frees 100% RAM on exit
+USER_ARGS=()
+if [[ -n "${MOVIE_LIFE_JOB_USER:-}" ]]; then
+  USER_ARGS=(--user "$MOVIE_LIFE_JOB_USER")
+fi
 cd "$SCRIPT_DIR"
 nice -n 15 ionice -c 3 docker compose --profile job run --rm \
+  "${USER_ARGS[@]}" \
   -e "EPISODE_ID=$EPISODE_ID" \
   "$SERVICE" "$@"

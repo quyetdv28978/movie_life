@@ -13,7 +13,7 @@ set -euo pipefail
 
 usage() {
   cat >&2 <<EOF
-Usage: RCLONE_REMOTE='gdrive:movie_life/out' $0 <episode_id> [--project "<Project Name>"] [--episode-dir "<Episode Folder Name>"] [--dry-run]
+Usage: RCLONE_REMOTE='gdrive:movie_life/out' $0 <episode_id> [--project "<Project Name>"] [--episode-dir "<Episode Folder Name>"] [--qc-task-id ID] [--dry-run]
 
 Environment overrides:
   RCLONE_REMOTE      Target remote root (e.g. gdrive:movie_life/out)
@@ -32,7 +32,7 @@ fi
 EPISODE_ID="$1"
 shift
 
-if [[ ! "$EPISODE_ID" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+if [[ ! "$EPISODE_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]; then
   echo "ERROR: Invalid episode_id '$EPISODE_ID'." >&2
   exit 2
 fi
@@ -40,6 +40,7 @@ fi
 PROJECT_NAME="${DRIVE_PROJECT:-}"
 EPISODE_DIR="${DRIVE_EPISODE_DIR:-}"
 DRY_RUN=0
+QC_TASK_ID=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -56,6 +57,11 @@ while [[ $# -gt 0 ]]; do
     --dry-run)
       DRY_RUN=1
       shift
+      ;;
+    --qc-task-id)
+      [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]*$ ]] || { echo "ERROR: --qc-task-id requires a positive ID" >&2; exit 2; }
+      QC_TASK_ID="$2"
+      shift 2
       ;;
     -h|--help)
       usage
@@ -153,6 +159,12 @@ fi
 
 # Validate remote unless it is a local path (for dry-run/tests)
 if [[ "$REMOTE" == *:* ]]; then
+  case "$EPISODE_ID" in
+    food_en_*|origin_plate_*|the_origin_plate_*|bong_da_vi_*)
+      echo "ERROR: Kênh đã ngừng sản xuất; dừng CĐ6 mới" >&2
+      exit 1
+      ;;
+  esac
   REMOTE_NAME="${REMOTE%%:*}:"
   if ! "$RCLONE_BIN" "${RCLONE_ARGS[@]}" listremotes | grep -qx "$REMOTE_NAME"; then
     echo "ERROR: rclone remote '$REMOTE_NAME' not configured. Run 'rclone config' first." >&2
@@ -217,9 +229,69 @@ if [[ "$DRY_RUN" == "1" ]]; then
   if [[ -n "$CD1_SRC" && ! -d "$OUT_EP/cd1_images" && ! -d "$OUT_EP/04_Anh_Review/cd1_images" ]]; then
     echo "  [STAGE FROM WORK] $CD1_SRC -> 04_Anh_Review/cd1_images"
   fi
-  echo "[DRY-RUN] Would run: $RCLONE_BIN move $OUT_EP $DEST_EP --delete-empty-src-dirs"
+  echo "[DRY-RUN] Would copy $OUT_EP to $DEST_EP, verify remote SHA-256 and clean"
   echo "[DRY-RUN] Would clean: $WORK_EP${REPO_WORK_EP:+ $REPO_WORK_EP}"
   exit 0
+fi
+
+exec 9>"${OUT_EP}.cd6.lock"
+flock -n 9 || { echo "ERROR: CĐ6 đang chạy cho $EPISODE_ID" >&2; exit 1; }
+cd5_handoff() {
+  python3 - "$EPISODE_ID" "$QC_TASK_ID" "$QC_SHA" "${1:-}" "$EPISODE_DIR" "$PROJECT_NAME" <<'PY'
+import json
+import runpy
+import sys
+import urllib.error
+import urllib.request
+
+ep_id, task_id, sha, drive_id, title, project = sys.argv[1:]
+cli = runpy.run_path("/opt/data/.local/bin/muse-ctl")
+_, token = cli["_find_hub_credentials"]()
+payload = {"qc_video_task_id": int(task_id), "mp4_sha256": sha, "title": title}
+if drive_id:
+    payload["drive_file_id"] = drive_id
+req = urllib.request.Request(
+    f"https://agents.fasttoolkit.net/api/pipeline/episodes/{ep_id}/cd5-handoff",
+    data=json.dumps(payload).encode("utf-8"),
+    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+)
+try:
+    with urllib.request.urlopen(req, timeout=20) as response:
+        result = json.load(response)
+except urllib.error.HTTPError as exc:
+    sys.exit(f"ERROR: Cổng CĐ5 ({exc.code}) {exc.read().decode('utf-8', errors='replace')}")
+if not result.get("ok"):
+    sys.exit("ERROR: Chưa xác nhận cổng CĐ5")
+if drive_id and result["status"] == "not_uploaded":
+    from datetime import datetime, timedelta, timezone
+
+    schedule = cli["call_hub"]("lich_hom_nay_upsert", {
+        "agent": "agy", "entry_id": f"pipeline-approve-{ep_id}",
+        "date": datetime.now(timezone(timedelta(hours=7))).date().isoformat(),
+        "video_title": title[:200], "platform": f"YouTube · {project}"[:80],
+        "time": "Trong ngày", "status": "Chờ duyệt", "need_quyet": True,
+        "quyet_type": "approve", "owner_role": "quyet",
+        "url": result["review_drive_url"], "note": f"CĐ5 #{task_id} · SHA-256 {sha}",
+    })
+    if not schedule.get("ok"):
+        sys.exit("ERROR: Chưa ghi mục Chờ duyệt trên /lich-hom-nay")
+if drive_id:
+    print(result["review_drive_url"])
+PY
+}
+
+if [[ "$REMOTE" == *:* ]]; then
+  [[ -n "$QC_TASK_ID" ]] || { echo "ERROR: Cần phiếu CĐ5 ĐẠT cho CĐ6 chính thức" >&2; exit 1; }
+  CANONICAL_NAME="$EPISODE_ID.mp4"
+  if [[ ! -f "$OUT_EP/$CANONICAL_NAME" && ! -f "$OUT_EP/01_Video_MP4/$CANONICAL_NAME" ]]; then
+    CANONICAL_NAME="${EPISODE_ID}_episode.mp4"
+  fi
+  CANONICAL="$OUT_EP/$CANONICAL_NAME"
+  [[ -f "$CANONICAL" ]] || CANONICAL="$OUT_EP/01_Video_MP4/$CANONICAL_NAME"
+  [[ -s "$CANONICAL" && ! -L "$CANONICAL" ]] || { echo "ERROR: Thiếu MP4 canonical" >&2; exit 1; }
+  QC_SHA="$(sha256sum < "$CANONICAL")"
+  QC_SHA="${QC_SHA%% *}"
+  cd5_handoff
 fi
 
 # Organize files locally into the 4 standard subfolders before upload
@@ -238,6 +310,10 @@ for path in "$OUT_EP"/*; do
   if [[ "$bucket" == "SKIP" ]]; then
     continue
   fi
+  if [[ -e "$OUT_EP/$bucket/$base" || -L "$OUT_EP/$bucket/$base" ]]; then
+    echo "ERROR: Trùng đường dẫn staging: $bucket/$base" >&2
+    exit 1
+  fi
   mv "$path" "$OUT_EP/$bucket/$base"
 done
 
@@ -246,26 +322,59 @@ if [[ -n "$CD1_SRC" && ! -d "$OUT_EP/04_Anh_Review/cd1_images" ]]; then
   cp -a "$CD1_SRC" "$OUT_EP/04_Anh_Review/cd1_images"
 fi
 for work_cand in "$WORK_EP" "$REPO_WORK_EP"; do
-  for meta_f in beat_map.json manifest_cd1.json; do
-    if [[ -f "$work_cand/$meta_f" && ! -f "$OUT_EP/03_Kich_Ban_Code/$meta_f" ]]; then
-      cp -a "$work_cand/$meta_f" "$OUT_EP/03_Kich_Ban_Code/$meta_f"
+  for meta_f in beat_map.json manifest_cd1.json incoming/manifest_cd1.json; do
+    if [[ -f "$work_cand/$meta_f" && ! -f "$OUT_EP/03_Kich_Ban_Code/${meta_f##*/}" ]]; then
+      cp -a "$work_cand/$meta_f" "$OUT_EP/03_Kich_Ban_Code/${meta_f##*/}"
     fi
   done
 done
+if [[ -n "${QC_SHA:-}" ]]; then
+  other_video="$(find "$OUT_EP/01_Video_MP4" -type f \
+    \( -iname '*.mp4' -o -iname '*.mkv' -o -iname '*.mov' -o -iname '*.webm' \) \
+    ! -path "$OUT_EP/01_Video_MP4/$CANONICAL_NAME" -print -quit)"
+  [[ -z "$other_video" ]] || { echo "ERROR: Gói còn video cần CĐ5 riêng: $other_video" >&2; exit 1; }
+fi
 
-"$RCLONE_BIN" "${RCLONE_ARGS[@]}" move "$OUT_EP" "$DEST_EP" --delete-empty-src-dirs --stats-one-line -v
+if [[ -n "$(find "$OUT_EP" ! -type f ! -type d -print -quit)" ]]; then
+  echo "ERROR: Gói CĐ6 chứa tệp đặc biệt hoặc liên kết" >&2
+  exit 1
+fi
+MANIFEST="$(mktemp)"
+trap 'rm -f -- "$MANIFEST"' EXIT
+find "$OUT_EP" -type f -print0 > "$MANIFEST"
+[[ -s "$MANIFEST" ]] || { echo "ERROR: Gói CĐ6 rỗng" >&2; exit 1; }
+
+"$RCLONE_BIN" "${RCLONE_ARGS[@]}" copy "$OUT_EP" "$DEST_EP" --checksum --transfers 2 --stats-one-line -v
+while IFS= read -r -d '' path; do
+  relative="${path#"$OUT_EP"/}"
+  local_sha="$(sha256sum < "$path")"
+  drive_sha="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" cat "$DEST_EP/$relative" | sha256sum)"
+  if [[ "$local_sha" != "$drive_sha" ]]; then
+    echo "ERROR: SHA-256 nguồn/đích không khớp: $relative" >&2
+    exit 1
+  fi
+done < "$MANIFEST"
+if [[ -n "${QC_SHA:-}" ]]; then
+  [[ "$(sha256sum < "$OUT_EP/01_Video_MP4/$CANONICAL_NAME")" == "$QC_SHA  -" ]] || exit 1
+  DRIVE_FILE_ID="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" lsjson --stat "$DEST_EP/01_Video_MP4/$CANONICAL_NAME" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ID", ""))')"
+  [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "ERROR: Thiếu Drive ID cho MP4 đã verify" >&2; exit 1; }
+  cd5_handoff "$DRIVE_FILE_ID"
+  echo "SHA-256 MP4: $QC_SHA"
+fi
+
 rm -rf "$WORK_EP"
 if [[ -d "$REPO_WORK_EP" ]]; then
   rm -rf "$REPO_WORK_EP"
 fi
+rm -rf -- "$OUT_EP"
 
 echo "Synced and cleaned episode '$EPISODE_ID' -> $DEST_EP"
 if [[ "$REMOTE" == *:* ]]; then
   echo "Drive links:"
   for sub in "" "/01_Video_MP4" "/02_Phu_De" "/03_Kich_Ban_Code" "/04_Anh_Review"; do
-    link="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" link "$DEST_EP$sub" 2>/dev/null || true)"
-    if [[ -n "$link" ]]; then
-      echo "  ${sub:-/}: $link"
+    folder_id="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" lsjson --stat "$DEST_EP$sub" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ID", ""))' 2>/dev/null || true)"
+    if [[ "$folder_id" =~ ^[a-zA-Z0-9_-]+$ && "$REMOTE" == gdrive:* ]]; then
+      echo "  ${sub:-/}: https://drive.google.com/drive/folders/$folder_id"
     fi
   done
 fi

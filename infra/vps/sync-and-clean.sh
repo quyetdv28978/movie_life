@@ -247,7 +247,7 @@ import sys
 ep_id, task_id, sha, drive_id, title, project = sys.argv[1:]
 cli = runpy.run_path("/opt/data/.local/bin/muse-ctl")
 _, token = cli["_find_hub_credentials"]()
-payload = {"qc_video_task_id": int(task_id), "mp4_sha256": sha, "title": title}
+payload = {"qc_video_task_id": int(task_id), "mp4_sha256": sha, "title": title[:300]}
 if drive_id:
     payload["drive_file_id"] = drive_id
 if not token:
@@ -274,7 +274,7 @@ if drive_id and result["status"] == "not_uploaded":
     from datetime import datetime, timedelta, timezone
 
     schedule = cli["call_hub"]("lich_hom_nay_upsert", {
-        "agent": "agy", "entry_id": f"pipeline-approve-{ep_id}",
+        "agent": "agy", "entry_id": f"approve-{ep_id}",
         "date": datetime.now(timezone(timedelta(hours=7))).date().isoformat(),
         "video_title": title[:200], "platform": f"YouTube · {project}"[:80],
         "time": "Trong ngày", "status": "Chờ duyệt", "need_quyet": True,
@@ -364,9 +364,11 @@ while IFS= read -r -d '' path; do
 done < "$MANIFEST"
 if [[ -n "${QC_SHA:-}" ]]; then
   [[ "$(sha256sum < "$OUT_EP/01_Video_MP4/$CANONICAL_NAME")" == "$QC_SHA  -" ]] || exit 1
-  DRIVE_FILE_ID="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" lsjson --stat "$DEST_EP/01_Video_MP4/$CANONICAL_NAME" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ID", ""))')"
-  [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "ERROR: Thiếu Drive ID cho MP4 đã verify" >&2; exit 1; }
-  cd5_handoff "$DRIVE_FILE_ID"
+  if [[ "$REMOTE" == gdrive:* ]]; then
+    DRIVE_FILE_ID="$("$RCLONE_BIN" "${RCLONE_ARGS[@]}" lsjson --stat "$DEST_EP/01_Video_MP4/$CANONICAL_NAME" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ID", ""))')"
+    [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "ERROR: Thiếu Drive ID cho MP4 đã verify" >&2; exit 1; }
+    cd5_handoff "$DRIVE_FILE_ID"
+  fi
   echo "SHA-256 MP4: $QC_SHA"
 fi
 

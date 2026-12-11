@@ -83,9 +83,11 @@ def main() -> int:
 
         push = _run([KAGGLE_BIN, "kernels", "push", "-p", str(stage)], env)
         print(push.stdout.strip())
-        if push.returncode != 0:
-            print(push.stderr.strip(), file=sys.stderr)
-            return push.returncode
+        combined = (push.stdout + "\n" + push.stderr).lower()
+        if push.returncode != 0 or "kernel push error" in combined or "error:" in combined:
+            if push.stderr.strip():
+                print(push.stderr.strip(), file=sys.stderr)
+            return push.returncode or 1
 
     if not args.wait:
         return 0

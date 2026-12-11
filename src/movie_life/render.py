@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import math
 import os
 import re
 import subprocess
@@ -1612,6 +1613,81 @@ def required_reading_seconds(
     return round(max(min_sec, cjk_count / cjk_cps + other_count / latin_cps + pad_sec), 3)
 
 
+def extend_caption_reading_time(
+    cues: list[dict[str, Any]],
+    *,
+    max_line_chars: int = 42,
+    pad_sec: float = 0.45,
+) -> list[dict[str, Any]]:
+    """Improve readability while bounding movement relative to the aligned narration."""
+    if not cues:
+        return []
+
+    def minimum(text: str) -> int:
+        plain = " ".join(text.split())
+        seconds = required_reading_seconds(plain, pad_sec=pad_sec) if len(plain) >= 18 else 0.75
+        return math.ceil(max(seconds, len(plain) / 21) * 100 - 1e-8)
+
+    adjusted = [cue.copy() for cue in cues]
+    index = 0
+    while index < len(adjusted):
+        cue = adjusted[index]
+        if cue["end_sec"] - cue["start_sec"] < 1.0:
+            options = []
+            for first in (index - 1, index):
+                if not 0 <= first < len(adjusted) - 1:
+                    continue
+                left, right = adjusted[first:first + 2]
+                if (left.get("beat_idx") != right.get("beat_idx")
+                        or left.get("style") != right.get("style")
+                        or abs(left["end_sec"] - right["start_sec"]) > 0.20):
+                    continue
+                lines = _wrap_words_nfc(f'{left["text"]} {right["text"]}', max_line_chars)
+                duration = round((right["end_sec"] - left["start_sec"]) * 100)
+                if len(lines) > 2 or any(len(line) > max_line_chars for line in lines):
+                    continue
+                text = "\n".join(lines)
+                if minimum(text) - duration <= 25 and len(" ".join(lines)) <= 21 * duration / 100:
+                    options.append((minimum(text) - duration, first, dict(left, text=text, end_sec=right["end_sec"])))
+            if options:
+                _, first, merged = min(options, key=lambda item: item[0])
+                adjusted[first:first + 2] = [merged]
+                index = first + 1
+                continue
+        index += 1
+
+    original = [[round(cue["start_sec"] * 100), round(cue["end_sec"] * 100)] for cue in adjusted]
+    times = [span.copy() for span in original]
+    needed = [minimum(cue["text"]) for cue in adjusted]
+    # Use adjacent empty time first. Then give any remaining surplus to the neighbor
+    # at a shared boundary, without moving an aligned edge by more than 350 ms.
+    max_shift = 35
+    for i, (start, end) in enumerate(times):
+        missing = max(0, needed[i] - (end - start))
+        lower = times[i - 1][1] if i else start
+        upper = times[i + 1][0] if i + 1 < len(times) else end
+        early = min(max_shift, missing, max(0, start - lower))
+        late = min(max_shift, missing - early, max(0, upper - end))
+        times[i] = [start - early, end + late]
+
+    for indexes in (range(len(times) - 1), range(len(times) - 2, -1, -1)):
+        for i in indexes:
+            if times[i][1] != times[i + 1][0] or adjusted[i].get("beat_idx") != adjusted[i + 1].get("beat_idx"):
+                continue
+            left = times[i][1] - times[i][0] - needed[i]
+            right = times[i + 1][1] - times[i + 1][0] - needed[i + 1]
+            if left < 0 < right:
+                change = min(-left, right, original[i][1] + max_shift - times[i][1])
+            elif right < 0 < left:
+                change = -min(-right, left, times[i + 1][0] - (original[i + 1][0] - max_shift))
+            else:
+                continue
+            times[i][1] += change
+            times[i + 1][0] += change
+    return [dict(cue, start_sec=start / 100, end_sec=end / 100)
+            for cue, (start, end) in zip(adjusted, times)]
+
+
 def check_ass_reading_speed(
     ass_path: Path,
     max_cps: float = 21.0,
@@ -1619,27 +1695,38 @@ def check_ass_reading_speed(
     cjk_cps: float = 4.5,
     pad_sec: float = 0.45,
     min_sec: float = 0.75,
+    max_reported_cues: int | None = 15,
 ) -> dict[str, Any]:
     """Audit ASS cues for unreadable fast-flashing captions (adapted from MIT readcheck)."""
     if not ass_path.exists():
         raise FileNotFoundError(f"ASS subtitle file missing: {ass_path}")
     _wrap, dialogues, _play_res = _parse_ass_dialogues(ass_path)
     flashed: list[dict[str, Any]] = []
+    peak_cps = 0.0
     for idx, d in enumerate(dialogues, start=1):
         dur = round(float(d["end_sec"]) - float(d["start_sec"]), 3)
         plain = re.sub(r"\{[^}]*\}", "", d["text"].replace(r"\N", " ")).strip()
         if not plain or dur <= 0:
             continue
-        cps = round(len(plain) / dur, 1)
+        cps = len(plain) / dur
+        peak_cps = max(peak_cps, cps)
         needed = required_reading_seconds(plain, latin_cps=latin_cps, cjk_cps=cjk_cps, pad_sec=pad_sec, min_sec=min_sec)
-        if cps > max_cps or dur + 1e-6 < min_sec or (len(plain) >= 18 and dur + 1e-6 < needed):
+        reasons = []
+        if cps > max_cps:
+            reasons.append("over_max_cps")
+        if dur + 1e-6 < min_sec:
+            reasons.append("shorter_than_minimum")
+        if len(plain) >= 18 and dur + 1e-6 < needed:
+            reasons.append("shorter_than_reading_formula")
+        if reasons:
             flashed.append(
                 {
                     "cue": idx,
                     "start_sec": round(float(d["start_sec"]), 2),
                     "duration_sec": dur,
                     "needed_sec": needed,
-                    "cps": cps,
+                    "cps": round(cps, 2),
+                    "reasons": reasons,
                     "text": plain[:60],
                 }
             )
@@ -1653,7 +1740,8 @@ def check_ass_reading_speed(
         "checked": True,
         "total_cues": len(dialogues),
         "flashed_count": len(flashed),
-        "flashed_cues": flashed[:15],
+        "flashed_cues": flashed[:max_reported_cues],
+        "max_cps": round(peak_cps, 3),
         "status": "warn" if flashed else "pass",
         "warnings": warnings,
     }

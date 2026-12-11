@@ -239,10 +239,10 @@ flock -n 9 || { echo "ERROR: CĐ6 đang chạy cho $EPISODE_ID" >&2; exit 1; }
 cd5_handoff() {
   python3 - "$EPISODE_ID" "$QC_TASK_ID" "$QC_SHA" "${1:-}" "$EPISODE_DIR" "$PROJECT_NAME" <<'PY'
 import json
+from pathlib import Path
 import runpy
+import subprocess
 import sys
-import urllib.error
-import urllib.request
 
 ep_id, task_id, sha, drive_id, title, project = sys.argv[1:]
 cli = runpy.run_path("/opt/data/.local/bin/muse-ctl")
@@ -250,16 +250,24 @@ _, token = cli["_find_hub_credentials"]()
 payload = {"qc_video_task_id": int(task_id), "mp4_sha256": sha, "title": title}
 if drive_id:
     payload["drive_file_id"] = drive_id
-req = urllib.request.Request(
-    f"https://agents.fasttoolkit.net/api/pipeline/episodes/{ep_id}/cd5-handoff",
-    data=json.dumps(payload).encode("utf-8"),
-    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+if not token:
+    sys.exit("ERROR: Thiếu Hub Token cho cổng CĐ5")
+url = f"http://127.0.0.1:8795/api/pipeline/episodes/{ep_id}/cd5-handoff"
+config = (
+    f"url = {json.dumps(url)}\n"
+    f"header = {json.dumps('Authorization: Bearer ' + token)}\n"
+    'header = "Content-Type: application/json"\n'
+    f"data = {json.dumps(json.dumps(payload))}\n"
 )
-try:
-    with urllib.request.urlopen(req, timeout=20) as response:
-        result = json.load(response)
-except urllib.error.HTTPError as exc:
-    sys.exit(f"ERROR: Cổng CĐ5 ({exc.code}) {exc.read().decode('utf-8', errors='replace')}")
+curl = ["curl", "--silent", "--show-error", "--fail-with-body", "--max-time", "20", "--config", "-"]
+if Path("/.dockerenv").exists():
+    import shlex
+
+    curl = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "vps", shlex.join(curl)]
+response = subprocess.run(curl, input=config, capture_output=True, text=True, timeout=30)
+if response.returncode:
+    sys.exit(f"ERROR: Cổng CĐ5 ({response.returncode}) {response.stdout.strip() or response.stderr.strip()}")
+result = json.loads(response.stdout)
 if not result.get("ok"):
     sys.exit("ERROR: Chưa xác nhận cổng CĐ5")
 if drive_id and result["status"] == "not_uploaded":

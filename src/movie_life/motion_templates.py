@@ -119,6 +119,7 @@ def _open_ffmpeg_rawvideo_writer(
     fps: int,
     preset: str = "veryfast",
     crf: int = 19,
+    vf: str | None = None,
 ) -> subprocess.Popen[bytes]:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
@@ -136,19 +137,25 @@ def _open_ffmpeg_rawvideo_writer(
         str(fps),
         "-i",
         "-",
-        "-c:v",
-        "libx264",
-        "-preset",
-        preset,
-        "-crf",
-        str(crf),
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
-        "-an",
-        str(out_mp4),
     ]
+    if vf:
+        cmd.extend(["-vf", vf])
+    cmd.extend(
+        [
+            "-c:v",
+            "libx264",
+            "-preset",
+            preset,
+            "-crf",
+            str(crf),
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            "-an",
+            str(out_mp4),
+        ]
+    )
     return subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
@@ -766,10 +773,20 @@ def render_evidence_beat(
             out_mp4, dur_s, width, height, fps, primary_motion, doc_img_path, sync_gate,
         )
 
-    proc = _open_ffmpeg_rawvideo_writer(out_mp4, width, height, fps)
+    # Use one fixed-size output per input frame and center the crop at each zoom level.
+    # Keep 4:4:4 through the crop so the origin can move in single-pixel steps.
+    denom_i = max(1, frames - 1)
+    zoom_vf = (
+        f"format=yuv444p,zoompan=z='1+0.024*(0.5-0.5*cos(PI*on/{denom_i}))'"
+        f":x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={width}x{height}:fps={fps}"
+    )
+    static_bytes = static_desk_all_rgb.tobytes()
+    settled_bytes: bytes | None = None
+
+    proc = _open_ffmpeg_rawvideo_writer(out_mp4, width, height, fps, preset="superfast", vf=zoom_vf)
     assert proc.stdin is not None
     try:
-        denom = float(max(1, frames - 1))
+        denom = float(denom_i)
         for f_idx in range(frames):
             t_sec = (f_idx / denom) * dur_s
 
@@ -779,16 +796,20 @@ def render_evidence_beat(
                 if dy > 0:
                     frame = desk_base.copy()
                     frame.alpha_composite(combined_doc, (0, dy))
-                    frame_rgb = frame.convert("RGB")
+                    out_bytes = frame.convert("RGB").tobytes()
                 else:
-                    frame_rgb = static_desk_all_rgb
+                    out_bytes = static_bytes
 
             elif primary_motion == "highlight":
-                frame_rgb = static_desk_all_rgb.copy()
                 if hl_boxes_canvas and hl_roi is not None and hl_base_patch_rgb is not None and hl_text_patch_rgba is not None:
                     raw_p = (t_sec - hl_start_s) / max(0.15, hl_end_s - hl_start_s)
                     prog = smoothstep(raw_p)
-                    if prog > 0.005:
+                    if prog <= 0.005:
+                        out_bytes = static_bytes
+                    elif prog >= 0.999 and settled_bytes is not None:
+                        out_bytes = settled_bytes
+                    else:
+                        frame_rgb = static_desk_all_rgb.copy()
                         rx0, ry0, rx1, ry1 = hl_roi
                         rw_p, rh_p = rx1 - rx0, ry1 - ry0
                         total_w = sum(max(1, b[2] - b[0]) for b in hl_boxes_canvas)
@@ -810,47 +831,53 @@ def render_evidence_beat(
                         mult_patch = ImageChops.multiply(hl_base_patch_rgb, ink_mask).convert("RGBA")
                         mult_patch.alpha_composite(hl_text_patch_rgba)
                         frame_rgb.paste(mult_patch.convert("RGB"), (rx0, ry0))
+                        out_bytes = frame_rgb.tobytes()
+                        if prog >= 0.999:
+                            settled_bytes = out_bytes
+                else:
+                    out_bytes = static_bytes
 
             else:  # primary_motion == "red_string"
                 if resolved_links:
-                    frame = static_desk_all_rgba.copy()
-                    sdraw = ImageDraw.Draw(frame)
                     t0_str = min(0.25, dur_s * 0.10)
                     span_str = min(1.8, max(0.7, dur_s * 0.62))
                     total_prog = smoothstep((t_sec - t0_str) / span_str)
-                    n_lk = len(resolved_links)
-                    for lk_i, ((x0, y0), (x1, y1)) in enumerate(resolved_links):
-                        seg_p = max(0.0, min(1.0, total_prog * n_lk - lk_i))
-                        if seg_p <= 0.005:
-                            continue
-                        ex = x0 + (x1 - x0) * seg_p
-                        ey = y0 + (y1 - y0) * seg_p
-                        sag = _RED_STRING_SAG_PX * math.sin(seg_p * math.pi * 0.5)
-                        pts_shadow: list[tuple[float, float]] = []
-                        pts_core: list[tuple[float, float]] = []
-                        pts_hi: list[tuple[float, float]] = []
-                        steps = 24
-                        for si in range(steps + 1):
-                            u = si / float(steps)
-                            px_u = x0 + (ex - x0) * u
-                            py_u = y0 + (ey - y0) * u + sag * 4.0 * u * (1.0 - u)
-                            pts_shadow.append((px_u + 3.0, py_u + 6.0))
-                            pts_core.append((px_u, py_u))
-                            pts_hi.append((px_u, py_u - 1.0))
-                        sdraw.line(pts_shadow, fill=(8, 5, 4, 130), width=6)
-                        sdraw.line(pts_core, fill=(158, 24, 28, 248), width=5)
-                        sdraw.line(pts_hi, fill=(216, 62, 66, 185), width=2)
-                    for px, py in pin_coords.values():
-                        _draw_push_pin(sdraw, px, py, radius=13, crimson=True)
-                    frame_rgb = frame.convert("RGB")
+                    if total_prog >= 0.999 and settled_bytes is not None:
+                        out_bytes = settled_bytes
+                    else:
+                        frame = static_desk_all_rgba.copy()
+                        sdraw = ImageDraw.Draw(frame)
+                        n_lk = len(resolved_links)
+                        for lk_i, ((x0, y0), (x1, y1)) in enumerate(resolved_links):
+                            seg_p = max(0.0, min(1.0, total_prog * n_lk - lk_i))
+                            if seg_p <= 0.005:
+                                continue
+                            ex = x0 + (x1 - x0) * seg_p
+                            ey = y0 + (y1 - y0) * seg_p
+                            sag = _RED_STRING_SAG_PX * math.sin(seg_p * math.pi * 0.5)
+                            pts_shadow: list[tuple[float, float]] = []
+                            pts_core: list[tuple[float, float]] = []
+                            pts_hi: list[tuple[float, float]] = []
+                            steps = 24
+                            for si in range(steps + 1):
+                                u = si / float(steps)
+                                px_u = x0 + (ex - x0) * u
+                                py_u = y0 + (ey - y0) * u + sag * 4.0 * u * (1.0 - u)
+                                pts_shadow.append((px_u + 3.0, py_u + 6.0))
+                                pts_core.append((px_u, py_u))
+                                pts_hi.append((px_u, py_u - 1.0))
+                            sdraw.line(pts_shadow, fill=(8, 5, 4, 130), width=6)
+                            sdraw.line(pts_core, fill=(158, 24, 28, 248), width=5)
+                            sdraw.line(pts_hi, fill=(216, 62, 66, 185), width=2)
+                        for px, py in pin_coords.values():
+                            _draw_push_pin(sdraw, px, py, radius=13, crimson=True)
+                        out_bytes = frame.convert("RGB").tobytes()
+                        if total_prog >= 0.999:
+                            settled_bytes = out_bytes
                 else:
-                    frame_rgb = static_desk_all_rgb
+                    out_bytes = static_bytes
 
-            # Subtle organic archival camera drift (1.000 -> 1.024)
-            z = 1.0 + 0.024 * gentle_zoom_ease(f_idx / denom)
-            box = subpixel_crop_box(width, height, width, height, z)
-            out_rgb = frame_rgb.resize((width, height), Image.Resampling.BICUBIC, box=box)
-            proc.stdin.write(out_rgb.tobytes())
+            proc.stdin.write(out_bytes)
     finally:
         _close_ffmpeg_writer(proc)
 

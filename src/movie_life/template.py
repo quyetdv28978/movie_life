@@ -43,6 +43,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 import tempfile
 import time
 import unicodedata
@@ -267,17 +268,35 @@ def _find_chromium() -> str | None:
     return None
 
 
-def _screenshot_playwright(html_path: Path, png_path: Path, transparent: bool = False) -> bool:
+def _render_workers(default: int = 2) -> int:
+    raw = os.environ.get("MOVIE_LIFE_RENDER_WORKERS", str(default)).strip()
+    try:
+        return max(1, min(4, int(raw)))
+    except ValueError:
+        return default
+
+
+def _screenshot_playwright(
+    html_path: Path,
+    png_path: Path,
+    transparent: bool = False,
+    page: Any = None,
+) -> bool:
+    if page is not None:
+        page.goto(html_path.as_uri())
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(png_path), omit_background=transparent)
+        return True
     try:
         from playwright.sync_api import sync_playwright  # type: ignore[import-not-found]
     except ImportError:
         return False
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
-        page.goto(html_path.as_uri())
-        page.wait_for_timeout(400)
-        page.screenshot(path=str(png_path), omit_background=transparent)
+        pw_page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
+        pw_page.goto(html_path.as_uri())
+        pw_page.wait_for_timeout(250)
+        pw_page.screenshot(path=str(png_path), omit_background=transparent)
         browser.close()
     return True
 
@@ -319,6 +338,7 @@ def render_scene_frame(
     html_template: Path = SCENE_HTML,
     fonts_dir: Path | None = None,
     layer: str = "bg",
+    page: Any = None,
 ) -> Path:
     """Render one 1080x1920 HTML layer for a scene (Playwright, else Chromium CLI).
 
@@ -362,7 +382,7 @@ def render_scene_frame(
         f.write(filled)
         tmp_html = Path(f.name)
     try:
-        if not _screenshot_playwright(tmp_html, frame_png, transparent=transparent):
+        if not _screenshot_playwright(tmp_html, frame_png, transparent=transparent, page=page):
             _screenshot_chromium_cli(tmp_html, frame_png, transparent=transparent)
     finally:
         tmp_html.unlink(missing_ok=True)
@@ -532,19 +552,57 @@ def render_template_video(
     clips_dir = wd / "clips"
     frames_dir.mkdir(exist_ok=True)
     clips_dir.mkdir(exist_ok=True)
-    clip_paths: list[Path] = []
-    for idx, scene in enumerate(scenes):
-        still = resolve_scene_image(scene, wd)
-        scene2 = dict(scene)
-        scene2["image"] = str(still)
-        png = frames_dir / f"scene_{idx + 1:02d}.png"
-        render_scene_frame(scene2, total_dur, hook_title, png)
-        ui_png = frames_dir / f"scene_{idx + 1:02d}_ui.png"
-        render_scene_frame(scene2, total_dur, hook_title, ui_png, layer="ui")
-        clip = clips_dir / f"scene_{idx + 1:02d}.mp4"
-        _scene_clip(png, float(scene["end_sec"]) - float(scene["start_sec"]), clip,
-                    zoom_in=(idx % 2 == 0), ui_png=ui_png)
-        clip_paths.append(clip)
+    clip_jobs: list[tuple[int, Path, float, Path, bool, Path]] = []
+    # Reuse one Playwright Chromium instance across all scenes to avoid 2xN cold-starts.
+    pw_ctx = None
+    pw_browser = None
+    pw_page = None
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore[import-not-found]
+        pw_ctx = sync_playwright().start()
+        pw_browser = pw_ctx.chromium.launch()
+        pw_page = pw_browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
+    except Exception:
+        pw_page = None
+    try:
+        for idx, scene in enumerate(scenes):
+            still = resolve_scene_image(scene, wd)
+            scene2 = dict(scene)
+            scene2["image"] = str(still)
+            png = frames_dir / f"scene_{idx + 1:02d}.png"
+            render_scene_frame(scene2, total_dur, hook_title, png, page=pw_page)
+            ui_png = frames_dir / f"scene_{idx + 1:02d}_ui.png"
+            render_scene_frame(scene2, total_dur, hook_title, ui_png, layer="ui", page=pw_page)
+            clip = clips_dir / f"scene_{idx + 1:02d}.mp4"
+            dur = float(scene["end_sec"]) - float(scene["start_sec"])
+            clip_jobs.append((idx, png, dur, clip, idx % 2 == 0, ui_png))
+    finally:
+        if pw_browser is not None:
+            try:
+                pw_browser.close()
+            except Exception:
+                pass
+        if pw_ctx is not None:
+            try:
+                pw_ctx.stop()
+            except Exception:
+                pass
+
+    workers = _render_workers(default=2)
+    if workers > 1 and len(clip_jobs) > 1:
+        def _run_clip(job: tuple[int, Path, float, Path, bool, Path]) -> tuple[int, Path]:
+            j_idx, j_png, j_dur, j_clip, j_zoom, j_ui = job
+            _scene_clip(j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui)
+            return j_idx, j_clip
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            done = sorted(pool.map(_run_clip, clip_jobs), key=lambda x: x[0])
+        clip_paths = [c for _, c in done]
+    else:
+        clip_paths = []
+        for _, j_png, j_dur, j_clip, j_zoom, j_ui in clip_jobs:
+            _scene_clip(j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui)
+            clip_paths.append(j_clip)
 
     # 2. Concat clips (same codec params, stream copy)
     concat_txt = wd / "concat.txt"

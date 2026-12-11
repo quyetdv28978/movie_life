@@ -16,7 +16,9 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+from concurrent.futures import ProcessPoolExecutor
 import json
+import os
 from pathlib import Path
 import tarfile
 from typing import Any
@@ -276,6 +278,92 @@ def validate_sidecar(
     }
 
 
+
+def _pilot_render_workers(default: int = 2) -> int:
+    raw = os.environ.get("MOVIE_LIFE_RENDER_WORKERS", str(default)).strip()
+    try:
+        return max(1, min(4, int(raw)))
+    except ValueError:
+        return default
+
+
+def _render_single_pilot_beat(job: dict[str, Any]) -> tuple[int, dict[str, Any], dict[str, Any]]:
+    idx = int(job["idx"])
+    beat_no = idx + 1
+    lane = job["lane"]
+    clip_rel = Path(job["clip_rel"])
+    clip_abs = Path(job["clip_abs"])
+    assets_dir = Path(job["assets_dir"])
+    width = int(job["width"])
+    height = int(job["height"])
+    fps = int(job["fps"])
+
+    if lane == "ky_an_chau_a":
+        rep = render_evidence_beat(
+            job["ev"],
+            clip_abs,
+            beat_text=job["beat_text"],
+            beat_start_sec=float(job["b_start"]),
+            duration_sec=float(job["clip_dur"]),
+            images_dir=assets_dir,
+            stt_words=job["stt_words"],
+            width=width,
+            height=height,
+            fps=fps,
+            max_drift_sec=float(job["max_drift_sec"]),
+            fail_on_sync_gate=bool(job["fail_on_sync_gate"]),
+        )
+    else:
+        rep = render_d_hud_beat(
+            job["hud"],
+            clip_abs,
+            beat_text=job["beat_text"],
+            duration_sec=float(job["clip_dur"]),
+            assets_dir=assets_dir,
+            width=width,
+            height=height,
+            fps=fps,
+            crf=int(job["crf"]),
+            preset=str(job["preset"]),
+        )
+
+    stream = probe_video_stream(clip_abs)
+    if stream["codec_name"] != "h264":
+        raise PilotPrerenderError(f"{clip_rel}: expected h264, got {stream['codec_name']}")
+    if stream["pix_fmt"] != "yuv420p":
+        raise PilotPrerenderError(f"{clip_rel}: expected yuv420p, got {stream['pix_fmt']}")
+    if stream["r_frame_rate"] != f"{fps}/1":
+        raise PilotPrerenderError(f"{clip_rel}: expected {fps}/1 CFR, got {stream['r_frame_rate']}")
+    if stream["width"] != width or stream["height"] != height:
+        raise PilotPrerenderError(
+            f"{clip_rel}: expected {width}x{height}, got {stream['width']}x{stream['height']}"
+        )
+
+    clip_sha = sha256_file(clip_abs)
+    item_entry: dict[str, Any] = {
+        "kind": "motion_clip",
+        "clip": clip_rel.as_posix(),
+        "sha256": clip_sha,
+    }
+    if job["has_beat_id"]:
+        item_entry["beat_id"] = job["beat_id_val"]
+    else:
+        item_entry["beat_index"] = idx
+
+    report_entry = {
+        "beat": beat_no,
+        "clip": clip_rel.as_posix(),
+        "sha256": clip_sha,
+        "resolution": f"{stream['width']}x{stream['height']}",
+        "r_frame_rate": stream["r_frame_rate"],
+        "pix_fmt": stream["pix_fmt"],
+        "duration_sec": stream["duration_sec"],
+        "has_audio": stream["has_audio"],
+        "primary_motion": rep.get("primary_motion"),
+    }
+    return idx, item_entry, report_entry
+
+
 def prerender_pilot_package(
     script_path: Path,
     sidecar_path: Path,
@@ -334,9 +422,7 @@ def prerender_pilot_package(
     clips_dir = out_incoming_dir / "motion_clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest_items: list[dict[str, Any]] = []
-    clip_reports: list[dict[str, Any]] = []
-
+    beat_jobs: list[dict[str, Any]] = []
     for idx, beat in enumerate(script_beats):
         beat_no = idx + 1
         sc_entry = sc_by_beat[beat_no]
@@ -360,20 +446,6 @@ def prerender_pilot_package(
                 if clip_sec_override is not None
                 else float(ev.get("clip_duration_sec") or min(b_dur_nominal, 2.5))
             )
-            rep = render_evidence_beat(
-                ev,
-                clip_abs,
-                beat_text=beat_text,
-                beat_start_sec=b_start,
-                duration_sec=clip_dur,
-                images_dir=assets_dir,
-                stt_words=stt_words,
-                width=width,
-                height=height,
-                fps=fps,
-                max_drift_sec=max_drift_sec,
-                fail_on_sync_gate=fail_on_sync_gate,
-            )
         else:
             hud = sc_entry["hud"]
             clip_dur = (
@@ -381,57 +453,41 @@ def prerender_pilot_package(
                 if clip_sec_override is not None
                 else float(hud.get("clip_duration_sec") or b_dur_nominal)
             )
-            rep = render_d_hud_beat(
-                hud,
-                clip_abs,
-                beat_text=beat_text,
-                duration_sec=clip_dur,
-                assets_dir=assets_dir,
-                width=width,
-                height=height,
-                fps=fps,
-                crf=crf,
-                preset=preset,
-            )
 
-        # Verify output clip stream conformance (spec §3)
-        stream = probe_video_stream(clip_abs)
-        if stream["codec_name"] != "h264":
-            raise PilotPrerenderError(f"{clip_rel}: expected h264, got {stream['codec_name']}")
-        if stream["pix_fmt"] != "yuv420p":
-            raise PilotPrerenderError(f"{clip_rel}: expected yuv420p, got {stream['pix_fmt']}")
-        if stream["r_frame_rate"] != f"{fps}/1":
-            raise PilotPrerenderError(f"{clip_rel}: expected {fps}/1 CFR, got {stream['r_frame_rate']}")
-        if stream["width"] != width or stream["height"] != height:
-            raise PilotPrerenderError(
-                f"{clip_rel}: expected {width}x{height}, got {stream['width']}x{stream['height']}"
-            )
-
-        clip_sha = sha256_file(clip_abs)
-        item_entry: dict[str, Any] = {
-            "kind": "motion_clip",
-            "clip": clip_rel.as_posix(),
-            "sha256": clip_sha,
-        }
-        # Match pipeline._beat_keys convention: use beat_id if script beat declares id/beat_id, else 0-based beat_index
-        if "id" in beat or "beat_id" in beat:
-            item_entry["beat_id"] = beat.get("id", beat.get("beat_id"))
-        else:
-            item_entry["beat_index"] = idx
-        manifest_items.append(item_entry)
-        clip_reports.append(
+        beat_jobs.append(
             {
-                "beat": beat_no,
-                "clip": clip_rel.as_posix(),
-                "sha256": clip_sha,
-                "resolution": f"{stream['width']}x{stream['height']}",
-                "r_frame_rate": stream["r_frame_rate"],
-                "pix_fmt": stream["pix_fmt"],
-                "duration_sec": stream["duration_sec"],
-                "has_audio": stream["has_audio"],
-                "primary_motion": rep.get("primary_motion"),
+                "idx": idx,
+                "lane": lane,
+                "clip_rel": clip_rel.as_posix(),
+                "clip_abs": str(clip_abs),
+                "assets_dir": str(assets_dir),
+                "width": width,
+                "height": height,
+                "fps": fps,
+                "beat_text": beat_text,
+                "b_start": b_start,
+                "clip_dur": clip_dur,
+                "ev": sc_entry.get("evidence"),
+                "hud": sc_entry.get("hud"),
+                "stt_words": stt_words,
+                "max_drift_sec": max_drift_sec,
+                "fail_on_sync_gate": fail_on_sync_gate,
+                "crf": crf,
+                "preset": preset,
+                "has_beat_id": ("id" in beat or "beat_id" in beat),
+                "beat_id_val": beat.get("id", beat.get("beat_id")),
             }
         )
+
+    workers = _pilot_render_workers(default=2)
+    if workers > 1 and len(beat_jobs) > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            rendered = sorted(pool.map(_render_single_pilot_beat, beat_jobs), key=lambda r: r[0])
+    else:
+        rendered = [_render_single_pilot_beat(j) for j in beat_jobs]
+
+    manifest_items = [item for _, item, _ in rendered]
+    clip_reports = [rep for _, _, rep in rendered]
 
     # Confirm M-01: CĐ0 raw bytes untouched
     if sha256_file(script_path) != validated["script_sha256"]:

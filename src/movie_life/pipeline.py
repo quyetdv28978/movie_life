@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from typing import Callable
 import unicodedata
 
+from .pipeline_runners import PRODUCTION_RUNNERS
 from .validate_script_json import sha256_file
 
 
@@ -47,7 +48,7 @@ MOTION_ASSETS = {
 # A runner receives the validated script and manifest paths plus a staging MP4 path.
 # It must finish CĐ2–CĐ4 and self-review before returning.
 Runner = Callable[[Path, Path, Path], None]
-RUNNERS: dict[str, Runner] = {}
+RUNNERS: dict[str, Runner] = dict(PRODUCTION_RUNNERS)
 
 
 class PipelineError(ValueError):

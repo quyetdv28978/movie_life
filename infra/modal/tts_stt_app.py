@@ -110,6 +110,16 @@ def _stitch_pcm16_wav(chunk_pcms: list[bytes], sample_rate: int, pause_ms: int) 
     return buf.getvalue()
 
 
+def _pcm_to_wav_bytes(pcm: bytes, sample_rate: int) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm)
+    return buf.getvalue()
+
+
 @app.function(
     image=gpu_image,
     gpu="T4",
@@ -122,6 +132,7 @@ def synthesize_chunks(
     voice: str,
     chunks: list[str],
     pause_ms: int = 220,
+    return_per_chunk_wavs: bool = False,
 ) -> dict[str, Any]:
     """Synthesize normalized Vietnamese text chunks on T4 GPU and return WAV bytes + report."""
     if not chunks:
@@ -256,7 +267,7 @@ def synthesize_chunks(
     total_synth_sec = round(time.monotonic() - t_total, 2)
     hf_volume.commit()
 
-    return {
+    result: dict[str, Any] = {
         "wav_bytes": wav_bytes,
         "report": {
             "provider": prov,
@@ -273,6 +284,9 @@ def synthesize_chunks(
             "chunks": chunk_stats,
         },
     }
+    if return_per_chunk_wavs:
+        result["chunk_wavs"] = [_pcm_to_wav_bytes(pcm, sample_rate) for pcm in chunk_pcms]
+    return result
 
 
 @app.function(

@@ -188,6 +188,7 @@ def main() -> None:
     src_group.add_argument("--script-json", type=Path, help="movie_life CĐ0 script JSON")
     src_group.add_argument("--text", type=str, help="Inline narration text (smoke tests)")
     src_group.add_argument("--stt-only-wav", type=Path, help="Skip TTS and run PhoWhisper STT on existing WAV")
+    src_group.add_argument("--batch-pool-json", type=Path, help="Batch-fill missing pool/<sha>.wav items via Modal T4")
     parser.add_argument("--max-chars", type=int, default=260, help="Max chars per TTS chunk (default 260)")
     parser.add_argument("--pause-ms", type=int, default=220, help="Silence between chunks in ms")
     parser.add_argument("--out-wav", type=Path, help="Output PCM16 WAV path")
@@ -207,6 +208,56 @@ def main() -> None:
     t0 = time.monotonic()
     wav_bytes: bytes | None = None
     wav_path_for_stt: Path | None = args.stt_only_wav or args.out_wav
+
+    if args.batch_pool_json:
+        req = json.loads(args.batch_pool_json.read_text(encoding="utf-8"))
+        provider = str(req["provider"])
+        voice = str(req["voice"])
+        pool_dir = Path(req["pool_dir"])
+        items = list(req.get("items") or [])
+        if not items:
+            return
+        allowed, spent = can_use_modal(args.ledger, args.cap_usd)
+        if not allowed:
+            print(
+                f"[modal_guard] Monthly cap ${args.cap_usd:.2f} reached (spent ~${spent:.4f}) — fallback to CPU.",
+                flush=True,
+            )
+            raise SystemExit(2)
+        import modal
+
+        texts = [str(it["text"]) for it in items]
+        shas = [str(it["sha"]) for it in items]
+        print(
+            f"[modal_tts] Batch-filling {len(items)} uncached chunks -> {provider} ({voice}) on Modal T4 "
+            f"(month ~${spent:.4f}/${args.cap_usd:.2f})...",
+            flush=True,
+        )
+        synth_fn = modal.Function.from_name(APP_NAME, "synthesize_chunks")
+        res = synth_fn.remote(
+            provider=provider,
+            voice=voice,
+            chunks=texts,
+            pause_ms=0,
+            return_per_chunk_wavs=True,
+        )
+        chunk_wavs = res.get("chunk_wavs") or []
+        if len(chunk_wavs) != len(shas):
+            raise RuntimeError(f"Expected {len(shas)} chunk WAVs from Modal, got {len(chunk_wavs)}")
+        pool_dir.mkdir(parents=True, exist_ok=True)
+        for sha, wav_b in zip(shas, chunk_wavs):
+            _write_atomic(pool_dir / f"{sha}.wav", wav_b)
+        report = res["report"]
+        call_usd, month_usd = record_monthly_spend(
+            args.ledger, float(report.get("total_synth_sec", 0.0)), f"batch_tts:{provider}"
+        )
+        print(
+            f"[modal_tts] Filled {len(shas)} pool chunks ({report['total_duration_sec']}s audio) in "
+            f"{report['total_synth_sec']}s GPU (RTF={report['overall_rtf']}x, device={report['device']}, "
+            f"est=${call_usd:.4f}, month=${month_usd:.4f}/${args.cap_usd:.2f})",
+            flush=True,
+        )
+        return
 
     if args.stt_only_wav:
         wav_bytes = args.stt_only_wav.read_bytes()

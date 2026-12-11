@@ -160,6 +160,19 @@ def run_chunked_zerotts(
     cache_hit_count = 0
     synthesized_count = 0
 
+    if tts_factory is None:
+        try:
+            modal_dir = str(ROOT / "infra/modal")
+            if modal_dir not in sys.path:
+                sys.path.insert(0, modal_dir)
+            from modal_tts_bridge import prefill_missing_chunks_via_modal  # type: ignore[import-not-found]
+
+            prefill_missing_chunks_via_modal(
+                "zerotts", voice, chunks, chunk_shas, pool_dir, is_valid_wav_fn=_is_valid_wav
+            )
+        except Exception:
+            pass
+
     for idx, ch in enumerate(chunks, start=1):
         c_sha = chunk_shas[idx - 1]
         chunk_wav = ckpt_dir / f"chunk_{idx:04d}.wav"

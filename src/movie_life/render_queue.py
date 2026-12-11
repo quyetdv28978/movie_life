@@ -26,6 +26,7 @@ def next_job(
     jobs: Iterable[Mapping[str, Any]], now: float, *, lock_free: bool,
 ) -> Mapping[str, Any] | None:
     jobs = list(jobs)
+    ordered = ranked_jobs(jobs, now)
     if not lock_free or any(job["status"] == "running" for job in jobs):
         return None
-    return next(iter(ranked_jobs(jobs, now)), None)
+    return next(iter(ordered), None)

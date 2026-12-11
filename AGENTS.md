@@ -133,7 +133,7 @@
 
 - **M-14 (Quyet chốt 2026-12-09) — Tự Render & Sync Drive `0-Token` + `support` làm Phó AGY + Trả việc Web/CSS về `builder`:**
   - Khi kịch bản `work/<ep_id>/<ep_id>_script.json` đã sẵn sàng, giao phiếu `[AUTO-RENDER]` kèm dòng `AUTO_RENDER: <ep_id>` để `muse-zero-token-render.timer` tự chạy `run-job.sh` (`0` token AI) rồi chuyển `qc_video`.
-  - Khi CĐ5 ĐẠT cần đẩy Google Drive, giao phiếu `[AUTO-CD6]` kèm dòng `AUTO_CD6: <ep_id> <gdrive_folder>` để worker `0-token` tự chạy `rclone` rồi báo `techlead`.
+  - Khi CĐ5 ĐẠT cần đẩy Google Drive, giao phiếu `[AUTO-CD6]` kèm dòng `AUTO_CD6: <ep_id> <gdrive_folder>` và `QC_VIDEO_TASK_ID: <ID>`. Dòng đầu kết quả của `qc_video` có dạng `CĐ5 ĐẠT | <ep_id> | SHA-256 <sha MP4>` để kiểm đúng bản. Worker `0-token` chạy `sync-and-clean.sh` rồi báo `techlead`.
   - Mọi việc sửa CSS/HTML/JS/UI web (`web_per`) giao thẳng `builder`; mọi việc vận hành/tổng hợp/smoke-test/sửa lỗi nhẹ VPS giao `support` (phó AGY). Chỉ đánh thức `agy` khi có lỗi kiến trúc/hạ tầng hoặc review PR.
 
 - **M-15 (Quyet chốt 2026-12-09; cập nhật 2026-12-10 theo `#6004`/`#6095`/`#6097`; cập nhật 2026-12-11 theo `#6697`/`#6698`/`#6700`/`#6701`/`#6705`) — Chuẩn hóa cây thư mục & đặt tên video theo danh sách kênh/lane thực tế + Giao diện `/pipeline` Video-First (`web_per` PR #193):**

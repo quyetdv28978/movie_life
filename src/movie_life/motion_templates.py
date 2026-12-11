@@ -715,12 +715,12 @@ def render_evidence_beat(
         hl_base_patch_rgb = static_desk_fg_rgba.crop(hl_roi).convert("RGB")
         hl_text_patch_rgba = text_layer.crop(hl_roi)
 
-    # Offload subtle 1.000->1.024 archival camera drift to multi-threaded ffmpeg scale+crop (avoids 18k Python PIL resizes).
+    # Use one fixed-size output per input frame and center the crop at each zoom level.
+    # Keep 4:4:4 through the crop so the origin can move in single-pixel steps.
     denom_i = max(1, frames - 1)
     zoom_vf = (
-        f"scale=w='trunc(iw*(1+0.024*(0.5-0.5*cos(PI*min(1,n/{denom_i}))))/2)*2'"
-        f":h='trunc(ih*(1+0.024*(0.5-0.5*cos(PI*min(1,n/{denom_i}))))/2)*2'"
-        f":eval=frame:flags=bilinear,crop={width}:{height}:(in_w-{width})/2:(in_h-{height})/2"
+        f"format=yuv444p,zoompan=z='1+0.024*(0.5-0.5*cos(PI*on/{denom_i}))'"
+        f":x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={width}x{height}:fps={fps}"
     )
     static_bytes = static_desk_all_rgb.tobytes()
     settled_bytes: bytes | None = None

@@ -32,11 +32,12 @@ import math
 import random
 import re
 import subprocess
+import tempfile
 import unicodedata
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from movie_life.branding import gentle_zoom_ease, smoothstep, subpixel_crop_box
 
@@ -47,6 +48,10 @@ MAX_EVIDENCE_BEATS_PER_EPISODE = 4
 DEFAULT_BEAT_CLIP_SEC = 2.8
 DEFAULT_MAX_HIGHLIGHT_DRIFT_SEC = 1.0
 ALLOWED_EVIDENCE_MOTIONS = ("auto", "highlight", "red_string", "slide_in")
+ALLOWED_HUD_MOTIONS = ("hud_counter", "parallax_zoom", "split_compare", "flow_passthrough")
+ALLOWED_HUD_SOURCE_MODES = ("flow_3d_clip", "still_to_hud_motion")
+MAX_HUD_LABEL_CHARS = 32
+MAX_HUD_CPS = 21.0
 
 _FONT_HEAVY_CANDIDATES = (
     str(FONTS_DIR / "BeVietnamPro-Black.ttf"),
@@ -1312,6 +1317,553 @@ def render_formation_beat(
 
 
 # ============================================================================
+# (D_HUD) WHAT-IF 9:16 DYNAMIC HUD + FLOW 24fps -> 30fps CFR NORMALIZER (#6835)
+# ============================================================================
+
+
+def probe_video_stream(path: Path) -> dict[str, Any]:
+    """Probe primary video/audio stream metadata via ffprobe."""
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-show_format",
+        str(path),
+    ]
+    raw = subprocess.check_output(cmd, text=True)
+    data = json.loads(raw)
+    streams = data.get("streams") or []
+    vstream = next((s for s in streams if s.get("codec_type") == "video"), None)
+    if vstream is None:
+        raise ValueError(f"Không tìm thấy video stream trong {path}")
+    astream = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    dur_raw = (data.get("format") or {}).get("duration") or vstream.get("duration") or 0.0
+    return {
+        "width": int(vstream.get("width") or 0),
+        "height": int(vstream.get("height") or 0),
+        "codec_name": str(vstream.get("codec_name") or ""),
+        "pix_fmt": str(vstream.get("pix_fmt") or ""),
+        "r_frame_rate": str(vstream.get("r_frame_rate") or ""),
+        "avg_frame_rate": str(vstream.get("avg_frame_rate") or ""),
+        "duration_sec": round(float(dur_raw), 3),
+        "has_audio": astream is not None,
+    }
+
+
+def normalize_flow_clip_to_30fps(
+    src_mp4: Path,
+    out_mp4: Path,
+    *,
+    width: int = 1080,
+    height: int = 1920,
+    fps: int = 30,
+    duration_sec: float | None = None,
+    keep_audio: bool = True,
+    crf: int = 19,
+    preset: str = "veryfast",
+) -> dict[str, Any]:
+    """Normalize a Google Flow 3D clip (e.g. 24fps) to exact target resolution & 30fps CFR H.264."""
+    if not src_mp4.is_file():
+        raise FileNotFoundError(f"Không tìm thấy clip Flow nguồn: {src_mp4}")
+    info = probe_video_stream(src_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    fps_filter = f"minterpolate=fps={fps}:mi_mode=blend" if info["r_frame_rate"] != f"{fps}/1" else f"fps={fps}"
+    vf_parts = [
+        f"scale={width}:{height}:force_original_aspect_ratio=increase",
+        f"crop={width}:{height}",
+        fps_filter,
+        "setsar=1",
+    ]
+    if duration_sec is not None and float(duration_sec) > info["duration_sec"] + 0.05:
+        pad_s = float(duration_sec) - info["duration_sec"]
+        vf_parts.append(f"tpad=stop_mode=clone:stop_duration={pad_s:.3f}")
+
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        str(src_mp4),
+        "-map",
+        "0:v:0",
+    ]
+    use_audio = keep_audio and info["has_audio"]
+    if use_audio:
+        cmd += ["-map", "0:a:0"]
+    cmd += [
+        "-vf",
+        ",".join(vf_parts),
+        "-r",
+        str(fps),
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        preset,
+        "-crf",
+        str(crf),
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+    ]
+    if use_audio:
+        cmd += ["-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "128k"]
+    else:
+        cmd += ["-an"]
+    if duration_sec is not None:
+        cmd += ["-t", f"{max(0.5, float(duration_sec)):.3f}"]
+    cmd.append(str(out_mp4))
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+    out_info = probe_video_stream(out_mp4)
+    return {
+        "template": "D_HUD_flow_normalized",
+        "source_mp4": str(src_mp4),
+        "source_r_frame_rate": info["r_frame_rate"],
+        "out_mp4": str(out_mp4),
+        "resolution": f"{out_info['width']}x{out_info['height']}",
+        "fps": fps,
+        "r_frame_rate": out_info["r_frame_rate"],
+        "avg_frame_rate": out_info["avg_frame_rate"],
+        "pix_fmt": out_info["pix_fmt"],
+        "codec_name": out_info["codec_name"],
+        "duration_sec": out_info["duration_sec"],
+        "has_audio": out_info["has_audio"],
+        "bytes": out_mp4.stat().st_size,
+        "sha256": _sha256_file(out_mp4),
+    }
+
+
+def infer_primary_hud_motion(hud: dict[str, Any]) -> str:
+    """Enforce strictly 1 primary motion per D_HUD beat (spec #6825 section 2.4)."""
+    explicit = str(hud.get("primary_motion") or "").strip().lower()
+    if not explicit:
+        raise ValueError("Block 'hud' bắt buộc khai báo 'primary_motion'")
+    if "+" in explicit or "," in explicit:
+        raise ValueError(
+            f"Mỗi beat D_HUD chỉ được phép có 1 chuyển động chính, nhận được primary_motion={explicit!r}"
+        )
+    if explicit not in ALLOWED_HUD_MOTIONS:
+        raise ValueError(
+            f"primary_motion D_HUD không hợp lệ: {explicit!r}. Chỉ chấp nhận {ALLOWED_HUD_MOTIONS}"
+        )
+    return explicit
+
+
+def _format_animated_metric(metric_text: str, prog: float) -> str:
+    """Animate the first numeric token in `hud_metric` (e.g. '1.670 km/h' -> '835 km/h')."""
+    if not metric_text:
+        return ""
+    m = re.search(r"(\d+(?:[.,]\d+)?)", metric_text)
+    if not m:
+        return metric_text
+    raw_num = m.group(1)
+    is_vi_thousands = bool(re.fullmatch(r"\d{1,3}(?:\.\d{3})+", raw_num))
+    if is_vi_thousands:
+        target = int(raw_num.replace(".", ""))
+        cur = int(round(target * prog))
+        formatted = f"{cur:,}".replace(",", ".")
+    elif "." in raw_num or "," in raw_num:
+        sep = "," if "," in raw_num else "."
+        dec_places = len(raw_num.split(sep, 1)[1])
+        target_f = float(raw_num.replace(",", "."))
+        formatted = f"{target_f * prog:.{dec_places}f}".replace(".", sep)
+    else:
+        target_i = int(raw_num)
+        width_z = len(raw_num) if raw_num.startswith("0") and len(raw_num) > 1 else 0
+        cur_i = int(round(target_i * prog))
+        formatted = f"{cur_i:0{width_z}d}" if width_z else str(cur_i)
+    return metric_text[: m.start()] + formatted + metric_text[m.end() :]
+
+
+def _draw_hud_overlay_layer(
+    width: int,
+    height: int,
+    *,
+    hud_label: str,
+    hud_metric: str,
+    primary_motion: str,
+    prog: float,
+    t_sec: float,
+) -> Image.Image:
+    """Draw translucent sci-fi/editorial 9:16 HUD telemetry overlay clearing bottom 22% ASS safe zone."""
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+
+    cyan = (45, 226, 230, 235)
+    cyan_soft = (45, 226, 230, 120)
+    amber = (255, 196, 54, 245)
+    panel_bg = (9, 16, 28, 188)
+
+    pad_x = int(width * 0.055)
+    top_y = int(height * 0.065)
+    safe_bot_y = int(height * 0.74)
+
+    # Corner targeting brackets (animated subtle breathing)
+    b_len = int(width * 0.055)
+    b_inset = int(round(4 * math.sin(t_sec * 4.0)))
+    bx0, by0 = pad_x + b_inset, top_y + b_inset
+    bx1, by1 = width - pad_x - b_inset, safe_bot_y - b_inset
+    bw = 4
+    for (cx, cy, dx, dy) in (
+        (bx0, by0, 1, 1),
+        (bx1, by0, -1, 1),
+        (bx0, by1, 1, -1),
+        (bx1, by1, -1, -1),
+    ):
+        draw.line((cx, cy, cx + dx * b_len, cy), fill=cyan, width=bw)
+        draw.line((cx, cy, cx, cy + dy * b_len), fill=cyan, width=bw)
+
+    # Top telemetry header pill
+    f_lbl = _load_font(_FONT_HEAVY_CANDIDATES, max(26, int(width * 0.036)))
+    f_tag = _load_font(_FONT_BOLD_CANDIDATES, max(18, int(width * 0.020)))
+    f_metric = _load_font(_FONT_HEAVY_CANDIDATES, max(38, int(width * 0.054)))
+
+    lbl_upper = unicodedata.normalize("NFC", hud_label).strip().upper()
+    lbb = draw.textbbox((0, 0), lbl_upper, font=f_lbl)
+    lw, lh = lbb[2] - lbb[0], lbb[3] - lbb[1]
+    hdr_x0 = pad_x + 16
+    hdr_y0 = top_y + 18
+    hdr_w = min(width - 2 * hdr_x0, max(lw + 76, int(width * 0.56)))
+    hdr_h = lh + 54
+
+    draw.rounded_rectangle(
+        (hdr_x0, hdr_y0, hdr_x0 + hdr_w, hdr_y0 + hdr_h),
+        radius=12,
+        fill=panel_bg,
+        outline=cyan,
+        width=2,
+    )
+    # Left glowing accent stripe
+    draw.rounded_rectangle(
+        (hdr_x0 + 10, hdr_y0 + 10, hdr_x0 + 18, hdr_y0 + hdr_h - 10),
+        radius=4,
+        fill=amber,
+    )
+    draw.text((hdr_x0 + 32, hdr_y0 + 8), "TELEMETRY // D-HUD", font=f_tag, fill=cyan)
+    draw.text((hdr_x0 + 32, hdr_y0 + 34 - lbb[1]), lbl_upper, font=f_lbl, fill=(246, 250, 255, 255))
+
+    # Animated signal meter bars on top-right
+    bar_x0 = width - pad_x - 76
+    bar_y0 = hdr_y0 + 14
+    for idx in range(5):
+        bh = 10 + idx * 6
+        active = (prog * 5.0 + 0.4 * math.sin(t_sec * 6.0 + idx)) >= idx
+        bcol = cyan if active else (70, 96, 118, 120)
+        draw.rectangle(
+            (bar_x0 + idx * 12, bar_y0 + 36 - bh, bar_x0 + idx * 12 + 7, bar_y0 + 36),
+            fill=bcol,
+        )
+
+    # Animated telemetry metric card (upper-mid, clearing bottom ASS zone)
+    if hud_metric:
+        shown_metric = (
+            _format_animated_metric(hud_metric, smoothstep(min(1.0, prog * 1.25)))
+            if primary_motion == "hud_counter"
+            else hud_metric
+        )
+        mbb = draw.textbbox((0, 0), shown_metric, font=f_metric)
+        mw, mh = mbb[2] - mbb[0], mbb[3] - mbb[1]
+        card_w = min(width - 2 * hdr_x0, max(mw + 64, int(width * 0.48)))
+        card_h = mh + 52
+        card_x0 = hdr_x0
+        card_y0 = hdr_y0 + hdr_h + 18
+        draw.rounded_rectangle(
+            (card_x0, card_y0, card_x0 + card_w, card_y0 + card_h),
+            radius=12,
+            fill=(11, 20, 34, 198),
+            outline=amber,
+            width=2,
+        )
+        draw.text((card_x0 + 28, card_y0 + 16 - mbb[1]), shown_metric, font=f_metric, fill=amber)
+        # Progress gauge bar inside metric card
+        g_x0 = card_x0 + 28
+        g_x1 = card_x0 + card_w - 28
+        g_y = card_y0 + card_h - 16
+        draw.rounded_rectangle((g_x0, g_y - 4, g_x1, g_y + 4), radius=4, fill=(40, 62, 84, 180))
+        fill_x1 = g_x0 + max(8, int((g_x1 - g_x0) * smoothstep(min(1.0, prog * 1.15))))
+        draw.rounded_rectangle((g_x0, g_y - 4, fill_x1, g_y + 4), radius=4, fill=cyan)
+
+    # Subtle horizon tick marks on left/right edges
+    mid_y = int(height * 0.48)
+    for k in range(-3, 4):
+        ty = mid_y + k * 34
+        tlen = 24 if k == 0 else 12
+        draw.line((pad_x, ty, pad_x + tlen, ty), fill=cyan_soft, width=2)
+        draw.line((width - pad_x - tlen, ty, width - pad_x, ty), fill=cyan_soft, width=2)
+
+    return layer
+
+
+def render_d_hud_beat(
+    hud: dict[str, Any],
+    out_mp4: Path,
+    *,
+    beat_text: str = "",
+    duration_sec: float = DEFAULT_BEAT_CLIP_SEC,
+    assets_dir: Path | None = None,
+    width: int = 1080,
+    height: int = 1920,
+    fps: int = 30,
+    crf: int = 19,
+    preset: str = "veryfast",
+) -> dict[str, Any]:
+    """Render one (D_HUD) 9:16 What-If beat MP4 clip (1080x1920@30fps CFR)."""
+    dur_s = max(1.5, float(hud.get("clip_duration_sec") or duration_sec))
+    source_mode = str(hud.get("source_mode") or "").strip()
+    if source_mode not in ALLOWED_HUD_SOURCE_MODES:
+        raise ValueError(
+            f"source_mode D_HUD không hợp lệ: {source_mode!r}. Chỉ chấp nhận {ALLOWED_HUD_SOURCE_MODES}"
+        )
+    primary_motion = infer_primary_hud_motion(hud)
+    if source_mode == "still_to_hud_motion" and primary_motion == "flow_passthrough":
+        raise ValueError("source_mode='still_to_hud_motion' không được dùng primary_motion='flow_passthrough' (M-12)")
+
+    hud_label = unicodedata.normalize("NFC", str(hud.get("hud_label") or "").strip())
+    if not hud_label:
+        raise ValueError("Block 'hud' bắt buộc có 'hud_label' không rỗng")
+    if len(hud_label) > MAX_HUD_LABEL_CHARS:
+        raise ValueError(
+            f"hud_label vượt quá {MAX_HUD_LABEL_CHARS} ký tự ({len(hud_label)}): {hud_label!r}"
+        )
+    hud_metric = unicodedata.normalize("NFC", str(hud.get("hud_metric") or "").strip())
+    hud_cps = round(len(hud_label) / dur_s, 2)
+
+    raw_asset = str(hud.get("source_asset") or "").strip()
+    if not raw_asset:
+        raise ValueError("Block 'hud' bắt buộc có 'source_asset'")
+    asset_path = Path(raw_asset)
+    if not asset_path.is_file() and assets_dir is not None:
+        cand = assets_dir / raw_asset
+        if not cand.is_file():
+            cand = assets_dir / Path(raw_asset).name
+        asset_path = cand
+    if not asset_path.is_file():
+        raise FileNotFoundError(f"Không tìm thấy source_asset cho D_HUD: {raw_asset}")
+
+    expected_sha = str(hud.get("source_asset_sha256") or "").strip().lower()
+    if expected_sha:
+        actual_sha = _sha256_file(asset_path)
+        if actual_sha != expected_sha:
+            raise ValueError(f"source_asset SHA-256 mismatch ({asset_path.name}): {actual_sha} != {expected_sha}")
+
+    if source_mode == "flow_3d_clip":
+        if primary_motion == "flow_passthrough":
+            res = normalize_flow_clip_to_30fps(
+                asset_path,
+                out_mp4,
+                width=width,
+                height=height,
+                fps=fps,
+                duration_sec=hud.get("clip_duration_sec"),
+                keep_audio=True,
+                crf=crf,
+                preset=preset,
+            )
+            res.update(
+                {
+                    "template": "D_HUD",
+                    "source_mode": source_mode,
+                    "primary_motion": primary_motion,
+                    "hud_label": hud_label,
+                    "hud_metric": hud_metric,
+                    "hud_cps": hud_cps,
+                }
+            )
+            return res
+
+        # Normalize Flow 24fps->30fps first, then burn crisp HUD overlay while preserving 30fps CFR
+        with tempfile.TemporaryDirectory(prefix="dhud_flow_") as td:
+            td_path = Path(td)
+            norm_mp4 = td_path / "flow_norm.mp4"
+            norm_res = normalize_flow_clip_to_30fps(
+                asset_path,
+                norm_mp4,
+                width=width,
+                height=height,
+                fps=fps,
+                duration_sec=hud.get("clip_duration_sec"),
+                keep_audio=True,
+                crf=crf,
+                preset=preset,
+            )
+            hud_png = td_path / "hud_overlay.png"
+            overlay_img = _draw_hud_overlay_layer(
+                width,
+                height,
+                hud_label=hud_label,
+                hud_metric=hud_metric,
+                primary_motion=primary_motion,
+                prog=1.0,
+                t_sec=1.0,
+            )
+            overlay_img.save(hud_png)
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(norm_mp4),
+                "-i",
+                str(hud_png),
+                "-filter_complex",
+                f"[0:v][1:v]overlay=0:0:format=auto,fps={fps},format=yuv420p[v]",
+                "-map",
+                "[v]",
+            ]
+            if norm_res["has_audio"]:
+                cmd += ["-map", "0:a:0", "-c:a", "copy"]
+            else:
+                cmd += ["-an"]
+            cmd += [
+                "-r",
+                str(fps),
+                "-fps_mode",
+                "cfr",
+                "-c:v",
+                "libx264",
+                "-preset",
+                preset,
+                "-crf",
+                str(crf),
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                str(out_mp4),
+            ]
+            subprocess.run(cmd, check=True, capture_output=True, text=True)
+            out_info = probe_video_stream(out_mp4)
+            return {
+                "template": "D_HUD",
+                "source_mode": source_mode,
+                "primary_motion": primary_motion,
+                "out_mp4": str(out_mp4),
+                "resolution": f"{out_info['width']}x{out_info['height']}",
+                "fps": fps,
+                "r_frame_rate": out_info["r_frame_rate"],
+                "duration_sec": out_info["duration_sec"],
+                "has_audio": out_info["has_audio"],
+                "hud_label": hud_label,
+                "hud_metric": hud_metric,
+                "hud_cps": hud_cps,
+                "bytes": out_mp4.stat().st_size,
+                "sha256": _sha256_file(out_mp4),
+            }
+
+    # source_mode == "still_to_hud_motion": 100% code-driven dynamic HUD motion from locked still
+    with Image.open(asset_path) as raw_im:
+        src_rgb = raw_im.convert("RGB")
+
+    # Pre-scale base image with 12% margin for smooth 2.5D parallax & split_compare
+    pad_scale = 1.12
+    base_w = int(round(width * pad_scale))
+    base_h = int(round(height * pad_scale))
+    fit_box = subpixel_crop_box(src_rgb.width, src_rgb.height, base_w, base_h, 1.0)
+    base_rgb = src_rgb.resize((base_w, base_h), Image.Resampling.LANCZOS, box=fit_box)
+
+    # Pre-build blueprint/thermal alternate layer for split_compare
+    alt_rgb: Image.Image | None = None
+    if primary_motion == "split_compare":
+        gray = ImageOps.grayscale(base_rgb)
+        gray = ImageEnhance.Contrast(gray).enhance(1.45)
+        alt_rgb = ImageOps.colorize(gray, black=(8, 22, 40), mid=(28, 130, 175), white=(190, 248, 255))
+
+    # Pre-build subtle dark vignette + top/bottom contrast scrim so HUD text pops
+    scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(scrim)
+    for y in range(int(height * 0.28)):
+        alpha = int(145 * (1.0 - y / (height * 0.28)))
+        sdraw.line((0, y, width, y), fill=(6, 12, 22, alpha))
+    for y in range(int(height * 0.74), height):
+        alpha = int(165 * ((y - height * 0.74) / (height * 0.26)))
+        sdraw.line((0, y, width, y), fill=(6, 12, 22, alpha))
+
+    frames = max(2, int(round(dur_s * fps)))
+    proc = _open_ffmpeg_rawvideo_writer(out_mp4, width, height, fps, preset=preset, crf=crf)
+    assert proc.stdin is not None
+    try:
+        denom = float(max(1, frames - 1))
+        max_dx = base_w - width
+        max_dy = base_h - height
+        for f_idx in range(frames):
+            frac = f_idx / denom
+            t_sec = frac * dur_s
+            ease = smoothstep(frac)
+
+            if primary_motion == "parallax_zoom":
+                z = 1.0 + 0.08 * gentle_zoom_ease(frac)
+                crop_w = width / z
+                crop_h = height / z
+                ox = (base_w - crop_w) * (0.35 + 0.30 * ease)
+                oy = (base_h - crop_h) * (0.55 - 0.16 * ease)
+                bg_crop = base_rgb.resize(
+                    (width, height),
+                    Image.Resampling.BICUBIC,
+                    box=(ox, oy, ox + crop_w, oy + crop_h),
+                )
+            elif primary_motion == "split_compare" and alt_rgb is not None:
+                ox = int(round(max_dx * 0.5))
+                oy = int(round(max_dy * 0.5))
+                bg_crop = base_rgb.crop((ox, oy, ox + width, oy + height)).copy()
+                alt_crop = alt_rgb.crop((ox, oy, ox + width, oy + height))
+                wipe_x = max(1, min(width - 1, int(round(width * (0.12 + 0.76 * ease)))))
+                bg_crop.paste(alt_crop.crop((0, 0, wipe_x, height)), (0, 0))
+                wdraw = ImageDraw.Draw(bg_crop)
+                wdraw.line((wipe_x, 0, wipe_x, height), fill=(45, 226, 230), width=5)
+                wdraw.line((wipe_x - 2, 0, wipe_x - 2, height), fill=(255, 255, 255), width=2)
+            else:  # hud_counter
+                ox = int(round(max_dx * (0.42 + 0.16 * ease)))
+                oy = int(round(max_dy * (0.50 - 0.08 * math.sin(frac * math.pi))))
+                bg_crop = base_rgb.crop((ox, oy, ox + width, oy + height))
+
+            frame_rgba = bg_crop.convert("RGBA")
+            frame_rgba.alpha_composite(scrim)
+            hud_layer = _draw_hud_overlay_layer(
+                width,
+                height,
+                hud_label=hud_label,
+                hud_metric=hud_metric,
+                primary_motion=primary_motion,
+                prog=frac,
+                t_sec=t_sec,
+            )
+            frame_rgba.alpha_composite(hud_layer)
+            proc.stdin.write(frame_rgba.convert("RGB").tobytes())
+    finally:
+        _close_ffmpeg_writer(proc)
+
+    out_info = probe_video_stream(out_mp4)
+    return {
+        "template": "D_HUD",
+        "source_mode": source_mode,
+        "primary_motion": primary_motion,
+        "out_mp4": str(out_mp4),
+        "resolution": f"{out_info['width']}x{out_info['height']}",
+        "fps": fps,
+        "r_frame_rate": out_info["r_frame_rate"],
+        "pix_fmt": out_info["pix_fmt"],
+        "codec_name": out_info["codec_name"],
+        "duration_sec": out_info["duration_sec"],
+        "has_audio": out_info["has_audio"],
+        "hud_label": hud_label,
+        "hud_metric": hud_metric,
+        "hud_cps": hud_cps,
+        "bytes": out_mp4.stat().st_size,
+        "sha256": _sha256_file(out_mp4),
+    }
+
+
+# ============================================================================
 # EPISODE PRE-RENDERER -> SIDECAR `motion_plan.json` (0 changes to render.py)
 # ============================================================================
 
@@ -1506,6 +2058,24 @@ def main() -> None:
     p_fm.add_argument("--height", type=int, default=1080)
     p_fm.add_argument("--fps", type=int, default=30)
 
+    p_hud = sub.add_parser("d-hud", help="Render 1 beat (D_HUD) What-If 9:16 (1080x1920@30fps CFR)")
+    p_hud.add_argument("--spec-json", type=Path, required=True, help="File JSON chứa block hud")
+    p_hud.add_argument("--out-mp4", type=Path, required=True)
+    p_hud.add_argument("--assets-dir", type=Path, default=None)
+    p_hud.add_argument("--duration-sec", type=float, default=DEFAULT_BEAT_CLIP_SEC)
+    p_hud.add_argument("--width", type=int, default=1080)
+    p_hud.add_argument("--height", type=int, default=1920)
+    p_hud.add_argument("--fps", type=int, default=30)
+
+    p_nf = sub.add_parser("normalize-flow", help="Chuẩn hóa clip Flow 3D (24fps -> 30fps CFR 1080x1920)")
+    p_nf.add_argument("--src-mp4", type=Path, required=True)
+    p_nf.add_argument("--out-mp4", type=Path, required=True)
+    p_nf.add_argument("--duration-sec", type=float, default=None)
+    p_nf.add_argument("--width", type=int, default=1080)
+    p_nf.add_argument("--height", type=int, default=1920)
+    p_nf.add_argument("--fps", type=int, default=30)
+    p_nf.add_argument("--strip-audio", action="store_true")
+
     p_pl = sub.add_parser("plan", help="Pre-render toàn bộ beat (A)/(B1) của tập và xuất sidecar motion_plan.json")
     p_pl.add_argument("--script-json", type=Path, required=True)
     p_pl.add_argument("--out-dir", type=Path, required=True)
@@ -1555,6 +2125,31 @@ def main() -> None:
             width=args.width,
             height=args.height,
             fps=args.fps,
+        )
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+    elif args.cmd == "d-hud":
+        hud = json.loads(args.spec_json.read_text(encoding="utf-8"))
+        if "hud" in hud and isinstance(hud["hud"], dict):
+            hud = hud["hud"]
+        rep = render_d_hud_beat(
+            hud,
+            args.out_mp4,
+            duration_sec=args.duration_sec,
+            assets_dir=args.assets_dir,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+        )
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+    elif args.cmd == "normalize-flow":
+        rep = normalize_flow_clip_to_30fps(
+            args.src_mp4,
+            args.out_mp4,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+            duration_sec=args.duration_sec,
+            keep_audio=not args.strip_audio,
         )
         print(json.dumps(rep, ensure_ascii=False, indent=2))
     else:

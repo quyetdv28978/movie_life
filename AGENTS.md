@@ -154,3 +154,10 @@
   - **Video đã đăng giữ nguyên:** Không sửa lại, không re-render các video đã Public vì thiếu intro/outro.
   - **`qc_video`:** Thiếu intro/outro **KHÔNG phải lỗi** — không trả `[FIX]` vì lý do này. Checklist QC bỏ hẳn mục kiểm intro/outro.
   - **CĐ4 (`agy`):** Khi render/sửa pipeline, bỏ bước nối intro/outro khỏi `render.py`/job render; bản render mới không chứa 2 đoạn này. (Phần sửa code pipeline do `agy`/`techlead` thực hiện — rule này là căn cứ, không thay code.)
+
+- **M-17 (Quyet chốt 2026-12-11, #6989) — Chuẩn 3 ngăn thư mục VPS `movie_life` + tự xóa MP4 sau CĐ6:**
+  - **`01_templates/tpl_<ten_ngan>/`:** khuôn mẫu dựng video, bắt buộc kèm `preview.mp4` 10–15s + `meta.json` để hiện trên Tab `Kho Mẫu Video` của `/pipeline`. `support`/`editor` gom dần các khuôn mẫu (`anatomy`, `cinematic-film`, `render_t`…) vào đây, không di chuyển file đang được job chạy sử dụng.
+  - **`02_episodes/<kenh>__<slug>__<ti_le>__v<so>/`:** tập chính thức; **sau CĐ6 đồng bộ Drive và khớp SHA-256 xong thì xóa MP4 gốc trên VPS**, chỉ giữ `meta.json` + `thumb.jpg` + link Drive. Chưa khớp SHA Drive thì tuyệt đối không xóa MP4 gốc.
+  - **`99_scratch/tmp_<ticket>_<slug>/`:** mọi file nháp/test, `chunks/`, bản bị qc_video trả `[FIX]` đều nằm đây; cron `/etc/cron.d/movie-life-prune-scratch` tự xóa mục `> 72h` lúc 03:00 VN mỗi đêm. Không để file cần giữ quá 72h trong `99_scratch/`.
+  - **Cấm đặt tên tự do** (vd `sample_5413`, `trial_4476`) ngoài `99_scratch/`; thư mục mới phải thuộc 1 trong 3 ngăn trên đúng mẫu tên.
+  - **Đồng bộ:** quy ước này ghi tại `memory.rules_movie_life` (M-17) và `movie_life/AGENTS.md` trên VPS/repo; Tab `Kho Mẫu Video` + thanh `Ổ đĩa & Dọn rác VPS` trên `/pipeline` do `builder` làm PR (`web_per`, #6988) và `qa` test độc lập trước khi merge.

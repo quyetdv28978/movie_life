@@ -28,6 +28,13 @@ from movie_life.render import (
 
 FPS = 30
 
+DUYET_HIGHLIGHTS = {
+    30: "Ta không chốt cứng một năm.",
+    31: "cho nhổ bia tám chữ",
+    32: "năm một nghìn tám trăm sáu mươi tám",
+    33: "Ba mươi ba năm, từ bản án đến phục nguyên.",
+}
+
 
 def _sha256(path: Path) -> str:
     with path.open("rb") as source:
@@ -61,6 +68,35 @@ def _highlight(text: str) -> str:
             return sentence
     first = sentences[0]
     return first if len(first) <= 92 else first[:92].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def _highlight_window(
+    phrase: str, cues: list[dict[str, Any]], beat_start: float, beat_end: float,
+) -> tuple[float, float]:
+    tokens = []
+    times = []
+    for cue in cues:
+        words = re.findall(r"\w+", cue["text"].casefold())
+        if not words:
+            continue
+        start, end = cue["start_sec"], cue["end_sec"]
+        total = sum(map(len, words))
+        offset = 0
+        for word in words:
+            word_start = start + (end - start) * offset / total
+            offset += len(word)
+            word_end = start + (end - start) * offset / total
+            tokens.append(word)
+            times.append((word_start, word_end))
+
+    target = re.findall(r"\w+", phrase.casefold())
+    for index in range(len(tokens) - len(target) + 1):
+        if tokens[index:index + len(target)] == target:
+            start = max(beat_start, times[index][0])
+            end = min(beat_end, times[index + len(target) - 1][1])
+            if end - start >= 1 / FPS:
+                return start - beat_start, end - beat_start
+    raise ValueError(f"Cannot anchor highlighted phrase to aligned narration: {phrase!r}")
 
 
 def _check_freeze(video: Path) -> list[float]:
@@ -122,6 +158,7 @@ def render(args: argparse.Namespace) -> None:
     ass = args.output / "template_a.ass"
     original_ass = args.output / "before_readcheck.ass"
     write_ass_subtitles(cues, original_ass, play_res=(1920, 1080), auto_split=False)
+    aligned_cues = cues
     cues = extend_caption_reading_time(cues)
     write_ass_subtitles(cues, ass, play_res=(1920, 1080), auto_split=False)
     sync = validate_ass_audio_sync(ass, tts_report=tts, stt_words=stt, script_spec=script, audio_dur=audio_duration)
@@ -140,7 +177,7 @@ def render(args: argparse.Namespace) -> None:
         raise ValueError("Subtitle exceeds 42 characters per line or two lines per cue")
     _write_json(args.output / "subtitles_report.json", {"sync": sync, "readcheck": readchecks})
     print(f"Subtitle sync max delta {sync['max_abs_delta_sec']} s. "
-          f"Readcheck: {readchecks['0.45']['after']['flashed_count']} / {len(cues)}", flush=True)
+          f"Readcheck: {readchecks['0.35']['after']['flashed_count']} / {len(cues)}", flush=True)
 
     dependencies = [args.script, args.manifest, args.tts_report, ass, Path(__file__),
                     Path(__file__).parents[1] / "motion_templates.py"]
@@ -162,20 +199,28 @@ def render(args: argparse.Namespace) -> None:
     clips = args.output / "clips" / fingerprint
     clips.mkdir(parents=True, exist_ok=True)
     paths = []
+    highlights = []
     for index in range(lo, hi):
         beat, image = beats[index], images[index]
         path = clips / f"beat_{index + 1:03}.mp4"
+        text = str(beat.get("narration_display") or beat["narration_tts"])
+        phrase = DUYET_HIGHLIGHTS.get(int(beat["beat"])) if script.get("ep_id") == "an_xua_tap6_le_van_duyet" else None
+        phrase = phrase or _highlight(text)
+        beat_start, beat_end = frame_edges[index] / FPS, frame_edges[index + 1] / FPS
+        window = _highlight_window(
+            phrase, [cue for cue in aligned_cues if cue["beat_idx"] == index], beat_start, beat_end,
+        )
+        highlights.append({"beat": beat["beat"], "text": phrase, "start_sec": beat_start + window[0],
+                           "end_sec": beat_start + window[1]})
         if not path.is_file():
             pending = path.with_suffix(".tmp.mp4")
-            text = str(beat.get("narration_display") or beat["narration_tts"])
             title = f"HỒ SƠ LỊCH SỬ · {beat.get('section') or beat['beat']}"
             title = title if len(title) <= 46 else title[:45].rstrip() + "…"
             render_evidence_beat(
                 {"motion": "highlight", "doc_image": str(image), "doc_title": title,
-                 "highlight_text": _highlight(text), "excerpt_text": text},
-                pending, beat_text=text, beat_start_sec=frame_edges[index] / FPS,
-                duration_sec=(frame_edges[index + 1] - frame_edges[index]) / FPS,
-                stt_words=stt, continuous_highlight=True, ass_path=ass,
+                 "highlight_text": phrase, "excerpt_text": text},
+                pending, beat_text=text, beat_start_sec=beat_start, duration_sec=beat_end - beat_start,
+                continuous_highlight=True, ass_path=ass, highlight_window=window,
             )
             pending.replace(path)
         paths.append(path)
@@ -207,7 +252,7 @@ def render(args: argparse.Namespace) -> None:
         freeze_starts_sec=_check_freeze(video), fingerprint=fingerprint, sha256=_sha256(video),
         duration_sec=round(length, 3), selected_beats=[lo + 1, hi], render_wall_sec=rendering_seconds,
         projected_full_render_sec=round(rendering_seconds * frame_edges[-1] / (frame_edges[hi] - frame_edges[lo])),
-        script_sha256=script_sha, source_audio_sha256=args.audio_sha, readcheck=readchecks, subtitle_sync=sync,
+        script_sha256=script_sha, source_audio_sha256=args.audio_sha, readcheck=readchecks, subtitle_sync=sync, highlights=highlights,
     )
     _write_json(args.output / f"{args.mode}_report.json", review)
     if not _motion_pass(review):

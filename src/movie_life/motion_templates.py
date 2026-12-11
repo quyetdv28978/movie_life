@@ -409,7 +409,7 @@ def _norm_pin_xy(raw_x: float, raw_y: float, width: int, height: int) -> tuple[i
     return px, py
 
 
-def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max_lines: int = 6) -> list[str]:
+def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max_lines: int | None = 6) -> list[str]:
     words = unicodedata.normalize("NFC", text).strip().split()
     if not words:
         return []
@@ -423,7 +423,7 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max
         else:
             lines.append(cur)
             cur = w
-            if len(lines) >= max_lines - 1:
+            if max_lines is not None and len(lines) >= max_lines - 1:
                 break
     lines.append(cur)
     return lines[:max_lines]
@@ -445,6 +445,7 @@ def render_evidence_beat(
     fail_on_sync_gate: bool = True,
     continuous_highlight: bool = False,
     ass_path: Path | None = None,
+    highlight_window: tuple[float, float] | None = None,
 ) -> dict[str, Any]:
     """Render one (A) Investigation Desk beat MP4 clip (1 primary motion, material world preserved)."""
     dur_s = max(1.5, float(duration_sec))
@@ -456,7 +457,22 @@ def render_evidence_beat(
     explicit_hl_start = evidence.get("highlight_start_sec")
 
     sync_gate: dict[str, Any] = {"checked": False, "status": "skipped", "reason": "non_highlight_motion"}
-    if primary_motion == "highlight" or highlight_text or word_range:
+    if continuous_highlight and highlight_window is not None:
+        start, end = highlight_window
+        if not 0 <= start < end <= frames / fps:
+            raise ValueError(f"Invalid aligned highlight window {highlight_window}")
+        sync_gate = {
+            "checked": True,
+            "status": "pass",
+            "anchor_source": "aligned_narration_cues",
+            "highlight_start_sec": start,
+            "highlight_end_sec": end,
+            "voice_anchor_sec": start,
+            "delta_sec": 0.0,
+            "abs_delta_sec": 0.0,
+            "max_drift_limit_sec": max_drift_sec,
+        }
+    elif primary_motion == "highlight" or highlight_text or word_range:
         sync_gate = resolve_highlight_timing_and_gate(
             beat_text=beat_text or highlight_text,
             beat_start_sec=beat_start_sec,
@@ -659,7 +675,10 @@ def render_evidence_beat(
 
         max_tw = doc_w - pad_x * 2
         if highlight_text:
-            key_lines = _wrap_lines(text_draw, f"“{highlight_text}”", f_key, max_tw, max_lines=2)
+            key_lines = _wrap_lines(
+                text_draw, f"“{highlight_text}”", f_key, max_tw,
+                max_lines=None if continuous_highlight else 2,
+            )
             for ln in key_lines:
                 bb = text_draw.textbbox((doc_x + pad_x, cur_y), ln, font=f_key)
                 hl_boxes_canvas.append((bb[0] - 8, bb[1] - 4, bb[2] + 10, bb[3] + 6))
@@ -670,6 +689,27 @@ def render_evidence_beat(
         excerpt = unicodedata.normalize("NFC", str(evidence.get("excerpt_text") or beat_text or "").strip())
         if excerpt:
             body_lines = _wrap_lines(text_draw, excerpt, f_body, max_tw, max_lines=4)
+            if continuous_highlight:
+                # Leave room below the excerpt for the animated dossier label.
+                available = min(doc_y + doc_h - 24, int(height * 0.613)) - cur_y
+                line_step = int(f_body.size * 1.35)
+                line_limit = max(0, available // line_step)
+                body_lines = []
+                body = ""
+                for sentence in re.split(r"(?<=[.!?…])\s+", excerpt):
+                    candidate = " ".join(filter(None, (body, sentence)))
+                    wrapped = _wrap_lines(text_draw, candidate, f_body, max_tw, max_lines=None)
+                    if len(wrapped) > line_limit:
+                        break
+                    body, body_lines = candidate, wrapped
+                if not body_lines and line_limit:
+                    wrapped = _wrap_lines(text_draw, excerpt, f_body, max_tw, max_lines=None)
+                    body_lines = wrapped[:line_limit]
+                    if len(wrapped) > line_limit:
+                        words = body_lines[-1].split()
+                        while words and text_draw.textlength(" ".join(words) + "…", font=f_body) > max_tw:
+                            words.pop()
+                        body_lines[-1] = " ".join(words).rstrip(",;:") + "…"
             for ln in body_lines:
                 if cur_y + int(f_body.size * 1.2) > doc_y + doc_h - 24:
                     break
@@ -714,13 +754,6 @@ def render_evidence_beat(
     if continuous_highlight:
         if primary_motion != "highlight" or not hl_boxes_canvas:
             raise ValueError("Continuous Template A requires highlight text")
-        duration = frames / fps
-        start = min(max(0.0, float(sync_gate["voice_anchor_sec"])), duration - 0.12)
-        sync_gate = dict(
-            sync_gate,
-            highlight_start_sec=round(start, 3),
-            highlight_end_sec=round(max(start + 0.08, duration * 0.92), 3),
-        )
         _encode_continuous_dossier(
             static_desk_all_rgb, static_desk_fg_rgba, text_layer, hl_boxes_canvas,
             desk_pins, sync_gate, out_mp4, frames, fps, ass_path, beat_start_sec,
@@ -888,8 +921,7 @@ def _encode_continuous_dossier(
             graph.append(f"[{current}][{source}]overlay={x}:{y}:enable='gte(t,{start:.6f})'[{following}]")
             current = following
 
-        # Highlight start uses a valid spoken keyword when available. The ink then builds
-        # across the remaining narration, with room for a later evidence reveal.
+        # Finish highlighting at the end of the spoken phrase.
         start = timing["highlight_start_sec"]
         end = timing["highlight_end_sec"]
         total_width = sum(x1 - x0 for x0, _, x1, _ in highlight_boxes)

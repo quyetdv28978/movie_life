@@ -413,7 +413,7 @@ def _norm_pin_xy(raw_x: float, raw_y: float, width: int, height: int) -> tuple[i
     return px, py
 
 
-def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max_lines: int = 6) -> list[str]:
+def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max_lines: int | None = 6) -> list[str]:
     words = unicodedata.normalize("NFC", text).strip().split()
     if not words:
         return []
@@ -427,7 +427,7 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_w: int, max
         else:
             lines.append(cur)
             cur = w
-            if len(lines) >= max_lines - 1:
+            if max_lines is not None and len(lines) >= max_lines - 1:
                 break
     lines.append(cur)
     return lines[:max_lines]
@@ -447,6 +447,9 @@ def render_evidence_beat(
     fps: int = 30,
     max_drift_sec: float = DEFAULT_MAX_HIGHLIGHT_DRIFT_SEC,
     fail_on_sync_gate: bool = True,
+    continuous_highlight: bool = False,
+    ass_path: Path | None = None,
+    highlight_window: tuple[float, float] | None = None,
 ) -> dict[str, Any]:
     """Render one (A) Investigation Desk beat MP4 clip (1 primary motion, material world preserved)."""
     dur_s = max(1.5, float(duration_sec))
@@ -458,7 +461,22 @@ def render_evidence_beat(
     explicit_hl_start = evidence.get("highlight_start_sec")
 
     sync_gate: dict[str, Any] = {"checked": False, "status": "skipped", "reason": "non_highlight_motion"}
-    if primary_motion == "highlight" or highlight_text or word_range:
+    if continuous_highlight and highlight_window is not None:
+        start, end = highlight_window
+        if not 0 <= start < end <= frames / fps:
+            raise ValueError(f"Invalid aligned highlight window {highlight_window}")
+        sync_gate = {
+            "checked": True,
+            "status": "pass",
+            "anchor_source": "aligned_narration_cues",
+            "highlight_start_sec": start,
+            "highlight_end_sec": end,
+            "voice_anchor_sec": start,
+            "delta_sec": 0.0,
+            "abs_delta_sec": 0.0,
+            "max_drift_limit_sec": max_drift_sec,
+        }
+    elif primary_motion == "highlight" or highlight_text or word_range:
         sync_gate = resolve_highlight_timing_and_gate(
             beat_text=beat_text or highlight_text,
             beat_start_sec=beat_start_sec,
@@ -502,6 +520,7 @@ def render_evidence_beat(
     pin_coords: dict[str, tuple[int, int]] = {}
     resolved_links: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
+    desk_pins: list[tuple[int, int]] = []
     if primary_motion == "red_string" and len(pins_raw) >= 2:
         # Multi-pin investigation board layout: pinned archival evidence cards connected by crimson thread
         card_w = int(width * (0.38 if is_vertical else 0.24))
@@ -621,7 +640,9 @@ def render_evidence_beat(
             f_cap = _load_font(_FONT_DOC_CANDIDATES, int(height * 0.019))
             pdraw.text((22, 24 + ih), "Ảnh minh họa", font=f_cap, fill=(78, 62, 48, 225))
             _paste_card_with_shadow(fg_layer, ph_frame, (ph_x, ph_y), angle_deg=-1.6)
-            _draw_push_pin(fg_draw, ph_x + ph_card_w // 2, ph_y + 14, radius=13, crimson=False)
+            desk_pins.append((ph_x + ph_card_w // 2, ph_y + 14))
+            if not continuous_highlight:
+                _draw_push_pin(fg_draw, *desk_pins[-1], radius=13, crimson=False)
 
             doc_w = int(width * 0.46)
             doc_h = int(height * 0.56)
@@ -635,7 +656,9 @@ def render_evidence_beat(
 
         paper = _build_parchment_card(doc_w, doc_h, seed=42)
         _paste_card_with_shadow(fg_layer, paper, (doc_x, doc_y), angle_deg=0.0)
-        _draw_push_pin(fg_draw, doc_x + doc_w // 2, doc_y + 16, radius=14, crimson=True)
+        desk_pins.append((doc_x + doc_w // 2, doc_y + 16))
+        if not continuous_highlight:
+            _draw_push_pin(fg_draw, *desk_pins[-1], radius=14, crimson=True)
 
         # Render header + excerpt + highlight phrase onto text_layer (so multiply ink sits BETWEEN paper and dark ink text!)
         pad_x = int(doc_w * 0.08)
@@ -656,7 +679,10 @@ def render_evidence_beat(
 
         max_tw = doc_w - pad_x * 2
         if highlight_text:
-            key_lines = _wrap_lines(text_draw, f"“{highlight_text}”", f_key, max_tw, max_lines=2)
+            key_lines = _wrap_lines(
+                text_draw, f"“{highlight_text}”", f_key, max_tw,
+                max_lines=None if continuous_highlight else 2,
+            )
             for ln in key_lines:
                 bb = text_draw.textbbox((doc_x + pad_x, cur_y), ln, font=f_key)
                 hl_boxes_canvas.append((bb[0] - 8, bb[1] - 4, bb[2] + 10, bb[3] + 6))
@@ -667,6 +693,27 @@ def render_evidence_beat(
         excerpt = unicodedata.normalize("NFC", str(evidence.get("excerpt_text") or beat_text or "").strip())
         if excerpt:
             body_lines = _wrap_lines(text_draw, excerpt, f_body, max_tw, max_lines=4)
+            if continuous_highlight:
+                # Leave room below the excerpt for the animated dossier label.
+                available = min(doc_y + doc_h - 24, int(height * 0.613)) - cur_y
+                line_step = int(f_body.size * 1.35)
+                line_limit = max(0, available // line_step)
+                body_lines = []
+                body = ""
+                for sentence in re.split(r"(?<=[.!?…])\s+", excerpt):
+                    candidate = " ".join(filter(None, (body, sentence)))
+                    wrapped = _wrap_lines(text_draw, candidate, f_body, max_tw, max_lines=None)
+                    if len(wrapped) > line_limit:
+                        break
+                    body, body_lines = candidate, wrapped
+                if not body_lines and line_limit:
+                    wrapped = _wrap_lines(text_draw, excerpt, f_body, max_tw, max_lines=None)
+                    body_lines = wrapped[:line_limit]
+                    if len(wrapped) > line_limit:
+                        words = body_lines[-1].split()
+                        while words and text_draw.textlength(" ".join(words) + "…", font=f_body) > max_tw:
+                            words.pop()
+                        body_lines[-1] = " ".join(words).rstrip(",;:") + "…"
             for ln in body_lines:
                 if cur_y + int(f_body.size * 1.2) > doc_y + doc_h - 24:
                     break
@@ -707,6 +754,17 @@ def render_evidence_beat(
         hl_roi = (rx0, ry0, rx1, ry1)
         hl_base_patch_rgb = static_desk_fg_rgba.crop(hl_roi).convert("RGB")
         hl_text_patch_rgba = text_layer.crop(hl_roi)
+
+    if continuous_highlight:
+        if primary_motion != "highlight" or not hl_boxes_canvas:
+            raise ValueError("Continuous Template A requires highlight text")
+        _encode_continuous_dossier(
+            static_desk_all_rgb, static_desk_fg_rgba, text_layer, hl_boxes_canvas,
+            desk_pins, sync_gate, out_mp4, frames, fps, ass_path, beat_start_sec,
+        )
+        return _evidence_clip_report(
+            out_mp4, dur_s, width, height, fps, primary_motion, doc_img_path, sync_gate,
+        )
 
     proc = _open_ffmpeg_rawvideo_writer(out_mp4, width, height, fps)
     assert proc.stdin is not None
@@ -796,6 +854,15 @@ def render_evidence_beat(
     finally:
         _close_ffmpeg_writer(proc)
 
+    return _evidence_clip_report(
+        out_mp4, dur_s, width, height, fps, primary_motion, doc_img_path, sync_gate,
+    )
+
+
+def _evidence_clip_report(
+    out_mp4: Path, dur_s: float, width: int, height: int, fps: int,
+    primary_motion: str, doc_img_path: Path | None, sync_gate: dict[str, Any],
+) -> dict[str, Any]:
     return {
         "template": "A_evidence",
         "primary_motion": primary_motion,
@@ -808,6 +875,130 @@ def render_evidence_beat(
         "doc_image_used": str(doc_img_path) if doc_img_path else None,
         "sync_gate": sync_gate,
     }
+
+
+def _encode_continuous_dossier(
+    desk: Image.Image,
+    desk_without_text: Image.Image,
+    text_layer: Image.Image,
+    highlight_boxes: list[tuple[int, int, int, int]],
+    pins: list[tuple[int, int]],
+    timing: dict[str, Any],
+    out_mp4: Path,
+    frames: int,
+    fps: int,
+    ass_path: Path | None,
+    beat_start_sec: float,
+) -> None:
+    """Rasterize the existing layout once and animate its layers in FFmpeg."""
+    width, height = desk.size
+    duration = frames / fps
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out_mp4.parent) as workspace:
+        layers = Path(workspace)
+        base = layers / "desk.png"
+        desk.save(base)
+        args = ["ffmpeg", "-y", "-v", "error", "-filter_complex_threads", "2",
+                "-loop", "1", "-framerate", str(fps), "-i", str(base)]
+        graph = ["[0:v]format=yuv420p[desk]"]
+        current = "desk"
+        layer_number = 0
+
+        def overlay(layer: Image.Image, x: int, y: int, start: float, end: float | None = None) -> None:
+            nonlocal current, layer_number
+            layer_number += 1
+            path = layers / f"layer-{layer_number}.png"
+            layer.save(path)
+            args.extend(["-framerate", str(fps), "-i", str(path)])
+            source = f"layer{layer_number}"
+            if end is None:
+                graph.append(f"[{layer_number}:v]format=yuva420p[{source}]")
+            else:
+                # Repeat the small layer before evaluating its time-dependent alpha mask.
+                alpha = f"alpha(X,Y)*clip((T-{start:.6f})/{end-start:.6f}*W-X,0,1)"
+                graph.append(
+                    f"[{layer_number}:v]format=rgba,loop=-1:1:0,setpts=N/{fps}/TB,"
+                    f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='{alpha}',"
+                    f"format=yuva420p[{source}]"
+                )
+            following = f"desk{layer_number}"
+            graph.append(f"[{current}][{source}]overlay={x}:{y}:enable='gte(t,{start:.6f})'[{following}]")
+            current = following
+
+        # Finish highlighting at the end of the spoken phrase.
+        start = timing["highlight_start_sec"]
+        end = timing["highlight_end_sec"]
+        total_width = sum(x1 - x0 for x0, _, x1, _ in highlight_boxes)
+        swept = 0
+        for x0, y0, x1, y1 in highlight_boxes:
+            rx = max(0, x0 - x0 % 2)
+            ry = max(0, y0 - y0 % 2)
+            bounds = (rx, ry, min(width, x1 + 2), min(height, y1 + 2))
+            ink = Image.new("RGB", (bounds[2] - rx, bounds[3] - ry), (255, 255, 255))
+            ImageDraw.Draw(ink).rounded_rectangle(
+                (x0 - rx, y0 - ry, x1 - rx, y1 - ry), radius=6, fill=(238, 174, 68),
+            )
+            patch = ImageChops.multiply(desk_without_text.crop(bounds).convert("RGB"), ink).convert("RGBA")
+            patch.alpha_composite(text_layer.crop(bounds))
+            line_start = start + (end - start) * swept / total_width
+            swept += x1 - x0
+            line_end = start + (end - start) * swept / total_width
+            overlay(patch, rx, ry, line_start, line_end)
+
+        if len(pins) == 2:
+            (x0, y0), (x1, y1) = pins
+            left, top = (x0 + 8) // 2 * 2, (min(y0, y1) - 4) // 2 * 2
+            thread = Image.new("RGBA", (x1 - left - 7, max(y0, y1) - top + 24))
+            points = [(0, y0 - top), (thread.width // 2, max(y0, y1) - top + 15),
+                      (thread.width - 1, y1 - top)]
+            draw = ImageDraw.Draw(thread)
+            draw.line([(x, y + 3) for x, y in points], fill=(40, 18, 12, 130), width=5)
+            draw.line(points, fill=(170, 36, 40, 235), width=3)
+            overlay(thread, left, top, duration * 0.36, duration * 0.74)
+        for index, (x, y) in enumerate(pins):
+            pin = Image.new("RGBA", (48, 48))
+            _draw_push_pin(ImageDraw.Draw(pin), 24, 24, radius=13, crimson=index > 0)
+            cue = min(duration * 0.32, start) if index == 0 else duration * 0.36
+            overlay(pin, (x - 24) // 2 * 2, (y - 24) // 2 * 2, cue)
+        if len(pins) == 2:
+            label_width = max(52, int(width * 0.115))
+            label_height = max(15, int(height * 0.039))
+            label = Image.new("RGBA", (label_width, label_height))
+            label_draw = ImageDraw.Draw(label)
+            label_draw.rounded_rectangle(
+                (0, 0, label_width - 1, label_height - 1), radius=4,
+                fill=(236, 212, 164, 250), outline=(140, 48, 36, 225), width=2,
+            )
+            label_font = _load_font(_FONT_DOC_BOLD_CANDIDATES, max(8, int(label_height * 0.48)))
+            label_draw.text(
+                (label_width // 2, label_height // 2), "THẺ HỒ SƠ",
+                anchor="mm", font=label_font, fill=(126, 42, 33, 245),
+            )
+            overlay(label, int(width * 0.77) // 2 * 2, int(height * 0.622) // 2 * 2,
+                    duration * 0.73, duration * 0.83)
+
+        # Floating-point affine coordinates give genuine subpixel motion at 30 fps.
+        # The desk margins absorb the crop without cutting either dossier column.
+        progress = f"on/{max(1, frames - 1)}"
+        left = f"W*(0.014+0.024*{progress})"
+        right = f"W*(0.986+0.006*{progress})"
+        top = f"H*(0.014+0.018*{progress})"
+        bottom = f"H*(0.986)"
+        graph.append(
+            f"[{current}]perspective=x0={left}:y0={top}:x1={right}:y1={top}:"
+            f"x2={left}:y2={bottom}:x3={right}:y3={bottom}:eval=frame,setsar=1[camera]"
+        )
+        if ass_path is not None:
+            from movie_life.render import _escape_ffmpeg_filter_path
+
+            ass = _escape_ffmpeg_filter_path(ass_path)
+            graph.append(f"[camera]setpts=PTS+{beat_start_sec:.9f}/TB,ass='{ass}',setpts=PTS-STARTPTS[out]")
+        else:
+            graph.append("[camera]null[out]")
+        args += ["-filter_complex", ";".join(graph), "-map", "[out]", "-frames:v", str(frames),
+                 "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "19",
+                 "-g", str(fps * 6), "-pix_fmt", "yuv420p", str(out_mp4)]
+        subprocess.run(args, check=True)
 
 
 # ============================================================================

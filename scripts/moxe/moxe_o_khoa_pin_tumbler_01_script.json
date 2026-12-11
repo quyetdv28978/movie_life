@@ -1,0 +1,232 @@
+{
+  "title": "Vì sao chìa sai không mở được ổ khóa pin?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Shorts 01",
+  "ep_id": "moxe_o_khoa_pin_tumbler_01",
+  "format": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+  "duration_sec": 55,
+  "duration_target_s": 55,
+  "target_word_count": 150,
+  "actual_word_count": 145,
+  "beats_count": 7,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "thuật ngữ kỹ thuật đọc theo glossary: pin chặn, đường cắt, lõi khóa",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Cơ chế chính: thường năm hoặc sáu lỗ pin; pin chìa dài khác nhau theo răng chìa; pin chặn và lò xo; điểm cắt (shear point) giữa lõi và vỏ; chìa đúng nâng pin để khe pin trùng điểm cắt, lõi xoay được; chìa sai pin lệch, lõi bị chặn."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockwiki",
+      "title": "Pin tumbler",
+      "url": "https://www.lockwiki.com/index.php/Pin_tumbler",
+      "note": "Thành phần: pin chìa, pin chặn, lò xo, lõi, vỏ; nguyên tắc: lò xo đẩy chồng pin về vị trí mặc định, pin chặn chặn lõi xoay; mọi chồng pin phải thẳng hàng tại đường cắt thì lõi mới xoay và kéo chốt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lock School",
+      "title": "The Locksmith's Handbook — How Locks Work",
+      "url": "https://lock.school/handbook/",
+      "note": "Lõi xoay trong vỏ cố định; mỗi ngăn chứa pin chìa dưới, pin chặn trên, lò xo đè xuống; pin chặn lấn qua đường cắt khi chưa tra chìa thì lõi không xoay; chìa đúng nâng mọi chồng pin để khe pin trùng đường cắt."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Đã đối chiếu: số ngăn thường năm hoặc sáu; pin chặn lấn đường cắt khi khóa; chìa đúng căn khe pin tại điểm cắt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockwiki",
+      "title": "Pin tumbler",
+      "url": "https://www.lockwiki.com/index.php/Pin_tumbler",
+      "note": "Đã đối chiếu: ba phần mỗi chồng pin (pin chìa, pin chặn, lò xo); lõi xoay kéo chốt khi mọi pin thẳng hàng tại đường cắt."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "pin chặn",
+      "original": "driver pin",
+      "tts": "pin chặn"
+    },
+    {
+      "name": "đường cắt",
+      "original": "shear line",
+      "tts": "đường cắt"
+    },
+    {
+      "name": "lõi khóa",
+      "original": "plug",
+      "tts": "lõi khóa"
+    },
+    {
+      "name": "pin chìa",
+      "original": "key pin",
+      "tts": "pin chìa"
+    },
+    {
+      "name": "pin-tumbler",
+      "original": "pin tumbler",
+      "tts": "pin tăm-bờ-lơ"
+    }
+  ],
+  "narration_tts": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích. Bên trong ổ khóa có một hàng ngăn nhỏ, thường năm hoặc sáu ngăn, mỗi ngăn chứa một chồng pin. Mỗi chồng pin có ba phần, pin dưới chạm chìa, pin trên gọi là pin chặn, và lò xo đè cả chồng xuống. Khi chưa tra chìa, lò xo đẩy pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ, ổ khóa đứng yên. Tra chìa đúng, từng răng chìa nâng đúng một chồng pin, tới mức khe giữa hai pin trùng đúng đường cắt. Không còn pin nào lấn qua đường cắt, lõi khóa xoay được, kéo chốt cửa lùi vào, cửa mở ra. Chìa sai nâng lệch, một pin vẫn ghim chặt. Ổ khóa không nhận mặt chìa, nó chỉ đo chiều cao từng răng. Theo dõi kênh để xem tập sau.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Chìa sai không mở",
+      "start_sec": 0,
+      "duration_sec": 3,
+      "narration_display": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích.",
+      "narration_tts": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 3,
+      "t_start": 0,
+      "t_end": 3,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bàn tay vẽ tay tra chìa vào ổ khóa vẽ tay trên nền trắng, tay vặn chìa nhưng ổ khóa đứng yên, dấu chấm hỏi vẽ tay hiện lên; lớp ổ khóa mới hiện rõ, nền mờ dần; không chữ trong ảnh, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 2,
+      "section": "Bên trong ổ khóa",
+      "start_sec": 3,
+      "duration_sec": 8,
+      "narration_display": "Bên trong ổ khóa có một hàng ngăn nhỏ, thường năm hoặc sáu ngăn, mỗi ngăn chứa một chồng pin.",
+      "narration_tts": "Bên trong ổ khóa có một hàng ngăn nhỏ, thường năm hoặc sáu ngăn, mỗi ngăn chứa một chồng pin.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 11,
+      "t_start": 3,
+      "t_end": 11,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion tách lớp ổ khóa: vỏ ổ khóa tách ra, lộ hàng ngăn pin nhỏ xếp dọc bên trong, từng ngăn sáng lần lượt theo lời; bàn tay vẽ khoanh từng ngăn; không chữ trong ảnh, không slideshow ảnh tĩnh"
+    },
+    {
+      "beat": 3,
+      "section": "Lò xo giữ pin",
+      "start_sec": 11,
+      "duration_sec": 8,
+      "narration_display": "Mỗi chồng pin có ba phần, pin dưới chạm chìa, pin trên gọi là pin chặn, và lò xo đè cả chồng xuống.",
+      "narration_tts": "Mỗi chồng pin có ba phần, pin dưới chạm chìa, pin trên gọi là pin chặn, và lò xo đè cả chồng xuống.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 19,
+      "t_start": 11,
+      "t_end": 19,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion phóng to một ngăn pin: pin dưới, pin chặn và lò xo tách thành ba lớp hiện lần lượt, lò xo vẽ tay nén xuống đè cả chồng pin; lớp mới hiện, lớp sau mờ đi; không chữ trong ảnh"
+    },
+    {
+      "beat": 4,
+      "section": "Pin chặn ghim lõi",
+      "start_sec": 19,
+      "duration_sec": 9,
+      "narration_display": "Khi chưa tra chìa, lò xo đẩy pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ, ổ khóa đứng yên.",
+      "narration_tts": "Khi chưa tra chìa, lò xo đẩy pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ, ổ khóa đứng yên.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 28,
+      "t_start": 19,
+      "t_end": 28,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion cắt ngang ổ khóa: lò xo đẩy pin chặn lấn qua đường cắt giữa lõi khóa và vỏ, đường cắt hiện rõ, lõi khóa bị ghim không xoay được; bàn tay vẽ gạch chéo chuyển động xoay; không chữ trong ảnh"
+    },
+    {
+      "beat": 5,
+      "section": "Răng chìa nâng pin",
+      "start_sec": 28,
+      "duration_sec": 8,
+      "narration_display": "Tra chìa đúng, từng răng chìa nâng đúng một chồng pin, tới mức khe giữa hai pin trùng đúng đường cắt.",
+      "narration_tts": "Tra chìa đúng, từng răng chìa nâng đúng một chồng pin, tới mức khe giữa hai pin trùng đúng đường cắt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 36,
+      "t_start": 28,
+      "t_end": 36,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion: chìa trượt vào rãnh khóa, từng răng chìa nâng từng chồng pin lên, khe giữa pin dưới và pin chặn dừng đúng đường cắt, các lớp pin thẳng hàng lần lượt; tay vẽ đồng bộ với lời; không chữ trong ảnh"
+    },
+    {
+      "beat": 6,
+      "section": "Lõi xoay chốt mở",
+      "start_sec": 36,
+      "duration_sec": 9,
+      "narration_display": "Không còn pin nào lấn qua đường cắt, lõi khóa xoay được, kéo chốt cửa lùi vào, cửa mở ra.",
+      "narration_tts": "Không còn pin nào lấn qua đường cắt, lõi khóa xoay được, kéo chốt cửa lùi vào, cửa mở ra.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 45,
+      "t_start": 36,
+      "t_end": 45,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion: đường cắt thông suốt, lõi khóa xoay, cam ở đuôi lõi kéo chốt cửa lùi vào trong, cánh cửa vẽ tay mở ra; lớp chốt cũ mờ dần rồi biến mất; không chữ trong ảnh"
+    },
+    {
+      "beat": 7,
+      "section": "Ổ khóa chỉ đo răng",
+      "start_sec": 45,
+      "duration_sec": 10,
+      "narration_display": "Chìa sai nâng lệch, một pin vẫn ghim chặt. Ổ khóa không nhận mặt chìa, nó chỉ đo chiều cao từng răng. Theo dõi kênh để xem tập sau.",
+      "narration_tts": "Chìa sai nâng lệch, một pin vẫn ghim chặt. Ổ khóa không nhận mặt chìa, nó chỉ đo chiều cao từng răng. Theo dõi kênh để xem tập sau.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không slideshow ảnh tĩnh, không người que, không origami",
+      "end_sec": 55,
+      "t_start": 45,
+      "t_end": 55,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): Bang Motion so sánh hai chìa: chìa sai nâng lệch, một pin chặn vẫn ghim qua đường cắt, ổ khóa đứng yên; chuyển sang chìa đúng mở cửa, hình ảnh khép lại bằng ổ khóa vẽ tay; không chữ trong ảnh, không slideshow ảnh tĩnh"
+    }
+  ],
+  "full_script": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích. Bên trong ổ khóa có một hàng ngăn nhỏ, thường năm hoặc sáu ngăn, mỗi ngăn chứa một chồng pin. Mỗi chồng pin có ba phần, pin dưới chạm chìa, pin trên gọi là pin chặn, và lò xo đè cả chồng xuống. Khi chưa tra chìa, lò xo đẩy pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ, ổ khóa đứng yên. Tra chìa đúng, từng răng chìa nâng đúng một chồng pin, tới mức khe giữa hai pin trùng đúng đường cắt. Không còn pin nào lấn qua đường cắt, lõi khóa xoay được, kéo chốt cửa lùi vào, cửa mở ra. Chìa sai nâng lệch, một pin vẫn ghim chặt. Ổ khóa không nhận mặt chìa, nó chỉ đo chiều cao từng răng. Theo dõi kênh để xem tập sau.",
+  "full_script_tts": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích. Bên trong ổ khóa có một hàng ngăn nhỏ, thường năm hoặc sáu ngăn, mỗi ngăn chứa một chồng pin. Mỗi chồng pin có ba phần, pin dưới chạm chìa, pin trên gọi là pin chặn, và lò xo đè cả chồng xuống. Khi chưa tra chìa, lò xo đẩy pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ, ổ khóa đứng yên. Tra chìa đúng, từng răng chìa nâng đúng một chồng pin, tới mức khe giữa hai pin trùng đúng đường cắt. Không còn pin nào lấn qua đường cắt, lõi khóa xoay được, kéo chốt cửa lùi vào, cửa mở ra. Chìa sai nâng lệch, một pin vẫn ghim chặt. Ổ khóa không nhận mặt chìa, nó chỉ đo chiều cao từng răng. Theo dõi kênh để xem tập sau.",
+  "cta_cue": {
+    "position": "Cuối beat 7",
+    "cta_cue_display": "Theo dõi Mổ Xẻ Thiết Bị để xem lần sau mổ thiết bị nào.",
+    "cta_cue_tts": "Theo dõi Mổ Xẻ Thiết Bị để xem lần sau mổ thiết bị nào.",
+    "note": "Cuối beat 7: CTA nhẹ, không đọc cứng tên kênh trong narration_tts; ý dễ nhớ kết tập là ổ khóa chỉ đo chiều cao từng răng chìa."
+  },
+  "hook_title": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích",
+  "written_by": "writer",
+  "ref": "Hub #6510 (techlead [GO] triển Mổ Xẻ theo mẫu ổ khóa) + #6521 (techlead chốt ep_id moxe_o_khoa_pin_tumbler_01, Shorts 45-55s) + #6303/#6338 (mẫu ổ khóa pin-tumbler 15s đã qc ĐẠT)",
+  "style": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); cấm người que, cấm origami, cấm slideshow ảnh tĩnh, cấm nhân vật 3D",
+  "style_analysis": "Góc kể theo #6521: hook ba giây đầu bằng nghịch lý chìa sai tra vừa mà không mở được, rồi tách lớp ổ khóa theo Bang Motion: lò xo giữ pin, răng chìa nâng pin tới đường cắt, lõi xoay kéo chốt mở; kết bằng ý dễ nhớ ổ khóa chỉ đo chiều cao từng răng và CTA nhẹ.",
+  "brief_from": "techlead",
+  "brief_task_id": "6510/6521",
+  "disclaimer": "Kịch bản giải thích cơ chế ổ khóa pin-tumbler theo nguồn tham khảo đã đối chiếu; chỉ dùng chi tiết đã xác minh (số ngăn thường năm hoặc sáu, ba phần mỗi chồng pin, đường cắt, lõi xoay kéo chốt). Không nêu số liệu hay chi tiết chưa xác minh.",
+  "compliance_notes": [
+    "M-11: giọng VieNeu Hải Đăng; ghi nguồn giọng VieNeu v3 Turbo (Apache-2.0) trong mô tả video khi đăng.",
+    "M-12: Whiteboard vẽ tay + Bang Motion tách lớp (exploded teardown); lớp mới hiện, lớp sau mờ/biến mất; cấm người que, cấm origami, cấm slideshow ảnh tĩnh, cấm nhân vật 3D.",
+    "M-16: bỏ intro/outro; video mở thẳng vào hook, kết ở beat cuối.",
+    "Shorts dọc 45-55 giây (55 giây), hook ba giây đầu; chưa làm tập dài, chờ Quyết duyệt Shorts này theo #6521.",
+    "HOLD Public: không tự đăng; xong ghi Chờ duyệt (pipeline not_uploaded), trình Quyết duyệt đăng riêng.",
+    "Theo #6521: chưa có CĐ0 duyệt thì editor chưa vẽ; CĐ0 này gửi research kiểm 1 lần trước khi bàn giao editor/AGY."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô; số đếm viết thành chữ (năm, sáu, ba)",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "Shorts: 7 section, mỗi section 4-5 từ; không áp dụng chương YouTube tập dài",
+    "gate5_glossary_tts": "5 mục đều có tts",
+    "gate6_sources": "3 sources, 2 fact_check_sources (Wikipedia, Lockwiki, Lock School)",
+    "gate7_ky_an": "không áp dụng (không phải Kỳ Án)",
+    "gate8_book": "không áp dụng (không phải Một Ý Đổi Đời)",
+    "gate9_sensitive": "không áp dụng; không nội dung graphic/nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Vì sao chìa sai không mở được ổ khóa pin?",
+      "beat_range": [
+        1,
+        7
+      ],
+      "start_sec": 0,
+      "end_sec": 55,
+      "duration_sec": 55,
+      "start_beat": 1,
+      "end_beat": 7,
+      "hook_title": "Chìa sai tra vừa khít, vặn mãi không nhúc nhích",
+      "cta_text": "Theo dõi Mổ Xẻ Thiết Bị để xem lần sau mổ thiết bị nào."
+    }
+  ]
+}

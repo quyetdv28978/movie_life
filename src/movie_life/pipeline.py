@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from typing import Callable
 import unicodedata
 
+from .pipeline_runner import TTS_PRESETS, render_motion_episode
 from .validate_script_json import sha256_file
 
 
@@ -47,7 +48,7 @@ MOTION_ASSETS = {
 # A runner receives the validated script and manifest paths plus a staging MP4 path.
 # It must finish CĐ2–CĐ4 and self-review before returning.
 Runner = Callable[[Path, Path, Path], None]
-RUNNERS: dict[str, Runner] = {}
+RUNNERS: dict[str, Runner] = {lane: render_motion_episode for lane in TTS_PRESETS}
 
 
 class PipelineError(ValueError):
@@ -169,13 +170,13 @@ def _validate_manifest(
     lane: str,
     script_sha256: str,
     expected_beats: set[tuple[str, int | str]],
-) -> None:
+) -> dict:
     incoming = path.parent.resolve()
     if not path.is_file():
         raise PipelineError(f"cd1 manifest missing: {path}")
     if not path.resolve().is_relative_to(incoming):
         raise PipelineError("CĐ1 manifest path must stay inside incoming/")
-    manifest, _ = _load_object(path)
+    manifest, manifest_raw = _load_object(path)
     if type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 1:
         raise PipelineError("CĐ1 manifest schema_version must be 1")
     if manifest.get("ep_id") != ep_id or manifest.get("lane") != lane:
@@ -204,17 +205,28 @@ def _validate_manifest(
         _validate_asset(item, incoming, label)
     if remaining:
         raise PipelineError(f"CĐ1 manifest is missing {len(remaining)} beat(s)")
+    if path.read_bytes() != manifest_raw:
+        raise PipelineError("CĐ1 manifest changed during validation")
+    return {"ep_id": ep_id, "lane": lane, "script_sha256": script_sha256,
+            "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+            "beats_checked": len(expected_beats)}
 
 
-def run_episode(ep_id: str, repo_root: Path, runners: dict[str, Runner]) -> Path:
+def run_episode(
+    ep_id: str, repo_root: Path, runners: dict[str, Runner],
+    expected_sha256: str | None = None,
+) -> Path:
     episode_dir = repo_root / "work" / ep_id
     script_path = episode_dir / f"{ep_id}_script.json"
     if not script_path.is_file():
         raise PipelineError(f"Missing script.json: {script_path}")
     script, raw = _load_object(script_path)
     lane, beats = _validate_script(script, ep_id)
+    sha256 = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and sha256 != expected_sha256:
+        raise PipelineError("CĐ0 raw SHA-256 differs from the Hub approval")
     manifest_path = episode_dir / "incoming" / "manifest_cd1.json"
-    _validate_manifest(manifest_path, ep_id, lane, hashlib.sha256(raw).hexdigest(), beats)
+    receipt = _validate_manifest(manifest_path, ep_id, lane, sha256, beats)
     if lane not in runners:
         raise PipelineError(f"unsupported lane / runner missing: {lane}")
 
@@ -226,6 +238,11 @@ def run_episode(ep_id: str, repo_root: Path, runners: dict[str, Runner]) -> Path
         runners[lane](script_path, manifest_path, staged)
         if not staged.is_file() or staged.is_symlink() or staged.stat().st_size == 0:
             raise PipelineError(f"runner produced no MP4 for {ep_id}")
+        if sha256_file(script_path) != sha256 or sha256_file(manifest_path) != receipt["manifest_sha256"]:
+            raise PipelineError("CĐ0 or CĐ1 manifest changed during render")
+        for sidecar in staged.parent.iterdir():
+            if sidecar != staged and sidecar.is_file() and not sidecar.is_symlink():
+                sidecar.replace(output_dir / sidecar.name)
         staged.replace(output)
     return output
 
@@ -233,11 +250,32 @@ def run_episode(ep_id: str, repo_root: Path, runners: dict[str, Runner]) -> Path
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run a movie_life episode.")
     parser.add_argument("--ep-id", required=True, help="Episode ID")
+    parser.add_argument("--stage", choices=("prepare", "render", "validate-cd1"), default="render")
+    parser.add_argument("--expect-sha256")
     args = parser.parse_args(argv)
     if not EP_ID.fullmatch(args.ep_id):
         parser.error("--ep-id must match [A-Za-z0-9][A-Za-z0-9_-]{1,63}")
     try:
-        output = run_episode(args.ep_id, REPO_ROOT, RUNNERS)
+        if args.stage != "render":
+            script_path = REPO_ROOT / "work" / args.ep_id / f"{args.ep_id}_script.json"
+            script, raw = _load_object(script_path)
+            lane, beats = _validate_script(script, args.ep_id)
+            sha256 = hashlib.sha256(raw).hexdigest()
+            if sha256 != args.expect_sha256:
+                raise PipelineError("CĐ0 raw SHA-256 differs from the Hub approval")
+            if args.stage == "validate-cd1":
+                receipt = _validate_manifest(
+                    script_path.parent / "incoming" / "manifest_cd1.json",
+                    args.ep_id, lane, sha256, beats,
+                )
+                print(json.dumps(receipt, ensure_ascii=False))
+                return 0
+            from .pipeline_runner import prepare
+            prepare(script_path, lane, sha256)
+            return 0
+        if args.expect_sha256 is None and render_motion_episode in RUNNERS.values():
+            raise PipelineError("Provide --expect-sha256 from Hub sha:<ep_id>")
+        output = run_episode(args.ep_id, REPO_ROOT, RUNNERS, args.expect_sha256)
     except Exception as exc:  # Report input and runner failures to the zero-token worker.
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

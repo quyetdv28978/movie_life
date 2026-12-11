@@ -1,8 +1,8 @@
 # Manifest CĐ1 cho AUTO-RENDER
 
 Đặt một manifest `work/<ep_id>/incoming/manifest_cd1.json` cho toàn tập sau khi
-CĐ1 được duyệt trên Muse Hub. Editor hoặc support tổng hợp manifest sau khi các
-batch đã được kiểm. Dispatcher chỉ đọc tệp canonical.
+CĐ1 được duyệt trên Muse Hub. Editor khóa bốn beat đầu rồi bàn giao đầy đủ
+asset và thumbnail trong mốc thứ hai. Dispatcher đọc manifest canonical.
 
 [Xem ví dụ manifest trong fixture kiểm thử](../tests/fixtures/cd1_manifest.json).
 Khi bàn giao thật, điền SHA-256 của từng file thay cho giá trị mẫu.
@@ -11,7 +11,7 @@ Khi bàn giao thật, điền SHA-256 của từng file thay cho giá trị mẫ
 | --- | --- |
 | `schema_version` | Số nguyên `1`. |
 | `ep_id` | Khớp `--ep-id` và `ep_id` của script CĐ0. |
-| `script_sha256` | Kết quả `sha256sum` trực tiếp trên `work/<ep_id>/<ep_id>_script.json`, kể cả xuống dòng cuối file. |
+| `script_sha256` | SHA chuẩn duy nhất tại Hub `sha:<ep_id>`, khớp raw bytes kịch bản gồm cả xuống dòng cuối. |
 | `lane` | Slug chuẩn M-15, khớp tiền tố mã tập. |
 | `format` | Tên kiểu dựng động M-12 đã duyệt cho tập. |
 | `status` | Chính xác `approved`. |
@@ -35,6 +35,13 @@ mục đó. Ảnh tĩnh có thể làm tư liệu tham chiếu của sidecar nh�
 dùng làm asset chính. Tên `format` chỉ mô tả kiểu dựng. Việc duyệt và kiểm
 asset theo đúng kiểu M-12 thuộc về người duyệt gói và runner của lane.
 
-Registry CĐ2–CĐ4 vòng đầu chưa có runner production. Manifest hợp lệ vẫn
-nhận lỗi `unsupported lane / runner missing: <lane>` cho đến khi lane có
-runner đáp ứng giọng M-11, phụ đề, dựng động M-12 và self-review.
+Chạy `python -m movie_life.pipeline --ep-id <ep_id> --stage validate-cd1
+--expect-sha256 <sha từ Hub>` để lấy biên nhận schema, số beat, SHA CĐ0 và
+SHA manifest sau khi đối chiếu SHA từng asset. Giữ nguyên kịch bản đã khóa.
+
+Runner dùng clip động đã duyệt cho từng beat. Với tập dài Dấu Vết Xưa,
+runner cũng nhận sidecar `{"template":"evidence","evidence":{...}}` của
+Bàn Hồ Sơ Động. Nếu `evidence.doc_image` có giá trị, dùng đường dẫn trong
+`incoming/` và khai `doc_image_sha256` ở cấp cao nhất của sidecar.
+Các preset sidecar khác cần ảnh động/clip do editor bàn giao theo M-12
+và M-13 trước khi vào runner.

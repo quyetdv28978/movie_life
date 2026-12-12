@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import html
 import json
 import os
@@ -45,6 +46,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 import tempfile
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -64,6 +66,9 @@ from movie_life.text_norm import normalize_vi_numbers, normalize_vi_tts  # noqa:
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
+DRAFT_WIDTH = 540
+DRAFT_HEIGHT = 960
+DRAFT_FPS = 15
 MIN_SCENE_SEC = 2.5
 MAX_SCENE_SEC = 4.0
 CAPTION_FONT = "Be Vietnam Pro"
@@ -436,66 +441,103 @@ def resolve_scene_image(scene: dict[str, Any], work_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------- ffmpeg assembly
+def _scene_clip_cache_key(
+    still_png: Path,
+    duration: float,
+    zoom_in: bool,
+    ui_png: Path | None,
+    width: int,
+    height: int,
+    fps: int,
+    preset: str,
+    crf: str,
+) -> str:
+    h = hashlib.sha256()
+    h.update(f"{duration:.4f}|{int(zoom_in)}|{width}x{height}@{fps}|{preset}|{crf}".encode())
+    h.update(still_png.read_bytes())
+    h.update(b"|ui:" + (ui_png.read_bytes() if ui_png is not None else b"none"))
+    return h.hexdigest()
+
+
 def _scene_clip(
     still_png: Path,
     duration: float,
     out_mp4: Path,
     zoom_in: bool,
     ui_png: Path | None = None,
-) -> None:
+    width: int = WIDTH,
+    height: int = HEIGHT,
+    fps: int = FPS,
+    preset: str = "veryfast",
+    crf: str = "22",
+    use_cache: bool = True,
+) -> bool:
     """One Ken Burns clip from a still (zoompan, alternating direction).
 
+    Returns True if rendered, False if reused from per-scene cache.
     The zoom applies ONLY to the background still. When ``ui_png`` is given
     (transparent UI layer: progress bar, time label, hook, scene label) it
     is composited AFTER zoompan, so the UI stays pixel-static for the whole
     scene (#826: zooming the composited frame cropped the progress bar and
     time label whenever zoom exceeded ~1.07).
     """
-    frames = max(1, int(round(duration * FPS)))
+    cache_key = _scene_clip_cache_key(
+        still_png, duration, zoom_in, ui_png, width, height, fps, preset, str(crf),
+    )
+    key_path = out_mp4.with_suffix(".mp4.key")
+    if (
+        use_cache
+        and out_mp4.exists()
+        and out_mp4.stat().st_size > 0
+        and key_path.exists()
+        and key_path.read_text(encoding="utf-8").strip() == cache_key
+    ):
+        return False
+
+    frames = max(1, int(round(duration * fps)))
     zoom_expr = f"1+0.15*on/{frames}" if zoom_in else f"1.15-0.15*on/{frames}"
     bg_vf = (
-        f"scale={WIDTH * 2}:{HEIGHT * 2}:force_original_aspect_ratio=increase,"
-        f"crop={WIDTH * 2}:{HEIGHT * 2},"
+        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+        f"crop={width * 2}:{height * 2},"
         f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-        f"d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+        f"d={frames}:s={width}x{height}:fps={fps}"
     )
-    if ui_png is None:
-        subprocess.run(
-            [
+    tmp_mp4 = out_mp4.with_name(f".{out_mp4.stem}.tmp.{os.getpid()}_{threading.get_ident()}.mp4")
+    try:
+        if ui_png is None:
+            cmd = [
                 "ffmpeg", "-y", "-v", "error",
                 "-loop", "1", "-i", str(still_png),
                 "-t", f"{duration:.3f}",
                 "-vf", bg_vf,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
                 "-pix_fmt", "yuv420p",
-                str(out_mp4),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        return
-    filter_complex = (
-        f"[0:v]{bg_vf}[bg];"
-        f"[1:v]fps={FPS},format=rgba[ui];"
-        f"[bg][ui]overlay=0:0:format=yuv420[v]"
-    )
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-loop", "1", "-i", str(still_png),
-            "-loop", "1", "-i", str(ui_png),
-            "-filter_complex", filter_complex,
-            "-map", "[v]",
-            "-t", f"{duration:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-            "-pix_fmt", "yuv420p",
-            str(out_mp4),
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+                str(tmp_mp4),
+            ]
+        else:
+            filter_complex = (
+                f"[0:v]{bg_vf}[bg];"
+                f"[1:v]scale={width}:{height},fps={fps},format=rgba[ui];"
+                f"[bg][ui]overlay=0:0:format=yuv420[v]"
+            )
+            cmd = [
+                "ffmpeg", "-y", "-v", "error",
+                "-loop", "1", "-i", str(still_png),
+                "-loop", "1", "-i", str(ui_png),
+                "-filter_complex", filter_complex,
+                "-map", "[v]",
+                "-t", f"{duration:.3f}",
+                "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+                "-pix_fmt", "yuv420p",
+                str(tmp_mp4),
+            ]
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        os.replace(tmp_mp4, out_mp4)
+        key_path.write_text(cache_key, encoding="utf-8")
+        return True
+    finally:
+        if tmp_mp4.exists():
+            tmp_mp4.unlink(missing_ok=True)
 
 
 def _mix_audio(
@@ -536,8 +578,12 @@ def render_template_video(
     hook_title: str = "",
     work_dir: Path | None = None,
     keep_frames: bool = False,
+    draft: bool = False,
 ) -> dict[str, Any]:
     """Full template render: frames -> Ken Burns clips -> concat -> mix -> ASS -> loudnorm."""
+    out_w, out_h, out_fps = (DRAFT_WIDTH, DRAFT_HEIGHT, DRAFT_FPS) if draft else (WIDTH, HEIGHT, FPS)
+    clip_preset, clip_crf = ("ultrafast", "28") if draft else ("veryfast", "22")
+    final_preset, final_crf = ("ultrafast", "28") if draft else ("veryfast", "23")
     scenes = validate_scenes(scenes)
     total_dur = float(scenes[-1]["end_sec"])
     audio_dur = probe_media_duration(audio) or total_dur
@@ -589,19 +635,28 @@ def render_template_video(
                 pass
 
     workers = _render_workers(default=2)
+    cached_count = 0
     if workers > 1 and len(clip_jobs) > 1:
-        def _run_clip(job: tuple[int, Path, float, Path, bool, Path]) -> tuple[int, Path]:
+        def _run_clip(job: tuple[int, Path, float, Path, bool, Path]) -> tuple[int, Path, bool]:
             j_idx, j_png, j_dur, j_clip, j_zoom, j_ui = job
-            _scene_clip(j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui)
-            return j_idx, j_clip
+            rendered = _scene_clip(
+                j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui,
+                width=out_w, height=out_h, fps=out_fps, preset=clip_preset, crf=clip_crf,
+            )
+            return j_idx, j_clip, rendered
 
         with ThreadPoolExecutor(max_workers=workers) as pool:
             done = sorted(pool.map(_run_clip, clip_jobs), key=lambda x: x[0])
-        clip_paths = [c for _, c in done]
+        clip_paths = [c for _, c, _ in done]
+        cached_count = sum(1 for _, _, r in done if not r)
     else:
         clip_paths = []
         for _, j_png, j_dur, j_clip, j_zoom, j_ui in clip_jobs:
-            _scene_clip(j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui)
+            if not _scene_clip(
+                j_png, j_dur, j_clip, zoom_in=j_zoom, ui_png=j_ui,
+                width=out_w, height=out_h, fps=out_fps, preset=clip_preset, crf=clip_crf,
+            ):
+                cached_count += 1
             clip_paths.append(j_clip)
 
     # 2. Concat clips (same codec params, stream copy)
@@ -622,7 +677,7 @@ def render_template_video(
     ass_path: Path | None = None
     if captions:
         ass_path = wd / "captions.ass"
-        write_ass_subtitles(captions, ass_path, play_res=(WIDTH, HEIGHT), font_name=CAPTION_FONT)
+        write_ass_subtitles(captions, ass_path, play_res=(out_w, out_h), font_name=CAPTION_FONT)
 
     # 4. Audio mix + loudnorm (-14 LUFS, TP guard from render.py)
     mixed_wav = _mix_audio(audio, music, wd / "mixed.wav")
@@ -635,9 +690,9 @@ def render_template_video(
 
     def build_cmd(tp_ceiling: float) -> list[str]:
         vf_parts = [
-            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase",
-            f"crop={WIDTH}:{HEIGHT}",
-            "fps=30",
+            f"scale={out_w}:{out_h}:force_original_aspect_ratio=increase",
+            f"crop={out_w}:{out_h}",
+            f"fps={out_fps}",
         ]
         if ass_path is not None:
             esc = str(ass_path.resolve()).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
@@ -647,7 +702,7 @@ def render_template_video(
             "-i", str(silent_mp4), "-i", str(mixed_wav),
             "-map", "0:v:0", "-map", "1:a:0",
             "-vf", ",".join(vf_parts),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-c:v", "libx264", "-preset", final_preset, "-crf", final_crf,
             "-pix_fmt", "yuv420p",
         ]
         if has_audio:
@@ -663,7 +718,10 @@ def render_template_video(
         "out_mp4": str(out_mp4),
         "bytes": out_mp4.stat().st_size,
         "duration_sec": probe_media_duration(out_mp4),
-        "resolution": f"{WIDTH}x{HEIGHT}",
+        "resolution": f"{out_w}x{out_h}",
+        "fps": out_fps,
+        "draft": draft,
+        "clips_cached": cached_count,
         "scene_count": len(scenes),
         "total_scene_sec": total_dur,
         "audio_dur_sec": audio_dur,
@@ -692,6 +750,7 @@ def main() -> None:
     parser.add_argument("--hook-title", default="", help="Hook title shown in the first 3s")
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--keep-frames", action="store_true")
+    parser.add_argument("--draft", action="store_true", help="Fast 540x960@15fps draft render for CĐ4 QC before 1080p final")
     parser.add_argument("--review", action="store_true", help="Run post-render self-review gate")
     args = parser.parse_args()
 
@@ -709,11 +768,13 @@ def main() -> None:
         script_spec=script_spec, stt_words=stt_words,
         music=args.music, hook_title=hook,
         work_dir=args.work_dir, keep_frames=args.keep_frames,
+        draft=args.draft,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     if args.review:
+        expected_res = f"{DRAFT_WIDTH}x{DRAFT_HEIGHT}" if args.draft else f"{WIDTH}x{HEIGHT}"
         review = self_review_render(
-            args.out, expected_resolution=f"{WIDTH}x{HEIGHT}",
+            args.out, expected_resolution=expected_res,
             ass_path=Path(res["ass_file"]) if res.get("ass_file") else None,
             review_frames_dir=(args.work_dir / "review_frames") if args.work_dir else None,
             fail_on_error=False,

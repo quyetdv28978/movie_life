@@ -203,5 +203,49 @@ class TestTemplate(unittest.TestCase):
                                  img.getpixel((400, 69)))
 
 
+    def test_scene_clip_cache_hits_and_invalidates_on_change(self) -> None:
+        from movie_life.template import make_sample_image
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            still = make_sample_image("cache", td_path / "still.png")
+            clip = td_path / "scene_01.mp4"
+            self.assertTrue(_scene_clip(still, 1.0, clip, zoom_in=True, width=540, height=960, fps=15, preset="ultrafast", crf="28"))
+            mtime1 = clip.stat().st_mtime_ns
+            self.assertFalse(_scene_clip(still, 1.0, clip, zoom_in=True, width=540, height=960, fps=15, preset="ultrafast", crf="28"))
+            self.assertEqual(clip.stat().st_mtime_ns, mtime1)
+            self.assertTrue(_scene_clip(still, 1.0, clip, zoom_in=False, width=540, height=960, fps=15, preset="ultrafast", crf="28"))
+
+    def test_render_template_video_draft_mode(self) -> None:
+        import subprocess
+        from unittest.mock import patch
+        from PIL import Image
+        from movie_life.template import make_sample_image, render_template_video
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            still = make_sample_image("draft", td_path / "still.png")
+            audio = td_path / "audio.wav"
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2.5",
+                 "-ar", "24000", "-ac", "1", str(audio)],
+                check=True, capture_output=True, text=True,
+            )
+            scenes = [{"scene": 1, "start_sec": 0.0, "end_sec": 2.5, "image": str(still)}]
+            out_mp4 = td_path / "draft.mp4"
+
+            def fake_render_frame(scene, total_dur, hook_title, out_png, layer="bg", page=None):
+                mode = "RGBA" if layer == "ui" else "RGB"
+                color = (0, 0, 0, 0) if layer == "ui" else (40, 60, 90)
+                Image.new(mode, (1080, 1920), color).save(out_png)
+                return out_png
+
+            with patch("movie_life.template.render_scene_frame", side_effect=fake_render_frame):
+                res = render_template_video(scenes, audio, out_mp4, work_dir=td_path / "wd", draft=True)
+            self.assertTrue(res["draft"])
+            self.assertEqual(res["resolution"], "540x960")
+            self.assertEqual(res["fps"], 15)
+            self.assertGreater(res["bytes"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

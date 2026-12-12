@@ -1,0 +1,205 @@
+{
+  "title": "Đứt cáp thang máy thì sao? Bộ governor không cần điện vẫn phanh được cabin",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Shorts",
+  "ep_id": "moxe_governor_thang_may_01",
+  "format": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+  "target_word_count": 140,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Shliftech",
+      "title": "What is a speed governor: definition, types and elevator applications",
+      "url": "https://www.shliftech.com/news/industry-exhibition/what-is-a-speed-governor-definition-types-and-elevator-applications.html",
+      "note": "Cơ chế governor theo brief scout."
+    },
+    {
+      "type": "patent",
+      "publisher": "EPO / Otis",
+      "title": "EP3299328",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180328/patents/EP3299328NWA1/document.pdf",
+      "note": "Bằng sáng chế đối chiếu."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Shliftech",
+      "title": "Speed governor applications",
+      "url": "https://www.shliftech.com/news/industry-exhibition/what-is-a-speed-governor-definition-types-and-elevator-applications.html",
+      "note": "Mốc vượt tốc khoảng 115% và hai nấc tác động theo brief."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "governor",
+      "original": "speed governor",
+      "tts": "gơ-vơ-nờ"
+    },
+    {
+      "name": "safety gear",
+      "original": "safety gear",
+      "tts": "sây-phờ-ti ghia"
+    },
+    {
+      "name": "puli",
+      "original": "pulley",
+      "tts": "pu-li"
+    },
+    {
+      "name": "overspeed",
+      "original": "overspeed switch",
+      "tts": "ô-vờ-spít"
+    }
+  ],
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem lần sau mổ thiết bị nào.",
+    "cta_cue_tts": "Theo dõi để xem lần sau mổ thiết bị nào.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Cáp đứt, thứ cứu bạn là 2 quả tạ ly tâm",
+  "written_by": "writer",
+  "ref": "Hub #7233 (scout brief CĐ0 đợt mới theo #7230)",
+  "style": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không intro/outro",
+  "style_analysis": "Hook đứt cáp, tách lớp governor hai nấc, chốt cơ khí thuần không cần điện.",
+  "brief_from": "scout",
+  "brief_task_id": "7233",
+  "disclaimer": "Công tắc điện overspeed tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí; ngưỡng khóa cơ khí của governor thường đặt không thấp hơn khoảng 115% tốc độ định mức. Từng hệ thống có thông số riêng.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng, ghi nguồn giọng VieNeu trong mô tả",
+    "M-12 Whiteboard + Bang Motion tách lớp",
+    "Shorts 45-55s",
+    "Không intro/outro",
+    "HOLD Public"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "Shorts: section 2-7 từ, không áp dụng chương tập dài",
+    "gate5_glossary_tts": "mọi mục đều có tts",
+    "gate6_sources": "sources + fact_check_sources theo brief scout #7233",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Đứt cáp thang máy thì sao? Bộ governor không cần điện vẫn phanh được cabin",
+      "start_beat": 1,
+      "end_beat": 7,
+      "hook_title": "Cáp đứt, thứ cứu bạn là 2 quả tạ ly tâm",
+      "cta_text": "Theo dõi để xem lần sau mổ thiết bị nào."
+    }
+  ],
+  "duration_sec": 52,
+  "duration_target_s": 52,
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Cáp đứt cabin rơi",
+      "start_sec": 0,
+      "duration_sec": 7,
+      "narration_display": "Cáp đứt, cabin rơi. Thứ cứu bạn không phải phanh điện, mà là 2 quả tạ ly tâm của governor.",
+      "narration_tts": "Cáp đứt, cabin rơi. Thứ cứu bạn không phải phanh điện, mà là hai quả tạ ly tâm của gơ-vơ-nờ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 7,
+      "t_start": 0,
+      "t_end": 7,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): cabin thang máy whiteboard rơi, hai quả tạ ly tâm phóng lớn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 2,
+      "section": "Cáp riêng quay puli",
+      "start_sec": 7,
+      "duration_sec": 8,
+      "narration_display": "Cabin nối với một cáp governor riêng, kéo puli quay theo. Nhờ vậy governor luôn biết cabin đang nhanh đến đâu.",
+      "narration_tts": "Cabin nối với một cáp gơ-vơ-nờ riêng, kéo pu-li quay theo. Nhờ vậy gơ-vơ-nờ luôn biết cabin đang nhanh đến đâu.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 15,
+      "t_start": 7,
+      "t_end": 15,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): tách lớp cabin, cáp governor riêng và puli quay đồng bộ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 3,
+      "section": "Tạ ly tâm văng ra",
+      "start_sec": 15,
+      "duration_sec": 8,
+      "narration_display": "Cabin vượt tốc, hai quả tạ văng ra. Công tắc điện overspeed tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí.",
+      "narration_tts": "Cabin vượt tốc, hai quả tạ văng ra. Công tắc điện ô-vờ-spít tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): hai quả tạ ly tâm văng ra, công tắc điện overspeed tách lớp bật trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D",
+      "end_sec": 23,
+      "t_start": 15,
+      "t_end": 23,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): hai quả tạ ly tâm văng ra, công tắc điện overspeed tách lớp bật trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 4,
+      "section": "Nấc một cắt điện",
+      "start_sec": 23,
+      "duration_sec": 7,
+      "narration_display": "Nó ngắt mạch an toàn, cắt điện máy kéo, phanh áp vào hãm cabin.",
+      "narration_tts": "Nó ngắt mạch an toàn, cắt điện máy kéo, phanh áp vào hãm cabin.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): công tắc điện ngắt mạch an toàn, máy kéo dừng, phanh áp vào hãm cabin; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D",
+      "end_sec": 30,
+      "t_start": 23,
+      "t_end": 30,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): công tắc điện ngắt mạch an toàn, máy kéo dừng, phanh áp vào hãm cabin; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 5,
+      "section": "Nấc hai kẹp ray",
+      "start_sec": 30,
+      "duration_sec": 8,
+      "narration_display": "Vẫn lao xuống tới ngưỡng cơ khí, thường không thấp hơn khoảng 115% tốc độ định mức, governor khóa cáp kéo safety gear kẹp ray.",
+      "narration_tts": "Vẫn lao xuống tới ngưỡng cơ khí, thường không thấp hơn khoảng một trăm mười lăm phần trăm tốc độ định mức, gơ-vơ-nờ khóa cáp kéo sây-phờ-ti ghia kẹp ray.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): governor khóa cáp, cụm safety gear tách lớp kẹp chặt ray dẫn hướng; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D",
+      "end_sec": 38,
+      "t_start": 30,
+      "t_end": 38,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): governor khóa cáp, cụm safety gear tách lớp kẹp chặt ray dẫn hướng; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 6,
+      "section": "Cơ khí vẫn kẹp ray",
+      "start_sec": 38,
+      "duration_sec": 7,
+      "narration_display": "Nấc kẹp ray là cơ khí thuần, mất điện vẫn làm việc; công tắc điện thì cần mạch điện.",
+      "narration_tts": "Nấc kẹp ray là cơ khí thuần, mất điện vẫn làm việc; công tắc điện thì cần mạch điện.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): đèn nguồn tắt, má kẹp cơ khí vẫn ép chặt ray, công tắc điện tách lớp đứng yên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D",
+      "end_sec": 45,
+      "t_start": 38,
+      "t_end": 45,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): đèn nguồn tắt, má kẹp cơ khí vẫn ép chặt ray, công tắc điện tách lớp đứng yên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 7,
+      "section": "Hai quả tạ cứu cabin",
+      "start_sec": 45,
+      "duration_sec": 7,
+      "narration_display": "Khi cáp đứt, thứ cứu bạn không phải con chip, mà là 2 quả tạ quay quá nhanh.",
+      "narration_tts": "Khi cáp đứt, thứ cứu bạn không phải con chip, mà là hai quả tạ quay quá nhanh.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 52,
+      "t_start": 45,
+      "t_end": 52,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): cabin dừng yên trên ray, hai quả tạ governor sáng lên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    }
+  ],
+  "beats_count": 7,
+  "full_script": "Cáp đứt, cabin rơi. Thứ cứu bạn không phải phanh điện, mà là 2 quả tạ ly tâm của governor. Cabin nối với một cáp governor riêng, kéo puli quay theo. Nhờ vậy governor luôn biết cabin đang nhanh đến đâu. Cabin vượt tốc, hai quả tạ văng ra. Công tắc điện overspeed tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí. Nó ngắt mạch an toàn, cắt điện máy kéo, phanh áp vào hãm cabin. Vẫn lao xuống tới ngưỡng cơ khí, thường không thấp hơn khoảng 115% tốc độ định mức, governor khóa cáp kéo safety gear kẹp ray. Nấc kẹp ray là cơ khí thuần, mất điện vẫn làm việc; công tắc điện thì cần mạch điện. Khi cáp đứt, thứ cứu bạn không phải con chip, mà là 2 quả tạ quay quá nhanh.",
+  "full_script_tts": "Cáp đứt, cabin rơi. Thứ cứu bạn không phải phanh điện, mà là hai quả tạ ly tâm của gơ-vơ-nờ. Cabin nối với một cáp gơ-vơ-nờ riêng, kéo pu-li quay theo. Nhờ vậy gơ-vơ-nờ luôn biết cabin đang nhanh đến đâu. Cabin vượt tốc, hai quả tạ văng ra. Công tắc điện ô-vờ-spít tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí. Nó ngắt mạch an toàn, cắt điện máy kéo, phanh áp vào hãm cabin. Vẫn lao xuống tới ngưỡng cơ khí, thường không thấp hơn khoảng một trăm mười lăm phần trăm tốc độ định mức, gơ-vơ-nờ khóa cáp kéo sây-phờ-ti ghia kẹp ray. Nấc kẹp ray là cơ khí thuần, mất điện vẫn làm việc; công tắc điện thì cần mạch điện. Khi cáp đứt, thứ cứu bạn không phải con chip, mà là hai quả tạ quay quá nhanh.",
+  "narration_tts": "Cáp đứt, cabin rơi. Thứ cứu bạn không phải phanh điện, mà là hai quả tạ ly tâm của gơ-vơ-nờ. Cabin nối với một cáp gơ-vơ-nờ riêng, kéo pu-li quay theo. Nhờ vậy gơ-vơ-nờ luôn biết cabin đang nhanh đến đâu. Cabin vượt tốc, hai quả tạ văng ra. Công tắc điện ô-vờ-spít tác động trước, ở tốc độ thấp hơn ngưỡng cơ khí. Nó ngắt mạch an toàn, cắt điện máy kéo, phanh áp vào hãm cabin. Vẫn lao xuống tới ngưỡng cơ khí, thường không thấp hơn khoảng một trăm mười lăm phần trăm tốc độ định mức, gơ-vơ-nờ khóa cáp kéo sây-phờ-ti ghia kẹp ray. Nấc kẹp ray là cơ khí thuần, mất điện vẫn làm việc; công tắc điện thì cần mạch điện. Khi cáp đứt, thứ cứu bạn không phải con chip, mà là hai quả tạ quay quá nhanh.",
+  "actual_word_count": 140
+}

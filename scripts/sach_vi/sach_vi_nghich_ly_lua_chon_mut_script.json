@@ -1,0 +1,195 @@
+{
+  "title": "24 lọ mứt bán thua 6 lọ mứt: Nghịch lý lựa chọn",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Shorts",
+  "ep_id": "sach_vi_nghich_ly_lua_chon_mut",
+  "format": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+  "target_word_count": 140,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "Journal of Personality and Social Psychology (Iyengar & Lepper, 2000)",
+      "title": "When Choice is Demotivating",
+      "url": "https://www.klimareporter.de/images/dokumente/2022/04/Iyengar__Lepper_2000.pdf",
+      "note": "Số liệu thí nghiệm mứt theo brief scout."
+    },
+    {
+      "type": "reference",
+      "publisher": "Social Sci LibreTexts",
+      "title": "The Paradox of Choice (tóm lược)",
+      "url": "https://socialsci.libretexts.org/Courses/Lumen_Learning/Book%3A_Introduction_to_Psychology_(Lumen)/03%3A_Resources-_Course_Assignments/3.08%3A_Assignment-_Thinking_and_IntelligenceThe_Paradox_of_Choice",
+      "note": "Tóm lược đối chiếu."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "Iyengar & Lepper, JPSP 2000",
+      "title": "When Choice is Demotivating",
+      "url": "https://www.klimareporter.de/images/dokumente/2022/04/Iyengar__Lepper_2000.pdf",
+      "note": "24 vị: 60% dừng, 3% người dừng mua; 6 vị: 40% dừng, 30% người dừng mua."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Iyengar",
+      "original": "Iyengar",
+      "tts": "Ai-en-ga"
+    },
+    {
+      "name": "Lepper",
+      "original": "Lepper",
+      "tts": "Lép-pờ"
+    }
+  ],
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem ý tưởng tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem ý tưởng tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Thêm lựa chọn, tỷ lệ mua thấp hơn 10 lần",
+  "written_by": "writer",
+  "ref": "Hub #7233 (scout brief CĐ0 đợt mới theo #7230)",
+  "style": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px; không intro/outro",
+  "style_analysis": "Hook nghịch lý 0-3s, số liệu nhảy trên sơ đồ, kết trung thực về giới hạn thí nghiệm.",
+  "brief_from": "scout",
+  "brief_task_id": "7233",
+  "disclaimer": "Đây là 1 thí nghiệm; hiệu ứng quá tải lựa chọn phụ thuộc điều kiện, không khẳng định phổ quát.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12 vẽ tay cel + sơ đồ luận điểm động",
+    "Shorts 45-55s, safe-zone đáy ≥180px",
+    "Không intro/outro",
+    "HOLD Public"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "Shorts: section 2-7 từ, không áp dụng chương tập dài",
+    "gate5_glossary_tts": "mọi mục đều có tts",
+    "gate6_sources": "sources + fact_check_sources theo brief scout #7233",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "24 lọ mứt bán thua 6 lọ mứt: Nghịch lý lựa chọn",
+      "start_beat": 1,
+      "end_beat": 7,
+      "hook_title": "Thêm lựa chọn, tỷ lệ mua thấp hơn 10 lần",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    }
+  ],
+  "duration_sec": 55,
+  "duration_target_s": 55,
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tỷ lệ mua thấp hơn",
+      "start_sec": 0,
+      "duration_sec": 6,
+      "narration_display": "Thêm lựa chọn, tỷ lệ mua thấp hơn 10 lần. Một thí nghiệm mứt nổi tiếng cho đúng kết quả nghe vô lý ấy.",
+      "narration_tts": "Thêm lựa chọn, tỷ lệ mua thấp hơn mười lần. Một thí nghiệm mứt nổi tiếng cho đúng kết quả nghe vô lý ấy.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 6,
+      "t_start": 0,
+      "t_end": 6,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: hai mươi bốn lọ mứt vẽ cel tràn khung, giỏ mua trống; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 2,
+      "section": "Thí nghiệm hai bàn mứt",
+      "start_sec": 6,
+      "duration_sec": 9,
+      "narration_display": "Năm 2000, Iyengar và Lepper đặt hai bàn nếm mứt: một bàn 24 vị, một bàn chỉ 6 vị.",
+      "narration_tts": "Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 15,
+      "t_start": 6,
+      "t_end": 15,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: hai bàn mứt cel hai phía, đồng hồ đếm người qua lại; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 3,
+      "section": "Bàn đông người dừng",
+      "start_sec": 15,
+      "duration_sec": 8,
+      "narration_display": "Bàn 24 vị thu hút hơn: 60% người qua đường dừng lại. Nhưng chỉ 3% số người dừng mua hàng.",
+      "narration_tts": "Bàn hai mươi bốn vị thu hút hơn: sáu mươi phần trăm người qua đường dừng lại. Nhưng chỉ ba phần trăm số người dừng mua hàng.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 23,
+      "t_start": 15,
+      "t_end": 23,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: đám đông cel quanh bàn mứt lớn, cột phần trăm nhảy số; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 4,
+      "section": "Bàn ít bán nhiều",
+      "start_sec": 23,
+      "duration_sec": 9,
+      "narration_display": "Bàn 6 vị chỉ có 40% người dừng. Nhưng tới 30% số người dừng đã mua, gấp mười lần bàn đông vị.",
+      "narration_tts": "Bàn sáu vị chỉ có bốn mươi phần trăm người dừng. Nhưng tới ba mươi phần trăm số người dừng đã mua, gấp mười lần bàn đông vị.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 32,
+      "t_start": 23,
+      "t_end": 32,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: bàn sáu lọ mứt gọn gàng, giỏ mua đầy dần, cột phần trăm nhảy; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 5,
+      "section": "Thu hút khác quyết định",
+      "start_sec": 32,
+      "duration_sec": 8,
+      "narration_display": "Nhiều lựa chọn kéo ta dừng lại, nhưng cũng làm quyết định nặng hơn, đến mức nhiều người bỏ đi tay không.",
+      "narration_tts": "Nhiều lựa chọn kéo ta dừng lại, nhưng cũng làm quyết định nặng hơn, đến mức nhiều người bỏ đi tay không.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 40,
+      "t_start": 32,
+      "t_end": 40,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: nhân vật cel đứng giữa hai mươi bốn lọ, dấu hỏi quay vòng trên đầu; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 6,
+      "section": "Một thí nghiệm thôi",
+      "start_sec": 40,
+      "duration_sec": 7,
+      "narration_display": "Trung thực mà nói, đây là một thí nghiệm, và hiệu ứng này còn phụ thuộc điều kiện, không phải luật cho mọi gian hàng.",
+      "narration_tts": "Trung thực mà nói, đây là một thí nghiệm, và hiệu ứng này còn phụ thuộc điều kiện, không phải luật cho mọi gian hàng.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 47,
+      "t_start": 40,
+      "t_end": 47,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: thẻ lưu ý trên sơ đồ luận điểm, dấu cân bằng hai phía; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 7,
+      "section": "Sắp xếp để quyết được",
+      "start_sec": 47,
+      "duration_sec": 8,
+      "narration_display": "Vấn đề không phải ít lựa chọn hơn, mà là lựa chọn được sắp xếp để quyết được.",
+      "narration_tts": "Vấn đề không phải ít lựa chọn hơn, mà là lựa chọn được sắp xếp để quyết được.",
+      "visual": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px",
+      "end_sec": 55,
+      "t_start": 47,
+      "t_end": 55,
+      "visual_prompt": "Vẽ tay cel + sơ đồ luận điểm động, safe-zone đáy ≥180px: sáu lọ mứt xếp thành hàng rõ ràng, một lọ được nhấc lên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    }
+  ],
+  "beats_count": 7,
+  "full_script": "Thêm lựa chọn, tỷ lệ mua thấp hơn 10 lần. Một thí nghiệm mứt nổi tiếng cho đúng kết quả nghe vô lý ấy. Năm 2000, Iyengar và Lepper đặt hai bàn nếm mứt: một bàn 24 vị, một bàn chỉ 6 vị. Bàn 24 vị thu hút hơn: 60% người qua đường dừng lại. Nhưng chỉ 3% số người dừng mua hàng. Bàn 6 vị chỉ có 40% người dừng. Nhưng tới 30% số người dừng đã mua, gấp mười lần bàn đông vị. Nhiều lựa chọn kéo ta dừng lại, nhưng cũng làm quyết định nặng hơn, đến mức nhiều người bỏ đi tay không. Trung thực mà nói, đây là một thí nghiệm, và hiệu ứng này còn phụ thuộc điều kiện, không phải luật cho mọi gian hàng. Vấn đề không phải ít lựa chọn hơn, mà là lựa chọn được sắp xếp để quyết được.",
+  "full_script_tts": "Thêm lựa chọn, tỷ lệ mua thấp hơn mười lần. Một thí nghiệm mứt nổi tiếng cho đúng kết quả nghe vô lý ấy. Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị. Bàn hai mươi bốn vị thu hút hơn: sáu mươi phần trăm người qua đường dừng lại. Nhưng chỉ ba phần trăm số người dừng mua hàng. Bàn sáu vị chỉ có bốn mươi phần trăm người dừng. Nhưng tới ba mươi phần trăm số người dừng đã mua, gấp mười lần bàn đông vị. Nhiều lựa chọn kéo ta dừng lại, nhưng cũng làm quyết định nặng hơn, đến mức nhiều người bỏ đi tay không. Trung thực mà nói, đây là một thí nghiệm, và hiệu ứng này còn phụ thuộc điều kiện, không phải luật cho mọi gian hàng. Vấn đề không phải ít lựa chọn hơn, mà là lựa chọn được sắp xếp để quyết được.",
+  "narration_tts": "Thêm lựa chọn, tỷ lệ mua thấp hơn mười lần. Một thí nghiệm mứt nổi tiếng cho đúng kết quả nghe vô lý ấy. Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị. Bàn hai mươi bốn vị thu hút hơn: sáu mươi phần trăm người qua đường dừng lại. Nhưng chỉ ba phần trăm số người dừng mua hàng. Bàn sáu vị chỉ có bốn mươi phần trăm người dừng. Nhưng tới ba mươi phần trăm số người dừng đã mua, gấp mười lần bàn đông vị. Nhiều lựa chọn kéo ta dừng lại, nhưng cũng làm quyết định nặng hơn, đến mức nhiều người bỏ đi tay không. Trung thực mà nói, đây là một thí nghiệm, và hiệu ứng này còn phụ thuộc điều kiện, không phải luật cho mọi gian hàng. Vấn đề không phải ít lựa chọn hơn, mà là lựa chọn được sắp xếp để quyết được.",
+  "actual_word_count": 150
+}

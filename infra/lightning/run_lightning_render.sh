@@ -15,6 +15,9 @@ LOCAL_OUT="${3:?Missing local output dir}"
 LIGHTNING_BIN="${LIGHTNING_BIN:-/opt/data/.local/bin/lightning}"
 STUDIO="${LIGHTNING_STUDIO:-movie-life}"
 TEAMSPACE="${LIGHTNING_TEAMSPACE:-general}"
+# lightning CLI has no --teamspace flag after `studio start/stop` (exit 2);
+# it reads the teamspace from the environment instead.
+export LIGHTNING_TEAMSPACE="$TEAMSPACE"
 MACHINE="${LIGHTNING_MACHINE:-}"
 KEEP_RUNNING="${LIGHTNING_KEEP_RUNNING:-0}"
 
@@ -35,7 +38,7 @@ STARTED_BY_US=0
 cleanup() {
   if [ "$KEEP_RUNNING" != "1" ] && [ -x "$LIGHTNING_BIN" ]; then
     echo "[lightning] Auto-stopping studio ${STUDIO} (${TEAMSPACE}) to save credits ..."
-    "$LIGHTNING_BIN" studio stop "$STUDIO" --teamspace "$TEAMSPACE" >/dev/null 2>&1 || true
+    "$LIGHTNING_BIN" studio stop "$STUDIO" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT
@@ -43,9 +46,9 @@ trap cleanup EXIT
 if [ -x "$LIGHTNING_BIN" ]; then
   echo "[lightning] Ensuring studio ${STUDIO} (${TEAMSPACE}) is running ..."
   if [ -n "$MACHINE" ]; then
-    "$LIGHTNING_BIN" studio start "$STUDIO" --teamspace "$TEAMSPACE" --machine "$MACHINE"
+    "$LIGHTNING_BIN" studio start "$STUDIO" --machine "$MACHINE"
   else
-    "$LIGHTNING_BIN" studio start "$STUDIO" --teamspace "$TEAMSPACE"
+    "$LIGHTNING_BIN" studio start "$STUDIO"
   fi
   STARTED_BY_US=1
 fi

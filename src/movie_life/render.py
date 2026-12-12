@@ -1672,7 +1672,7 @@ def extend_caption_reading_time(
 
     for indexes in (range(len(times) - 1), range(len(times) - 2, -1, -1)):
         for i in indexes:
-            if times[i][1] != times[i + 1][0] or adjusted[i].get("beat_idx") != adjusted[i + 1].get("beat_idx"):
+            if times[i][1] != times[i + 1][0] or adjusted[i].get("style") != adjusted[i + 1].get("style"):
                 continue
             left = times[i][1] - times[i][0] - needed[i]
             right = times[i + 1][1] - times[i + 1][0] - needed[i + 1]

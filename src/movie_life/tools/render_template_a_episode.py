@@ -49,16 +49,27 @@ def _write_json(path: Path, value: dict[str, Any]) -> None:
 
 def _sample_range(frame_edges: list[int]) -> tuple[int, int]:
     lengths = [end - start for start, end in zip(frame_edges, frame_edges[1:])]
-    first, last = sorted(sorted(range(len(lengths)), key=lengths.__getitem__, reverse=True)[:2])
-    ranges = [
+    ranked = sorted(range(len(lengths)), key=lengths.__getitem__, reverse=True)
+    longest = ranked[0]
+    for other in ranked[1:]:
+        first, last = sorted((longest, other))
+        ranges = [
+            (lo, hi)
+            for lo in range(first + 1)
+            for hi in range(last + 1, len(frame_edges))
+            if 60 * FPS <= frame_edges[hi] - frame_edges[lo] <= 90 * FPS
+        ]
+        if ranges:
+            return min(ranges, key=lambda span: abs((frame_edges[span[1]] - frame_edges[span[0]]) - 70 * FPS))
+    single = [
         (lo, hi)
-        for lo in range(first + 1)
-        for hi in range(last + 1, len(frame_edges))
+        for lo in range(longest + 1)
+        for hi in range(longest + 1, len(frame_edges))
         if 60 * FPS <= frame_edges[hi] - frame_edges[lo] <= 90 * FPS
     ]
-    if not ranges:
-        raise ValueError("No contiguous 60–90 s sample contains both longest beats")
-    return min(ranges, key=lambda span: abs((frame_edges[span[1]] - frame_edges[span[0]]) - 70 * FPS))
+    if single:
+        return min(single, key=lambda span: abs((frame_edges[span[1]] - frame_edges[span[0]]) - 70 * FPS))
+    raise ValueError("No contiguous 60–90 s sample contains the longest beat")
 
 
 def _highlight(text: str) -> str:

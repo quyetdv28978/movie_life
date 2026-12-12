@@ -1,17 +1,54 @@
 #!/usr/bin/env bash
-# Offload a render job from VPS to Lightning AI Studio (15 GiB RAM, 338 GB disk, optional T4/L4 GPU).
+# Offload a render job from VPS to Lightning AI Studio with automatic start/stop lifecycle.
 # Usage:
 #   bash infra/lightning/run_lightning_render.sh <local_project_dir> <remote_cmd> <local_out_dir>
+# Optional env:
+#   LIGHTNING_STUDIO=movie-life    LIGHTNING_TEAMSPACE=general
+#   LIGHTNING_MACHINE=""           (e.g. cpu-4, T4, L4)
+#   LIGHTNING_KEEP_RUNNING=0       (set 1 to skip auto-stop on exit)
 set -euo pipefail
 
 LOCAL_DIR="${1:?Usage: $0 <local_project_dir> <remote_cmd> <local_out_dir>}"
 REMOTE_CMD="${2:?Missing remote command}"
 LOCAL_OUT="${3:?Missing local output dir}"
 
+LIGHTNING_BIN="${LIGHTNING_BIN:-/opt/data/.local/bin/lightning}"
+STUDIO="${LIGHTNING_STUDIO:-movie-life}"
+TEAMSPACE="${LIGHTNING_TEAMSPACE:-general}"
+MACHINE="${LIGHTNING_MACHINE:-}"
+KEEP_RUNNING="${LIGHTNING_KEEP_RUNNING:-0}"
+
 SSH_CFG="${LIGHTNING_SSH_CONFIG:-/opt/data/.ssh/config}"
 SSH_HOST="${LIGHTNING_SSH_HOST:-lightning-movie}"
 JOB_NAME="$(basename "$LOCAL_DIR")_$(date +%s)"
 REMOTE_DIR="~/work/${JOB_NAME}"
+
+# Ensure HOME sees /opt/data/.lightning/login.json
+export HOME="${HOME:-/opt/data}"
+if [ ! -f "$HOME/.lightning/login.json" ] && [ -f /opt/data/.lightning/login.json ]; then
+  mkdir -p "$HOME/.lightning"
+  cp /opt/data/.lightning/login.json "$HOME/.lightning/login.json"
+  chmod 600 "$HOME/.lightning/login.json"
+fi
+
+STARTED_BY_US=0
+cleanup() {
+  if [ "$KEEP_RUNNING" != "1" ] && [ -x "$LIGHTNING_BIN" ]; then
+    echo "[lightning] Auto-stopping studio ${STUDIO} (${TEAMSPACE}) to save credits ..."
+    "$LIGHTNING_BIN" studio stop "$STUDIO" --teamspace "$TEAMSPACE" >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup EXIT
+
+if [ -x "$LIGHTNING_BIN" ]; then
+  echo "[lightning] Ensuring studio ${STUDIO} (${TEAMSPACE}) is running ..."
+  if [ -n "$MACHINE" ]; then
+    "$LIGHTNING_BIN" studio start "$STUDIO" --teamspace "$TEAMSPACE" --machine "$MACHINE"
+  else
+    "$LIGHTNING_BIN" studio start "$STUDIO" --teamspace "$TEAMSPACE"
+  fi
+  STARTED_BY_US=1
+fi
 
 mkdir -p "$LOCAL_OUT"
 echo "[lightning] Syncing $LOCAL_DIR -> ${SSH_HOST}:${REMOTE_DIR} ..."

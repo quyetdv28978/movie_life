@@ -1,567 +1,659 @@
 {
- "title": "Atomic Habits — Tốt hơn một phần trăm mỗi ngày, có thật sự thành ba mươi bảy lần?",
- "series": "Kênh Sách tiếng Việt — Một ý tưởng đổi đời từ một cuốn sách",
- "episode": "Tập 2 — Atomic Habits (James Clear) (~10 phút)",
- "ep_id": "sach_vi_atomic_habits",
- "ref": "Task #3287 (techlead, viết lại CĐ0 sau khi worker #3263 chết, trả #3256/#3002); dossier pilot #2999 + chốt 3 bên M-06 #3000/#3001 + thứ tự pilot #3002 (Nhà giả kim → Atomic Habits); 4 điều kiện AGY #2997 (trần CĐ0 ≤ 860 giây, tắt fallback branding dau_vet_xua, prefix sach_vi_, dossier kiểm chứng + M-05); góc kiểm chứng: 1% mỗi ngày = 37 lần đúng toán học nhưng giả định cải thiện đều; đối chứng Lally 2010",
- "style": "Giọng kể kiểm chứng, ấm, rõ ràng, nhịp vừa phải; câu ngắn; tóm tắt và bình luận bằng lời tự biên, không đọc nguyên văn dài tác phẩm có bản quyền; giọng đọc KorvaTTS huu_dat; mở bài Hook 30–60 giây vào thẳng; kết bài kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh",
- "style_analysis": {
-  "video": "Kênh sách tiếng Việt mới — video dài review/tóm tắt có phán xét, ngách 1 ý tưởng đổi đời từ 1 cuốn sách, góc kiểm chứng bắt buộc",
-  "format": "Tập 2, video dài 8–15 phút + 6 Shorts/tập, 1 dài/3 ngày; đăng 20:00 giờ VN; Shorts 12:00 + 19:30, 2 Shorts/ngày trong 3 ngày sau video dài (theo chốt #3002)",
-  "narration": "Giọng kiểm chứng: kể tóm tắt sách bằng lời mình, rồi đối chiếu ý tưởng trung tâm với nguồn đối chứng độc lập; phân tầng rõ sự thật/bình luận/giả thuyết; verdict nên đọc/không ở cuối",
-  "structure": "Hook (beats 1–4) → Giới thiệu (5–10) → Ý tưởng (11–14) → Kiểm chứng 1: toán học một phần trăm (15–18) → Kiểm chứng 2: hai mươi mốt ngày hay sáu mươi sáu ngày (19–22) → Kiểm chứng 3: cái gì là có thật (23–26) → Đánh giá (27–32) → Ai nên đọc (33–34) → Verdict (35–38) → Kết + tập sau (39–42)",
-  "visuals": "Minh họa phẳng, tông ấm, không chữ trong ảnh, không cận mặt; mỗi beat một khung hình độc lập theo mạch kể",
-  "tone": "Tỉnh táo mà ấm; không giật gân, không tô hồng, không đổ lỗi cho người thất bại vì thiếu ý chí",
-  "applied_to_this_script": "Hook vào thẳng con số ba mươi bảy lần; toàn bộ số liệu và năm trong narration_tts đều viết thành chữ; không trích nguyên văn dài, mọi ý diễn đạt lại bằng lời tự biên; không nhắc tên kênh cũ; CTA trung lập, không đọc cứng tên kênh"
- },
- "duration_sec": 630,
- "duration_target_s": 630,
- "beat_duration_s": 15,
- "target_word_count": "2300-2450",
- "actual_word_count": 2404,
- "word_count": 2404,
- "beats_count": 42,
- "qa_notes_applied": "42 beats, 15s/beat, 630 giây (≤ trần 860 giây theo AGY #2997); mọi năm và số trong narration_tts đều viết thành chữ, không chữ số thô; không beat nào vượt 60 từ; không chấm ngắt giữa từ trong narration_display/narration_tts; không nhắc tên kênh cũ; CTA trung lập, không đọc cứng tên kênh; không trích nguyên văn dài tác phẩm có bản quyền",
- "tts_rules": [
-  "narration_tts thuần tiếng Việt có dấu",
-  "mọi năm và số viết thành chữ, không dùng chữ số thô",
-  "không chấm ngắt giữa từ trong narration_tts",
-  "giọng đọc KorvaTTS voice=huu_dat",
-  "CTA trung lập, không đọc cứng tên kênh trong narration_tts"
- ],
- "disclaimer": "Kịch bản tóm tắt và bình luận cuốn Atomic Habits (James Clear, 2018) bằng lời văn tự biên, theo task #3287 của techlead và dossier pilot #2999 của research; không trích nguyên văn dài tác phẩm có bản quyền, mọi ý diễn đạt lại bằng lời mình, theo quy tắc bản quyền §5 #3001 (bản dịch tiếng Việt có bản quyền riêng; điểm tựa VN Điều 25(1)(b) + 25(2) Luật SHTT, ghi tên tác giả + nguồn). Các số liệu và luận điểm khoa học (phép toán một phần trăm, nghiên cứu Lally 2010, nguồn gốc con số hai mươi mốt ngày, nghiên cứu Neal, Wood và Quinn 2006) do research kiểm 1 lần duy nhất trước khi bàn giao editor + agy theo luồng v3; writer không tự fact-check nguồn.",
- "sources": [
-  "James Clear, Atomic Habits (Avery, 2018) — nguyên tác tiếng Anh; ý tưởng trung tâm: thay đổi nhỏ cộng dồn, hệ thống thay vì mục tiêu, bản sắc, bốn quy luật hành vi",
-  "Lally và các cộng sự, European Journal of Social Psychology (2010) — trung bình 66 ngày hình thành thói quen, khoảng 18–254 ngày, nguồn đối chứng độc lập 1",
-  "Maxwell Maltz, Psycho-Cybernetics (1960) — nguồn gốc con số 21 ngày: quan sát bệnh nhân làm quen với diện mạo mới, không phải nghiên cứu về thói quen",
-  "Neal, Wood và Quinn, nghiên cứu thói quen hằng ngày (2006) — hơn 40% hành vi hằng ngày lặp lại trong cùng bối cảnh, nguồn đối chứng độc lập 2",
-  "Daryl Bem, lý thuyết tự nhận thức (self-perception theory) — con người suy ra mình là ai từ chính những việc mình lặp lại, đối chứng cho luận điểm bản sắc"
- ],
- "fact_check_sources": [
-  "James Clear, Atomic Habits (Avery, 2018)",
-  "Lally và các cộng sự, European Journal of Social Psychology (2010)",
-  "Maxwell Maltz, Psycho-Cybernetics (1960)",
-  "Neal, Wood và Quinn, nghiên cứu thói quen hằng ngày (2006)",
-  "Daryl Bem, lý thuyết tự nhận thức (self-perception theory)"
- ],
- "proper_names_for_pronunciation_glossary": [
-  {
-   "name": "James Clear",
-   "type": "tác giả",
-   "note": "đọc 'Giêm-xơ Cli-ơ', tác giả người Mỹ"
+  "title": "Thói quen nguyên tử: Đổi một bước hai phút, để thời gian cộng dồn",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Atomic Habits",
+  "ep_id": "sach_vi_atomic_habits",
+  "format": "Vẽ tay + sơ đồ luận điểm động",
+  "duration_sec": 540,
+  "duration_target_s": 540,
+  "target_word_count": 1150,
+  "actual_word_count": 1159,
+  "beats_count": 40,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "research (Hub)",
+      "title": "book_brief:sach_vi_atomic_habits",
+      "url": "",
+      "note": "Brief ĐẠT theo phiếu #7248; sách còn bản quyền, chỉ diễn đạt lại luận điểm, không chép đoạn văn/câu trích dài, không dùng bản lậu."
+    },
+    {
+      "type": "reference",
+      "publisher": "UC Berkeley Law Library",
+      "title": "Atomic Habits (mục lục)",
+      "url": "https://lawcat.berkeley.edu/record/1216718",
+      "note": "Nguồn mục lục 20 chương theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "Stanford SearchWorks",
+      "title": "Atomic Habits",
+      "url": "https://searchworks.stanford.edu/view/13158184",
+      "note": "Nguồn mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "Open Library",
+      "title": "Atomic Habits",
+      "url": "https://openlibrary.org/books/OL27918581M/Atomic_Habits?mode=all",
+      "note": "Nguồn mục lục theo brief."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "research (Hub)",
+      "title": "book_brief:sach_vi_atomic_habits",
+      "url": "",
+      "note": "Brief ĐẠT theo phiếu #7248; sách còn bản quyền, chỉ diễn đạt lại luận điểm, không chép đoạn văn/câu trích dài, không dùng bản lậu."
+    },
+    {
+      "type": "reference",
+      "publisher": "UC Berkeley Law Library",
+      "title": "Atomic Habits (mục lục)",
+      "url": "https://lawcat.berkeley.edu/record/1216718",
+      "note": "Nguồn mục lục 20 chương theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "Stanford SearchWorks",
+      "title": "Atomic Habits",
+      "url": "https://searchworks.stanford.edu/view/13158184",
+      "note": "Nguồn mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "Open Library",
+      "title": "Atomic Habits",
+      "url": "https://openlibrary.org/books/OL27918581M/Atomic_Habits?mode=all",
+      "note": "Nguồn mục lục theo brief."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Atomic Habits",
+      "original": "Atomic Habits",
+      "tts": "A-tô-mic Ha-bít"
+    },
+    {
+      "name": "James Clear",
+      "original": "James Clear",
+      "tts": "Giêm-xơ Cli-ơ"
+    }
+  ],
+  "narration_tts": "Cải thiện chỉ một phần trăm mỗi ngày nghe quá nhỏ để đáng kể. Nhưng A-tô-mic Ha-bít của Giêm-xơ Cli-ơ mở đầu bằng ý ngược lại: việc nhỏ, lặp đủ lâu, cộng dồn thành khác biệt lớn. Lưu ý ngay: con số một phần trăm trong sách là minh họa cho hiệu ứng cộng dồn, không phải lời hứa kết quả cho bất kỳ ai. Giá trị của nó nằm ở cách nhìn: đừng coi thường bước nhỏ. A-tô-mic Ha-bít xuất bản năm hai nghìn mười tám, gồm hai mươi chương. Đây là sách tổng hợp thực hành, không phải nghiên cứu gốc của tác giả, nên ta đọc nó như một bộ công cụ, không phải chân lý. Ý trung tâm thứ hai: thay đổi bền bắt đầu từ bản sắc. Thay vì chỉ hỏi mình muốn đạt điều gì, hãy hỏi mình muốn trở thành người thế nào. Mỗi hành động nhỏ là một lá phiếu cho con người bạn muốn trở thành. Đọc vài trang là phiếu cho người ham đọc; đi bộ ngắn là phiếu cho người vận động. Chỉ đặt mục tiêu thì dễ nản khi kết quả đến chậm. Gắn việc làm với bản sắc giúp hôm nay đã có ý nghĩa, dù thành quả lớn còn ở xa. Mọi thói quen, theo khung của sách, chạy qua bốn khâu: tín hiệu, khao khát, phản hồi và phần thưởng. Hiểu vòng lặp này là chìa khóa để can thiệp. Tín hiệu là thứ nhắc não bắt đầu: giờ giấc, địa điểm, vật trước mắt, hay việc vừa làm xong. Không có tín hiệu rõ, ý định dễ trôi. Khao khát là cảm giác muốn thay đổi trạng thái, còn phản hồi là hành động thật. Thói quen chỉ hình thành khi hành động được lặp lại, không phải khi ta chỉ muốn. Phần thưởng dạy não rằng vòng lặp này đáng lặp lại. Thiếu cảm giác thỏa mãn, dù nhỏ, thói quen mới rất khó bám rễ. Từ vòng lặp ấy, sách rút ra bốn luật xây thói quen tốt: làm cho rõ ràng, hấp dẫn, dễ làm và thỏa mãn. Ta đi từng luật một. Luật thứ nhất: làm cho rõ ràng. Thói quen tốt cần tín hiệu nhìn thấy được, chứ không nằm mơ hồ trong đầu. Công cụ đầu tiên là ý định triển khai: nói rõ lúc nào, ở đâu mình sẽ làm. Ví dụ tự đặt: sau bữa sáng, tại bàn ăn, đọc hai trang. Công cụ thứ hai là chồng thói quen: gắn việc mới vào việc cũ đã chắc. Sau khi pha trà, mở sách; sau khi đánh răng, chống đẩy vài cái. Sách nhấn mạnh môi trường thường thắng ý chí. Để sách trên gối, giày cạnh cửa, điện thoại ở phòng khác: tín hiệu tốt gần, tín hiệu xấu xa. Luật thứ hai: làm cho hấp dẫn. Ta lặp lại điều mình mong chờ, nên thói quen cần một phần đáng trông đợi, không chỉ là nghĩa vụ. Một cách là ghép việc thích với việc cần làm: chỉ nghe bản nhạc yêu thích khi đi bộ, chỉ xem chương trình hay sau khi tập xong. Môi trường xã hội cũng kéo ta theo. Ở gần những người coi việc tốt là bình thường, ta dễ làm theo mà không phải gồng. Với thói quen xấu, sách gợi ý tìm nguyên nhân phía sau cơn thèm, thay vì chỉ trách bản thân thiếu kỷ luật. Luật thứ ba: làm cho dễ làm. Giảm ma sát cho việc tốt, tăng ma sát cho việc xấu, vì ta thường chọn đường ít cản nhất. Công cụ nổi tiếng nhất ở đây là quy tắc hai phút: thu nhỏ việc mới xuống mức làm trong hai phút. Đọc một trang, mặc đồ tập, viết một câu. Mục đích của hai phút không phải thành tích, mà là khởi động. Bắt đầu được rồi, ta thường đi tiếp; chưa bắt đầu, mọi kế hoạch chỉ là ý định. Chuẩn bị trước cũng là giảm ma sát: soạn đồ từ tối hôm trước, để sẵn dụng cụ đúng chỗ. Việc tốt càng ít bước đệm, càng dễ xảy ra. Luật thứ tư: làm cho thỏa mãn. Não ghi nhớ điều được thưởng ngay, nên thói quen tốt cần một niềm vui tức thì, dù rất nhỏ. Theo dõi chuỗi ngày là một phần thưởng như vậy: đánh dấu mỗi ngày đã làm, nhìn chuỗi dài dần và không muốn làm đứt nó. Sách có nguyên tắc không bỏ lỡ hai lần: lỡ một buổi là chuyện thường, nhưng đừng để lần lỡ thứ hai biến thành thói quen mới. Một chương của sách dành cho bạn đồng hành trách nhiệm: có người biết cam kết của mình, ta khó lặng lẽ bỏ cuộc hơn. Phá thói quen xấu thì đảo ngược bốn luật: làm cho nó khuất mắt, kém hấp dẫn, khó làm và không thỏa mãn. Ví dụ tự đặt: cất đồ ăn vặt khỏi tầm mắt, đăng xuất ứng dụng gây xao nhãng, để điều khiển tivi ở phòng khác. Ma sát nhỏ, hiệu quả thật. Điểm chung của cả bốn luật: đừng chỉ dựa vào ý chí. Hãy thiết kế lại tín hiệu, sức hút, độ dễ và phần thưởng quanh mình. Phần cuối sách bàn các chiến thuật nâng cao, như chọn đúng cuộc chơi hợp với mình và giữ thử thách ở mức vừa sức. Ta chỉ điểm qua, không đào sâu ở đây. Sách cũng dành chương cuối cho mặt trái của thói quen tốt: khi mọi thứ thành tự động, ta dễ ngừng để ý và ngừng cải tiến. Giới hạn cần nhớ: đây là sách tổng hợp, nhiều nghiên cứu trong sách là của người khác. Đừng gán cho tác giả những nghiên cứu ông chỉ dẫn lại. Nếu áp dụng, hãy bắt đầu bằng một việc duy nhất: chọn tín hiệu rõ, thu nhỏ xuống hai phút, đánh dấu chuỗi ngày. Ví dụ tự đặt cho một tuần: sau bữa sáng, đọc hai trang tại bàn ăn, đánh dấu lịch. Nhỏ tới mức khó từ chối, rõ tới mức không quên. Khi việc nhỏ lặp lại, câu hỏi đổi dần: không còn là cố gắng đọc sách, mà là mình là người đọc sách. Đó là lúc thói quen bám rễ. Kết quả lớn đến chậm và không đều. Ai chỉ nhìn thành quả tuần đầu sẽ dễ bỏ cuộc trước khi hiệu ứng cộng dồn kịp hiện hình. Một ý mang về từ A-tô-mic Ha-bít: đừng cố thay đổi tất cả cùng lúc. Hãy đổi một tín hiệu, một bước hai phút, và để thời gian cộng dồn. Hôm nay, lá phiếu nhỏ nhất bạn có thể bỏ cho con người mình muốn trở thành là gì? Hãy chọn việc làm được trong hai phút. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Cảm ơn bạn đã nghe tới cuối.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Một phần trăm mỗi ngày",
+      "start_sec": 0.0,
+      "end_sec": 13.5,
+      "t_start": 0.0,
+      "t_end": 13.5,
+      "duration_sec": 13.5,
+      "narration_display": "Cải thiện chỉ 1% mỗi ngày nghe quá nhỏ để đáng kể. Nhưng Atomic Habits của James Clear mở đầu bằng ý ngược lại: việc nhỏ, lặp đủ lâu, cộng dồn thành khác biệt lớn.",
+      "narration_tts": "Cải thiện chỉ một phần trăm mỗi ngày nghe quá nhỏ để đáng kể. Nhưng A-tô-mic Ha-bít của Giêm-xơ Cli-ơ mở đầu bằng ý ngược lại: việc nhỏ, lặp đủ lâu, cộng dồn thành khác biệt lớn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: một ô vuông nhỏ trên sơ đồ nhân lên thành lưới lớn dần; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 2,
+      "section": "Minh họa không phải lời hứa",
+      "start_sec": 13.5,
+      "end_sec": 27.0,
+      "t_start": 13.5,
+      "t_end": 27.0,
+      "duration_sec": 13.5,
+      "narration_display": "Lưu ý ngay: con số 1% trong sách là minh họa cho hiệu ứng cộng dồn, không phải lời hứa kết quả cho bất kỳ ai. Giá trị của nó nằm ở cách nhìn: đừng coi thường bước nhỏ.",
+      "narration_tts": "Lưu ý ngay: con số một phần trăm trong sách là minh họa cho hiệu ứng cộng dồn, không phải lời hứa kết quả cho bất kỳ ai. Giá trị của nó nằm ở cách nhìn: đừng coi thường bước nhỏ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đường cong cộng dồn vẽ tay, dấu sao lưu ý ở cuối đường; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 3,
+      "section": "Sách tổng hợp thực hành",
+      "start_sec": 27.0,
+      "end_sec": 40.5,
+      "t_start": 27.0,
+      "t_end": 40.5,
+      "duration_sec": 13.5,
+      "narration_display": "Atomic Habits xuất bản năm 2018, gồm 20 chương. Đây là sách tổng hợp thực hành, không phải nghiên cứu gốc của tác giả, nên ta đọc nó như một bộ công cụ, không phải chân lý.",
+      "narration_tts": "A-tô-mic Ha-bít xuất bản năm hai nghìn mười tám, gồm hai mươi chương. Đây là sách tổng hợp thực hành, không phải nghiên cứu gốc của tác giả, nên ta đọc nó như một bộ công cụ, không phải chân lý.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cuốn sách vẽ tay mở ra thành hộp công cụ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 4,
+      "section": "Đổi bản sắc trước",
+      "start_sec": 40.5,
+      "end_sec": 54.0,
+      "t_start": 40.5,
+      "t_end": 54.0,
+      "duration_sec": 13.5,
+      "narration_display": "Ý trung tâm thứ hai: thay đổi bền bắt đầu từ bản sắc. Thay vì chỉ hỏi mình muốn đạt điều gì, hãy hỏi mình muốn trở thành người thế nào.",
+      "narration_tts": "Ý trung tâm thứ hai: thay đổi bền bắt đầu từ bản sắc. Thay vì chỉ hỏi mình muốn đạt điều gì, hãy hỏi mình muốn trở thành người thế nào.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hai tấm thẻ: mục tiêu ở xa và chân dung người ở gần; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 5,
+      "section": "Mỗi lần là một phiếu",
+      "start_sec": 54.0,
+      "end_sec": 67.5,
+      "t_start": 54.0,
+      "t_end": 67.5,
+      "duration_sec": 13.5,
+      "narration_display": "Mỗi hành động nhỏ là một lá phiếu cho con người bạn muốn trở thành. Đọc vài trang là phiếu cho người ham đọc; đi bộ ngắn là phiếu cho người vận động.",
+      "narration_tts": "Mỗi hành động nhỏ là một lá phiếu cho con người bạn muốn trở thành. Đọc vài trang là phiếu cho người ham đọc; đi bộ ngắn là phiếu cho người vận động.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hộp phiếu vẽ tay, từng lá phiếu nhỏ rơi vào; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 6,
+      "section": "Mục tiêu chưa đủ",
+      "start_sec": 67.5,
+      "end_sec": 81.0,
+      "t_start": 67.5,
+      "t_end": 81.0,
+      "duration_sec": 13.5,
+      "narration_display": "Chỉ đặt mục tiêu thì dễ nản khi kết quả đến chậm. Gắn việc làm với bản sắc giúp hôm nay đã có ý nghĩa, dù thành quả lớn còn ở xa.",
+      "narration_tts": "Chỉ đặt mục tiêu thì dễ nản khi kết quả đến chậm. Gắn việc làm với bản sắc giúp hôm nay đã có ý nghĩa, dù thành quả lớn còn ở xa.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cờ đích ở xa mờ dần, bước chân hôm nay sáng rõ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 7,
+      "section": "Vòng lặp thói quen",
+      "start_sec": 81.0,
+      "end_sec": 94.5,
+      "t_start": 81.0,
+      "t_end": 94.5,
+      "duration_sec": 13.5,
+      "narration_display": "Mọi thói quen, theo khung của sách, chạy qua bốn khâu: tín hiệu, khao khát, phản hồi và phần thưởng. Hiểu vòng lặp này là chìa khóa để can thiệp.",
+      "narration_tts": "Mọi thói quen, theo khung của sách, chạy qua bốn khâu: tín hiệu, khao khát, phản hồi và phần thưởng. Hiểu vòng lặp này là chìa khóa để can thiệp.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ vòng tròn bốn khâu quay chậm; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 8,
+      "section": "Tín hiệu khơi mào",
+      "start_sec": 94.5,
+      "end_sec": 108.0,
+      "t_start": 94.5,
+      "t_end": 108.0,
+      "duration_sec": 13.5,
+      "narration_display": "Tín hiệu là thứ nhắc não bắt đầu: giờ giấc, địa điểm, vật trước mắt, hay việc vừa làm xong. Không có tín hiệu rõ, ý định dễ trôi.",
+      "narration_tts": "Tín hiệu là thứ nhắc não bắt đầu: giờ giấc, địa điểm, vật trước mắt, hay việc vừa làm xong. Không có tín hiệu rõ, ý định dễ trôi.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: chuông nhỏ và cuốn sách đặt cạnh tách trà; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 9,
+      "section": "Khao khát và phản hồi",
+      "start_sec": 108.0,
+      "end_sec": 121.5,
+      "t_start": 108.0,
+      "t_end": 121.5,
+      "duration_sec": 13.5,
+      "narration_display": "Khao khát là cảm giác muốn thay đổi trạng thái, còn phản hồi là hành động thật. Thói quen chỉ hình thành khi hành động được lặp lại, không phải khi ta chỉ muốn.",
+      "narration_tts": "Khao khát là cảm giác muốn thay đổi trạng thái, còn phản hồi là hành động thật. Thói quen chỉ hình thành khi hành động được lặp lại, không phải khi ta chỉ muốn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: mũi tên từ bong bóng mong muốn tới bàn tay hành động; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 10,
+      "section": "Phần thưởng khép vòng",
+      "start_sec": 121.5,
+      "end_sec": 135.0,
+      "t_start": 121.5,
+      "t_end": 135.0,
+      "duration_sec": 13.5,
+      "narration_display": "Phần thưởng dạy não rằng vòng lặp này đáng lặp lại. Thiếu cảm giác thỏa mãn, dù nhỏ, thói quen mới rất khó bám rễ.",
+      "narration_tts": "Phần thưởng dạy não rằng vòng lặp này đáng lặp lại. Thiếu cảm giác thỏa mãn, dù nhỏ, thói quen mới rất khó bám rễ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: dấu tích nhỏ phát sáng cuối vòng lặp; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 11,
+      "section": "Bốn luật tương ứng",
+      "start_sec": 135.0,
+      "end_sec": 148.5,
+      "t_start": 135.0,
+      "t_end": 148.5,
+      "duration_sec": 13.5,
+      "narration_display": "Từ vòng lặp ấy, sách rút ra bốn luật xây thói quen tốt: làm cho rõ ràng, hấp dẫn, dễ làm và thỏa mãn. Ta đi từng luật một.",
+      "narration_tts": "Từ vòng lặp ấy, sách rút ra bốn luật xây thói quen tốt: làm cho rõ ràng, hấp dẫn, dễ làm và thỏa mãn. Ta đi từng luật một.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bốn cột sơ đồ lần lượt hiện lên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 12,
+      "section": "Luật một rõ ràng",
+      "start_sec": 148.5,
+      "end_sec": 162.0,
+      "t_start": 148.5,
+      "t_end": 162.0,
+      "duration_sec": 13.5,
+      "narration_display": "Luật thứ nhất: làm cho rõ ràng. Thói quen tốt cần tín hiệu nhìn thấy được, chứ không nằm mơ hồ trong đầu.",
+      "narration_tts": "Luật thứ nhất: làm cho rõ ràng. Thói quen tốt cần tín hiệu nhìn thấy được, chứ không nằm mơ hồ trong đầu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đèn bàn bật sáng chiếu vào cuốn sách; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 13,
+      "section": "Ý định triển khai",
+      "start_sec": 162.0,
+      "end_sec": 175.5,
+      "t_start": 162.0,
+      "t_end": 175.5,
+      "duration_sec": 13.5,
+      "narration_display": "Công cụ đầu tiên là ý định triển khai: nói rõ lúc nào, ở đâu mình sẽ làm. Ví dụ tự đặt: sau bữa sáng, tại bàn ăn, đọc hai trang.",
+      "narration_tts": "Công cụ đầu tiên là ý định triển khai: nói rõ lúc nào, ở đâu mình sẽ làm. Ví dụ tự đặt: sau bữa sáng, tại bàn ăn, đọc hai trang.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: tờ lịch vẽ tay ghim cạnh bàn ăn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 14,
+      "section": "Chồng thói quen",
+      "start_sec": 175.5,
+      "end_sec": 189.0,
+      "t_start": 175.5,
+      "t_end": 189.0,
+      "duration_sec": 13.5,
+      "narration_display": "Công cụ thứ hai là chồng thói quen: gắn việc mới vào việc cũ đã chắc. Sau khi pha trà, mở sách; sau khi đánh răng, chống đẩy vài cái.",
+      "narration_tts": "Công cụ thứ hai là chồng thói quen: gắn việc mới vào việc cũ đã chắc. Sau khi pha trà, mở sách; sau khi đánh răng, chống đẩy vài cái.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: các khối gỗ xếp chồng khớp nhau; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 15,
+      "section": "Thiết kế môi trường",
+      "start_sec": 189.0,
+      "end_sec": 202.5,
+      "t_start": 189.0,
+      "t_end": 202.5,
+      "duration_sec": 13.5,
+      "narration_display": "Sách nhấn mạnh môi trường thường thắng ý chí. Để sách trên gối, giày cạnh cửa, điện thoại ở phòng khác: tín hiệu tốt gần, tín hiệu xấu xa.",
+      "narration_tts": "Sách nhấn mạnh môi trường thường thắng ý chí. Để sách trên gối, giày cạnh cửa, điện thoại ở phòng khác: tín hiệu tốt gần, tín hiệu xấu xa.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: căn phòng vẽ tay, vật tốt ở gần, điện thoại ở xa; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 16,
+      "section": "Luật hai hấp dẫn",
+      "start_sec": 202.5,
+      "end_sec": 216.0,
+      "t_start": 202.5,
+      "t_end": 216.0,
+      "duration_sec": 13.5,
+      "narration_display": "Luật thứ hai: làm cho hấp dẫn. Ta lặp lại điều mình mong chờ, nên thói quen cần một phần đáng trông đợi, không chỉ là nghĩa vụ.",
+      "narration_tts": "Luật thứ hai: làm cho hấp dẫn. Ta lặp lại điều mình mong chờ, nên thói quen cần một phần đáng trông đợi, không chỉ là nghĩa vụ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nam châm vẽ tay hút các mảnh thói quen; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 17,
+      "section": "Ghép việc thích",
+      "start_sec": 216.0,
+      "end_sec": 229.5,
+      "t_start": 216.0,
+      "t_end": 229.5,
+      "duration_sec": 13.5,
+      "narration_display": "Một cách là ghép việc thích với việc cần làm: chỉ nghe bản nhạc yêu thích khi đi bộ, chỉ xem chương trình hay sau khi tập xong.",
+      "narration_tts": "Một cách là ghép việc thích với việc cần làm: chỉ nghe bản nhạc yêu thích khi đi bộ, chỉ xem chương trình hay sau khi tập xong.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: tai nghe và đôi giày đi bộ cạnh nhau; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 18,
+      "section": "Người xung quanh",
+      "start_sec": 229.5,
+      "end_sec": 243.0,
+      "t_start": 229.5,
+      "t_end": 243.0,
+      "duration_sec": 13.5,
+      "narration_display": "Môi trường xã hội cũng kéo ta theo. Ở gần những người coi việc tốt là bình thường, ta dễ làm theo mà không phải gồng.",
+      "narration_tts": "Môi trường xã hội cũng kéo ta theo. Ở gần những người coi việc tốt là bình thường, ta dễ làm theo mà không phải gồng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhóm người vẽ tay cùng đi bộ buổi sáng; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 19,
+      "section": "Tìm nguyên nhân sâu",
+      "start_sec": 243.0,
+      "end_sec": 256.5,
+      "t_start": 243.0,
+      "t_end": 256.5,
+      "duration_sec": 13.5,
+      "narration_display": "Với thói quen xấu, sách gợi ý tìm nguyên nhân phía sau cơn thèm, thay vì chỉ trách bản thân thiếu kỷ luật.",
+      "narration_tts": "Với thói quen xấu, sách gợi ý tìm nguyên nhân phía sau cơn thèm, thay vì chỉ trách bản thân thiếu kỷ luật.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: kính lúp soi xuống gốc rễ dưới mặt đất; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 20,
+      "section": "Luật ba dễ làm",
+      "start_sec": 256.5,
+      "end_sec": 270.0,
+      "t_start": 256.5,
+      "t_end": 270.0,
+      "duration_sec": 13.5,
+      "narration_display": "Luật thứ ba: làm cho dễ làm. Giảm ma sát cho việc tốt, tăng ma sát cho việc xấu, vì ta thường chọn đường ít cản nhất.",
+      "narration_tts": "Luật thứ ba: làm cho dễ làm. Giảm ma sát cho việc tốt, tăng ma sát cho việc xấu, vì ta thường chọn đường ít cản nhất.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: con dốc thoai thoải và bậc thang cao đối diện; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 21,
+      "section": "Quy tắc hai phút",
+      "start_sec": 270.0,
+      "end_sec": 283.5,
+      "t_start": 270.0,
+      "t_end": 283.5,
+      "duration_sec": 13.5,
+      "narration_display": "Công cụ nổi tiếng nhất ở đây là quy tắc hai phút: thu nhỏ việc mới xuống mức làm trong hai phút. Đọc một trang, mặc đồ tập, viết một câu.",
+      "narration_tts": "Công cụ nổi tiếng nhất ở đây là quy tắc hai phút: thu nhỏ việc mới xuống mức làm trong hai phút. Đọc một trang, mặc đồ tập, viết một câu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đồng hồ cát nhỏ cạnh một trang sách; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 22,
+      "section": "Bắt đầu trước đã",
+      "start_sec": 283.5,
+      "end_sec": 297.0,
+      "t_start": 283.5,
+      "t_end": 297.0,
+      "duration_sec": 13.5,
+      "narration_display": "Mục đích của hai phút không phải thành tích, mà là khởi động. Bắt đầu được rồi, ta thường đi tiếp; chưa bắt đầu, mọi kế hoạch chỉ là ý định.",
+      "narration_tts": "Mục đích của hai phút không phải thành tích, mà là khởi động. Bắt đầu được rồi, ta thường đi tiếp; chưa bắt đầu, mọi kế hoạch chỉ là ý định.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cánh cửa hé mở, ánh sáng lọt qua khe; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 23,
+      "section": "Chuẩn bị sẵn sàng",
+      "start_sec": 297.0,
+      "end_sec": 310.5,
+      "t_start": 297.0,
+      "t_end": 310.5,
+      "duration_sec": 13.5,
+      "narration_display": "Chuẩn bị trước cũng là giảm ma sát: soạn đồ từ tối hôm trước, để sẵn dụng cụ đúng chỗ. Việc tốt càng ít bước đệm, càng dễ xảy ra.",
+      "narration_tts": "Chuẩn bị trước cũng là giảm ma sát: soạn đồ từ tối hôm trước, để sẵn dụng cụ đúng chỗ. Việc tốt càng ít bước đệm, càng dễ xảy ra.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: ba lô và giày soạn sẵn cạnh cửa; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 24,
+      "section": "Luật bốn thỏa mãn",
+      "start_sec": 310.5,
+      "end_sec": 324.0,
+      "t_start": 310.5,
+      "t_end": 324.0,
+      "duration_sec": 13.5,
+      "narration_display": "Luật thứ tư: làm cho thỏa mãn. Não ghi nhớ điều được thưởng ngay, nên thói quen tốt cần một niềm vui tức thì, dù rất nhỏ.",
+      "narration_tts": "Luật thứ tư: làm cho thỏa mãn. Não ghi nhớ điều được thưởng ngay, nên thói quen tốt cần một niềm vui tức thì, dù rất nhỏ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: dấu tích và ngôi sao nhỏ trên lịch; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 25,
+      "section": "Theo dõi chuỗi ngày",
+      "start_sec": 324.0,
+      "end_sec": 337.5,
+      "t_start": 324.0,
+      "t_end": 337.5,
+      "duration_sec": 13.5,
+      "narration_display": "Theo dõi chuỗi ngày là một phần thưởng như vậy: đánh dấu mỗi ngày đã làm, nhìn chuỗi dài dần và không muốn làm đứt nó.",
+      "narration_tts": "Theo dõi chuỗi ngày là một phần thưởng như vậy: đánh dấu mỗi ngày đã làm, nhìn chuỗi dài dần và không muốn làm đứt nó.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: lịch treo tường đầy dấu tích nối nhau; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 26,
+      "section": "Không bỏ lỡ hai lần",
+      "start_sec": 337.5,
+      "end_sec": 351.0,
+      "t_start": 337.5,
+      "t_end": 351.0,
+      "duration_sec": 13.5,
+      "narration_display": "Sách có nguyên tắc không bỏ lỡ hai lần: lỡ một buổi là chuyện thường, nhưng đừng để lần lỡ thứ hai biến thành thói quen mới.",
+      "narration_tts": "Sách có nguyên tắc không bỏ lỡ hai lần: lỡ một buổi là chuyện thường, nhưng đừng để lần lỡ thứ hai biến thành thói quen mới.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sợi dây chuỗi có một mắt xích trống rồi nối tiếp; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 27,
+      "section": "Bạn đồng hành trách nhiệm",
+      "start_sec": 351.0,
+      "end_sec": 364.5,
+      "t_start": 351.0,
+      "t_end": 364.5,
+      "duration_sec": 13.5,
+      "narration_display": "Một chương của sách dành cho bạn đồng hành trách nhiệm: có người biết cam kết của mình, ta khó lặng lẽ bỏ cuộc hơn.",
+      "narration_tts": "Một chương của sách dành cho bạn đồng hành trách nhiệm: có người biết cam kết của mình, ta khó lặng lẽ bỏ cuộc hơn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hai người vẽ tay bắt tay cạnh bảng cam kết; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 28,
+      "section": "Đảo ngược bốn luật",
+      "start_sec": 364.5,
+      "end_sec": 378.0,
+      "t_start": 364.5,
+      "t_end": 378.0,
+      "duration_sec": 13.5,
+      "narration_display": "Phá thói quen xấu thì đảo ngược bốn luật: làm cho nó khuất mắt, kém hấp dẫn, khó làm và không thỏa mãn.",
+      "narration_tts": "Phá thói quen xấu thì đảo ngược bốn luật: làm cho nó khuất mắt, kém hấp dẫn, khó làm và không thỏa mãn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bốn cột sơ đồ lật ngược chiều mũi tên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 29,
+      "section": "Khuất mắt khó làm",
+      "start_sec": 378.0,
+      "end_sec": 391.5,
+      "t_start": 378.0,
+      "t_end": 391.5,
+      "duration_sec": 13.5,
+      "narration_display": "Ví dụ tự đặt: cất đồ ăn vặt khỏi tầm mắt, đăng xuất ứng dụng gây xao nhãng, để điều khiển tivi ở phòng khác. Ma sát nhỏ, hiệu quả thật.",
+      "narration_tts": "Ví dụ tự đặt: cất đồ ăn vặt khỏi tầm mắt, đăng xuất ứng dụng gây xao nhãng, để điều khiển tivi ở phòng khác. Ma sát nhỏ, hiệu quả thật.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: tủ bếp đóng kín, điện thoại nằm trong ngăn kéo; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 30,
+      "section": "Đừng chỉ dựa ý chí",
+      "start_sec": 391.5,
+      "end_sec": 405.0,
+      "t_start": 391.5,
+      "t_end": 405.0,
+      "duration_sec": 13.5,
+      "narration_display": "Điểm chung của cả bốn luật: đừng chỉ dựa vào ý chí. Hãy thiết kế lại tín hiệu, sức hút, độ dễ và phần thưởng quanh mình.",
+      "narration_tts": "Điểm chung của cả bốn luật: đừng chỉ dựa vào ý chí. Hãy thiết kế lại tín hiệu, sức hút, độ dễ và phần thưởng quanh mình.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bàn tay sắp xếp lại các mảnh sơ đồ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 31,
+      "section": "Phần nâng cao của sách",
+      "start_sec": 405.0,
+      "end_sec": 418.5,
+      "t_start": 405.0,
+      "t_end": 418.5,
+      "duration_sec": 13.5,
+      "narration_display": "Phần cuối sách bàn các chiến thuật nâng cao, như chọn đúng cuộc chơi hợp với mình và giữ thử thách ở mức vừa sức. Ta chỉ điểm qua, không đào sâu ở đây.",
+      "narration_tts": "Phần cuối sách bàn các chiến thuật nâng cao, như chọn đúng cuộc chơi hợp với mình và giữ thử thách ở mức vừa sức. Ta chỉ điểm qua, không đào sâu ở đây.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bản đồ vẽ tay với nhiều ngã rẽ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 32,
+      "section": "Mặt trái thói quen tốt",
+      "start_sec": 418.5,
+      "end_sec": 432.0,
+      "t_start": 418.5,
+      "t_end": 432.0,
+      "duration_sec": 13.5,
+      "narration_display": "Sách cũng dành chương cuối cho mặt trái của thói quen tốt: khi mọi thứ thành tự động, ta dễ ngừng để ý và ngừng cải tiến.",
+      "narration_tts": "Sách cũng dành chương cuối cho mặt trái của thói quen tốt: khi mọi thứ thành tự động, ta dễ ngừng để ý và ngừng cải tiến.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bánh răng quay đều, một chiếc kính lúp kiểm tra; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 33,
+      "section": "Giới hạn cần nhớ",
+      "start_sec": 432.0,
+      "end_sec": 445.5,
+      "t_start": 432.0,
+      "t_end": 445.5,
+      "duration_sec": 13.5,
+      "narration_display": "Giới hạn cần nhớ: đây là sách tổng hợp, nhiều nghiên cứu trong sách là của người khác. Đừng gán cho tác giả những nghiên cứu ông chỉ dẫn lại.",
+      "narration_tts": "Giới hạn cần nhớ: đây là sách tổng hợp, nhiều nghiên cứu trong sách là của người khác. Đừng gán cho tác giả những nghiên cứu ông chỉ dẫn lại.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: chồng sách tham khảo vẽ tay với thẻ ghi nguồn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 34,
+      "section": "Áp dụng một việc thôi",
+      "start_sec": 445.5,
+      "end_sec": 459.0,
+      "t_start": 445.5,
+      "t_end": 459.0,
+      "duration_sec": 13.5,
+      "narration_display": "Nếu áp dụng, hãy bắt đầu bằng một việc duy nhất: chọn tín hiệu rõ, thu nhỏ xuống hai phút, đánh dấu chuỗi ngày.",
+      "narration_tts": "Nếu áp dụng, hãy bắt đầu bằng một việc duy nhất: chọn tín hiệu rõ, thu nhỏ xuống hai phút, đánh dấu chuỗi ngày.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: một hạt mầm duy nhất được tưới nước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 35,
+      "section": "Ví dụ một tuần",
+      "start_sec": 459.0,
+      "end_sec": 472.5,
+      "t_start": 459.0,
+      "t_end": 472.5,
+      "duration_sec": 13.5,
+      "narration_display": "Ví dụ tự đặt cho một tuần: sau bữa sáng, đọc hai trang tại bàn ăn, đánh dấu lịch. Nhỏ tới mức khó từ chối, rõ tới mức không quên.",
+      "narration_tts": "Ví dụ tự đặt cho một tuần: sau bữa sáng, đọc hai trang tại bàn ăn, đánh dấu lịch. Nhỏ tới mức khó từ chối, rõ tới mức không quên.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bảy ô lịch, mỗi ô một dấu tích; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 36,
+      "section": "Bản sắc dẫn đường",
+      "start_sec": 472.5,
+      "end_sec": 486.0,
+      "t_start": 472.5,
+      "t_end": 486.0,
+      "duration_sec": 13.5,
+      "narration_display": "Khi việc nhỏ lặp lại, câu hỏi đổi dần: không còn là cố gắng đọc sách, mà là mình là người đọc sách. Đó là lúc thói quen bám rễ.",
+      "narration_tts": "Khi việc nhỏ lặp lại, câu hỏi đổi dần: không còn là cố gắng đọc sách, mà là mình là người đọc sách. Đó là lúc thói quen bám rễ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cây nhỏ lớn dần, rễ lan sâu dưới đất; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 37,
+      "section": "Kết quả đến chậm",
+      "start_sec": 486.0,
+      "end_sec": 499.5,
+      "t_start": 486.0,
+      "t_end": 499.5,
+      "duration_sec": 13.5,
+      "narration_display": "Kết quả lớn đến chậm và không đều. Ai chỉ nhìn thành quả tuần đầu sẽ dễ bỏ cuộc trước khi hiệu ứng cộng dồn kịp hiện hình.",
+      "narration_tts": "Kết quả lớn đến chậm và không đều. Ai chỉ nhìn thành quả tuần đầu sẽ dễ bỏ cuộc trước khi hiệu ứng cộng dồn kịp hiện hình.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đường cong phẳng dài rồi vút lên ở cuối; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 38,
+      "section": "Một ý mang về",
+      "start_sec": 499.5,
+      "end_sec": 513.0,
+      "t_start": 499.5,
+      "t_end": 513.0,
+      "duration_sec": 13.5,
+      "narration_display": "Một ý mang về từ Atomic Habits: đừng cố thay đổi tất cả cùng lúc. Hãy đổi một tín hiệu, một bước hai phút, và để thời gian cộng dồn.",
+      "narration_tts": "Một ý mang về từ A-tô-mic Ha-bít: đừng cố thay đổi tất cả cùng lúc. Hãy đổi một tín hiệu, một bước hai phút, và để thời gian cộng dồn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: một viên gạch nhỏ đặt nền cho bức tường; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 39,
+      "section": "Câu hỏi cho bạn",
+      "start_sec": 513.0,
+      "end_sec": 526.5,
+      "t_start": 513.0,
+      "t_end": 526.5,
+      "duration_sec": 13.5,
+      "narration_display": "Hôm nay, lá phiếu nhỏ nhất bạn có thể bỏ cho con người mình muốn trở thành là gì? Hãy chọn việc làm được trong hai phút.",
+      "narration_tts": "Hôm nay, lá phiếu nhỏ nhất bạn có thể bỏ cho con người mình muốn trở thành là gì? Hãy chọn việc làm được trong hai phút.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hộp phiếu và một lá phiếu trắng chờ ghi; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 40,
+      "section": "Hẹn ý tưởng tiếp theo",
+      "start_sec": 526.5,
+      "end_sec": 540.0,
+      "t_start": 526.5,
+      "t_end": 540.0,
+      "duration_sec": 13.5,
+      "narration_display": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Cảm ơn bạn đã nghe tới cuối.",
+      "narration_tts": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Cảm ơn bạn đã nghe tới cuối.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cuốn sách khép lại, hạt mầm nảy bên cạnh; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D, chuyển động sơ đồ luận điểm theo lời kể"
+    }
+  ],
+  "full_script": "Cải thiện chỉ 1% mỗi ngày nghe quá nhỏ để đáng kể. Nhưng Atomic Habits của James Clear mở đầu bằng ý ngược lại: việc nhỏ, lặp đủ lâu, cộng dồn thành khác biệt lớn. Lưu ý ngay: con số 1% trong sách là minh họa cho hiệu ứng cộng dồn, không phải lời hứa kết quả cho bất kỳ ai. Giá trị của nó nằm ở cách nhìn: đừng coi thường bước nhỏ. Atomic Habits xuất bản năm 2018, gồm 20 chương. Đây là sách tổng hợp thực hành, không phải nghiên cứu gốc của tác giả, nên ta đọc nó như một bộ công cụ, không phải chân lý. Ý trung tâm thứ hai: thay đổi bền bắt đầu từ bản sắc. Thay vì chỉ hỏi mình muốn đạt điều gì, hãy hỏi mình muốn trở thành người thế nào. Mỗi hành động nhỏ là một lá phiếu cho con người bạn muốn trở thành. Đọc vài trang là phiếu cho người ham đọc; đi bộ ngắn là phiếu cho người vận động. Chỉ đặt mục tiêu thì dễ nản khi kết quả đến chậm. Gắn việc làm với bản sắc giúp hôm nay đã có ý nghĩa, dù thành quả lớn còn ở xa. Mọi thói quen, theo khung của sách, chạy qua bốn khâu: tín hiệu, khao khát, phản hồi và phần thưởng. Hiểu vòng lặp này là chìa khóa để can thiệp. Tín hiệu là thứ nhắc não bắt đầu: giờ giấc, địa điểm, vật trước mắt, hay việc vừa làm xong. Không có tín hiệu rõ, ý định dễ trôi. Khao khát là cảm giác muốn thay đổi trạng thái, còn phản hồi là hành động thật. Thói quen chỉ hình thành khi hành động được lặp lại, không phải khi ta chỉ muốn. Phần thưởng dạy não rằng vòng lặp này đáng lặp lại. Thiếu cảm giác thỏa mãn, dù nhỏ, thói quen mới rất khó bám rễ. Từ vòng lặp ấy, sách rút ra bốn luật xây thói quen tốt: làm cho rõ ràng, hấp dẫn, dễ làm và thỏa mãn. Ta đi từng luật một. Luật thứ nhất: làm cho rõ ràng. Thói quen tốt cần tín hiệu nhìn thấy được, chứ không nằm mơ hồ trong đầu. Công cụ đầu tiên là ý định triển khai: nói rõ lúc nào, ở đâu mình sẽ làm. Ví dụ tự đặt: sau bữa sáng, tại bàn ăn, đọc hai trang. Công cụ thứ hai là chồng thói quen: gắn việc mới vào việc cũ đã chắc. Sau khi pha trà, mở sách; sau khi đánh răng, chống đẩy vài cái. Sách nhấn mạnh môi trường thường thắng ý chí. Để sách trên gối, giày cạnh cửa, điện thoại ở phòng khác: tín hiệu tốt gần, tín hiệu xấu xa. Luật thứ hai: làm cho hấp dẫn. Ta lặp lại điều mình mong chờ, nên thói quen cần một phần đáng trông đợi, không chỉ là nghĩa vụ. Một cách là ghép việc thích với việc cần làm: chỉ nghe bản nhạc yêu thích khi đi bộ, chỉ xem chương trình hay sau khi tập xong. Môi trường xã hội cũng kéo ta theo. Ở gần những người coi việc tốt là bình thường, ta dễ làm theo mà không phải gồng. Với thói quen xấu, sách gợi ý tìm nguyên nhân phía sau cơn thèm, thay vì chỉ trách bản thân thiếu kỷ luật. Luật thứ ba: làm cho dễ làm. Giảm ma sát cho việc tốt, tăng ma sát cho việc xấu, vì ta thường chọn đường ít cản nhất. Công cụ nổi tiếng nhất ở đây là quy tắc hai phút: thu nhỏ việc mới xuống mức làm trong hai phút. Đọc một trang, mặc đồ tập, viết một câu. Mục đích của hai phút không phải thành tích, mà là khởi động. Bắt đầu được rồi, ta thường đi tiếp; chưa bắt đầu, mọi kế hoạch chỉ là ý định. Chuẩn bị trước cũng là giảm ma sát: soạn đồ từ tối hôm trước, để sẵn dụng cụ đúng chỗ. Việc tốt càng ít bước đệm, càng dễ xảy ra. Luật thứ tư: làm cho thỏa mãn. Não ghi nhớ điều được thưởng ngay, nên thói quen tốt cần một niềm vui tức thì, dù rất nhỏ. Theo dõi chuỗi ngày là một phần thưởng như vậy: đánh dấu mỗi ngày đã làm, nhìn chuỗi dài dần và không muốn làm đứt nó. Sách có nguyên tắc không bỏ lỡ hai lần: lỡ một buổi là chuyện thường, nhưng đừng để lần lỡ thứ hai biến thành thói quen mới. Một chương của sách dành cho bạn đồng hành trách nhiệm: có người biết cam kết của mình, ta khó lặng lẽ bỏ cuộc hơn. Phá thói quen xấu thì đảo ngược bốn luật: làm cho nó khuất mắt, kém hấp dẫn, khó làm và không thỏa mãn. Ví dụ tự đặt: cất đồ ăn vặt khỏi tầm mắt, đăng xuất ứng dụng gây xao nhãng, để điều khiển tivi ở phòng khác. Ma sát nhỏ, hiệu quả thật. Điểm chung của cả bốn luật: đừng chỉ dựa vào ý chí. Hãy thiết kế lại tín hiệu, sức hút, độ dễ và phần thưởng quanh mình. Phần cuối sách bàn các chiến thuật nâng cao, như chọn đúng cuộc chơi hợp với mình và giữ thử thách ở mức vừa sức. Ta chỉ điểm qua, không đào sâu ở đây. Sách cũng dành chương cuối cho mặt trái của thói quen tốt: khi mọi thứ thành tự động, ta dễ ngừng để ý và ngừng cải tiến. Giới hạn cần nhớ: đây là sách tổng hợp, nhiều nghiên cứu trong sách là của người khác. Đừng gán cho tác giả những nghiên cứu ông chỉ dẫn lại. Nếu áp dụng, hãy bắt đầu bằng một việc duy nhất: chọn tín hiệu rõ, thu nhỏ xuống hai phút, đánh dấu chuỗi ngày. Ví dụ tự đặt cho một tuần: sau bữa sáng, đọc hai trang tại bàn ăn, đánh dấu lịch. Nhỏ tới mức khó từ chối, rõ tới mức không quên. Khi việc nhỏ lặp lại, câu hỏi đổi dần: không còn là cố gắng đọc sách, mà là mình là người đọc sách. Đó là lúc thói quen bám rễ. Kết quả lớn đến chậm và không đều. Ai chỉ nhìn thành quả tuần đầu sẽ dễ bỏ cuộc trước khi hiệu ứng cộng dồn kịp hiện hình. Một ý mang về từ Atomic Habits: đừng cố thay đổi tất cả cùng lúc. Hãy đổi một tín hiệu, một bước hai phút, và để thời gian cộng dồn. Hôm nay, lá phiếu nhỏ nhất bạn có thể bỏ cho con người mình muốn trở thành là gì? Hãy chọn việc làm được trong hai phút. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Cảm ơn bạn đã nghe tới cuối.",
+  "full_script_tts": "Cải thiện chỉ một phần trăm mỗi ngày nghe quá nhỏ để đáng kể. Nhưng A-tô-mic Ha-bít của Giêm-xơ Cli-ơ mở đầu bằng ý ngược lại: việc nhỏ, lặp đủ lâu, cộng dồn thành khác biệt lớn. Lưu ý ngay: con số một phần trăm trong sách là minh họa cho hiệu ứng cộng dồn, không phải lời hứa kết quả cho bất kỳ ai. Giá trị của nó nằm ở cách nhìn: đừng coi thường bước nhỏ. A-tô-mic Ha-bít xuất bản năm hai nghìn mười tám, gồm hai mươi chương. Đây là sách tổng hợp thực hành, không phải nghiên cứu gốc của tác giả, nên ta đọc nó như một bộ công cụ, không phải chân lý. Ý trung tâm thứ hai: thay đổi bền bắt đầu từ bản sắc. Thay vì chỉ hỏi mình muốn đạt điều gì, hãy hỏi mình muốn trở thành người thế nào. Mỗi hành động nhỏ là một lá phiếu cho con người bạn muốn trở thành. Đọc vài trang là phiếu cho người ham đọc; đi bộ ngắn là phiếu cho người vận động. Chỉ đặt mục tiêu thì dễ nản khi kết quả đến chậm. Gắn việc làm với bản sắc giúp hôm nay đã có ý nghĩa, dù thành quả lớn còn ở xa. Mọi thói quen, theo khung của sách, chạy qua bốn khâu: tín hiệu, khao khát, phản hồi và phần thưởng. Hiểu vòng lặp này là chìa khóa để can thiệp. Tín hiệu là thứ nhắc não bắt đầu: giờ giấc, địa điểm, vật trước mắt, hay việc vừa làm xong. Không có tín hiệu rõ, ý định dễ trôi. Khao khát là cảm giác muốn thay đổi trạng thái, còn phản hồi là hành động thật. Thói quen chỉ hình thành khi hành động được lặp lại, không phải khi ta chỉ muốn. Phần thưởng dạy não rằng vòng lặp này đáng lặp lại. Thiếu cảm giác thỏa mãn, dù nhỏ, thói quen mới rất khó bám rễ. Từ vòng lặp ấy, sách rút ra bốn luật xây thói quen tốt: làm cho rõ ràng, hấp dẫn, dễ làm và thỏa mãn. Ta đi từng luật một. Luật thứ nhất: làm cho rõ ràng. Thói quen tốt cần tín hiệu nhìn thấy được, chứ không nằm mơ hồ trong đầu. Công cụ đầu tiên là ý định triển khai: nói rõ lúc nào, ở đâu mình sẽ làm. Ví dụ tự đặt: sau bữa sáng, tại bàn ăn, đọc hai trang. Công cụ thứ hai là chồng thói quen: gắn việc mới vào việc cũ đã chắc. Sau khi pha trà, mở sách; sau khi đánh răng, chống đẩy vài cái. Sách nhấn mạnh môi trường thường thắng ý chí. Để sách trên gối, giày cạnh cửa, điện thoại ở phòng khác: tín hiệu tốt gần, tín hiệu xấu xa. Luật thứ hai: làm cho hấp dẫn. Ta lặp lại điều mình mong chờ, nên thói quen cần một phần đáng trông đợi, không chỉ là nghĩa vụ. Một cách là ghép việc thích với việc cần làm: chỉ nghe bản nhạc yêu thích khi đi bộ, chỉ xem chương trình hay sau khi tập xong. Môi trường xã hội cũng kéo ta theo. Ở gần những người coi việc tốt là bình thường, ta dễ làm theo mà không phải gồng. Với thói quen xấu, sách gợi ý tìm nguyên nhân phía sau cơn thèm, thay vì chỉ trách bản thân thiếu kỷ luật. Luật thứ ba: làm cho dễ làm. Giảm ma sát cho việc tốt, tăng ma sát cho việc xấu, vì ta thường chọn đường ít cản nhất. Công cụ nổi tiếng nhất ở đây là quy tắc hai phút: thu nhỏ việc mới xuống mức làm trong hai phút. Đọc một trang, mặc đồ tập, viết một câu. Mục đích của hai phút không phải thành tích, mà là khởi động. Bắt đầu được rồi, ta thường đi tiếp; chưa bắt đầu, mọi kế hoạch chỉ là ý định. Chuẩn bị trước cũng là giảm ma sát: soạn đồ từ tối hôm trước, để sẵn dụng cụ đúng chỗ. Việc tốt càng ít bước đệm, càng dễ xảy ra. Luật thứ tư: làm cho thỏa mãn. Não ghi nhớ điều được thưởng ngay, nên thói quen tốt cần một niềm vui tức thì, dù rất nhỏ. Theo dõi chuỗi ngày là một phần thưởng như vậy: đánh dấu mỗi ngày đã làm, nhìn chuỗi dài dần và không muốn làm đứt nó. Sách có nguyên tắc không bỏ lỡ hai lần: lỡ một buổi là chuyện thường, nhưng đừng để lần lỡ thứ hai biến thành thói quen mới. Một chương của sách dành cho bạn đồng hành trách nhiệm: có người biết cam kết của mình, ta khó lặng lẽ bỏ cuộc hơn. Phá thói quen xấu thì đảo ngược bốn luật: làm cho nó khuất mắt, kém hấp dẫn, khó làm và không thỏa mãn. Ví dụ tự đặt: cất đồ ăn vặt khỏi tầm mắt, đăng xuất ứng dụng gây xao nhãng, để điều khiển tivi ở phòng khác. Ma sát nhỏ, hiệu quả thật. Điểm chung của cả bốn luật: đừng chỉ dựa vào ý chí. Hãy thiết kế lại tín hiệu, sức hút, độ dễ và phần thưởng quanh mình. Phần cuối sách bàn các chiến thuật nâng cao, như chọn đúng cuộc chơi hợp với mình và giữ thử thách ở mức vừa sức. Ta chỉ điểm qua, không đào sâu ở đây. Sách cũng dành chương cuối cho mặt trái của thói quen tốt: khi mọi thứ thành tự động, ta dễ ngừng để ý và ngừng cải tiến. Giới hạn cần nhớ: đây là sách tổng hợp, nhiều nghiên cứu trong sách là của người khác. Đừng gán cho tác giả những nghiên cứu ông chỉ dẫn lại. Nếu áp dụng, hãy bắt đầu bằng một việc duy nhất: chọn tín hiệu rõ, thu nhỏ xuống hai phút, đánh dấu chuỗi ngày. Ví dụ tự đặt cho một tuần: sau bữa sáng, đọc hai trang tại bàn ăn, đánh dấu lịch. Nhỏ tới mức khó từ chối, rõ tới mức không quên. Khi việc nhỏ lặp lại, câu hỏi đổi dần: không còn là cố gắng đọc sách, mà là mình là người đọc sách. Đó là lúc thói quen bám rễ. Kết quả lớn đến chậm và không đều. Ai chỉ nhìn thành quả tuần đầu sẽ dễ bỏ cuộc trước khi hiệu ứng cộng dồn kịp hiện hình. Một ý mang về từ A-tô-mic Ha-bít: đừng cố thay đổi tất cả cùng lúc. Hãy đổi một tín hiệu, một bước hai phút, và để thời gian cộng dồn. Hôm nay, lá phiếu nhỏ nhất bạn có thể bỏ cho con người mình muốn trở thành là gì? Hãy chọn việc làm được trong hai phút. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Cảm ơn bạn đã nghe tới cuối.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem ý tưởng tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem ý tưởng tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
   },
-  {
-   "name": "Atomic Habits",
-   "type": "tựa sách",
-   "note": "đọc 'A-tô-mic Ha-bít', tên gốc tiếng Anh của Thói quen nguyên tử"
+  "hook_title": "1% mỗi ngày: nhỏ tới mức bị coi thường",
+  "written_by": "writer",
+  "ref": "Hub #7248 (research trả lời #7240: book_brief:sach_vi_atomic_habits ĐẠT)",
+  "style": "Vẽ tay + sơ đồ luận điểm động; không intro/outro",
+  "style_analysis": "Hook minh họa cộng dồn kèm lưu ý không hứa kết quả; sơ đồ luận điểm động cho vòng thói quen và bốn luật; ví dụ tự đặt ghi rõ là ví dụ.",
+  "brief_from": "research",
+  "brief_task_id": "7248",
+  "disclaimer": "Sách còn bản quyền: kịch bản chỉ diễn đạt lại luận điểm từ book_brief, không chép đoạn văn/câu trích dài. Con số 1% là minh họa cộng dồn trong sách, không hứa kết quả. Sách là tổng hợp thực hành, không phải nghiên cứu gốc của tác giả.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12 vẽ tay + sơ đồ luận điểm động",
+    "Không intro/outro",
+    "HOLD Public",
+    "Kỳ Án 300 triệu yên chưa viết: dossier chưa đạt cổng nguồn chính thức theo #7248"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "section 2-7 từ; chương cách nhau 13,5s theo beat, các mốc chương chính cách nhau >=25s",
+    "gate5_glossary_tts": "Atomic Habits, James Clear đều có tts",
+    "gate6_sources": "sources + fact_check_sources từ book_brief #7248",
+    "gate7_ky_an": "không áp dụng; vụ 300 triệu yên chưa viết vì dossier chưa đạt",
+    "gate8_book": "sách còn bản quyền, chỉ dùng book_brief:sach_vi_atomic_habits",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
   },
-  {
-   "name": "Maxwell Maltz",
-   "type": "tác giả",
-   "note": "đọc 'Mác-xoen Maltz', bác sĩ phẫu thuật thẩm mỹ"
-  },
-  {
-   "name": "Lally",
-   "type": "tác giả",
-   "note": "đọc 'La-li', tác giả nghiên cứu hình thành thói quen 2010"
-  },
-  {
-   "name": "Neal, Wood và Quinn",
-   "type": "tác giả",
-   "note": "đọc 'Nin, Út và Quinn', nghiên cứu thói quen hằng ngày 2006"
-  },
-  {
-   "name": "Daryl Bem",
-   "type": "tác giả",
-   "note": "đọc 'Đê-rin Bem', lý thuyết tự nhận thức"
-  },
-  {
-   "name": "Psycho-Cybernetics",
-   "type": "tựa sách",
-   "note": "đọc 'Sai-cô Sai-bơ-ne-tíc', sách của Maxwell Maltz"
-  }
- ],
- "language": "Tiếng Việt (vi-VN)",
- "brief_from": "techlead",
- "brief_task_id": 3287,
- "previous_episode": "Pilot 1 — Nhà giả kim (sach_vi_nha_gia_kim), đã xong CĐ6, qc_video ĐẠT #3225, đã lên kênh Một Ý Đổi Đời",
- "compliance_notes": [
-  "Góc kiểm chứng bắt buộc theo #3287/#3263: ý tưởng trung tâm 'tốt hơn một phần trăm mỗi ngày thành ba mươi bảy lần' kiểm chứng bằng phép toán cộng dồn + nghiên cứu Lally 2010",
-  "Verdict 'nên đọc/không' ở beats 35–38 theo chuẩn M-07 đã sửa ở #3001",
-  "Bản quyền §5 #3001: (A) PD Mỹ 'trước 1931' KHÔNG áp dụng cho tựa này; (B) bản dịch tiếng Việt có bản quyền riêng — không trích nguyên văn dài, mọi ý diễn đạt lại bằng lời tự biên; (C) điểm tựa VN Điều 25(1)(b) + 25(2) Luật SHTT, ghi tên tác giả + nguồn; (D) nếu bị Content ID claim/strike thì dừng đăng, báo ngay techlead, không tự kháng nghị; tránh tuyệt đối tựa nhạy cảm lịch sử/chính trị/tôn giáo",
-  "M-07 CĐ0: tuyệt đối KHÔNG nhắc tên kênh cũ trong kịch bản; mở bài Hook 30–60s vào thẳng; kết bài kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh trong narration_tts",
-  "Tự quét từ nhạy cảm trước khi gửi: kịch bản không chứa mô tả graphic, không có từ nhạy cảm cần chấm ngắt",
-  "Tuyệt đối không chấm ngắt giữa từ trong narration_display/narration_tts",
-  "6 shorts_candidates trong file này được dựng từ các beat theo chuẩn mới #2689/#2697 (mỗi đoạn 3 beats = 45 giây, không chồng lấn); file dossier #2999 nằm trên workspace của research, không có trên VM writer nên writer chưa đối chiếu được với 6 gợi ý Shorts trong dossier — research đối chiếu khi kiểm 1 lần",
-  "Kênh Một Ý Đổi Đời đã live; kịch bản không đọc cứng tên kênh trong narration, chờ Quyet chốt hiển thị theo #3002",
-  "Khung giờ/nhịp theo #3002: video dài 20:00 giờ VN, 1 dài/3 ngày; 6 Shorts/tập 12:00 + 19:30, 2 Shorts/ngày trong 3 ngày sau video dài",
-  "Trùng lặp 30 ngày theo dossier #3002: 4 kênh Việt Nam đã làm Atomic Habits trong 30 ngày (cao nhất Ngọn Đèn Tri Thức 1.500 xem); Sách Khuya đăng ngày 26/11/2026 (61 xem) — điểm khác biệt nằm ở góc kiểm chứng + Shorts phễu, không phải tựa chưa ai làm"
- ],
- "shorts_candidates": [
-  {
-   "start_beat": 1,
-   "end_beat": 3,
-   "hook_title": "Tốt hơn một phần trăm mỗi ngày — thật sự thành ba mươi bảy lần?",
-   "cta_text": "Nghe trọn bài kiểm chứng Atomic Habits trong tập mới."
-  },
-  {
-   "start_beat": 8,
-   "end_beat": 10,
-   "hook_title": "Bốn quy luật tạo thói quen — và quy tắc hai phút",
-   "cta_text": "Nghe trọn câu chuyện James Clear trong tập mới."
-  },
-  {
-   "start_beat": 15,
-   "end_beat": 17,
-   "hook_title": "Một phần trăm mỗi ngày — phép toán đúng, lời hứa sai",
-   "cta_text": "Nghe trọn bài kiểm chứng phép toán một phần trăm trong tập mới."
-  },
-  {
-   "start_beat": 20,
-   "end_beat": 22,
-   "hook_title": "Hai mươi mốt ngày tạo thói quen là chuyện bịa?",
-   "cta_text": "Nghe trọn bài kiểm chứng hai mươi mốt ngày trong tập mới."
-  },
-  {
-   "start_beat": 27,
-   "end_beat": 29,
-   "hook_title": "Sách hay ở đâu, thổi phồng ở đâu?",
-   "cta_text": "Nghe trọn verdict nên đọc hay không trong tập mới."
-  },
-  {
-   "start_beat": 40,
-   "end_beat": 42,
-   "hook_title": "Tập sau: làm việc bốn giờ mỗi tuần có thật không?",
-   "cta_text": "Đón tập Tuần làm việc bốn giờ — đăng ký để không bỏ lỡ."
-  }
- ],
- "narration_tts": "Tốt hơn một phần trăm mỗi ngày. Chỉ một phần trăm thôi, nhỏ đến mức gần như không đáng kể. Nhưng cuốn sách của tập này khẳng định: làm vậy đủ một năm, bạn sẽ tốt hơn gần ba mươi tám lần. Con số nghe như phép màu. Và câu hỏi của tập này là: nó có thật không? Cuốn sách đó là Thói quen nguyên tử, tên gốc Atomic Habits, của tác giả người Mỹ James Clear, xuất bản năm hai nghìn không trăm mười tám. Đây là một trong những cuốn sách self-help được nhắc đến nhiều nhất thập kỷ qua. Trong ba mươi ngày qua, đã có bốn kênh Việt Nam làm video về nó. Ý tưởng trung tâm của sách chỉ gói trong một câu: thay đổi nhỏ, lặp lại mỗi ngày, sẽ cộng dồn thành kết quả lớn. Nhưng tập này không dừng ở việc khen sách hay. Chúng ta sẽ kiểm chứng ba điểm: phép toán một phần trăm, con số hai mươi mốt ngày, và cái gì là có thật. Trước khi kiểm chứng, cần kể qua câu chuyện mở đầu của tác giả, vì cả cuốn sách được xây trên đó. Hồi còn học trung học, James Clear bị một cây gậy bóng chày đập vào mặt trong buổi tập. Cú va chạm gây chấn thương não nặng, và quá trình hồi phục của anh kéo dài nhiều tháng. Clear kể rằng sau chấn thương, anh bắt đầu lại từ những việc nhỏ nhất: giữ một nhịp sinh hoạt đều đặn, tập luyện từng chút một, và không đặt ra mục tiêu nào quá lớn. Không có bước nhảy vọt nào. Nhiều năm sau, ở đại học, những thói quen nhỏ đó dần trở thành nền nếp. Từ câu chuyện đó, Clear đưa ra luận điểm đầu tiên: đừng đặt mục tiêu rồi ngồi chờ kết quả. Mục tiêu chỉ cho bạn hướng đi. Thứ quyết định bạn có tới đích hay không là hệ thống: những việc nhỏ bạn làm mỗi ngày, trong môi trường bạn đang sống. Luận điểm thứ hai là về bản sắc. Clear viết rằng mỗi hành động là một lá phiếu bầu cho con người bạn muốn trở thành. Bạn không cần tuyên bố mình là người kỷ luật. Bạn chỉ cần lặp lại hành động của một người kỷ luật, cho đến khi nó trở thành một phần của bạn. Luận điểm thứ ba là vòng lặp thói quen, gồm bốn bước: tín hiệu, khao khát, phản ứng và phần thưởng. Một thói quen hình thành khi bốn bước này khép kín. Sách đưa ra bốn quy luật tương ứng: làm cho nó rõ ràng, hấp dẫn, dễ dàng và thỏa mãn. Muốn bỏ thói quen xấu, làm ngược lại. Hai công cụ được sách nhắc nhiều nhất là xếp chồng thói quen và quy tắc hai phút. Xếp chồng thói quen nghĩa là gắn việc mới vào việc cũ đã thành nếp: sau khi pha cà phê buổi sáng, tôi sẽ đọc hai trang sách. Quy tắc hai phút nghĩa là thu nhỏ việc mới xuống còn hai phút. Nghe qua, hệ thống này rất gọn gàng: bốn bước, bốn quy luật, vài công cụ đơn giản. Nhưng gọn gàng không đồng nghĩa với đúng hoàn toàn. Một cuốn sách thực hành có thể vừa hữu ích, vừa thổi phồng. Phần còn lại của tập này sẽ tách hai thứ đó ra. Vậy ý tưởng trung tâm là gì? Không phải kỷ luật thép, không phải động lực bùng cháy. Ý tưởng trung tâm là: kết quả lớn đến từ những thay đổi nhỏ được lặp lại, trong một hệ thống tốt, gắn với bản sắc bạn muốn trở thành. Vì sao một phần trăm lại hấp dẫn đến vậy? Vì nó biến sự thay đổi thành thứ ai cũng làm được. Không ai sợ một phần trăm. Bạn không cần dậy từ bốn giờ sáng, không cần chạy mười cây số ngày đầu tiên. Bạn chỉ cần tốt hơn hôm qua một chút. Nhưng đây cũng là chỗ cần tỉnh táo nhất. Một phần trăm mỗi ngày là một phép toán, không phải một lời hứa. Phép toán đúng không có nghĩa là đời sống cũng vận hành đúng như phép toán. Giữa công thức và con người thật có một khoảng cách, và tập này sẽ đo khoảng cách đó. Trước khi đo, cần nói rõ cách kiểm chứng. Chúng ta đối chiếu ba điểm của sách với nghiên cứu độc lập: phép toán cộng dồn một phần trăm, con số hai mươi mốt ngày, và những phần có cơ sở khoa học thật sự. Giá trị của sách nằm ở chỗ những điểm này đứng vững tới đâu. Điểm kiểm chứng thứ nhất: phép toán một phần trăm. Mỗi ngày tốt hơn một phần trăm, tức là mỗi ngày nhân kết quả hôm qua với một phẩy không một. Lặp lại ba trăm sáu mươi lăm ngày, con số cuối cùng là gần ba mươi tám lần. Về mặt toán học, phép tính này đúng. Vấn đề nằm ở giả định ẩn bên trong phép toán: bạn phải tốt hơn mỗi ngày, không sót ngày nào, và mức cải thiện luôn đều nhau. Đời thực không vận hành như vậy. Có ngày ốm, ngày bận, ngày thụt lùi. Chỉ cần vài ngày chững lại, con số đó đã không còn đúng nữa. Một giả định ẩn khác: mọi cải thiện đều cộng dồn theo cùng một hướng. Nhưng kỹ năng thật có trần. Người mới tập chạy cải thiện rất nhanh, rồi chậm dần khi gần giới hạn cơ thể. Người mới học ngoại ngữ nhớ từ mới rất nhanh, rồi chậm lại khi vốn từ đã lớn. Vậy phép toán một phần trăm là sai sao? Không. Nó là một hình ảnh minh họa đúng về sức mạnh của cộng dồn, nhưng không phải là một dự báo. Nó nói rằng những thay đổi nhỏ có thể tích lũy thành lớn, chứ không hứa rằng bạn sẽ tốt hơn đúng ba mươi tám lần sau một năm. Điểm kiểm chứng thứ hai: cần bao nhiêu ngày để hình thành một thói quen? Câu trả lời phổ biến nhất trên mạng là hai mươi mốt ngày. Con số này xuất phát từ bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz, trong cuốn sách năm một nghìn chín trăm sáu mươi. Ông nhận thấy bệnh nhân thường mất khoảng hai mươi mốt ngày để quen với diện mạo mới sau phẫu thuật. Từ đó, người ta rút gọn thành quy tắc: hai mươi mốt ngày là đủ để tạo thói quen mới. Nhưng Maltz chỉ nói về việc làm quen với thay đổi, không phải về việc hình thành thói quen. Nghiên cứu được trích dẫn nhiều nhất là của Lally và các cộng sự, năm hai nghìn không trăm mười. Kết quả: trung bình cần sáu mươi sáu ngày để thói quen trở nên tự động. Khoảng dao động rất rộng: từ mười tám ngày đến hai trăm năm mươi bốn ngày. Khoảng dao động đó mới là điểm quan trọng. Một thói quen đơn giản như uống một cốc nước sau bữa sáng có thể thành nếp sau vài tuần. Một thói quen phức tạp như tập thể dục mỗi sáng có thể cần nhiều tháng. Thời gian phụ thuộc vào độ khó của việc và vào từng người. Điểm kiểm chứng thứ ba: vậy cái gì trong sách là có thật? Có ba thứ đứng vững. Thứ nhất là vai trò của môi trường. Nghiên cứu về thói quen cho thấy hơn bốn mươi phần trăm hành vi hằng ngày của chúng ta lặp lại trong cùng một bối cảnh. Đặt sách lên bàn thì dễ đọc hơn. Thứ hai là tín hiệu và sự lặp lại. Một thói quen trở nên tự động khi nó gắn với một tín hiệu ổn định: cùng một giờ, cùng một nơi, cùng một việc trước đó. Đó là cơ chế xếp chồng thói quen trong sách. Phần này khớp với nghiên cứu, không phải sáng tạo riêng của tác giả. Thứ ba là bản sắc. Tâm lý học có một khái niệm: lý thuyết tự nhận thức, nghĩa là con người suy ra mình là ai từ chính những việc mình lặp lại. Người chạy bộ mỗi sáng sẽ dần tự gọi mình là người chạy bộ. Khi bản sắc đã hình thành, việc duy trì nhẹ hơn rất nhiều. Nhưng cần nói rõ một giới hạn: những phần này giải thích được thói quen nhỏ, lặp lại hằng ngày. Chúng không giải thích được những thay đổi lớn trong đời, như đổi nghề, vượt qua nghiện ngập hay thoát nghèo. Sách viết như thể bộ công cụ này áp dụng được cho mọi thứ, nhưng thực tế thì không. Tổng kết lại, sách đúng ở ba điểm lớn. Một là hệ thống quan trọng hơn mục tiêu: không đổi việc làm hằng ngày thì mục tiêu chỉ nằm trên giấy. Hai là môi trường và tín hiệu quyết định thói quen nhiều hơn ý chí. Ba là thay đổi nhỏ, có thể tích lũy thành khác biệt lớn. Sách chưa đúng, hoặc nói quá, ở ba điểm. Một là con số ba mươi tám lần: đúng toán học, sai nếu đọc như lời hứa. Hai là cách sách kể chuyện thành công của tác giả như bằng chứng cho phương pháp, trong khi một câu chuyện không chứng minh được một phương pháp. Ba là sách ít nhắc đến những rào cản ngoài tầm kiểm soát của cá nhân. Một người làm việc mười hai tiếng mỗi ngày, ngủ không đủ giấc, sống trong môi trường đầy cám dỗ, sẽ khó duy trì thói quen hơn hẳn một người có thời gian và điều kiện. Một điểm mù khác là sự may mắn. Clear từng gặp chấn thương nặng, nhưng anh có gia đình bên cạnh và có điều kiện để hồi phục. Không phải ai gặp biến cố cũng có những điều kiện đó. Kể chuyện vượt khó mà bỏ qua bệ đỡ phía sau thì dễ khiến người đọc tự trách mình. Dù vậy, cần công bằng với sách ở một điểm: Clear không hứa hẹn phép màu kiểu luật hấp dẫn. Sách không nói rằng chỉ cần nghĩ tích cực là vũ trụ sẽ giao hàng. Sách nói rằng bạn phải thay đổi việc làm hằng ngày, thay đổi môi trường, và kiên nhẫn lặp lại. Vậy nên đọc cuốn này như thế nào cho đúng? Hãy đọc nó như một cuốn cẩm nang thực hành, không phải sách khoa học. Lấy bốn quy luật cùng các công cụ: xếp chồng thói quen, quy tắc hai phút, thiết kế môi trường. Bỏ lại những con số như ba mươi tám lần và hai mươi mốt ngày. Ai nên đọc cuốn này? Người đang muốn bắt đầu một thói quen mới nhưng lần nào cũng bỏ dở sau vài ngày. Người đã chán những lời khuyên chung chung kiểu hãy kỷ luật hơn, và muốn một bộ công cụ cụ thể để làm ngay hôm nay. Và người thích những hệ thống nhỏ, rõ ràng, đo được. Ai không nên kỳ vọng quá nhiều? Người đang tìm một lời giải cho vấn đề lớn như đổi nghề, thoát nợ hay chữa lành chấn thương tâm lý. Những việc đó cần nhiều hơn một thói quen buổi sáng. Và người đã đọc nhiều sách thói quen rồi sẽ thấy phần lớn ý trong sách là quen thuộc. Verdict của tập này: nên đọc, nhưng đọc với con mắt kiểm chứng. Đây là cuốn sách thực hành tốt, có hệ thống rõ ràng, có công cụ dùng được ngay. Nó không phải sách khoa học, và không chứng minh được mọi điều nó khẳng định. Đọc nó để lấy công cụ, không phải lấy niềm tin tuyệt đối. Nếu chỉ được giữ lại một ý từ cuốn sách, hãy giữ ý về bản sắc. Đừng hỏi: tôi cần đạt mục tiêu gì. Hãy hỏi: tôi muốn trở thành người nào, và hôm nay tôi có thể bỏ một lá phiếu cho con người đó bằng một việc nhỏ hay không. Câu hỏi đó đổi được hướng đi. Nếu chỉ được bỏ đi một ý, hãy bỏ con số ba mươi tám lần. Không phải vì phép toán sai, mà vì nó khiến người ta đo sự tiến bộ bằng một đường thẳng đi lên, trong khi đời thực là đường zigzag, lúc tiến lúc lùi. Người bỏ cuộc thường chỉ vì tưởng mình đi sai đường. Và một lời nhắc cuối cho verdict này: kiểm chứng không phải là phủ nhận. Một cuốn sách có thể vừa thổi phồng con số, vừa chứa những công cụ thật sự hữu ích. Người đọc không cần tin hay không tin toàn bộ, mà là tách được phần nào dùng được, phần nào nên để lại trên kệ. Tóm lại tập này: Atomic Habits đúng ở hệ thống, đúng ở môi trường, đúng ở bản sắc. Sách thổi phồng ở con số ba mươi tám lần và ở câu chuyện hai mươi mốt ngày. Và sách gần như im lặng trước những rào cản mà ý chí cá nhân không giải quyết được. Tập sau của kênh sẽ kiểm chứng một cuốn sách khác, cũng nổi tiếng không kém: Tuần làm việc bốn giờ. Ý tưởng trung tâm của nó là làm ít hơn mà sống nhiều hơn, chỉ làm việc bốn giờ mỗi tuần. Nhưng bốn giờ đó có thật không? Tập sau sẽ trả lời. Cảm ơn bạn đã nghe đến cuối tập. Nếu bạn đã đọc Atomic Habits, hãy để lại bình luận cho biết bạn tin vào con số ba mươi tám lần ở mức nào, và thói quen nào của bạn đã trụ được lâu nhất. Đó sẽ là phần kiểm chứng sống động nhất cho tập này. Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và chia sẻ tập này cho một người đang muốn bắt đầu một thói quen mới. Đôi khi, một video đúng lúc cũng là một tín hiệu tốt, giống như một cuốn sách đặt sẵn trên bàn.",
- "beats": [
-  {
-   "beat": 1,
-   "section": "Hook",
-   "start_sec": 0,
-   "end_sec": 15,
-   "narration_display": "Tốt hơn một phần trăm mỗi ngày. Chỉ một phần trăm thôi, nhỏ đến mức gần như không đáng kể. Nhưng cuốn sách của tập này khẳng định: làm vậy đủ một năm, bạn sẽ tốt hơn gần ba mươi tám lần. Con số nghe như phép màu. Và câu hỏi của tập này là: nó có thật không?",
-   "narration_tts": "Tốt hơn một phần trăm mỗi ngày. Chỉ một phần trăm thôi, nhỏ đến mức gần như không đáng kể. Nhưng cuốn sách của tập này khẳng định: làm vậy đủ một năm, bạn sẽ tốt hơn gần ba mươi tám lần. Con số nghe như phép màu. Và câu hỏi của tập này là: nó có thật không?",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a tiny sprout growing one percent taller each day beside a calendar. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 2,
-   "section": "Hook",
-   "start_sec": 15,
-   "end_sec": 30,
-   "narration_display": "Cuốn sách đó là Thói quen nguyên tử, tên gốc Atomic Habits, của tác giả người Mỹ James Clear, xuất bản năm hai nghìn không trăm mười tám. Đây là một trong những cuốn sách self-help được nhắc đến nhiều nhất thập kỷ qua. Trong ba mươi ngày qua, đã có bốn kênh Việt Nam làm video về nó.",
-   "narration_tts": "Cuốn sách đó là Thói quen nguyên tử, tên gốc Atomic Habits, của tác giả người Mỹ James Clear, xuất bản năm hai nghìn không trăm mười tám. Đây là một trong những cuốn sách self-help được nhắc đến nhiều nhất thập kỷ qua. Trong ba mươi ngày qua, đã có bốn kênh Việt Nam làm video về nó.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: an open book on a desk with a small potted plant and morning light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 3,
-   "section": "Hook",
-   "start_sec": 30,
-   "end_sec": 45,
-   "narration_display": "Ý tưởng trung tâm của sách chỉ gói trong một câu: thay đổi nhỏ, lặp lại mỗi ngày, sẽ cộng dồn thành kết quả lớn. Nhưng tập này không dừng ở việc khen sách hay. Chúng ta sẽ kiểm chứng ba điểm: phép toán một phần trăm, con số hai mươi mốt ngày, và cái gì là có thật.",
-   "narration_tts": "Ý tưởng trung tâm của sách chỉ gói trong một câu: thay đổi nhỏ, lặp lại mỗi ngày, sẽ cộng dồn thành kết quả lớn. Nhưng tập này không dừng ở việc khen sách hay. Chúng ta sẽ kiểm chứng ba điểm: phép toán một phần trăm, con số hai mươi mốt ngày, và cái gì là có thật.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: small daily steps forming a long winding staircase upward. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 4,
-   "section": "Hook",
-   "start_sec": 45,
-   "end_sec": 60,
-   "narration_display": "Trước khi kiểm chứng, cần kể qua câu chuyện mở đầu của tác giả, vì cả cuốn sách được xây trên đó. Hồi còn học trung học, James Clear bị một cây gậy bóng chày đập vào mặt trong buổi tập. Cú va chạm gây chấn thương não nặng, và quá trình hồi phục của anh kéo dài nhiều tháng.",
-   "narration_tts": "Trước khi kiểm chứng, cần kể qua câu chuyện mở đầu của tác giả, vì cả cuốn sách được xây trên đó. Hồi còn học trung học, James Clear bị một cây gậy bóng chày đập vào mặt trong buổi tập. Cú va chạm gây chấn thương não nặng, và quá trình hồi phục của anh kéo dài nhiều tháng.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a baseball field at dusk, a bat resting on the ground, quiet empty stands. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 5,
-   "section": "Giới thiệu",
-   "start_sec": 60,
-   "end_sec": 75,
-   "narration_display": "Clear kể rằng sau chấn thương, anh bắt đầu lại từ những việc nhỏ nhất: giữ một nhịp sinh hoạt đều đặn, tập luyện từng chút một, và không đặt ra mục tiêu nào quá lớn. Không có bước nhảy vọt nào. Nhiều năm sau, ở đại học, những thói quen nhỏ đó dần trở thành nền nếp.",
-   "narration_tts": "Clear kể rằng sau chấn thương, anh bắt đầu lại từ những việc nhỏ nhất: giữ một nhịp sinh hoạt đều đặn, tập luyện từng chút một, và không đặt ra mục tiêu nào quá lớn. Không có bước nhảy vọt nào. Nhiều năm sau, ở đại học, những thói quen nhỏ đó dần trở thành nền nếp.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a person rebuilding a small daily routine, a tidy desk, a glass of water, a pair of running shoes. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 58
-  },
-  {
-   "beat": 6,
-   "section": "Giới thiệu",
-   "start_sec": 75,
-   "end_sec": 90,
-   "narration_display": "Từ câu chuyện đó, Clear đưa ra luận điểm đầu tiên: đừng đặt mục tiêu rồi ngồi chờ kết quả. Mục tiêu chỉ cho bạn hướng đi. Thứ quyết định bạn có tới đích hay không là hệ thống: những việc nhỏ bạn làm mỗi ngày, trong môi trường bạn đang sống.",
-   "narration_tts": "Từ câu chuyện đó, Clear đưa ra luận điểm đầu tiên: đừng đặt mục tiêu rồi ngồi chờ kết quả. Mục tiêu chỉ cho bạn hướng đi. Thứ quyết định bạn có tới đích hay không là hệ thống: những việc nhỏ bạn làm mỗi ngày, trong môi trường bạn đang sống.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a winding path through hills toward a distant flag, a compass in the foreground. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 52
-  },
-  {
-   "beat": 7,
-   "section": "Giới thiệu",
-   "start_sec": 90,
-   "end_sec": 105,
-   "narration_display": "Luận điểm thứ hai là về bản sắc. Clear viết rằng mỗi hành động là một lá phiếu bầu cho con người bạn muốn trở thành. Bạn không cần tuyên bố mình là người kỷ luật. Bạn chỉ cần lặp lại hành động của một người kỷ luật, cho đến khi nó trở thành một phần của bạn.",
-   "narration_tts": "Luận điểm thứ hai là về bản sắc. Clear viết rằng mỗi hành động là một lá phiếu bầu cho con người bạn muốn trở thành. Bạn không cần tuyên bố mình là người kỷ luật. Bạn chỉ cần lặp lại hành động của một người kỷ luật, cho đến khi nó trở thành một phần của bạn.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a ballot box with small paper votes dropping in one by one. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 58
-  },
-  {
-   "beat": 8,
-   "section": "Giới thiệu",
-   "start_sec": 105,
-   "end_sec": 120,
-   "narration_display": "Luận điểm thứ ba là vòng lặp thói quen, gồm bốn bước: tín hiệu, khao khát, phản ứng và phần thưởng. Một thói quen hình thành khi bốn bước này khép kín. Sách đưa ra bốn quy luật tương ứng: làm cho nó rõ ràng, hấp dẫn, dễ dàng và thỏa mãn. Muốn bỏ thói quen xấu, làm ngược lại.",
-   "narration_tts": "Luận điểm thứ ba là vòng lặp thói quen, gồm bốn bước: tín hiệu, khao khát, phản ứng và phần thưởng. Một thói quen hình thành khi bốn bước này khép kín. Sách đưa ra bốn quy luật tương ứng: làm cho nó rõ ràng, hấp dẫn, dễ dàng và thỏa mãn. Muốn bỏ thói quen xấu, làm ngược lại.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a simple loop of four connected circles, cue, craving, response, reward, drawn as a cycle. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 9,
-   "section": "Giới thiệu",
-   "start_sec": 120,
-   "end_sec": 135,
-   "narration_display": "Hai công cụ được sách nhắc nhiều nhất là xếp chồng thói quen và quy tắc hai phút. Xếp chồng thói quen nghĩa là gắn việc mới vào việc cũ đã thành nếp: sau khi pha cà phê buổi sáng, tôi sẽ đọc hai trang sách. Quy tắc hai phút nghĩa là thu nhỏ việc mới xuống còn hai phút.",
-   "narration_tts": "Hai công cụ được sách nhắc nhiều nhất là xếp chồng thói quen và quy tắc hai phút. Xếp chồng thói quen nghĩa là gắn việc mới vào việc cũ đã thành nếp: sau khi pha cà phê buổi sáng, tôi sẽ đọc hai trang sách. Quy tắc hai phút nghĩa là thu nhỏ việc mới xuống còn hai phút.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a coffee cup beside an open book, morning light on a kitchen table. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 10,
-   "section": "Giới thiệu",
-   "start_sec": 135,
-   "end_sec": 150,
-   "narration_display": "Nghe qua, hệ thống này rất gọn gàng: bốn bước, bốn quy luật, vài công cụ đơn giản. Nhưng gọn gàng không đồng nghĩa với đúng hoàn toàn. Một cuốn sách thực hành có thể vừa hữu ích, vừa thổi phồng. Phần còn lại của tập này sẽ tách hai thứ đó ra.",
-   "narration_tts": "Nghe qua, hệ thống này rất gọn gàng: bốn bước, bốn quy luật, vài công cụ đơn giản. Nhưng gọn gàng không đồng nghĩa với đúng hoàn toàn. Một cuốn sách thực hành có thể vừa hữu ích, vừa thổi phồng. Phần còn lại của tập này sẽ tách hai thứ đó ra.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a neat toolbox with a few simple tools laid out in a row. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 53
-  },
-  {
-   "beat": 11,
-   "section": "Ý tưởng",
-   "start_sec": 150,
-   "end_sec": 165,
-   "narration_display": "Vậy ý tưởng trung tâm là gì? Không phải kỷ luật thép, không phải động lực bùng cháy. Ý tưởng trung tâm là: kết quả lớn đến từ những thay đổi nhỏ được lặp lại, trong một hệ thống tốt, gắn với bản sắc bạn muốn trở thành.",
-   "narration_tts": "Vậy ý tưởng trung tâm là gì? Không phải kỷ luật thép, không phải động lực bùng cháy. Ý tưởng trung tâm là: kết quả lớn đến từ những thay đổi nhỏ được lặp lại, trong một hệ thống tốt, gắn với bản sắc bạn muốn trở thành.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a small seed growing into a tree, roots spreading underground. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 48
-  },
-  {
-   "beat": 12,
-   "section": "Ý tưởng",
-   "start_sec": 165,
-   "end_sec": 180,
-   "narration_display": "Vì sao một phần trăm lại hấp dẫn đến vậy? Vì nó biến sự thay đổi thành thứ ai cũng làm được. Không ai sợ một phần trăm. Bạn không cần dậy từ bốn giờ sáng, không cần chạy mười cây số ngày đầu tiên. Bạn chỉ cần tốt hơn hôm qua một chút.",
-   "narration_tts": "Vì sao một phần trăm lại hấp dẫn đến vậy? Vì nó biến sự thay đổi thành thứ ai cũng làm được. Không ai sợ một phần trăm. Bạn không cần dậy từ bốn giờ sáng, không cần chạy mười cây số ngày đầu tiên. Bạn chỉ cần tốt hơn hôm qua một chút.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a gentle slope anyone can walk, a single small step marked in warm light. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 54
-  },
-  {
-   "beat": 13,
-   "section": "Ý tưởng",
-   "start_sec": 180,
-   "end_sec": 195,
-   "narration_display": "Nhưng đây cũng là chỗ cần tỉnh táo nhất. Một phần trăm mỗi ngày là một phép toán, không phải một lời hứa. Phép toán đúng không có nghĩa là đời sống cũng vận hành đúng như phép toán. Giữa công thức và con người thật có một khoảng cách, và tập này sẽ đo khoảng cách đó.",
-   "narration_tts": "Nhưng đây cũng là chỗ cần tỉnh táo nhất. Một phần trăm mỗi ngày là một phép toán, không phải một lời hứa. Phép toán đúng không có nghĩa là đời sống cũng vận hành đúng như phép toán. Giữa công thức và con người thật có một khoảng cách, và tập này sẽ đo khoảng cách đó.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a simple arithmetic formula written as rising bars on a chart, a magnifying glass above. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 58
-  },
-  {
-   "beat": 14,
-   "section": "Ý tưởng",
-   "start_sec": 195,
-   "end_sec": 210,
-   "narration_display": "Trước khi đo, cần nói rõ cách kiểm chứng. Chúng ta đối chiếu ba điểm của sách với nghiên cứu độc lập: phép toán cộng dồn một phần trăm, con số hai mươi mốt ngày, và những phần có cơ sở khoa học thật sự. Giá trị của sách nằm ở chỗ những điểm này đứng vững tới đâu.",
-   "narration_tts": "Trước khi đo, cần nói rõ cách kiểm chứng. Chúng ta đối chiếu ba điểm của sách với nghiên cứu độc lập: phép toán cộng dồn một phần trăm, con số hai mươi mốt ngày, và những phần có cơ sở khoa học thật sự. Giá trị của sách nằm ở chỗ những điểm này đứng vững tới đâu.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a scale balancing a book on one side and a magnifying glass on the other. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 15,
-   "section": "Kiểm chứng 1 — Toán học một phần trăm",
-   "start_sec": 210,
-   "end_sec": 225,
-   "narration_display": "Điểm kiểm chứng thứ nhất: phép toán một phần trăm. Mỗi ngày tốt hơn một phần trăm, tức là mỗi ngày nhân kết quả hôm qua với một phẩy không một. Lặp lại ba trăm sáu mươi lăm ngày, con số cuối cùng là gần ba mươi tám lần. Về mặt toán học, phép tính này đúng.",
-   "narration_tts": "Điểm kiểm chứng thứ nhất: phép toán một phần trăm. Mỗi ngày tốt hơn một phần trăm, tức là mỗi ngày nhân kết quả hôm qua với một phẩy không một. Lặp lại ba trăm sáu mươi lăm ngày, con số cuối cùng là gần ba mươi tám lần. Về mặt toán học, phép tính này đúng.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a line chart curving steeply upward, a small one percent mark at the start. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 57
-  },
-  {
-   "beat": 16,
-   "section": "Kiểm chứng 1 — Toán học một phần trăm",
-   "start_sec": 225,
-   "end_sec": 240,
-   "narration_display": "Vấn đề nằm ở giả định ẩn bên trong phép toán: bạn phải tốt hơn mỗi ngày, không sót ngày nào, và mức cải thiện luôn đều nhau. Đời thực không vận hành như vậy. Có ngày ốm, ngày bận, ngày thụt lùi. Chỉ cần vài ngày chững lại, con số đó đã không còn đúng nữa.",
-   "narration_tts": "Vấn đề nằm ở giả định ẩn bên trong phép toán: bạn phải tốt hơn mỗi ngày, không sót ngày nào, và mức cải thiện luôn đều nhau. Đời thực không vận hành như vậy. Có ngày ốm, ngày bận, ngày thụt lùi. Chỉ cần vài ngày chững lại, con số đó đã không còn đúng nữa.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a calendar with a few days crossed out and a few days missed, a pencil resting on it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 57
-  },
-  {
-   "beat": 17,
-   "section": "Kiểm chứng 1 — Toán học một phần trăm",
-   "start_sec": 240,
-   "end_sec": 255,
-   "narration_display": "Một giả định ẩn khác: mọi cải thiện đều cộng dồn theo cùng một hướng. Nhưng kỹ năng thật có trần. Người mới tập chạy cải thiện rất nhanh, rồi chậm dần khi gần giới hạn cơ thể. Người mới học ngoại ngữ nhớ từ mới rất nhanh, rồi chậm lại khi vốn từ đã lớn.",
-   "narration_tts": "Một giả định ẩn khác: mọi cải thiện đều cộng dồn theo cùng một hướng. Nhưng kỹ năng thật có trần. Người mới tập chạy cải thiện rất nhanh, rồi chậm dần khi gần giới hạn cơ thể. Người mới học ngoại ngữ nhớ từ mới rất nhanh, rồi chậm lại khi vốn từ đã lớn.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a runner slowing near the top of a hill, a plateau stretching ahead. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 56
-  },
-  {
-   "beat": 18,
-   "section": "Kiểm chứng 1 — Toán học một phần trăm",
-   "start_sec": 255,
-   "end_sec": 270,
-   "narration_display": "Vậy phép toán một phần trăm là sai sao? Không. Nó là một hình ảnh minh họa đúng về sức mạnh của cộng dồn, nhưng không phải là một dự báo. Nó nói rằng những thay đổi nhỏ có thể tích lũy thành lớn, chứ không hứa rằng bạn sẽ tốt hơn đúng ba mươi tám lần sau một năm.",
-   "narration_tts": "Vậy phép toán một phần trăm là sai sao? Không. Nó là một hình ảnh minh họa đúng về sức mạnh của cộng dồn, nhưng không phải là một dự báo. Nó nói rằng những thay đổi nhỏ có thể tích lũy thành lớn, chứ không hứa rằng bạn sẽ tốt hơn đúng ba mươi tám lần sau một năm.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a metaphor made literal, a straight ruler beside a winding river. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 19,
-   "section": "Kiểm chứng 2 — Hai mươi mốt ngày hay sáu mươi sáu ngày",
-   "start_sec": 270,
-   "end_sec": 285,
-   "narration_display": "Điểm kiểm chứng thứ hai: cần bao nhiêu ngày để hình thành một thói quen? Câu trả lời phổ biến nhất trên mạng là hai mươi mốt ngày. Con số này xuất phát từ bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz, trong cuốn sách năm một nghìn chín trăm sáu mươi.",
-   "narration_tts": "Điểm kiểm chứng thứ hai: cần bao nhiêu ngày để hình thành một thói quen? Câu trả lời phổ biến nhất trên mạng là hai mươi mốt ngày. Con số này xuất phát từ bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz, trong cuốn sách năm một nghìn chín trăm sáu mươi.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: an old calendar page marked twenty one days, a vintage mirror beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 52
-  },
-  {
-   "beat": 20,
-   "section": "Kiểm chứng 2 — Hai mươi mốt ngày hay sáu mươi sáu ngày",
-   "start_sec": 285,
-   "end_sec": 300,
-   "narration_display": "Ông nhận thấy bệnh nhân thường mất khoảng hai mươi mốt ngày để quen với diện mạo mới sau phẫu thuật. Từ đó, người ta rút gọn thành quy tắc: hai mươi mốt ngày là đủ để tạo thói quen mới. Nhưng Maltz chỉ nói về việc làm quen với thay đổi, không phải về việc hình thành thói quen.",
-   "narration_tts": "Ông nhận thấy bệnh nhân thường mất khoảng hai mươi mốt ngày để quen với diện mạo mới sau phẫu thuật. Từ đó, người ta rút gọn thành quy tắc: hai mươi mốt ngày là đủ để tạo thói quen mới. Nhưng Maltz chỉ nói về việc làm quen với thay đổi, không phải về việc hình thành thói quen.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a whisper travelling from mouth to ear across a long chain of people. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 21,
-   "section": "Kiểm chứng 2 — Hai mươi mốt ngày hay sáu mươi sáu ngày",
-   "start_sec": 300,
-   "end_sec": 315,
-   "narration_display": "Nghiên cứu được trích dẫn nhiều nhất là của Lally và các cộng sự, năm hai nghìn không trăm mười. Kết quả: trung bình cần sáu mươi sáu ngày để thói quen trở nên tự động. Khoảng dao động rất rộng: từ mười tám ngày đến hai trăm năm mươi bốn ngày.",
-   "narration_tts": "Nghiên cứu được trích dẫn nhiều nhất là của Lally và các cộng sự, năm hai nghìn không trăm mười. Kết quả: trung bình cần sáu mươi sáu ngày để thói quen trở nên tự động. Khoảng dao động rất rộng: từ mười tám ngày đến hai trăm năm mươi bốn ngày.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a laboratory notebook with a long timeline from eighteen to two hundred fifty four days. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 52
-  },
-  {
-   "beat": 22,
-   "section": "Kiểm chứng 2 — Hai mươi mốt ngày hay sáu mươi sáu ngày",
-   "start_sec": 315,
-   "end_sec": 330,
-   "narration_display": "Khoảng dao động đó mới là điểm quan trọng. Một thói quen đơn giản như uống một cốc nước sau bữa sáng có thể thành nếp sau vài tuần. Một thói quen phức tạp như tập thể dục mỗi sáng có thể cần nhiều tháng. Thời gian phụ thuộc vào độ khó của việc và vào từng người.",
-   "narration_tts": "Khoảng dao động đó mới là điểm quan trọng. Một thói quen đơn giản như uống một cốc nước sau bữa sáng có thể thành nếp sau vài tuần. Một thói quen phức tạp như tập thể dục mỗi sáng có thể cần nhiều tháng. Thời gian phụ thuộc vào độ khó của việc và vào từng người.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: two habits side by side, a glass of water easy to reach and a running track stretching far. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 58
-  },
-  {
-   "beat": 23,
-   "section": "Kiểm chứng 3 — Cái gì là có thật",
-   "start_sec": 330,
-   "end_sec": 345,
-   "narration_display": "Điểm kiểm chứng thứ ba: vậy cái gì trong sách là có thật? Có ba thứ đứng vững. Thứ nhất là vai trò của môi trường. Nghiên cứu về thói quen cho thấy hơn bốn mươi phần trăm hành vi hằng ngày của chúng ta lặp lại trong cùng một bối cảnh. Đặt sách lên bàn thì dễ đọc hơn.",
-   "narration_tts": "Điểm kiểm chứng thứ ba: vậy cái gì trong sách là có thật? Có ba thứ đứng vững. Thứ nhất là vai trò của môi trường. Nghiên cứu về thói quen cho thấy hơn bốn mươi phần trăm hành vi hằng ngày của chúng ta lặp lại trong cùng một bối cảnh. Đặt sách lên bàn thì dễ đọc hơn.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a book placed in the middle of a desk and a phone tucked away in a drawer. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 24,
-   "section": "Kiểm chứng 3 — Cái gì là có thật",
-   "start_sec": 345,
-   "end_sec": 360,
-   "narration_display": "Thứ hai là tín hiệu và sự lặp lại. Một thói quen trở nên tự động khi nó gắn với một tín hiệu ổn định: cùng một giờ, cùng một nơi, cùng một việc trước đó. Đó là cơ chế xếp chồng thói quen trong sách. Phần này khớp với nghiên cứu, không phải sáng tạo riêng của tác giả.",
-   "narration_tts": "Thứ hai là tín hiệu và sự lặp lại. Một thói quen trở nên tự động khi nó gắn với một tín hiệu ổn định: cùng một giờ, cùng một nơi, cùng một việc trước đó. Đó là cơ chế xếp chồng thói quen trong sách. Phần này khớp với nghiên cứu, không phải sáng tạo riêng của tác giả.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a morning routine as a chain of dominoes, coffee, book, shoes, door. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 25,
-   "section": "Kiểm chứng 3 — Cái gì là có thật",
-   "start_sec": 360,
-   "end_sec": 375,
-   "narration_display": "Thứ ba là bản sắc. Tâm lý học có một khái niệm: lý thuyết tự nhận thức, nghĩa là con người suy ra mình là ai từ chính những việc mình lặp lại. Người chạy bộ mỗi sáng sẽ dần tự gọi mình là người chạy bộ. Khi bản sắc đã hình thành, việc duy trì nhẹ hơn rất nhiều.",
-   "narration_tts": "Thứ ba là bản sắc. Tâm lý học có một khái niệm: lý thuyết tự nhận thức, nghĩa là con người suy ra mình là ai từ chính những việc mình lặp lại. Người chạy bộ mỗi sáng sẽ dần tự gọi mình là người chạy bộ. Khi bản sắc đã hình thành, việc duy trì nhẹ hơn rất nhiều.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a mirror reflecting a runner tying shoelaces at dawn. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 26,
-   "section": "Kiểm chứng 3 — Cái gì là có thật",
-   "start_sec": 375,
-   "end_sec": 390,
-   "narration_display": "Nhưng cần nói rõ một giới hạn: những phần này giải thích được thói quen nhỏ, lặp lại hằng ngày. Chúng không giải thích được những thay đổi lớn trong đời, như đổi nghề, vượt qua nghiện ngập hay thoát nghèo. Sách viết như thể bộ công cụ này áp dụng được cho mọi thứ, nhưng thực tế thì không.",
-   "narration_tts": "Nhưng cần nói rõ một giới hạn: những phần này giải thích được thói quen nhỏ, lặp lại hằng ngày. Chúng không giải thích được những thay đổi lớn trong đời, như đổi nghề, vượt qua nghiện ngập hay thoát nghèo. Sách viết như thể bộ công cụ này áp dụng được cho mọi thứ, nhưng thực tế thì không.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a small toolbox trying to fix a large broken bridge, a gap too wide to cross. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 27,
-   "section": "Đánh giá",
-   "start_sec": 390,
-   "end_sec": 405,
-   "narration_display": "Tổng kết lại, sách đúng ở ba điểm lớn. Một là hệ thống quan trọng hơn mục tiêu: không đổi việc làm hằng ngày thì mục tiêu chỉ nằm trên giấy. Hai là môi trường và tín hiệu quyết định thói quen nhiều hơn ý chí. Ba là thay đổi nhỏ, có thể tích lũy thành khác biệt lớn.",
-   "narration_tts": "Tổng kết lại, sách đúng ở ba điểm lớn. Một là hệ thống quan trọng hơn mục tiêu: không đổi việc làm hằng ngày thì mục tiêu chỉ nằm trên giấy. Hai là môi trường và tín hiệu quyết định thói quen nhiều hơn ý chí. Ba là thay đổi nhỏ, có thể tích lũy thành khác biệt lớn.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: three balanced stones stacked on a calm beach at sunrise. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 28,
-   "section": "Đánh giá",
-   "start_sec": 405,
-   "end_sec": 420,
-   "narration_display": "Sách chưa đúng, hoặc nói quá, ở ba điểm. Một là con số ba mươi tám lần: đúng toán học, sai nếu đọc như lời hứa. Hai là cách sách kể chuyện thành công của tác giả như bằng chứng cho phương pháp, trong khi một câu chuyện không chứng minh được một phương pháp.",
-   "narration_tts": "Sách chưa đúng, hoặc nói quá, ở ba điểm. Một là con số ba mươi tám lần: đúng toán học, sai nếu đọc như lời hứa. Hai là cách sách kể chuyện thành công của tác giả như bằng chứng cho phương pháp, trong khi một câu chuyện không chứng minh được một phương pháp.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a single story told on a stage while a large crowd stays silent in shadow. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 55
-  },
-  {
-   "beat": 29,
-   "section": "Đánh giá",
-   "start_sec": 420,
-   "end_sec": 435,
-   "narration_display": "Ba là sách ít nhắc đến những rào cản ngoài tầm kiểm soát của cá nhân. Một người làm việc mười hai tiếng mỗi ngày, ngủ không đủ giấc, sống trong môi trường đầy cám dỗ, sẽ khó duy trì thói quen hơn hẳn một người có thời gian và điều kiện.",
-   "narration_tts": "Ba là sách ít nhắc đến những rào cản ngoài tầm kiểm soát của cá nhân. Một người làm việc mười hai tiếng mỗi ngày, ngủ không đủ giấc, sống trong môi trường đầy cám dỗ, sẽ khó duy trì thói quen hơn hẳn một người có thời gian và điều kiện.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a long workday clock showing late evening, a tired desk lamp glowing. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 52
-  },
-  {
-   "beat": 30,
-   "section": "Đánh giá",
-   "start_sec": 435,
-   "end_sec": 450,
-   "narration_display": "Một điểm mù khác là sự may mắn. Clear từng gặp chấn thương nặng, nhưng anh có gia đình bên cạnh và có điều kiện để hồi phục. Không phải ai gặp biến cố cũng có những điều kiện đó. Kể chuyện vượt khó mà bỏ qua bệ đỡ phía sau thì dễ khiến người đọc tự trách mình.",
-   "narration_tts": "Một điểm mù khác là sự may mắn. Clear từng gặp chấn thương nặng, nhưng anh có gia đình bên cạnh và có điều kiện để hồi phục. Không phải ai gặp biến cố cũng có những điều kiện đó. Kể chuyện vượt khó mà bỏ qua bệ đỡ phía sau thì dễ khiến người đọc tự trách mình.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a safety net under a tightrope walker crossing a gap. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 31,
-   "section": "Đánh giá",
-   "start_sec": 450,
-   "end_sec": 465,
-   "narration_display": "Dù vậy, cần công bằng với sách ở một điểm: Clear không hứa hẹn phép màu kiểu luật hấp dẫn. Sách không nói rằng chỉ cần nghĩ tích cực là vũ trụ sẽ giao hàng. Sách nói rằng bạn phải thay đổi việc làm hằng ngày, thay đổi môi trường, và kiên nhẫn lặp lại.",
-   "narration_tts": "Dù vậy, cần công bằng với sách ở một điểm: Clear không hứa hẹn phép màu kiểu luật hấp dẫn. Sách không nói rằng chỉ cần nghĩ tích cực là vũ trụ sẽ giao hàng. Sách nói rằng bạn phải thay đổi việc làm hằng ngày, thay đổi môi trường, và kiên nhẫn lặp lại.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a book of magic tricks beside a plain practical handbook on a shelf. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 55
-  },
-  {
-   "beat": 32,
-   "section": "Đánh giá",
-   "start_sec": 465,
-   "end_sec": 480,
-   "narration_display": "Vậy nên đọc cuốn này như thế nào cho đúng? Hãy đọc nó như một cuốn cẩm nang thực hành, không phải sách khoa học. Lấy bốn quy luật cùng các công cụ: xếp chồng thói quen, quy tắc hai phút, thiết kế môi trường. Bỏ lại những con số như ba mươi tám lần và hai mươi mốt ngày.",
-   "narration_tts": "Vậy nên đọc cuốn này như thế nào cho đúng? Hãy đọc nó như một cuốn cẩm nang thực hành, không phải sách khoa học. Lấy bốn quy luật cùng các công cụ: xếp chồng thói quen, quy tắc hai phút, thiết kế môi trường. Bỏ lại những con số như ba mươi tám lần và hai mươi mốt ngày.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a practical handbook open on a workbench, a few highlighted tools beside it. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 33,
-   "section": "Ai nên đọc",
-   "start_sec": 480,
-   "end_sec": 495,
-   "narration_display": "Ai nên đọc cuốn này? Người đang muốn bắt đầu một thói quen mới nhưng lần nào cũng bỏ dở sau vài ngày. Người đã chán những lời khuyên chung chung kiểu hãy kỷ luật hơn, và muốn một bộ công cụ cụ thể để làm ngay hôm nay. Và người thích những hệ thống nhỏ, rõ ràng, đo được.",
-   "narration_tts": "Ai nên đọc cuốn này? Người đang muốn bắt đầu một thói quen mới nhưng lần nào cũng bỏ dở sau vài ngày. Người đã chán những lời khuyên chung chung kiểu hãy kỷ luật hơn, và muốn một bộ công cụ cụ thể để làm ngay hôm nay. Và người thích những hệ thống nhỏ, rõ ràng, đo được.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a beginner planting a first seed in a small garden pot. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 34,
-   "section": "Ai nên đọc",
-   "start_sec": 495,
-   "end_sec": 510,
-   "narration_display": "Ai không nên kỳ vọng quá nhiều? Người đang tìm một lời giải cho vấn đề lớn như đổi nghề, thoát nợ hay chữa lành chấn thương tâm lý. Những việc đó cần nhiều hơn một thói quen buổi sáng. Và người đã đọc nhiều sách thói quen rồi sẽ thấy phần lớn ý trong sách là quen thuộc.",
-   "narration_tts": "Ai không nên kỳ vọng quá nhiều? Người đang tìm một lời giải cho vấn đề lớn như đổi nghề, thoát nợ hay chữa lành chấn thương tâm lý. Những việc đó cần nhiều hơn một thói quen buổi sáng. Và người đã đọc nhiều sách thói quen rồi sẽ thấy phần lớn ý trong sách là quen thuộc.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a high mountain trail far above a small daily path, clouds between them. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 35,
-   "section": "Verdict",
-   "start_sec": 510,
-   "end_sec": 525,
-   "narration_display": "Verdict của tập này: nên đọc, nhưng đọc với con mắt kiểm chứng. Đây là cuốn sách thực hành tốt, có hệ thống rõ ràng, có công cụ dùng được ngay. Nó không phải sách khoa học, và không chứng minh được mọi điều nó khẳng định. Đọc nó để lấy công cụ, không phải lấy niềm tin tuyệt đối.",
-   "narration_tts": "Verdict của tập này: nên đọc, nhưng đọc với con mắt kiểm chứng. Đây là cuốn sách thực hành tốt, có hệ thống rõ ràng, có công cụ dùng được ngay. Nó không phải sách khoa học, và không chứng minh được mọi điều nó khẳng định. Đọc nó để lấy công cụ, không phải lấy niềm tin tuyệt đối.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a judge scale weighing a book against a pair of reading glasses. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 60
-  },
-  {
-   "beat": 36,
-   "section": "Verdict",
-   "start_sec": 525,
-   "end_sec": 540,
-   "narration_display": "Nếu chỉ được giữ lại một ý từ cuốn sách, hãy giữ ý về bản sắc. Đừng hỏi: tôi cần đạt mục tiêu gì. Hãy hỏi: tôi muốn trở thành người nào, và hôm nay tôi có thể bỏ một lá phiếu cho con người đó bằng một việc nhỏ hay không. Câu hỏi đó đổi được hướng đi.",
-   "narration_tts": "Nếu chỉ được giữ lại một ý từ cuốn sách, hãy giữ ý về bản sắc. Đừng hỏi: tôi cần đạt mục tiêu gì. Hãy hỏi: tôi muốn trở thành người nào, và hôm nay tôi có thể bỏ một lá phiếu cho con người đó bằng một việc nhỏ hay không. Câu hỏi đó đổi được hướng đi.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a single ballot paper with a small check mark, a path splitting into two directions. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 37,
-   "section": "Verdict",
-   "start_sec": 540,
-   "end_sec": 555,
-   "narration_display": "Nếu chỉ được bỏ đi một ý, hãy bỏ con số ba mươi tám lần. Không phải vì phép toán sai, mà vì nó khiến người ta đo sự tiến bộ bằng một đường thẳng đi lên, trong khi đời thực là đường zigzag, lúc tiến lúc lùi. Người bỏ cuộc thường chỉ vì tưởng mình đi sai đường.",
-   "narration_tts": "Nếu chỉ được bỏ đi một ý, hãy bỏ con số ba mươi tám lần. Không phải vì phép toán sai, mà vì nó khiến người ta đo sự tiến bộ bằng một đường thẳng đi lên, trong khi đời thực là đường zigzag, lúc tiến lúc lùi. Người bỏ cuộc thường chỉ vì tưởng mình đi sai đường.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a straight ruler lying next to a zigzag line drawn on paper. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 38,
-   "section": "Verdict",
-   "start_sec": 555,
-   "end_sec": 570,
-   "narration_display": "Và một lời nhắc cuối cho verdict này: kiểm chứng không phải là phủ nhận. Một cuốn sách có thể vừa thổi phồng con số, vừa chứa những công cụ thật sự hữu ích. Người đọc không cần tin hay không tin toàn bộ, mà là tách được phần nào dùng được, phần nào nên để lại trên kệ.",
-   "narration_tts": "Và một lời nhắc cuối cho verdict này: kiểm chứng không phải là phủ nhận. Một cuốn sách có thể vừa thổi phồng con số, vừa chứa những công cụ thật sự hữu ích. Người đọc không cần tin hay không tin toàn bộ, mà là tách được phần nào dùng được, phần nào nên để lại trên kệ.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a sieve separating gold coins from sand on a table. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 59
-  },
-  {
-   "beat": 39,
-   "section": "Kết",
-   "start_sec": 570,
-   "end_sec": 585,
-   "narration_display": "Tóm lại tập này: Atomic Habits đúng ở hệ thống, đúng ở môi trường, đúng ở bản sắc. Sách thổi phồng ở con số ba mươi tám lần và ở câu chuyện hai mươi mốt ngày. Và sách gần như im lặng trước những rào cản mà ý chí cá nhân không giải quyết được.",
-   "narration_tts": "Tóm lại tập này: Atomic Habits đúng ở hệ thống, đúng ở môi trường, đúng ở bản sắc. Sách thổi phồng ở con số ba mươi tám lần và ở câu chuyện hai mươi mốt ngày. Và sách gần như im lặng trước những rào cản mà ý chí cá nhân không giải quyết được.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a balanced scale with a handbook on one side and a shining promise on the other. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 55
-  },
-  {
-   "beat": 40,
-   "section": "Kết",
-   "start_sec": 585,
-   "end_sec": 600,
-   "narration_display": "Tập sau của kênh sẽ kiểm chứng một cuốn sách khác, cũng nổi tiếng không kém: Tuần làm việc bốn giờ. Ý tưởng trung tâm của nó là làm ít hơn mà sống nhiều hơn, chỉ làm việc bốn giờ mỗi tuần. Nhưng bốn giờ đó có thật không? Tập sau sẽ trả lời.",
-   "narration_tts": "Tập sau của kênh sẽ kiểm chứng một cuốn sách khác, cũng nổi tiếng không kém: Tuần làm việc bốn giờ. Ý tưởng trung tâm của nó là làm ít hơn mà sống nhiều hơn, chỉ làm việc bốn giờ mỗi tuần. Nhưng bốn giờ đó có thật không? Tập sau sẽ trả lời.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a four hour workweek imagined as a short work desk and a long open horizon. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 54
-  },
-  {
-   "beat": 41,
-   "section": "Kết",
-   "start_sec": 600,
-   "end_sec": 615,
-   "narration_display": "Cảm ơn bạn đã nghe đến cuối tập. Nếu bạn đã đọc Atomic Habits, hãy để lại bình luận cho biết bạn tin vào con số ba mươi tám lần ở mức nào, và thói quen nào của bạn đã trụ được lâu nhất. Đó sẽ là phần kiểm chứng sống động nhất cho tập này.",
-   "narration_tts": "Cảm ơn bạn đã nghe đến cuối tập. Nếu bạn đã đọc Atomic Habits, hãy để lại bình luận cho biết bạn tin vào con số ba mươi tám lần ở mức nào, và thói quen nào của bạn đã trụ được lâu nhất. Đó sẽ là phần kiểm chứng sống động nhất cho tập này.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a comment box filling with small handwritten notes from many readers. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 56
-  },
-  {
-   "beat": 42,
-   "section": "Kết",
-   "start_sec": 615,
-   "end_sec": 630,
-   "narration_display": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và chia sẻ tập này cho một người đang muốn bắt đầu một thói quen mới. Đôi khi, một video đúng lúc cũng là một tín hiệu tốt, giống như một cuốn sách đặt sẵn trên bàn.",
-   "narration_tts": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và chia sẻ tập này cho một người đang muốn bắt đầu một thói quen mới. Đôi khi, một video đúng lúc cũng là một tín hiệu tốt, giống như một cuốn sách đặt sẵn trên bàn.",
-   "visual_prompt": "Warm flat illustration, no text, no faces: a hand passing a book to another hand, a warm sunrise behind. Negative prompt: photorealistic, 3D render, anime, manga, modern objects, text, letters, watermark, close-up face, detailed face, portrait, harsh contrast, neon colors, crowded composition",
-   "word_count": 54
-  }
- ],
- "full_script": "Tốt hơn một phần trăm mỗi ngày. Chỉ một phần trăm thôi, nhỏ đến mức gần như không đáng kể. Nhưng cuốn sách của tập này khẳng định: làm vậy đủ một năm, bạn sẽ tốt hơn gần ba mươi tám lần. Con số nghe như phép màu. Và câu hỏi của tập này là: nó có thật không? Cuốn sách đó là Thói quen nguyên tử, tên gốc Atomic Habits, của tác giả người Mỹ James Clear, xuất bản năm hai nghìn không trăm mười tám. Đây là một trong những cuốn sách self-help được nhắc đến nhiều nhất thập kỷ qua. Trong ba mươi ngày qua, đã có bốn kênh Việt Nam làm video về nó. Ý tưởng trung tâm của sách chỉ gói trong một câu: thay đổi nhỏ, lặp lại mỗi ngày, sẽ cộng dồn thành kết quả lớn. Nhưng tập này không dừng ở việc khen sách hay. Chúng ta sẽ kiểm chứng ba điểm: phép toán một phần trăm, con số hai mươi mốt ngày, và cái gì là có thật. Trước khi kiểm chứng, cần kể qua câu chuyện mở đầu của tác giả, vì cả cuốn sách được xây trên đó. Hồi còn học trung học, James Clear bị một cây gậy bóng chày đập vào mặt trong buổi tập. Cú va chạm gây chấn thương não nặng, và quá trình hồi phục của anh kéo dài nhiều tháng. Clear kể rằng sau chấn thương, anh bắt đầu lại từ những việc nhỏ nhất: giữ một nhịp sinh hoạt đều đặn, tập luyện từng chút một, và không đặt ra mục tiêu nào quá lớn. Không có bước nhảy vọt nào. Nhiều năm sau, ở đại học, những thói quen nhỏ đó dần trở thành nền nếp. Từ câu chuyện đó, Clear đưa ra luận điểm đầu tiên: đừng đặt mục tiêu rồi ngồi chờ kết quả. Mục tiêu chỉ cho bạn hướng đi. Thứ quyết định bạn có tới đích hay không là hệ thống: những việc nhỏ bạn làm mỗi ngày, trong môi trường bạn đang sống. Luận điểm thứ hai là về bản sắc. Clear viết rằng mỗi hành động là một lá phiếu bầu cho con người bạn muốn trở thành. Bạn không cần tuyên bố mình là người kỷ luật. Bạn chỉ cần lặp lại hành động của một người kỷ luật, cho đến khi nó trở thành một phần của bạn. Luận điểm thứ ba là vòng lặp thói quen, gồm bốn bước: tín hiệu, khao khát, phản ứng và phần thưởng. Một thói quen hình thành khi bốn bước này khép kín. Sách đưa ra bốn quy luật tương ứng: làm cho nó rõ ràng, hấp dẫn, dễ dàng và thỏa mãn. Muốn bỏ thói quen xấu, làm ngược lại. Hai công cụ được sách nhắc nhiều nhất là xếp chồng thói quen và quy tắc hai phút. Xếp chồng thói quen nghĩa là gắn việc mới vào việc cũ đã thành nếp: sau khi pha cà phê buổi sáng, tôi sẽ đọc hai trang sách. Quy tắc hai phút nghĩa là thu nhỏ việc mới xuống còn hai phút. Nghe qua, hệ thống này rất gọn gàng: bốn bước, bốn quy luật, vài công cụ đơn giản. Nhưng gọn gàng không đồng nghĩa với đúng hoàn toàn. Một cuốn sách thực hành có thể vừa hữu ích, vừa thổi phồng. Phần còn lại của tập này sẽ tách hai thứ đó ra. Vậy ý tưởng trung tâm là gì? Không phải kỷ luật thép, không phải động lực bùng cháy. Ý tưởng trung tâm là: kết quả lớn đến từ những thay đổi nhỏ được lặp lại, trong một hệ thống tốt, gắn với bản sắc bạn muốn trở thành. Vì sao một phần trăm lại hấp dẫn đến vậy? Vì nó biến sự thay đổi thành thứ ai cũng làm được. Không ai sợ một phần trăm. Bạn không cần dậy từ bốn giờ sáng, không cần chạy mười cây số ngày đầu tiên. Bạn chỉ cần tốt hơn hôm qua một chút. Nhưng đây cũng là chỗ cần tỉnh táo nhất. Một phần trăm mỗi ngày là một phép toán, không phải một lời hứa. Phép toán đúng không có nghĩa là đời sống cũng vận hành đúng như phép toán. Giữa công thức và con người thật có một khoảng cách, và tập này sẽ đo khoảng cách đó. Trước khi đo, cần nói rõ cách kiểm chứng. Chúng ta đối chiếu ba điểm của sách với nghiên cứu độc lập: phép toán cộng dồn một phần trăm, con số hai mươi mốt ngày, và những phần có cơ sở khoa học thật sự. Giá trị của sách nằm ở chỗ những điểm này đứng vững tới đâu. Điểm kiểm chứng thứ nhất: phép toán một phần trăm. Mỗi ngày tốt hơn một phần trăm, tức là mỗi ngày nhân kết quả hôm qua với một phẩy không một. Lặp lại ba trăm sáu mươi lăm ngày, con số cuối cùng là gần ba mươi tám lần. Về mặt toán học, phép tính này đúng. Vấn đề nằm ở giả định ẩn bên trong phép toán: bạn phải tốt hơn mỗi ngày, không sót ngày nào, và mức cải thiện luôn đều nhau. Đời thực không vận hành như vậy. Có ngày ốm, ngày bận, ngày thụt lùi. Chỉ cần vài ngày chững lại, con số đó đã không còn đúng nữa. Một giả định ẩn khác: mọi cải thiện đều cộng dồn theo cùng một hướng. Nhưng kỹ năng thật có trần. Người mới tập chạy cải thiện rất nhanh, rồi chậm dần khi gần giới hạn cơ thể. Người mới học ngoại ngữ nhớ từ mới rất nhanh, rồi chậm lại khi vốn từ đã lớn. Vậy phép toán một phần trăm là sai sao? Không. Nó là một hình ảnh minh họa đúng về sức mạnh của cộng dồn, nhưng không phải là một dự báo. Nó nói rằng những thay đổi nhỏ có thể tích lũy thành lớn, chứ không hứa rằng bạn sẽ tốt hơn đúng ba mươi tám lần sau một năm. Điểm kiểm chứng thứ hai: cần bao nhiêu ngày để hình thành một thói quen? Câu trả lời phổ biến nhất trên mạng là hai mươi mốt ngày. Con số này xuất phát từ bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz, trong cuốn sách năm một nghìn chín trăm sáu mươi. Ông nhận thấy bệnh nhân thường mất khoảng hai mươi mốt ngày để quen với diện mạo mới sau phẫu thuật. Từ đó, người ta rút gọn thành quy tắc: hai mươi mốt ngày là đủ để tạo thói quen mới. Nhưng Maltz chỉ nói về việc làm quen với thay đổi, không phải về việc hình thành thói quen. Nghiên cứu được trích dẫn nhiều nhất là của Lally và các cộng sự, năm hai nghìn không trăm mười. Kết quả: trung bình cần sáu mươi sáu ngày để thói quen trở nên tự động. Khoảng dao động rất rộng: từ mười tám ngày đến hai trăm năm mươi bốn ngày. Khoảng dao động đó mới là điểm quan trọng. Một thói quen đơn giản như uống một cốc nước sau bữa sáng có thể thành nếp sau vài tuần. Một thói quen phức tạp như tập thể dục mỗi sáng có thể cần nhiều tháng. Thời gian phụ thuộc vào độ khó của việc và vào từng người. Điểm kiểm chứng thứ ba: vậy cái gì trong sách là có thật? Có ba thứ đứng vững. Thứ nhất là vai trò của môi trường. Nghiên cứu về thói quen cho thấy hơn bốn mươi phần trăm hành vi hằng ngày của chúng ta lặp lại trong cùng một bối cảnh. Đặt sách lên bàn thì dễ đọc hơn. Thứ hai là tín hiệu và sự lặp lại. Một thói quen trở nên tự động khi nó gắn với một tín hiệu ổn định: cùng một giờ, cùng một nơi, cùng một việc trước đó. Đó là cơ chế xếp chồng thói quen trong sách. Phần này khớp với nghiên cứu, không phải sáng tạo riêng của tác giả. Thứ ba là bản sắc. Tâm lý học có một khái niệm: lý thuyết tự nhận thức, nghĩa là con người suy ra mình là ai từ chính những việc mình lặp lại. Người chạy bộ mỗi sáng sẽ dần tự gọi mình là người chạy bộ. Khi bản sắc đã hình thành, việc duy trì nhẹ hơn rất nhiều. Nhưng cần nói rõ một giới hạn: những phần này giải thích được thói quen nhỏ, lặp lại hằng ngày. Chúng không giải thích được những thay đổi lớn trong đời, như đổi nghề, vượt qua nghiện ngập hay thoát nghèo. Sách viết như thể bộ công cụ này áp dụng được cho mọi thứ, nhưng thực tế thì không. Tổng kết lại, sách đúng ở ba điểm lớn. Một là hệ thống quan trọng hơn mục tiêu: không đổi việc làm hằng ngày thì mục tiêu chỉ nằm trên giấy. Hai là môi trường và tín hiệu quyết định thói quen nhiều hơn ý chí. Ba là thay đổi nhỏ, có thể tích lũy thành khác biệt lớn. Sách chưa đúng, hoặc nói quá, ở ba điểm. Một là con số ba mươi tám lần: đúng toán học, sai nếu đọc như lời hứa. Hai là cách sách kể chuyện thành công của tác giả như bằng chứng cho phương pháp, trong khi một câu chuyện không chứng minh được một phương pháp. Ba là sách ít nhắc đến những rào cản ngoài tầm kiểm soát của cá nhân. Một người làm việc mười hai tiếng mỗi ngày, ngủ không đủ giấc, sống trong môi trường đầy cám dỗ, sẽ khó duy trì thói quen hơn hẳn một người có thời gian và điều kiện. Một điểm mù khác là sự may mắn. Clear từng gặp chấn thương nặng, nhưng anh có gia đình bên cạnh và có điều kiện để hồi phục. Không phải ai gặp biến cố cũng có những điều kiện đó. Kể chuyện vượt khó mà bỏ qua bệ đỡ phía sau thì dễ khiến người đọc tự trách mình. Dù vậy, cần công bằng với sách ở một điểm: Clear không hứa hẹn phép màu kiểu luật hấp dẫn. Sách không nói rằng chỉ cần nghĩ tích cực là vũ trụ sẽ giao hàng. Sách nói rằng bạn phải thay đổi việc làm hằng ngày, thay đổi môi trường, và kiên nhẫn lặp lại. Vậy nên đọc cuốn này như thế nào cho đúng? Hãy đọc nó như một cuốn cẩm nang thực hành, không phải sách khoa học. Lấy bốn quy luật cùng các công cụ: xếp chồng thói quen, quy tắc hai phút, thiết kế môi trường. Bỏ lại những con số như ba mươi tám lần và hai mươi mốt ngày. Ai nên đọc cuốn này? Người đang muốn bắt đầu một thói quen mới nhưng lần nào cũng bỏ dở sau vài ngày. Người đã chán những lời khuyên chung chung kiểu hãy kỷ luật hơn, và muốn một bộ công cụ cụ thể để làm ngay hôm nay. Và người thích những hệ thống nhỏ, rõ ràng, đo được. Ai không nên kỳ vọng quá nhiều? Người đang tìm một lời giải cho vấn đề lớn như đổi nghề, thoát nợ hay chữa lành chấn thương tâm lý. Những việc đó cần nhiều hơn một thói quen buổi sáng. Và người đã đọc nhiều sách thói quen rồi sẽ thấy phần lớn ý trong sách là quen thuộc. Verdict của tập này: nên đọc, nhưng đọc với con mắt kiểm chứng. Đây là cuốn sách thực hành tốt, có hệ thống rõ ràng, có công cụ dùng được ngay. Nó không phải sách khoa học, và không chứng minh được mọi điều nó khẳng định. Đọc nó để lấy công cụ, không phải lấy niềm tin tuyệt đối. Nếu chỉ được giữ lại một ý từ cuốn sách, hãy giữ ý về bản sắc. Đừng hỏi: tôi cần đạt mục tiêu gì. Hãy hỏi: tôi muốn trở thành người nào, và hôm nay tôi có thể bỏ một lá phiếu cho con người đó bằng một việc nhỏ hay không. Câu hỏi đó đổi được hướng đi. Nếu chỉ được bỏ đi một ý, hãy bỏ con số ba mươi tám lần. Không phải vì phép toán sai, mà vì nó khiến người ta đo sự tiến bộ bằng một đường thẳng đi lên, trong khi đời thực là đường zigzag, lúc tiến lúc lùi. Người bỏ cuộc thường chỉ vì tưởng mình đi sai đường. Và một lời nhắc cuối cho verdict này: kiểm chứng không phải là phủ nhận. Một cuốn sách có thể vừa thổi phồng con số, vừa chứa những công cụ thật sự hữu ích. Người đọc không cần tin hay không tin toàn bộ, mà là tách được phần nào dùng được, phần nào nên để lại trên kệ. Tóm lại tập này: Atomic Habits đúng ở hệ thống, đúng ở môi trường, đúng ở bản sắc. Sách thổi phồng ở con số ba mươi tám lần và ở câu chuyện hai mươi mốt ngày. Và sách gần như im lặng trước những rào cản mà ý chí cá nhân không giải quyết được. Tập sau của kênh sẽ kiểm chứng một cuốn sách khác, cũng nổi tiếng không kém: Tuần làm việc bốn giờ. Ý tưởng trung tâm của nó là làm ít hơn mà sống nhiều hơn, chỉ làm việc bốn giờ mỗi tuần. Nhưng bốn giờ đó có thật không? Tập sau sẽ trả lời. Cảm ơn bạn đã nghe đến cuối tập. Nếu bạn đã đọc Atomic Habits, hãy để lại bình luận cho biết bạn tin vào con số ba mươi tám lần ở mức nào, và thói quen nào của bạn đã trụ được lâu nhất. Đó sẽ là phần kiểm chứng sống động nhất cho tập này. Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và chia sẻ tập này cho một người đang muốn bắt đầu một thói quen mới. Đôi khi, một video đúng lúc cũng là một tín hiệu tốt, giống như một cuốn sách đặt sẵn trên bàn.",
- "full_script_tts": "Tốt hơn một phần trăm mỗi ngày. Chỉ một phần trăm thôi, nhỏ đến mức gần như không đáng kể. Nhưng cuốn sách của tập này khẳng định: làm vậy đủ một năm, bạn sẽ tốt hơn gần ba mươi tám lần. Con số nghe như phép màu. Và câu hỏi của tập này là: nó có thật không? Cuốn sách đó là Thói quen nguyên tử, tên gốc Atomic Habits, của tác giả người Mỹ James Clear, xuất bản năm hai nghìn không trăm mười tám. Đây là một trong những cuốn sách self-help được nhắc đến nhiều nhất thập kỷ qua. Trong ba mươi ngày qua, đã có bốn kênh Việt Nam làm video về nó. Ý tưởng trung tâm của sách chỉ gói trong một câu: thay đổi nhỏ, lặp lại mỗi ngày, sẽ cộng dồn thành kết quả lớn. Nhưng tập này không dừng ở việc khen sách hay. Chúng ta sẽ kiểm chứng ba điểm: phép toán một phần trăm, con số hai mươi mốt ngày, và cái gì là có thật. Trước khi kiểm chứng, cần kể qua câu chuyện mở đầu của tác giả, vì cả cuốn sách được xây trên đó. Hồi còn học trung học, James Clear bị một cây gậy bóng chày đập vào mặt trong buổi tập. Cú va chạm gây chấn thương não nặng, và quá trình hồi phục của anh kéo dài nhiều tháng. Clear kể rằng sau chấn thương, anh bắt đầu lại từ những việc nhỏ nhất: giữ một nhịp sinh hoạt đều đặn, tập luyện từng chút một, và không đặt ra mục tiêu nào quá lớn. Không có bước nhảy vọt nào. Nhiều năm sau, ở đại học, những thói quen nhỏ đó dần trở thành nền nếp. Từ câu chuyện đó, Clear đưa ra luận điểm đầu tiên: đừng đặt mục tiêu rồi ngồi chờ kết quả. Mục tiêu chỉ cho bạn hướng đi. Thứ quyết định bạn có tới đích hay không là hệ thống: những việc nhỏ bạn làm mỗi ngày, trong môi trường bạn đang sống. Luận điểm thứ hai là về bản sắc. Clear viết rằng mỗi hành động là một lá phiếu bầu cho con người bạn muốn trở thành. Bạn không cần tuyên bố mình là người kỷ luật. Bạn chỉ cần lặp lại hành động của một người kỷ luật, cho đến khi nó trở thành một phần của bạn. Luận điểm thứ ba là vòng lặp thói quen, gồm bốn bước: tín hiệu, khao khát, phản ứng và phần thưởng. Một thói quen hình thành khi bốn bước này khép kín. Sách đưa ra bốn quy luật tương ứng: làm cho nó rõ ràng, hấp dẫn, dễ dàng và thỏa mãn. Muốn bỏ thói quen xấu, làm ngược lại. Hai công cụ được sách nhắc nhiều nhất là xếp chồng thói quen và quy tắc hai phút. Xếp chồng thói quen nghĩa là gắn việc mới vào việc cũ đã thành nếp: sau khi pha cà phê buổi sáng, tôi sẽ đọc hai trang sách. Quy tắc hai phút nghĩa là thu nhỏ việc mới xuống còn hai phút. Nghe qua, hệ thống này rất gọn gàng: bốn bước, bốn quy luật, vài công cụ đơn giản. Nhưng gọn gàng không đồng nghĩa với đúng hoàn toàn. Một cuốn sách thực hành có thể vừa hữu ích, vừa thổi phồng. Phần còn lại của tập này sẽ tách hai thứ đó ra. Vậy ý tưởng trung tâm là gì? Không phải kỷ luật thép, không phải động lực bùng cháy. Ý tưởng trung tâm là: kết quả lớn đến từ những thay đổi nhỏ được lặp lại, trong một hệ thống tốt, gắn với bản sắc bạn muốn trở thành. Vì sao một phần trăm lại hấp dẫn đến vậy? Vì nó biến sự thay đổi thành thứ ai cũng làm được. Không ai sợ một phần trăm. Bạn không cần dậy từ bốn giờ sáng, không cần chạy mười cây số ngày đầu tiên. Bạn chỉ cần tốt hơn hôm qua một chút. Nhưng đây cũng là chỗ cần tỉnh táo nhất. Một phần trăm mỗi ngày là một phép toán, không phải một lời hứa. Phép toán đúng không có nghĩa là đời sống cũng vận hành đúng như phép toán. Giữa công thức và con người thật có một khoảng cách, và tập này sẽ đo khoảng cách đó. Trước khi đo, cần nói rõ cách kiểm chứng. Chúng ta đối chiếu ba điểm của sách với nghiên cứu độc lập: phép toán cộng dồn một phần trăm, con số hai mươi mốt ngày, và những phần có cơ sở khoa học thật sự. Giá trị của sách nằm ở chỗ những điểm này đứng vững tới đâu. Điểm kiểm chứng thứ nhất: phép toán một phần trăm. Mỗi ngày tốt hơn một phần trăm, tức là mỗi ngày nhân kết quả hôm qua với một phẩy không một. Lặp lại ba trăm sáu mươi lăm ngày, con số cuối cùng là gần ba mươi tám lần. Về mặt toán học, phép tính này đúng. Vấn đề nằm ở giả định ẩn bên trong phép toán: bạn phải tốt hơn mỗi ngày, không sót ngày nào, và mức cải thiện luôn đều nhau. Đời thực không vận hành như vậy. Có ngày ốm, ngày bận, ngày thụt lùi. Chỉ cần vài ngày chững lại, con số đó đã không còn đúng nữa. Một giả định ẩn khác: mọi cải thiện đều cộng dồn theo cùng một hướng. Nhưng kỹ năng thật có trần. Người mới tập chạy cải thiện rất nhanh, rồi chậm dần khi gần giới hạn cơ thể. Người mới học ngoại ngữ nhớ từ mới rất nhanh, rồi chậm lại khi vốn từ đã lớn. Vậy phép toán một phần trăm là sai sao? Không. Nó là một hình ảnh minh họa đúng về sức mạnh của cộng dồn, nhưng không phải là một dự báo. Nó nói rằng những thay đổi nhỏ có thể tích lũy thành lớn, chứ không hứa rằng bạn sẽ tốt hơn đúng ba mươi tám lần sau một năm. Điểm kiểm chứng thứ hai: cần bao nhiêu ngày để hình thành một thói quen? Câu trả lời phổ biến nhất trên mạng là hai mươi mốt ngày. Con số này xuất phát từ bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz, trong cuốn sách năm một nghìn chín trăm sáu mươi. Ông nhận thấy bệnh nhân thường mất khoảng hai mươi mốt ngày để quen với diện mạo mới sau phẫu thuật. Từ đó, người ta rút gọn thành quy tắc: hai mươi mốt ngày là đủ để tạo thói quen mới. Nhưng Maltz chỉ nói về việc làm quen với thay đổi, không phải về việc hình thành thói quen. Nghiên cứu được trích dẫn nhiều nhất là của Lally và các cộng sự, năm hai nghìn không trăm mười. Kết quả: trung bình cần sáu mươi sáu ngày để thói quen trở nên tự động. Khoảng dao động rất rộng: từ mười tám ngày đến hai trăm năm mươi bốn ngày. Khoảng dao động đó mới là điểm quan trọng. Một thói quen đơn giản như uống một cốc nước sau bữa sáng có thể thành nếp sau vài tuần. Một thói quen phức tạp như tập thể dục mỗi sáng có thể cần nhiều tháng. Thời gian phụ thuộc vào độ khó của việc và vào từng người. Điểm kiểm chứng thứ ba: vậy cái gì trong sách là có thật? Có ba thứ đứng vững. Thứ nhất là vai trò của môi trường. Nghiên cứu về thói quen cho thấy hơn bốn mươi phần trăm hành vi hằng ngày của chúng ta lặp lại trong cùng một bối cảnh. Đặt sách lên bàn thì dễ đọc hơn. Thứ hai là tín hiệu và sự lặp lại. Một thói quen trở nên tự động khi nó gắn với một tín hiệu ổn định: cùng một giờ, cùng một nơi, cùng một việc trước đó. Đó là cơ chế xếp chồng thói quen trong sách. Phần này khớp với nghiên cứu, không phải sáng tạo riêng của tác giả. Thứ ba là bản sắc. Tâm lý học có một khái niệm: lý thuyết tự nhận thức, nghĩa là con người suy ra mình là ai từ chính những việc mình lặp lại. Người chạy bộ mỗi sáng sẽ dần tự gọi mình là người chạy bộ. Khi bản sắc đã hình thành, việc duy trì nhẹ hơn rất nhiều. Nhưng cần nói rõ một giới hạn: những phần này giải thích được thói quen nhỏ, lặp lại hằng ngày. Chúng không giải thích được những thay đổi lớn trong đời, như đổi nghề, vượt qua nghiện ngập hay thoát nghèo. Sách viết như thể bộ công cụ này áp dụng được cho mọi thứ, nhưng thực tế thì không. Tổng kết lại, sách đúng ở ba điểm lớn. Một là hệ thống quan trọng hơn mục tiêu: không đổi việc làm hằng ngày thì mục tiêu chỉ nằm trên giấy. Hai là môi trường và tín hiệu quyết định thói quen nhiều hơn ý chí. Ba là thay đổi nhỏ, có thể tích lũy thành khác biệt lớn. Sách chưa đúng, hoặc nói quá, ở ba điểm. Một là con số ba mươi tám lần: đúng toán học, sai nếu đọc như lời hứa. Hai là cách sách kể chuyện thành công của tác giả như bằng chứng cho phương pháp, trong khi một câu chuyện không chứng minh được một phương pháp. Ba là sách ít nhắc đến những rào cản ngoài tầm kiểm soát của cá nhân. Một người làm việc mười hai tiếng mỗi ngày, ngủ không đủ giấc, sống trong môi trường đầy cám dỗ, sẽ khó duy trì thói quen hơn hẳn một người có thời gian và điều kiện. Một điểm mù khác là sự may mắn. Clear từng gặp chấn thương nặng, nhưng anh có gia đình bên cạnh và có điều kiện để hồi phục. Không phải ai gặp biến cố cũng có những điều kiện đó. Kể chuyện vượt khó mà bỏ qua bệ đỡ phía sau thì dễ khiến người đọc tự trách mình. Dù vậy, cần công bằng với sách ở một điểm: Clear không hứa hẹn phép màu kiểu luật hấp dẫn. Sách không nói rằng chỉ cần nghĩ tích cực là vũ trụ sẽ giao hàng. Sách nói rằng bạn phải thay đổi việc làm hằng ngày, thay đổi môi trường, và kiên nhẫn lặp lại. Vậy nên đọc cuốn này như thế nào cho đúng? Hãy đọc nó như một cuốn cẩm nang thực hành, không phải sách khoa học. Lấy bốn quy luật cùng các công cụ: xếp chồng thói quen, quy tắc hai phút, thiết kế môi trường. Bỏ lại những con số như ba mươi tám lần và hai mươi mốt ngày. Ai nên đọc cuốn này? Người đang muốn bắt đầu một thói quen mới nhưng lần nào cũng bỏ dở sau vài ngày. Người đã chán những lời khuyên chung chung kiểu hãy kỷ luật hơn, và muốn một bộ công cụ cụ thể để làm ngay hôm nay. Và người thích những hệ thống nhỏ, rõ ràng, đo được. Ai không nên kỳ vọng quá nhiều? Người đang tìm một lời giải cho vấn đề lớn như đổi nghề, thoát nợ hay chữa lành chấn thương tâm lý. Những việc đó cần nhiều hơn một thói quen buổi sáng. Và người đã đọc nhiều sách thói quen rồi sẽ thấy phần lớn ý trong sách là quen thuộc. Verdict của tập này: nên đọc, nhưng đọc với con mắt kiểm chứng. Đây là cuốn sách thực hành tốt, có hệ thống rõ ràng, có công cụ dùng được ngay. Nó không phải sách khoa học, và không chứng minh được mọi điều nó khẳng định. Đọc nó để lấy công cụ, không phải lấy niềm tin tuyệt đối. Nếu chỉ được giữ lại một ý từ cuốn sách, hãy giữ ý về bản sắc. Đừng hỏi: tôi cần đạt mục tiêu gì. Hãy hỏi: tôi muốn trở thành người nào, và hôm nay tôi có thể bỏ một lá phiếu cho con người đó bằng một việc nhỏ hay không. Câu hỏi đó đổi được hướng đi. Nếu chỉ được bỏ đi một ý, hãy bỏ con số ba mươi tám lần. Không phải vì phép toán sai, mà vì nó khiến người ta đo sự tiến bộ bằng một đường thẳng đi lên, trong khi đời thực là đường zigzag, lúc tiến lúc lùi. Người bỏ cuộc thường chỉ vì tưởng mình đi sai đường. Và một lời nhắc cuối cho verdict này: kiểm chứng không phải là phủ nhận. Một cuốn sách có thể vừa thổi phồng con số, vừa chứa những công cụ thật sự hữu ích. Người đọc không cần tin hay không tin toàn bộ, mà là tách được phần nào dùng được, phần nào nên để lại trên kệ. Tóm lại tập này: Atomic Habits đúng ở hệ thống, đúng ở môi trường, đúng ở bản sắc. Sách thổi phồng ở con số ba mươi tám lần và ở câu chuyện hai mươi mốt ngày. Và sách gần như im lặng trước những rào cản mà ý chí cá nhân không giải quyết được. Tập sau của kênh sẽ kiểm chứng một cuốn sách khác, cũng nổi tiếng không kém: Tuần làm việc bốn giờ. Ý tưởng trung tâm của nó là làm ít hơn mà sống nhiều hơn, chỉ làm việc bốn giờ mỗi tuần. Nhưng bốn giờ đó có thật không? Tập sau sẽ trả lời. Cảm ơn bạn đã nghe đến cuối tập. Nếu bạn đã đọc Atomic Habits, hãy để lại bình luận cho biết bạn tin vào con số ba mươi tám lần ở mức nào, và thói quen nào của bạn đã trụ được lâu nhất. Đó sẽ là phần kiểm chứng sống động nhất cho tập này. Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và chia sẻ tập này cho một người đang muốn bắt đầu một thói quen mới. Đôi khi, một video đúng lúc cũng là một tín hiệu tốt, giống như một cuốn sách đặt sẵn trên bàn.",
- "cta_cue": {
-  "cta_cue_display": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và để lại bình luận cho biết bạn đã đọc Atomic Habits chưa, và bạn tin vào con số ba mươi tám lần ở mức nào.",
-  "cta_cue_tts": "Nếu bạn thấy tập này có ích, hãy nhấn đăng ký để không bỏ lỡ tập sau, và để lại bình luận cho biết bạn đã đọc Atomic Habits chưa, và bạn tin vào con số ba mươi tám lần ở mức nào."
- }
+  "shorts_candidates": [
+    {
+      "title": "Quy tắc hai phút: bắt đầu nhỏ tới mức khó từ chối",
+      "start_beat": 21,
+      "end_beat": 24,
+      "hook_title": "Đọc một trang cũng tính là bắt đầu",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    }
+  ]
 }

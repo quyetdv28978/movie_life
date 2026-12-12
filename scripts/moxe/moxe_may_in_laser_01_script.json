@@ -1,0 +1,200 @@
+{
+  "title": "Máy in laser không phun mực: Nó vẽ bằng tĩnh điện rồi nung chảy bột",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Shorts",
+  "ep_id": "moxe_may_in_laser_01",
+  "format": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+  "target_word_count": 140,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "HowStuffWorks",
+      "title": "How Laser Printers Work",
+      "url": "https://computer.howstuffworks.com/laser-printer1.htm",
+      "note": "Chuỗi trống quang dẫn, laser, toner, fuser theo brief scout."
+    },
+    {
+      "type": "reference",
+      "publisher": "University of Hong Kong, Physics",
+      "title": "Chapter 6 (electrostatics)",
+      "url": "https://www.physics.hku.hk/~phys1055/lectures/chap06.html",
+      "note": "Nền tảng tĩnh điện đối chiếu."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "HowStuffWorks",
+      "title": "How Laser Printers Work",
+      "url": "https://computer.howstuffworks.com/laser-printer1.htm",
+      "note": "Laser xả điện điểm cần in; toner bám vùng đã xả; fuser nung chảy bột."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "laser",
+      "original": "laser",
+      "tts": "lây-dờ"
+    },
+    {
+      "name": "toner",
+      "original": "toner",
+      "tts": "tô-nờ"
+    },
+    {
+      "name": "fuser",
+      "original": "fuser",
+      "tts": "phiu-dờ"
+    }
+  ],
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem lần sau mổ thiết bị nào.",
+    "cta_cue_tts": "Theo dõi để xem lần sau mổ thiết bị nào.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Tia laser không in chữ, nó xóa điện tích",
+  "written_by": "writer",
+  "ref": "Hub #7233 (scout brief CĐ0 đợt mới theo #7230)",
+  "style": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không intro/outro",
+  "style_analysis": "Hook laser không in chữ, tách lớp một vòng quay trống, chốt bốn lần đổi điện tích.",
+  "brief_from": "scout",
+  "brief_task_id": "7233",
+  "disclaimer": "Mô tả rút gọn chuỗi tĩnh điện phổ biến của máy in laser theo nguồn brief.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng, ghi nguồn giọng VieNeu trong mô tả",
+    "M-12 Whiteboard + Bang Motion tách lớp",
+    "Shorts 45-55s",
+    "Không intro/outro",
+    "HOLD Public"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "Shorts: section 2-7 từ, không áp dụng chương tập dài",
+    "gate5_glossary_tts": "mọi mục đều có tts",
+    "gate6_sources": "sources + fact_check_sources theo brief scout #7233",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Máy in laser không phun mực: Nó vẽ bằng tĩnh điện rồi nung chảy bột",
+      "start_beat": 1,
+      "end_beat": 7,
+      "hook_title": "Tia laser không in chữ, nó xóa điện tích",
+      "cta_text": "Theo dõi để xem lần sau mổ thiết bị nào."
+    }
+  ],
+  "duration_sec": 52,
+  "duration_target_s": 52,
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Laser không in chữ",
+      "start_sec": 0,
+      "duration_sec": 7,
+      "narration_display": "Tia laser trong máy in không in chữ. Nó chỉ xóa điện tích. Chữ được vẽ bằng tĩnh điện và bột.",
+      "narration_tts": "Tia lây-dờ trong máy in không in chữ. Nó chỉ xóa điện tích. Chữ được vẽ bằng tĩnh điện và bột.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 7,
+      "t_start": 0,
+      "t_end": 7,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): máy in whiteboard tách lớp, tia laser quét lên trống; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 2,
+      "section": "Trống tích điện đều",
+      "start_sec": 7,
+      "duration_sec": 8,
+      "narration_display": "Trống quang dẫn được tích điện đều khắp bề mặt, như tờ giấy vô hình chờ được viết lên.",
+      "narration_tts": "Trống quang dẫn được tích điện đều khắp bề mặt, như tờ giấy vô hình chờ được viết lên.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 15,
+      "t_start": 7,
+      "t_end": 15,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): trống quay tách lớp, dấu điện tích phủ đều bề mặt; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 3,
+      "section": "Laser xóa đúng điểm",
+      "start_sec": 15,
+      "duration_sec": 8,
+      "narration_display": "Laser quét, xả điện đúng điểm cần in, tạo một hình ảnh tĩnh điện vô hình trên trống.",
+      "narration_tts": "Lây-dờ quét, xả điện đúng điểm cần in, tạo một hình ảnh tĩnh điện vô hình trên trống.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 23,
+      "t_start": 15,
+      "t_end": 23,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): tia laser xóa điện tích theo nét chữ trên trống; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 4,
+      "section": "Bột bám vùng xả",
+      "start_sec": 23,
+      "duration_sec": 7,
+      "narration_display": "Bột toner mang điện ngược dấu, chỉ bám vào vùng vừa bị xả điện. Hình vô hình hiện thành bột thật.",
+      "narration_tts": "Bột tô-nờ mang điện ngược dấu, chỉ bám vào vùng vừa bị xả điện. Hình vô hình hiện thành bột thật.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 30,
+      "t_start": 23,
+      "t_end": 30,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): hạt bột tách lớp bay tới bám đúng nét chữ trên trống; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 5,
+      "section": "Giấy kéo bột sang",
+      "start_sec": 30,
+      "duration_sec": 8,
+      "narration_display": "Giấy được tích điện mạnh hơn, kéo bột từ trống sang mặt giấy. Lúc này chữ chỉ là bột khô nằm hờ.",
+      "narration_tts": "Giấy được tích điện mạnh hơn, kéo bột từ trống sang mặt giấy. Lúc này chữ chỉ là bột khô nằm hờ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 38,
+      "t_start": 30,
+      "t_end": 38,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): tờ giấy lăn qua trống, bột chuyển sang mặt giấy; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 6,
+      "section": "Lô sấy nung chảy bột",
+      "start_sec": 38,
+      "duration_sec": 7,
+      "narration_display": "Lô sấy fuser nung chảy bột, ép dính vào giấy. Vì vậy trang in vừa ra còn nóng.",
+      "narration_tts": "Lô sấy phiu-dờ nung chảy bột, ép dính vào giấy. Vì vậy trang in vừa ra còn nóng.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 45,
+      "t_start": 38,
+      "t_end": 45,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): hai lô sấy tách lớp ép tờ giấy, hơi nóng bốc nhẹ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 7,
+      "section": "Một vòng bốn lần đổi",
+      "start_sec": 45,
+      "duration_sec": 7,
+      "narration_display": "Một vòng quay trống là bốn lần đổi điện tích. Máy in laser điều khiển điện để bột xếp thành chữ.",
+      "narration_tts": "Một vòng quay trống là bốn lần đổi điện tích. Máy in lây-dờ điều khiển điện để bột xếp thành chữ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "end_sec": 52,
+      "t_start": 45,
+      "t_end": 52,
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): trống quay trọn vòng, bốn trạm điện tích sáng lần lượt; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    }
+  ],
+  "beats_count": 7,
+  "full_script": "Tia laser trong máy in không in chữ. Nó chỉ xóa điện tích. Chữ được vẽ bằng tĩnh điện và bột. Trống quang dẫn được tích điện đều khắp bề mặt, như tờ giấy vô hình chờ được viết lên. Laser quét, xả điện đúng điểm cần in, tạo một hình ảnh tĩnh điện vô hình trên trống. Bột toner mang điện ngược dấu, chỉ bám vào vùng vừa bị xả điện. Hình vô hình hiện thành bột thật. Giấy được tích điện mạnh hơn, kéo bột từ trống sang mặt giấy. Lúc này chữ chỉ là bột khô nằm hờ. Lô sấy fuser nung chảy bột, ép dính vào giấy. Vì vậy trang in vừa ra còn nóng. Một vòng quay trống là bốn lần đổi điện tích. Máy in laser điều khiển điện để bột xếp thành chữ.",
+  "full_script_tts": "Tia lây-dờ trong máy in không in chữ. Nó chỉ xóa điện tích. Chữ được vẽ bằng tĩnh điện và bột. Trống quang dẫn được tích điện đều khắp bề mặt, như tờ giấy vô hình chờ được viết lên. Lây-dờ quét, xả điện đúng điểm cần in, tạo một hình ảnh tĩnh điện vô hình trên trống. Bột tô-nờ mang điện ngược dấu, chỉ bám vào vùng vừa bị xả điện. Hình vô hình hiện thành bột thật. Giấy được tích điện mạnh hơn, kéo bột từ trống sang mặt giấy. Lúc này chữ chỉ là bột khô nằm hờ. Lô sấy phiu-dờ nung chảy bột, ép dính vào giấy. Vì vậy trang in vừa ra còn nóng. Một vòng quay trống là bốn lần đổi điện tích. Máy in lây-dờ điều khiển điện để bột xếp thành chữ.",
+  "narration_tts": "Tia lây-dờ trong máy in không in chữ. Nó chỉ xóa điện tích. Chữ được vẽ bằng tĩnh điện và bột. Trống quang dẫn được tích điện đều khắp bề mặt, như tờ giấy vô hình chờ được viết lên. Lây-dờ quét, xả điện đúng điểm cần in, tạo một hình ảnh tĩnh điện vô hình trên trống. Bột tô-nờ mang điện ngược dấu, chỉ bám vào vùng vừa bị xả điện. Hình vô hình hiện thành bột thật. Giấy được tích điện mạnh hơn, kéo bột từ trống sang mặt giấy. Lúc này chữ chỉ là bột khô nằm hờ. Lô sấy phiu-dờ nung chảy bột, ép dính vào giấy. Vì vậy trang in vừa ra còn nóng. Một vòng quay trống là bốn lần đổi điện tích. Máy in lây-dờ điều khiển điện để bột xếp thành chữ.",
+  "actual_word_count": 140
+}

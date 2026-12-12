@@ -8,3 +8,9 @@ infra/vps/out/
 artifacts/
 models/
 *.tmp
+
+# M-17 local VPS working directories & gate report
+01_templates/
+02_episodes/
+99_scratch/
+gate1_report.json

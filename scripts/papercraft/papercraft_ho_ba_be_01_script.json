@@ -1,0 +1,324 @@
+{
+  "title": "Sự tích Hồ Ba Bể: Đêm cả làng ngập trong nước, chỉ một ngôi nhà còn nổi",
+  "series": "Papercraft",
+  "episode": "Tập thử 1",
+  "ep_id": "papercraft_ho_ba_be_01",
+  "format": "Papercraft giấy lớp (bản đồ/núi/sông/nước giấy dâng), nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+  "duration_sec": 264,
+  "duration_target_s": 270,
+  "target_word_count": 620,
+  "actual_word_count": 624,
+  "beats_count": 12,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "Cục Bảo tồn thiên nhiên và Đa dạng sinh học (nbca.gov.vn)",
+      "title": "Khu Ramsar Ba Bể, Bắc Kạn – giải pháp bảo tồn và sử dụng bền vững",
+      "url": "https://nbca.gov.vn/khu-ramsar-ba-be-bac-kan-giai-phap-bao-ton-va-su-dung-ben-vung/",
+      "note": "Địa lý thật: Ramsar thứ ba của Việt Nam năm 2011; ba hồ Pé Lầm/Pé Lù/Pé Lèng thông nhau; hồ nước ngọt tự nhiên lớn. Không chốt diện tích/độ sâu/tuổi hồ vì nguồn lệch nhau."
+    },
+    {
+      "type": "reference",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "title": "Hướng dẫn du lịch Vườn quốc gia Ba Bể",
+      "url": "https://www.vietnamtourism.com/vi/huong-dan-du-lich-vuon-quoc-gia-ba-be-ho-hang-dong-homestay",
+      "note": "Đối chiếu: từ 1/7/2025 Bắc Kạn sáp nhập vào Thái Nguyên; Pé Lầm/Pé Lù/Pé Lèng; Ramsar 2011; Pò Giả Mải (Đảo Bà Góa)."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Thế Giới Di Động (thegioididong.com)",
+      "title": "Sự tích hồ Ba Bể: Câu chuyện đầy đủ, ý nghĩa và bài học",
+      "url": "https://www.thegioididong.com/hoi-dap/su-tich-ho-ba-be-1606360",
+      "note": "Chỉ đối chiếu cốt truyện truyền thuyết dân gian Tày (bà lão/giao long, tro, hai mảnh vỏ trấu hóa thuyền, gò Bà Góa/Pò Giả Mải); lời kể trong kịch bản viết mới 100%, không chép văn bản."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Việt Nam Thư Quán (vietnamthuquan.eu)",
+      "title": "Sự Tích Hồ Ba-bể (kèm khảo dị dị bản Tày)",
+      "url": "https://vietnamthuquan.eu/TacPham/kho-tang-truyen-co-tich-12693/chuong-34",
+      "note": "Đối chiếu dị bản: bản Tày có chi tiết thủy thần/trâu và rắc trấu quanh nền nhà; kịch bản tôn trọng dị bản, ghi rõ theo truyền thuyết dân gian, không khẳng định chi tiết kỳ ảo là sự thật."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "Cục Bảo tồn thiên nhiên và Đa dạng sinh học (nbca.gov.vn)",
+      "title": "Khu Ramsar Ba Bể, Bắc Kạn – giải pháp bảo tồn và sử dụng bền vững",
+      "url": "https://nbca.gov.vn/khu-ramsar-ba-be-bac-kan-giai-phap-bao-ton-va-su-dung-ben-vung/",
+      "note": "Địa lý thật: Ramsar thứ ba của Việt Nam năm 2011; ba hồ Pé Lầm/Pé Lù/Pé Lèng thông nhau; hồ nước ngọt tự nhiên lớn. Không chốt diện tích/độ sâu/tuổi hồ vì nguồn lệch nhau."
+    },
+    {
+      "type": "reference",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "title": "Hướng dẫn du lịch Vườn quốc gia Ba Bể",
+      "url": "https://www.vietnamtourism.com/vi/huong-dan-du-lich-vuon-quoc-gia-ba-be-ho-hang-dong-homestay",
+      "note": "Đối chiếu: từ 1/7/2025 Bắc Kạn sáp nhập vào Thái Nguyên; Pé Lầm/Pé Lù/Pé Lèng; Ramsar 2011; Pò Giả Mải (Đảo Bà Góa)."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Thế Giới Di Động (thegioididong.com)",
+      "title": "Sự tích hồ Ba Bể: Câu chuyện đầy đủ, ý nghĩa và bài học",
+      "url": "https://www.thegioididong.com/hoi-dap/su-tich-ho-ba-be-1606360",
+      "note": "Chỉ đối chiếu cốt truyện truyền thuyết dân gian Tày (bà lão/giao long, tro, hai mảnh vỏ trấu hóa thuyền, gò Bà Góa/Pò Giả Mải); lời kể trong kịch bản viết mới 100%, không chép văn bản."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Việt Nam Thư Quán (vietnamthuquan.eu)",
+      "title": "Sự Tích Hồ Ba-bể (kèm khảo dị dị bản Tày)",
+      "url": "https://vietnamthuquan.eu/TacPham/kho-tang-truyen-co-tich-12693/chuong-34",
+      "note": "Đối chiếu dị bản: bản Tày có chi tiết thủy thần/trâu và rắc trấu quanh nền nhà; kịch bản tôn trọng dị bản, ghi rõ theo truyền thuyết dân gian, không khẳng định chi tiết kỳ ảo là sự thật."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Hồ Ba Bể",
+      "original": "Hồ Ba Bể",
+      "tts": "Hồ Ba Bể"
+    },
+    {
+      "name": "Nam Mẫu",
+      "original": "Nam Mẫu",
+      "tts": "Nam Mẫu"
+    },
+    {
+      "name": "Pé Lầm",
+      "original": "Pé Lầm",
+      "tts": "Pé Lầm"
+    },
+    {
+      "name": "Pé Lù",
+      "original": "Pé Lù",
+      "tts": "Pé Lù"
+    },
+    {
+      "name": "Pé Lèng",
+      "original": "Pé Lèng",
+      "tts": "Pé Lèng"
+    },
+    {
+      "name": "Pò Giả Mải",
+      "original": "Pò Giả Mải",
+      "tts": "Pò Giả Mải"
+    },
+    {
+      "name": "Ramsar",
+      "original": "Ramsar",
+      "tts": "Ram-sa"
+    },
+    {
+      "name": "Thái Nguyên",
+      "original": "Thái Nguyên",
+      "tts": "Thái Nguyên"
+    }
+  ],
+  "narration_tts": "Theo truyền thuyết dân gian, chỉ trong một đêm, nước đã dâng ngập cả làng. Nhà cửa, ruộng vườn chìm dần dưới mặt nước đen. Chỉ còn một ngôi nhà nhỏ của hai mẹ con bà góa vẫn nổi lên, như một hòn đảo giữa biển nước. Vì sao ngôi nhà ấy không chìm? Câu chuyện được kể ở vùng Nam Mẫu, nơi người Tày truyền nhau qua nhiều đời. Ngày ấy làng mở hội lớn, người đến đông, tiếng trống và tiếng cười vang khắp sân. Giữa đám đông rộn ràng, không ai ngờ một vị khách lạ sắp thử lòng cả làng. Một bà lão nghèo xuất hiện ở cổng hội, áo quần rách, dáng đi chậm chạp, xin một chỗ ngồi và chút thức ăn. Nhiều người quay mặt đi. Có người còn xua bà ra xa, sợ ngày hội mất vui. Bà lão lặng lẽ rời khỏi sân, không trách một lời. Trên đường về, bà lão gặp hai mẹ con bà góa. Nhà họ cũng nghèo, bữa cơm chỉ có ít cơm nguội và rau vườn. Nhưng người mẹ vẫn mời bà vào, nhường chỗ nằm ấm nhất trong căn nhà nhỏ. Đêm ấy, lòng tốt lặng lẽ mở ra một cánh cửa khác. Nửa đêm, hai mẹ con tỉnh giấc vì tiếng động lạ. Trên chiếc chõng tre, bóng bà lão đã biến mất. Thay vào đó là một con giao long khổng lồ cuộn mình, đầu vươn gần xà nhà, đuôi buông xuống nền đất. Hai mẹ con nín thở, không dám kêu thành tiếng. Sáng hôm sau, bà lão trở lại hình người. Trước khi đi, bà trao cho hai mẹ con một gói tro và hai mảnh vỏ trấu nhỏ. Bà dặn rắc tro quanh nhà, đêm đến đừng rời khỏi nền đất này. Còn vỏ trấu, khi nước dâng, hãy thả xuống mặt nước. Hai mẹ con làm đúng lời dặn. Họ rắc tro thành một vòng quanh nền nhà, rồi ngồi chờ trong im lặng. Ngoài kia, trời tối dần, gió thổi qua những tán cây, mặt đất như rung nhẹ dưới chân. Không ai biết điều gì sắp xảy ra với ngôi làng. Đêm xuống, nước từ đâu tràn về, dâng nhanh đến đáng sợ. Đường làng biến thành sông, mái nhà thấp dần rồi mất hút. Nhưng khi nước chạm vòng tro, nền nhà của hai mẹ con lại nâng lên, nổi trên mặt nước như chưa hề bị nhấn chìm. Giữa tiếng kêu cứu vọng lại từ xa, người mẹ nhớ tới hai mảnh vỏ trấu. Bà thả chúng xuống nước. Chỉ trong khoảnh khắc, hai mảnh trấu bé nhỏ mở ra, lớn dần và hóa thành hai chiếc thuyền vững chãi, sẵn sàng rẽ sóng đi cứu người. Hai mẹ con bước xuống thuyền, chèo qua những mái nhà đã ngập, kéo từng người lên khỏi mặt nước. Họ không hỏi ai từng xua đuổi bà lão, cũng không giữ chiếc thuyền cho riêng mình. Trong đêm tối ấy, lòng tốt lại một lần nữa mở đường sống. Khi nước rút, làng cũ không còn nữa. Thay vào đó là một mặt hồ rộng mở giữa núi rừng, được người đời gọi là Hồ Ba Bể. Nền nhà của hai mẹ con vẫn nổi lên giữa hồ, thành gò Bà Góa, tiếng địa phương là Pò Giả Mải. Ngày nay, Hồ Ba Bể gồm ba phần nước thông nhau là Pé Lầm, Pé Lù và Pé Lèng, nằm trong vùng núi nay thuộc Thái Nguyên. Nơi đây được công nhận là khu Ramsar từ năm hai nghìn không trăm mười một. Nhưng câu chuyện còn lại là một câu hỏi: Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Đêm nước nuốt làng",
+      "start_sec": 0,
+      "duration_sec": 22,
+      "end_sec": 22,
+      "t_start": 0,
+      "t_end": 22,
+      "narration_display": "Theo truyền thuyết dân gian, chỉ trong một đêm, nước đã dâng ngập cả làng. Nhà cửa, ruộng vườn chìm dần dưới mặt nước đen. Chỉ còn một ngôi nhà nhỏ của hai mẹ con bà góa vẫn nổi lên, như một hòn đảo giữa biển nước. Vì sao ngôi nhà ấy không chìm?",
+      "narration_tts": "Theo truyền thuyết dân gian, chỉ trong một đêm, nước đã dâng ngập cả làng. Nhà cửa, ruộng vườn chìm dần dưới mặt nước đen. Chỉ còn một ngôi nhà nhỏ của hai mẹ con bà góa vẫn nổi lên, như một hòn đảo giữa biển nước. Vì sao ngôi nhà ấy không chìm?",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: bản đồ làng giấy nhìn từ trên cao, các lớp sóng giấy xanh đen dâng từ bốn phía che dần mái nhà nhỏ; một ngôi nhà giấy còn nổi ở giữa, nhân vật chỉ là doll giấy rất nhỏ ở xa, không cận mặt, không lip-sync, chuyển động lớp giấy liên tục."
+    },
+    {
+      "beat": 2,
+      "section": "Ngày hội ở Nam Mẫu",
+      "start_sec": 22,
+      "duration_sec": 22,
+      "end_sec": 44,
+      "t_start": 22,
+      "t_end": 44,
+      "narration_display": "Câu chuyện được kể ở vùng Nam Mẫu, nơi người Tày truyền nhau qua nhiều đời. Ngày ấy làng mở hội lớn, người đến đông, tiếng trống và tiếng cười vang khắp sân. Giữa đám đông rộn ràng, không ai ngờ một vị khách lạ sắp thử lòng cả làng.",
+      "narration_tts": "Câu chuyện được kể ở vùng Nam Mẫu, nơi người Tày truyền nhau qua nhiều đời. Ngày ấy làng mở hội lớn, người đến đông, tiếng trống và tiếng cười vang khắp sân. Giữa đám đông rộn ràng, không ai ngờ một vị khách lạ sắp thử lòng cả làng.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: sân hội làng bằng giấy cắt, cờ giấy và mái nhà sàn xếp nhiều lớp sâu; đám đông là bóng đổ và doll giấy nhỏ di chuyển ngang khung hình, trống giấy rung nhẹ theo nhịp, không diễn xuất cận mặt."
+    },
+    {
+      "beat": 3,
+      "section": "Bà lão bị xua đuổi",
+      "start_sec": 44,
+      "duration_sec": 22,
+      "end_sec": 66,
+      "t_start": 44,
+      "t_end": 66,
+      "narration_display": "Một bà lão nghèo xuất hiện ở cổng hội, áo quần rách, dáng đi chậm chạp, xin một chỗ ngồi và chút thức ăn. Nhiều người quay mặt đi. Có người còn xua bà ra xa, sợ ngày hội mất vui. Bà lão lặng lẽ rời khỏi sân, không trách một lời.",
+      "narration_tts": "Một bà lão nghèo xuất hiện ở cổng hội, áo quần rách, dáng đi chậm chạp, xin một chỗ ngồi và chút thức ăn. Nhiều người quay mặt đi. Có người còn xua bà ra xa, sợ ngày hội mất vui. Bà lão lặng lẽ rời khỏi sân, không trách một lời.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: cổng hội giấy, doll bà lão nhỏ ở rìa khung hình bị các bóng người giấy quay lưng; lớp giấy đám đông tách ra tạo khoảng trống quanh bà, ánh sáng giấy ấm ở sân hội đối lập vùng xám nơi bà đứng."
+    },
+    {
+      "beat": 4,
+      "section": "Cánh cửa mở ra",
+      "start_sec": 66,
+      "duration_sec": 22,
+      "end_sec": 88,
+      "t_start": 66,
+      "t_end": 88,
+      "narration_display": "Trên đường về, bà lão gặp hai mẹ con bà góa. Nhà họ cũng nghèo, bữa cơm chỉ có ít cơm nguội và rau vườn. Nhưng người mẹ vẫn mời bà vào, nhường chỗ nằm ấm nhất trong căn nhà nhỏ. Đêm ấy, lòng tốt lặng lẽ mở ra một cánh cửa khác.",
+      "narration_tts": "Trên đường về, bà lão gặp hai mẹ con bà góa. Nhà họ cũng nghèo, bữa cơm chỉ có ít cơm nguội và rau vườn. Nhưng người mẹ vẫn mời bà vào, nhường chỗ nằm ấm nhất trong căn nhà nhỏ. Đêm ấy, lòng tốt lặng lẽ mở ra một cánh cửa khác.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: ngôi nhà sàn giấy nhỏ giữa vườn, cánh cửa giấy mở ra luồng sáng vàng; ba doll giấy nhỏ ở xa quanh mâm cơm đơn sơ, lớp núi và tre giấy phía sau chuyển động rất chậm."
+    },
+    {
+      "beat": 5,
+      "section": "Bóng giao long trong đêm",
+      "start_sec": 88,
+      "duration_sec": 22,
+      "end_sec": 110,
+      "t_start": 88,
+      "t_end": 110,
+      "narration_display": "Nửa đêm, hai mẹ con tỉnh giấc vì tiếng động lạ. Trên chiếc chõng tre, bóng bà lão đã biến mất. Thay vào đó là một con giao long khổng lồ cuộn mình, đầu vươn gần xà nhà, đuôi buông xuống nền đất. Hai mẹ con nín thở, không dám kêu thành tiếng.",
+      "narration_tts": "Nửa đêm, hai mẹ con tỉnh giấc vì tiếng động lạ. Trên chiếc chõng tre, bóng bà lão đã biến mất. Thay vào đó là một con giao long khổng lồ cuộn mình, đầu vươn gần xà nhà, đuôi buông xuống nền đất. Hai mẹ con nín thở, không dám kêu thành tiếng.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: nội thất nhà giấy tối, bóng đổ giao long giấy khổng lồ phủ lên vách và xà nhà; chỉ thấy bóng và đường viền vảy giấy chuyển động chậm, hai doll nhỏ nép ở góc xa, không cận mặt."
+    },
+    {
+      "beat": 6,
+      "section": "Hai mảnh vỏ trấu",
+      "start_sec": 110,
+      "duration_sec": 22,
+      "end_sec": 132,
+      "t_start": 110,
+      "t_end": 132,
+      "narration_display": "Sáng hôm sau, bà lão trở lại hình người. Trước khi đi, bà trao cho hai mẹ con một gói tro và hai mảnh vỏ trấu nhỏ. Bà dặn rắc tro quanh nhà, đêm đến đừng rời khỏi nền đất này. Còn vỏ trấu, khi nước dâng, hãy thả xuống mặt nước.",
+      "narration_tts": "Sáng hôm sau, bà lão trở lại hình người. Trước khi đi, bà trao cho hai mẹ con một gói tro và hai mảnh vỏ trấu nhỏ. Bà dặn rắc tro quanh nhà, đêm đến đừng rời khỏi nền đất này. Còn vỏ trấu, khi nước dâng, hãy thả xuống mặt nước.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: cận cảnh bàn tay doll giấy ở xa trao gói tro và hai mảnh vỏ trấu giấy vàng; lớp giấy phóng to vỏ trấu như vật thiêng ở trung tâm, nền nhà sàn giấy mờ phía sau, không lip-sync."
+    },
+    {
+      "beat": 7,
+      "section": "Vòng tro quanh nhà",
+      "start_sec": 132,
+      "duration_sec": 22,
+      "end_sec": 154,
+      "t_start": 132,
+      "t_end": 154,
+      "narration_display": "Hai mẹ con làm đúng lời dặn. Họ rắc tro thành một vòng quanh nền nhà, rồi ngồi chờ trong im lặng. Ngoài kia, trời tối dần, gió thổi qua những tán cây, mặt đất như rung nhẹ dưới chân. Không ai biết điều gì sắp xảy ra với ngôi làng.",
+      "narration_tts": "Hai mẹ con làm đúng lời dặn. Họ rắc tro thành một vòng quanh nền nhà, rồi ngồi chờ trong im lặng. Ngoài kia, trời tối dần, gió thổi qua những tán cây, mặt đất như rung nhẹ dưới chân. Không ai biết điều gì sắp xảy ra với ngôi làng.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: nhìn từ trên cao, vòng tro giấy trắng khép quanh nền nhà; các lớp cây giấy nghiêng theo gió, mây giấy đen kéo qua, doll hai mẹ con nhỏ ngồi yên trong vòng tro."
+    },
+    {
+      "beat": 8,
+      "section": "Nước dâng trong đêm",
+      "start_sec": 154,
+      "duration_sec": 22,
+      "end_sec": 176,
+      "t_start": 154,
+      "t_end": 176,
+      "narration_display": "Đêm xuống, nước từ đâu tràn về, dâng nhanh đến đáng sợ. Đường làng biến thành sông, mái nhà thấp dần rồi mất hút. Nhưng khi nước chạm vòng tro, nền nhà của hai mẹ con lại nâng lên, nổi trên mặt nước như chưa hề bị nhấn chìm.",
+      "narration_tts": "Đêm xuống, nước từ đâu tràn về, dâng nhanh đến đáng sợ. Đường làng biến thành sông, mái nhà thấp dần rồi mất hút. Nhưng khi nước chạm vòng tro, nền nhà của hai mẹ con lại nâng lên, nổi trên mặt nước như chưa hề bị nhấn chìm.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: nhiều lớp sóng giấy xanh dâng cao theo nhịp, mái nhà giấy chìm dần ở hậu cảnh; ngôi nhà trong vòng tro được nâng lên bằng lớp giấy chuyển động, mưa giấy xiên và bóng giao long lướt xa."
+    },
+    {
+      "beat": 9,
+      "section": "Vỏ trấu hóa thuyền",
+      "start_sec": 176,
+      "duration_sec": 22,
+      "end_sec": 198,
+      "t_start": 176,
+      "t_end": 198,
+      "narration_display": "Giữa tiếng kêu cứu vọng lại từ xa, người mẹ nhớ tới hai mảnh vỏ trấu. Bà thả chúng xuống nước. Chỉ trong khoảnh khắc, hai mảnh trấu bé nhỏ mở ra, lớn dần và hóa thành hai chiếc thuyền vững chãi, sẵn sàng rẽ sóng đi cứu người.",
+      "narration_tts": "Giữa tiếng kêu cứu vọng lại từ xa, người mẹ nhớ tới hai mảnh vỏ trấu. Bà thả chúng xuống nước. Chỉ trong khoảnh khắc, hai mảnh trấu bé nhỏ mở ra, lớn dần và hóa thành hai chiếc thuyền vững chãi, sẵn sàng rẽ sóng đi cứu người.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: cảnh biến hình chính, hai mảnh vỏ trấu giấy gấp mở từng nếp thành thuyền giấy lớn trên sóng giấy; camera giấy đẩy chậm vào điểm biến hình, đây là điểm cắt Shorts, nhân vật chỉ là doll nhỏ ở xa."
+    },
+    {
+      "beat": 10,
+      "section": "Chèo thuyền cứu người",
+      "start_sec": 198,
+      "duration_sec": 22,
+      "end_sec": 220,
+      "t_start": 198,
+      "t_end": 220,
+      "narration_display": "Hai mẹ con bước xuống thuyền, chèo qua những mái nhà đã ngập, kéo từng người lên khỏi mặt nước. Họ không hỏi ai từng xua đuổi bà lão, cũng không giữ chiếc thuyền cho riêng mình. Trong đêm tối ấy, lòng tốt lại một lần nữa mở đường sống.",
+      "narration_tts": "Hai mẹ con bước xuống thuyền, chèo qua những mái nhà đã ngập, kéo từng người lên khỏi mặt nước. Họ không hỏi ai từng xua đuổi bà lão, cũng không giữ chiếc thuyền cho riêng mình. Trong đêm tối ấy, lòng tốt lại một lần nữa mở đường sống.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: hai thuyền giấy rẽ lớp sóng, doll giấy nhỏ được kéo lên thuyền ở khoảng cách xa; mái nhà ngập và cây giấy trôi qua nhiều lớp, ánh đèn giấy vàng dẫn đường, không tả graphic."
+    },
+    {
+      "beat": 11,
+      "section": "Gò Bà Góa còn lại",
+      "start_sec": 220,
+      "duration_sec": 22,
+      "end_sec": 242,
+      "t_start": 220,
+      "t_end": 242,
+      "narration_display": "Khi nước rút, làng cũ không còn nữa. Thay vào đó là một mặt hồ rộng mở giữa núi rừng, được người đời gọi là Hồ Ba Bể. Nền nhà của hai mẹ con vẫn nổi lên giữa hồ, thành gò Bà Góa, tiếng địa phương là Pò Giả Mải.",
+      "narration_tts": "Khi nước rút, làng cũ không còn nữa. Thay vào đó là một mặt hồ rộng mở giữa núi rừng, được người đời gọi là Hồ Ba Bể. Nền nhà của hai mẹ con vẫn nổi lên giữa hồ, thành gò Bà Góa, tiếng địa phương là Pò Giả Mải.",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: sóng giấy hạ xuống để lộ mặt hồ giấy xanh ngọc và gò nhỏ có ngôi nhà giấy; các lớp núi đá vôi giấy mở ra quanh hồ, bình minh giấy vàng lan trên mặt nước."
+    },
+    {
+      "beat": 12,
+      "section": "Ba hồ và câu hỏi",
+      "start_sec": 242,
+      "duration_sec": 22,
+      "end_sec": 264,
+      "t_start": 242,
+      "t_end": 264,
+      "narration_display": "Ngày nay, Hồ Ba Bể gồm ba phần nước thông nhau là Pé Lầm, Pé Lù và Pé Lèng, nằm trong vùng núi nay thuộc Thái Nguyên. Nơi đây được công nhận là khu Ramsar từ năm 2011. Nhưng câu chuyện còn lại là một câu hỏi: Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+      "narration_tts": "Ngày nay, Hồ Ba Bể gồm ba phần nước thông nhau là Pé Lầm, Pé Lù và Pé Lèng, nằm trong vùng núi nay thuộc Thái Nguyên. Nơi đây được công nhận là khu Ramsar từ năm hai nghìn không trăm mười một. Nhưng câu chuyện còn lại là một câu hỏi: Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+      "visual": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync",
+      "visual_prompt": "Papercraft giấy lớp: bản đồ giấy ba lòng hồ Pé Lầm, Pé Lù, Pé Lèng nối nhau bằng dải nước giấy, gò Bà Góa ở phía nam hồ; lớp núi và sông giấy khép khung, kết bằng ngôi nhà giấy nhỏ và cánh cửa sáng mở ra."
+    }
+  ],
+  "full_script": "Theo truyền thuyết dân gian, chỉ trong một đêm, nước đã dâng ngập cả làng. Nhà cửa, ruộng vườn chìm dần dưới mặt nước đen. Chỉ còn một ngôi nhà nhỏ của hai mẹ con bà góa vẫn nổi lên, như một hòn đảo giữa biển nước. Vì sao ngôi nhà ấy không chìm? Câu chuyện được kể ở vùng Nam Mẫu, nơi người Tày truyền nhau qua nhiều đời. Ngày ấy làng mở hội lớn, người đến đông, tiếng trống và tiếng cười vang khắp sân. Giữa đám đông rộn ràng, không ai ngờ một vị khách lạ sắp thử lòng cả làng. Một bà lão nghèo xuất hiện ở cổng hội, áo quần rách, dáng đi chậm chạp, xin một chỗ ngồi và chút thức ăn. Nhiều người quay mặt đi. Có người còn xua bà ra xa, sợ ngày hội mất vui. Bà lão lặng lẽ rời khỏi sân, không trách một lời. Trên đường về, bà lão gặp hai mẹ con bà góa. Nhà họ cũng nghèo, bữa cơm chỉ có ít cơm nguội và rau vườn. Nhưng người mẹ vẫn mời bà vào, nhường chỗ nằm ấm nhất trong căn nhà nhỏ. Đêm ấy, lòng tốt lặng lẽ mở ra một cánh cửa khác. Nửa đêm, hai mẹ con tỉnh giấc vì tiếng động lạ. Trên chiếc chõng tre, bóng bà lão đã biến mất. Thay vào đó là một con giao long khổng lồ cuộn mình, đầu vươn gần xà nhà, đuôi buông xuống nền đất. Hai mẹ con nín thở, không dám kêu thành tiếng. Sáng hôm sau, bà lão trở lại hình người. Trước khi đi, bà trao cho hai mẹ con một gói tro và hai mảnh vỏ trấu nhỏ. Bà dặn rắc tro quanh nhà, đêm đến đừng rời khỏi nền đất này. Còn vỏ trấu, khi nước dâng, hãy thả xuống mặt nước. Hai mẹ con làm đúng lời dặn. Họ rắc tro thành một vòng quanh nền nhà, rồi ngồi chờ trong im lặng. Ngoài kia, trời tối dần, gió thổi qua những tán cây, mặt đất như rung nhẹ dưới chân. Không ai biết điều gì sắp xảy ra với ngôi làng. Đêm xuống, nước từ đâu tràn về, dâng nhanh đến đáng sợ. Đường làng biến thành sông, mái nhà thấp dần rồi mất hút. Nhưng khi nước chạm vòng tro, nền nhà của hai mẹ con lại nâng lên, nổi trên mặt nước như chưa hề bị nhấn chìm. Giữa tiếng kêu cứu vọng lại từ xa, người mẹ nhớ tới hai mảnh vỏ trấu. Bà thả chúng xuống nước. Chỉ trong khoảnh khắc, hai mảnh trấu bé nhỏ mở ra, lớn dần và hóa thành hai chiếc thuyền vững chãi, sẵn sàng rẽ sóng đi cứu người. Hai mẹ con bước xuống thuyền, chèo qua những mái nhà đã ngập, kéo từng người lên khỏi mặt nước. Họ không hỏi ai từng xua đuổi bà lão, cũng không giữ chiếc thuyền cho riêng mình. Trong đêm tối ấy, lòng tốt lại một lần nữa mở đường sống. Khi nước rút, làng cũ không còn nữa. Thay vào đó là một mặt hồ rộng mở giữa núi rừng, được người đời gọi là Hồ Ba Bể. Nền nhà của hai mẹ con vẫn nổi lên giữa hồ, thành gò Bà Góa, tiếng địa phương là Pò Giả Mải. Ngày nay, Hồ Ba Bể gồm ba phần nước thông nhau là Pé Lầm, Pé Lù và Pé Lèng, nằm trong vùng núi nay thuộc Thái Nguyên. Nơi đây được công nhận là khu Ramsar từ năm 2011. Nhưng câu chuyện còn lại là một câu hỏi: Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "full_script_tts": "Theo truyền thuyết dân gian, chỉ trong một đêm, nước đã dâng ngập cả làng. Nhà cửa, ruộng vườn chìm dần dưới mặt nước đen. Chỉ còn một ngôi nhà nhỏ của hai mẹ con bà góa vẫn nổi lên, như một hòn đảo giữa biển nước. Vì sao ngôi nhà ấy không chìm? Câu chuyện được kể ở vùng Nam Mẫu, nơi người Tày truyền nhau qua nhiều đời. Ngày ấy làng mở hội lớn, người đến đông, tiếng trống và tiếng cười vang khắp sân. Giữa đám đông rộn ràng, không ai ngờ một vị khách lạ sắp thử lòng cả làng. Một bà lão nghèo xuất hiện ở cổng hội, áo quần rách, dáng đi chậm chạp, xin một chỗ ngồi và chút thức ăn. Nhiều người quay mặt đi. Có người còn xua bà ra xa, sợ ngày hội mất vui. Bà lão lặng lẽ rời khỏi sân, không trách một lời. Trên đường về, bà lão gặp hai mẹ con bà góa. Nhà họ cũng nghèo, bữa cơm chỉ có ít cơm nguội và rau vườn. Nhưng người mẹ vẫn mời bà vào, nhường chỗ nằm ấm nhất trong căn nhà nhỏ. Đêm ấy, lòng tốt lặng lẽ mở ra một cánh cửa khác. Nửa đêm, hai mẹ con tỉnh giấc vì tiếng động lạ. Trên chiếc chõng tre, bóng bà lão đã biến mất. Thay vào đó là một con giao long khổng lồ cuộn mình, đầu vươn gần xà nhà, đuôi buông xuống nền đất. Hai mẹ con nín thở, không dám kêu thành tiếng. Sáng hôm sau, bà lão trở lại hình người. Trước khi đi, bà trao cho hai mẹ con một gói tro và hai mảnh vỏ trấu nhỏ. Bà dặn rắc tro quanh nhà, đêm đến đừng rời khỏi nền đất này. Còn vỏ trấu, khi nước dâng, hãy thả xuống mặt nước. Hai mẹ con làm đúng lời dặn. Họ rắc tro thành một vòng quanh nền nhà, rồi ngồi chờ trong im lặng. Ngoài kia, trời tối dần, gió thổi qua những tán cây, mặt đất như rung nhẹ dưới chân. Không ai biết điều gì sắp xảy ra với ngôi làng. Đêm xuống, nước từ đâu tràn về, dâng nhanh đến đáng sợ. Đường làng biến thành sông, mái nhà thấp dần rồi mất hút. Nhưng khi nước chạm vòng tro, nền nhà của hai mẹ con lại nâng lên, nổi trên mặt nước như chưa hề bị nhấn chìm. Giữa tiếng kêu cứu vọng lại từ xa, người mẹ nhớ tới hai mảnh vỏ trấu. Bà thả chúng xuống nước. Chỉ trong khoảnh khắc, hai mảnh trấu bé nhỏ mở ra, lớn dần và hóa thành hai chiếc thuyền vững chãi, sẵn sàng rẽ sóng đi cứu người. Hai mẹ con bước xuống thuyền, chèo qua những mái nhà đã ngập, kéo từng người lên khỏi mặt nước. Họ không hỏi ai từng xua đuổi bà lão, cũng không giữ chiếc thuyền cho riêng mình. Trong đêm tối ấy, lòng tốt lại một lần nữa mở đường sống. Khi nước rút, làng cũ không còn nữa. Thay vào đó là một mặt hồ rộng mở giữa núi rừng, được người đời gọi là Hồ Ba Bể. Nền nhà của hai mẹ con vẫn nổi lên giữa hồ, thành gò Bà Góa, tiếng địa phương là Pò Giả Mải. Ngày nay, Hồ Ba Bể gồm ba phần nước thông nhau là Pé Lầm, Pé Lù và Pé Lèng, nằm trong vùng núi nay thuộc Thái Nguyên. Nơi đây được công nhận là khu Ramsar từ năm hai nghìn không trăm mười một. Nhưng câu chuyện còn lại là một câu hỏi: Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+    "cta_cue_tts": "Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+    "note": "Câu hỏi mời comment theo phiếu #7858, đã nằm trong narration beat cuối."
+  },
+  "hook_title": "Đêm cả làng ngập nước, chỉ một ngôi nhà còn nổi",
+  "written_by": "writer",
+  "ref": "Phiếu Hub #7858 (techlead, thay thế #7849); research #7848 đề xuất chủ đề, AGY #7846 khả thi Papercraft",
+  "style": "Papercraft giấy lớp, nhân vật xa/bóng đổ/doll giấy nhỏ, không cận mặt, không lip-sync, không intro/outro",
+  "style_analysis": "Mở thẳng biến cố ngập làng 0-5 giây, quay lại ngày hội thử lòng, biến hình vỏ trấu hóa thuyền là điểm nhấn thị giác và điểm cắt Shorts; kết bằng địa lý thật tối thiểu và câu hỏi comment.",
+  "brief_from": "techlead",
+  "brief_task_id": 7858,
+  "disclaimer": "Phần kỳ ảo là truyền thuyết dân gian, có dị bản Tày; không khẳng định là sự kiện lịch sử. Địa lý thật chỉ dùng số chắc theo phiếu: ba hồ thông nhau Pé Lầm/Pé Lù/Pé Lèng, gò Bà Góa, Ramsar 2011, nay thuộc Thái Nguyên; không chốt diện tích/độ sâu/tuổi hồ.",
+  "compliance_notes": [
+    "Giọng KorvaTTS huu_dat (Hữu Đạt) theo phiếu #7858",
+    "Papercraft giấy lớp, không cận mặt, không lip-sync",
+    "Không intro/outro",
+    "Lời kể viết mới 100%, ghi rõ theo truyền thuyết dân gian, tôn trọng dị bản Tày",
+    "Chưa render, chưa đăng; HOLD Public"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô; năm Ramsar viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "12 cảnh, section 2-7 từ, các chương cách nhau 22 giây theo beat; chương chính tại 0/88/176 giây cách nhau >=25 giây",
+    "gate5_glossary_tts": "mọi mục đều có tts",
+    "gate6_sources": "sources + fact_check_sources kèm URL; nguồn research #7848 không đính kèm trong phiếu #7858 nên writer đối chiếu nguồn công khai và ghi rõ để research kiểm",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không tả graphic; cảnh ngập làng diễn đạt nhẹ",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Vỏ trấu hóa thuyền",
+      "start_beat": 8,
+      "end_beat": 9,
+      "hook_title": "Hai mảnh vỏ trấu hóa thành thuyền cứu người",
+      "cta_text": "Nếu đêm đó bà lão gõ cửa nhà bạn, bạn có mở cửa không?"
+    }
+  ]
+}

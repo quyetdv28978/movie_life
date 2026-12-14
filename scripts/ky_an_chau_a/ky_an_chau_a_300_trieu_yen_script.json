@@ -1,0 +1,743 @@
+{
+  "title": "Vụ 300 triệu yên chưa phá: cảnh sát giả ở Fuchu",
+  "series": "Kỳ Án Châu Á",
+  "episode": "chua_danh_so",
+  "ep_id": "ky_an_chau_a_300_trieu_yen",
+  "format": "Vẽ tay / motion comic + Bàn Hồ Sơ động (A)",
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "target_word_count": 1350,
+  "actual_word_count": 1333,
+  "beats_count": 36,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ trong narration_display/narration_tts",
+    "tên riêng nước ngoài đọc theo proper_names_for_pronunciation_glossary",
+    "CTA đăng ký trung lập, không đọc cứng tên kênh trong narration_tts",
+    "ghi nguồn giọng VieNeu v3 Turbo trong mô tả video"
+  ],
+  "sources": [
+    {
+      "type": "official_parliament_record",
+      "publisher": "Quốc hội Nhật (kho NDL)",
+      "title": "Biên bản Thượng viện, Ủy ban Pháp vụ số 14, 24/06/1975 — phát biểu 39 và 43 của Morinaga, Cảnh sát Nhật",
+      "url": "https://kokkai.ndl.go.jp/txt/107515206X01419750624",
+      "note": "Link gốc ngoại lệ M-07 #8249: ban chuyên án Fuchu, 197 thành viên cao điểm, 160.164 lượt điều tra viên tới 23/06/1975, lõi khoảng 30 người, vật chứng, khoảng 110.000 đối tượng điều tra (gồm người chưa rõ nghi phạm), 32 người tham khảo/nhân chứng, 1 điều tra cưỡng chế, vân tay đối chiếu toàn quốc chưa tìm được nghi phạm."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.asahi.com/special/sengo/visual/page40.html",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Jiji",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.jiji.com/jc/d4?p=mkj929&d=d4_yy",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Taipei Times / AFP",
+      "title": "Japan's 300 million yen robbery mystery",
+      "url": "https://www.taipeitimes.com/News/world/archives/2012/12/10/2003549816",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "VnExpress",
+      "title": "Bí ẩn vụ cướp 50 năm chưa tìm ra thủ phạm ở Nhật",
+      "url": "https://vnexpress.net/bi-an-vu-cuop-50-nam-chua-tim-ra-thu-pham-o-nhat-3869602.html",
+      "note": "Mốc thư đe dọa đánh bom 6/12/1968 ghi theo nguồn này; chi tiết thư ngoài dossier không dùng."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official_parliament_record",
+      "publisher": "Quốc hội Nhật (kho NDL)",
+      "title": "Biên bản Thượng viện, Ủy ban Pháp vụ số 14, 24/06/1975 — phát biểu 39 và 43 của Morinaga, Cảnh sát Nhật",
+      "url": "https://kokkai.ndl.go.jp/txt/107515206X01419750624",
+      "note": "Link gốc ngoại lệ M-07 #8249: ban chuyên án Fuchu, 197 thành viên cao điểm, 160.164 lượt điều tra viên tới 23/06/1975, lõi khoảng 30 người, vật chứng, khoảng 110.000 đối tượng điều tra (gồm người chưa rõ nghi phạm), 32 người tham khảo/nhân chứng, 1 điều tra cưỡng chế, vân tay đối chiếu toàn quốc chưa tìm được nghi phạm."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.asahi.com/special/sengo/visual/page40.html",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Jiji",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.jiji.com/jc/d4?p=mkj929&d=d4_yy",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Taipei Times / AFP",
+      "title": "Japan's 300 million yen robbery mystery",
+      "url": "https://www.taipeitimes.com/News/world/archives/2012/12/10/2003549816",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "VnExpress",
+      "title": "Bí ẩn vụ cướp 50 năm chưa tìm ra thủ phạm ở Nhật",
+      "url": "https://vnexpress.net/bi-an-vu-cuop-50-nam-chua-tim-ra-thu-pham-o-nhat-3869602.html",
+      "note": "Mốc thư đe dọa đánh bom 6/12/1968 ghi theo nguồn này; chi tiết thư ngoài dossier không dùng."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Fuchu",
+      "original": "府中",
+      "tts": "Phu-chu"
+    },
+    {
+      "name": "Kokubunji",
+      "original": "国分寺",
+      "tts": "Cô-cô-bun-ji"
+    },
+    {
+      "name": "Nippon Trust Bank",
+      "original": "日本信託銀行",
+      "tts": "Níp-pôn Trớt Ban"
+    },
+    {
+      "name": "Toshiba",
+      "original": "東芝",
+      "tts": "Tô-si-ba"
+    },
+    {
+      "name": "Nissan Cedric",
+      "original": "日産セドリック",
+      "tts": "Nít-san Xê-đríc"
+    },
+    {
+      "name": "Toyota Corolla",
+      "original": "トヨタ・カローラ",
+      "tts": "Tô-yô-ta Cô-rô-la"
+    },
+    {
+      "name": "Morinaga",
+      "original": "森永正比古",
+      "tts": "Mô-ri-na-ga"
+    },
+    {
+      "name": "Denpa Kagaku",
+      "original": "電波科学",
+      "tts": "Đen-pa Ca-ga-cư"
+    },
+    {
+      "name": "VnExpress",
+      "original": "VnExpress",
+      "tts": "Vn-ếch-prét"
+    },
+    {
+      "name": "Tokyo",
+      "original": "東京",
+      "tts": "Tô-ki-ô"
+    }
+  ],
+  "narration_tts": "Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn chiếc xe chở tiền thưởng cuối năm. Và rồi, cả chiếc xe cùng số tiền trên xe biến mất. Vụ việc thường được gọi là vụ ba trăm triệu yên, nhưng con số chính xác là hai trăm chín mươi bốn triệu ba trăm linh bảy nghìn năm trăm yên. Đến nay, đây vẫn là một vụ án chưa phá, và thủ phạm chưa từng bị bắt. Người kia cảnh báo xe có thể gắn thuốc nổ, rồi chui xuống gầm xe. Khói và lửa pháo sáng bùng lên, bốn nhân viên chạy ra xa, còn người lạ lái thẳng chiếc xe chở tiền đi mất. Ai đã dựng màn cảnh báo ấy, và số tiền đã đi đâu sau khi chiếc xe rời khỏi hiện trường? Không có bản án kết tội, hồ sơ chỉ còn lại vật chứng và những con số điều tra rất lớn. Bốn nhân viên chi nhánh Cô-cô-bun-ji của Níp-pôn Trớt Ban chở tiền thưởng cuối năm cho nhân viên nhà máy Tô-si-ba Phu-chu. Đó là khoản tiền mặt mà chiếc Nít-san Xê-đríc đang mang theo sáng hôm ấy. Khoản thưởng dành cho hơn bốn nghìn năm trăm nhân viên nhà máy, theo cách ghi thận trọng khi các nguồn còn dao động về con số chính xác. Vì thế, số tiền trên xe lớn tới mức trở thành tên gọi của cả vụ án. Chiếc xe đi tới cách nhà máy khoảng hai trăm mét, cạnh nhà tù Phu-chu, thì bị người giả cảnh sát mô tô chặn lại. Điểm đến đã ở rất gần, nhưng chuyến xe chở tiền không bao giờ tới nơi. Trước đó, giám đốc chi nhánh đã nhận một thư đe dọa đánh bom, theo Vn-ếch-prét là vào ngày sáu tháng mười hai năm một nghìn chín trăm sáu mươi tám. Nội dung chi tiết của thư không nằm trong phần sự thật đã đối chiếu của hồ sơ này. Bốn ngày sau mốc thư đe dọa được báo chí ghi lại, một lời cảnh báo đánh bom khác xuất hiện ngay trên đường. Hai chi tiết đặt cạnh nhau, nhưng hồ sơ không cho phép khẳng định người gửi thư là ai. Người giả cảnh sát mô tô chặn chiếc xe và nói nhà giám đốc chi nhánh đã bị đánh bom. Lời cảnh báo đầu tiên hướng sự chú ý của bốn nhân viên về một nơi khác. Người này nói tiếp rằng chính chiếc xe chở tiền có thể đã bị gắn thuốc nổ. Nguy hiểm, theo lời cảnh báo, không còn ở đâu xa mà nằm ngay dưới chỗ họ đang ngồi. Rồi người kia chui xuống gầm xe, như thể đang kiểm tra mối nguy vừa được nói tới. Với bốn nhân viên, đó là khoảnh khắc phải chọn ở lại hay tránh xa một nguy cơ chưa được kiểm chứng. Khói và lửa pháo sáng bất ngờ bùng lên từ phía gầm xe. Bốn nhân viên lập tức chạy ra xa khỏi chiếc Nít-san Xê-đríc, để lại toàn bộ số tiền thưởng cuối năm trên xe. Khi bốn nhân viên đã rời khỏi xe, người giả cảnh sát lái chiếc xe chở tiền đi mất. Màn đánh lừa khép lại bằng chính chiếc xe mà họ vừa buộc phải rời bỏ. Từ lúc chiếc xe bị chặn tới lúc nó rời đi, danh tính người giả cảnh sát vẫn là khoảng trống đầu tiên của hồ sơ. Mọi chi tiết sau đó đều phải lần theo từ khoảng trống ấy. Chiếc xe chở tiền sau đó bị bỏ lại, còn số tiền được chuyển sang một xe khác. Hồ sơ đã đối chiếu không xác định được người thực hiện việc chuyển tiền ấy là ai. Khoảng bốn tháng sau, chiếc hộp kim loại rỗng được tìm thấy. Hộp rỗng cho thấy tiền không còn ở đó, nhưng không trả lời được số tiền đã đi đâu và qua tay những ai. Vật chứng chính được biên bản Quốc hội Nhật năm một nghìn chín trăm bảy mươi lăm liệt kê gồm chiếc mô tô giả xe cảnh sát và một chiếc Tô-yô-ta Cô-rô-la xanh đời một nghìn chín trăm sáu mươi sáu. Hai phương tiện là hai đầu mối vật chất rõ nhất. Danh sách vật chứng còn có pháo khói, tạp chí Đen-pa Ca-ga-cư số tháng bảy, loa tran-di-xtơ, mũ săn và áo mưa. Mỗi món đồ đều cụ thể, nhưng không món nào tự nói ra tên người sở hữu. Phương tiện, trang phục, thiết bị và ấn phẩm tạo thành một bức tranh rời rạc. Hồ sơ không cho phép nối các mảnh ấy thành danh tính của một con người cụ thể. Ngay cả vân tay cũng không khép được hồ sơ. Sau sàng lọc, còn vài dấu vân tay đối chiếu được, đã đối chiếu trên toàn quốc nhưng vẫn chưa tìm được nghi phạm. Ban chuyên án được đặt tại Sở cảnh sát Phu-chu và lúc cao điểm có một trăm chín mươi bảy thành viên. Con số này do ông Mô-ri-na-ga, phía Cảnh sát Nhật, trình bày trước Quốc hội năm một nghìn chín trăm bảy mươi lăm. Tính tới ngày hai mươi ba tháng sáu năm một nghìn chín trăm bảy mươi lăm, tổng số lượt điều tra viên được huy động là một trăm sáu mươi nghìn một trăm sáu mươi bốn lượt. Đây là lượt người cộng dồn, không phải một trăm sáu mươi nghìn một trăm sáu mươi bốn cá nhân khác nhau. Đối tượng điều tra là khoảng một trăm mười nghìn người, bao gồm cả những người chưa rõ có phải nghi phạm hay không. Vì vậy, gọi đây là một trăm mười nghìn nghi phạm sẽ làm sai lệch hồ sơ gốc. Trong quá trình ấy, ba mươi hai người bị thẩm vấn với tư cách người tham khảo hoặc nhân chứng liên quan, và một người bị điều tra cưỡng chế. Nhưng không ai bị đưa ra xét xử về vụ này. Tới thời điểm biên bản tháng sáu năm một nghìn chín trăm bảy mươi lăm, lõi điều tra còn khoảng ba mươi người. Gần bảy năm sau ngày chiếc xe bị chặn, vụ án vẫn còn một nhóm chuyên trách theo đuổi. Nhưng quy mô điều tra không đồng nghĩa với kết quả. Không thủ phạm nào bị bắt, không bản án kết tội nào được tuyên, và câu hỏi trung tâm của vụ án vẫn còn nguyên vẹn. Một nghi vấn thời đó liên quan tới một người mười chín tuổi mất ngày mười lăm tháng mười hai năm một nghìn chín trăm sáu mươi tám. Hồ sơ không nêu tên người này và không có kết luận kết tội, nên không thể gọi đó là thủ phạm. Đây là ranh giới quan trọng của một vụ án chưa phá: nghi vấn không phải bằng chứng kết tội. Một cái tên bị đồn đoán không thể thay thế cho một bản án của tòa. Về phân loại pháp lý, một số tài liệu xếp vụ việc là trộm cắp chứ không phải cướp có vũ lực. Còn tên gọi ba trăm triệu yên vẫn chỉ là cách làm tròn số tiền chính xác. Ngày mười tháng mười hai năm một nghìn chín trăm bảy mươi lăm, thời hiệu truy tố của vụ án hết hạn, đúng bảy năm sau ngày chiếc xe chở tiền bị chặn. Cánh cửa truy tố khép lại khi danh tính thủ phạm vẫn chưa rõ. Khi thời hiệu khép lại, vụ án vẫn chưa phá. Số tiền chính xác còn đó, vật chứng còn đó, nhưng người phải chịu trách nhiệm trước tòa thì chưa từng xuất hiện. Nguồn chính thức quan trọng trong hồ sơ này là biên bản Thượng viện Nhật, Ủy ban Pháp vụ số mười bốn, ngày hai mươi bốn tháng sáu năm một nghìn chín trăm bảy mươi lăm. Đây là nguồn gốc mà ngoại lệ xét duyệt vụ án chưa phá dựa vào. Trong phát biểu ba mươi chín và bốn mươi ba, ông Mô-ri-na-ga, Tham sự quan Cục Hình sự Cảnh sát Nhật, trình bày quy mô chuyên án, vật chứng, đối tượng điều tra và dấu vân tay còn lại. Những con số trong biên bản giúp vụ án thoát khỏi lời kể mơ hồ, nhưng không lấp được khoảng trống lớn nhất: ai đã giả danh cảnh sát mô tô vào sáng hôm đó? Vụ ba trăm triệu yên đã khép lại về thời hiệu, nhưng chưa khép lại về sự thật. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Cảnh sát giả chặn xe",
+      "start_sec": 0,
+      "duration_sec": 17,
+      "end_sec": 17,
+      "t_start": 0,
+      "t_end": 17,
+      "narration_display": "Sáng 10/12/1968, gần nhà máy Toshiba ở Fuchu, một người giả danh cảnh sát mô tô chặn chiếc xe chở tiền thưởng cuối năm. Và rồi, cả chiếc xe cùng số tiền trên xe biến mất.",
+      "narration_tts": "Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn chiếc xe chở tiền thưởng cuối năm. Và rồi, cả chiếc xe cùng số tiền trên xe biến mất.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): con đường vẽ tay buổi sáng gần cổng nhà máy, một mô tô cảnh sát chặn trước ô tô chở tiền, trên Bàn Hồ Sơ thẻ vụ án chưa có ảnh chân dung trượt vào khung; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 2,
+      "section": "Cảnh sát giả chặn xe",
+      "start_sec": 17,
+      "duration_sec": 17,
+      "end_sec": 34,
+      "t_start": 17,
+      "t_end": 34,
+      "narration_display": "Vụ việc thường được gọi là vụ 300 triệu yên, nhưng con số chính xác là 294.307.500 yên. Đến nay, đây vẫn là một vụ án chưa phá, và thủ phạm chưa từng bị bắt.",
+      "narration_tts": "Vụ việc thường được gọi là vụ ba trăm triệu yên, nhưng con số chính xác là hai trăm chín mươi bốn triệu ba trăm linh bảy nghìn năm trăm yên. Đến nay, đây vẫn là một vụ án chưa phá, và thủ phạm chưa từng bị bắt.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): cận cảnh Bàn Hồ Sơ, thẻ số tiền làm tròn bị gạch nhẹ và thẻ số tiền chính xác được đặt cạnh, dấu hỏi lớn trên ô chân dung trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 3,
+      "section": "Cảnh sát giả chặn xe",
+      "start_sec": 34,
+      "duration_sec": 17,
+      "end_sec": 51,
+      "t_start": 34,
+      "t_end": 51,
+      "narration_display": "Người kia cảnh báo xe có thể gắn thuốc nổ, rồi chui xuống gầm xe. Khói và lửa pháo sáng bùng lên, bốn nhân viên chạy ra xa, còn người lạ lái thẳng chiếc xe chở tiền đi mất.",
+      "narration_tts": "Người kia cảnh báo xe có thể gắn thuốc nổ, rồi chui xuống gầm xe. Khói và lửa pháo sáng bùng lên, bốn nhân viên chạy ra xa, còn người lạ lái thẳng chiếc xe chở tiền đi mất.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): khói và tia lửa pháo sáng bốc lên dưới gầm ô tô vẽ tay, bốn nhân viên lùi ra xa, người giả cảnh sát ngồi vào ghế lái; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 4,
+      "section": "Cảnh sát giả chặn xe",
+      "start_sec": 51,
+      "duration_sec": 17,
+      "end_sec": 68,
+      "t_start": 51,
+      "t_end": 68,
+      "narration_display": "Ai đã dựng màn cảnh báo ấy, và số tiền đã đi đâu sau khi chiếc xe rời khỏi hiện trường? Không có bản án kết tội, hồ sơ chỉ còn lại vật chứng và những con số điều tra rất lớn.",
+      "narration_tts": "Ai đã dựng màn cảnh báo ấy, và số tiền đã đi đâu sau khi chiếc xe rời khỏi hiện trường? Không có bản án kết tội, hồ sơ chỉ còn lại vật chứng và những con số điều tra rất lớn.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): Bàn Hồ Sơ mở rộng, các thẻ vật chứng và biểu đồ điều tra xếp quanh một ô trống ở trung tâm, sợi dây đỏ dừng lại trước ô trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 5,
+      "section": "Chuyến xe tiền thưởng",
+      "start_sec": 68,
+      "duration_sec": 17,
+      "end_sec": 85,
+      "t_start": 68,
+      "t_end": 85,
+      "narration_display": "Bốn nhân viên chi nhánh Kokubunji của Nippon Trust Bank chở tiền thưởng cuối năm cho nhân viên nhà máy Toshiba Fuchu. Đó là khoản tiền mặt mà chiếc Nissan Cedric đang mang theo sáng hôm ấy.",
+      "narration_tts": "Bốn nhân viên chi nhánh Cô-cô-bun-ji của Níp-pôn Trớt Ban chở tiền thưởng cuối năm cho nhân viên nhà máy Tô-si-ba Phu-chu. Đó là khoản tiền mặt mà chiếc Nít-san Xê-đríc đang mang theo sáng hôm ấy.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): bốn nhân viên ngân hàng vẽ tay đặt hộp kim loại đựng tiền lên ô tô, bản đồ tuyến đường trên Bàn Hồ Sơ sáng dần theo hướng nhà máy; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 6,
+      "section": "Chuyến xe tiền thưởng",
+      "start_sec": 85,
+      "duration_sec": 17,
+      "end_sec": 102,
+      "t_start": 85,
+      "t_end": 102,
+      "narration_display": "Khoản thưởng dành cho hơn 4.500 nhân viên nhà máy, theo cách ghi thận trọng khi các nguồn còn dao động về con số chính xác. Vì thế, số tiền trên xe lớn tới mức trở thành tên gọi của cả vụ án.",
+      "narration_tts": "Khoản thưởng dành cho hơn bốn nghìn năm trăm nhân viên nhà máy, theo cách ghi thận trọng khi các nguồn còn dao động về con số chính xác. Vì thế, số tiền trên xe lớn tới mức trở thành tên gọi của cả vụ án.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hàng dài nhân viên nhà máy vẽ tay phía sau cổng xưởng, hộp tiền ở tiền cảnh, thẻ ghi chú số liệu dao động được kẹp bên cạnh trên Bàn Hồ Sơ; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 7,
+      "section": "Chuyến xe tiền thưởng",
+      "start_sec": 102,
+      "duration_sec": 17,
+      "end_sec": 119,
+      "t_start": 102,
+      "t_end": 119,
+      "narration_display": "Chiếc xe đi tới cách nhà máy khoảng 200 mét, cạnh nhà tù Fuchu, thì bị người giả cảnh sát mô tô chặn lại. Điểm đến đã ở rất gần, nhưng chuyến xe chở tiền không bao giờ tới nơi.",
+      "narration_tts": "Chiếc xe đi tới cách nhà máy khoảng hai trăm mét, cạnh nhà tù Phu-chu, thì bị người giả cảnh sát mô tô chặn lại. Điểm đến đã ở rất gần, nhưng chuyến xe chở tiền không bao giờ tới nơi.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): bản đồ vẽ tay thu phóng vào đoạn đường cạnh tường nhà tù, dấu chấm ô tô dừng cách cổng nhà máy một khoảng ngắn, mô tô chắn ngang phía trước; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 8,
+      "section": "Chuyến xe tiền thưởng",
+      "start_sec": 119,
+      "duration_sec": 17,
+      "end_sec": 136,
+      "t_start": 119,
+      "t_end": 136,
+      "narration_display": "Trước đó, giám đốc chi nhánh đã nhận một thư đe dọa đánh bom, theo VnExpress là vào ngày 6/12/1968. Nội dung chi tiết của thư không nằm trong phần sự thật đã đối chiếu của hồ sơ này.",
+      "narration_tts": "Trước đó, giám đốc chi nhánh đã nhận một thư đe dọa đánh bom, theo Vn-ếch-prét là vào ngày sáu tháng mười hai năm một nghìn chín trăm sáu mươi tám. Nội dung chi tiết của thư không nằm trong phần sự thật đã đối chiếu của hồ sơ này.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): phong bì thư vẽ tay nằm trên bàn làm việc, mặt thư để trống không chữ, trên Bàn Hồ Sơ thẻ thư đe dọa được đánh dấu cần thận trọng; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 9,
+      "section": "Chuyến xe tiền thưởng",
+      "start_sec": 136,
+      "duration_sec": 17,
+      "end_sec": 153,
+      "t_start": 136,
+      "t_end": 153,
+      "narration_display": "Bốn ngày sau mốc thư đe dọa được báo chí ghi lại, một lời cảnh báo đánh bom khác xuất hiện ngay trên đường. Hai chi tiết đặt cạnh nhau, nhưng hồ sơ không cho phép khẳng định người gửi thư là ai.",
+      "narration_tts": "Bốn ngày sau mốc thư đe dọa được báo chí ghi lại, một lời cảnh báo đánh bom khác xuất hiện ngay trên đường. Hai chi tiết đặt cạnh nhau, nhưng hồ sơ không cho phép khẳng định người gửi thư là ai.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): dòng thời gian trên Bàn Hồ Sơ nối thẻ phong bì tới thẻ chặn xe bằng nét đứt, dấu hỏi ở đầu mối nối để thể hiện chưa xác minh; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 10,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 153,
+      "duration_sec": 17,
+      "end_sec": 170,
+      "t_start": 153,
+      "t_end": 170,
+      "narration_display": "Người giả cảnh sát mô tô chặn chiếc xe và nói nhà giám đốc chi nhánh đã bị đánh bom. Lời cảnh báo đầu tiên hướng sự chú ý của bốn nhân viên về một nơi khác.",
+      "narration_tts": "Người giả cảnh sát mô tô chặn chiếc xe và nói nhà giám đốc chi nhánh đã bị đánh bom. Lời cảnh báo đầu tiên hướng sự chú ý của bốn nhân viên về một nơi khác.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): người đội mũ cảnh sát vẽ tay đứng cạnh mô tô, tay ra hiệu dừng xe, bốn nhân viên trong ô tô quay nhìn về phía người này; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 11,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 170,
+      "duration_sec": 17,
+      "end_sec": 187,
+      "t_start": 170,
+      "t_end": 187,
+      "narration_display": "Người này nói tiếp rằng chính chiếc xe chở tiền có thể đã bị gắn thuốc nổ. Nguy hiểm, theo lời cảnh báo, không còn ở đâu xa mà nằm ngay dưới chỗ họ đang ngồi.",
+      "narration_tts": "Người này nói tiếp rằng chính chiếc xe chở tiền có thể đã bị gắn thuốc nổ. Nguy hiểm, theo lời cảnh báo, không còn ở đâu xa mà nằm ngay dưới chỗ họ đang ngồi.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): góc nhìn thấp dọc thân ô tô vẽ tay, bàn tay người giả cảnh sát chỉ xuống gầm xe, bốn gương mặt trong xe căng thẳng; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 12,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 187,
+      "duration_sec": 17,
+      "end_sec": 204,
+      "t_start": 187,
+      "t_end": 204,
+      "narration_display": "Rồi người kia chui xuống gầm xe, như thể đang kiểm tra mối nguy vừa được nói tới. Với bốn nhân viên, đó là khoảnh khắc phải chọn ở lại hay tránh xa một nguy cơ chưa được kiểm chứng.",
+      "narration_tts": "Rồi người kia chui xuống gầm xe, như thể đang kiểm tra mối nguy vừa được nói tới. Với bốn nhân viên, đó là khoảnh khắc phải chọn ở lại hay tránh xa một nguy cơ chưa được kiểm chứng.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): người giả cảnh sát nằm nghiêng chui một phần xuống gầm ô tô, bốn nhân viên vẫn ngồi trong xe nhìn xuống, ánh sáng đường phố lạnh; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 13,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 204,
+      "duration_sec": 17,
+      "end_sec": 221,
+      "t_start": 204,
+      "t_end": 221,
+      "narration_display": "Khói và lửa pháo sáng bất ngờ bùng lên từ phía gầm xe. Bốn nhân viên lập tức chạy ra xa khỏi chiếc Nissan Cedric, để lại toàn bộ số tiền thưởng cuối năm trên xe.",
+      "narration_tts": "Khói và lửa pháo sáng bất ngờ bùng lên từ phía gầm xe. Bốn nhân viên lập tức chạy ra xa khỏi chiếc Nít-san Xê-đríc, để lại toàn bộ số tiền thưởng cuối năm trên xe.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): khói dày và tia lửa pháo sáng phụt ra dưới gầm xe vẽ tay, bốn nhân viên mở cửa chạy về hai phía, hộp tiền còn nguyên trong xe; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 14,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 221,
+      "duration_sec": 17,
+      "end_sec": 238,
+      "t_start": 221,
+      "t_end": 238,
+      "narration_display": "Khi bốn nhân viên đã rời khỏi xe, người giả cảnh sát lái chiếc xe chở tiền đi mất. Màn đánh lừa khép lại bằng chính chiếc xe mà họ vừa buộc phải rời bỏ.",
+      "narration_tts": "Khi bốn nhân viên đã rời khỏi xe, người giả cảnh sát lái chiếc xe chở tiền đi mất. Màn đánh lừa khép lại bằng chính chiếc xe mà họ vừa buộc phải rời bỏ.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): ô tô chở tiền vẽ tay tăng tốc rời khung hình, khói pháo sáng còn lơ lửng, bốn nhân viên đứng xa nhìn theo; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 15,
+      "section": "Màn kịch thuốc nổ",
+      "start_sec": 238,
+      "duration_sec": 17,
+      "end_sec": 255,
+      "t_start": 238,
+      "t_end": 255,
+      "narration_display": "Từ lúc chiếc xe bị chặn tới lúc nó rời đi, danh tính người giả cảnh sát vẫn là khoảng trống đầu tiên của hồ sơ. Mọi chi tiết sau đó đều phải lần theo từ khoảng trống ấy.",
+      "narration_tts": "Từ lúc chiếc xe bị chặn tới lúc nó rời đi, danh tính người giả cảnh sát vẫn là khoảng trống đầu tiên của hồ sơ. Mọi chi tiết sau đó đều phải lần theo từ khoảng trống ấy.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): con đường trống còn vệt khói mỏng, Bàn Hồ Sơ hiện ô chân dung trống ở đầu dòng thời gian, các thẻ sự kiện xếp tiếp phía sau; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 16,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 255,
+      "duration_sec": 17,
+      "end_sec": 272,
+      "t_start": 255,
+      "t_end": 272,
+      "narration_display": "Chiếc xe chở tiền sau đó bị bỏ lại, còn số tiền được chuyển sang một xe khác. Hồ sơ đã đối chiếu không xác định được người thực hiện việc chuyển tiền ấy là ai.",
+      "narration_tts": "Chiếc xe chở tiền sau đó bị bỏ lại, còn số tiền được chuyển sang một xe khác. Hồ sơ đã đối chiếu không xác định được người thực hiện việc chuyển tiền ấy là ai.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): ô tô trống vẽ tay đậu bên lề đường vắng, mũi tên đứt đoạn trên Bàn Hồ Sơ chuyển từ thẻ xe thứ nhất sang thẻ xe thứ hai còn trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 17,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 272,
+      "duration_sec": 17,
+      "end_sec": 289,
+      "t_start": 272,
+      "t_end": 289,
+      "narration_display": "Khoảng bốn tháng sau, chiếc hộp kim loại rỗng được tìm thấy. Hộp rỗng cho thấy tiền không còn ở đó, nhưng không trả lời được số tiền đã đi đâu và qua tay những ai.",
+      "narration_tts": "Khoảng bốn tháng sau, chiếc hộp kim loại rỗng được tìm thấy. Hộp rỗng cho thấy tiền không còn ở đó, nhưng không trả lời được số tiền đã đi đâu và qua tay những ai.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hộp kim loại mở nắp trống rỗng vẽ tay đặt trên Bàn Hồ Sơ, ánh đèn rọi vào lòng hộp, thẻ dấu hỏi đặt cạnh; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 18,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 289,
+      "duration_sec": 17,
+      "end_sec": 306,
+      "t_start": 289,
+      "t_end": 306,
+      "narration_display": "Vật chứng chính được biên bản Quốc hội Nhật năm 1975 liệt kê gồm chiếc mô tô giả xe cảnh sát và một chiếc Toyota Corolla xanh đời 1966. Hai phương tiện là hai đầu mối vật chất rõ nhất.",
+      "narration_tts": "Vật chứng chính được biên bản Quốc hội Nhật năm một nghìn chín trăm bảy mươi lăm liệt kê gồm chiếc mô tô giả xe cảnh sát và một chiếc Tô-yô-ta Cô-rô-la xanh đời một nghìn chín trăm sáu mươi sáu. Hai phương tiện là hai đầu mối vật chất rõ nhất.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hai thẻ vật chứng lớn trên Bàn Hồ Sơ, một thẻ vẽ mô tô cảnh sát và một thẻ vẽ ô tô xanh đời cũ, dây đỏ nối hai thẻ; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 19,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 306,
+      "duration_sec": 17,
+      "end_sec": 323,
+      "t_start": 306,
+      "t_end": 323,
+      "narration_display": "Danh sách vật chứng còn có pháo khói, tạp chí Denpa Kagaku số tháng 7, loa transistor, mũ hunting và áo mưa. Mỗi món đồ đều cụ thể, nhưng không món nào tự nói ra tên người sở hữu.",
+      "narration_tts": "Danh sách vật chứng còn có pháo khói, tạp chí Đen-pa Ca-ga-cư số tháng bảy, loa tran-di-xtơ, mũ săn và áo mưa. Mỗi món đồ đều cụ thể, nhưng không món nào tự nói ra tên người sở hữu.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): năm vật chứng vẽ tay xếp hàng trên Bàn Hồ Sơ gồm pháo khói, tạp chí không chữ, loa nhỏ, mũ săn và áo mưa, đèn bàn quét qua từng món; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 20,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 323,
+      "duration_sec": 17,
+      "end_sec": 340,
+      "t_start": 323,
+      "t_end": 340,
+      "narration_display": "Phương tiện, trang phục, thiết bị và ấn phẩm tạo thành một bức tranh rời rạc. Hồ sơ không cho phép nối các mảnh ấy thành danh tính của một con người cụ thể.",
+      "narration_tts": "Phương tiện, trang phục, thiết bị và ấn phẩm tạo thành một bức tranh rời rạc. Hồ sơ không cho phép nối các mảnh ấy thành danh tính của một con người cụ thể.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): các thẻ vật chứng trên Bàn Hồ Sơ xoay nhẹ quanh ô chân dung trống, những sợi dây nối dừng lại trước khi chạm vào ô trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 21,
+      "section": "Xe bỏ lại phía sau",
+      "start_sec": 340,
+      "duration_sec": 17,
+      "end_sec": 357,
+      "t_start": 340,
+      "t_end": 357,
+      "narration_display": "Ngay cả vân tay cũng không khép được hồ sơ. Sau sàng lọc, còn vài dấu vân tay đối chiếu được, đã đối chiếu trên toàn quốc nhưng vẫn chưa tìm được nghi phạm.",
+      "narration_tts": "Ngay cả vân tay cũng không khép được hồ sơ. Sau sàng lọc, còn vài dấu vân tay đối chiếu được, đã đối chiếu trên toàn quốc nhưng vẫn chưa tìm được nghi phạm.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): cận cảnh vài thẻ vân tay vẽ tay trên Bàn Hồ Sơ, bản đồ Nhật Bản mờ phía sau, vòng tròn đối chiếu chạy qua rồi dừng ở ô trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 22,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 357,
+      "duration_sec": 17,
+      "end_sec": 374,
+      "t_start": 357,
+      "t_end": 374,
+      "narration_display": "Ban chuyên án được đặt tại Sở cảnh sát Fuchu và lúc cao điểm có 197 thành viên. Con số này do ông Morinaga, phía Cảnh sát Nhật, trình bày trước Quốc hội năm 1975.",
+      "narration_tts": "Ban chuyên án được đặt tại Sở cảnh sát Phu-chu và lúc cao điểm có một trăm chín mươi bảy thành viên. Con số này do ông Mô-ri-na-ga, phía Cảnh sát Nhật, trình bày trước Quốc hội năm một nghìn chín trăm bảy mươi lăm.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): phòng chuyên án vẽ tay với bàn dài và bảng hồ sơ, thẻ số thành viên cao điểm trượt lên trên Bàn Hồ Sơ; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 23,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 374,
+      "duration_sec": 17,
+      "end_sec": 391,
+      "t_start": 374,
+      "t_end": 391,
+      "narration_display": "Tính tới ngày 23/6/1975, tổng số lượt điều tra viên được huy động là 160.164 lượt. Đây là lượt người cộng dồn, không phải 160.164 cá nhân khác nhau.",
+      "narration_tts": "Tính tới ngày hai mươi ba tháng sáu năm một nghìn chín trăm bảy mươi lăm, tổng số lượt điều tra viên được huy động là một trăm sáu mươi nghìn một trăm sáu mươi bốn lượt. Đây là lượt người cộng dồn, không phải một trăm sáu mươi nghìn một trăm sáu mươi bốn cá nhân khác nhau.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): biểu đồ cột vẽ tay trên Bàn Hồ Sơ tăng dần theo các mốc thời gian, thẻ lưu ý lượt cộng dồn được kẹp ngay dưới biểu đồ; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 24,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 391,
+      "duration_sec": 17,
+      "end_sec": 408,
+      "t_start": 391,
+      "t_end": 408,
+      "narration_display": "Đối tượng điều tra là khoảng 110.000 người, bao gồm cả những người chưa rõ có phải nghi phạm hay không. Vì vậy, gọi đây là 110.000 nghi phạm sẽ làm sai lệch hồ sơ gốc.",
+      "narration_tts": "Đối tượng điều tra là khoảng một trăm mười nghìn người, bao gồm cả những người chưa rõ có phải nghi phạm hay không. Vì vậy, gọi đây là một trăm mười nghìn nghi phạm sẽ làm sai lệch hồ sơ gốc.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): đám đông nhân vật vẽ tay mờ dần thành các thẻ hồ sơ, một thẻ cảnh báo về cách gọi đối tượng điều tra được đặt nổi bật phía trước; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 25,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 408,
+      "duration_sec": 16,
+      "end_sec": 424,
+      "t_start": 408,
+      "t_end": 424,
+      "narration_display": "Trong quá trình ấy, 32 người bị thẩm vấn với tư cách người tham khảo hoặc nhân chứng liên quan, và 1 người bị điều tra cưỡng chế. Nhưng không ai bị đưa ra xét xử về vụ này.",
+      "narration_tts": "Trong quá trình ấy, ba mươi hai người bị thẩm vấn với tư cách người tham khảo hoặc nhân chứng liên quan, và một người bị điều tra cưỡng chế. Nhưng không ai bị đưa ra xét xử về vụ này.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hai chồng thẻ hồ sơ trên Bàn Hồ Sơ, chồng lớn ghi bằng hình biểu tượng nhân chứng và một thẻ riêng tách ra, ghế bị cáo trong khung nhỏ để trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 26,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 424,
+      "duration_sec": 16,
+      "end_sec": 440,
+      "t_start": 424,
+      "t_end": 440,
+      "narration_display": "Tới thời điểm biên bản tháng 6/1975, lõi điều tra còn khoảng 30 người. Gần bảy năm sau ngày chiếc xe bị chặn, vụ án vẫn còn một nhóm chuyên trách theo đuổi.",
+      "narration_tts": "Tới thời điểm biên bản tháng sáu năm một nghìn chín trăm bảy mươi lăm, lõi điều tra còn khoảng ba mươi người. Gần bảy năm sau ngày chiếc xe bị chặn, vụ án vẫn còn một nhóm chuyên trách theo đuổi.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): phòng chuyên án vẽ tay thưa người hơn, một nhóm nhỏ quanh Bàn Hồ Sơ, lịch treo tường mờ không chữ phía sau; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 27,
+      "section": "Cuộc điều tra khổng lồ",
+      "start_sec": 440,
+      "duration_sec": 16,
+      "end_sec": 456,
+      "t_start": 440,
+      "t_end": 456,
+      "narration_display": "Nhưng quy mô điều tra không đồng nghĩa với kết quả. Không thủ phạm nào bị bắt, không bản án kết tội nào được tuyên, và câu hỏi trung tâm của vụ án vẫn còn nguyên vẹn.",
+      "narration_tts": "Nhưng quy mô điều tra không đồng nghĩa với kết quả. Không thủ phạm nào bị bắt, không bản án kết tội nào được tuyên, và câu hỏi trung tâm của vụ án vẫn còn nguyên vẹn.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): Bàn Hồ Sơ phủ đầy thẻ điều tra nhưng ô chân dung trung tâm vẫn trống, ánh đèn thu hẹp vào dấu hỏi giữa bàn; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 28,
+      "section": "Nghi vấn và thời hiệu",
+      "start_sec": 456,
+      "duration_sec": 16,
+      "end_sec": 472,
+      "t_start": 456,
+      "t_end": 472,
+      "narration_display": "Một nghi vấn thời đó liên quan tới một người 19 tuổi mất ngày 15/12/1968. Hồ sơ không nêu tên người này và không có kết luận kết tội, nên không thể gọi đó là thủ phạm.",
+      "narration_tts": "Một nghi vấn thời đó liên quan tới một người mười chín tuổi mất ngày mười lăm tháng mười hai năm một nghìn chín trăm sáu mươi tám. Hồ sơ không nêu tên người này và không có kết luận kết tội, nên không thể gọi đó là thủ phạm.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): một thẻ hồ sơ bị che kín phần tên trên Bàn Hồ Sơ, dấu chấm hỏi nhỏ bên cạnh, không vẽ chân dung người thật; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 29,
+      "section": "Nghi vấn và thời hiệu",
+      "start_sec": 472,
+      "duration_sec": 16,
+      "end_sec": 488,
+      "t_start": 472,
+      "t_end": 488,
+      "narration_display": "Đây là ranh giới quan trọng của một vụ án chưa phá: nghi vấn không phải bằng chứng kết tội. Một cái tên bị đồn đoán không thể thay thế cho một bản án của tòa.",
+      "narration_tts": "Đây là ranh giới quan trọng của một vụ án chưa phá: nghi vấn không phải bằng chứng kết tội. Một cái tên bị đồn đoán không thể thay thế cho một bản án của tòa.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): cán cân vẽ tay trên Bàn Hồ Sơ, một bên là thẻ nghi vấn mỏng, bên kia là thẻ bản án trống, cán cân không nghiêng về phía nào; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 30,
+      "section": "Nghi vấn và thời hiệu",
+      "start_sec": 488,
+      "duration_sec": 16,
+      "end_sec": 504,
+      "t_start": 488,
+      "t_end": 504,
+      "narration_display": "Về phân loại pháp lý, một số tài liệu xếp vụ việc là trộm cắp chứ không phải cướp có vũ lực. Còn tên gọi 300 triệu yên vẫn chỉ là cách làm tròn số tiền chính xác.",
+      "narration_tts": "Về phân loại pháp lý, một số tài liệu xếp vụ việc là trộm cắp chứ không phải cướp có vũ lực. Còn tên gọi ba trăm triệu yên vẫn chỉ là cách làm tròn số tiền chính xác.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hai thẻ phân loại pháp lý đặt cạnh nhau trên Bàn Hồ Sơ bằng biểu tượng cán cân và hộp tiền, thẻ tên gọi làm tròn nằm phía dưới; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 31,
+      "section": "Nghi vấn và thời hiệu",
+      "start_sec": 504,
+      "duration_sec": 16,
+      "end_sec": 520,
+      "t_start": 504,
+      "t_end": 520,
+      "narration_display": "Ngày 10/12/1975, thời hiệu truy tố của vụ án hết hạn, đúng bảy năm sau ngày chiếc xe chở tiền bị chặn. Cánh cửa truy tố khép lại khi danh tính thủ phạm vẫn chưa rõ.",
+      "narration_tts": "Ngày mười tháng mười hai năm một nghìn chín trăm bảy mươi lăm, thời hiệu truy tố của vụ án hết hạn, đúng bảy năm sau ngày chiếc xe chở tiền bị chặn. Cánh cửa truy tố khép lại khi danh tính thủ phạm vẫn chưa rõ.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): dòng thời gian bảy năm trên Bàn Hồ Sơ chạy tới mốc cuối rồi dừng, một cánh cửa hồ sơ vẽ tay khép hờ phía sau; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 32,
+      "section": "Nghi vấn và thời hiệu",
+      "start_sec": 520,
+      "duration_sec": 16,
+      "end_sec": 536,
+      "t_start": 520,
+      "t_end": 536,
+      "narration_display": "Khi thời hiệu khép lại, vụ án vẫn chưa phá. Số tiền chính xác còn đó, vật chứng còn đó, nhưng người phải chịu trách nhiệm trước tòa thì chưa từng xuất hiện.",
+      "narration_tts": "Khi thời hiệu khép lại, vụ án vẫn chưa phá. Số tiền chính xác còn đó, vật chứng còn đó, nhưng người phải chịu trách nhiệm trước tòa thì chưa từng xuất hiện.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): hộp tiền rỗng và các thẻ vật chứng xếp quanh ghế trống trong phòng xử vẽ tay, ánh sáng lạnh chiếu xuống khoảng trống; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 33,
+      "section": "Hồ sơ còn mở",
+      "start_sec": 536,
+      "duration_sec": 16,
+      "end_sec": 552,
+      "t_start": 536,
+      "t_end": 552,
+      "narration_display": "Nguồn chính thức quan trọng trong hồ sơ này là biên bản Thượng viện Nhật, Ủy ban Pháp vụ số 14, ngày 24/6/1975. Đây là link gốc mà ngoại lệ xét duyệt vụ án chưa phá dựa vào.",
+      "narration_tts": "Nguồn chính thức quan trọng trong hồ sơ này là biên bản Thượng viện Nhật, Ủy ban Pháp vụ số mười bốn, ngày hai mươi bốn tháng sáu năm một nghìn chín trăm bảy mươi lăm. Đây là nguồn gốc mà ngoại lệ xét duyệt vụ án chưa phá dựa vào.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): tập biên bản dày vẽ tay đặt giữa Bàn Hồ Sơ, trang giấy không chữ đọc được, thẻ nguồn chính thức được ghim ở góc trên; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 34,
+      "section": "Hồ sơ còn mở",
+      "start_sec": 552,
+      "duration_sec": 16,
+      "end_sec": 568,
+      "t_start": 552,
+      "t_end": 568,
+      "narration_display": "Trong phát biểu 39 và 43, ông Morinaga, Tham sự quan Cục Hình sự Cảnh sát Nhật, trình bày quy mô chuyên án, vật chứng, đối tượng điều tra và dấu vân tay còn lại.",
+      "narration_tts": "Trong phát biểu ba mươi chín và bốn mươi ba, ông Mô-ri-na-ga, Tham sự quan Cục Hình sự Cảnh sát Nhật, trình bày quy mô chuyên án, vật chứng, đối tượng điều tra và dấu vân tay còn lại.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): phòng họp ủy ban vẽ tay nhìn từ xa, một người phát biểu đứng trước micro, các thẻ vật chứng và vân tay hiện lần lượt trên Bàn Hồ Sơ; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 35,
+      "section": "Hồ sơ còn mở",
+      "start_sec": 568,
+      "duration_sec": 16,
+      "end_sec": 584,
+      "t_start": 568,
+      "t_end": 584,
+      "narration_display": "Những con số trong biên bản giúp vụ án thoát khỏi lời kể mơ hồ, nhưng không lấp được khoảng trống lớn nhất: ai đã giả danh cảnh sát mô tô vào sáng hôm đó?",
+      "narration_tts": "Những con số trong biên bản giúp vụ án thoát khỏi lời kể mơ hồ, nhưng không lấp được khoảng trống lớn nhất: ai đã giả danh cảnh sát mô tô vào sáng hôm đó?",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): các thẻ số liệu xếp ngay ngắn trên Bàn Hồ Sơ, ở giữa vẫn là bóng người đội mũ cảnh sát không có gương mặt; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    },
+    {
+      "beat": 36,
+      "section": "Hồ sơ còn mở",
+      "start_sec": 584,
+      "duration_sec": 16,
+      "end_sec": 600,
+      "t_start": 584,
+      "t_end": 600,
+      "narration_display": "Vụ 300 triệu yên đã khép lại về thời hiệu, nhưng chưa khép lại về sự thật. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+      "narration_tts": "Vụ ba trăm triệu yên đã khép lại về thời hiệu, nhưng chưa khép lại về sự thật. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+      "visual": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); không slideshow ảnh tĩnh, không người que, không origami",
+      "visual_prompt": "Vẽ tay/motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A): Bàn Hồ Sơ khép lại một nửa nhưng ô chân dung trống vẫn sáng, mô tô cảnh sát vẽ tay mờ dần ở phía xa con đường; không chữ đọc được trong ảnh, không mặt thật, không máu me, không slideshow ảnh tĩnh, không người que, không origami"
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Cảnh sát giả và xe tiền biến mất",
+      "beat_range": [
+        1,
+        3
+      ],
+      "start_sec": 0,
+      "end_sec": 51,
+      "duration_sec": 51,
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Cảnh sát giả và xe tiền biến mất",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Cách nhà máy chỉ 200 mét",
+      "beat_range": [
+        7,
+        9
+      ],
+      "start_sec": 102,
+      "end_sec": 153,
+      "duration_sec": 51,
+      "start_beat": 7,
+      "end_beat": 9,
+      "hook_title": "Cách nhà máy chỉ 200 mét",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Khói lửa dưới gầm xe",
+      "beat_range": [
+        12,
+        14
+      ],
+      "start_sec": 187,
+      "end_sec": 238,
+      "duration_sec": 51,
+      "start_beat": 12,
+      "end_beat": 14,
+      "hook_title": "Khói lửa dưới gầm xe",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Vật chứng không nói ra tên",
+      "beat_range": [
+        18,
+        20
+      ],
+      "start_sec": 289,
+      "end_sec": 340,
+      "duration_sec": 51,
+      "start_beat": 18,
+      "end_beat": 20,
+      "hook_title": "Vật chứng không nói ra tên",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "160.164 lượt điều tra viên",
+      "beat_range": [
+        23,
+        25
+      ],
+      "start_sec": 374,
+      "end_sec": 424,
+      "duration_sec": 50,
+      "start_beat": 23,
+      "end_beat": 25,
+      "hook_title": "160.164 lượt điều tra viên",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Thời hiệu khép lại, án chưa phá",
+      "beat_range": [
+        30,
+        32
+      ],
+      "start_sec": 488,
+      "end_sec": 536,
+      "duration_sec": 48,
+      "start_beat": 30,
+      "end_beat": 32,
+      "hook_title": "Thời hiệu khép lại, án chưa phá",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    }
+  ],
+  "full_script": "Sáng 10/12/1968, gần nhà máy Toshiba ở Fuchu, một người giả danh cảnh sát mô tô chặn chiếc xe chở tiền thưởng cuối năm. Và rồi, cả chiếc xe cùng số tiền trên xe biến mất. Vụ việc thường được gọi là vụ 300 triệu yên, nhưng con số chính xác là 294.307.500 yên. Đến nay, đây vẫn là một vụ án chưa phá, và thủ phạm chưa từng bị bắt. Người kia cảnh báo xe có thể gắn thuốc nổ, rồi chui xuống gầm xe. Khói và lửa pháo sáng bùng lên, bốn nhân viên chạy ra xa, còn người lạ lái thẳng chiếc xe chở tiền đi mất. Ai đã dựng màn cảnh báo ấy, và số tiền đã đi đâu sau khi chiếc xe rời khỏi hiện trường? Không có bản án kết tội, hồ sơ chỉ còn lại vật chứng và những con số điều tra rất lớn. Bốn nhân viên chi nhánh Kokubunji của Nippon Trust Bank chở tiền thưởng cuối năm cho nhân viên nhà máy Toshiba Fuchu. Đó là khoản tiền mặt mà chiếc Nissan Cedric đang mang theo sáng hôm ấy. Khoản thưởng dành cho hơn 4.500 nhân viên nhà máy, theo cách ghi thận trọng khi các nguồn còn dao động về con số chính xác. Vì thế, số tiền trên xe lớn tới mức trở thành tên gọi của cả vụ án. Chiếc xe đi tới cách nhà máy khoảng 200 mét, cạnh nhà tù Fuchu, thì bị người giả cảnh sát mô tô chặn lại. Điểm đến đã ở rất gần, nhưng chuyến xe chở tiền không bao giờ tới nơi. Trước đó, giám đốc chi nhánh đã nhận một thư đe dọa đánh bom, theo VnExpress là vào ngày 6/12/1968. Nội dung chi tiết của thư không nằm trong phần sự thật đã đối chiếu của hồ sơ này. Bốn ngày sau mốc thư đe dọa được báo chí ghi lại, một lời cảnh báo đánh bom khác xuất hiện ngay trên đường. Hai chi tiết đặt cạnh nhau, nhưng hồ sơ không cho phép khẳng định người gửi thư là ai. Người giả cảnh sát mô tô chặn chiếc xe và nói nhà giám đốc chi nhánh đã bị đánh bom. Lời cảnh báo đầu tiên hướng sự chú ý của bốn nhân viên về một nơi khác. Người này nói tiếp rằng chính chiếc xe chở tiền có thể đã bị gắn thuốc nổ. Nguy hiểm, theo lời cảnh báo, không còn ở đâu xa mà nằm ngay dưới chỗ họ đang ngồi. Rồi người kia chui xuống gầm xe, như thể đang kiểm tra mối nguy vừa được nói tới. Với bốn nhân viên, đó là khoảnh khắc phải chọn ở lại hay tránh xa một nguy cơ chưa được kiểm chứng. Khói và lửa pháo sáng bất ngờ bùng lên từ phía gầm xe. Bốn nhân viên lập tức chạy ra xa khỏi chiếc Nissan Cedric, để lại toàn bộ số tiền thưởng cuối năm trên xe. Khi bốn nhân viên đã rời khỏi xe, người giả cảnh sát lái chiếc xe chở tiền đi mất. Màn đánh lừa khép lại bằng chính chiếc xe mà họ vừa buộc phải rời bỏ. Từ lúc chiếc xe bị chặn tới lúc nó rời đi, danh tính người giả cảnh sát vẫn là khoảng trống đầu tiên của hồ sơ. Mọi chi tiết sau đó đều phải lần theo từ khoảng trống ấy. Chiếc xe chở tiền sau đó bị bỏ lại, còn số tiền được chuyển sang một xe khác. Hồ sơ đã đối chiếu không xác định được người thực hiện việc chuyển tiền ấy là ai. Khoảng bốn tháng sau, chiếc hộp kim loại rỗng được tìm thấy. Hộp rỗng cho thấy tiền không còn ở đó, nhưng không trả lời được số tiền đã đi đâu và qua tay những ai. Vật chứng chính được biên bản Quốc hội Nhật năm 1975 liệt kê gồm chiếc mô tô giả xe cảnh sát và một chiếc Toyota Corolla xanh đời 1966. Hai phương tiện là hai đầu mối vật chất rõ nhất. Danh sách vật chứng còn có pháo khói, tạp chí Denpa Kagaku số tháng 7, loa transistor, mũ hunting và áo mưa. Mỗi món đồ đều cụ thể, nhưng không món nào tự nói ra tên người sở hữu. Phương tiện, trang phục, thiết bị và ấn phẩm tạo thành một bức tranh rời rạc. Hồ sơ không cho phép nối các mảnh ấy thành danh tính của một con người cụ thể. Ngay cả vân tay cũng không khép được hồ sơ. Sau sàng lọc, còn vài dấu vân tay đối chiếu được, đã đối chiếu trên toàn quốc nhưng vẫn chưa tìm được nghi phạm. Ban chuyên án được đặt tại Sở cảnh sát Fuchu và lúc cao điểm có 197 thành viên. Con số này do ông Morinaga, phía Cảnh sát Nhật, trình bày trước Quốc hội năm 1975. Tính tới ngày 23/6/1975, tổng số lượt điều tra viên được huy động là 160.164 lượt. Đây là lượt người cộng dồn, không phải 160.164 cá nhân khác nhau. Đối tượng điều tra là khoảng 110.000 người, bao gồm cả những người chưa rõ có phải nghi phạm hay không. Vì vậy, gọi đây là 110.000 nghi phạm sẽ làm sai lệch hồ sơ gốc. Trong quá trình ấy, 32 người bị thẩm vấn với tư cách người tham khảo hoặc nhân chứng liên quan, và 1 người bị điều tra cưỡng chế. Nhưng không ai bị đưa ra xét xử về vụ này. Tới thời điểm biên bản tháng 6/1975, lõi điều tra còn khoảng 30 người. Gần bảy năm sau ngày chiếc xe bị chặn, vụ án vẫn còn một nhóm chuyên trách theo đuổi. Nhưng quy mô điều tra không đồng nghĩa với kết quả. Không thủ phạm nào bị bắt, không bản án kết tội nào được tuyên, và câu hỏi trung tâm của vụ án vẫn còn nguyên vẹn. Một nghi vấn thời đó liên quan tới một người 19 tuổi mất ngày 15/12/1968. Hồ sơ không nêu tên người này và không có kết luận kết tội, nên không thể gọi đó là thủ phạm. Đây là ranh giới quan trọng của một vụ án chưa phá: nghi vấn không phải bằng chứng kết tội. Một cái tên bị đồn đoán không thể thay thế cho một bản án của tòa. Về phân loại pháp lý, một số tài liệu xếp vụ việc là trộm cắp chứ không phải cướp có vũ lực. Còn tên gọi 300 triệu yên vẫn chỉ là cách làm tròn số tiền chính xác. Ngày 10/12/1975, thời hiệu truy tố của vụ án hết hạn, đúng bảy năm sau ngày chiếc xe chở tiền bị chặn. Cánh cửa truy tố khép lại khi danh tính thủ phạm vẫn chưa rõ. Khi thời hiệu khép lại, vụ án vẫn chưa phá. Số tiền chính xác còn đó, vật chứng còn đó, nhưng người phải chịu trách nhiệm trước tòa thì chưa từng xuất hiện. Nguồn chính thức quan trọng trong hồ sơ này là biên bản Thượng viện Nhật, Ủy ban Pháp vụ số 14, ngày 24/6/1975. Đây là link gốc mà ngoại lệ xét duyệt vụ án chưa phá dựa vào. Trong phát biểu 39 và 43, ông Morinaga, Tham sự quan Cục Hình sự Cảnh sát Nhật, trình bày quy mô chuyên án, vật chứng, đối tượng điều tra và dấu vân tay còn lại. Những con số trong biên bản giúp vụ án thoát khỏi lời kể mơ hồ, nhưng không lấp được khoảng trống lớn nhất: ai đã giả danh cảnh sát mô tô vào sáng hôm đó? Vụ 300 triệu yên đã khép lại về thời hiệu, nhưng chưa khép lại về sự thật. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "full_script_tts": "Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn chiếc xe chở tiền thưởng cuối năm. Và rồi, cả chiếc xe cùng số tiền trên xe biến mất. Vụ việc thường được gọi là vụ ba trăm triệu yên, nhưng con số chính xác là hai trăm chín mươi bốn triệu ba trăm linh bảy nghìn năm trăm yên. Đến nay, đây vẫn là một vụ án chưa phá, và thủ phạm chưa từng bị bắt. Người kia cảnh báo xe có thể gắn thuốc nổ, rồi chui xuống gầm xe. Khói và lửa pháo sáng bùng lên, bốn nhân viên chạy ra xa, còn người lạ lái thẳng chiếc xe chở tiền đi mất. Ai đã dựng màn cảnh báo ấy, và số tiền đã đi đâu sau khi chiếc xe rời khỏi hiện trường? Không có bản án kết tội, hồ sơ chỉ còn lại vật chứng và những con số điều tra rất lớn. Bốn nhân viên chi nhánh Cô-cô-bun-ji của Níp-pôn Trớt Ban chở tiền thưởng cuối năm cho nhân viên nhà máy Tô-si-ba Phu-chu. Đó là khoản tiền mặt mà chiếc Nít-san Xê-đríc đang mang theo sáng hôm ấy. Khoản thưởng dành cho hơn bốn nghìn năm trăm nhân viên nhà máy, theo cách ghi thận trọng khi các nguồn còn dao động về con số chính xác. Vì thế, số tiền trên xe lớn tới mức trở thành tên gọi của cả vụ án. Chiếc xe đi tới cách nhà máy khoảng hai trăm mét, cạnh nhà tù Phu-chu, thì bị người giả cảnh sát mô tô chặn lại. Điểm đến đã ở rất gần, nhưng chuyến xe chở tiền không bao giờ tới nơi. Trước đó, giám đốc chi nhánh đã nhận một thư đe dọa đánh bom, theo Vn-ếch-prét là vào ngày sáu tháng mười hai năm một nghìn chín trăm sáu mươi tám. Nội dung chi tiết của thư không nằm trong phần sự thật đã đối chiếu của hồ sơ này. Bốn ngày sau mốc thư đe dọa được báo chí ghi lại, một lời cảnh báo đánh bom khác xuất hiện ngay trên đường. Hai chi tiết đặt cạnh nhau, nhưng hồ sơ không cho phép khẳng định người gửi thư là ai. Người giả cảnh sát mô tô chặn chiếc xe và nói nhà giám đốc chi nhánh đã bị đánh bom. Lời cảnh báo đầu tiên hướng sự chú ý của bốn nhân viên về một nơi khác. Người này nói tiếp rằng chính chiếc xe chở tiền có thể đã bị gắn thuốc nổ. Nguy hiểm, theo lời cảnh báo, không còn ở đâu xa mà nằm ngay dưới chỗ họ đang ngồi. Rồi người kia chui xuống gầm xe, như thể đang kiểm tra mối nguy vừa được nói tới. Với bốn nhân viên, đó là khoảnh khắc phải chọn ở lại hay tránh xa một nguy cơ chưa được kiểm chứng. Khói và lửa pháo sáng bất ngờ bùng lên từ phía gầm xe. Bốn nhân viên lập tức chạy ra xa khỏi chiếc Nít-san Xê-đríc, để lại toàn bộ số tiền thưởng cuối năm trên xe. Khi bốn nhân viên đã rời khỏi xe, người giả cảnh sát lái chiếc xe chở tiền đi mất. Màn đánh lừa khép lại bằng chính chiếc xe mà họ vừa buộc phải rời bỏ. Từ lúc chiếc xe bị chặn tới lúc nó rời đi, danh tính người giả cảnh sát vẫn là khoảng trống đầu tiên của hồ sơ. Mọi chi tiết sau đó đều phải lần theo từ khoảng trống ấy. Chiếc xe chở tiền sau đó bị bỏ lại, còn số tiền được chuyển sang một xe khác. Hồ sơ đã đối chiếu không xác định được người thực hiện việc chuyển tiền ấy là ai. Khoảng bốn tháng sau, chiếc hộp kim loại rỗng được tìm thấy. Hộp rỗng cho thấy tiền không còn ở đó, nhưng không trả lời được số tiền đã đi đâu và qua tay những ai. Vật chứng chính được biên bản Quốc hội Nhật năm một nghìn chín trăm bảy mươi lăm liệt kê gồm chiếc mô tô giả xe cảnh sát và một chiếc Tô-yô-ta Cô-rô-la xanh đời một nghìn chín trăm sáu mươi sáu. Hai phương tiện là hai đầu mối vật chất rõ nhất. Danh sách vật chứng còn có pháo khói, tạp chí Đen-pa Ca-ga-cư số tháng bảy, loa tran-di-xtơ, mũ săn và áo mưa. Mỗi món đồ đều cụ thể, nhưng không món nào tự nói ra tên người sở hữu. Phương tiện, trang phục, thiết bị và ấn phẩm tạo thành một bức tranh rời rạc. Hồ sơ không cho phép nối các mảnh ấy thành danh tính của một con người cụ thể. Ngay cả vân tay cũng không khép được hồ sơ. Sau sàng lọc, còn vài dấu vân tay đối chiếu được, đã đối chiếu trên toàn quốc nhưng vẫn chưa tìm được nghi phạm. Ban chuyên án được đặt tại Sở cảnh sát Phu-chu và lúc cao điểm có một trăm chín mươi bảy thành viên. Con số này do ông Mô-ri-na-ga, phía Cảnh sát Nhật, trình bày trước Quốc hội năm một nghìn chín trăm bảy mươi lăm. Tính tới ngày hai mươi ba tháng sáu năm một nghìn chín trăm bảy mươi lăm, tổng số lượt điều tra viên được huy động là một trăm sáu mươi nghìn một trăm sáu mươi bốn lượt. Đây là lượt người cộng dồn, không phải một trăm sáu mươi nghìn một trăm sáu mươi bốn cá nhân khác nhau. Đối tượng điều tra là khoảng một trăm mười nghìn người, bao gồm cả những người chưa rõ có phải nghi phạm hay không. Vì vậy, gọi đây là một trăm mười nghìn nghi phạm sẽ làm sai lệch hồ sơ gốc. Trong quá trình ấy, ba mươi hai người bị thẩm vấn với tư cách người tham khảo hoặc nhân chứng liên quan, và một người bị điều tra cưỡng chế. Nhưng không ai bị đưa ra xét xử về vụ này. Tới thời điểm biên bản tháng sáu năm một nghìn chín trăm bảy mươi lăm, lõi điều tra còn khoảng ba mươi người. Gần bảy năm sau ngày chiếc xe bị chặn, vụ án vẫn còn một nhóm chuyên trách theo đuổi. Nhưng quy mô điều tra không đồng nghĩa với kết quả. Không thủ phạm nào bị bắt, không bản án kết tội nào được tuyên, và câu hỏi trung tâm của vụ án vẫn còn nguyên vẹn. Một nghi vấn thời đó liên quan tới một người mười chín tuổi mất ngày mười lăm tháng mười hai năm một nghìn chín trăm sáu mươi tám. Hồ sơ không nêu tên người này và không có kết luận kết tội, nên không thể gọi đó là thủ phạm. Đây là ranh giới quan trọng của một vụ án chưa phá: nghi vấn không phải bằng chứng kết tội. Một cái tên bị đồn đoán không thể thay thế cho một bản án của tòa. Về phân loại pháp lý, một số tài liệu xếp vụ việc là trộm cắp chứ không phải cướp có vũ lực. Còn tên gọi ba trăm triệu yên vẫn chỉ là cách làm tròn số tiền chính xác. Ngày mười tháng mười hai năm một nghìn chín trăm bảy mươi lăm, thời hiệu truy tố của vụ án hết hạn, đúng bảy năm sau ngày chiếc xe chở tiền bị chặn. Cánh cửa truy tố khép lại khi danh tính thủ phạm vẫn chưa rõ. Khi thời hiệu khép lại, vụ án vẫn chưa phá. Số tiền chính xác còn đó, vật chứng còn đó, nhưng người phải chịu trách nhiệm trước tòa thì chưa từng xuất hiện. Nguồn chính thức quan trọng trong hồ sơ này là biên bản Thượng viện Nhật, Ủy ban Pháp vụ số mười bốn, ngày hai mươi bốn tháng sáu năm một nghìn chín trăm bảy mươi lăm. Đây là nguồn gốc mà ngoại lệ xét duyệt vụ án chưa phá dựa vào. Trong phát biểu ba mươi chín và bốn mươi ba, ông Mô-ri-na-ga, Tham sự quan Cục Hình sự Cảnh sát Nhật, trình bày quy mô chuyên án, vật chứng, đối tượng điều tra và dấu vân tay còn lại. Những con số trong biên bản giúp vụ án thoát khỏi lời kể mơ hồ, nhưng không lấp được khoảng trống lớn nhất: ai đã giả danh cảnh sát mô tô vào sáng hôm đó? Vụ ba trăm triệu yên đã khép lại về thời hiệu, nhưng chưa khép lại về sự thật. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "cta_cue_tts": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "position": "Cuối beat 36",
+    "note": "Kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh."
+  },
+  "hook_title": "Cảnh sát giả và 294 triệu yên biến mất",
+  "written_by": "writer",
+  "ref": "Hub #8315 (research giao CĐ0) + ngoại lệ M-07 TechLead #8249 + AGY đồng thuận #8272; dossier:ky_an_chau_a_300_trieu_yen",
+  "style": "Vẽ tay / motion comic + Bàn Hồ Sơ Điều Tra Động M-13 (A); bỏ intro/outro (M-16); cấm slideshow ảnh tĩnh, cấm người que, cấm origami, cấm style 3D Flow",
+  "brief_from": "research",
+  "brief_task_id": "8315",
+  "disclaimer": "Vụ án chưa phá, không có bản án kết tội. Kịch bản chỉ dùng sự thật trong dossier research và biên bản Quốc hội Nhật 1975; chi tiết chưa xác minh được bỏ qua hoặc ghi rõ. Không nêu tên nghi phạm, không khẳng định nghi vấn là thủ phạm.",
+  "compliance_notes": [
+    "M-07 ngoại lệ hẹp vụ chưa phá: TechLead #8249 + AGY đồng thuận bên thứ 3 #8272; link gốc kokkai.ndl.go.jp đã đối chiếu trực tiếp trong dossier bổ sung 14/12/2026.",
+    "Kiểm trùng 30 ngày: research tra web 12/12/2026 không thấy Tra Án Special/Vụ Án Có Thật/Lật Án làm chủ đề này (tra cứu giới hạn, ghi trong dossier).",
+    "Không nhắc tên kênh Dấu Vết Xưa trong narration; hook beat 1-3 = 51s; CTA cuối trung lập, không đọc cứng tên kênh.",
+    "Số chính xác 294.307.500 yên; '300 triệu yên' chỉ là làm tròn. Khoảng 110.000 là đối tượng điều tra gồm người chưa rõ nghi phạm, không gọi là nghi phạm. 160.164 là lượt điều tra viên cộng dồn.",
+    "Tránh số dao động: không dùng 170.000 cảnh sát; số nhân viên Toshiba chỉ ghi hơn 4.500. Không quy đổi tiền hiện nay, không bịa danh tính/động cơ, không chi tiết thư đe dọa ngoài dossier.",
+    "Phân loại pháp lý trộm cắp chỉ nhắc kèm ghi rõ là phân loại của một số tài liệu, không dùng để kết luận.",
+    "HOLD Public; Quyết duyệt từng tập ở cổng gần cuối. Chưa giao editor/AGY trước khi research kiểm đạt."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "check_script.py --report",
+    "gate2_tts_numbers_as_words": "không chữ số thô trong narration_tts/full_script_tts/beats narration_tts",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "7 chương tại 0s, 68s, 153s, 255s, 357s, 456s, 536s (cách nhau >=25s); section 3-4 từ",
+    "gate5_glossary_tts": "10 tên riêng có trường tts",
+    "gate6_sources": "sources + fact_check_sources gồm biên bản gốc NDL, Asahi, Jiji, Taipei Times/AFP, VnExpress",
+    "gate7_ky_an": "dossier + ngoại lệ #8249/#8272; không nhắc Dấu Vết Xưa trong narration; hook 45s; vụ chưa phá ghi rõ; không nêu tên nghi phạm",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không graphic; thuốc nổ/pháo sáng chỉ mô tả theo dossier, không hướng dẫn chế tạo; không kết tội người chưa có bản án",
+    "gate10_sha256": "SHA-256 raw bytes in từ check_script.py --report, không strip newline cuối",
+    "shorts_candidates": "6 ứng viên 48-51s không chồng lấn: beat 1-3, 7-9, 12-14, 18-20, 23-25, 30-32"
+  },
+  "style_analysis": "Hook 51s (beat 1-3) vào thẳng cảnh chặn xe và số tiền chính xác; hồi tưởng chuyến xe tiền thưởng và thư đe dọa; màn kịch thuốc nổ; xe bỏ lại và vật chứng; quy mô điều tra theo biên bản gốc 1975; nghi vấn không kết tội và thời hiệu; coda nguồn chính thức + CTA trung lập.",
+  "dossier_key": "dossier:ky_an_chau_a_300_trieu_yen"
+}

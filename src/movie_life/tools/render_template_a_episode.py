@@ -82,7 +82,7 @@ def _highlight(text: str) -> str:
 
 
 def _highlight_window(
-    phrase: str, cues: list[dict[str, Any]], beat_start: float, beat_end: float,
+    phrase: str, cues: list[dict[str, Any]], beat_start: float, beat_duration: float,
 ) -> tuple[float, float]:
     tokens = []
     times = []
@@ -103,10 +103,10 @@ def _highlight_window(
     target = re.findall(r"\w+", phrase.casefold())
     for index in range(len(tokens) - len(target) + 1):
         if tokens[index:index + len(target)] == target:
-            start = max(beat_start, times[index][0])
-            end = min(beat_end, times[index + len(target) - 1][1])
+            start = max(0.0, times[index][0] - beat_start)
+            end = min(beat_duration, times[index + len(target) - 1][1] - beat_start)
             if end - start >= 1 / FPS:
-                return start - beat_start, end - beat_start
+                return start, end
     raise ValueError(f"Cannot anchor highlighted phrase to aligned narration: {phrase!r}")
 
 
@@ -217,9 +217,10 @@ def render(args: argparse.Namespace) -> None:
         text = str(beat.get("narration_display") or beat["narration_tts"])
         phrase = DUYET_HIGHLIGHTS.get(int(beat["beat"])) if script.get("ep_id") == "an_xua_tap6_le_van_duyet" else None
         phrase = phrase or _highlight(text)
-        beat_start, beat_end = frame_edges[index] / FPS, frame_edges[index + 1] / FPS
+        beat_start = frame_edges[index] / FPS
+        beat_duration = (frame_edges[index + 1] - frame_edges[index]) / FPS
         window = _highlight_window(
-            phrase, [cue for cue in aligned_cues if cue["beat_idx"] == index], beat_start, beat_end,
+            phrase, [cue for cue in aligned_cues if cue["beat_idx"] == index], beat_start, beat_duration,
         )
         highlights.append({"beat": beat["beat"], "text": phrase, "start_sec": beat_start + window[0],
                            "end_sec": beat_start + window[1]})
@@ -230,7 +231,7 @@ def render(args: argparse.Namespace) -> None:
             render_evidence_beat(
                 {"motion": "highlight", "doc_image": str(image), "doc_title": title,
                  "highlight_text": phrase, "excerpt_text": text},
-                pending, beat_text=text, beat_start_sec=beat_start, duration_sec=beat_end - beat_start,
+                pending, beat_text=text, beat_start_sec=beat_start, duration_sec=beat_duration,
                 continuous_highlight=True, ass_path=ass, highlight_window=window,
             )
             pending.replace(path)

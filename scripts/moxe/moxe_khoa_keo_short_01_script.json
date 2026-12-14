@@ -1,0 +1,209 @@
+{
+  "title": "Khóa kéo: Một rãnh chữ Y ép hai hàng răng móc vào nhau",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short khóa kéo",
+  "ep_id": "moxe_khoa_keo_short_01",
+  "format": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+  "target_word_count": 140,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Zipper",
+      "url": "http://en.wikipedia.org/wiki/zippers",
+      "note": "Con trượt chứa rãnh chữ Y, di chuyển dọc hai hàng răng để móc hoặc tách răng; con trượt mòn làm răng không còn thẳng hàng/móc chặt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explore Hall",
+      "title": "Zipper mechanism",
+      "url": "https://explorehall.com/en/how/zipper/",
+      "note": "Hai hàng răng lệch nhau, đầu răng lọt vào khe đối diện và móc nhau; rãnh chữ Y ép răng khi đóng, nêm tách răng khi mở."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Zipper",
+      "url": "http://en.wikipedia.org/wiki/zippers",
+      "note": "Đối chiếu rãnh chữ Y và lỗi con trượt mòn."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explore Hall",
+      "title": "Zipper mechanism",
+      "url": "https://explorehall.com/en/how/zipper/",
+      "note": "Đối chiếu răng lệch, móc nhau, kéo ngang không tách."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "chữ Y",
+      "original": "Y",
+      "tts": "chữ i dài"
+    }
+  ],
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem thiết bị tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem thiết bị tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Chỉ nhờ một rãnh hình chữ Y",
+  "written_by": "writer",
+  "ref": "Hub #8226 (scout brief 2 Short 15/12 theo TechLead #8225), tách hẳn khỏi tập dài Họ nhà khóa #8224",
+  "style": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không intro/outro",
+  "style_analysis": "Whiteboard tách lớp con trượt và hai hàng răng; mỗi beat đổi trạng thái rõ: móc, giữ, tách, mòn.",
+  "brief_from": "scout",
+  "brief_task_id": "8226",
+  "disclaimer": "Chỉ giải thích cơ chế và phòng tránh/khắc phục an toàn; không dùng mẹo sửa chưa kiểm chứng như bóp con trượt.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng",
+    "M-12 whiteboard/code-motion tách lớp, không slideshow tĩnh",
+    "Short dọc 9:16 ≤60s, phụ đề ≤28 ký tự/dòng",
+    "Không intro/outro (M-16)",
+    "HOLD Public tới qc_video ĐẠT + Quyết duyệt"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic",
+    "gate4_sections_chapters": "section 2-7 từ; Short không cần chapters",
+    "gate5_glossary_tts": "chữ Y có tts",
+    "gate6_sources": "sources + fact_check_sources 2 nguồn",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Khóa kéo chữ Y",
+      "start_beat": 1,
+      "end_beat": 8,
+      "hook_title": "Chỉ nhờ một rãnh chữ Y",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    }
+  ],
+  "duration_sec": 56,
+  "duration_target_s": 56,
+  "actual_word_count": 132,
+  "beats_count": 8,
+  "narration_tts": "Kéo lên thì dính, kéo xuống thì tách, chỉ nhờ rãnh chữ i dài trong con trượt. Hai hàng răng nằm lệch nhau: răng bên này chờ lọt vào khe bên kia. Kéo lên, hai nhánh chữ i dài ép răng lại gần. Mỗi răng lọt vào khe đối diện, móc chặt răng kề. Đã móc xong, kéo ngang cũng khó tách: răng này bị răng kề giữ lại. Kéo xuống, nêm giữa chữ i dài chen vào, đẩy răng tách ra từng cái. Khóa tách đôi sau con trượt thường vì con trượt mòn, rộng ra, ép răng không còn chặt. Muốn khóa bền: kéo thẳng, đừng để vải kẹt vào răng, đừng giật mạnh khi kẹt. Cát bụi làm khóa kẹt và mòn nhanh. Vệ sinh nhẹ, kéo chậm, khóa sống lâu hơn.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Rãnh chữ Y",
+      "start_sec": 0,
+      "end_sec": 7,
+      "t_start": 0,
+      "t_end": 7,
+      "duration_sec": 7,
+      "narration_display": "Kéo lên thì dính, kéo xuống thì tách, chỉ nhờ rãnh chữ Y trong con trượt.",
+      "narration_tts": "Kéo lên thì dính, kéo xuống thì tách, chỉ nhờ rãnh chữ i dài trong con trượt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: con trượt khóa kéo phóng lớn cắt lớp, rãnh chữ Y phát sáng bên trong; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 2,
+      "section": "Hai hàng răng lệch nhau",
+      "start_sec": 7,
+      "end_sec": 14,
+      "t_start": 7,
+      "t_end": 14,
+      "duration_sec": 7,
+      "narration_display": "Hai hàng răng nằm lệch nhau: răng bên này chờ lọt vào khe bên kia.",
+      "narration_tts": "Hai hàng răng nằm lệch nhau: răng bên này chờ lọt vào khe bên kia.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: hai hàng răng vẽ tay lệch nhau nửa bước, mũi tên chỉ khe trống; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 3,
+      "section": "Kéo lên răng móc nhau",
+      "start_sec": 14,
+      "end_sec": 22,
+      "t_start": 14,
+      "t_end": 22,
+      "duration_sec": 8,
+      "narration_display": "Kéo lên, hai nhánh chữ Y ép răng lại gần. Mỗi răng lọt vào khe đối diện, móc chặt răng kề.",
+      "narration_tts": "Kéo lên, hai nhánh chữ i dài ép răng lại gần. Mỗi răng lọt vào khe đối diện, móc chặt răng kề.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: con trượt đi lên, răng hai bên lần lượt móc vào nhau thành một hàng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 4,
+      "section": "Kéo ngang không tách",
+      "start_sec": 22,
+      "end_sec": 29,
+      "t_start": 22,
+      "t_end": 29,
+      "duration_sec": 7,
+      "narration_display": "Đã móc xong, kéo ngang cũng khó tách: răng này bị răng kề giữ lại.",
+      "narration_tts": "Đã móc xong, kéo ngang cũng khó tách: răng này bị răng kề giữ lại.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: hai mép vải bị kéo ngang, hàng răng vẫn nguyên, dấu chắc chắn; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 5,
+      "section": "Kéo xuống nêm tách ra",
+      "start_sec": 29,
+      "end_sec": 36,
+      "t_start": 29,
+      "t_end": 36,
+      "duration_sec": 7,
+      "narration_display": "Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái.",
+      "narration_tts": "Kéo xuống, nêm giữa chữ i dài chen vào, đẩy răng tách ra từng cái.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: con trượt đi xuống, nêm giữa tách hai hàng răng ra; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 6,
+      "section": "Tách đôi sau con trượt",
+      "start_sec": 36,
+      "end_sec": 43,
+      "t_start": 36,
+      "t_end": 43,
+      "duration_sec": 7,
+      "narration_display": "Khóa tách đôi sau con trượt thường vì con trượt mòn, rộng ra, ép răng không còn chặt.",
+      "narration_tts": "Khóa tách đôi sau con trượt thường vì con trượt mòn, rộng ra, ép răng không còn chặt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: con trượt mòn rộng, răng sau lưng con trượt tự tách đôi; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 7,
+      "section": "Kéo thẳng đừng giật",
+      "start_sec": 43,
+      "end_sec": 50,
+      "t_start": 43,
+      "t_end": 50,
+      "duration_sec": 7,
+      "narration_display": "Muốn khóa bền: kéo thẳng, đừng để vải kẹt vào răng, đừng giật mạnh khi kẹt.",
+      "narration_tts": "Muốn khóa bền: kéo thẳng, đừng để vải kẹt vào răng, đừng giật mạnh khi kẹt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: tay vẽ tay kéo khóa thẳng, vải thừa bị gạt ra khỏi hàng răng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 8,
+      "section": "Vệ sinh cát bụi",
+      "start_sec": 50,
+      "end_sec": 56,
+      "t_start": 50,
+      "t_end": 56,
+      "duration_sec": 6,
+      "narration_display": "Cát bụi làm khóa kẹt và mòn nhanh. Vệ sinh nhẹ, kéo chậm, khóa sống lâu hơn.",
+      "narration_tts": "Cát bụi làm khóa kẹt và mòn nhanh. Vệ sinh nhẹ, kéo chậm, khóa sống lâu hơn.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), Short dọc 9:16, không intro/outro (M-16)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown), khung dọc 9:16: bàn chải nhỏ quét cát bụi khỏi hàng răng khóa kéo; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    }
+  ],
+  "full_script": "Kéo lên thì dính, kéo xuống thì tách, chỉ nhờ rãnh chữ Y trong con trượt. Hai hàng răng nằm lệch nhau: răng bên này chờ lọt vào khe bên kia. Kéo lên, hai nhánh chữ Y ép răng lại gần. Mỗi răng lọt vào khe đối diện, móc chặt răng kề. Đã móc xong, kéo ngang cũng khó tách: răng này bị răng kề giữ lại. Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái. Khóa tách đôi sau con trượt thường vì con trượt mòn, rộng ra, ép răng không còn chặt. Muốn khóa bền: kéo thẳng, đừng để vải kẹt vào răng, đừng giật mạnh khi kẹt. Cát bụi làm khóa kẹt và mòn nhanh. Vệ sinh nhẹ, kéo chậm, khóa sống lâu hơn.",
+  "full_script_tts": "Kéo lên thì dính, kéo xuống thì tách, chỉ nhờ rãnh chữ i dài trong con trượt. Hai hàng răng nằm lệch nhau: răng bên này chờ lọt vào khe bên kia. Kéo lên, hai nhánh chữ i dài ép răng lại gần. Mỗi răng lọt vào khe đối diện, móc chặt răng kề. Đã móc xong, kéo ngang cũng khó tách: răng này bị răng kề giữ lại. Kéo xuống, nêm giữa chữ i dài chen vào, đẩy răng tách ra từng cái. Khóa tách đôi sau con trượt thường vì con trượt mòn, rộng ra, ép răng không còn chặt. Muốn khóa bền: kéo thẳng, đừng để vải kẹt vào răng, đừng giật mạnh khi kẹt. Cát bụi làm khóa kẹt và mòn nhanh. Vệ sinh nhẹ, kéo chậm, khóa sống lâu hơn."
+}

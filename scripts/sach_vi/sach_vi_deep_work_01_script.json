@@ -1,0 +1,893 @@
+{
+  "title": "Deep Work: Bận rộn không phải năng suất, hãy bảo vệ một khối sâu mỗi ngày",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Deep Work",
+  "ep_id": "sach_vi_deep_work_01",
+  "format": "Vẽ tay + sơ đồ luận điểm động",
+  "duration_sec": 833,
+  "duration_target_s": 833,
+  "target_word_count": 1800,
+  "actual_word_count": 1842,
+  "beats_count": 49,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_deep_work_01",
+      "url": "",
+      "note": "Brief qua phiếu #8291; sách còn bản quyền, chỉ diễn đạt lại luận điểm, trích ngắn kèm nguồn, không dùng bản lậu, không chép nguyên văn dài."
+    },
+    {
+      "type": "reference",
+      "publisher": "Cal Newport (trang chính thức)",
+      "title": "Deep Work — giới thiệu sách và mục lục có chú giải",
+      "url": "https://calnewport.com/the-book-facebook-doesnt-want-you-to-read/",
+      "note": "Luận điểm trung tâm, mục lục, any-benefit/craftsman theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "NYPL",
+      "title": "Deep Work (catalog, ISBN 9781455586691)",
+      "url": "https://www.nypl.org/research/research-catalog/bib/cb12354360",
+      "note": "Metadata ấn bản Grand Central 2016 theo brief; không khẳng định số trang trên video."
+    },
+    {
+      "type": "reference",
+      "publisher": "UBC Library",
+      "title": "Deep Work (catalog)",
+      "url": "http://webcat1.library.ubc.ca/vwebv/holdingsInfo?bibId=8578100",
+      "note": "Đối chiếu metadata/mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "OpenLibrary",
+      "title": "Deep Work OL17713267W",
+      "url": "https://openlibrary.org/works/OL17713267W",
+      "note": "verified_catalog_metadata theo brief."
+    },
+    {
+      "type": "study",
+      "publisher": "Organizational Behavior and Human Decision Processes",
+      "title": "Leroy (2009) Why Is It So Hard to Do My Work? Attention residue",
+      "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+      "note": "Bằng chứng phòng thí nghiệm về dư âm chú ý; không phải bằng chứng toàn bộ chương trình Newport."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Deep Work framework evidence audit",
+      "url": "https://deskhours.malate.org/articles/deep-work-framework-evidence/",
+      "note": "Giới hạn bằng chứng, trần khoảng 4 giờ sâu, Macnamara 2014 — research kiểm lại con số cụ thể trước khi lên video; kịch bản không khẳng định phần trăm cụ thể."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Book audit: Deep Work — Cal Newport",
+      "url": "https://cvnepal.com/upskilling/book-audits/deep-work-cal-newport",
+      "note": "Đối chứng giới hạn bằng chứng theo brief."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_deep_work_01",
+      "url": "",
+      "note": "Brief qua phiếu #8291; sách còn bản quyền, chỉ diễn đạt lại luận điểm, trích ngắn kèm nguồn, không dùng bản lậu, không chép nguyên văn dài."
+    },
+    {
+      "type": "reference",
+      "publisher": "Cal Newport (trang chính thức)",
+      "title": "Deep Work — giới thiệu sách và mục lục có chú giải",
+      "url": "https://calnewport.com/the-book-facebook-doesnt-want-you-to-read/",
+      "note": "Luận điểm trung tâm, mục lục, any-benefit/craftsman theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "NYPL",
+      "title": "Deep Work (catalog, ISBN 9781455586691)",
+      "url": "https://www.nypl.org/research/research-catalog/bib/cb12354360",
+      "note": "Metadata ấn bản Grand Central 2016 theo brief; không khẳng định số trang trên video."
+    },
+    {
+      "type": "reference",
+      "publisher": "UBC Library",
+      "title": "Deep Work (catalog)",
+      "url": "http://webcat1.library.ubc.ca/vwebv/holdingsInfo?bibId=8578100",
+      "note": "Đối chiếu metadata/mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "OpenLibrary",
+      "title": "Deep Work OL17713267W",
+      "url": "https://openlibrary.org/works/OL17713267W",
+      "note": "verified_catalog_metadata theo brief."
+    },
+    {
+      "type": "study",
+      "publisher": "Organizational Behavior and Human Decision Processes",
+      "title": "Leroy (2009) Why Is It So Hard to Do My Work? Attention residue",
+      "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+      "note": "Bằng chứng phòng thí nghiệm về dư âm chú ý; không phải bằng chứng toàn bộ chương trình Newport."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Deep Work framework evidence audit",
+      "url": "https://deskhours.malate.org/articles/deep-work-framework-evidence/",
+      "note": "Giới hạn bằng chứng, trần khoảng 4 giờ sâu, Macnamara 2014 — research kiểm lại con số cụ thể trước khi lên video; kịch bản không khẳng định phần trăm cụ thể."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Book audit: Deep Work — Cal Newport",
+      "url": "https://cvnepal.com/upskilling/book-audits/deep-work-cal-newport",
+      "note": "Đối chứng giới hạn bằng chứng theo brief."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Deep Work",
+      "original": "Deep Work",
+      "tts": "Đíp Uớc"
+    },
+    {
+      "name": "Cal Newport",
+      "original": "Cal Newport",
+      "tts": "Kao Niu-pọt"
+    },
+    {
+      "name": "Sophie Leroy",
+      "original": "Sophie Leroy",
+      "tts": "Sô-phi Lơ-roa"
+    },
+    {
+      "name": "Teddy Roosevelt",
+      "original": "Teddy Roosevelt",
+      "tts": "Te-đi Rô-dơ-ven"
+    },
+    {
+      "name": "Carl Jung",
+      "original": "Carl Jung",
+      "tts": "Kác-lờ Yung"
+    },
+    {
+      "name": "Bill Gates",
+      "original": "Bill Gates",
+      "tts": "Bin Ghết-xờ"
+    },
+    {
+      "name": "Georgetown",
+      "original": "Georgetown",
+      "tts": "Gióc-tao",
+      "note": "có trong brief, không đọc trong narration bản này"
+    },
+    {
+      "name": "MIT",
+      "original": "MIT",
+      "tts": "em ai ti",
+      "note": "có trong brief, không đọc trong narration bản này"
+    }
+  ],
+  "narration_tts": "Bạn trả lời tin nhắn cả ngày, họp nối họp, danh sách việc cứ dài thêm. Đến tối, bạn mệt rã rời nhưng việc khó nhất vẫn nằm nguyên chỗ cũ. Bận rộn như vậy có thật là năng suất không? Đó là câu hỏi trung tâm của Đíp Uớc, cuốn sách năm hai nghìn mười sáu của Kao Niu-pọt. Luận điểm của ông gọn lại thế này: bận rộn không phải năng suất, và một khối tập trung sâu mỗi ngày đáng giá hơn cả ngày phân mảnh. Tập này không hứa biến bạn thành người xuất chúng hay tăng thu nhập. Ta chỉ lấy một ý tưởng để thử: bảo vệ một khối việc sâu mỗi ngày, rồi tự đo xem chất lượng công việc có đổi khác không. Cuối tập sẽ có phép thử bảy ngày, vừa sức người đi làm bình thường. Nhưng trước hết cần phân biệt rõ hai loại việc mà Niu-pọt đặt cạnh nhau, vì nhầm lẫn ở đây làm mọi lời khuyên sau đó lệch hướng. Việc sâu là tập trung không xao nhãng vào một nhiệm vụ đòi hỏi nhận thức cao: viết một chương khó, giải bài toán kỹ thuật, học một kỹ năng mới. Nó đẩy năng lực của bạn tới giới hạn hiện tại. Việc hời hợt là việc hậu cần ít đòi hỏi nhận thức: sắp xếp lịch, trả lời thư mẫu, điền biểu mẫu. Những việc này cần thiết, nhưng thường làm được ngay cả khi đầu óc đang phân tâm. Newport cho rằng khả năng làm việc sâu đang hiếm dần đúng lúc nó ngày càng có giá trị. Ai học nhanh được thứ khó và tạo ra sản phẩm chất lượng cao sẽ có lợi thế rõ rệt. Ông còn gợi ý một công thức dễ nhớ: sản lượng chất lượng cao bằng thời gian nhân với cường độ tập trung. Kéo dài thời gian mà cường độ gần bằng không thì kết quả vẫn gần bằng không. Nếu việc sâu quý như vậy, vì sao nơi làm việc lại khuyến khích điều ngược lại? Newport chỉ ra ba thói quen tổ chức: chọn đường ít kháng cự nhất, lấy bận rộn làm thước đo năng suất, và sùng bái kết nối thường trực. Đường ít kháng cự nghĩa là khi không có thước đo rõ ràng, người ta làm điều dễ thấy nhất: phản hồi nhanh, hiện diện liên tục. Bận rộn trở thành bằng chứng thay cho kết quả thật. Vấn đề là mỗi lần chuyển việc, đầu óc không chuyển theo ngay lập tức. Đây là chỗ bằng chứng độc lập ngoài cuốn sách bước vào, và nó ủng hộ một phần cơ chế của Newport. Năm hai nghìn lẻ chín, nhà nghiên cứu Sô-phi Lơ-roa công bố nghiên cứu về dư âm chú ý. Khi chuyển sang việc mới trong lúc việc cũ chưa xong, một phần chú ý vẫn mắc lại ở việc cũ, làm giảm hiệu quả việc tiếp theo. Cần nói rõ: đó là bằng chứng phòng thí nghiệm cho chi phí chuyển đổi chú ý, không phải bằng chứng cho toàn bộ chương trình của Newport. Nhưng nó giải thích vì sao kiểm tra tin nhắn giữa chừng lại tốn kém hơn ta tưởng. Hãy tự nhớ một buổi sáng bị cắt vụn bởi thông báo. Bạn không thiếu thời gian trên đồng hồ; bạn thiếu những đoạn chú ý liền mạch đủ dài để đi sâu vào việc khó. Vậy ý tưởng đổi đời của tập này không phải làm nhiều giờ hơn. Nó là đổi cấu trúc ngày: gom việc hời hợt vào một chỗ, và dựng hàng rào quanh một khối việc sâu. Newport đưa ra bốn quy tắc. Ta sẽ đi qua cả bốn, nhưng luôn kèm câu hỏi: phần nào là chiến lược thực hành hợp lý, phần nào chưa được kiểm chứng chặt chẽ? Quy tắc thứ nhất: đừng dựa vào ý chí, hãy dựng cấu trúc. Chọn một triết lý xếp lịch hợp với ràng buộc công việc của bạn, thay vì sao chép lịch của người nổi tiếng. Có người cắt gần hết việc hời hợt như tu viện, có người chia giai đoạn sâu và mở luân phiên. Cách hợp với đa số là nhịp điệu: một khối sâu cố định, cùng giờ, mỗi ngày làm việc. Cách chớp mọi khe trống như nhà báo nghe linh hoạt, nhưng chính Newport cảnh báo nó không dành cho người mới. Chưa có nền tập trung, khe trống thường bị lấp bởi điện thoại. Cấu trúc còn gồm nghi thức bắt đầu: cùng một chỗ ngồi, cùng thời lượng, quy tắc rõ ràng về điện thoại. Nghi thức giảm số quyết định phải thương lượng với chính mình mỗi sáng. Hãy đo bằng chỉ số dẫn dắt thay vì chỉ chờ kết quả cuối: đếm số khối sâu hoàn thành trong tuần. Một bảng điểm đơn giản giúp bạn thấy tiến bộ trước khi sản phẩm kịp thành hình. Và cuối ngày, Newport khuyên một nghi thức đóng việc: ghi lại việc dở dang cùng bước tiếp theo, rồi thật sự nghỉ. Đầu óc được phép buông khi nó biết ngày mai bắt đầu từ đâu. Quy tắc thứ hai nghe ngược đời: chấp nhận sự buồn chán. Tập trung là kỹ năng phải luyện, và nếu cứ lấp mọi khoảng trống bằng điện thoại, bạn đang luyện điều ngược lại. Thay vì chỉ lên lịch tập trung, hãy lên lịch cả cho xao nhãng: những khung giờ cố định để kiểm tra tin tức. Ngoài khung đó, cơn thèm kiểm tra sẽ tự yếu dần. Newport gợi ý thiền năng suất: khi đi bộ hoặc làm việc tay chân, giữ đầu óc ở một bài toán duy nhất. Đây là cách luyện chú ý không cần thêm giờ ngồi bàn. Ông cũng nhắc cách chạy nước rút kiểu Te-đi Rô-dơ-ven: đặt hạn chót nhân tạo ngắn hơn thường lệ để ép cường độ lên cao. Dùng thỉnh thoảng thì tốt, biến thành áp lực thường trực thì phản tác dụng. Điểm cần giữ: buồn chán không phải kẻ thù. Nó là phòng tập của chú ý. Người không chịu nổi năm phút trống sẽ khó chịu nổi chín mươi phút việc khó. Quy tắc thứ ba thường bị hiểu sai nhất: thoát khỏi mạng xã hội. Newport không ra lệnh xóa mọi tài khoản cho mọi người; ông đề xuất một phép thử chọn công cụ. Tư duy cũ là giữ công cụ nếu nó có bất kỳ lợi ích nào. Tư duy người thợ thủ công thì hỏi ngược: công cụ này có mang lại lợi ích lớn, rõ rệt cho mục tiêu cốt lõi của tôi không, sau khi trừ chi phí chú ý? Nếu câu trả lời là không rõ, công cụ đó không xứng đáng có mặt thường trực trên màn hình chính. Nó có thể bị giới hạn giờ, tắt thông báo, hoặc loại bỏ hẳn. Ngược lại, nếu công việc của bạn thật sự cần một nền tảng nào đó, hãy giữ nó có chủ đích: vào để làm việc cụ thể, xong thì thoát, thay vì lướt vô định. Phép thử hai câu hỏi này áp dụng được cho mọi công cụ, không chỉ mạng xã hội: nó phục vụ mục tiêu cốt lõi nào, và nó lấy đi bao nhiêu chú ý mỗi ngày? Quy tắc thứ tư: tháo cạn việc hời hợt. Newport khuyên lên lịch từng đoạn trong ngày, để thời gian trống không tự biến thành phản ứng bị động trước yêu cầu của người khác. Một phép thử thú vị: việc này cần bao lâu để đào tạo người mới làm thay được? Nếu chỉ vài tháng, nó nghiêng về hời hợt; nếu cần nhiều năm kinh nghiệm, nó gần với việc sâu. Ông còn gợi ý chốt giờ tan làm cố định rồi tối ưu ngược lại, thay vì để công việc phình ra lấp đầy buổi tối. Giới hạn cứng buộc ta chọn việc quan trọng hơn. Và hãy trở nên khó liên lạc hơn một chút: lọc yêu cầu, gom thư trả lời theo đợt. Không phải bất lịch sự, mà là bảo vệ tài nguyên chú ý có hạn. Nhưng bốn quy tắc này có giới hạn thật, và một kênh sách trung thực phải nói rõ điều đó thay vì thần thánh hóa tác giả. Thứ nhất, các quy tắc cụ thể chưa được kiểm chứng bằng thử nghiệm đối chứng như một can thiệp năng suất hoàn chỉnh. Chúng là chiến lược thực hành hợp lý, không phải toa thuốc đã qua thử nghiệm lâm sàng. Thứ hai, mắt xích từ luyện tập có chủ đích tới thành tích đỉnh cao yếu hơn nhiều trong các nghề tri thức so với thể thao hay âm nhạc, theo các phân tích tổng hợp được giới kiểm chứng trích dẫn. Thứ ba, không phải ai cũng có quyền tự chủ lịch: nhân viên chăm sóc khách hàng, nhân viên y tế, người chăm con nhỏ đều bị ràng buộc bởi nhu cầu của người khác. Lời khuyên phải co giãn theo hoàn cảnh. Thứ tư, ngay cả người giỏi cũng chỉ duy trì được khoảng bốn giờ sâu thật sự mỗi ngày. Đặt mục tiêu tám giờ tập trung tuyệt đối là tự đặt mình vào thất bại. Cuối cùng, nhị phân sâu và hời hợt là đơn giản hóa. Rà soát kỹ một đoạn mã hay họp ra quyết định khó không hề hời hợt, dù chúng mang tính cộng tác. Những giai thoại như tháp đá của Kác-lờ Yung hay cách làm việc của Bin Ghết-xờ chỉ là minh họa chọn lọc. Chúng truyền cảm hứng, nhưng không chứng minh nhân quả. Vậy kết luận cân bằng là: cơ chế chú ý phân mảnh làm giảm chất lượng thì đứng vững; lời hứa tập trung là thành công thì không ai được phép khẳng định thay bạn. Đây là phép thử bảy ngày của tập này. Mỗi ngày làm việc, chọn việc khó nhất và dành một khối chín mươi phút, điện thoại để ngoài phòng, thông báo tắt hẳn. Trước khối sâu, viết một câu: xong khối này, tôi sẽ có gì trong tay? Sau khối sâu, chấm điểm tập trung từ một tới mười và ghi lại điều gì phá vỡ nó. Cuối ngày, dành năm phút đóng việc: ghi việc dở dang và bước tiếp theo của ngày mai. Sáng hôm sau, khối sâu bắt đầu ngay từ bước đó, không cần khởi động lại từ đầu. Sau bảy ngày, đừng hỏi mình có thành người khác không. Hãy hỏi: sản phẩm của những khối sâu có khác hẳn phần còn lại của tuần không? Câu trả lời đó mới là của bạn. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và tối nay, trước khi ngủ, hãy thử ghi bước đầu tiên của khối sâu ngày mai.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Bận rộn chưa chắc năng suất",
+      "start_sec": 0.0,
+      "end_sec": 17.0,
+      "t_start": 0.0,
+      "t_end": 17.0,
+      "duration_sec": 17.0,
+      "narration_display": "Bạn trả lời tin nhắn cả ngày, họp nối họp, danh sách việc cứ dài thêm. Đến tối, bạn mệt rã rời nhưng việc khó nhất vẫn nằm nguyên chỗ cũ. Bận rộn như vậy có thật là năng suất không?",
+      "narration_tts": "Bạn trả lời tin nhắn cả ngày, họp nối họp, danh sách việc cứ dài thêm. Đến tối, bạn mệt rã rời nhưng việc khó nhất vẫn nằm nguyên chỗ cũ. Bận rộn như vậy có thật là năng suất không?",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: một bàn làm việc vẽ tay với đồng hồ quay nhanh, chồng giấy và bong bóng tin nhắn vây quanh một cuốn sổ đóng kín ở giữa; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 2,
+      "section": "Bận rộn chưa chắc năng suất",
+      "start_sec": 17.0,
+      "end_sec": 34.0,
+      "t_start": 17.0,
+      "t_end": 34.0,
+      "duration_sec": 17.0,
+      "narration_display": "Đó là câu hỏi trung tâm của Deep Work, cuốn sách năm 2016 của Cal Newport. Luận điểm của ông gọn lại thế này: bận rộn không phải năng suất, và một khối tập trung sâu mỗi ngày đáng giá hơn cả ngày phân mảnh.",
+      "narration_tts": "Đó là câu hỏi trung tâm của Đíp Uớc, cuốn sách năm hai nghìn mười sáu của Kao Niu-pọt. Luận điểm của ông gọn lại thế này: bận rộn không phải năng suất, và một khối tập trung sâu mỗi ngày đáng giá hơn cả ngày phân mảnh.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cuốn sách vẽ tay mở ra, một khối sáng tập trung ở giữa trang, các mảnh lịch rời rạc xung quanh mờ dần; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 3,
+      "section": "Bận rộn chưa chắc năng suất",
+      "start_sec": 34.0,
+      "end_sec": 51.0,
+      "t_start": 34.0,
+      "t_end": 51.0,
+      "duration_sec": 17.0,
+      "narration_display": "Tập này không hứa biến bạn thành người xuất chúng hay tăng thu nhập. Ta chỉ lấy một ý tưởng để thử: bảo vệ một khối việc sâu mỗi ngày, rồi tự đo xem chất lượng công việc có đổi khác không.",
+      "narration_tts": "Tập này không hứa biến bạn thành người xuất chúng hay tăng thu nhập. Ta chỉ lấy một ý tưởng để thử: bảo vệ một khối việc sâu mỗi ngày, rồi tự đo xem chất lượng công việc có đổi khác không.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ luận điểm: một ô lịch được khoanh tròn bảo vệ, mũi tên đi tới dấu hỏi lớn về chất lượng công việc; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 4,
+      "section": "Bận rộn chưa chắc năng suất",
+      "start_sec": 51.0,
+      "end_sec": 68.0,
+      "t_start": 51.0,
+      "t_end": 68.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cuối tập sẽ có phép thử bảy ngày, vừa sức người đi làm bình thường. Nhưng trước hết cần phân biệt rõ hai loại việc mà Newport đặt cạnh nhau, vì nhầm lẫn ở đây làm mọi lời khuyên sau đó lệch hướng.",
+      "narration_tts": "Cuối tập sẽ có phép thử bảy ngày, vừa sức người đi làm bình thường. Nhưng trước hết cần phân biệt rõ hai loại việc mà Niu-pọt đặt cạnh nhau, vì nhầm lẫn ở đây làm mọi lời khuyên sau đó lệch hướng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hai cột sơ đồ vẽ tay chưa ghi chữ, một cột sâu xuống, một cột nông và rộng, nhân vật đứng giữa cân nhắc; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 5,
+      "section": "Việc sâu và việc hời hợt",
+      "start_sec": 68.0,
+      "end_sec": 85.0,
+      "t_start": 68.0,
+      "t_end": 85.0,
+      "duration_sec": 17.0,
+      "narration_display": "Việc sâu là tập trung không xao nhãng vào một nhiệm vụ đòi hỏi nhận thức cao: viết một chương khó, giải bài toán kỹ thuật, học một kỹ năng mới. Nó đẩy năng lực của bạn tới giới hạn hiện tại.",
+      "narration_tts": "Việc sâu là tập trung không xao nhãng vào một nhiệm vụ đòi hỏi nhận thức cao: viết một chương khó, giải bài toán kỹ thuật, học một kỹ năng mới. Nó đẩy năng lực của bạn tới giới hạn hiện tại.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay ngồi trước bản thảo dài, một luồng sáng hẹp chiếu thẳng xuống trang giấy, xung quanh yên tĩnh; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 6,
+      "section": "Việc sâu và việc hời hợt",
+      "start_sec": 85.0,
+      "end_sec": 102.0,
+      "t_start": 85.0,
+      "t_end": 102.0,
+      "duration_sec": 17.0,
+      "narration_display": "Việc hời hợt là việc hậu cần ít đòi hỏi nhận thức: sắp xếp lịch, trả lời thư mẫu, điền biểu mẫu. Những việc này cần thiết, nhưng thường làm được ngay cả khi đầu óc đang phân tâm.",
+      "narration_tts": "Việc hời hợt là việc hậu cần ít đòi hỏi nhận thức: sắp xếp lịch, trả lời thư mẫu, điền biểu mẫu. Những việc này cần thiết, nhưng thường làm được ngay cả khi đầu óc đang phân tâm.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay đóng dấu biểu mẫu và xếp lịch, các ô việc nhỏ bay qua đều đặn như dây chuyền; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 7,
+      "section": "Việc sâu và việc hời hợt",
+      "start_sec": 102.0,
+      "end_sec": 119.0,
+      "t_start": 102.0,
+      "t_end": 119.0,
+      "duration_sec": 17.0,
+      "narration_display": "Newport cho rằng khả năng làm việc sâu đang hiếm dần đúng lúc nó ngày càng có giá trị. Ai học nhanh được thứ khó và tạo ra sản phẩm chất lượng cao sẽ có lợi thế rõ rệt.",
+      "narration_tts": "Newport cho rằng khả năng làm việc sâu đang hiếm dần đúng lúc nó ngày càng có giá trị. Ai học nhanh được thứ khó và tạo ra sản phẩm chất lượng cao sẽ có lợi thế rõ rệt.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ hai đường vẽ tay giao nhau: một đường đi lên ghi ý giá trị bằng hình ngôi sao, một đường đi xuống ít người đi; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 8,
+      "section": "Việc sâu và việc hời hợt",
+      "start_sec": 119.0,
+      "end_sec": 136.0,
+      "t_start": 119.0,
+      "t_end": 136.0,
+      "duration_sec": 17.0,
+      "narration_display": "Ông còn gợi ý một công thức dễ nhớ: sản lượng chất lượng cao bằng thời gian nhân với cường độ tập trung. Kéo dài thời gian mà cường độ gần bằng không thì kết quả vẫn gần bằng không.",
+      "narration_tts": "Ông còn gợi ý một công thức dễ nhớ: sản lượng chất lượng cao bằng thời gian nhân với cường độ tập trung. Kéo dài thời gian mà cường độ gần bằng không thì kết quả vẫn gần bằng không.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ luận điểm động: hai thanh trượt thời gian và cường độ, thanh cường độ thấp khiến cột kết quả gần như phẳng; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 9,
+      "section": "Vì sao việc sâu hiếm",
+      "start_sec": 136.0,
+      "end_sec": 153.0,
+      "t_start": 136.0,
+      "t_end": 153.0,
+      "duration_sec": 17.0,
+      "narration_display": "Nếu việc sâu quý như vậy, vì sao nơi làm việc lại khuyến khích điều ngược lại? Newport chỉ ra ba thói quen tổ chức: chọn đường ít kháng cự nhất, lấy bận rộn làm thước đo năng suất, và sùng bái kết nối thường trực.",
+      "narration_tts": "Nếu việc sâu quý như vậy, vì sao nơi làm việc lại khuyến khích điều ngược lại? Newport chỉ ra ba thói quen tổ chức: chọn đường ít kháng cự nhất, lấy bận rộn làm thước đo năng suất, và sùng bái kết nối thường trực.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: văn phòng mở vẽ tay với nhiều màn hình sáng, nhân vật bị kéo về nhiều hướng bởi các sợi dây thông báo; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 10,
+      "section": "Vì sao việc sâu hiếm",
+      "start_sec": 153.0,
+      "end_sec": 170.0,
+      "t_start": 153.0,
+      "t_end": 170.0,
+      "duration_sec": 17.0,
+      "narration_display": "Đường ít kháng cự nghĩa là khi không có thước đo rõ ràng, người ta làm điều dễ thấy nhất: phản hồi nhanh, hiện diện liên tục. Bận rộn trở thành bằng chứng thay cho kết quả thật.",
+      "narration_tts": "Đường ít kháng cự nghĩa là khi không có thước đo rõ ràng, người ta làm điều dễ thấy nhất: phản hồi nhanh, hiện diện liên tục. Bận rộn trở thành bằng chứng thay cho kết quả thật.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay chạy vòng tròn quanh bàn, đồng hồ cát chảy nhanh, chồng sản phẩm hoàn thành vẫn trống; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 11,
+      "section": "Vì sao việc sâu hiếm",
+      "start_sec": 170.0,
+      "end_sec": 187.0,
+      "t_start": 170.0,
+      "t_end": 187.0,
+      "duration_sec": 17.0,
+      "narration_display": "Vấn đề là mỗi lần chuyển việc, đầu óc không chuyển theo ngay lập tức. Đây là chỗ bằng chứng độc lập ngoài cuốn sách bước vào, và nó ủng hộ một phần cơ chế của Newport.",
+      "narration_tts": "Vấn đề là mỗi lần chuyển việc, đầu óc không chuyển theo ngay lập tức. Đây là chỗ bằng chứng độc lập ngoài cuốn sách bước vào, và nó ủng hộ một phần cơ chế của Newport.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ một bánh xe chú ý đang quay, bị kéo sang hướng mới nhưng vệt mờ của hướng cũ còn kéo dài phía sau; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 12,
+      "section": "Vì sao việc sâu hiếm",
+      "start_sec": 187.0,
+      "end_sec": 204.0,
+      "t_start": 187.0,
+      "t_end": 204.0,
+      "duration_sec": 17.0,
+      "narration_display": "Năm 2009, nhà nghiên cứu Sophie Leroy công bố nghiên cứu về dư âm chú ý. Khi chuyển sang việc mới trong lúc việc cũ chưa xong, một phần chú ý vẫn mắc lại ở việc cũ, làm giảm hiệu quả việc tiếp theo.",
+      "narration_tts": "Năm hai nghìn lẻ chín, nhà nghiên cứu Sô-phi Lơ-roa công bố nghiên cứu về dư âm chú ý. Khi chuyển sang việc mới trong lúc việc cũ chưa xong, một phần chú ý vẫn mắc lại ở việc cũ, làm giảm hiệu quả việc tiếp theo.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hai bàn làm việc vẽ tay cạnh nhau, một vệt sáng còn sót lại trên bàn cũ trong khi nhân vật đã ngồi sang bàn mới; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 13,
+      "section": "Dư âm chú ý có thật",
+      "start_sec": 204.0,
+      "end_sec": 221.0,
+      "t_start": 204.0,
+      "t_end": 221.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cần nói rõ: đó là bằng chứng phòng thí nghiệm cho chi phí chuyển đổi chú ý, không phải bằng chứng cho toàn bộ chương trình của Newport. Nhưng nó giải thích vì sao kiểm tra tin nhắn giữa chừng lại tốn kém hơn ta tưởng.",
+      "narration_tts": "Cần nói rõ: đó là bằng chứng phòng thí nghiệm cho chi phí chuyển đổi chú ý, không phải bằng chứng cho toàn bộ chương trình của Newport. Nhưng nó giải thích vì sao kiểm tra tin nhắn giữa chừng lại tốn kém hơn ta tưởng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: phòng thí nghiệm vẽ tay đơn giản, nhân vật chuyển giữa hai nhiệm vụ, biểu đồ hiệu quả tụt xuống sau mỗi lần chuyển; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 14,
+      "section": "Dư âm chú ý có thật",
+      "start_sec": 221.0,
+      "end_sec": 238.0,
+      "t_start": 221.0,
+      "t_end": 238.0,
+      "duration_sec": 17.0,
+      "narration_display": "Hãy tự nhớ một buổi sáng bị cắt vụn bởi thông báo. Bạn không thiếu thời gian trên đồng hồ; bạn thiếu những đoạn chú ý liền mạch đủ dài để đi sâu vào việc khó.",
+      "narration_tts": "Hãy tự nhớ một buổi sáng bị cắt vụn bởi thông báo. Bạn không thiếu thời gian trên đồng hồ; bạn thiếu những đoạn chú ý liền mạch đủ dài để đi sâu vào việc khó.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: một dải thời gian vẽ tay bị cắt thành nhiều mảnh nhỏ bởi chuông thông báo, mảnh nào cũng quá ngắn để bắc cầu qua vực; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 15,
+      "section": "Dư âm chú ý có thật",
+      "start_sec": 238.0,
+      "end_sec": 255.0,
+      "t_start": 238.0,
+      "t_end": 255.0,
+      "duration_sec": 17.0,
+      "narration_display": "Vậy ý tưởng đổi đời của tập này không phải làm nhiều giờ hơn. Nó là đổi cấu trúc ngày: gom việc hời hợt vào một chỗ, và dựng hàng rào quanh một khối việc sâu.",
+      "narration_tts": "Vậy ý tưởng đổi đời của tập này không phải làm nhiều giờ hơn. Nó là đổi cấu trúc ngày: gom việc hời hợt vào một chỗ, và dựng hàng rào quanh một khối việc sâu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: lịch ngày vẽ tay được sắp lại: các ô nhỏ gom về một góc, một ô lớn ở giữa được bao quanh bởi hàng rào; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 16,
+      "section": "Dư âm chú ý có thật",
+      "start_sec": 255.0,
+      "end_sec": 272.0,
+      "t_start": 255.0,
+      "t_end": 272.0,
+      "duration_sec": 17.0,
+      "narration_display": "Newport đưa ra bốn quy tắc. Ta sẽ đi qua cả bốn, nhưng luôn kèm câu hỏi: phần nào là chiến lược thực hành hợp lý, phần nào chưa được kiểm chứng chặt chẽ?",
+      "narration_tts": "Newport đưa ra bốn quy tắc. Ta sẽ đi qua cả bốn, nhưng luôn kèm câu hỏi: phần nào là chiến lược thực hành hợp lý, phần nào chưa được kiểm chứng chặt chẽ?",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ bốn cột trụ vẽ tay nâng một mái nhà, bên cạnh là chiếc kính lúp kiểm chứng từng cột; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 17,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 272.0,
+      "end_sec": 289.0,
+      "t_start": 272.0,
+      "t_end": 289.0,
+      "duration_sec": 17.0,
+      "narration_display": "Quy tắc thứ nhất: đừng dựa vào ý chí, hãy dựng cấu trúc. Chọn một triết lý xếp lịch hợp với ràng buộc công việc của bạn, thay vì sao chép lịch của người nổi tiếng.",
+      "narration_tts": "Quy tắc thứ nhất: đừng dựa vào ý chí, hãy dựng cấu trúc. Chọn một triết lý xếp lịch hợp với ràng buộc công việc của bạn, thay vì sao chép lịch của người nổi tiếng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay dựng giàn giáo quanh một khối lịch lớn, thay vì cố giữ nó bằng hai tay; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 18,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 289.0,
+      "end_sec": 306.0,
+      "t_start": 289.0,
+      "t_end": 306.0,
+      "duration_sec": 17.0,
+      "narration_display": "Có người cắt gần hết việc hời hợt như tu viện, có người chia giai đoạn sâu và mở luân phiên. Cách hợp với đa số là nhịp điệu: một khối sâu cố định, cùng giờ, mỗi ngày làm việc.",
+      "narration_tts": "Có người cắt gần hết việc hời hợt như tu viện, có người chia giai đoạn sâu và mở luân phiên. Cách hợp với đa số là nhịp điệu: một khối sâu cố định, cùng giờ, mỗi ngày làm việc.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bốn con đường vẽ tay khác nhau cùng dẫn tới một ngôi nhà, con đường nhịp điệu có các mốc đều đặn hằng ngày; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 19,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 306.0,
+      "end_sec": 323.0,
+      "t_start": 306.0,
+      "t_end": 323.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cách chớp mọi khe trống như nhà báo nghe linh hoạt, nhưng chính Newport cảnh báo nó không dành cho người mới. Chưa có nền tập trung, khe trống thường bị lấp bởi điện thoại.",
+      "narration_tts": "Cách chớp mọi khe trống như nhà báo nghe linh hoạt, nhưng chính Newport cảnh báo nó không dành cho người mới. Chưa có nền tập trung, khe trống thường bị lấp bởi điện thoại.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay cố nhét khối việc vào khe lịch hẹp, điện thoại trượt vào trước chiếm chỗ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 20,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 323.0,
+      "end_sec": 340.0,
+      "t_start": 323.0,
+      "t_end": 340.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cấu trúc còn gồm nghi thức bắt đầu: cùng một chỗ ngồi, cùng thời lượng, quy tắc rõ ràng về điện thoại. Nghi thức giảm số quyết định phải thương lượng với chính mình mỗi sáng.",
+      "narration_tts": "Cấu trúc còn gồm nghi thức bắt đầu: cùng một chỗ ngồi, cùng thời lượng, quy tắc rõ ràng về điện thoại. Nghi thức giảm số quyết định phải thương lượng với chính mình mỗi sáng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bàn làm việc vẽ tay gọn gàng, tách trà, điện thoại úp xuống trong ngăn kéo, đồng hồ cát bắt đầu chảy; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 21,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 340.0,
+      "end_sec": 357.0,
+      "t_start": 340.0,
+      "t_end": 357.0,
+      "duration_sec": 17.0,
+      "narration_display": "Hãy đo bằng chỉ số dẫn dắt thay vì chỉ chờ kết quả cuối: đếm số khối sâu hoàn thành trong tuần. Một bảng điểm đơn giản giúp bạn thấy tiến bộ trước khi sản phẩm kịp thành hình.",
+      "narration_tts": "Hãy đo bằng chỉ số dẫn dắt thay vì chỉ chờ kết quả cuối: đếm số khối sâu hoàn thành trong tuần. Một bảng điểm đơn giản giúp bạn thấy tiến bộ trước khi sản phẩm kịp thành hình.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bảng điểm vẽ tay với các ô được tô dần từng tuần, nhân vật nhìn bảng và gật đầu; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 22,
+      "section": "Quy tắc một làm sâu",
+      "start_sec": 357.0,
+      "end_sec": 374.0,
+      "t_start": 357.0,
+      "t_end": 374.0,
+      "duration_sec": 17.0,
+      "narration_display": "Và cuối ngày, Newport khuyên một nghi thức đóng việc: ghi lại việc dở dang cùng bước tiếp theo, rồi thật sự nghỉ. Đầu óc được phép buông khi nó biết ngày mai bắt đầu từ đâu.",
+      "narration_tts": "Và cuối ngày, Newport khuyên một nghi thức đóng việc: ghi lại việc dở dang cùng bước tiếp theo, rồi thật sự nghỉ. Đầu óc được phép buông khi nó biết ngày mai bắt đầu từ đâu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay ghi dòng cuối vào sổ, đóng sổ lại, đèn bàn tắt, cửa sổ mở ra buổi tối yên tĩnh; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 23,
+      "section": "Quy tắc hai luyện buồn chán",
+      "start_sec": 374.0,
+      "end_sec": 391.0,
+      "t_start": 374.0,
+      "t_end": 391.0,
+      "duration_sec": 17.0,
+      "narration_display": "Quy tắc thứ hai nghe ngược đời: chấp nhận sự buồn chán. Tập trung là kỹ năng phải luyện, và nếu cứ lấp mọi khoảng trống bằng điện thoại, bạn đang luyện điều ngược lại.",
+      "narration_tts": "Quy tắc thứ hai nghe ngược đời: chấp nhận sự buồn chán. Tập trung là kỹ năng phải luyện, và nếu cứ lấp mọi khoảng trống bằng điện thoại, bạn đang luyện điều ngược lại.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay đứng chờ trong hàng, tay trống, nhìn quanh thay vì cúi xuống điện thoại; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 24,
+      "section": "Quy tắc hai luyện buồn chán",
+      "start_sec": 391.0,
+      "end_sec": 408.0,
+      "t_start": 391.0,
+      "t_end": 408.0,
+      "duration_sec": 17.0,
+      "narration_display": "Thay vì chỉ lên lịch tập trung, hãy lên lịch cả cho xao nhãng: những khung giờ cố định để kiểm tra tin tức. Ngoài khung đó, cơn thèm kiểm tra sẽ tự yếu dần.",
+      "narration_tts": "Thay vì chỉ lên lịch tập trung, hãy lên lịch cả cho xao nhãng: những khung giờ cố định để kiểm tra tin tức. Ngoài khung đó, cơn thèm kiểm tra sẽ tự yếu dần.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: lịch vẽ tay có vài ô nhỏ dành cho điện thoại, các ô còn lại được khóa bằng ổ khóa đơn giản; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 25,
+      "section": "Quy tắc hai luyện buồn chán",
+      "start_sec": 408.0,
+      "end_sec": 425.0,
+      "t_start": 408.0,
+      "t_end": 425.0,
+      "duration_sec": 17.0,
+      "narration_display": "Newport gợi ý thiền năng suất: khi đi bộ hoặc làm việc tay chân, giữ đầu óc ở một bài toán duy nhất. Đây là cách luyện chú ý không cần thêm giờ ngồi bàn.",
+      "narration_tts": "Newport gợi ý thiền năng suất: khi đi bộ hoặc làm việc tay chân, giữ đầu óc ở một bài toán duy nhất. Đây là cách luyện chú ý không cần thêm giờ ngồi bàn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay đi bộ dưới hàng cây, bong bóng suy nghĩ chỉ chứa một hình khối bài toán duy nhất; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 26,
+      "section": "Quy tắc hai luyện buồn chán",
+      "start_sec": 425.0,
+      "end_sec": 442.0,
+      "t_start": 425.0,
+      "t_end": 442.0,
+      "duration_sec": 17.0,
+      "narration_display": "Ông cũng nhắc cách chạy nước rút kiểu Teddy Roosevelt: đặt hạn chót nhân tạo ngắn hơn thường lệ để ép cường độ lên cao. Dùng thỉnh thoảng thì tốt, biến thành áp lực thường trực thì phản tác dụng.",
+      "narration_tts": "Ông cũng nhắc cách chạy nước rút kiểu Te-đi Rô-dơ-ven: đặt hạn chót nhân tạo ngắn hơn thường lệ để ép cường độ lên cao. Dùng thỉnh thoảng thì tốt, biến thành áp lực thường trực thì phản tác dụng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đường chạy vẽ tay ngắn với vạch đích gần, nhân vật tăng tốc, bên cạnh là biển cảnh báo nhỏ về quá sức; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 27,
+      "section": "Quy tắc hai luyện buồn chán",
+      "start_sec": 442.0,
+      "end_sec": 459.0,
+      "t_start": 442.0,
+      "t_end": 459.0,
+      "duration_sec": 17.0,
+      "narration_display": "Điểm cần giữ: buồn chán không phải kẻ thù. Nó là phòng tập của chú ý. Người không chịu nổi năm phút trống sẽ khó chịu nổi chín mươi phút việc khó.",
+      "narration_tts": "Điểm cần giữ: buồn chán không phải kẻ thù. Nó là phòng tập của chú ý. Người không chịu nổi năm phút trống sẽ khó chịu nổi chín mươi phút việc khó.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: phòng tập vẽ tay tối giản cho bộ não, tạ nhỏ ghi ý năm phút, tạ lớn hơn ở phía xa; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 28,
+      "section": "Quy tắc ba chọn công cụ",
+      "start_sec": 459.0,
+      "end_sec": 476.0,
+      "t_start": 459.0,
+      "t_end": 476.0,
+      "duration_sec": 17.0,
+      "narration_display": "Quy tắc thứ ba thường bị hiểu sai nhất: thoát khỏi mạng xã hội. Newport không ra lệnh xóa mọi tài khoản cho mọi người; ông đề xuất một phép thử chọn công cụ.",
+      "narration_tts": "Quy tắc thứ ba thường bị hiểu sai nhất: thoát khỏi mạng xã hội. Newport không ra lệnh xóa mọi tài khoản cho mọi người; ông đề xuất một phép thử chọn công cụ.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay đứng trước kệ ứng dụng, cầm kính lúp soi từng món thay vì gạt bỏ tất cả; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 29,
+      "section": "Quy tắc ba chọn công cụ",
+      "start_sec": 476.0,
+      "end_sec": 493.0,
+      "t_start": 476.0,
+      "t_end": 493.0,
+      "duration_sec": 17.0,
+      "narration_display": "Tư duy cũ là giữ công cụ nếu nó có bất kỳ lợi ích nào. Tư duy người thợ thủ công thì hỏi ngược: công cụ này có mang lại lợi ích lớn, rõ rệt cho mục tiêu cốt lõi của tôi không, sau khi trừ chi phí chú ý?",
+      "narration_tts": "Tư duy cũ là giữ công cụ nếu nó có bất kỳ lợi ích nào. Tư duy người thợ thủ công thì hỏi ngược: công cụ này có mang lại lợi ích lớn, rõ rệt cho mục tiêu cốt lõi của tôi không, sau khi trừ chi phí chú ý?",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cán cân vẽ tay: một bên là lợi ích nhỏ của ứng dụng, một bên là chi phí chú ý nặng hơn hẳn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 30,
+      "section": "Quy tắc ba chọn công cụ",
+      "start_sec": 493.0,
+      "end_sec": 510.0,
+      "t_start": 493.0,
+      "t_end": 510.0,
+      "duration_sec": 17.0,
+      "narration_display": "Nếu câu trả lời là không rõ, công cụ đó không xứng đáng có mặt thường trực trên màn hình chính. Nó có thể bị giới hạn giờ, tắt thông báo, hoặc loại bỏ hẳn.",
+      "narration_tts": "Nếu câu trả lời là không rõ, công cụ đó không xứng đáng có mặt thường trực trên màn hình chính. Nó có thể bị giới hạn giờ, tắt thông báo, hoặc loại bỏ hẳn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: màn hình điện thoại vẽ tay được dọn gọn, vài biểu tượng bị đưa vào hộp lưu trữ ở góc; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 31,
+      "section": "Quy tắc ba chọn công cụ",
+      "start_sec": 510.0,
+      "end_sec": 527.0,
+      "t_start": 510.0,
+      "t_end": 527.0,
+      "duration_sec": 17.0,
+      "narration_display": "Ngược lại, nếu công việc của bạn thật sự cần một nền tảng nào đó, hãy giữ nó có chủ đích: vào để làm việc cụ thể, xong thì thoát, thay vì lướt vô định.",
+      "narration_tts": "Ngược lại, nếu công việc của bạn thật sự cần một nền tảng nào đó, hãy giữ nó có chủ đích: vào để làm việc cụ thể, xong thì thoát, thay vì lướt vô định.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay bước vào một cánh cửa ứng dụng với danh sách việc, rồi bước ra và đóng cửa lại; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 32,
+      "section": "Quy tắc ba chọn công cụ",
+      "start_sec": 527.0,
+      "end_sec": 544.0,
+      "t_start": 527.0,
+      "t_end": 544.0,
+      "duration_sec": 17.0,
+      "narration_display": "Phép thử hai câu hỏi này áp dụng được cho mọi công cụ, không chỉ mạng xã hội: nó phục vụ mục tiêu cốt lõi nào, và nó lấy đi bao nhiêu chú ý mỗi ngày?",
+      "narration_tts": "Phép thử hai câu hỏi này áp dụng được cho mọi công cụ, không chỉ mạng xã hội: nó phục vụ mục tiêu cốt lõi nào, và nó lấy đi bao nhiêu chú ý mỗi ngày?",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ hai câu hỏi vẽ tay dạng hai cánh cổng, công cụ phải đi qua cả hai mới vào được ngày làm việc; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 33,
+      "section": "Quy tắc bốn tháo việc hời",
+      "start_sec": 544.0,
+      "end_sec": 561.0,
+      "t_start": 544.0,
+      "t_end": 561.0,
+      "duration_sec": 17.0,
+      "narration_display": "Quy tắc thứ tư: tháo cạn việc hời hợt. Newport khuyên lên lịch từng đoạn trong ngày, để thời gian trống không tự biến thành phản ứng bị động trước yêu cầu của người khác.",
+      "narration_tts": "Quy tắc thứ tư: tháo cạn việc hời hợt. Newport khuyên lên lịch từng đoạn trong ngày, để thời gian trống không tự biến thành phản ứng bị động trước yêu cầu của người khác.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: lịch ngày vẽ tay được chia khối rõ ràng, nhân vật chủ động đặt từng khối như xếp gạch; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 34,
+      "section": "Quy tắc bốn tháo việc hời",
+      "start_sec": 561.0,
+      "end_sec": 578.0,
+      "t_start": 561.0,
+      "t_end": 578.0,
+      "duration_sec": 17.0,
+      "narration_display": "Một phép thử thú vị: việc này cần bao lâu để đào tạo người mới làm thay được? Nếu chỉ vài tháng, nó nghiêng về hời hợt; nếu cần nhiều năm kinh nghiệm, nó gần với việc sâu.",
+      "narration_tts": "Một phép thử thú vị: việc này cần bao lâu để đào tạo người mới làm thay được? Nếu chỉ vài tháng, nó nghiêng về hời hợt; nếu cần nhiều năm kinh nghiệm, nó gần với việc sâu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hai nhân vật vẽ tay: người mới học việc nhanh ở bàn đơn giản, chuyên gia xử lý cỗ máy phức tạp ở bàn bên; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 35,
+      "section": "Quy tắc bốn tháo việc hời",
+      "start_sec": 578.0,
+      "end_sec": 595.0,
+      "t_start": 578.0,
+      "t_end": 595.0,
+      "duration_sec": 17.0,
+      "narration_display": "Ông còn gợi ý chốt giờ tan làm cố định rồi tối ưu ngược lại, thay vì để công việc phình ra lấp đầy buổi tối. Giới hạn cứng buộc ta chọn việc quan trọng hơn.",
+      "narration_tts": "Ông còn gợi ý chốt giờ tan làm cố định rồi tối ưu ngược lại, thay vì để công việc phình ra lấp đầy buổi tối. Giới hạn cứng buộc ta chọn việc quan trọng hơn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: đồng hồ vẽ tay chỉ giờ tan làm, công việc được nén gọn vào khung ban ngày như hành lý đóng nắp; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 36,
+      "section": "Quy tắc bốn tháo việc hời",
+      "start_sec": 595.0,
+      "end_sec": 612.0,
+      "t_start": 595.0,
+      "t_end": 612.0,
+      "duration_sec": 17.0,
+      "narration_display": "Và hãy trở nên khó liên lạc hơn một chút: lọc yêu cầu, gom thư trả lời theo đợt. Không phải bất lịch sự, mà là bảo vệ tài nguyên chú ý có hạn.",
+      "narration_tts": "Và hãy trở nên khó liên lạc hơn một chút: lọc yêu cầu, gom thư trả lời theo đợt. Không phải bất lịch sự, mà là bảo vệ tài nguyên chú ý có hạn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: hộp thư vẽ tay có bộ lọc phễu, chỉ vài lá thư quan trọng đi qua, phần còn lại chờ theo đợt; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 37,
+      "section": "Quy tắc bốn tháo việc hời",
+      "start_sec": 612.0,
+      "end_sec": 629.0,
+      "t_start": 612.0,
+      "t_end": 629.0,
+      "duration_sec": 17.0,
+      "narration_display": "Nhưng bốn quy tắc này có giới hạn thật, và một kênh sách trung thực phải nói rõ điều đó thay vì thần thánh hóa tác giả.",
+      "narration_tts": "Nhưng bốn quy tắc này có giới hạn thật, và một kênh sách trung thực phải nói rõ điều đó thay vì thần thánh hóa tác giả.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bốn cột trụ vẽ tay hiện vết nứt nhỏ, kính lúp soi vào để đánh giá mức độ chắc chắn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 38,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 629.0,
+      "end_sec": 646.0,
+      "t_start": 629.0,
+      "t_end": 646.0,
+      "duration_sec": 17.0,
+      "narration_display": "Thứ nhất, các quy tắc cụ thể chưa được kiểm chứng bằng thử nghiệm đối chứng như một can thiệp năng suất hoàn chỉnh. Chúng là chiến lược thực hành hợp lý, không phải toa thuốc đã qua thử nghiệm lâm sàng.",
+      "narration_tts": "Thứ nhất, các quy tắc cụ thể chưa được kiểm chứng bằng thử nghiệm đối chứng như một can thiệp năng suất hoàn chỉnh. Chúng là chiến lược thực hành hợp lý, không phải toa thuốc đã qua thử nghiệm lâm sàng.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: phòng thí nghiệm vẽ tay với hai nhóm so sánh còn để trống, dấu hỏi lớn phía trên bảng kết quả; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 39,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 646.0,
+      "end_sec": 663.0,
+      "t_start": 646.0,
+      "t_end": 663.0,
+      "duration_sec": 17.0,
+      "narration_display": "Thứ hai, mắt xích từ luyện tập có chủ đích tới thành tích đỉnh cao yếu hơn nhiều trong các nghề tri thức so với thể thao hay âm nhạc, theo các phân tích tổng hợp được giới kiểm chứng trích dẫn.",
+      "narration_tts": "Thứ hai, mắt xích từ luyện tập có chủ đích tới thành tích đỉnh cao yếu hơn nhiều trong các nghề tri thức so với thể thao hay âm nhạc, theo các phân tích tổng hợp được giới kiểm chứng trích dẫn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sơ đồ chuỗi mắt xích vẽ tay, một mắt xích ở giữa mỏng hơn hẳn các mắt còn lại; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 40,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 663.0,
+      "end_sec": 680.0,
+      "t_start": 663.0,
+      "t_end": 680.0,
+      "duration_sec": 17.0,
+      "narration_display": "Thứ ba, không phải ai cũng có quyền tự chủ lịch: nhân viên chăm sóc khách hàng, nhân viên y tế, người chăm con nhỏ đều bị ràng buộc bởi nhu cầu của người khác. Lời khuyên phải co giãn theo hoàn cảnh.",
+      "narration_tts": "Thứ ba, không phải ai cũng có quyền tự chủ lịch: nhân viên chăm sóc khách hàng, nhân viên y tế, người chăm con nhỏ đều bị ràng buộc bởi nhu cầu của người khác. Lời khuyên phải co giãn theo hoàn cảnh.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: ba nhân vật vẽ tay ở quầy chăm sóc, bệnh viện và nhà có trẻ nhỏ, lịch của họ bị neo bởi người khác; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 41,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 680.0,
+      "end_sec": 697.0,
+      "t_start": 680.0,
+      "t_end": 697.0,
+      "duration_sec": 17.0,
+      "narration_display": "Thứ tư, ngay cả người giỏi cũng chỉ duy trì được khoảng bốn giờ sâu thật sự mỗi ngày. Đặt mục tiêu tám giờ tập trung tuyệt đối là tự đặt mình vào thất bại.",
+      "narration_tts": "Thứ tư, ngay cả người giỏi cũng chỉ duy trì được khoảng bốn giờ sâu thật sự mỗi ngày. Đặt mục tiêu tám giờ tập trung tuyệt đối là tự đặt mình vào thất bại.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: thanh năng lượng vẽ tay đầy ở mức bốn phần, phần còn lại mờ đi dù nhân vật cố kéo dài thêm; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 42,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 697.0,
+      "end_sec": 714.0,
+      "t_start": 697.0,
+      "t_end": 714.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cuối cùng, nhị phân sâu và hời hợt là đơn giản hóa. Rà soát kỹ một đoạn mã hay họp ra quyết định khó không hề hời hợt, dù chúng mang tính cộng tác.",
+      "narration_tts": "Cuối cùng, nhị phân sâu và hời hợt là đơn giản hóa. Rà soát kỹ một đoạn mã hay họp ra quyết định khó không hề hời hợt, dù chúng mang tính cộng tác.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay rà soát mã cùng đồng đội, sơ đồ luận điểm cho thấy đây là việc khó dù không ngồi một mình; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 43,
+      "section": "Giới hạn cần nói thẳng",
+      "start_sec": 714.0,
+      "end_sec": 731.0,
+      "t_start": 714.0,
+      "t_end": 731.0,
+      "duration_sec": 17.0,
+      "narration_display": "Những giai thoại như tháp đá của Carl Jung hay cách làm việc của Bill Gates chỉ là minh họa chọn lọc. Chúng truyền cảm hứng, nhưng không chứng minh nhân quả.",
+      "narration_tts": "Những giai thoại như tháp đá của Kác-lờ Yung hay cách làm việc của Bin Ghết-xờ chỉ là minh họa chọn lọc. Chúng truyền cảm hứng, nhưng không chứng minh nhân quả.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: tháp đá vẽ tay bên hồ và văn phòng công nghệ vẽ tay, cả hai nằm trong khung tranh minh họa có dấu hỏi nhỏ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 44,
+      "section": "Phép thử bảy ngày",
+      "start_sec": 731.0,
+      "end_sec": 748.0,
+      "t_start": 731.0,
+      "t_end": 748.0,
+      "duration_sec": 17.0,
+      "narration_display": "Vậy kết luận cân bằng là: cơ chế chú ý phân mảnh làm giảm chất lượng thì đứng vững; lời hứa tập trung là thành công thì không ai được phép khẳng định thay bạn.",
+      "narration_tts": "Vậy kết luận cân bằng là: cơ chế chú ý phân mảnh làm giảm chất lượng thì đứng vững; lời hứa tập trung là thành công thì không ai được phép khẳng định thay bạn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cán cân vẽ tay cân bằng: một bên là cơ chế chú ý vững chắc, một bên là lời hứa thành công bị gạch nhẹ; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 45,
+      "section": "Phép thử bảy ngày",
+      "start_sec": 748.0,
+      "end_sec": 765.0,
+      "t_start": 748.0,
+      "t_end": 765.0,
+      "duration_sec": 17.0,
+      "narration_display": "Đây là phép thử bảy ngày của tập này. Mỗi ngày làm việc, chọn việc khó nhất và dành một khối chín mươi phút, điện thoại để ngoài phòng, thông báo tắt hẳn.",
+      "narration_tts": "Đây là phép thử bảy ngày của tập này. Mỗi ngày làm việc, chọn việc khó nhất và dành một khối chín mươi phút, điện thoại để ngoài phòng, thông báo tắt hẳn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: lịch bảy ngày vẽ tay, mỗi ngày một ô lớn được khoanh, điện thoại nằm ngoài cánh cửa phòng; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 46,
+      "section": "Phép thử bảy ngày",
+      "start_sec": 765.0,
+      "end_sec": 782.0,
+      "t_start": 765.0,
+      "t_end": 782.0,
+      "duration_sec": 17.0,
+      "narration_display": "Trước khối sâu, viết một câu: xong khối này, tôi sẽ có gì trong tay? Sau khối sâu, chấm điểm tập trung từ một tới mười và ghi lại điều gì phá vỡ nó.",
+      "narration_tts": "Trước khối sâu, viết một câu: xong khối này, tôi sẽ có gì trong tay? Sau khối sâu, chấm điểm tập trung từ một tới mười và ghi lại điều gì phá vỡ nó.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: sổ tay vẽ tay mở hai trang: mục tiêu ở trang trái, điểm số và ghi chú ở trang phải; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 47,
+      "section": "Phép thử bảy ngày",
+      "start_sec": 782.0,
+      "end_sec": 799.0,
+      "t_start": 782.0,
+      "t_end": 799.0,
+      "duration_sec": 17.0,
+      "narration_display": "Cuối ngày, dành năm phút đóng việc: ghi việc dở dang và bước tiếp theo của ngày mai. Sáng hôm sau, khối sâu bắt đầu ngay từ bước đó, không cần khởi động lại từ đầu.",
+      "narration_tts": "Cuối ngày, dành năm phút đóng việc: ghi việc dở dang và bước tiếp theo của ngày mai. Sáng hôm sau, khối sâu bắt đầu ngay từ bước đó, không cần khởi động lại từ đầu.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: nhân vật vẽ tay ghi sổ buổi tối, mũi tên nối sang buổi sáng hôm sau bắt đầu ngay tại dòng đã ghi; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 48,
+      "section": "Phép thử bảy ngày",
+      "start_sec": 799.0,
+      "end_sec": 816.0,
+      "t_start": 799.0,
+      "t_end": 816.0,
+      "duration_sec": 17.0,
+      "narration_display": "Sau bảy ngày, đừng hỏi mình có thành người khác không. Hãy hỏi: sản phẩm của những khối sâu có khác hẳn phần còn lại của tuần không? Câu trả lời đó mới là của bạn.",
+      "narration_tts": "Sau bảy ngày, đừng hỏi mình có thành người khác không. Hãy hỏi: sản phẩm của những khối sâu có khác hẳn phần còn lại của tuần không? Câu trả lời đó mới là của bạn.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: bảy ô lịch vẽ tay hoàn thành, nhân vật so sánh chồng sản phẩm của khối sâu với phần việc còn lại; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    },
+    {
+      "beat": 49,
+      "section": "Hẹn ý tưởng tiếp theo",
+      "start_sec": 816.0,
+      "end_sec": 833.0,
+      "t_start": 816.0,
+      "t_end": 833.0,
+      "duration_sec": 17.0,
+      "narration_display": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và tối nay, trước khi ngủ, hãy thử ghi bước đầu tiên của khối sâu ngày mai.",
+      "narration_tts": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và tối nay, trước khi ngủ, hãy thử ghi bước đầu tiên của khối sâu ngày mai.",
+      "visual": "Vẽ tay + sơ đồ luận điểm động",
+      "visual_prompt": "Vẽ tay + sơ đồ luận điểm động: cuốn sách vẽ tay khép lại bên cạnh một ô lịch ngày mai được khoanh sáng, nhân vật mỉm cười tắt đèn; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật ba chiều, chuyển động sơ đồ luận điểm theo lời kể"
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Bận cả ngày mà không xong việc khó nào?",
+      "start_beat": 1,
+      "end_beat": 4,
+      "hook_title": "Bận rộn chưa chắc là năng suất",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Dư âm chú ý: vì sao chuyển việc liên tục làm giảm hiệu quả",
+      "start_beat": 11,
+      "end_beat": 14,
+      "hook_title": "Đầu óc không chuyển việc ngay lập tức",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Giữ ứng dụng này hay bỏ? Phép thử người thợ thủ công",
+      "start_beat": 28,
+      "end_beat": 31,
+      "hook_title": "Có lợi ích thôi chưa đủ để giữ",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Nghi thức đóng việc năm phút cuối ngày",
+      "start_beat": 21,
+      "end_beat": 22,
+      "hook_title": "Ghi bước tiếp theo rồi mới nghỉ",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Việc của bạn sâu hay hời hợt? Phép thử đào tạo người mới",
+      "start_beat": 33,
+      "end_beat": 35,
+      "hook_title": "Đào tạo người mới mất bao lâu?",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    }
+  ],
+  "full_script": "Bạn trả lời tin nhắn cả ngày, họp nối họp, danh sách việc cứ dài thêm. Đến tối, bạn mệt rã rời nhưng việc khó nhất vẫn nằm nguyên chỗ cũ. Bận rộn như vậy có thật là năng suất không? Đó là câu hỏi trung tâm của Deep Work, cuốn sách năm 2016 của Cal Newport. Luận điểm của ông gọn lại thế này: bận rộn không phải năng suất, và một khối tập trung sâu mỗi ngày đáng giá hơn cả ngày phân mảnh. Tập này không hứa biến bạn thành người xuất chúng hay tăng thu nhập. Ta chỉ lấy một ý tưởng để thử: bảo vệ một khối việc sâu mỗi ngày, rồi tự đo xem chất lượng công việc có đổi khác không. Cuối tập sẽ có phép thử bảy ngày, vừa sức người đi làm bình thường. Nhưng trước hết cần phân biệt rõ hai loại việc mà Newport đặt cạnh nhau, vì nhầm lẫn ở đây làm mọi lời khuyên sau đó lệch hướng. Việc sâu là tập trung không xao nhãng vào một nhiệm vụ đòi hỏi nhận thức cao: viết một chương khó, giải bài toán kỹ thuật, học một kỹ năng mới. Nó đẩy năng lực của bạn tới giới hạn hiện tại. Việc hời hợt là việc hậu cần ít đòi hỏi nhận thức: sắp xếp lịch, trả lời thư mẫu, điền biểu mẫu. Những việc này cần thiết, nhưng thường làm được ngay cả khi đầu óc đang phân tâm. Newport cho rằng khả năng làm việc sâu đang hiếm dần đúng lúc nó ngày càng có giá trị. Ai học nhanh được thứ khó và tạo ra sản phẩm chất lượng cao sẽ có lợi thế rõ rệt. Ông còn gợi ý một công thức dễ nhớ: sản lượng chất lượng cao bằng thời gian nhân với cường độ tập trung. Kéo dài thời gian mà cường độ gần bằng không thì kết quả vẫn gần bằng không. Nếu việc sâu quý như vậy, vì sao nơi làm việc lại khuyến khích điều ngược lại? Newport chỉ ra ba thói quen tổ chức: chọn đường ít kháng cự nhất, lấy bận rộn làm thước đo năng suất, và sùng bái kết nối thường trực. Đường ít kháng cự nghĩa là khi không có thước đo rõ ràng, người ta làm điều dễ thấy nhất: phản hồi nhanh, hiện diện liên tục. Bận rộn trở thành bằng chứng thay cho kết quả thật. Vấn đề là mỗi lần chuyển việc, đầu óc không chuyển theo ngay lập tức. Đây là chỗ bằng chứng độc lập ngoài cuốn sách bước vào, và nó ủng hộ một phần cơ chế của Newport. Năm 2009, nhà nghiên cứu Sophie Leroy công bố nghiên cứu về dư âm chú ý. Khi chuyển sang việc mới trong lúc việc cũ chưa xong, một phần chú ý vẫn mắc lại ở việc cũ, làm giảm hiệu quả việc tiếp theo. Cần nói rõ: đó là bằng chứng phòng thí nghiệm cho chi phí chuyển đổi chú ý, không phải bằng chứng cho toàn bộ chương trình của Newport. Nhưng nó giải thích vì sao kiểm tra tin nhắn giữa chừng lại tốn kém hơn ta tưởng. Hãy tự nhớ một buổi sáng bị cắt vụn bởi thông báo. Bạn không thiếu thời gian trên đồng hồ; bạn thiếu những đoạn chú ý liền mạch đủ dài để đi sâu vào việc khó. Vậy ý tưởng đổi đời của tập này không phải làm nhiều giờ hơn. Nó là đổi cấu trúc ngày: gom việc hời hợt vào một chỗ, và dựng hàng rào quanh một khối việc sâu. Newport đưa ra bốn quy tắc. Ta sẽ đi qua cả bốn, nhưng luôn kèm câu hỏi: phần nào là chiến lược thực hành hợp lý, phần nào chưa được kiểm chứng chặt chẽ? Quy tắc thứ nhất: đừng dựa vào ý chí, hãy dựng cấu trúc. Chọn một triết lý xếp lịch hợp với ràng buộc công việc của bạn, thay vì sao chép lịch của người nổi tiếng. Có người cắt gần hết việc hời hợt như tu viện, có người chia giai đoạn sâu và mở luân phiên. Cách hợp với đa số là nhịp điệu: một khối sâu cố định, cùng giờ, mỗi ngày làm việc. Cách chớp mọi khe trống như nhà báo nghe linh hoạt, nhưng chính Newport cảnh báo nó không dành cho người mới. Chưa có nền tập trung, khe trống thường bị lấp bởi điện thoại. Cấu trúc còn gồm nghi thức bắt đầu: cùng một chỗ ngồi, cùng thời lượng, quy tắc rõ ràng về điện thoại. Nghi thức giảm số quyết định phải thương lượng với chính mình mỗi sáng. Hãy đo bằng chỉ số dẫn dắt thay vì chỉ chờ kết quả cuối: đếm số khối sâu hoàn thành trong tuần. Một bảng điểm đơn giản giúp bạn thấy tiến bộ trước khi sản phẩm kịp thành hình. Và cuối ngày, Newport khuyên một nghi thức đóng việc: ghi lại việc dở dang cùng bước tiếp theo, rồi thật sự nghỉ. Đầu óc được phép buông khi nó biết ngày mai bắt đầu từ đâu. Quy tắc thứ hai nghe ngược đời: chấp nhận sự buồn chán. Tập trung là kỹ năng phải luyện, và nếu cứ lấp mọi khoảng trống bằng điện thoại, bạn đang luyện điều ngược lại. Thay vì chỉ lên lịch tập trung, hãy lên lịch cả cho xao nhãng: những khung giờ cố định để kiểm tra tin tức. Ngoài khung đó, cơn thèm kiểm tra sẽ tự yếu dần. Newport gợi ý thiền năng suất: khi đi bộ hoặc làm việc tay chân, giữ đầu óc ở một bài toán duy nhất. Đây là cách luyện chú ý không cần thêm giờ ngồi bàn. Ông cũng nhắc cách chạy nước rút kiểu Teddy Roosevelt: đặt hạn chót nhân tạo ngắn hơn thường lệ để ép cường độ lên cao. Dùng thỉnh thoảng thì tốt, biến thành áp lực thường trực thì phản tác dụng. Điểm cần giữ: buồn chán không phải kẻ thù. Nó là phòng tập của chú ý. Người không chịu nổi năm phút trống sẽ khó chịu nổi chín mươi phút việc khó. Quy tắc thứ ba thường bị hiểu sai nhất: thoát khỏi mạng xã hội. Newport không ra lệnh xóa mọi tài khoản cho mọi người; ông đề xuất một phép thử chọn công cụ. Tư duy cũ là giữ công cụ nếu nó có bất kỳ lợi ích nào. Tư duy người thợ thủ công thì hỏi ngược: công cụ này có mang lại lợi ích lớn, rõ rệt cho mục tiêu cốt lõi của tôi không, sau khi trừ chi phí chú ý? Nếu câu trả lời là không rõ, công cụ đó không xứng đáng có mặt thường trực trên màn hình chính. Nó có thể bị giới hạn giờ, tắt thông báo, hoặc loại bỏ hẳn. Ngược lại, nếu công việc của bạn thật sự cần một nền tảng nào đó, hãy giữ nó có chủ đích: vào để làm việc cụ thể, xong thì thoát, thay vì lướt vô định. Phép thử hai câu hỏi này áp dụng được cho mọi công cụ, không chỉ mạng xã hội: nó phục vụ mục tiêu cốt lõi nào, và nó lấy đi bao nhiêu chú ý mỗi ngày? Quy tắc thứ tư: tháo cạn việc hời hợt. Newport khuyên lên lịch từng đoạn trong ngày, để thời gian trống không tự biến thành phản ứng bị động trước yêu cầu của người khác. Một phép thử thú vị: việc này cần bao lâu để đào tạo người mới làm thay được? Nếu chỉ vài tháng, nó nghiêng về hời hợt; nếu cần nhiều năm kinh nghiệm, nó gần với việc sâu. Ông còn gợi ý chốt giờ tan làm cố định rồi tối ưu ngược lại, thay vì để công việc phình ra lấp đầy buổi tối. Giới hạn cứng buộc ta chọn việc quan trọng hơn. Và hãy trở nên khó liên lạc hơn một chút: lọc yêu cầu, gom thư trả lời theo đợt. Không phải bất lịch sự, mà là bảo vệ tài nguyên chú ý có hạn. Nhưng bốn quy tắc này có giới hạn thật, và một kênh sách trung thực phải nói rõ điều đó thay vì thần thánh hóa tác giả. Thứ nhất, các quy tắc cụ thể chưa được kiểm chứng bằng thử nghiệm đối chứng như một can thiệp năng suất hoàn chỉnh. Chúng là chiến lược thực hành hợp lý, không phải toa thuốc đã qua thử nghiệm lâm sàng. Thứ hai, mắt xích từ luyện tập có chủ đích tới thành tích đỉnh cao yếu hơn nhiều trong các nghề tri thức so với thể thao hay âm nhạc, theo các phân tích tổng hợp được giới kiểm chứng trích dẫn. Thứ ba, không phải ai cũng có quyền tự chủ lịch: nhân viên chăm sóc khách hàng, nhân viên y tế, người chăm con nhỏ đều bị ràng buộc bởi nhu cầu của người khác. Lời khuyên phải co giãn theo hoàn cảnh. Thứ tư, ngay cả người giỏi cũng chỉ duy trì được khoảng bốn giờ sâu thật sự mỗi ngày. Đặt mục tiêu tám giờ tập trung tuyệt đối là tự đặt mình vào thất bại. Cuối cùng, nhị phân sâu và hời hợt là đơn giản hóa. Rà soát kỹ một đoạn mã hay họp ra quyết định khó không hề hời hợt, dù chúng mang tính cộng tác. Những giai thoại như tháp đá của Carl Jung hay cách làm việc của Bill Gates chỉ là minh họa chọn lọc. Chúng truyền cảm hứng, nhưng không chứng minh nhân quả. Vậy kết luận cân bằng là: cơ chế chú ý phân mảnh làm giảm chất lượng thì đứng vững; lời hứa tập trung là thành công thì không ai được phép khẳng định thay bạn. Đây là phép thử bảy ngày của tập này. Mỗi ngày làm việc, chọn việc khó nhất và dành một khối chín mươi phút, điện thoại để ngoài phòng, thông báo tắt hẳn. Trước khối sâu, viết một câu: xong khối này, tôi sẽ có gì trong tay? Sau khối sâu, chấm điểm tập trung từ một tới mười và ghi lại điều gì phá vỡ nó. Cuối ngày, dành năm phút đóng việc: ghi việc dở dang và bước tiếp theo của ngày mai. Sáng hôm sau, khối sâu bắt đầu ngay từ bước đó, không cần khởi động lại từ đầu. Sau bảy ngày, đừng hỏi mình có thành người khác không. Hãy hỏi: sản phẩm của những khối sâu có khác hẳn phần còn lại của tuần không? Câu trả lời đó mới là của bạn. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và tối nay, trước khi ngủ, hãy thử ghi bước đầu tiên của khối sâu ngày mai.",
+  "full_script_tts": "Bạn trả lời tin nhắn cả ngày, họp nối họp, danh sách việc cứ dài thêm. Đến tối, bạn mệt rã rời nhưng việc khó nhất vẫn nằm nguyên chỗ cũ. Bận rộn như vậy có thật là năng suất không? Đó là câu hỏi trung tâm của Đíp Uớc, cuốn sách năm hai nghìn mười sáu của Kao Niu-pọt. Luận điểm của ông gọn lại thế này: bận rộn không phải năng suất, và một khối tập trung sâu mỗi ngày đáng giá hơn cả ngày phân mảnh. Tập này không hứa biến bạn thành người xuất chúng hay tăng thu nhập. Ta chỉ lấy một ý tưởng để thử: bảo vệ một khối việc sâu mỗi ngày, rồi tự đo xem chất lượng công việc có đổi khác không. Cuối tập sẽ có phép thử bảy ngày, vừa sức người đi làm bình thường. Nhưng trước hết cần phân biệt rõ hai loại việc mà Niu-pọt đặt cạnh nhau, vì nhầm lẫn ở đây làm mọi lời khuyên sau đó lệch hướng. Việc sâu là tập trung không xao nhãng vào một nhiệm vụ đòi hỏi nhận thức cao: viết một chương khó, giải bài toán kỹ thuật, học một kỹ năng mới. Nó đẩy năng lực của bạn tới giới hạn hiện tại. Việc hời hợt là việc hậu cần ít đòi hỏi nhận thức: sắp xếp lịch, trả lời thư mẫu, điền biểu mẫu. Những việc này cần thiết, nhưng thường làm được ngay cả khi đầu óc đang phân tâm. Newport cho rằng khả năng làm việc sâu đang hiếm dần đúng lúc nó ngày càng có giá trị. Ai học nhanh được thứ khó và tạo ra sản phẩm chất lượng cao sẽ có lợi thế rõ rệt. Ông còn gợi ý một công thức dễ nhớ: sản lượng chất lượng cao bằng thời gian nhân với cường độ tập trung. Kéo dài thời gian mà cường độ gần bằng không thì kết quả vẫn gần bằng không. Nếu việc sâu quý như vậy, vì sao nơi làm việc lại khuyến khích điều ngược lại? Newport chỉ ra ba thói quen tổ chức: chọn đường ít kháng cự nhất, lấy bận rộn làm thước đo năng suất, và sùng bái kết nối thường trực. Đường ít kháng cự nghĩa là khi không có thước đo rõ ràng, người ta làm điều dễ thấy nhất: phản hồi nhanh, hiện diện liên tục. Bận rộn trở thành bằng chứng thay cho kết quả thật. Vấn đề là mỗi lần chuyển việc, đầu óc không chuyển theo ngay lập tức. Đây là chỗ bằng chứng độc lập ngoài cuốn sách bước vào, và nó ủng hộ một phần cơ chế của Newport. Năm hai nghìn lẻ chín, nhà nghiên cứu Sô-phi Lơ-roa công bố nghiên cứu về dư âm chú ý. Khi chuyển sang việc mới trong lúc việc cũ chưa xong, một phần chú ý vẫn mắc lại ở việc cũ, làm giảm hiệu quả việc tiếp theo. Cần nói rõ: đó là bằng chứng phòng thí nghiệm cho chi phí chuyển đổi chú ý, không phải bằng chứng cho toàn bộ chương trình của Newport. Nhưng nó giải thích vì sao kiểm tra tin nhắn giữa chừng lại tốn kém hơn ta tưởng. Hãy tự nhớ một buổi sáng bị cắt vụn bởi thông báo. Bạn không thiếu thời gian trên đồng hồ; bạn thiếu những đoạn chú ý liền mạch đủ dài để đi sâu vào việc khó. Vậy ý tưởng đổi đời của tập này không phải làm nhiều giờ hơn. Nó là đổi cấu trúc ngày: gom việc hời hợt vào một chỗ, và dựng hàng rào quanh một khối việc sâu. Newport đưa ra bốn quy tắc. Ta sẽ đi qua cả bốn, nhưng luôn kèm câu hỏi: phần nào là chiến lược thực hành hợp lý, phần nào chưa được kiểm chứng chặt chẽ? Quy tắc thứ nhất: đừng dựa vào ý chí, hãy dựng cấu trúc. Chọn một triết lý xếp lịch hợp với ràng buộc công việc của bạn, thay vì sao chép lịch của người nổi tiếng. Có người cắt gần hết việc hời hợt như tu viện, có người chia giai đoạn sâu và mở luân phiên. Cách hợp với đa số là nhịp điệu: một khối sâu cố định, cùng giờ, mỗi ngày làm việc. Cách chớp mọi khe trống như nhà báo nghe linh hoạt, nhưng chính Newport cảnh báo nó không dành cho người mới. Chưa có nền tập trung, khe trống thường bị lấp bởi điện thoại. Cấu trúc còn gồm nghi thức bắt đầu: cùng một chỗ ngồi, cùng thời lượng, quy tắc rõ ràng về điện thoại. Nghi thức giảm số quyết định phải thương lượng với chính mình mỗi sáng. Hãy đo bằng chỉ số dẫn dắt thay vì chỉ chờ kết quả cuối: đếm số khối sâu hoàn thành trong tuần. Một bảng điểm đơn giản giúp bạn thấy tiến bộ trước khi sản phẩm kịp thành hình. Và cuối ngày, Newport khuyên một nghi thức đóng việc: ghi lại việc dở dang cùng bước tiếp theo, rồi thật sự nghỉ. Đầu óc được phép buông khi nó biết ngày mai bắt đầu từ đâu. Quy tắc thứ hai nghe ngược đời: chấp nhận sự buồn chán. Tập trung là kỹ năng phải luyện, và nếu cứ lấp mọi khoảng trống bằng điện thoại, bạn đang luyện điều ngược lại. Thay vì chỉ lên lịch tập trung, hãy lên lịch cả cho xao nhãng: những khung giờ cố định để kiểm tra tin tức. Ngoài khung đó, cơn thèm kiểm tra sẽ tự yếu dần. Newport gợi ý thiền năng suất: khi đi bộ hoặc làm việc tay chân, giữ đầu óc ở một bài toán duy nhất. Đây là cách luyện chú ý không cần thêm giờ ngồi bàn. Ông cũng nhắc cách chạy nước rút kiểu Te-đi Rô-dơ-ven: đặt hạn chót nhân tạo ngắn hơn thường lệ để ép cường độ lên cao. Dùng thỉnh thoảng thì tốt, biến thành áp lực thường trực thì phản tác dụng. Điểm cần giữ: buồn chán không phải kẻ thù. Nó là phòng tập của chú ý. Người không chịu nổi năm phút trống sẽ khó chịu nổi chín mươi phút việc khó. Quy tắc thứ ba thường bị hiểu sai nhất: thoát khỏi mạng xã hội. Newport không ra lệnh xóa mọi tài khoản cho mọi người; ông đề xuất một phép thử chọn công cụ. Tư duy cũ là giữ công cụ nếu nó có bất kỳ lợi ích nào. Tư duy người thợ thủ công thì hỏi ngược: công cụ này có mang lại lợi ích lớn, rõ rệt cho mục tiêu cốt lõi của tôi không, sau khi trừ chi phí chú ý? Nếu câu trả lời là không rõ, công cụ đó không xứng đáng có mặt thường trực trên màn hình chính. Nó có thể bị giới hạn giờ, tắt thông báo, hoặc loại bỏ hẳn. Ngược lại, nếu công việc của bạn thật sự cần một nền tảng nào đó, hãy giữ nó có chủ đích: vào để làm việc cụ thể, xong thì thoát, thay vì lướt vô định. Phép thử hai câu hỏi này áp dụng được cho mọi công cụ, không chỉ mạng xã hội: nó phục vụ mục tiêu cốt lõi nào, và nó lấy đi bao nhiêu chú ý mỗi ngày? Quy tắc thứ tư: tháo cạn việc hời hợt. Newport khuyên lên lịch từng đoạn trong ngày, để thời gian trống không tự biến thành phản ứng bị động trước yêu cầu của người khác. Một phép thử thú vị: việc này cần bao lâu để đào tạo người mới làm thay được? Nếu chỉ vài tháng, nó nghiêng về hời hợt; nếu cần nhiều năm kinh nghiệm, nó gần với việc sâu. Ông còn gợi ý chốt giờ tan làm cố định rồi tối ưu ngược lại, thay vì để công việc phình ra lấp đầy buổi tối. Giới hạn cứng buộc ta chọn việc quan trọng hơn. Và hãy trở nên khó liên lạc hơn một chút: lọc yêu cầu, gom thư trả lời theo đợt. Không phải bất lịch sự, mà là bảo vệ tài nguyên chú ý có hạn. Nhưng bốn quy tắc này có giới hạn thật, và một kênh sách trung thực phải nói rõ điều đó thay vì thần thánh hóa tác giả. Thứ nhất, các quy tắc cụ thể chưa được kiểm chứng bằng thử nghiệm đối chứng như một can thiệp năng suất hoàn chỉnh. Chúng là chiến lược thực hành hợp lý, không phải toa thuốc đã qua thử nghiệm lâm sàng. Thứ hai, mắt xích từ luyện tập có chủ đích tới thành tích đỉnh cao yếu hơn nhiều trong các nghề tri thức so với thể thao hay âm nhạc, theo các phân tích tổng hợp được giới kiểm chứng trích dẫn. Thứ ba, không phải ai cũng có quyền tự chủ lịch: nhân viên chăm sóc khách hàng, nhân viên y tế, người chăm con nhỏ đều bị ràng buộc bởi nhu cầu của người khác. Lời khuyên phải co giãn theo hoàn cảnh. Thứ tư, ngay cả người giỏi cũng chỉ duy trì được khoảng bốn giờ sâu thật sự mỗi ngày. Đặt mục tiêu tám giờ tập trung tuyệt đối là tự đặt mình vào thất bại. Cuối cùng, nhị phân sâu và hời hợt là đơn giản hóa. Rà soát kỹ một đoạn mã hay họp ra quyết định khó không hề hời hợt, dù chúng mang tính cộng tác. Những giai thoại như tháp đá của Kác-lờ Yung hay cách làm việc của Bin Ghết-xờ chỉ là minh họa chọn lọc. Chúng truyền cảm hứng, nhưng không chứng minh nhân quả. Vậy kết luận cân bằng là: cơ chế chú ý phân mảnh làm giảm chất lượng thì đứng vững; lời hứa tập trung là thành công thì không ai được phép khẳng định thay bạn. Đây là phép thử bảy ngày của tập này. Mỗi ngày làm việc, chọn việc khó nhất và dành một khối chín mươi phút, điện thoại để ngoài phòng, thông báo tắt hẳn. Trước khối sâu, viết một câu: xong khối này, tôi sẽ có gì trong tay? Sau khối sâu, chấm điểm tập trung từ một tới mười và ghi lại điều gì phá vỡ nó. Cuối ngày, dành năm phút đóng việc: ghi việc dở dang và bước tiếp theo của ngày mai. Sáng hôm sau, khối sâu bắt đầu ngay từ bước đó, không cần khởi động lại từ đầu. Sau bảy ngày, đừng hỏi mình có thành người khác không. Hãy hỏi: sản phẩm của những khối sâu có khác hẳn phần còn lại của tuần không? Câu trả lời đó mới là của bạn. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và tối nay, trước khi ngủ, hãy thử ghi bước đầu tiên của khối sâu ngày mai.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem ý tưởng tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem ý tưởng tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Bận cả ngày mà việc khó vẫn nguyên chỗ cũ?",
+  "written_by": "writer",
+  "ref": "Hub #8291 (scout giao CĐ0, book_brief:sach_vi_deep_work_01)",
+  "style": "Vẽ tay + sơ đồ luận điểm động; không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "8291",
+  "disclaimer": "Sách còn bản quyền: kịch bản chỉ diễn đạt lại luận điểm từ book_brief:sach_vi_deep_work_01, không chép nguyên văn dài, không dùng bản lậu. Không hứa elite/thành công/thu nhập. Giai thoại Jung/Gates là minh họa chọn lọc, không phải bằng chứng nhân quả. Con số phần trăm cụ thể của Macnamara 2014 chưa đưa vào narration, chờ research kiểm lại.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12 vẽ tay + sơ đồ luận điểm động",
+    "Không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập, mốc 16/12 không ép Public",
+    "Rule #3 trình bày như phép thử craftsman, không phải lệnh xóa mạng xã hội tuyệt đối",
+    "Không khẳng định số trang, không dùng số liệu tự báo cáo 2016 của tác giả như số hiện tại"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py --report",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô; năm/số viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "section 2-7 từ; 8 chương chính bắt đầu cách nhau 60-90s (>=25s)",
+    "gate5_glossary_tts": "Deep Work, Cal Newport, Sophie Leroy, Teddy Roosevelt, Carl Jung, Bill Gates, Georgetown, MIT đều có tts",
+    "gate6_sources": "sources + fact_check_sources từ book_brief:sach_vi_deep_work_01",
+    "gate7_ky_an": "không áp dụng (lane sách)",
+    "gate8_book": "sách còn bản quyền, chỉ dùng book_brief:sach_vi_deep_work_01, không tải sách lậu",
+    "gate9_sensitive": "không có nội dung nhạy cảm/graphic; không hứa thành công",
+    "gate10_sha256": "SHA-256 raw bytes in từ check_script.py --report, không gõ tay"
+  },
+  "style_analysis": "Hook bận rộn chưa chắc năng suất; sơ đồ luận điểm động cho công thức thời gian x cường độ, dư âm chú ý, bốn quy tắc và giới hạn bằng chứng; phép thử bảy ngày cho khán giả tự làm."
+}

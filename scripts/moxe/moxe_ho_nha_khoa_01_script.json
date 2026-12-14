@@ -1,0 +1,810 @@
+{
+  "title": "Họ nhà khóa: Pin nâng, wafer trượt, đĩa xoay — ba cách nói không",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Họ nhà khóa",
+  "ep_id": "moxe_ho_nha_khoa_01",
+  "format": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+  "duration_sec": 600,
+  "duration_target_s": 600,
+  "target_word_count": 1300,
+  "actual_word_count": 1327,
+  "beats_count": 40,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Cơ chế pin chìa/pin chặn/lò xo, đường cắt, thường năm hoặc sáu ngăn; chìa chủ thêm pin đệm tạo hai khe; pin bảo vệ spool/serrated."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Wafer tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Wafer_tumbler_lock",
+      "note": "Tấm wafer một mảnh, lỗ chữ nhật giữa tấm, lò xo đẩy tấm thò vào rãnh vỏ; hay bị gọi nhầm là khóa đĩa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Disc tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Disc_tumbler_lock",
+      "note": "Đĩa xoay có rãnh, thanh chặn rơi khi rãnh thẳng hàng; Emil Henriksson sáng chế 1907, Abloy sản xuất từ 1918; không bị bump."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Locksmith's Almanac",
+      "title": "How Locks Work",
+      "url": "https://thelocksmithsalmanac.com/pages/how-locks-work.html",
+      "note": "Đối chiếu pin/wafer/disc detainer/lever; disc detainer không lò xo, chìa xoay đĩa thay vì nâng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockpick World",
+      "title": "Types of Locks",
+      "url": "https://www.lockpickworld.com/pages/types-of-locks",
+      "note": "Đối chiếu dimple (hố trên mặt chìa), tubular (pin vòng tròn, thường bảy hoặc tám), lever (nâng đòn cho rãnh thẳng hàng), nhận diện cơ chế qua hình chìa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explain That Stuff",
+      "title": "How do locks and padlocks work?",
+      "url": "https://www.explainthatstuff.com/yalelock.html",
+      "note": "Khóa warded: gờ cố định chặn chìa, chìa đúng có rãnh né gờ; lever tumbler nâng đòn để chốt trượt."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Cơ chế pin chìa/pin chặn/lò xo, đường cắt, thường năm hoặc sáu ngăn; chìa chủ thêm pin đệm tạo hai khe; pin bảo vệ spool/serrated."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Wafer tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Wafer_tumbler_lock",
+      "note": "Tấm wafer một mảnh, lỗ chữ nhật giữa tấm, lò xo đẩy tấm thò vào rãnh vỏ; hay bị gọi nhầm là khóa đĩa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Disc tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Disc_tumbler_lock",
+      "note": "Đĩa xoay có rãnh, thanh chặn rơi khi rãnh thẳng hàng; Emil Henriksson sáng chế 1907, Abloy sản xuất từ 1918; không bị bump."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Locksmith's Almanac",
+      "title": "How Locks Work",
+      "url": "https://thelocksmithsalmanac.com/pages/how-locks-work.html",
+      "note": "Đối chiếu pin/wafer/disc detainer/lever; disc detainer không lò xo, chìa xoay đĩa thay vì nâng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockpick World",
+      "title": "Types of Locks",
+      "url": "https://www.lockpickworld.com/pages/types-of-locks",
+      "note": "Đối chiếu dimple (hố trên mặt chìa), tubular (pin vòng tròn, thường bảy hoặc tám), lever (nâng đòn cho rãnh thẳng hàng), nhận diện cơ chế qua hình chìa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explain That Stuff",
+      "title": "How do locks and padlocks work?",
+      "url": "https://www.explainthatstuff.com/yalelock.html",
+      "note": "Khóa warded: gờ cố định chặn chìa, chìa đúng có rãnh né gờ; lever tumbler nâng đòn để chốt trượt."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "pin tumbler",
+      "original": "pin tumbler",
+      "tts": "pin tâm-blờ"
+    },
+    {
+      "name": "wafer",
+      "original": "wafer",
+      "tts": "uây-phờ"
+    },
+    {
+      "name": "disc detainer",
+      "original": "disc detainer",
+      "tts": "đít-xờ đi-tây-nơ"
+    },
+    {
+      "name": "Emil Henriksson",
+      "original": "Emil Henriksson",
+      "tts": "Ê-min Hen-ríc-xơn"
+    },
+    {
+      "name": "Abloy",
+      "original": "Abloy",
+      "tts": "A-bloi"
+    },
+    {
+      "name": "lever",
+      "original": "lever",
+      "tts": "li-vờ"
+    },
+    {
+      "name": "warded",
+      "original": "warded",
+      "tts": "uo-địt"
+    },
+    {
+      "name": "dimple",
+      "original": "dimple",
+      "tts": "đim-pồ"
+    },
+    {
+      "name": "tubular",
+      "original": "tubular",
+      "tts": "tu-biu-lờ"
+    },
+    {
+      "name": "spool",
+      "original": "spool",
+      "tts": "xờ-pun"
+    },
+    {
+      "name": "serrated",
+      "original": "serrated",
+      "tts": "se-rây-tịt"
+    }
+  ],
+  "narration_tts": "Ba ổ khóa treo cạnh nhau, chìa nào cũng răng cưa. Nhưng bên trong, một ổ nâng pin, một ổ kéo tấm phẳng, một ổ xoay đĩa. Họ nhà khóa khác nhau ở cách chúng nói không. Ổ khóa cơ không lưu mật khẩu, không có mạch điện để kiểm tra. Nó chỉ là một bài toán hình học: chi tiết nào được phép đi qua, chi tiết nào phải đứng lại chặn đường. Mọi cơ chế khóa đều trả lời cùng một câu hỏi: làm sao chỉ đúng một hình dạng chìa mới giải phóng được chốt, còn mọi hình dạng khác đều bị giữ lại? Phần lớn khóa trụ có hai nhân vật chính: vỏ cố định gắn với cửa, và lõi xoay nằm bên trong. Chìa cắm vào lõi; lõi quay được thì cam phía sau mới kéo chốt. Ranh giới giữa lõi và vỏ gọi là đường cắt. Chỉ cần một chi tiết còn bắc ngang ranh giới này, lõi bị khóa cứng. Mở khóa nghĩa là dọn sạch đường cắt. Họ nhà khóa dọn đường cắt bằng ba cách chính: nâng các chồng pin lên đúng độ cao, kéo các tấm uây-phờ về phẳng với lõi, hoặc xoay các đĩa cho rãnh thẳng hàng. Loại đầu tiên là pin tâm-blờ, ổ khóa pin mà tập trước đã mổ xẻ riêng. Hôm nay ta chỉ nhắc lại vai của nó trong cả họ, để so với các anh em còn lại. Trong ổ pin, mỗi ngăn chứa một pin chìa ở dưới, một pin chặn ở trên và lò xo đè xuống. Răng chìa nâng từng chồng tới độ cao riêng của nó. Chìa đúng đưa khe giữa hai pin trùng đúng đường cắt ở mọi ngăn cùng lúc. Chỉ một ngăn lệch, pin chặn vẫn bắc ngang và lõi không nhúc nhích. Đó là lý do chìa sai tra vừa khít vẫn vặn không nổi: hình dạng rãnh cho phép chìa đi vào, nhưng độ cao các răng không khớp bài toán bên trong. Ổ cửa nhà thường có năm hoặc sáu ngăn pin. Thêm ngăn nghĩa là thêm một độ cao phải khớp, số tổ hợp răng chìa tăng lên theo cấp số nhân. Ổ pin rẻ, dễ sản xuất, dễ thay lại pin khi mất chìa. Vì vậy nó thành mặc định của cửa nhà, ổ khóa móc và rất nhiều tủ thiết bị quanh ta. Nhưng lò xo và các chồng pin rời cũng là điểm yếu: cơ chế dựa vào việc nâng từng chồng lên đúng chỗ, nên khóa rẻ, dung sai lỏng sẽ dễ bị tác động từ bên ngoài. Anh em thứ hai là khóa uây-phờ. Thay vì chồng pin hai đoạn, nó dùng những tấm kim loại phẳng, mỗi tấm là một mảnh duy nhất trượt trong rãnh của lõi. Khi chưa có chìa, lò xo đẩy các tấm uây-phờ thò ra khỏi lõi, lọt vào rãnh của vỏ và chặn lõi xoay. Tấm nào còn thò, ổ còn khóa. Mỗi tấm uây-phờ có một lỗ chữ nhật ở giữa, vị trí lỗ khác nhau từng tấm. Răng chìa luồn qua lỗ, kéo mọi tấm về phẳng đúng mặt lõi thì lõi mới quay. Uây-phờ khó tính ở cả hai phía: nâng thiếu, tấm còn thò xuống dưới; nâng quá tay, tấm thò lên trên. Chỉ đúng một khoảng hẹp ở giữa mới mở được. Vì tấm uây-phờ dập hàng loạt rất rẻ, cơ chế này xuất hiện ở ngăn kéo, tủ hồ sơ, hộp thư và nhiều ổ khóa xe đời cũ, nơi chi phí quan trọng hơn độ khó. Lưu ý tên gọi: uây-phờ hay bị gọi nhầm là khóa đĩa, nhưng hai cơ chế hoàn toàn khác nhau. Uây-phờ trượt lên xuống, còn anh em thứ ba thì xoay tròn. Khóa đít-xờ đi-tây-nơ bỏ hẳn pin và lò xo. Bên trong là một chồng đĩa tròn xếp lớp, mỗi đĩa có một rãnh khuyết ở vành ngoài. Chìa của khóa đĩa có các vết cắt nghiêng. Khi vặn chìa, mỗi vết cắt xoay một đĩa tới góc riêng của nó, như quay từng bánh số của két sắt. Khi mọi rãnh khuyết thẳng hàng thành một rãnh dọc, thanh chặn bên hông mới rơi vào rãnh, giải phóng lõi. Lệch một đĩa, thanh chặn vẫn bị vành đĩa đẩy ra. Không có lò xo nghĩa là không có gì để nảy lên trong tích tắc. Vì vậy khóa đĩa được tiếng là khó tác động kiểu va đập, và thường gặp ở khóa chất lượng cao. Cơ chế đĩa xoay do Ê-min Hen-ríc-xơn ở Phần Lan sáng chế năm một nghìn chín trăm linh bảy, sau thành nền của hãng A-bloi. Hơn một thế kỷ sau, nguyên lý vẫn gần như nguyên vẹn. Ngoài ba anh em chính còn có khóa li-vờ: các đòn bẩy phẳng xếp chồng, mỗi đòn có một rãnh. Chìa nâng mọi đòn tới độ cao mà chốt trượt qua được. Một họ rất cổ là khóa uo-địt: bên trong chỉ có các gờ cố định chặn đường chìa. Chìa đúng có rãnh né hết các gờ. Nó kiểm tra hình dạng, không kiểm tra độ cao, nên bảo vệ rất yếu. Khóa đim-pồ vẫn là họ pin, nhưng răng chìa không nằm trên cạnh mà là các hố khoan trên mặt phẳng của chìa, pin ép từ phía bên hoặc phía dưới. Khóa tu-biu-lờ xếp các pin thành vòng tròn quanh một trụ giữa, chìa hình ống đọc tất cả cùng lúc. Nó hay gặp ở máy bán hàng tự động và tủ thiết bị. Còn khóa kéo trên áo quần thì không thuộc họ này: nó chỉ ép hai hàng răng móc vào nhau bằng con trượt. Cơ chế đó xứng đáng một tập ngắn riêng. Một biến thể quan trọng là hệ chìa chủ: thêm một pin đệm vào chồng pin tạo thêm một khe trùng đường cắt, nên hai chìa khác nhau cùng mở được một ổ. Chìa chủ tiện cho tòa nhà, nhưng mỗi khe phụ là thêm một cơ hội khớp ngẫu nhiên, và mất chìa chủ là mất quyền vào cả dãy phòng. Tiện lợi luôn có giá. Để chống tác động từ ngoài, khóa tốt thay pin chặn thường bằng pin bảo vệ: pin xờ-pun thắt eo ở giữa, pin se-rây-tịt có rãnh khía, chúng mắc kẹt và tạo cảm giác như sắp mở. Chống khoan lại là chuyện vật liệu: lõi tốt chèn chi tiết thép cứng ở điểm nhạy cảm, để mũi khoan trượt và mòn thay vì ăn thẳng vào cơ chế. Nhưng nhớ: ổ khóa chỉ là một mắt xích. Cửa yếu, khung mục, bản lề lộ hay chốt ngắn đều có thể thua trước khi ai cần đụng tới cơ chế bên trong. Lần tới cầm một chiếc chìa lạ, hãy đoán cơ chế từ hình dạng của nó: răng trên cạnh là pin hoặc uây-phờ, hố trên mặt là đim-pồ, chìa ống là tu-biu-lờ. Chọn khóa cũng theo việc cần giữ: ngăn kéo tài liệu thường không cần cơ chế đĩa xoay, nhưng cửa chính thì đừng tiết kiệm ở đúng chỗ quyết định an toàn. Nếu mất chìa, với ổ pin, thợ có thể thay lại bộ pin để chìa cũ hết tác dụng mà không cần thay cả ổ. Đó là ưu điểm thực tế ít người nhớ. Và thói quen quan trọng không kém cơ chế: đừng giấu chìa dự phòng dưới thảm hay chậu cây trước cửa, những chỗ đầu tiên bất kỳ ai cũng nghĩ tới. Tóm lại, họ nhà khóa có ba cách nói không: pin chặn bắc ngang đường cắt, tấm uây-phờ thò ra khỏi lõi, và thanh chặn bị vành đĩa đẩy ra. Hiểu cơ chế giúp ta chọn đúng khóa cho đúng việc, và bớt tin vào vẻ ngoài to nặng. Tập sau, ta mổ xẻ tiếp một thiết bị quen thuộc khác. Cảm ơn bạn đã xem tới cuối.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Ba cách nói không",
+      "start_sec": 0.0,
+      "end_sec": 15.0,
+      "t_start": 0.0,
+      "t_end": 15.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ba ổ khóa treo cạnh nhau, chìa nào cũng răng cưa. Nhưng bên trong, một ổ nâng pin, một ổ kéo tấm phẳng, một ổ xoay đĩa. Họ nhà khóa khác nhau ở cách chúng nói không.",
+      "narration_tts": "Ba ổ khóa treo cạnh nhau, chìa nào cũng răng cưa. Nhưng bên trong, một ổ nâng pin, một ổ kéo tấm phẳng, một ổ xoay đĩa. Họ nhà khóa khác nhau ở cách chúng nói không.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ba ổ khóa vẽ tay cắt lớp cạnh nhau, mũi tên chỉ pin, tấm phẳng và đĩa xoay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 2,
+      "section": "Ba cách nói không",
+      "start_sec": 15.0,
+      "end_sec": 30.0,
+      "t_start": 15.0,
+      "t_end": 30.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ổ khóa cơ không lưu mật khẩu, không có mạch điện để kiểm tra. Nó chỉ là một bài toán hình học: chi tiết nào được phép đi qua, chi tiết nào phải đứng lại chặn đường.",
+      "narration_tts": "Ổ khóa cơ không lưu mật khẩu, không có mạch điện để kiểm tra. Nó chỉ là một bài toán hình học: chi tiết nào được phép đi qua, chi tiết nào phải đứng lại chặn đường.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chìa khóa vẽ tay biến thành thước đo hình học, các khối chặn xếp hàng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 3,
+      "section": "Ba cách nói không",
+      "start_sec": 30.0,
+      "end_sec": 45.0,
+      "t_start": 30.0,
+      "t_end": 45.0,
+      "duration_sec": 15.0,
+      "narration_display": "Mọi cơ chế khóa đều trả lời cùng một câu hỏi: làm sao chỉ đúng một hình dạng chìa mới giải phóng được chốt, còn mọi hình dạng khác đều bị giữ lại?",
+      "narration_tts": "Mọi cơ chế khóa đều trả lời cùng một câu hỏi: làm sao chỉ đúng một hình dạng chìa mới giải phóng được chốt, còn mọi hình dạng khác đều bị giữ lại?",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chốt cửa vẽ tay bị giữ bởi nhiều khối chặn, một chìa đúng làm các khối rút đi; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 4,
+      "section": "Ba cách nói không",
+      "start_sec": 45.0,
+      "end_sec": 60.0,
+      "t_start": 45.0,
+      "t_end": 60.0,
+      "duration_sec": 15.0,
+      "narration_display": "Phần lớn khóa trụ có hai nhân vật chính: vỏ cố định gắn với cửa, và lõi xoay nằm bên trong. Chìa cắm vào lõi; lõi quay được thì cam phía sau mới kéo chốt.",
+      "narration_tts": "Phần lớn khóa trụ có hai nhân vật chính: vỏ cố định gắn với cửa, và lõi xoay nằm bên trong. Chìa cắm vào lõi; lõi quay được thì cam phía sau mới kéo chốt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ổ khóa trụ tách lớp: vỏ ngoài cố định, lõi trong xoay, cam kéo chốt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 5,
+      "section": "Ba cách nói không",
+      "start_sec": 60.0,
+      "end_sec": 75.0,
+      "t_start": 60.0,
+      "t_end": 75.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ranh giới giữa lõi và vỏ gọi là đường cắt. Chỉ cần một chi tiết còn bắc ngang ranh giới này, lõi bị khóa cứng. Mở khóa nghĩa là dọn sạch đường cắt.",
+      "narration_tts": "Ranh giới giữa lõi và vỏ gọi là đường cắt. Chỉ cần một chi tiết còn bắc ngang ranh giới này, lõi bị khóa cứng. Mở khóa nghĩa là dọn sạch đường cắt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): mặt cắt ổ khóa, đường ranh giới phát sáng, một pin bắc ngang chặn lõi; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 6,
+      "section": "Ba cách nói không",
+      "start_sec": 75.0,
+      "end_sec": 90.0,
+      "t_start": 75.0,
+      "t_end": 90.0,
+      "duration_sec": 15.0,
+      "narration_display": "Họ nhà khóa dọn đường cắt bằng ba cách chính: nâng các chồng pin lên đúng độ cao, kéo các tấm wafer về phẳng với lõi, hoặc xoay các đĩa cho rãnh thẳng hàng.",
+      "narration_tts": "Họ nhà khóa dọn đường cắt bằng ba cách chính: nâng các chồng pin lên đúng độ cao, kéo các tấm uây-phờ về phẳng với lõi, hoặc xoay các đĩa cho rãnh thẳng hàng.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ba sơ đồ nhỏ: chồng pin nâng lên, tấm phẳng rút về, đĩa xoay thẳng rãnh; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 7,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 90.0,
+      "end_sec": 105.0,
+      "t_start": 90.0,
+      "t_end": 105.0,
+      "duration_sec": 15.0,
+      "narration_display": "Loại đầu tiên là pin tumbler, ổ khóa pin mà tập trước đã mổ xẻ riêng. Hôm nay ta chỉ nhắc lại vai của nó trong cả họ, để so với các anh em còn lại.",
+      "narration_tts": "Loại đầu tiên là pin tâm-blờ, ổ khóa pin mà tập trước đã mổ xẻ riêng. Hôm nay ta chỉ nhắc lại vai của nó trong cả họ, để so với các anh em còn lại.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ổ khóa pin cắt lớp quen thuộc, các chồng pin xếp hàng trên chìa; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 8,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 105.0,
+      "end_sec": 120.0,
+      "t_start": 105.0,
+      "t_end": 120.0,
+      "duration_sec": 15.0,
+      "narration_display": "Trong ổ pin, mỗi ngăn chứa một pin chìa ở dưới, một pin chặn ở trên và lò xo đè xuống. Răng chìa nâng từng chồng tới độ cao riêng của nó.",
+      "narration_tts": "Trong ổ pin, mỗi ngăn chứa một pin chìa ở dưới, một pin chặn ở trên và lò xo đè xuống. Răng chìa nâng từng chồng tới độ cao riêng của nó.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): một ngăn pin phóng lớn tách lớp: lò xo, pin chặn, pin chìa, răng chìa; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 9,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 120.0,
+      "end_sec": 135.0,
+      "t_start": 120.0,
+      "t_end": 135.0,
+      "duration_sec": 15.0,
+      "narration_display": "Chìa đúng đưa khe giữa hai pin trùng đúng đường cắt ở mọi ngăn cùng lúc. Chỉ một ngăn lệch, pin chặn vẫn bắc ngang và lõi không nhúc nhích.",
+      "narration_tts": "Chìa đúng đưa khe giữa hai pin trùng đúng đường cắt ở mọi ngăn cùng lúc. Chỉ một ngăn lệch, pin chặn vẫn bắc ngang và lõi không nhúc nhích.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): năm chồng pin, khe pin thẳng hàng trên đường cắt, lõi bắt đầu xoay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 10,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 135.0,
+      "end_sec": 150.0,
+      "t_start": 135.0,
+      "t_end": 150.0,
+      "duration_sec": 15.0,
+      "narration_display": "Đó là lý do chìa sai tra vừa khít vẫn vặn không nổi: hình dạng rãnh cho phép chìa đi vào, nhưng độ cao các răng không khớp bài toán bên trong.",
+      "narration_tts": "Đó là lý do chìa sai tra vừa khít vẫn vặn không nổi: hình dạng rãnh cho phép chìa đi vào, nhưng độ cao các răng không khớp bài toán bên trong.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chìa sai tra vào ổ, một chồng pin lệch khỏi đường cắt, dấu kẹt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 11,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 150.0,
+      "end_sec": 165.0,
+      "t_start": 150.0,
+      "t_end": 165.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ổ cửa nhà thường có năm hoặc sáu ngăn pin. Thêm ngăn nghĩa là thêm một độ cao phải khớp, số tổ hợp răng chìa tăng lên theo cấp số nhân.",
+      "narration_tts": "Ổ cửa nhà thường có năm hoặc sáu ngăn pin. Thêm ngăn nghĩa là thêm một độ cao phải khớp, số tổ hợp răng chìa tăng lên theo cấp số nhân.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): hàng ngăn pin tăng dần, cây tổ hợp răng chìa phân nhánh; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 12,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 165.0,
+      "end_sec": 180.0,
+      "t_start": 165.0,
+      "t_end": 180.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ổ pin rẻ, dễ sản xuất, dễ thay lại pin khi mất chìa. Vì vậy nó thành mặc định của cửa nhà, ổ khóa móc và rất nhiều tủ thiết bị quanh ta.",
+      "narration_tts": "Ổ pin rẻ, dễ sản xuất, dễ thay lại pin khi mất chìa. Vì vậy nó thành mặc định của cửa nhà, ổ khóa móc và rất nhiều tủ thiết bị quanh ta.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ổ khóa pin trên cửa nhà, khóa móc và tủ thiết bị vẽ tay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 13,
+      "section": "Pin tumbler nâng chồng pin",
+      "start_sec": 180.0,
+      "end_sec": 195.0,
+      "t_start": 180.0,
+      "t_end": 195.0,
+      "duration_sec": 15.0,
+      "narration_display": "Nhưng lò xo và các chồng pin rời cũng là điểm yếu: cơ chế dựa vào việc nâng từng chồng lên đúng chỗ, nên khóa rẻ, dung sai lỏng sẽ dễ bị tác động từ bên ngoài.",
+      "narration_tts": "Nhưng lò xo và các chồng pin rời cũng là điểm yếu: cơ chế dựa vào việc nâng từng chồng lên đúng chỗ, nên khóa rẻ, dung sai lỏng sẽ dễ bị tác động từ bên ngoài.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): lò xo và chồng pin rung nhẹ trong mặt cắt, dấu cảnh báo vẽ tay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 14,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 195.0,
+      "end_sec": 210.0,
+      "t_start": 195.0,
+      "t_end": 210.0,
+      "duration_sec": 15.0,
+      "narration_display": "Anh em thứ hai là khóa wafer. Thay vì chồng pin hai đoạn, nó dùng những tấm kim loại phẳng, mỗi tấm là một mảnh duy nhất trượt trong rãnh của lõi.",
+      "narration_tts": "Anh em thứ hai là khóa uây-phờ. Thay vì chồng pin hai đoạn, nó dùng những tấm kim loại phẳng, mỗi tấm là một mảnh duy nhất trượt trong rãnh của lõi.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ổ khóa cắt lớp với các tấm phẳng trượt trong rãnh lõi; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 15,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 210.0,
+      "end_sec": 225.0,
+      "t_start": 210.0,
+      "t_end": 225.0,
+      "duration_sec": 15.0,
+      "narration_display": "Khi chưa có chìa, lò xo đẩy các tấm wafer thò ra khỏi lõi, lọt vào rãnh của vỏ và chặn lõi xoay. Tấm nào còn thò, ổ còn khóa.",
+      "narration_tts": "Khi chưa có chìa, lò xo đẩy các tấm uây-phờ thò ra khỏi lõi, lọt vào rãnh của vỏ và chặn lõi xoay. Tấm nào còn thò, ổ còn khóa.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): tấm wafer thò vào rãnh vỏ, lõi bị chặn đứng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 16,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 225.0,
+      "end_sec": 240.0,
+      "t_start": 225.0,
+      "t_end": 240.0,
+      "duration_sec": 15.0,
+      "narration_display": "Mỗi tấm wafer có một lỗ chữ nhật ở giữa, vị trí lỗ khác nhau từng tấm. Răng chìa luồn qua lỗ, kéo mọi tấm về phẳng đúng mặt lõi thì lõi mới quay.",
+      "narration_tts": "Mỗi tấm uây-phờ có một lỗ chữ nhật ở giữa, vị trí lỗ khác nhau từng tấm. Răng chìa luồn qua lỗ, kéo mọi tấm về phẳng đúng mặt lõi thì lõi mới quay.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chìa luồn qua lỗ các tấm wafer, tấm rút về phẳng với lõi; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 17,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 240.0,
+      "end_sec": 255.0,
+      "t_start": 240.0,
+      "t_end": 255.0,
+      "duration_sec": 15.0,
+      "narration_display": "Wafer khó tính ở cả hai phía: nâng thiếu, tấm còn thò xuống dưới; nâng quá tay, tấm thò lên trên. Chỉ đúng một khoảng hẹp ở giữa mới mở được.",
+      "narration_tts": "Uây-phờ khó tính ở cả hai phía: nâng thiếu, tấm còn thò xuống dưới; nâng quá tay, tấm thò lên trên. Chỉ đúng một khoảng hẹp ở giữa mới mở được.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): một tấm wafer ba vị trí: thò dưới, phẳng giữa, thò trên; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 18,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 255.0,
+      "end_sec": 270.0,
+      "t_start": 255.0,
+      "t_end": 270.0,
+      "duration_sec": 15.0,
+      "narration_display": "Vì tấm wafer dập hàng loạt rất rẻ, cơ chế này xuất hiện ở ngăn kéo, tủ hồ sơ, hộp thư và nhiều ổ khóa xe đời cũ, nơi chi phí quan trọng hơn độ khó.",
+      "narration_tts": "Vì tấm uây-phờ dập hàng loạt rất rẻ, cơ chế này xuất hiện ở ngăn kéo, tủ hồ sơ, hộp thư và nhiều ổ khóa xe đời cũ, nơi chi phí quan trọng hơn độ khó.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ngăn kéo, tủ hồ sơ, hộp thư vẽ tay với ổ wafer nhỏ; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 19,
+      "section": "Wafer trượt tấm phẳng",
+      "start_sec": 270.0,
+      "end_sec": 285.0,
+      "t_start": 270.0,
+      "t_end": 285.0,
+      "duration_sec": 15.0,
+      "narration_display": "Lưu ý tên gọi: wafer hay bị gọi nhầm là khóa đĩa, nhưng hai cơ chế hoàn toàn khác nhau. Wafer trượt lên xuống, còn anh em thứ ba thì xoay tròn.",
+      "narration_tts": "Lưu ý tên gọi: uây-phờ hay bị gọi nhầm là khóa đĩa, nhưng hai cơ chế hoàn toàn khác nhau. Uây-phờ trượt lên xuống, còn anh em thứ ba thì xoay tròn.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): tấm wafer trượt dọc đối chiếu đĩa tròn xoay, dấu phân biệt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 20,
+      "section": "Đĩa xoay không lò xo",
+      "start_sec": 285.0,
+      "end_sec": 300.0,
+      "t_start": 285.0,
+      "t_end": 300.0,
+      "duration_sec": 15.0,
+      "narration_display": "Khóa disc detainer bỏ hẳn pin và lò xo. Bên trong là một chồng đĩa tròn xếp lớp, mỗi đĩa có một rãnh khuyết ở vành ngoài.",
+      "narration_tts": "Khóa đít-xờ đi-tây-nơ bỏ hẳn pin và lò xo. Bên trong là một chồng đĩa tròn xếp lớp, mỗi đĩa có một rãnh khuyết ở vành ngoài.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chồng đĩa tròn tách lớp trong lõi khóa, rãnh khuyết trên vành đĩa; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 21,
+      "section": "Đĩa xoay không lò xo",
+      "start_sec": 300.0,
+      "end_sec": 315.0,
+      "t_start": 300.0,
+      "t_end": 315.0,
+      "duration_sec": 15.0,
+      "narration_display": "Chìa của khóa đĩa có các vết cắt nghiêng. Khi vặn chìa, mỗi vết cắt xoay một đĩa tới góc riêng của nó, như quay từng bánh số của két sắt.",
+      "narration_tts": "Chìa của khóa đĩa có các vết cắt nghiêng. Khi vặn chìa, mỗi vết cắt xoay một đĩa tới góc riêng của nó, như quay từng bánh số của két sắt.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chìa cắt nghiêng xoay từng đĩa tới góc khác nhau; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 22,
+      "section": "Đĩa xoay không lò xo",
+      "start_sec": 315.0,
+      "end_sec": 330.0,
+      "t_start": 315.0,
+      "t_end": 330.0,
+      "duration_sec": 15.0,
+      "narration_display": "Khi mọi rãnh khuyết thẳng hàng thành một rãnh dọc, thanh chặn bên hông mới rơi vào rãnh, giải phóng lõi. Lệch một đĩa, thanh chặn vẫn bị vành đĩa đẩy ra.",
+      "narration_tts": "Khi mọi rãnh khuyết thẳng hàng thành một rãnh dọc, thanh chặn bên hông mới rơi vào rãnh, giải phóng lõi. Lệch một đĩa, thanh chặn vẫn bị vành đĩa đẩy ra.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): rãnh các đĩa thẳng hàng, thanh chặn rơi vào, lõi được giải phóng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 23,
+      "section": "Đĩa xoay không lò xo",
+      "start_sec": 330.0,
+      "end_sec": 345.0,
+      "t_start": 330.0,
+      "t_end": 345.0,
+      "duration_sec": 15.0,
+      "narration_display": "Không có lò xo nghĩa là không có gì để nảy lên trong tích tắc. Vì vậy khóa đĩa được tiếng là khó tác động kiểu va đập, và thường gặp ở khóa chất lượng cao.",
+      "narration_tts": "Không có lò xo nghĩa là không có gì để nảy lên trong tích tắc. Vì vậy khóa đĩa được tiếng là khó tác động kiểu va đập, và thường gặp ở khóa chất lượng cao.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): mặt cắt khóa đĩa không lò xo, đĩa và thanh chặn chuyển động chậm chắc; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 24,
+      "section": "Đĩa xoay không lò xo",
+      "start_sec": 345.0,
+      "end_sec": 360.0,
+      "t_start": 345.0,
+      "t_end": 360.0,
+      "duration_sec": 15.0,
+      "narration_display": "Cơ chế đĩa xoay do Emil Henriksson ở Phần Lan sáng chế năm 1907, sau thành nền của hãng Abloy. Hơn một thế kỷ sau, nguyên lý vẫn gần như nguyên vẹn.",
+      "narration_tts": "Cơ chế đĩa xoay do Ê-min Hen-ríc-xơn ở Phần Lan sáng chế năm một nghìn chín trăm linh bảy, sau thành nền của hãng A-bloi. Hơn một thế kỷ sau, nguyên lý vẫn gần như nguyên vẹn.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): bản vẽ đĩa xoay kiểu cũ chuyển thành ổ khóa hiện đại vẽ tay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 25,
+      "section": "Họ hàng xa của khóa",
+      "start_sec": 360.0,
+      "end_sec": 375.0,
+      "t_start": 360.0,
+      "t_end": 375.0,
+      "duration_sec": 15.0,
+      "narration_display": "Ngoài ba anh em chính còn có khóa lever: các đòn bẩy phẳng xếp chồng, mỗi đòn có một rãnh. Chìa nâng mọi đòn tới độ cao mà chốt trượt qua được.",
+      "narration_tts": "Ngoài ba anh em chính còn có khóa li-vờ: các đòn bẩy phẳng xếp chồng, mỗi đòn có một rãnh. Chìa nâng mọi đòn tới độ cao mà chốt trượt qua được.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): đòn bẩy phẳng xếp chồng, chốt trượt qua rãnh thẳng hàng; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 26,
+      "section": "Họ hàng xa của khóa",
+      "start_sec": 375.0,
+      "end_sec": 390.0,
+      "t_start": 375.0,
+      "t_end": 390.0,
+      "duration_sec": 15.0,
+      "narration_display": "Một họ rất cổ là khóa warded: bên trong chỉ có các gờ cố định chặn đường chìa. Chìa đúng có rãnh né hết các gờ. Nó kiểm tra hình dạng, không kiểm tra độ cao, nên bảo vệ rất yếu.",
+      "narration_tts": "Một họ rất cổ là khóa uo-địt: bên trong chỉ có các gờ cố định chặn đường chìa. Chìa đúng có rãnh né hết các gờ. Nó kiểm tra hình dạng, không kiểm tra độ cao, nên bảo vệ rất yếu.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): gờ cố định trong ổ khóa cổ, chìa có rãnh né gờ; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 27,
+      "section": "Họ hàng xa của khóa",
+      "start_sec": 390.0,
+      "end_sec": 405.0,
+      "t_start": 390.0,
+      "t_end": 405.0,
+      "duration_sec": 15.0,
+      "narration_display": "Khóa dimple vẫn là họ pin, nhưng răng chìa không nằm trên cạnh mà là các hố khoan trên mặt phẳng của chìa, pin ép từ phía bên hoặc phía dưới.",
+      "narration_tts": "Khóa đim-pồ vẫn là họ pin, nhưng răng chìa không nằm trên cạnh mà là các hố khoan trên mặt phẳng của chìa, pin ép từ phía bên hoặc phía dưới.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chìa phẳng có hố trên mặt, pin ép ngang vào hố; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 28,
+      "section": "Họ hàng xa của khóa",
+      "start_sec": 405.0,
+      "end_sec": 420.0,
+      "t_start": 405.0,
+      "t_end": 420.0,
+      "duration_sec": 15.0,
+      "narration_display": "Khóa tubular xếp các pin thành vòng tròn quanh một trụ giữa, chìa hình ống đọc tất cả cùng lúc. Nó hay gặp ở máy bán hàng tự động và tủ thiết bị.",
+      "narration_tts": "Khóa tu-biu-lờ xếp các pin thành vòng tròn quanh một trụ giữa, chìa hình ống đọc tất cả cùng lúc. Nó hay gặp ở máy bán hàng tự động và tủ thiết bị.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): pin xếp vòng tròn quanh trụ giữa, chìa ống cắm vào; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 29,
+      "section": "Họ hàng xa của khóa",
+      "start_sec": 420.0,
+      "end_sec": 435.0,
+      "t_start": 420.0,
+      "t_end": 435.0,
+      "duration_sec": 15.0,
+      "narration_display": "Còn khóa kéo trên áo quần thì không thuộc họ này: nó chỉ ép hai hàng răng móc vào nhau bằng con trượt. Cơ chế đó xứng đáng một tập ngắn riêng.",
+      "narration_tts": "Còn khóa kéo trên áo quần thì không thuộc họ này: nó chỉ ép hai hàng răng móc vào nhau bằng con trượt. Cơ chế đó xứng đáng một tập ngắn riêng.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): con trượt khóa kéo ép hai hàng răng, tách khỏi nhóm ổ khóa; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 30,
+      "section": "Chìa chủ và chống phá",
+      "start_sec": 435.0,
+      "end_sec": 450.0,
+      "t_start": 435.0,
+      "t_end": 450.0,
+      "duration_sec": 15.0,
+      "narration_display": "Một biến thể quan trọng là hệ chìa chủ: thêm một pin đệm vào chồng pin tạo thêm một khe trùng đường cắt, nên hai chìa khác nhau cùng mở được một ổ.",
+      "narration_tts": "Một biến thể quan trọng là hệ chìa chủ: thêm một pin đệm vào chồng pin tạo thêm một khe trùng đường cắt, nên hai chìa khác nhau cùng mở được một ổ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chồng pin có pin đệm ở giữa, hai khe cùng trùng đường cắt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 31,
+      "section": "Chìa chủ và chống phá",
+      "start_sec": 450.0,
+      "end_sec": 465.0,
+      "t_start": 450.0,
+      "t_end": 465.0,
+      "duration_sec": 15.0,
+      "narration_display": "Chìa chủ tiện cho tòa nhà, nhưng mỗi khe phụ là thêm một cơ hội khớp ngẫu nhiên, và mất chìa chủ là mất quyền vào cả dãy phòng. Tiện lợi luôn có giá.",
+      "narration_tts": "Chìa chủ tiện cho tòa nhà, nhưng mỗi khe phụ là thêm một cơ hội khớp ngẫu nhiên, và mất chìa chủ là mất quyền vào cả dãy phòng. Tiện lợi luôn có giá.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): một chìa mở dãy cửa, dấu cảnh báo trên chìa chủ; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 32,
+      "section": "Chìa chủ và chống phá",
+      "start_sec": 465.0,
+      "end_sec": 480.0,
+      "t_start": 465.0,
+      "t_end": 480.0,
+      "duration_sec": 15.0,
+      "narration_display": "Để chống tác động từ ngoài, khóa tốt thay pin chặn thường bằng pin bảo vệ: pin spool thắt eo ở giữa, pin serrated có rãnh khía, chúng mắc kẹt và tạo cảm giác như sắp mở.",
+      "narration_tts": "Để chống tác động từ ngoài, khóa tốt thay pin chặn thường bằng pin bảo vệ: pin xờ-pun thắt eo ở giữa, pin se-rây-tịt có rãnh khía, chúng mắc kẹt và tạo cảm giác như sắp mở.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): pin spool thắt eo và pin serrated có khía phóng lớn; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 33,
+      "section": "Chìa chủ và chống phá",
+      "start_sec": 480.0,
+      "end_sec": 495.0,
+      "t_start": 480.0,
+      "t_end": 495.0,
+      "duration_sec": 15.0,
+      "narration_display": "Chống khoan lại là chuyện vật liệu: lõi tốt chèn chi tiết thép cứng ở điểm nhạy cảm, để mũi khoan trượt và mòn thay vì ăn thẳng vào cơ chế.",
+      "narration_tts": "Chống khoan lại là chuyện vật liệu: lõi tốt chèn chi tiết thép cứng ở điểm nhạy cảm, để mũi khoan trượt và mòn thay vì ăn thẳng vào cơ chế.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chi tiết thép cứng trong lõi, mũi khoan trượt trên bề mặt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 34,
+      "section": "Chìa chủ và chống phá",
+      "start_sec": 495.0,
+      "end_sec": 510.0,
+      "t_start": 495.0,
+      "t_end": 510.0,
+      "duration_sec": 15.0,
+      "narration_display": "Nhưng nhớ: ổ khóa chỉ là một mắt xích. Cửa yếu, khung mục, bản lề lộ hay chốt ngắn đều có thể thua trước khi ai cần đụng tới cơ chế bên trong.",
+      "narration_tts": "Nhưng nhớ: ổ khóa chỉ là một mắt xích. Cửa yếu, khung mục, bản lề lộ hay chốt ngắn đều có thể thua trước khi ai cần đụng tới cơ chế bên trong.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): chuỗi mắt xích: ổ khóa, cửa, khung, bản lề, chốt; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 35,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 510.0,
+      "end_sec": 525.0,
+      "t_start": 510.0,
+      "t_end": 525.0,
+      "duration_sec": 15.0,
+      "narration_display": "Lần tới cầm một chiếc chìa lạ, hãy đoán cơ chế từ hình dạng của nó: răng trên cạnh là pin hoặc wafer, hố trên mặt là dimple, chìa ống là tubular.",
+      "narration_tts": "Lần tới cầm một chiếc chìa lạ, hãy đoán cơ chế từ hình dạng của nó: răng trên cạnh là pin hoặc uây-phờ, hố trên mặt là đim-pồ, chìa ống là tu-biu-lờ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): bốn chiếc chìa khác hình dạng xếp hàng vẽ tay; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 36,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 525.0,
+      "end_sec": 540.0,
+      "t_start": 525.0,
+      "t_end": 540.0,
+      "duration_sec": 15.0,
+      "narration_display": "Chọn khóa cũng theo việc cần giữ: ngăn kéo tài liệu thường không cần cơ chế đĩa xoay, nhưng cửa chính thì đừng tiết kiệm ở đúng chỗ quyết định an toàn.",
+      "narration_tts": "Chọn khóa cũng theo việc cần giữ: ngăn kéo tài liệu thường không cần cơ chế đĩa xoay, nhưng cửa chính thì đừng tiết kiệm ở đúng chỗ quyết định an toàn.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ngăn kéo nhỏ và cửa chính lớn, hai ổ khóa khác cấp; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 37,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 540.0,
+      "end_sec": 555.0,
+      "t_start": 540.0,
+      "t_end": 555.0,
+      "duration_sec": 15.0,
+      "narration_display": "Nếu mất chìa, với ổ pin, thợ có thể thay lại bộ pin để chìa cũ hết tác dụng mà không cần thay cả ổ. Đó là ưu điểm thực tế ít người nhớ.",
+      "narration_tts": "Nếu mất chìa, với ổ pin, thợ có thể thay lại bộ pin để chìa cũ hết tác dụng mà không cần thay cả ổ. Đó là ưu điểm thực tế ít người nhớ.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): thợ thay pin trong lõi khóa, chìa cũ bị gạch chéo; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 38,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 555.0,
+      "end_sec": 570.0,
+      "t_start": 555.0,
+      "t_end": 570.0,
+      "duration_sec": 15.0,
+      "narration_display": "Và thói quen quan trọng không kém cơ chế: đừng giấu chìa dự phòng dưới thảm hay chậu cây trước cửa, những chỗ đầu tiên bất kỳ ai cũng nghĩ tới.",
+      "narration_tts": "Và thói quen quan trọng không kém cơ chế: đừng giấu chìa dự phòng dưới thảm hay chậu cây trước cửa, những chỗ đầu tiên bất kỳ ai cũng nghĩ tới.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): thảm cửa và chậu cây bị gạch chéo, chìa dự phòng cất nơi kín; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 39,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 570.0,
+      "end_sec": 585.0,
+      "t_start": 570.0,
+      "t_end": 585.0,
+      "duration_sec": 15.0,
+      "narration_display": "Tóm lại, họ nhà khóa có ba cách nói không: pin chặn bắc ngang đường cắt, tấm wafer thò ra khỏi lõi, và thanh chặn bị vành đĩa đẩy ra.",
+      "narration_tts": "Tóm lại, họ nhà khóa có ba cách nói không: pin chặn bắc ngang đường cắt, tấm uây-phờ thò ra khỏi lõi, và thanh chặn bị vành đĩa đẩy ra.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ba mặt cắt khóa cạnh nhau cùng trạng thái đang khóa; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    },
+    {
+      "beat": 40,
+      "section": "Chọn khóa đúng việc",
+      "start_sec": 585.0,
+      "end_sec": 600.0,
+      "t_start": 585.0,
+      "t_end": 600.0,
+      "duration_sec": 15.0,
+      "narration_display": "Hiểu cơ chế giúp ta chọn đúng khóa cho đúng việc, và bớt tin vào vẻ ngoài to nặng. Tập sau, ta mổ xẻ tiếp một thiết bị quen thuộc khác. Cảm ơn bạn đã xem tới cuối.",
+      "narration_tts": "Hiểu cơ chế giúp ta chọn đúng khóa cho đúng việc, và bớt tin vào vẻ ngoài to nặng. Tập sau, ta mổ xẻ tiếp một thiết bị quen thuộc khác. Cảm ơn bạn đã xem tới cuối.",
+      "visual": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown)",
+      "visual_prompt": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown): ba ổ khóa mở ra cùng lúc, chìa đúng của từng ổ bên cạnh; chuyển động tách lớp theo lời kể, đổi cảnh rõ so với beat trước; không chữ trong ảnh, không slideshow ảnh tĩnh, không nhân vật 3D"
+    }
+  ],
+  "full_script": "Ba ổ khóa treo cạnh nhau, chìa nào cũng răng cưa. Nhưng bên trong, một ổ nâng pin, một ổ kéo tấm phẳng, một ổ xoay đĩa. Họ nhà khóa khác nhau ở cách chúng nói không. Ổ khóa cơ không lưu mật khẩu, không có mạch điện để kiểm tra. Nó chỉ là một bài toán hình học: chi tiết nào được phép đi qua, chi tiết nào phải đứng lại chặn đường. Mọi cơ chế khóa đều trả lời cùng một câu hỏi: làm sao chỉ đúng một hình dạng chìa mới giải phóng được chốt, còn mọi hình dạng khác đều bị giữ lại? Phần lớn khóa trụ có hai nhân vật chính: vỏ cố định gắn với cửa, và lõi xoay nằm bên trong. Chìa cắm vào lõi; lõi quay được thì cam phía sau mới kéo chốt. Ranh giới giữa lõi và vỏ gọi là đường cắt. Chỉ cần một chi tiết còn bắc ngang ranh giới này, lõi bị khóa cứng. Mở khóa nghĩa là dọn sạch đường cắt. Họ nhà khóa dọn đường cắt bằng ba cách chính: nâng các chồng pin lên đúng độ cao, kéo các tấm wafer về phẳng với lõi, hoặc xoay các đĩa cho rãnh thẳng hàng. Loại đầu tiên là pin tumbler, ổ khóa pin mà tập trước đã mổ xẻ riêng. Hôm nay ta chỉ nhắc lại vai của nó trong cả họ, để so với các anh em còn lại. Trong ổ pin, mỗi ngăn chứa một pin chìa ở dưới, một pin chặn ở trên và lò xo đè xuống. Răng chìa nâng từng chồng tới độ cao riêng của nó. Chìa đúng đưa khe giữa hai pin trùng đúng đường cắt ở mọi ngăn cùng lúc. Chỉ một ngăn lệch, pin chặn vẫn bắc ngang và lõi không nhúc nhích. Đó là lý do chìa sai tra vừa khít vẫn vặn không nổi: hình dạng rãnh cho phép chìa đi vào, nhưng độ cao các răng không khớp bài toán bên trong. Ổ cửa nhà thường có năm hoặc sáu ngăn pin. Thêm ngăn nghĩa là thêm một độ cao phải khớp, số tổ hợp răng chìa tăng lên theo cấp số nhân. Ổ pin rẻ, dễ sản xuất, dễ thay lại pin khi mất chìa. Vì vậy nó thành mặc định của cửa nhà, ổ khóa móc và rất nhiều tủ thiết bị quanh ta. Nhưng lò xo và các chồng pin rời cũng là điểm yếu: cơ chế dựa vào việc nâng từng chồng lên đúng chỗ, nên khóa rẻ, dung sai lỏng sẽ dễ bị tác động từ bên ngoài. Anh em thứ hai là khóa wafer. Thay vì chồng pin hai đoạn, nó dùng những tấm kim loại phẳng, mỗi tấm là một mảnh duy nhất trượt trong rãnh của lõi. Khi chưa có chìa, lò xo đẩy các tấm wafer thò ra khỏi lõi, lọt vào rãnh của vỏ và chặn lõi xoay. Tấm nào còn thò, ổ còn khóa. Mỗi tấm wafer có một lỗ chữ nhật ở giữa, vị trí lỗ khác nhau từng tấm. Răng chìa luồn qua lỗ, kéo mọi tấm về phẳng đúng mặt lõi thì lõi mới quay. Wafer khó tính ở cả hai phía: nâng thiếu, tấm còn thò xuống dưới; nâng quá tay, tấm thò lên trên. Chỉ đúng một khoảng hẹp ở giữa mới mở được. Vì tấm wafer dập hàng loạt rất rẻ, cơ chế này xuất hiện ở ngăn kéo, tủ hồ sơ, hộp thư và nhiều ổ khóa xe đời cũ, nơi chi phí quan trọng hơn độ khó. Lưu ý tên gọi: wafer hay bị gọi nhầm là khóa đĩa, nhưng hai cơ chế hoàn toàn khác nhau. Wafer trượt lên xuống, còn anh em thứ ba thì xoay tròn. Khóa disc detainer bỏ hẳn pin và lò xo. Bên trong là một chồng đĩa tròn xếp lớp, mỗi đĩa có một rãnh khuyết ở vành ngoài. Chìa của khóa đĩa có các vết cắt nghiêng. Khi vặn chìa, mỗi vết cắt xoay một đĩa tới góc riêng của nó, như quay từng bánh số của két sắt. Khi mọi rãnh khuyết thẳng hàng thành một rãnh dọc, thanh chặn bên hông mới rơi vào rãnh, giải phóng lõi. Lệch một đĩa, thanh chặn vẫn bị vành đĩa đẩy ra. Không có lò xo nghĩa là không có gì để nảy lên trong tích tắc. Vì vậy khóa đĩa được tiếng là khó tác động kiểu va đập, và thường gặp ở khóa chất lượng cao. Cơ chế đĩa xoay do Emil Henriksson ở Phần Lan sáng chế năm 1907, sau thành nền của hãng Abloy. Hơn một thế kỷ sau, nguyên lý vẫn gần như nguyên vẹn. Ngoài ba anh em chính còn có khóa lever: các đòn bẩy phẳng xếp chồng, mỗi đòn có một rãnh. Chìa nâng mọi đòn tới độ cao mà chốt trượt qua được. Một họ rất cổ là khóa warded: bên trong chỉ có các gờ cố định chặn đường chìa. Chìa đúng có rãnh né hết các gờ. Nó kiểm tra hình dạng, không kiểm tra độ cao, nên bảo vệ rất yếu. Khóa dimple vẫn là họ pin, nhưng răng chìa không nằm trên cạnh mà là các hố khoan trên mặt phẳng của chìa, pin ép từ phía bên hoặc phía dưới. Khóa tubular xếp các pin thành vòng tròn quanh một trụ giữa, chìa hình ống đọc tất cả cùng lúc. Nó hay gặp ở máy bán hàng tự động và tủ thiết bị. Còn khóa kéo trên áo quần thì không thuộc họ này: nó chỉ ép hai hàng răng móc vào nhau bằng con trượt. Cơ chế đó xứng đáng một tập ngắn riêng. Một biến thể quan trọng là hệ chìa chủ: thêm một pin đệm vào chồng pin tạo thêm một khe trùng đường cắt, nên hai chìa khác nhau cùng mở được một ổ. Chìa chủ tiện cho tòa nhà, nhưng mỗi khe phụ là thêm một cơ hội khớp ngẫu nhiên, và mất chìa chủ là mất quyền vào cả dãy phòng. Tiện lợi luôn có giá. Để chống tác động từ ngoài, khóa tốt thay pin chặn thường bằng pin bảo vệ: pin spool thắt eo ở giữa, pin serrated có rãnh khía, chúng mắc kẹt và tạo cảm giác như sắp mở. Chống khoan lại là chuyện vật liệu: lõi tốt chèn chi tiết thép cứng ở điểm nhạy cảm, để mũi khoan trượt và mòn thay vì ăn thẳng vào cơ chế. Nhưng nhớ: ổ khóa chỉ là một mắt xích. Cửa yếu, khung mục, bản lề lộ hay chốt ngắn đều có thể thua trước khi ai cần đụng tới cơ chế bên trong. Lần tới cầm một chiếc chìa lạ, hãy đoán cơ chế từ hình dạng của nó: răng trên cạnh là pin hoặc wafer, hố trên mặt là dimple, chìa ống là tubular. Chọn khóa cũng theo việc cần giữ: ngăn kéo tài liệu thường không cần cơ chế đĩa xoay, nhưng cửa chính thì đừng tiết kiệm ở đúng chỗ quyết định an toàn. Nếu mất chìa, với ổ pin, thợ có thể thay lại bộ pin để chìa cũ hết tác dụng mà không cần thay cả ổ. Đó là ưu điểm thực tế ít người nhớ. Và thói quen quan trọng không kém cơ chế: đừng giấu chìa dự phòng dưới thảm hay chậu cây trước cửa, những chỗ đầu tiên bất kỳ ai cũng nghĩ tới. Tóm lại, họ nhà khóa có ba cách nói không: pin chặn bắc ngang đường cắt, tấm wafer thò ra khỏi lõi, và thanh chặn bị vành đĩa đẩy ra. Hiểu cơ chế giúp ta chọn đúng khóa cho đúng việc, và bớt tin vào vẻ ngoài to nặng. Tập sau, ta mổ xẻ tiếp một thiết bị quen thuộc khác. Cảm ơn bạn đã xem tới cuối.",
+  "full_script_tts": "Ba ổ khóa treo cạnh nhau, chìa nào cũng răng cưa. Nhưng bên trong, một ổ nâng pin, một ổ kéo tấm phẳng, một ổ xoay đĩa. Họ nhà khóa khác nhau ở cách chúng nói không. Ổ khóa cơ không lưu mật khẩu, không có mạch điện để kiểm tra. Nó chỉ là một bài toán hình học: chi tiết nào được phép đi qua, chi tiết nào phải đứng lại chặn đường. Mọi cơ chế khóa đều trả lời cùng một câu hỏi: làm sao chỉ đúng một hình dạng chìa mới giải phóng được chốt, còn mọi hình dạng khác đều bị giữ lại? Phần lớn khóa trụ có hai nhân vật chính: vỏ cố định gắn với cửa, và lõi xoay nằm bên trong. Chìa cắm vào lõi; lõi quay được thì cam phía sau mới kéo chốt. Ranh giới giữa lõi và vỏ gọi là đường cắt. Chỉ cần một chi tiết còn bắc ngang ranh giới này, lõi bị khóa cứng. Mở khóa nghĩa là dọn sạch đường cắt. Họ nhà khóa dọn đường cắt bằng ba cách chính: nâng các chồng pin lên đúng độ cao, kéo các tấm uây-phờ về phẳng với lõi, hoặc xoay các đĩa cho rãnh thẳng hàng. Loại đầu tiên là pin tâm-blờ, ổ khóa pin mà tập trước đã mổ xẻ riêng. Hôm nay ta chỉ nhắc lại vai của nó trong cả họ, để so với các anh em còn lại. Trong ổ pin, mỗi ngăn chứa một pin chìa ở dưới, một pin chặn ở trên và lò xo đè xuống. Răng chìa nâng từng chồng tới độ cao riêng của nó. Chìa đúng đưa khe giữa hai pin trùng đúng đường cắt ở mọi ngăn cùng lúc. Chỉ một ngăn lệch, pin chặn vẫn bắc ngang và lõi không nhúc nhích. Đó là lý do chìa sai tra vừa khít vẫn vặn không nổi: hình dạng rãnh cho phép chìa đi vào, nhưng độ cao các răng không khớp bài toán bên trong. Ổ cửa nhà thường có năm hoặc sáu ngăn pin. Thêm ngăn nghĩa là thêm một độ cao phải khớp, số tổ hợp răng chìa tăng lên theo cấp số nhân. Ổ pin rẻ, dễ sản xuất, dễ thay lại pin khi mất chìa. Vì vậy nó thành mặc định của cửa nhà, ổ khóa móc và rất nhiều tủ thiết bị quanh ta. Nhưng lò xo và các chồng pin rời cũng là điểm yếu: cơ chế dựa vào việc nâng từng chồng lên đúng chỗ, nên khóa rẻ, dung sai lỏng sẽ dễ bị tác động từ bên ngoài. Anh em thứ hai là khóa uây-phờ. Thay vì chồng pin hai đoạn, nó dùng những tấm kim loại phẳng, mỗi tấm là một mảnh duy nhất trượt trong rãnh của lõi. Khi chưa có chìa, lò xo đẩy các tấm uây-phờ thò ra khỏi lõi, lọt vào rãnh của vỏ và chặn lõi xoay. Tấm nào còn thò, ổ còn khóa. Mỗi tấm uây-phờ có một lỗ chữ nhật ở giữa, vị trí lỗ khác nhau từng tấm. Răng chìa luồn qua lỗ, kéo mọi tấm về phẳng đúng mặt lõi thì lõi mới quay. Uây-phờ khó tính ở cả hai phía: nâng thiếu, tấm còn thò xuống dưới; nâng quá tay, tấm thò lên trên. Chỉ đúng một khoảng hẹp ở giữa mới mở được. Vì tấm uây-phờ dập hàng loạt rất rẻ, cơ chế này xuất hiện ở ngăn kéo, tủ hồ sơ, hộp thư và nhiều ổ khóa xe đời cũ, nơi chi phí quan trọng hơn độ khó. Lưu ý tên gọi: uây-phờ hay bị gọi nhầm là khóa đĩa, nhưng hai cơ chế hoàn toàn khác nhau. Uây-phờ trượt lên xuống, còn anh em thứ ba thì xoay tròn. Khóa đít-xờ đi-tây-nơ bỏ hẳn pin và lò xo. Bên trong là một chồng đĩa tròn xếp lớp, mỗi đĩa có một rãnh khuyết ở vành ngoài. Chìa của khóa đĩa có các vết cắt nghiêng. Khi vặn chìa, mỗi vết cắt xoay một đĩa tới góc riêng của nó, như quay từng bánh số của két sắt. Khi mọi rãnh khuyết thẳng hàng thành một rãnh dọc, thanh chặn bên hông mới rơi vào rãnh, giải phóng lõi. Lệch một đĩa, thanh chặn vẫn bị vành đĩa đẩy ra. Không có lò xo nghĩa là không có gì để nảy lên trong tích tắc. Vì vậy khóa đĩa được tiếng là khó tác động kiểu va đập, và thường gặp ở khóa chất lượng cao. Cơ chế đĩa xoay do Ê-min Hen-ríc-xơn ở Phần Lan sáng chế năm một nghìn chín trăm linh bảy, sau thành nền của hãng A-bloi. Hơn một thế kỷ sau, nguyên lý vẫn gần như nguyên vẹn. Ngoài ba anh em chính còn có khóa li-vờ: các đòn bẩy phẳng xếp chồng, mỗi đòn có một rãnh. Chìa nâng mọi đòn tới độ cao mà chốt trượt qua được. Một họ rất cổ là khóa uo-địt: bên trong chỉ có các gờ cố định chặn đường chìa. Chìa đúng có rãnh né hết các gờ. Nó kiểm tra hình dạng, không kiểm tra độ cao, nên bảo vệ rất yếu. Khóa đim-pồ vẫn là họ pin, nhưng răng chìa không nằm trên cạnh mà là các hố khoan trên mặt phẳng của chìa, pin ép từ phía bên hoặc phía dưới. Khóa tu-biu-lờ xếp các pin thành vòng tròn quanh một trụ giữa, chìa hình ống đọc tất cả cùng lúc. Nó hay gặp ở máy bán hàng tự động và tủ thiết bị. Còn khóa kéo trên áo quần thì không thuộc họ này: nó chỉ ép hai hàng răng móc vào nhau bằng con trượt. Cơ chế đó xứng đáng một tập ngắn riêng. Một biến thể quan trọng là hệ chìa chủ: thêm một pin đệm vào chồng pin tạo thêm một khe trùng đường cắt, nên hai chìa khác nhau cùng mở được một ổ. Chìa chủ tiện cho tòa nhà, nhưng mỗi khe phụ là thêm một cơ hội khớp ngẫu nhiên, và mất chìa chủ là mất quyền vào cả dãy phòng. Tiện lợi luôn có giá. Để chống tác động từ ngoài, khóa tốt thay pin chặn thường bằng pin bảo vệ: pin xờ-pun thắt eo ở giữa, pin se-rây-tịt có rãnh khía, chúng mắc kẹt và tạo cảm giác như sắp mở. Chống khoan lại là chuyện vật liệu: lõi tốt chèn chi tiết thép cứng ở điểm nhạy cảm, để mũi khoan trượt và mòn thay vì ăn thẳng vào cơ chế. Nhưng nhớ: ổ khóa chỉ là một mắt xích. Cửa yếu, khung mục, bản lề lộ hay chốt ngắn đều có thể thua trước khi ai cần đụng tới cơ chế bên trong. Lần tới cầm một chiếc chìa lạ, hãy đoán cơ chế từ hình dạng của nó: răng trên cạnh là pin hoặc uây-phờ, hố trên mặt là đim-pồ, chìa ống là tu-biu-lờ. Chọn khóa cũng theo việc cần giữ: ngăn kéo tài liệu thường không cần cơ chế đĩa xoay, nhưng cửa chính thì đừng tiết kiệm ở đúng chỗ quyết định an toàn. Nếu mất chìa, với ổ pin, thợ có thể thay lại bộ pin để chìa cũ hết tác dụng mà không cần thay cả ổ. Đó là ưu điểm thực tế ít người nhớ. Và thói quen quan trọng không kém cơ chế: đừng giấu chìa dự phòng dưới thảm hay chậu cây trước cửa, những chỗ đầu tiên bất kỳ ai cũng nghĩ tới. Tóm lại, họ nhà khóa có ba cách nói không: pin chặn bắc ngang đường cắt, tấm uây-phờ thò ra khỏi lõi, và thanh chặn bị vành đĩa đẩy ra. Hiểu cơ chế giúp ta chọn đúng khóa cho đúng việc, và bớt tin vào vẻ ngoài to nặng. Tập sau, ta mổ xẻ tiếp một thiết bị quen thuộc khác. Cảm ơn bạn đã xem tới cuối.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem thiết bị tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem thiết bị tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Ba ổ khóa, ba cách nói không",
+  "written_by": "writer",
+  "ref": "Hub #8224 (techlead chốt GO Họ nhà khóa, slot nhắm 16/12) + #8229 (không ép public 16/12) + #8226 (khóa kéo để Short riêng)",
+  "style": "Vẽ tay Whiteboard + Bang Motion tách lớp (exploded teardown); không intro/outro",
+  "style_analysis": "Mặt cắt tách lớp whiteboard cho từng họ khóa; mỗi beat đổi cảnh rõ, so sánh trực tiếp pin/wafer/đĩa xoay trên cùng khung đường cắt; góc an toàn/phòng tránh, không hướng dẫn phá khóa.",
+  "brief_from": "techlead",
+  "brief_task_id": "8224",
+  "disclaimer": "Video giải thích nguyên lý cơ chế khóa và góc an toàn/phòng tránh; không hướng dẫn phá khóa hay xâm nhập. Khóa kéo chỉ nhắc ngắn vì có Short riêng theo #8226.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng",
+    "M-12 whiteboard/code-motion exploded teardown, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow",
+    "Không intro/outro (M-16)",
+    "HOLD Public tới qc_video ĐẠT + Quyết duyệt; 16/12 là mốc nhắm, không ép public theo #8229",
+    "Phân biệt với ổ khóa pin tumbler đã Public 12/12 (chỉ nhắc lại vai trong họ) và governor thang máy 13/12",
+    "Không hướng dẫn phá khóa xâm nhập; chỉ nêu tên rủi ro và biện pháp phòng tránh"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "7 chương lặp section theo nhóm beat (1-6, 7-13, 14-19, 20-24, 25-29, 30-34, 35-40), section 2-7 từ, chương cách nhau >=45s",
+    "gate5_glossary_tts": "mọi thuật ngữ Anh có tts trong glossary",
+    "gate6_sources": "sources + fact_check_sources 6 nguồn, không bịa số liệu",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không hướng dẫn phá khóa; chỉ cơ chế + phòng tránh",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Ba ổ khóa, ba cách nói không",
+      "beat_range": [
+        1,
+        3
+      ],
+      "start_sec": 0.0,
+      "end_sec": 45.0,
+      "duration_sec": 45.0,
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Ba ổ khóa, ba cách nói không",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Chìa sai tra vừa khít vẫn kẹt",
+      "beat_range": [
+        8,
+        10
+      ],
+      "start_sec": 105.0,
+      "end_sec": 150.0,
+      "duration_sec": 45.0,
+      "start_beat": 8,
+      "end_beat": 10,
+      "hook_title": "Sai một răng là kẹt cứng",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Wafer: tấm phẳng thay chồng pin",
+      "beat_range": [
+        14,
+        16
+      ],
+      "start_sec": 195.0,
+      "end_sec": 240.0,
+      "duration_sec": 45.0,
+      "start_beat": 14,
+      "end_beat": 16,
+      "hook_title": "Tấm nào còn thò, ổ còn khóa",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Wafer không phải khóa đĩa",
+      "beat_range": [
+        19,
+        21
+      ],
+      "start_sec": 270.0,
+      "end_sec": 315.0,
+      "duration_sec": 45.0,
+      "start_beat": 19,
+      "end_beat": 21,
+      "hook_title": "Một trượt, một xoay",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Chìa chủ: tiện lợi có giá",
+      "beat_range": [
+        30,
+        32
+      ],
+      "start_sec": 435.0,
+      "end_sec": 480.0,
+      "duration_sec": 45.0,
+      "start_beat": 30,
+      "end_beat": 32,
+      "hook_title": "Một ổ, hai chìa cùng mở được",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Nhìn chìa đoán cơ chế khóa",
+      "beat_range": [
+        35,
+        37
+      ],
+      "start_sec": 510.0,
+      "end_sec": 555.0,
+      "duration_sec": 45.0,
+      "start_beat": 35,
+      "end_beat": 37,
+      "hook_title": "Răng cạnh, hố mặt hay chìa ống?",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    }
+  ]
+}

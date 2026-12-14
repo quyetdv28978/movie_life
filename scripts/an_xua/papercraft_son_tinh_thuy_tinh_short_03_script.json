@@ -1,0 +1,220 @@
+{
+  "title": "Sơn Tinh – Thủy Tinh: Vì sao năm nào nước cũng dâng đánh núi?",
+  "series": "Dấu Vết Xưa — Papercraft Short",
+  "episode": "Short tập 3",
+  "ep_id": "papercraft_son_tinh_thuy_tinh_short_03",
+  "format": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+  "target_word_count": 140,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia tiếng Việt",
+      "title": "Sơn Tinh – Thủy Tinh",
+      "url": "https://vi.wikipedia.org/wiki/S%C6%A1n_Tinh_%E2%80%93_Th%E1%BB%A7y_Tinh",
+      "note": "Truyền thuyết: Thủy Tinh mang sính lễ muộn, Sơn Tinh rước Mỵ Nương trước; Thủy Tinh dâng nước đánh núi Tản Viên mỗi năm; ghi chép trong Việt điện u linh tập và Lĩnh Nam chích quái."
+    },
+    {
+      "type": "reference",
+      "publisher": "scout (Hub #8226)",
+      "title": "Brief Short Papercraft tập 3 Sơn Tinh–Thủy Tinh",
+      "url": "",
+      "note": "Góc kể và sính lễ voi chín ngà, gà chín cựa, ngựa chín hồng mao theo brief scout; kể như truyền thuyết, không khẳng định sự kiện lịch sử."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia tiếng Việt",
+      "title": "Sơn Tinh – Thủy Tinh",
+      "url": "https://vi.wikipedia.org/wiki/S%C6%A1n_Tinh_%E2%80%93_Th%E1%BB%A7y_Tinh",
+      "note": "Đối chiếu: Mỵ Nương con Vua Hùng, Sơn Tinh ngự núi Tản Viên (Ba Vì), Thủy Tinh dâng nước mỗi năm."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Mỵ Nương",
+      "original": "Mỵ Nương",
+      "tts": "Mỵ Nương"
+    },
+    {
+      "name": "Tản Viên",
+      "original": "Tản Viên",
+      "tts": "Tản Viên"
+    }
+  ],
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để nghe truyện tiếp theo.",
+    "cta_cue_tts": "Theo dõi để nghe truyện tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Vì sao năm nào nước cũng dâng đánh núi?",
+  "written_by": "writer",
+  "ref": "Hub #8226 (scout brief 2 Short 15/12 theo TechLead #8225), xếp sau Họ nhà khóa #8224 đã xong",
+  "style": "Sa bàn Papercraft 3D thật M-19, khung dọc 9:16, nhân vật giấy nhỏ ở xa, không cận mặt, không lip-sync, không intro/outro",
+  "style_analysis": "Sa bàn papercraft 3D thật: núi giấy nâng cao theo beat, sóng nước giấy dâng/rút, camera bay xoay, đổi cảnh rõ từng beat; kể như truyền thuyết.",
+  "brief_from": "scout",
+  "brief_task_id": "8226",
+  "disclaimer": "Kể như truyền thuyết dân gian, có dị bản; không khẳng định sự kiện lịch sử. Giải thích mùa lũ là cách người xưa lý giải trong truyện, không phải kết luận khoa học.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-19 Papercraft 3D thật, cấm PNG phẳng lắc/slideshow tĩnh",
+    "Short dọc 9:16, phụ đề ≤28 ký tự/dòng",
+    "Không intro/outro (M-16)",
+    "HOLD Public tới qc_video ĐẠT + Quyết duyệt"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic",
+    "gate4_sections_chapters": "section 2-7 từ; Short không cần chapters",
+    "gate5_glossary_tts": "tên riêng tiếng Việt, glossary có tts",
+    "gate6_sources": "sources + fact_check_sources, ghi rõ truyền thuyết/dị bản",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm",
+    "gate10_sha256": "tính trên raw bytes, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Sơn Tinh – Thủy Tinh",
+      "start_beat": 1,
+      "end_beat": 9,
+      "hook_title": "Vì sao nước dâng đánh núi?",
+      "cta_text": "Theo dõi để nghe truyện tiếp theo."
+    }
+  ],
+  "duration_sec": 56,
+  "duration_target_s": 56,
+  "actual_word_count": 143,
+  "beats_count": 9,
+  "narration_tts": "Vì sao năm nào nước cũng dâng đánh núi? Đó là cơn giận chưa nguôi của Thủy Tinh. Vua Hùng có con gái Mỵ Nương. Sơn Tinh và Thủy Tinh cùng tới cầu hôn. Ai mang sính lễ tới trước sẽ cưới nàng: voi chín ngà, gà chín cựa, ngựa chín hồng mao. Lễ vật đều trên cạn. Sơn Tinh mang đủ tới trước, rước Mỵ Nương về núi Tản Viên. Thủy Tinh tới sau, giận dữ dâng sóng đuổi theo đánh núi. Nước dâng tới đâu, Sơn Tinh nâng núi cao tới đó. Đánh mãi không thắng, Thủy Tinh rút nước về, làng lại yên. Mỗi năm Thủy Tinh lại dâng nước đánh núi. Người xưa mượn chuyện này giải thích mùa lũ. Núi vẫn đứng đó, nước năm nào cũng về. Sơn Tinh thắng nhờ sức mạnh, hay nhờ đến trước?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Nước dâng đánh núi",
+      "start_sec": 0,
+      "end_sec": 7,
+      "t_start": 0,
+      "t_end": 7,
+      "duration_sec": 7,
+      "narration_display": "Vì sao năm nào nước cũng dâng đánh núi? Đó là cơn giận chưa nguôi của Thủy Tinh.",
+      "narration_tts": "Vì sao năm nào nước cũng dâng đánh núi? Đó là cơn giận chưa nguôi của Thủy Tinh.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: sóng nước giấy nhiều lớp dâng cao quanh chân núi giấy Tản Viên, làng giấy nhỏ dưới chân núi, ánh sáng xám mưa; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 2,
+      "section": "Hai thần cầu hôn",
+      "start_sec": 7,
+      "end_sec": 13,
+      "t_start": 7,
+      "t_end": 13,
+      "duration_sec": 6,
+      "narration_display": "Vua Hùng có con gái Mỵ Nương. Sơn Tinh và Thủy Tinh cùng tới cầu hôn.",
+      "narration_tts": "Vua Hùng có con gái Mỵ Nương. Sơn Tinh và Thủy Tinh cùng tới cầu hôn.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: cung điện giấy trên đồi, hai nhân vật giấy nhỏ hai phía: phía núi xanh và phía sóng nước; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 3,
+      "section": "Sính lễ khó tìm",
+      "start_sec": 13,
+      "end_sec": 20,
+      "t_start": 13,
+      "t_end": 20,
+      "duration_sec": 7,
+      "narration_display": "Ai mang sính lễ tới trước sẽ cưới nàng: voi chín ngà, gà chín cựa, ngựa chín hồng mao.",
+      "narration_tts": "Ai mang sính lễ tới trước sẽ cưới nàng: voi chín ngà, gà chín cựa, ngựa chín hồng mao.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: mâm lễ giấy trống ở giữa sa bàn, voi gà ngựa mini giấy lần lượt hiện quanh mâm; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 4,
+      "section": "Sơn Tinh đến trước",
+      "start_sec": 20,
+      "end_sec": 27,
+      "t_start": 20,
+      "t_end": 27,
+      "duration_sec": 7,
+      "narration_display": "Lễ vật đều trên cạn. Sơn Tinh mang đủ tới trước, rước Mỵ Nương về núi Tản Viên.",
+      "narration_tts": "Lễ vật đều trên cạn. Sơn Tinh mang đủ tới trước, rước Mỵ Nương về núi Tản Viên.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: đoàn lễ vật giấy đi lên đường núi lúc rạng đông, voi gà ngựa mini theo sau, nắng ấm; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 5,
+      "section": "Thủy Tinh đến muộn",
+      "start_sec": 27,
+      "end_sec": 33,
+      "t_start": 27,
+      "t_end": 33,
+      "duration_sec": 6,
+      "narration_display": "Thủy Tinh tới sau, giận dữ dâng sóng đuổi theo đánh núi.",
+      "narration_tts": "Thủy Tinh tới sau, giận dữ dâng sóng đuổi theo đánh núi.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: sóng giấy dâng cao tràn qua đồng giấy, mưa xiên, núi Tản Viên ở xa phía trên; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 6,
+      "section": "Nước dâng núi cao",
+      "start_sec": 33,
+      "end_sec": 39,
+      "t_start": 33,
+      "t_end": 39,
+      "duration_sec": 6,
+      "narration_display": "Nước dâng tới đâu, Sơn Tinh nâng núi cao tới đó.",
+      "narration_tts": "Nước dâng tới đâu, Sơn Tinh nâng núi cao tới đó.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: núi giấy nhiều lớp nâng cao dần từng nấc, sóng giấy dâng theo nhưng không vượt đỉnh; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 7,
+      "section": "Thủy Tinh rút lui",
+      "start_sec": 39,
+      "end_sec": 45,
+      "t_start": 39,
+      "t_end": 45,
+      "duration_sec": 6,
+      "narration_display": "Đánh mãi không thắng, Thủy Tinh rút nước về, làng lại yên.",
+      "narration_tts": "Đánh mãi không thắng, Thủy Tinh rút nước về, làng lại yên.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: sóng giấy rút xuống sông, đồng giấy xanh hiện lại, nắng nhẹ sau mưa; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 8,
+      "section": "Vòng lặp hằng năm",
+      "start_sec": 45,
+      "end_sec": 51,
+      "t_start": 45,
+      "t_end": 51,
+      "duration_sec": 6,
+      "narration_display": "Mỗi năm Thủy Tinh lại dâng nước đánh núi. Người xưa mượn chuyện này giải thích mùa lũ.",
+      "narration_tts": "Mỗi năm Thủy Tinh lại dâng nước đánh núi. Người xưa mượn chuyện này giải thích mùa lũ.",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: vòng tròn mùa trên sa bàn: mưa, nước dâng, nước rút, nắng, lặp lại quanh núi; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    },
+    {
+      "beat": 9,
+      "section": "Núi vẫn đứng đó",
+      "start_sec": 51,
+      "end_sec": 56,
+      "t_start": 51,
+      "t_end": 56,
+      "duration_sec": 5,
+      "narration_display": "Núi vẫn đứng đó, nước năm nào cũng về. Sơn Tinh thắng nhờ sức mạnh, hay nhờ đến trước?",
+      "narration_tts": "Núi vẫn đứng đó, nước năm nào cũng về. Sơn Tinh thắng nhờ sức mạnh, hay nhờ đến trước?",
+      "visual": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+      "visual_prompt": "Sa bàn Papercraft 3D thật khung dọc 9:16, safe-zone phụ đề: camera bay lên cao nhìn toàn sa bàn núi và sông giấy, ánh hoàng hôn, làng nhỏ yên bình; bóng đổ thật, camera bay xoay đổi góc rõ so với beat trước, nhân vật giấy nhỏ ở xa, không cận mặt, không chữ trong ảnh, không slideshow tĩnh, không PNG phẳng lắc"
+    }
+  ],
+  "full_script": "Vì sao năm nào nước cũng dâng đánh núi? Đó là cơn giận chưa nguôi của Thủy Tinh. Vua Hùng có con gái Mỵ Nương. Sơn Tinh và Thủy Tinh cùng tới cầu hôn. Ai mang sính lễ tới trước sẽ cưới nàng: voi chín ngà, gà chín cựa, ngựa chín hồng mao. Lễ vật đều trên cạn. Sơn Tinh mang đủ tới trước, rước Mỵ Nương về núi Tản Viên. Thủy Tinh tới sau, giận dữ dâng sóng đuổi theo đánh núi. Nước dâng tới đâu, Sơn Tinh nâng núi cao tới đó. Đánh mãi không thắng, Thủy Tinh rút nước về, làng lại yên. Mỗi năm Thủy Tinh lại dâng nước đánh núi. Người xưa mượn chuyện này giải thích mùa lũ. Núi vẫn đứng đó, nước năm nào cũng về. Sơn Tinh thắng nhờ sức mạnh, hay nhờ đến trước?",
+  "full_script_tts": "Vì sao năm nào nước cũng dâng đánh núi? Đó là cơn giận chưa nguôi của Thủy Tinh. Vua Hùng có con gái Mỵ Nương. Sơn Tinh và Thủy Tinh cùng tới cầu hôn. Ai mang sính lễ tới trước sẽ cưới nàng: voi chín ngà, gà chín cựa, ngựa chín hồng mao. Lễ vật đều trên cạn. Sơn Tinh mang đủ tới trước, rước Mỵ Nương về núi Tản Viên. Thủy Tinh tới sau, giận dữ dâng sóng đuổi theo đánh núi. Nước dâng tới đâu, Sơn Tinh nâng núi cao tới đó. Đánh mãi không thắng, Thủy Tinh rút nước về, làng lại yên. Mỗi năm Thủy Tinh lại dâng nước đánh núi. Người xưa mượn chuyện này giải thích mùa lũ. Núi vẫn đứng đó, nước năm nào cũng về. Sơn Tinh thắng nhờ sức mạnh, hay nhờ đến trước?"
+}

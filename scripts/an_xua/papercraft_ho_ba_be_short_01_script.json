@@ -1,0 +1,308 @@
+{
+  "title": "Sự tích Hồ Ba Bể: Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ",
+  "series": "Dấu Vết Xưa — Papercraft Short",
+  "episode": "Short tập 1",
+  "ep_id": "papercraft_ho_ba_be_short_01",
+  "format": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+  "duration_sec": 56,
+  "duration_target_s": 55,
+  "target_word_count": 140,
+  "actual_word_count": 146,
+  "beats_count": 9,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "không đọc cứng tên kênh trong narration_tts",
+    "không intro/outro"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "Cục Bảo tồn thiên nhiên và Đa dạng sinh học (nbca.gov.vn)",
+      "title": "Khu Ramsar Ba Bể, Bắc Kạn – giải pháp bảo tồn và sử dụng bền vững",
+      "url": "https://nbca.gov.vn/khu-ramsar-ba-be-bac-kan-giai-phap-bao-ton-va-su-dung-ben-vung/",
+      "note": "Địa lý thật: Ramsar thứ ba của Việt Nam năm 2011; ba hồ Pé Lầm/Pé Lù/Pé Lèng thông nhau; hồ nước ngọt tự nhiên lớn. Không chốt diện tích/độ sâu/tuổi hồ vì nguồn lệch nhau."
+    },
+    {
+      "type": "reference",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "title": "Hướng dẫn du lịch Vườn quốc gia Ba Bể",
+      "url": "https://www.vietnamtourism.com/vi/huong-dan-du-lich-vuon-quoc-gia-ba-be-ho-hang-dong-homestay",
+      "note": "Đối chiếu: từ 1/7/2025 Bắc Kạn sáp nhập vào Thái Nguyên; Pé Lầm/Pé Lù/Pé Lèng; Ramsar 2011; Pò Giả Mải (Đảo Bà Góa)."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Thế Giới Di Động (thegioididong.com)",
+      "title": "Sự tích hồ Ba Bể: Câu chuyện đầy đủ, ý nghĩa và bài học",
+      "url": "https://www.thegioididong.com/hoi-dap/su-tich-ho-ba-be-1606360",
+      "note": "Chỉ đối chiếu cốt truyện truyền thuyết dân gian Tày (bà lão/giao long, tro, hai mảnh vỏ trấu hóa thuyền, gò Bà Góa/Pò Giả Mải); lời kể trong kịch bản viết mới 100%, không chép văn bản."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Việt Nam Thư Quán (vietnamthuquan.eu)",
+      "title": "Sự Tích Hồ Ba-bể (kèm khảo dị dị bản Tày)",
+      "url": "https://vietnamthuquan.eu/TacPham/kho-tang-truyen-co-tich-12693/chuong-34",
+      "note": "Đối chiếu dị bản: bản Tày có chi tiết thủy thần/trâu và rắc trấu quanh nền nhà; kịch bản tôn trọng dị bản, ghi rõ theo truyền thuyết dân gian, không khẳng định chi tiết kỳ ảo là sự thật."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "Cục Bảo tồn thiên nhiên và Đa dạng sinh học (nbca.gov.vn)",
+      "title": "Khu Ramsar Ba Bể, Bắc Kạn – giải pháp bảo tồn và sử dụng bền vững",
+      "url": "https://nbca.gov.vn/khu-ramsar-ba-be-bac-kan-giai-phap-bao-ton-va-su-dung-ben-vung/",
+      "note": "Địa lý thật: Ramsar thứ ba của Việt Nam năm 2011; ba hồ Pé Lầm/Pé Lù/Pé Lèng thông nhau; hồ nước ngọt tự nhiên lớn. Không chốt diện tích/độ sâu/tuổi hồ vì nguồn lệch nhau."
+    },
+    {
+      "type": "reference",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "title": "Hướng dẫn du lịch Vườn quốc gia Ba Bể",
+      "url": "https://www.vietnamtourism.com/vi/huong-dan-du-lich-vuon-quoc-gia-ba-be-ho-hang-dong-homestay",
+      "note": "Đối chiếu: từ 1/7/2025 Bắc Kạn sáp nhập vào Thái Nguyên; Pé Lầm/Pé Lù/Pé Lèng; Ramsar 2011; Pò Giả Mải (Đảo Bà Góa)."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Thế Giới Di Động (thegioididong.com)",
+      "title": "Sự tích hồ Ba Bể: Câu chuyện đầy đủ, ý nghĩa và bài học",
+      "url": "https://www.thegioididong.com/hoi-dap/su-tich-ho-ba-be-1606360",
+      "note": "Chỉ đối chiếu cốt truyện truyền thuyết dân gian Tày (bà lão/giao long, tro, hai mảnh vỏ trấu hóa thuyền, gò Bà Góa/Pò Giả Mải); lời kể trong kịch bản viết mới 100%, không chép văn bản."
+    },
+    {
+      "type": "folklore_reference",
+      "publisher": "Việt Nam Thư Quán (vietnamthuquan.eu)",
+      "title": "Sự Tích Hồ Ba-bể (kèm khảo dị dị bản Tày)",
+      "url": "https://vietnamthuquan.eu/TacPham/kho-tang-truyen-co-tich-12693/chuong-34",
+      "note": "Đối chiếu dị bản: bản Tày có chi tiết thủy thần/trâu và rắc trấu quanh nền nhà; kịch bản tôn trọng dị bản, ghi rõ theo truyền thuyết dân gian, không khẳng định chi tiết kỳ ảo là sự thật."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Nam Mẫu",
+      "original": "Nam Mẫu",
+      "tts": "Nam Mẫu"
+    },
+    {
+      "name": "Hồ Ba Bể",
+      "original": "Hồ Ba Bể",
+      "tts": "Hồ Ba Bể"
+    },
+    {
+      "name": "Gò Bà Góa",
+      "original": "Gò Bà Góa",
+      "tts": "Gò Bà Góa"
+    },
+    {
+      "name": "Pò Giả Mải",
+      "original": "Pò Giả Mải",
+      "tts": "Pò Giả Mải"
+    }
+  ],
+  "narration_tts": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ. Vì sao? Ngày hội ở Nam Mẫu, một bà lão ăn xin gõ cửa từng nhà, nhưng ai cũng xua đuổi. Chỉ mẹ con bà góa nghèo mở cửa, cho bà ăn và ngủ lại qua đêm. Nửa đêm, bà lão hiện hình giao long, dặn rắc tro quanh nhà, giữ hai mảnh vỏ trấu. Rồi nước từ đâu dâng lên, ngập dần cả làng Nam Mẫu trong bóng tối. Nền nhà bà góa bỗng nổi lên, tách khỏi mặt đất, trôi giữa biển nước. Hai mảnh vỏ trấu hóa thành thuyền độc mộc, mẹ con chèo đi cứu người. Khi nước rút, thung lũng thành Hồ Ba Bể, nền nhà thành Gò Bà Góa, Pò Giả Mải. Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Cả làng chìm xuống",
+      "start_sec": 0,
+      "duration_sec": 6,
+      "end_sec": 6,
+      "t_start": 0,
+      "t_end": 6,
+      "narration_display": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ. Vì sao?",
+      "narration_tts": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ. Vì sao?",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Mở thẳng trên sa bàn Papercraft 3D thật khung dọc 9:16: camera lao từ cao xuống mái nhà giấy nổi giữa mặt nước 3D gợn sóng, các mái nhà quanh làng chìm dần dưới lớp nước, ánh trăng lạnh, bóng đổ thật của mái nhà in trên sóng; đạo cụ nước dâng liên tục, không ảnh phẳng.",
+      "subtitle_cues": [
+        "Cả làng chìm trong một đêm,\nchỉ một mái nhà nổi lên giữa",
+        "hồ. Vì sao?"
+      ]
+    },
+    {
+      "beat": 2,
+      "section": "Bà lão bị xua đuổi",
+      "start_sec": 6,
+      "duration_sec": 7,
+      "end_sec": 13,
+      "t_start": 6,
+      "t_end": 13,
+      "narration_display": "Ngày hội ở Nam Mẫu, một bà lão ăn xin gõ cửa từng nhà, nhưng ai cũng xua đuổi.",
+      "narration_tts": "Ngày hội ở Nam Mẫu, một bà lão ăn xin gõ cửa từng nhà, nhưng ai cũng xua đuổi.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Đổi cảnh rõ sang sa bàn làng hội ban ngày nắng ấm: camera trượt ngang theo bà lão giấy nhỏ đi dọc hàng nhà 3D, từng cánh cửa giấy đóng sập lần lượt, cờ hội bay thật trên mái; ánh sáng ấm đối lập cảnh mở, bóng nhân vật đổ dài trên nền sa bàn.",
+      "subtitle_cues": [
+        "Ngày hội ở Nam Mẫu, một bà\nlão ăn xin gõ cửa từng nhà,",
+        "nhưng ai cũng xua đuổi."
+      ]
+    },
+    {
+      "beat": 3,
+      "section": "Cánh cửa mở ra",
+      "start_sec": 13,
+      "duration_sec": 6,
+      "end_sec": 19,
+      "t_start": 13,
+      "t_end": 19,
+      "narration_display": "Chỉ mẹ con bà góa nghèo mở cửa, cho bà ăn và ngủ lại qua đêm.",
+      "narration_tts": "Chỉ mẹ con bà góa nghèo mở cửa, cho bà ăn và ngủ lại qua đêm.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Camera xoay vòng quanh ngôi nhà nhỏ nhất làng: cửa mở, ánh đèn vàng ấm hắt ra, mẹ con bà góa (hai nhân vật giấy) đón bà lão vào, bát cơm giấy đặt lên bàn gỗ mini; trời chuyển chạng vạng, bóng đổ trong nhà rung theo đèn.",
+      "subtitle_cues": [
+        "Chỉ mẹ con bà góa nghèo mở\ncửa, cho bà ăn và ngủ lại",
+        "qua đêm."
+      ]
+    },
+    {
+      "beat": 4,
+      "section": "Lời dặn giao long",
+      "start_sec": 19,
+      "duration_sec": 7,
+      "end_sec": 26,
+      "t_start": 19,
+      "t_end": 26,
+      "narration_display": "Nửa đêm, bà lão hiện hình giao long, dặn rắc tro quanh nhà, giữ hai mảnh vỏ trấu.",
+      "narration_tts": "Nửa đêm, bà lão hiện hình giao long, dặn rắc tro quanh nhà, giữ hai mảnh vỏ trấu.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Đêm sâu, ánh sáng xanh lạnh: bóng giao long 3D uốn quanh mái nhà rồi tan vào sương giấy, camera ngước từ thấp lên; trên bàn, hai mảnh vỏ trấu nhỏ phát sáng nhẹ, vòng tro xám hiện quanh nền nhà khi camera bay vòng.",
+      "subtitle_cues": [
+        "Nửa đêm, bà lão hiện hình\ngiao long, dặn rắc tro quanh",
+        "nhà, giữ hai mảnh vỏ trấu."
+      ]
+    },
+    {
+      "beat": 5,
+      "section": "Nước dâng ngập làng",
+      "start_sec": 26,
+      "duration_sec": 6,
+      "end_sec": 32,
+      "t_start": 26,
+      "t_end": 32,
+      "narration_display": "Rồi nước từ đâu dâng lên, ngập dần cả làng Nam Mẫu trong bóng tối.",
+      "narration_tts": "Rồi nước từ đâu dâng lên, ngập dần cả làng Nam Mẫu trong bóng tối.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Camera bay cao dần: mặt nước 3D dâng thật từ bốn phía sa bàn, nuốt ruộng, đường rồi mái nhà, đèn hội tắt dần từng chiếc; chỉ vòng tro quanh nhà bà góa còn khô, ánh sáng tối dần, sóng vỗ vào chân nhà.",
+      "subtitle_cues": [
+        "Rồi nước từ đâu dâng lên,\nngập dần cả làng Nam Mẫu",
+        "trong bóng tối."
+      ]
+    },
+    {
+      "beat": 6,
+      "section": "Nền nhà nổi lên",
+      "start_sec": 32,
+      "duration_sec": 6,
+      "end_sec": 38,
+      "t_start": 32,
+      "t_end": 38,
+      "narration_display": "Nền nhà bà góa bỗng nổi lên, tách khỏi mặt đất, trôi giữa biển nước.",
+      "narration_tts": "Nền nhà bà góa bỗng nổi lên, tách khỏi mặt đất, trôi giữa biển nước.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Cận sa bàn: nền đất giấy dưới nhà nứt tách, cả nền nhà nổi lên như bè, camera xoay 180 độ quanh nhà đang trôi; nước rút khỏi vòng tro, đèn trong nhà còn sáng, bóng nhà phản chiếu rung trên mặt sóng 3D.",
+      "subtitle_cues": [
+        "Nền nhà bà góa bỗng nổi lên,\ntách khỏi mặt đất, trôi giữa",
+        "biển nước."
+      ]
+    },
+    {
+      "beat": 7,
+      "section": "Vỏ trấu hóa thuyền",
+      "start_sec": 38,
+      "duration_sec": 6,
+      "end_sec": 44,
+      "t_start": 38,
+      "t_end": 44,
+      "narration_display": "Hai mảnh vỏ trấu hóa thành thuyền độc mộc, mẹ con chèo đi cứu người.",
+      "narration_tts": "Hai mảnh vỏ trấu hóa thành thuyền độc mộc, mẹ con chèo đi cứu người.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Hai mảnh vỏ trấu trên tay mẹ con lớn dần thành thuyền độc mộc 3D ngay trên mặt nước, camera bám theo thuyền rẽ sóng giữa các mái nhà chìm; bóng người dân chỉ là silhouette xa trên mái, ánh bình minh bắt đầu hửng ở chân trời sa bàn.",
+      "subtitle_cues": [
+        "Hai mảnh vỏ trấu hóa thành\nthuyền độc mộc, mẹ con chèo",
+        "đi cứu người."
+      ]
+    },
+    {
+      "beat": 8,
+      "section": "Hồ Ba Bể thành hình",
+      "start_sec": 44,
+      "duration_sec": 6,
+      "end_sec": 50,
+      "t_start": 44,
+      "t_end": 50,
+      "narration_display": "Khi nước rút, thung lũng thành Hồ Ba Bể, nền nhà thành Gò Bà Góa, Pò Giả Mải.",
+      "narration_tts": "Khi nước rút, thung lũng thành Hồ Ba Bể, nền nhà thành Gò Bà Góa, Pò Giả Mải.",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Camera bay lùi và nâng cao: nước rút để lộ lòng hồ 3D xanh ngọc ôm gò đất nhỏ có ngôi nhà, núi giấy dựng quanh thung lũng, nắng sớm quét qua mặt hồ; sa bàn chuyển hẳn từ làng ngập sang bản đồ hồ Ba Bể thu nhỏ.",
+      "subtitle_cues": [
+        "Khi nước rút, thung lũng\nthành Hồ Ba Bể, nền nhà",
+        "thành Gò Bà Góa, Pò Giả Mải."
+      ]
+    },
+    {
+      "beat": 9,
+      "section": "Câu hỏi cuối cùng",
+      "start_sec": 50,
+      "duration_sec": 6,
+      "end_sec": 56,
+      "t_start": 50,
+      "t_end": 56,
+      "narration_display": "Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+      "narration_tts": "Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+      "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+      "visual_prompt": "Khép cảnh trên sa bàn hồ lúc sớm: camera tiến chậm về cánh cửa nhà trên Gò Bà Góa, cửa hé mở, ánh ấm hắt ra mặt nước; thuyền độc mộc neo bên gò, mặt hồ lặng dần, giữ khung dọc trống phía dưới cho phụ đề và câu hỏi bình luận.",
+      "subtitle_cues": [
+        "Nếu đêm ấy bà lão gõ cửa nhà\nbạn, bạn có mở cửa không?"
+      ]
+    }
+  ],
+  "full_script": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ. Vì sao? Ngày hội ở Nam Mẫu, một bà lão ăn xin gõ cửa từng nhà, nhưng ai cũng xua đuổi. Chỉ mẹ con bà góa nghèo mở cửa, cho bà ăn và ngủ lại qua đêm. Nửa đêm, bà lão hiện hình giao long, dặn rắc tro quanh nhà, giữ hai mảnh vỏ trấu. Rồi nước từ đâu dâng lên, ngập dần cả làng Nam Mẫu trong bóng tối. Nền nhà bà góa bỗng nổi lên, tách khỏi mặt đất, trôi giữa biển nước. Hai mảnh vỏ trấu hóa thành thuyền độc mộc, mẹ con chèo đi cứu người. Khi nước rút, thung lũng thành Hồ Ba Bể, nền nhà thành Gò Bà Góa, Pò Giả Mải. Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "full_script_tts": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ. Vì sao? Ngày hội ở Nam Mẫu, một bà lão ăn xin gõ cửa từng nhà, nhưng ai cũng xua đuổi. Chỉ mẹ con bà góa nghèo mở cửa, cho bà ăn và ngủ lại qua đêm. Nửa đêm, bà lão hiện hình giao long, dặn rắc tro quanh nhà, giữ hai mảnh vỏ trấu. Rồi nước từ đâu dâng lên, ngập dần cả làng Nam Mẫu trong bóng tối. Nền nhà bà góa bỗng nổi lên, tách khỏi mặt đất, trôi giữa biển nước. Hai mảnh vỏ trấu hóa thành thuyền độc mộc, mẹ con chèo đi cứu người. Khi nước rút, thung lũng thành Hồ Ba Bể, nền nhà thành Gò Bà Góa, Pò Giả Mải. Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+  "cta_cue": {
+    "position": "Beat cuối (giây 50-56)",
+    "cta_cue_display": "Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+    "cta_cue_tts": "Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?",
+    "note": "Câu hỏi kéo bình luận ở cuối theo phiếu #8185, đã nằm trong narration beat cuối."
+  },
+  "hook_title": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ",
+  "written_by": "writer",
+  "ref": "Phiếu Hub #8185 (techlead, theo #8181 Quyet dừng bản dài chuyển Papercraft Short; scout #8182 + research #8183 GO). Viết lại cho Short, không cắt vụn máy móc từ papercraft_ho_ba_be_01; tư liệu preview 3D #8184 chỉ làm tham chiếu hình.",
+  "style": "Sa bàn Papercraft 3D thật M-19, khung dọc 9:16, nhân vật giấy nhỏ ở xa, không cận mặt, không lip-sync, không intro/outro",
+  "style_analysis": "Hook 0-6s mái nhà nổi giữa hồ, thử lòng bà lão/giao long ở giữa, vỏ trấu hóa thuyền là điểm nhấn, payoff giây 44-50 Hồ Ba Bể/Gò Bà Góa, kết bằng câu hỏi bình luận. Tối đa 3 nhân vật chính: bà lão/giao long, mẹ góa, con; dân làng chỉ silhouette xa.",
+  "brief_from": "techlead",
+  "brief_task_id": 8185,
+  "disclaimer": "Phần kỳ ảo là truyền thuyết dân gian Tày, có dị bản; không khẳng định là sự kiện lịch sử. Lời kể tự viết mới từ cốt truyện dân gian, không chép nguyên văn bản kể hiện đại/SGK/truyện sưu tầm, không dùng minh họa người khác.",
+  "compliance_notes": [
+    "Giọng KorvaTTS huu_dat (Hữu Đạt), M-11 Dấu Vết Xưa; đăng trên @DauVetXuaOfficial, không tạo kênh riêng",
+    "130-150 chữ, 9 beat, 56 giây, tối đa 3 nhân vật chính",
+    "M-19: sa bàn Papercraft 3D thật, bóng đổ thật, camera nhiều góc, đổi cảnh từng beat; cấm PNG phẳng lắc/slideshow tĩnh",
+    "Phụ đề dọc: tối đa 28 ký tự/dòng, tối đa 2 dòng/cue (subtitle_cues từng beat), đặt trong safe-zone Shorts",
+    "Không intro/outro (M-16); HOLD Public M-08 — Quyet duyệt riêng tập này mới đăng, tối đa 2 Shorts/ngày/kênh",
+    "Bánh Chưng Bánh Giầy là tập 2, chỉ khởi động sau khi CĐ0 tập 1 được duyệt"
+  ],
+  "subtitle_spec": {
+    "orientation": "dọc 9:16 1080x1920",
+    "max_chars_per_line": 28,
+    "max_lines_per_cue": 2,
+    "safe_zone": "trong safe-zone Shorts, tránh vùng UI dưới/phải"
+  },
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô; 'hai mảnh' viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "Short 56s: 9 beat, section 2-7 từ; không áp chương YouTube tập dài",
+    "gate5_glossary_tts": "mọi mục đều có tts",
+    "gate6_sources": "kế thừa sources/fact_check_sources bản dài đã research duyệt, kèm URL; lời kể viết mới",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không tả graphic; cảnh ngập làng diễn đạt nhẹ",
+    "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+  },
+  "shorts_candidates": [
+    {
+      "title": "Sự tích Hồ Ba Bể (Short tập 1)",
+      "start_beat": 1,
+      "end_beat": 9,
+      "hook_title": "Cả làng chìm trong một đêm, chỉ một mái nhà nổi lên giữa hồ",
+      "cta_text": "Nếu đêm ấy bà lão gõ cửa nhà bạn, bạn có mở cửa không?"
+    }
+  ]
+}

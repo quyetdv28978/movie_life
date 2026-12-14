@@ -1,0 +1,295 @@
+{
+ "title": "Sự tích Bánh Chưng Bánh Giầy: Hai chiếc bánh thắng mọi sơn hào hải vị",
+ "series": "Dấu Vết Xưa — Papercraft Short",
+ "episode": "Short tập 2",
+ "ep_id": "papercraft_banh_chung_banh_giay_short_02",
+ "format": "Short dọc 9:16 1080x1920, sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d/papercraft-prop-kit.js, bóng đổ thật, camera bay xoay nhiều góc, đổi cảnh rõ từng beat), không intro/outro (M-16), cấm slideshow tĩnh và PNG phẳng lắc",
+ "duration_sec": 56,
+ "duration_target_s": 55,
+ "target_word_count": 140,
+ "actual_word_count": 142,
+ "beats_count": 9,
+ "tts_voice": "KorvaTTS huu_dat",
+ "language": "vi",
+ "tts_rules": [
+  "số viết thành chữ trong narration_tts",
+  "không chấm ngắt giữa từ",
+  "không đọc cứng tên kênh trong narration_tts",
+  "không intro/outro"
+ ],
+ "sources": [
+  {
+   "type": "official",
+   "publisher": "Bộ Văn hóa, Thể thao và Du lịch (bvhttdl.gov.vn)",
+   "title": "Phú Thọ tổ chức Lễ công bố Bảo vật quốc gia “Bộ sưu tập Nha Chương”",
+   "url": "https://bvhttdl.gov.vn/phu-tho-to-chuc-le-cong-bo-bao-vat-quoc-gia-bo-suu-tap-nha-chuong-20231124101212234.htm",
+   "note": "Chính thức: ngày 08/5/2023 Bộ VHTTDL ký Quyết định số 1180/QĐ-BVHTTDL đưa nghề làm bánh chưng, bánh giầy (Phú Thọ) vào Danh mục Di sản văn hóa phi vật thể quốc gia; bánh gắn tín ngưỡng thờ cúng Hùng Vương, hiếu kính tổ tiên, tri ân trời đất."
+  },
+  {
+   "type": "official",
+   "publisher": "NSSC Phú Thọ (phutho.nssc.gov.vn)",
+   "title": "Bánh chưng bánh giầy Đất Tổ - Tinh hoa ẩm thực dâng Vua Hùng",
+   "url": "https://phutho.nssc.gov.vn/banh-chung-banh-giay-dat-to/",
+   "note": "Đối chiếu cốt truyền thuyết Lang Liêu thời Hùng Vương, bánh vuông/tròn, trời tròn đất vuông, dâng cúng tổ tiên dịp Tết; trang giới thiệu địa phương, không dùng làm bằng chứng lịch sử cho chi tiết kỳ ảo."
+  },
+  {
+   "type": "folklore_reference",
+   "publisher": "Teeworld (teeworld.vn)",
+   "title": "Bánh chưng bánh giầy: sự tích Lang Liêu và ý nghĩa trời tròn đất vuông",
+   "url": "https://www.teeworld.vn/blog/banh-chung-banh-giay-su-tich-lang-lieu-va-y-nghia-troi-tron-dat-vuong",
+   "note": "Đối chiếu dị bản/cách ghi chép: truyện Chưng bính truyện trong Lĩnh Nam chích quái, thần mách gạo quý nhất, bánh tròn tượng trời bánh vuông tượng đất; kịch bản tránh chốt số hoàng tử/thứ bậc vì dị bản lệch nhau, lời kể viết mới 100%."
+  }
+ ],
+ "fact_check_sources": [
+  {
+   "type": "official",
+   "publisher": "Bộ Văn hóa, Thể thao và Du lịch (bvhttdl.gov.vn)",
+   "title": "Phú Thọ tổ chức Lễ công bố Bảo vật quốc gia “Bộ sưu tập Nha Chương”",
+   "url": "https://bvhttdl.gov.vn/phu-tho-to-chuc-le-cong-bo-bao-vat-quoc-gia-bo-suu-tap-nha-chuong-20231124101212234.htm",
+   "note": "Chính thức: ngày 08/5/2023 Bộ VHTTDL ký Quyết định số 1180/QĐ-BVHTTDL đưa nghề làm bánh chưng, bánh giầy (Phú Thọ) vào Danh mục Di sản văn hóa phi vật thể quốc gia; bánh gắn tín ngưỡng thờ cúng Hùng Vương, hiếu kính tổ tiên, tri ân trời đất."
+  },
+  {
+   "type": "official",
+   "publisher": "NSSC Phú Thọ (phutho.nssc.gov.vn)",
+   "title": "Bánh chưng bánh giầy Đất Tổ - Tinh hoa ẩm thực dâng Vua Hùng",
+   "url": "https://phutho.nssc.gov.vn/banh-chung-banh-giay-dat-to/",
+   "note": "Đối chiếu cốt truyền thuyết Lang Liêu thời Hùng Vương, bánh vuông/tròn, trời tròn đất vuông, dâng cúng tổ tiên dịp Tết; trang giới thiệu địa phương, không dùng làm bằng chứng lịch sử cho chi tiết kỳ ảo."
+  },
+  {
+   "type": "folklore_reference",
+   "publisher": "Teeworld (teeworld.vn)",
+   "title": "Bánh chưng bánh giầy: sự tích Lang Liêu và ý nghĩa trời tròn đất vuông",
+   "url": "https://www.teeworld.vn/blog/banh-chung-banh-giay-su-tich-lang-lieu-va-y-nghia-troi-tron-dat-vuong",
+   "note": "Đối chiếu dị bản/cách ghi chép: truyện Chưng bính truyện trong Lĩnh Nam chích quái, thần mách gạo quý nhất, bánh tròn tượng trời bánh vuông tượng đất; kịch bản tránh chốt số hoàng tử/thứ bậc vì dị bản lệch nhau, lời kể viết mới 100%."
+  }
+ ],
+ "proper_names_for_pronunciation_glossary": [
+  {
+   "name": "Lang Liêu",
+   "original": "Lang Liêu",
+   "tts": "Lang Liêu"
+  },
+  {
+   "name": "vua Hùng",
+   "original": "vua Hùng",
+   "tts": "vua Hùng"
+  },
+  {
+   "name": "bánh chưng",
+   "original": "bánh chưng",
+   "tts": "bánh chưng"
+  },
+  {
+   "name": "bánh giầy",
+   "original": "bánh giầy",
+   "tts": "bánh giầy"
+  }
+ ],
+ "narration_tts": "Chiếc bánh vuông, chiếc bánh tròn đã thắng mọi sơn hào hải vị. Vì sao? Theo truyền thuyết, vua Hùng muốn truyền ngôi cho người con dâng lễ vật xứng đáng nhất. Các hoàng tử tìm của ngon vật lạ, riêng Lang Liêu nghèo, mẹ mất sớm, chẳng biết dâng gì. Trong giấc mơ, thần mách: chẳng gì quý hơn hạt gạo nuôi sống con người. Chàng lấy gạo nếp gói lá xanh thành bánh vuông, tượng trưng cho đất. Rồi giã gạo nếp thành bánh tròn trắng, tượng trưng cho trời. Giữa bánh là nhân ngon, như trời đất ôm trọn muôn vật, nhắc công cha mẹ nuôi dưỡng. Vua Hùng chọn Lang Liêu. Từ đó bánh chưng, bánh giầy thành lễ vật dâng tổ tiên ngày Tết. Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+ "beats": [
+  {
+   "beat": 1,
+   "section": "Hai chiếc bánh thắng",
+   "start_sec": 0,
+   "duration_sec": 6,
+   "end_sec": 6,
+   "t_start": 0,
+   "t_end": 6,
+   "narration_display": "Chiếc bánh vuông, chiếc bánh tròn đã thắng mọi sơn hào hải vị. Vì sao?",
+   "narration_tts": "Chiếc bánh vuông, chiếc bánh tròn đã thắng mọi sơn hào hải vị. Vì sao?",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Mở thẳng trên sa bàn Papercraft 3D thật khung dọc 9:16: camera lao từ cao xuống mâm lễ giấy, hai khối bánh chưng vuông xanh và bánh giầy tròn trắng nổi bật giữa các mâm của ngon vật lạ thu nhỏ quanh; bóng đổ thật của hai bánh in dài trên mặt mâm, ánh sáng ấm tập trung vào cặp bánh.",
+   "subtitle_cues": [
+    "Chiếc bánh vuông, chiếc bánh\ntròn đã thắng mọi sơn",
+    "hào hải vị. Vì sao?"
+   ]
+  },
+  {
+   "beat": 2,
+   "section": "Vua Hùng chọn người kế vị",
+   "start_sec": 6,
+   "duration_sec": 7,
+   "end_sec": 13,
+   "t_start": 6,
+   "t_end": 13,
+   "narration_display": "Theo truyền thuyết, vua Hùng muốn truyền ngôi cho người con dâng lễ vật xứng đáng nhất.",
+   "narration_tts": "Theo truyền thuyết, vua Hùng muốn truyền ngôi cho người con dâng lễ vật xứng đáng nhất.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Đổi cảnh rõ sang sa bàn cung điện giấy thời Hùng Vương: camera trượt ngang qua hàng cột gỗ mini tới ngai cao, vua Hùng (nhân vật giấy nhỏ, nhìn từ xa) giơ tay về phía các hoàng tử đứng dưới sân; cờ vải bay thật, nắng sớm quét qua mái cong, bóng cột đổ chéo trên nền sân.",
+   "subtitle_cues": [
+    "Theo truyền thuyết, vua Hùng\nmuốn truyền ngôi cho",
+    "người con dâng lễ vật xứng\nđáng nhất."
+   ]
+  },
+  {
+   "beat": 3,
+   "section": "Lang Liêu nghèo khó",
+   "start_sec": 13,
+   "duration_sec": 7,
+   "end_sec": 20,
+   "t_start": 13,
+   "t_end": 20,
+   "narration_display": "Các hoàng tử tìm của ngon vật lạ, riêng Lang Liêu nghèo, mẹ mất sớm, chẳng biết dâng gì.",
+   "narration_tts": "Các hoàng tử tìm của ngon vật lạ, riêng Lang Liêu nghèo, mẹ mất sớm, chẳng biết dâng gì.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Camera bay vòng từ đoàn hoàng tử giấy cưỡi ngựa mini rời cổng thành, cắt sang căn nhà tranh nhỏ tách biệt ở rìa sa bàn: Lang Liêu ngồi một mình bên bếp nguội, chum gạo nếp nhỏ cạnh cửa; ánh sáng dịu buồn, bóng nhà tranh đổ dài, không gian trống trải đối lập cảnh cung điện trước.",
+   "subtitle_cues": [
+    "Các hoàng tử tìm của ngon\nvật lạ, riêng Lang Liêu",
+    "nghèo, mẹ mất sớm, chẳng\nbiết dâng gì."
+   ]
+  },
+  {
+   "beat": 4,
+   "section": "Thần mách trong mơ",
+   "start_sec": 20,
+   "duration_sec": 6,
+   "end_sec": 26,
+   "t_start": 20,
+   "t_end": 26,
+   "narration_display": "Trong giấc mơ, thần mách: chẳng gì quý hơn hạt gạo nuôi sống con người.",
+   "narration_tts": "Trong giấc mơ, thần mách: chẳng gì quý hơn hạt gạo nuôi sống con người.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Đêm xuống trên sa bàn: camera ngước từ thấp lên mái tranh, một dải sáng vàng hình hạt gạo 3D lơ lửng trên mái rồi tỏa thành cánh đồng lúa giấy vàng óng bao quanh nhà; sao giấy nhấp nháy, bóng lúa lay động thật theo gió nhẹ của sa bàn.",
+   "subtitle_cues": [
+    "Trong giấc mơ, thần mách:\nchẳng gì quý hơn hạt gạo",
+    "nuôi sống con người."
+   ]
+  },
+  {
+   "beat": 5,
+   "section": "Bánh vuông tượng đất",
+   "start_sec": 26,
+   "duration_sec": 6,
+   "end_sec": 32,
+   "t_start": 26,
+   "t_end": 32,
+   "narration_display": "Chàng lấy gạo nếp gói lá xanh thành bánh vuông, tượng trưng cho đất.",
+   "narration_tts": "Chàng lấy gạo nếp gói lá xanh thành bánh vuông, tượng trưng cho đất.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Cận sa bàn bàn gói bánh: lá dong giấy xanh mở ra, gạo nếp trắng, đỗ xanh và nhân xếp lớp rồi lá khép thành khối bánh vuông 3D có cạnh sắc; camera xoay quanh khối bánh khi dây lạt giấy siết chặt, nền đất nâu của sa bàn nâng nhẹ dưới bánh, bóng đổ vuông vức in rõ.",
+   "subtitle_cues": [
+    "Chàng lấy gạo nếp gói lá\nxanh thành bánh vuông,",
+    "tượng trưng cho đất."
+   ]
+  },
+  {
+   "beat": 6,
+   "section": "Bánh tròn tượng trời",
+   "start_sec": 32,
+   "duration_sec": 5,
+   "end_sec": 37,
+   "t_start": 32,
+   "t_end": 37,
+   "narration_display": "Rồi giã gạo nếp thành bánh tròn trắng, tượng trưng cho trời.",
+   "narration_tts": "Rồi giã gạo nếp thành bánh tròn trắng, tượng trưng cho trời.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Đổi góc cao nhìn xuống cối giã giấy: chày gỗ mini giã nhịp đều, khối bột nếp trắng dần mịn rồi được nặn thành bánh giầy tròn căng; camera nâng dần, vòng tròn bánh trắng nổi trên nền tối như mặt trăng nhỏ, bóng cối và chày chuyển động thật theo nhịp giã.",
+   "subtitle_cues": [
+    "Rồi giã gạo nếp thành bánh\ntròn trắng, tượng trưng",
+    "cho trời."
+   ]
+  },
+  {
+   "beat": 7,
+   "section": "Trời đất ôm muôn vật",
+   "start_sec": 37,
+   "duration_sec": 7,
+   "end_sec": 44,
+   "t_start": 37,
+   "t_end": 44,
+   "narration_display": "Giữa bánh là nhân ngon, như trời đất ôm trọn muôn vật, nhắc công cha mẹ nuôi dưỡng.",
+   "narration_tts": "Giữa bánh là nhân ngon, như trời đất ôm trọn muôn vật, nhắc công cha mẹ nuôi dưỡng.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Camera bay lùi để lộ toàn cảnh sa bàn hai tầng: bánh giầy tròn đặt trên cao tượng trời, bánh chưng vuông ở dưới tượng đất, giữa hai bánh là dải ruộng lúa, sông và làng giấy thu nhỏ; ánh sáng vàng ấm lan từ cặp bánh ra khắp sa bàn, bóng đổ mềm nối hai tầng cảnh.",
+   "subtitle_cues": [
+    "Giữa bánh là nhân ngon, như\ntrời đất ôm trọn muôn",
+    "vật, nhắc công cha mẹ nuôi\ndưỡng."
+   ]
+  },
+  {
+   "beat": 8,
+   "section": "Lễ vật ngày Tết",
+   "start_sec": 44,
+   "duration_sec": 7,
+   "end_sec": 51,
+   "t_start": 44,
+   "t_end": 51,
+   "narration_display": "Vua Hùng chọn Lang Liêu. Từ đó bánh chưng, bánh giầy thành lễ vật dâng tổ tiên ngày Tết.",
+   "narration_tts": "Vua Hùng chọn Lang Liêu. Từ đó bánh chưng, bánh giầy thành lễ vật dâng tổ tiên ngày Tết.",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Đổi cảnh sang bàn thờ Tết trong nhà giấy: cặp bánh chưng bánh giầy đặt trang trọng giữa hoa đào giấy hồng và đèn dầu ấm, camera tiến chậm rồi nâng cao qua mái nhà để lộ làng quê ngày Tết trên sa bàn; khói bếp giấy cuộn nhẹ, bóng hoa đào rung trên vách.",
+   "subtitle_cues": [
+    "Vua Hùng chọn Lang Liêu. Từ\nđó bánh chưng, bánh giầy",
+    "thành lễ vật dâng tổ tiên\nngày Tết."
+   ]
+  },
+  {
+   "beat": 9,
+   "section": "Câu hỏi ngày Tết",
+   "start_sec": 51,
+   "duration_sec": 5,
+   "end_sec": 56,
+   "t_start": 51,
+   "t_end": 56,
+   "narration_display": "Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+   "narration_tts": "Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+   "visual": "Sa bàn Papercraft 3D thật M-19 (tpl_papercraft_3d), khung dọc 1080x1920, bóng đổ thật, camera nhiều góc, đổi cảnh rõ từng beat; cấm PNG phẳng lắc, cấm slideshow tĩnh, không cận mặt, không lip-sync",
+   "visual_prompt": "Khép cảnh cận đôi tay giấy nhỏ đặt lá dong xanh lên bàn gói bánh trống, một chiếc bánh chưng vuông hoàn chỉnh đặt cạnh; camera tiến chậm về chiếc bánh, ánh đèn ấm, giữ khung dọc trống phía dưới cho phụ đề và câu hỏi bình luận.",
+   "subtitle_cues": [
+    "Tết này, nhà bạn ai là người\ngói chiếc bánh chưng",
+    "đầu tiên?"
+   ]
+  }
+ ],
+ "full_script": "Chiếc bánh vuông, chiếc bánh tròn đã thắng mọi sơn hào hải vị. Vì sao? Theo truyền thuyết, vua Hùng muốn truyền ngôi cho người con dâng lễ vật xứng đáng nhất. Các hoàng tử tìm của ngon vật lạ, riêng Lang Liêu nghèo, mẹ mất sớm, chẳng biết dâng gì. Trong giấc mơ, thần mách: chẳng gì quý hơn hạt gạo nuôi sống con người. Chàng lấy gạo nếp gói lá xanh thành bánh vuông, tượng trưng cho đất. Rồi giã gạo nếp thành bánh tròn trắng, tượng trưng cho trời. Giữa bánh là nhân ngon, như trời đất ôm trọn muôn vật, nhắc công cha mẹ nuôi dưỡng. Vua Hùng chọn Lang Liêu. Từ đó bánh chưng, bánh giầy thành lễ vật dâng tổ tiên ngày Tết. Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+ "full_script_tts": "Chiếc bánh vuông, chiếc bánh tròn đã thắng mọi sơn hào hải vị. Vì sao? Theo truyền thuyết, vua Hùng muốn truyền ngôi cho người con dâng lễ vật xứng đáng nhất. Các hoàng tử tìm của ngon vật lạ, riêng Lang Liêu nghèo, mẹ mất sớm, chẳng biết dâng gì. Trong giấc mơ, thần mách: chẳng gì quý hơn hạt gạo nuôi sống con người. Chàng lấy gạo nếp gói lá xanh thành bánh vuông, tượng trưng cho đất. Rồi giã gạo nếp thành bánh tròn trắng, tượng trưng cho trời. Giữa bánh là nhân ngon, như trời đất ôm trọn muôn vật, nhắc công cha mẹ nuôi dưỡng. Vua Hùng chọn Lang Liêu. Từ đó bánh chưng, bánh giầy thành lễ vật dâng tổ tiên ngày Tết. Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+ "cta_cue": {
+  "position": "Beat cuối (giây 51-56)",
+  "cta_cue_display": "Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+  "cta_cue_tts": "Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?",
+  "note": "Câu hỏi kéo bình luận ở cuối theo format series Papercraft Short tập 1, đã nằm trong narration beat cuối."
+ },
+ "hook_title": "Hai chiếc bánh thắng mọi sơn hào hải vị",
+ "written_by": "writer",
+ "ref": "Phiếu Hub #8197 (research chốt ĐẠT CĐ0 Short tập 1 papercraft_ho_ba_be_short_01, điều kiện khởi động tập 2 Bánh Chưng Bánh Giầy đã mở theo brief techlead #8185). Kế thừa thông số series tập 1.",
+ "style": "Sa bàn Papercraft 3D thật M-19, khung dọc 9:16, nhân vật giấy nhỏ ở xa, không cận mặt, không lip-sync, không intro/outro",
+ "style_analysis": "Hook 0-6s cặp bánh vuông tròn thắng sơn hào hải vị, thử thách chọn người kế vị và Lang Liêu nghèo ở giữa, giấc mơ thần mách là điểm xoay, payoff trời tròn đất vuông và lễ vật Tết, kết bằng câu hỏi bình luận. Tối đa 3 nhân vật chính: vua Hùng, Lang Liêu, thần trong mơ (chỉ hình sáng hạt gạo); hoàng tử/dân làng chỉ silhouette xa.",
+ "brief_from": "research/techlead",
+ "brief_task_id": 8197,
+ "disclaimer": "Phần kỳ ảo là truyền thuyết dân gian về Lang Liêu thời Hùng Vương, có dị bản; không khẳng định là sự kiện lịch sử. Lời kể tự viết mới từ cốt truyện dân gian, không chép nguyên văn bản kể hiện đại/SGK/truyện sưu tầm, không dùng minh họa người khác. Giữ disclaimer trong mô tả khi xuất bản.",
+ "compliance_notes": [
+  "Giọng KorvaTTS huu_dat (Hữu Đạt), M-11 Dấu Vết Xưa; đăng trên @DauVetXuaOfficial, không tạo kênh riêng",
+  "130-150 chữ, 9 beat, 56 giây, tối đa 3 nhân vật chính",
+  "M-19: sa bàn Papercraft 3D thật, bóng đổ thật, camera nhiều góc, đổi cảnh từng beat; cấm PNG phẳng lắc/slideshow tĩnh",
+  "Phụ đề dọc: tối đa 28 ký tự/dòng, tối đa 2 dòng/cue (subtitle_cues từng beat), đặt trong safe-zone Shorts",
+  "Không intro/outro (M-16); HOLD Public M-08 — Quyet duyệt riêng tập này mới đăng, tối đa 2 Shorts/ngày/kênh",
+  "Tránh chốt số hoàng tử/thứ bậc Lang Liêu vì dị bản lệch nhau; chỉ kể cốt chung đã đối chiếu nguồn"
+ ],
+ "subtitle_spec": {
+  "orientation": "dọc 9:16 1080x1920",
+  "max_chars_per_line": 28,
+  "max_lines_per_cue": 2,
+  "safe_zone": "trong safe-zone Shorts, tránh vùng UI dưới/phải"
+ },
+ "qa_check": {
+  "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+  "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+  "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+  "gate4_sections_chapters": "Short 56s: 9 beat, section 2-7 từ; không áp chương YouTube tập dài",
+  "gate5_glossary_tts": "mọi mục đều có tts",
+  "gate6_sources": "sources/fact_check_sources kèm URL chính thức + đối chiếu dị bản; lời kể viết mới",
+  "gate7_ky_an": "không áp dụng",
+  "gate8_book": "không áp dụng",
+  "gate9_sensitive": "không có nội dung nhạy cảm/graphic",
+  "gate10_sha256": "tính trên raw bytes sau khi ghi file, gửi kèm research"
+ },
+ "shorts_candidates": [
+  {
+   "title": "Sự tích Bánh Chưng Bánh Giầy (Short tập 2)",
+   "start_beat": 1,
+   "end_beat": 9,
+   "hook_title": "Hai chiếc bánh thắng mọi sơn hào hải vị",
+   "cta_text": "Tết này, nhà bạn ai là người gói chiếc bánh chưng đầu tiên?"
+  }
+ ]
+}

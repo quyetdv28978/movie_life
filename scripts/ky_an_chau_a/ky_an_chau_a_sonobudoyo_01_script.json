@@ -1,0 +1,871 @@
+{
+  "title": "Mặt nạ vàng Sonobudoyo biến mất: 87, 75 hay 54 hiện vật?",
+  "series": "Kỳ Án Châu Á",
+  "episode": "chua_danh_so",
+  "ep_id": "ky_an_chau_a_sonobudoyo_01",
+  "format": "Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 678,
+  "duration_target_s": 660,
+  "target_word_count": 1500,
+  "actual_word_count": 1521,
+  "beats_count": 36,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ trong narration_display/narration_tts",
+    "tên riêng nước ngoài đọc theo proper_names_for_pronunciation_glossary",
+    "CTA đăng ký trung lập, không đọc cứng tên kênh trong narration_tts",
+    "ghi nguồn giọng VieNeu v3 Turbo Thanh Bình trong mô tả video"
+  ],
+  "sources": [
+    {
+      "type": "news",
+      "publisher": "History News Network",
+      "title": "Tin 2010 về vụ mất hiện vật Sonobudoyo, phát biểu cảnh sát/Martono/Djoko Dwiyanto",
+      "url": "https://www.hnn.us/article/precious-historic-collections-have-vanished-from-s",
+      "note": "Nguồn trong dossier research: phát hiện mất mát, 87 hiện vật/3 tủ kính, hỏi 4 cán bộ, bản gốc, CCTV cũ."
+    },
+    {
+      "type": "news_analysis",
+      "publisher": "Jurno.id",
+      "title": "Artefak museum terus dicuri, apa solusinya? (27/07/2023)",
+      "url": "https://jurno.id/artefak-museum-terus-dicuri-apa-solusinya",
+      "note": "Tổng hợp 87/75/54 và tình trạng chưa rõ; nghi vấn 15 nhân viên chỉ nhắc kèm caveat chưa có hồ sơ công bố đối chiếu."
+    },
+    {
+      "type": "blog_analysis",
+      "publisher": "ARCAblog",
+      "title": "Nhìn lại vụ Sonobudoyo, mốc điều tra và chưa thu hồi",
+      "url": "https://art-crime.blogspot.com/search/label/Indonesia",
+      "note": "Nguồn tổng hợp trong dossier về điều tra/chưa thu hồi."
+    },
+    {
+      "type": "thesis_appendix_interview",
+      "publisher": "Universitas Islam Indonesia (UII)",
+      "title": "Phụ lục luận văn: phỏng vấn trưởng bảo tàng Riharyani 07/01/2016",
+      "url": "https://dspace.uii.ac.id/bitstream/handle/123456789/534/07.4%20lampiran%204.pdf?sequence=17&isAllowed=y",
+      "note": "75 hiện vật, khoảng 3 kg, nghi vấn sau ghi hình TVRI 05/08/2010, tiến triển dậm chân tại chỗ."
+    },
+    {
+      "type": "thesis",
+      "publisher": "Universitas Atma Jaya Yogyakarta (UAJY)",
+      "title": "Luận văn 2018 về daluwarsa/register Sonobudoyo",
+      "url": "https://repository.uajy.ac.id/cgi/export/eprint/17702/Refer/uajy-eprint-17702.refer",
+      "note": "Cơ sở con số 54 và phân tích đăng ký di sản."
+    },
+    {
+      "type": "official_museum",
+      "publisher": "Museum Sonobudoyo",
+      "title": "Trang chính thức: lịch sử và địa chỉ bảo tàng",
+      "url": "https://sonobudoyo.jogjaprov.go.id/en/museum/sekilas-dan-sejarah",
+      "note": "Khánh thành 06/11/1935, địa chỉ Jalan Trikora/Pangurakan No. 6, Yogyakarta theo dossier."
+    },
+    {
+      "type": "law",
+      "publisher": "DPR RI",
+      "title": "UU No. 11/2010 Pasal 50-51, bản hợp nhất",
+      "url": "https://berkas.dpr.go.id/puspanlakuu/kompilasi/kompilasi-public-371.pdf",
+      "note": "Xóa đăng ký sau 6 năm không tự động; cần quyết định bộ trưởng theo khuyến nghị hội đồng chuyên gia, dữ liệu đăng ký không bị xóa."
+    },
+    {
+      "type": "reference_index",
+      "publisher": "id.wikipedia",
+      "title": "Pencurian koleksi Museum Sonobudoyo (chỉ tra danh sách kiểm kê/thư mục nguồn gốc)",
+      "url": "https://id.wikipedia.org/wiki/Pencurian_koleksi_Museum_Sonobudoyo",
+      "note": "Không dùng làm nguồn duy nhất; chỉ tra danh sách kiểm kê và thư mục Kompas/Antara/Tempo/Tribun/Detik theo dossier."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "news",
+      "publisher": "History News Network",
+      "title": "Tin 2010 về vụ mất hiện vật Sonobudoyo, phát biểu cảnh sát/Martono/Djoko Dwiyanto",
+      "url": "https://www.hnn.us/article/precious-historic-collections-have-vanished-from-s",
+      "note": "Nguồn trong dossier research: phát hiện mất mát, 87 hiện vật/3 tủ kính, hỏi 4 cán bộ, bản gốc, CCTV cũ."
+    },
+    {
+      "type": "news_analysis",
+      "publisher": "Jurno.id",
+      "title": "Artefak museum terus dicuri, apa solusinya? (27/07/2023)",
+      "url": "https://jurno.id/artefak-museum-terus-dicuri-apa-solusinya",
+      "note": "Tổng hợp 87/75/54 và tình trạng chưa rõ; nghi vấn 15 nhân viên chỉ nhắc kèm caveat chưa có hồ sơ công bố đối chiếu."
+    },
+    {
+      "type": "blog_analysis",
+      "publisher": "ARCAblog",
+      "title": "Nhìn lại vụ Sonobudoyo, mốc điều tra và chưa thu hồi",
+      "url": "https://art-crime.blogspot.com/search/label/Indonesia",
+      "note": "Nguồn tổng hợp trong dossier về điều tra/chưa thu hồi."
+    },
+    {
+      "type": "thesis_appendix_interview",
+      "publisher": "Universitas Islam Indonesia (UII)",
+      "title": "Phụ lục luận văn: phỏng vấn trưởng bảo tàng Riharyani 07/01/2016",
+      "url": "https://dspace.uii.ac.id/bitstream/handle/123456789/534/07.4%20lampiran%204.pdf?sequence=17&isAllowed=y",
+      "note": "75 hiện vật, khoảng 3 kg, nghi vấn sau ghi hình TVRI 05/08/2010, tiến triển dậm chân tại chỗ."
+    },
+    {
+      "type": "thesis",
+      "publisher": "Universitas Atma Jaya Yogyakarta (UAJY)",
+      "title": "Luận văn 2018 về daluwarsa/register Sonobudoyo",
+      "url": "https://repository.uajy.ac.id/cgi/export/eprint/17702/Refer/uajy-eprint-17702.refer",
+      "note": "Cơ sở con số 54 và phân tích đăng ký di sản."
+    },
+    {
+      "type": "official_museum",
+      "publisher": "Museum Sonobudoyo",
+      "title": "Trang chính thức: lịch sử và địa chỉ bảo tàng",
+      "url": "https://sonobudoyo.jogjaprov.go.id/en/museum/sekilas-dan-sejarah",
+      "note": "Khánh thành 06/11/1935, địa chỉ Jalan Trikora/Pangurakan No. 6, Yogyakarta theo dossier."
+    },
+    {
+      "type": "law",
+      "publisher": "DPR RI",
+      "title": "UU No. 11/2010 Pasal 50-51, bản hợp nhất",
+      "url": "https://berkas.dpr.go.id/puspanlakuu/kompilasi/kompilasi-public-371.pdf",
+      "note": "Xóa đăng ký sau 6 năm không tự động; cần quyết định bộ trưởng theo khuyến nghị hội đồng chuyên gia, dữ liệu đăng ký không bị xóa."
+    },
+    {
+      "type": "reference_index",
+      "publisher": "id.wikipedia",
+      "title": "Pencurian koleksi Museum Sonobudoyo (chỉ tra danh sách kiểm kê/thư mục nguồn gốc)",
+      "url": "https://id.wikipedia.org/wiki/Pencurian_koleksi_Museum_Sonobudoyo",
+      "note": "Không dùng làm nguồn duy nhất; chỉ tra danh sách kiểm kê và thư mục Kompas/Antara/Tempo/Tribun/Detik theo dossier."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Sonobudoyo",
+      "original": "Sonobudoyo",
+      "tts": "sô-nô-bu-đô-yô"
+    },
+    {
+      "name": "Yogyakarta",
+      "original": "Yogyakarta",
+      "tts": "dô-gia-các-ta"
+    },
+    {
+      "name": "Topeng Emas Nayan",
+      "original": "Topeng Emas Nayan",
+      "tts": "tô-peng ê-mát na-yan"
+    },
+    {
+      "name": "Mataram Kuno",
+      "original": "Mataram Kuno",
+      "tts": "ma-ta-ram cu-nô"
+    },
+    {
+      "name": "Majapahit",
+      "original": "Majapahit",
+      "tts": "ma-gia-pa-hít"
+    },
+    {
+      "name": "wayang kulit",
+      "original": "wayang kulit",
+      "tts": "oa-dang cu-lít"
+    },
+    {
+      "name": "Sri Sultan Hamengkubuwana X",
+      "original": "Sri Sultan Hamengkubuwana X",
+      "tts": "sri sun-tan ha-meng-cu-bu-ô-na mười"
+    },
+    {
+      "name": "Martono",
+      "original": "Martono",
+      "tts": "mar-tô-nô"
+    },
+    {
+      "name": "Atang Heradi",
+      "original": "Atang Heradi",
+      "tts": "a-tang hê-ra-đi"
+    },
+    {
+      "name": "Djoko Dwiyanto",
+      "original": "Djoko Dwiyanto",
+      "tts": "giô-cô đu-yan-tô"
+    },
+    {
+      "name": "Bambang Agus Suprayogi",
+      "original": "Bambang Agus Suprayogi",
+      "tts": "bam-bang a-gút su-pra-yô-gi"
+    },
+    {
+      "name": "MADYA",
+      "original": "MADYA",
+      "tts": "mát-đa"
+    },
+    {
+      "name": "Masyarakat Advokasi Warisan Budaya",
+      "original": "Masyarakat Advokasi Warisan Budaya",
+      "tts": "ma-sa-ra-cát át-vô-ca-si oa-ri-san bu-đa-ia"
+    },
+    {
+      "name": "Barahmus",
+      "original": "Barahmus",
+      "tts": "ba-rát-mút"
+    },
+    {
+      "name": "selametan nyewu",
+      "original": "selametan nyewu",
+      "tts": "sơ-la-mơ-tan nheo-u"
+    },
+    {
+      "name": "Akshobhya",
+      "original": "Akshobhya",
+      "tts": "ác-sô-bi-a"
+    },
+    {
+      "name": "Avalokiteswara",
+      "original": "Avalokiteswara",
+      "tts": "a-va-lô-ki-tê-soa-ra"
+    },
+    {
+      "name": "Bodhisatwa",
+      "original": "Bodhisatwa",
+      "tts": "bô-đi-sát-oa"
+    },
+    {
+      "name": "Dewi Tara",
+      "original": "Dewi Tara",
+      "tts": "đê-uy ta-ra"
+    },
+    {
+      "name": "TVRI",
+      "original": "TVRI",
+      "tts": "tê-vê-ê-rờ-i"
+    },
+    {
+      "name": "Riharyani",
+      "original": "Riharyani",
+      "tts": "ri-ha-ry-a-ni"
+    },
+    {
+      "name": "jalan di tempat",
+      "original": "jalan di tempat",
+      "tts": "gia-lan đi tem-pát"
+    },
+    {
+      "name": "pendapa",
+      "original": "pendapa",
+      "tts": "pen-đa-pa"
+    },
+    {
+      "name": "Mangkuk",
+      "original": "Mangkuk",
+      "tts": "mang-cúc"
+    },
+    {
+      "name": "Polda",
+      "original": "Polda",
+      "tts": "pôn-đa"
+    },
+    {
+      "name": "DIY",
+      "original": "DIY",
+      "tts": "đê-i-oai"
+    },
+    {
+      "name": "Indonesia",
+      "original": "Indonesia",
+      "tts": "in-đô-nê-xi-a"
+    }
+  ],
+  "narration_tts": "Một mặt nạ vàng nguyên vẹn cùng hàng chục hiện vật nghìn năm tuổi biến mất khỏi phòng vàng của bảo tàng sô-nô-bu-đô-yô. Sáng hôm sau chỉ còn kính vỡ, còn ca-mê-ra cũ không ghi lại được khoảnh khắc quyết định. Điều lạ hơn là con số mất mát cứ thay đổi theo thời gian: ban đầu là tám mươi bảy hiện vật, sau đó thành bảy mươi lăm, rồi nghiên cứu về sau lại ghi năm mươi bốn. Ngay cả số lượng bị mất cũng trở thành một bí ẩn. Vụ việc được nhiều nguồn coi là vụ mất sưu tập bảo tàng lớn nhất lịch sử in-đô-nê-xi-a. Nhưng hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, và thời điểm trộm chính xác đến nay vẫn chưa chắc chắn. Bảo tàng sô-nô-bu-đô-yô nằm ở dô-gia-các-ta, gần cung điện dô-gia-các-ta, và được khánh thành ngày sáu tháng mười một năm một nghìn chín trăm ba mươi lăm. Đây không phải một kho chứa vô danh, mà là nơi lưu giữ những lớp lịch sử lâu đời của vùng đất này. Phòng sưu tập vàng nằm ở phần giữa bảo tàng. Theo lời cán bộ được báo chí ghi lại năm hai nghìn mười, phòng này không mở tự do cho khách; khi được phép vào, khách phải có bảo vệ đi kèm. Hiện vật bị mất chủ yếu là vàng thời ma-ta-ram cu-nô và ma-gia-pa-hít, thuộc thế kỷ tám đến thế kỷ mười. Trong số đó có trang sức vàng, lá và phiến vàng, tượng, cùng một phần nhỏ bằng đồng và bạc. Vật biểu tượng là tô-peng ê-mát na-yan, mặt nạ vàng na-yan. Nó được mô tả là mặt nạ vàng nguyên vẹn duy nhất thuộc sở hữu bảo tàng ở in-đô-nê-xi-a vào thời điểm đó, kích thước khoảng mười lăm nhân mười xăng-ti-mét, nặng bảy mươi ba gam. Mặt nạ được tìm thấy khoảng năm một nghìn chín trăm sáu mươi ở vùng na-yan gần dô-gia-các-ta. Giá trị của nó không nằm ở một con số tiền chính thức, vì nguồn tra được không có định giá thống nhất; mất mát lớn nhất là chứng cứ lịch sử. Trước khi mất mát được phát hiện, bảo tàng có buổi ghi hình của tê-vê-ê-rờ-i vào ngày năm tháng tám năm hai nghìn mười. Chi tiết tưởng như bình thường này về sau trở thành một mốc khiến người ta phải xét lại thời điểm vụ trộm. Tối mười tháng tám năm hai nghìn mười, bảo tàng có biểu diễn oa-dang cu-lít tới khoảng hai mươi hai giờ. Khi tiếng nhạc và bóng rối khép lại, không ai biết phòng vàng đã thay đổi từ lúc nào, hay sẽ thay đổi trong đêm đó. Sáng thứ Tư mười một tháng tám năm hai nghìn mười, khoảng chín giờ địa phương, mất mát được phát hiện. Cửa hoặc thông gió của tủ kính mở, ngói bị xáo trộn, nhiều kính vỡ, và những hiện vật quý không còn ở vị trí cũ. Tin tức năm hai nghìn mười cho biết hiện vật mất từ ba tủ kính trưng bày. Ba tủ kính bị phá không chỉ để lại khoảng trống, mà còn đặt câu hỏi vì sao một vụ xâm nhập như vậy không bị phát hiện ngay. Cảnh sát dô-gia-các-ta khi đó cho biết đã hỏi bốn cán bộ bảo tàng, trong đó có mar-tô-nô. Ông nói hiện vật bị mất là bản gốc, không phải bản sao, một khẳng định khiến mức độ thiệt hại càng nặng hơn. Mar-tô-nô cũng nói ca-mê-ra giám sát đã cũ mười năm, thuộc loại thủ công và không bao phủ hết phòng. Nguồn sau này thống nhất rằng hệ thống báo động và ca-mê-ra giám sát khi xảy ra vụ việc không hoạt động hoặc đã tắt. Không có nhân chứng trực tiếp lúc trộm, và các nguồn tổng hợp tra được nói khám nghiệm không tìm thấy dấu vân tay thủ phạm. Đường đột nhập qua cửa sổ nhỏ hay pen-đa-pa phía đông chỉ là tái dựng hiện trường, không phải kết luận tòa án. Con số đầu tiên được báo chí và cảnh sát công bố vào tháng tám năm hai nghìn mười là tám mươi bảy hiện vật. Đó là con số khiến công chúng hình dung ngay một kho báu lớn vừa bị lấy đi trong một đêm. Sau đó, đội đánh giá chín người do Thống đốc sri sun-tan ha-meng-cu-bu-ô-na mười lập đã đếm lại và đưa ra con số bảy mươi lăm. Phần chênh lệch được nói là thất lạc hoặc rải rác, chứ không đơn giản biến mất khỏi hồ sơ. Về sau, nghiên cứu và luận văn năm hai nghìn mười tám cùng các tổng hợp hiện nay lại ghi năm mươi bốn hiện vật. Danh sách chi tiết có năm mươi sáu dòng, vì hai dòng cuối mang tên mang-cúc một và hai có thể được bổ sung sau, chưa chắc chắn. Tổng lượng vàng thường được kể là khoảng ba ki-lô-gam, gắn với mười bảy loại sưu tập vàng thế kỷ tám đến thế kỷ mười. Nhưng đó là ước tính, không phải kết quả cân đo pháp y đã được công bố. Đến năm hai nghìn mười sáu, trưởng bảo tàng vẫn nói bảy mươi lăm loại hiện vật, tổng khoảng ba ki-lô-gam. Vì vậy, kể vụ này bằng một con số duy nhất sẽ làm mất đi chính điểm bất thường nhất của hồ sơ. Thời điểm trộm cũng không khóa chặt được. Giả thuyết chính là đêm mười rạng mười một tháng tám năm hai nghìn mười, nhưng trưởng bảo tàng năm hai nghìn mười sáu nêu nghi vấn mất mát có thể xảy ra sớm hơn, sau buổi ghi hình tê-vê-ê-rờ-i ngày năm tháng tám. Năm hai nghìn mười một, cảnh sát điều tra dấu hiệu bất thường và khả năng báo cáo mất cắp bị dàn dựng. Đó là hướng điều tra được báo chí ghi lại, không phải kết luận rằng vụ trộm chỉ là một màn kịch. Khoảng năm hai nghìn mười ba, nghi vấn thu hẹp vào hai nhân viên vì báo động và ca-mê-ra giám sát bị nghi cố ý tắt. Tuy nhiên, nguồn tra được không có cáo buộc chính thức hay bản án, nên nghi vấn không thể kể thành tội danh. Vì vậy, không cá nhân nào trong câu chuyện này được nêu là thủ phạm. Những người được hỏi, phát hiện, báo cáo hay phát biểu trước báo chí chỉ giữ đúng vai trò đó trong nguồn, không hơn. Một bài viết năm hai nghìn hai mươi ba còn nêu nghi vấn mười lăm nhân viên thông đồng, với bốn người chính. Nhưng chi tiết ấy chưa có hồ sơ công bố để đối chiếu, nên chỉ có thể nhắc như một tuyên bố chưa được kiểm chứng. Chợ đen quốc tế, nhà sưu tập tư nhân hay mạng lưới tiêu thụ cũng chỉ là nghi vấn của quan chức và nhà vận động. Chưa có hiện vật thu hồi hay bản án nào chứng minh đường đi của kho vàng. Điều tra được coi là đình trệ từ năm hai nghìn mười bốn. Khi trả lời phỏng vấn ngày bảy tháng một năm hai nghìn mười sáu, trưởng bảo tàng ri-ha-ry-a-ni dùng cụm gia-lan đi tem-pát, nghĩa là dậm chân tại chỗ, để nói về tiến triển vụ việc. Ngoài phòng trưng bày, vụ mất mát không bị lãng quên ngay. Giai đoạn hai nghìn mười đến hai nghìn mười một có biểu tình, và mát-đa, tổ chức vận động bảo vệ di sản văn hóa, liên tục lên tiếng đòi làm rõ trách nhiệm. Tháng năm năm hai nghìn mười ba, lễ sơ-la-mơ-tan nheo-u được tổ chức để kỷ niệm một nghìn ngày mất hiện vật. Một nghi lễ tưởng nhớ cho đồ vật vô tri cho thấy kho vàng đã trở thành vết thương của ký ức cộng đồng. Khảo sát của mát-đa năm hai nghìn mười ba cho thấy đa số người dân đê-i-oai không hài lòng với cách xử lý vụ việc. Đó là kết quả khảo sát của tổ chức vận động, và cần được hiểu đúng trong giới hạn ấy. Tháng mười hai năm hai nghìn mười tám, ba-rát-mút đê-i-oai hy vọng pôn-đa nâng cấp vụ việc lên loại a để tạo lại động lực điều tra. Hy vọng ấy cho thấy hồ sơ chưa bị cộng đồng chấp nhận là đã khép lại. Về pháp lý, luật di sản cho phép xóa hiện vật khỏi đăng ký quốc gia nếu mất sáu năm không tìm thấy, nhưng không tự động xóa sạch. Cần quyết định của bộ trưởng theo khuyến nghị hội đồng chuyên gia, và dữ liệu đăng ký không bị xóa. Sau vụ trộm, bảo tàng lắp thêm ca-mê-ra, báo động chống trộm và thêm bảo vệ; nguồn tổng hợp nói có hai mươi hai ca-mê-ra. Một bài tạp chí năm hai nghìn hai mươi mốt cho biết phòng vàng không còn trưng bày vàng như trước. Trong các nguồn tra được tới năm hai nghìn hai mươi ba, vụ sô-nô-bu-đô-yô vẫn chưa được phá và hiện vật chưa thu hồi. Chưa tìm thấy bản án hay thông cáo chính thức riêng về vụ trộm để khép lại câu chuyện bằng một kết luận pháp lý. Bí ẩn sô-nô-bu-đô-yô vì thế có hai lớp: kho vàng đã đi đâu, và vì sao một bảo tàng lớn không thể chốt chắc mình đã mất bao nhiêu, mất từ khi nào, qua con đường nào. Cho đến khi hiện vật xuất hiện trở lại hoặc hồ sơ chính thức được công bố, mặt nạ vàng na-yan vẫn chỉ còn trong ký ức và danh mục. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mặt nạ vàng biến mất",
+      "start_sec": 0,
+      "duration_sec": 18,
+      "end_sec": 18,
+      "t_start": 0,
+      "t_end": 18,
+      "narration_display": "Một mặt nạ vàng nguyên vẹn cùng hàng chục hiện vật nghìn năm tuổi biến mất khỏi phòng vàng của bảo tàng Sonobudoyo. Sáng hôm sau chỉ còn kính vỡ, còn camera cũ không ghi lại được khoảnh khắc quyết định.",
+      "narration_tts": "Một mặt nạ vàng nguyên vẹn cùng hàng chục hiện vật nghìn năm tuổi biến mất khỏi phòng vàng của bảo tàng sô-nô-bu-đô-yô. Sáng hôm sau chỉ còn kính vỡ, còn ca-mê-ra cũ không ghi lại được khoảnh khắc quyết định.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film, cảnh mở phim điện ảnh: máy quay trượt chậm qua tủ kính trống trong phòng vàng tối, mảnh kính vỡ lấp lánh trên sàn, bệ trưng bày trống ở trung tâm; đổi cảnh rõ, không chữ đọc được, không mặt thật, ghi chú ảnh minh họa ở khâu dựng."
+    },
+    {
+      "beat": 2,
+      "section": "Mặt nạ vàng biến mất",
+      "start_sec": 18,
+      "duration_sec": 20,
+      "end_sec": 38,
+      "t_start": 18,
+      "t_end": 38,
+      "narration_display": "Điều lạ hơn là con số mất mát cứ thay đổi theo thời gian: ban đầu là 87 hiện vật, sau đó thành 75, rồi nghiên cứu về sau lại ghi 54. Ngay cả số lượng bị mất cũng trở thành một bí ẩn.",
+      "narration_tts": "Điều lạ hơn là con số mất mát cứ thay đổi theo thời gian: ban đầu là tám mươi bảy hiện vật, sau đó thành bảy mươi lăm, rồi nghiên cứu về sau lại ghi năm mươi bốn. Ngay cả số lượng bị mất cũng trở thành một bí ẩn.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cận cảnh ba thẻ kiểm kê minh họa lần lượt bị gạch sửa trên bàn hồ sơ, máy quay lia từ tủ kính trống sang các con số viết tay mờ không đọc rõ ngoài ý đồ đồ họa của editor; không slideshow tĩnh."
+    },
+    {
+      "beat": 3,
+      "section": "Mặt nạ vàng biến mất",
+      "start_sec": 38,
+      "duration_sec": 19,
+      "end_sec": 57,
+      "t_start": 38,
+      "t_end": 57,
+      "narration_display": "Vụ việc được nhiều nguồn coi là vụ mất sưu tập bảo tàng lớn nhất lịch sử Indonesia. Nhưng hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, và thời điểm trộm chính xác đến nay vẫn chưa chắc chắn.",
+      "narration_tts": "Vụ việc được nhiều nguồn coi là vụ mất sưu tập bảo tàng lớn nhất lịch sử in-đô-nê-xi-a. Nhưng hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, và thời điểm trộm chính xác đến nay vẫn chưa chắc chắn.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: toàn cảnh bảo tàng lúc rạng sáng, cửa phòng trưng bày khép hờ, vệt sáng quét qua hành lang vắng; máy quay kéo lùi tạo cảm giác hồ sơ chưa khép, không người thật, không giật gân."
+    },
+    {
+      "beat": 4,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 57,
+      "duration_sec": 17,
+      "end_sec": 74,
+      "t_start": 57,
+      "t_end": 74,
+      "narration_display": "Bảo tàng Sonobudoyo nằm ở Yogyakarta, gần cung điện Yogyakarta, và được khánh thành ngày 06/11/1935. Đây không phải một kho chứa vô danh, mà là nơi lưu giữ những lớp lịch sử lâu đời của vùng đất này.",
+      "narration_tts": "Bảo tàng sô-nô-bu-đô-yô nằm ở dô-gia-các-ta, gần cung điện dô-gia-các-ta, và được khánh thành ngày sáu tháng mười một năm một nghìn chín trăm ba mươi lăm. Đây không phải một kho chứa vô danh, mà là nơi lưu giữ những lớp lịch sử lâu đời của vùng đất này.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cảnh ngoại bảo tàng buổi sáng, máy quay bay thấp qua sân rồi tiến về lối vào kiến trúc truyền thống, du khách minh họa mờ ở hậu cảnh; đổi góc rõ so với cảnh rạng sáng trước."
+    },
+    {
+      "beat": 5,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 74,
+      "duration_sec": 18,
+      "end_sec": 92,
+      "t_start": 74,
+      "t_end": 92,
+      "narration_display": "Phòng sưu tập vàng nằm ở phần giữa bảo tàng. Theo lời cán bộ được báo chí ghi lại năm 2010, phòng này không mở tự do cho khách; khi được phép vào, khách phải có bảo vệ đi kèm.",
+      "narration_tts": "Phòng sưu tập vàng nằm ở phần giữa bảo tàng. Theo lời cán bộ được báo chí ghi lại năm hai nghìn mười, phòng này không mở tự do cho khách; khi được phép vào, khách phải có bảo vệ đi kèm.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: hành lang hẹp dẫn tới cửa phòng vàng, nhân vật bảo vệ minh họa đứng cạnh cửa, máy quay dolly tiến chậm; ánh sáng ấm, không dùng ảnh người thật."
+    },
+    {
+      "beat": 6,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 92,
+      "duration_sec": 18,
+      "end_sec": 110,
+      "t_start": 92,
+      "t_end": 110,
+      "narration_display": "Hiện vật bị mất chủ yếu là vàng thời Mataram Kuno và Majapahit, thuộc thế kỷ 8 đến thế kỷ 10. Trong số đó có trang sức vàng, lá và phiến vàng, tượng, cùng một phần nhỏ bằng đồng và bạc.",
+      "narration_tts": "Hiện vật bị mất chủ yếu là vàng thời ma-ta-ram cu-nô và ma-gia-pa-hít, thuộc thế kỷ tám đến thế kỷ mười. Trong số đó có trang sức vàng, lá và phiến vàng, tượng, cùng một phần nhỏ bằng đồng và bạc.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: macro điện ảnh lướt qua trang sức vàng, phiến vàng và tượng nhỏ minh họa trong tủ kính, phản chiếu ánh đèn chuyển động theo máy quay; không ghi đây là hiện vật thật."
+    },
+    {
+      "beat": 7,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 110,
+      "duration_sec": 20,
+      "end_sec": 130,
+      "t_start": 110,
+      "t_end": 130,
+      "narration_display": "Vật biểu tượng là Topeng Emas Nayan, mặt nạ vàng Nayan. Nó được mô tả là mặt nạ vàng nguyên vẹn duy nhất thuộc sở hữu bảo tàng ở Indonesia vào thời điểm đó, kích thước khoảng 15 x 10 cm, nặng 73 g.",
+      "narration_tts": "Vật biểu tượng là tô-peng ê-mát na-yan, mặt nạ vàng na-yan. Nó được mô tả là mặt nạ vàng nguyên vẹn duy nhất thuộc sở hữu bảo tàng ở in-đô-nê-xi-a vào thời điểm đó, kích thước khoảng mười lăm nhân mười xăng-ti-mét, nặng bảy mươi ba gam.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cận cảnh mặt nạ vàng minh họa trên nền vải tối, máy quay vòng nửa vòng để thấy bề mặt kim loại và bóng đổ; chú thích minh họa do editor thêm, không giả danh ảnh tư liệu."
+    },
+    {
+      "beat": 8,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 130,
+      "duration_sec": 20,
+      "end_sec": 150,
+      "t_start": 130,
+      "t_end": 150,
+      "narration_display": "Mặt nạ được tìm thấy khoảng năm 1960 ở vùng Nayan gần Yogyakarta. Giá trị của nó không nằm ở một con số tiền chính thức, vì nguồn tra được không có định giá thống nhất; mất mát lớn nhất là chứng cứ lịch sử.",
+      "narration_tts": "Mặt nạ được tìm thấy khoảng năm một nghìn chín trăm sáu mươi ở vùng na-yan gần dô-gia-các-ta. Giá trị của nó không nằm ở một con số tiền chính thức, vì nguồn tra được không có định giá thống nhất; mất mát lớn nhất là chứng cứ lịch sử.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: hồi tưởng điện ảnh vùng đất gần Yogyakarta khoảng năm một nghìn chín trăm sáu mươi, ánh nắng xiên qua lớp đất và bóng người minh họa ở xa; chuyển cảnh mềm từ mặt nạ sang bệ trống."
+    },
+    {
+      "beat": 9,
+      "section": "Bảo tàng giữa Yogyakarta",
+      "start_sec": 150,
+      "duration_sec": 18,
+      "end_sec": 168,
+      "t_start": 150,
+      "t_end": 168,
+      "narration_display": "Trước khi mất mát được phát hiện, bảo tàng có buổi ghi hình của TVRI vào ngày 05/08/2010. Chi tiết tưởng như bình thường này về sau trở thành một mốc khiến người ta phải xét lại thời điểm vụ trộm.",
+      "narration_tts": "Trước khi mất mát được phát hiện, bảo tàng có buổi ghi hình của tê-vê-ê-rờ-i vào ngày năm tháng tám năm hai nghìn mười. Chi tiết tưởng như bình thường này về sau trở thành một mốc khiến người ta phải xét lại thời điểm vụ trộm.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: máy quay truyền hình minh họa trong phòng trưng bày, đèn quay quét qua tủ kính rồi tắt dần; không dùng clip đài truyền hình thật, không logo đọc được."
+    },
+    {
+      "beat": 10,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 168,
+      "duration_sec": 17,
+      "end_sec": 185,
+      "t_start": 168,
+      "t_end": 185,
+      "narration_display": "Tối 10/08/2010, bảo tàng có biểu diễn wayang kulit tới khoảng 22:00. Khi tiếng nhạc và bóng rối khép lại, không ai biết phòng vàng đã thay đổi từ lúc nào, hay sẽ thay đổi trong đêm đó.",
+      "narration_tts": "Tối mười tháng tám năm hai nghìn mười, bảo tàng có biểu diễn oa-dang cu-lít tới khoảng hai mươi hai giờ. Khi tiếng nhạc và bóng rối khép lại, không ai biết phòng vàng đã thay đổi từ lúc nào, hay sẽ thay đổi trong đêm đó.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: bóng rối wayang kulit chuyển động trên màn sáng, máy quay kéo từ sân khấu sang hành lang tối của bảo tàng; đổi cảnh rõ, không mặt khán giả thật."
+    },
+    {
+      "beat": 11,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 185,
+      "duration_sec": 18,
+      "end_sec": 203,
+      "t_start": 185,
+      "t_end": 203,
+      "narration_display": "Sáng thứ Tư 11/08/2010, khoảng 09:00 giờ địa phương, mất mát được phát hiện. Cửa hoặc thông gió của tủ kính mở, ngói bị xáo trộn, nhiều kính vỡ, và những hiện vật quý không còn ở vị trí cũ.",
+      "narration_tts": "Sáng thứ Tư mười một tháng tám năm hai nghìn mười, khoảng chín giờ địa phương, mất mát được phát hiện. Cửa hoặc thông gió của tủ kính mở, ngói bị xáo trộn, nhiều kính vỡ, và những hiện vật quý không còn ở vị trí cũ.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: tia nắng sáng lọt qua mái ngói xáo trộn xuống tủ kính vỡ, máy quay tilt từ trần xuống bệ trống; hiện trường minh họa, không máu me, không giật gân."
+    },
+    {
+      "beat": 12,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 203,
+      "duration_sec": 20,
+      "end_sec": 223,
+      "t_start": 203,
+      "t_end": 223,
+      "narration_display": "Tin tức năm 2010 cho biết hiện vật mất từ ba tủ kính trưng bày. Ba tủ kính bị phá không chỉ để lại khoảng trống, mà còn đặt câu hỏi vì sao một vụ xâm nhập như vậy không bị phát hiện ngay.",
+      "narration_tts": "Tin tức năm hai nghìn mười cho biết hiện vật mất từ ba tủ kính trưng bày. Ba tủ kính bị phá không chỉ để lại khoảng trống, mà còn đặt câu hỏi vì sao một vụ xâm nhập như vậy không bị phát hiện ngay.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: máy quay lia ngang ba tủ kính minh họa liên tiếp, mỗi tủ một khoảng trống khác nhau, ánh sáng thay đổi theo chuyển động; không slideshow ảnh tĩnh."
+    },
+    {
+      "beat": 13,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 223,
+      "duration_sec": 19,
+      "end_sec": 242,
+      "t_start": 223,
+      "t_end": 242,
+      "narration_display": "Cảnh sát Yogyakarta khi đó cho biết đã hỏi bốn cán bộ bảo tàng, trong đó có Martono. Ông nói hiện vật bị mất là bản gốc, không phải bản sao, một khẳng định khiến mức độ thiệt hại càng nặng hơn.",
+      "narration_tts": "Cảnh sát dô-gia-các-ta khi đó cho biết đã hỏi bốn cán bộ bảo tàng, trong đó có mar-tô-nô. Ông nói hiện vật bị mất là bản gốc, không phải bản sao, một khẳng định khiến mức độ thiệt hại càng nặng hơn.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: phòng làm việc điều tra minh họa, bốn chiếc ghế trống quanh bàn và hồ sơ khép kín, máy quay vòng chậm; không dựng chân dung người thật, không ám chỉ ai là thủ phạm."
+    },
+    {
+      "beat": 14,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 242,
+      "duration_sec": 19,
+      "end_sec": 261,
+      "t_start": 242,
+      "t_end": 261,
+      "narration_display": "Martono cũng nói camera CCTV đã cũ mười năm, thuộc loại thủ công và không bao phủ hết phòng. Nguồn sau này thống nhất rằng hệ thống báo động và CCTV khi xảy ra vụ việc không hoạt động hoặc đã tắt.",
+      "narration_tts": "Mar-tô-nô cũng nói ca-mê-ra giám sát đã cũ mười năm, thuộc loại thủ công và không bao phủ hết phòng. Nguồn sau này thống nhất rằng hệ thống báo động và ca-mê-ra giám sát khi xảy ra vụ việc không hoạt động hoặc đã tắt.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cận cảnh camera giám sát cũ minh họa quay chậm rồi dừng, màn hình điều khiển tối; máy quay rack focus từ ống kính sang phòng vàng trống."
+    },
+    {
+      "beat": 15,
+      "section": "Đêm wayang sáng phát hiện",
+      "start_sec": 261,
+      "duration_sec": 22,
+      "end_sec": 283,
+      "t_start": 261,
+      "t_end": 283,
+      "narration_display": "Không có nhân chứng trực tiếp lúc trộm, và các nguồn tổng hợp tra được nói khám nghiệm không tìm thấy dấu vân tay thủ phạm. Đường đột nhập qua cửa sổ nhỏ hay pendapa phía đông chỉ là tái dựng hiện trường, không phải kết luận tòa án.",
+      "narration_tts": "Không có nhân chứng trực tiếp lúc trộm, và các nguồn tổng hợp tra được nói khám nghiệm không tìm thấy dấu vân tay thủ phạm. Đường đột nhập qua cửa sổ nhỏ hay pen-đa-pa phía đông chỉ là tái dựng hiện trường, không phải kết luận tòa án.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: sơ đồ điện ảnh tái dựng cửa sổ nhỏ, song sắt và pendapa phía đông bằng đường sáng chuyển động trên mô hình bảo tàng; ghi rõ tái dựng minh họa, không trình bày như kết luận tòa án."
+    },
+    {
+      "beat": 16,
+      "section": "Ba con số không khớp",
+      "start_sec": 283,
+      "duration_sec": 18,
+      "end_sec": 301,
+      "t_start": 283,
+      "t_end": 301,
+      "narration_display": "Con số đầu tiên được báo chí và cảnh sát công bố vào tháng 08/2010 là 87 hiện vật. Đó là con số khiến công chúng hình dung ngay một kho báu lớn vừa bị lấy đi trong một đêm.",
+      "narration_tts": "Con số đầu tiên được báo chí và cảnh sát công bố vào tháng tám năm hai nghìn mười là tám mươi bảy hiện vật. Đó là con số khiến công chúng hình dung ngay một kho báu lớn vừa bị lấy đi trong một đêm.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: trang báo minh họa không chữ đọc được lật nhanh trong gió, máy quay đẩy vào khoảng trống của tủ kính; đồ họa con số do editor xử lý, không dùng ảnh báo thật."
+    },
+    {
+      "beat": 17,
+      "section": "Ba con số không khớp",
+      "start_sec": 301,
+      "duration_sec": 20,
+      "end_sec": 321,
+      "t_start": 301,
+      "t_end": 321,
+      "narration_display": "Sau đó, đội đánh giá chín người do Thống đốc Sri Sultan Hamengkubuwana X lập đã đếm lại và đưa ra con số 75. Phần chênh lệch được nói là thất lạc hoặc rải rác, chứ không đơn giản biến mất khỏi hồ sơ.",
+      "narration_tts": "Sau đó, đội đánh giá chín người do Thống đốc sri sun-tan ha-meng-cu-bu-ô-na mười lập đã đếm lại và đưa ra con số bảy mươi lăm. Phần chênh lệch được nói là thất lạc hoặc rải rác, chứ không đơn giản biến mất khỏi hồ sơ.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: bàn kiểm kê minh họa với các khay trống và thẻ đánh dấu được đặt xuống từng chiếc, máy quay top-shot chuyển động chậm; không mặt người thật."
+    },
+    {
+      "beat": 18,
+      "section": "Ba con số không khớp",
+      "start_sec": 321,
+      "duration_sec": 20,
+      "end_sec": 341,
+      "t_start": 321,
+      "t_end": 341,
+      "narration_display": "Về sau, nghiên cứu và luận văn năm 2018 cùng các tổng hợp hiện nay lại ghi 54 hiện vật. Danh sách chi tiết có 56 dòng, vì hai dòng cuối mang tên Mangkuk I và II có thể được bổ sung sau, chưa chắc chắn.",
+      "narration_tts": "Về sau, nghiên cứu và luận văn năm hai nghìn mười tám cùng các tổng hợp hiện nay lại ghi năm mươi bốn hiện vật. Danh sách chi tiết có năm mươi sáu dòng, vì hai dòng cuối mang tên mang-cúc một và hai có thể được bổ sung sau, chưa chắc chắn.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: máy quay trượt dọc danh sách kiểm kê minh họa bị làm mờ, dừng ở hai dòng cuối được khoanh sáng; không chữ thật đọc được, thể hiện sự chưa chắc chắn."
+    },
+    {
+      "beat": 19,
+      "section": "Ba con số không khớp",
+      "start_sec": 341,
+      "duration_sec": 18,
+      "end_sec": 359,
+      "t_start": 341,
+      "t_end": 359,
+      "narration_display": "Tổng lượng vàng thường được kể là khoảng 3 kg, gắn với 17 loại sưu tập vàng thế kỷ 8 đến thế kỷ 10. Nhưng đó là ước tính, không phải kết quả cân đo pháp y đã được công bố.",
+      "narration_tts": "Tổng lượng vàng thường được kể là khoảng ba ki-lô-gam, gắn với mười bảy loại sưu tập vàng thế kỷ tám đến thế kỷ mười. Nhưng đó là ước tính, không phải kết quả cân đo pháp y đã được công bố.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cân minh họa với các phiến vàng mô phỏng và kim cân dao động rồi dừng ở vùng mờ, máy quay cận cảnh; không khẳng định số đo pháp y."
+    },
+    {
+      "beat": 20,
+      "section": "Ba con số không khớp",
+      "start_sec": 359,
+      "duration_sec": 17,
+      "end_sec": 376,
+      "t_start": 359,
+      "t_end": 376,
+      "narration_display": "Đến năm 2016, trưởng bảo tàng vẫn nói 75 loại hiện vật, tổng khoảng 3 kg. Vì vậy, kể vụ này bằng một con số duy nhất sẽ làm mất đi chính điểm bất thường nhất của hồ sơ.",
+      "narration_tts": "Đến năm hai nghìn mười sáu, trưởng bảo tàng vẫn nói bảy mươi lăm loại hiện vật, tổng khoảng ba ki-lô-gam. Vì vậy, kể vụ này bằng một con số duy nhất sẽ làm mất đi chính điểm bất thường nhất của hồ sơ.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: phòng lưu trữ hồ sơ nhiều năm sau, ánh sáng cửa sổ quét qua các hộp tài liệu minh họa, máy quay dolly ngang; không dựng lời thoại người thật."
+    },
+    {
+      "beat": 21,
+      "section": "Ba con số không khớp",
+      "start_sec": 376,
+      "duration_sec": 18,
+      "end_sec": 394,
+      "t_start": 376,
+      "t_end": 394,
+      "narration_display": "Thời điểm trộm cũng không khóa chặt được. Giả thuyết chính là đêm 10 rạng 11/08/2010, nhưng trưởng bảo tàng năm 2016 nêu nghi vấn mất mát có thể xảy ra sớm hơn, sau buổi ghi hình TVRI ngày 05/08.",
+      "narration_tts": "Thời điểm trộm cũng không khóa chặt được. Giả thuyết chính là đêm mười rạng mười một tháng tám năm hai nghìn mười, nhưng trưởng bảo tàng năm hai nghìn mười sáu nêu nghi vấn mất mát có thể xảy ra sớm hơn, sau buổi ghi hình tê-vê-ê-rờ-i ngày năm tháng tám.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: đồng hồ minh họa và lịch tháng tám lật ngược trong ánh sáng điện ảnh, máy quay vòng quanh tủ kính trống; thể hiện hai mốc giả thuyết, không chốt giờ trộm."
+    },
+    {
+      "beat": 22,
+      "section": "Điều tra không kết luận",
+      "start_sec": 394,
+      "duration_sec": 19,
+      "end_sec": 413,
+      "t_start": 394,
+      "t_end": 413,
+      "narration_display": "Năm 2011, cảnh sát điều tra dấu hiệu bất thường và khả năng báo cáo mất cắp bị dàn dựng. Đó là hướng điều tra được báo chí ghi lại, không phải kết luận rằng vụ trộm chỉ là một màn kịch.",
+      "narration_tts": "Năm hai nghìn mười một, cảnh sát điều tra dấu hiệu bất thường và khả năng báo cáo mất cắp bị dàn dựng. Đó là hướng điều tra được báo chí ghi lại, không phải kết luận rằng vụ trộm chỉ là một màn kịch.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: bàn điều tra minh họa với ảnh hiện trường làm mờ và sợi dây nối các mốc thời gian, máy quay lia chậm; không nêu tên nghi phạm, không kết tội."
+    },
+    {
+      "beat": 23,
+      "section": "Điều tra không kết luận",
+      "start_sec": 413,
+      "duration_sec": 20,
+      "end_sec": 433,
+      "t_start": 413,
+      "t_end": 433,
+      "narration_display": "Khoảng năm 2013, nghi vấn thu hẹp vào hai nhân viên vì báo động và CCTV bị nghi cố ý tắt. Tuy nhiên, nguồn tra được không có cáo buộc chính thức hay bản án, nên nghi vấn không thể kể thành tội danh.",
+      "narration_tts": "Khoảng năm hai nghìn mười ba, nghi vấn thu hẹp vào hai nhân viên vì báo động và ca-mê-ra giám sát bị nghi cố ý tắt. Tuy nhiên, nguồn tra được không có cáo buộc chính thức hay bản án, nên nghi vấn không thể kể thành tội danh.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: công tắc báo động minh họa trong bóng tối và camera dừng chuyển động, máy quay cận cảnh rồi kéo ra hành lang trống; không chỉ mặt nhân viên nào."
+    },
+    {
+      "beat": 24,
+      "section": "Điều tra không kết luận",
+      "start_sec": 433,
+      "duration_sec": 17,
+      "end_sec": 450,
+      "t_start": 433,
+      "t_end": 450,
+      "narration_display": "Vì vậy, không cá nhân nào trong câu chuyện này được nêu là thủ phạm. Những người được hỏi, phát hiện, báo cáo hay phát biểu trước báo chí chỉ giữ đúng vai trò đó trong nguồn, không hơn.",
+      "narration_tts": "Vì vậy, không cá nhân nào trong câu chuyện này được nêu là thủ phạm. Những người được hỏi, phát hiện, báo cáo hay phát biểu trước báo chí chỉ giữ đúng vai trò đó trong nguồn, không hơn.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: các thẻ vai trò minh họa trên bàn hồ sơ được lật úp, máy quay hạ thấp ngang mặt bàn; không chân dung, không ám chỉ tội lỗi."
+    },
+    {
+      "beat": 25,
+      "section": "Điều tra không kết luận",
+      "start_sec": 450,
+      "duration_sec": 20,
+      "end_sec": 470,
+      "t_start": 450,
+      "t_end": 470,
+      "narration_display": "Một bài viết năm 2023 còn nêu nghi vấn mười lăm nhân viên thông đồng, với bốn người chính. Nhưng chi tiết ấy chưa có hồ sơ công bố để đối chiếu, nên chỉ có thể nhắc như một tuyên bố chưa được kiểm chứng.",
+      "narration_tts": "Một bài viết năm hai nghìn hai mươi ba còn nêu nghi vấn mười lăm nhân viên thông đồng, với bốn người chính. Nhưng chi tiết ấy chưa có hồ sơ công bố để đối chiếu, nên chỉ có thể nhắc như một tuyên bố chưa được kiểm chứng.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: màn hình bài viết minh họa bị làm mờ toàn bộ chữ, dấu hỏi đồ họa của editor xuất hiện rồi tan; không trình bày nghi vấn như sự thật."
+    },
+    {
+      "beat": 26,
+      "section": "Điều tra không kết luận",
+      "start_sec": 470,
+      "duration_sec": 19,
+      "end_sec": 489,
+      "t_start": 470,
+      "t_end": 489,
+      "narration_display": "Chợ đen quốc tế, nhà sưu tập tư nhân hay mạng lưới tiêu thụ cũng chỉ là nghi vấn của quan chức và nhà vận động. Chưa có hiện vật thu hồi hay bản án nào chứng minh đường đi của kho vàng.",
+      "narration_tts": "Chợ đen quốc tế, nhà sưu tập tư nhân hay mạng lưới tiêu thụ cũng chỉ là nghi vấn của quan chức và nhà vận động. Chưa có hiện vật thu hồi hay bản án nào chứng minh đường đi của kho vàng.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: bản đồ thế giới minh họa tối, các tuyến sáng đứt đoạn rồi tắt trước khi tới đích; thể hiện nghi vấn chưa chứng minh, không khẳng định đường tiêu thụ."
+    },
+    {
+      "beat": 27,
+      "section": "Điều tra không kết luận",
+      "start_sec": 489,
+      "duration_sec": 17,
+      "end_sec": 506,
+      "t_start": 489,
+      "t_end": 506,
+      "narration_display": "Điều tra được coi là đình trệ từ năm 2014. Khi trả lời phỏng vấn ngày 07/01/2016, trưởng bảo tàng Riharyani dùng cụm jalan di tempat, nghĩa là dậm chân tại chỗ, để nói về tiến triển vụ việc.",
+      "narration_tts": "Điều tra được coi là đình trệ từ năm hai nghìn mười bốn. Khi trả lời phỏng vấn ngày bảy tháng một năm hai nghìn mười sáu, trưởng bảo tàng ri-ha-ry-a-ni dùng cụm gia-lan đi tem-pát, nghĩa là dậm chân tại chỗ, để nói về tiến triển vụ việc.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: hành lang bảo tàng vắng qua nhiều mùa ánh sáng thay đổi trên cùng một khung hình chuyển động chậm; không dựng chân dung trưởng bảo tàng."
+    },
+    {
+      "beat": 28,
+      "section": "Nghìn ngày chờ đợi",
+      "start_sec": 506,
+      "duration_sec": 18,
+      "end_sec": 524,
+      "t_start": 506,
+      "t_end": 524,
+      "narration_display": "Ngoài phòng trưng bày, vụ mất mát không bị lãng quên ngay. Giai đoạn 2010 đến 2011 có biểu tình, và MADYA, tổ chức vận động bảo vệ di sản văn hóa, liên tục lên tiếng đòi làm rõ trách nhiệm.",
+      "narration_tts": "Ngoài phòng trưng bày, vụ mất mát không bị lãng quên ngay. Giai đoạn hai nghìn mười đến hai nghìn mười một có biểu tình, và mát-đa, tổ chức vận động bảo vệ di sản văn hóa, liên tục lên tiếng đòi làm rõ trách nhiệm.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: đoàn người minh họa cầm biểu ngữ trắng không chữ trước bảo tàng, máy quay crane nâng cao; không dùng ảnh biểu tình thật, không mặt nhận diện."
+    },
+    {
+      "beat": 29,
+      "section": "Nghìn ngày chờ đợi",
+      "start_sec": 524,
+      "duration_sec": 18,
+      "end_sec": 542,
+      "t_start": 524,
+      "t_end": 542,
+      "narration_display": "Tháng 05/2013, lễ selametan nyewu được tổ chức để kỷ niệm 1000 ngày mất hiện vật. Một nghi lễ tưởng nhớ cho đồ vật vô tri cho thấy kho vàng đã trở thành vết thương của ký ức cộng đồng.",
+      "narration_tts": "Tháng năm năm hai nghìn mười ba, lễ sơ-la-mơ-tan nheo-u được tổ chức để kỷ niệm một nghìn ngày mất hiện vật. Một nghi lễ tưởng nhớ cho đồ vật vô tri cho thấy kho vàng đã trở thành vết thương của ký ức cộng đồng.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: nến và hoa minh họa đặt trước bệ trưng bày trống trong ánh sáng hoàng hôn, máy quay vòng chậm; trang nghiêm, không giật gân."
+    },
+    {
+      "beat": 30,
+      "section": "Nghìn ngày chờ đợi",
+      "start_sec": 542,
+      "duration_sec": 19,
+      "end_sec": 561,
+      "t_start": 542,
+      "t_end": 561,
+      "narration_display": "Khảo sát của MADYA năm 2013 cho thấy đa số người dân DIY không hài lòng với cách xử lý vụ việc. Đó là kết quả khảo sát của tổ chức vận động, và cần được hiểu đúng trong giới hạn ấy.",
+      "narration_tts": "Khảo sát của mát-đa năm hai nghìn mười ba cho thấy đa số người dân đê-i-oai không hài lòng với cách xử lý vụ việc. Đó là kết quả khảo sát của tổ chức vận động, và cần được hiểu đúng trong giới hạn ấy.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: phiếu khảo sát minh họa không chữ được xếp thành chồng trên bàn, máy quay top-shot lia qua; không bịa biểu đồ phần trăm."
+    },
+    {
+      "beat": 31,
+      "section": "Nghìn ngày chờ đợi",
+      "start_sec": 561,
+      "duration_sec": 17,
+      "end_sec": 578,
+      "t_start": 561,
+      "t_end": 578,
+      "narration_display": "Tháng 12/2018, Barahmus DIY hy vọng Polda nâng cấp vụ việc lên type A để tạo lại động lực điều tra. Hy vọng ấy cho thấy hồ sơ chưa bị cộng đồng chấp nhận là đã khép lại.",
+      "narration_tts": "Tháng mười hai năm hai nghìn mười tám, ba-rát-mút đê-i-oai hy vọng pôn-đa nâng cấp vụ việc lên loại a để tạo lại động lực điều tra. Hy vọng ấy cho thấy hồ sơ chưa bị cộng đồng chấp nhận là đã khép lại.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: hộp hồ sơ minh họa được mở lại dưới đèn bàn, bụi sáng bay trong vệt nắng, máy quay đẩy chậm vào khoảng trống của tủ kính ở hậu cảnh."
+    },
+    {
+      "beat": 32,
+      "section": "Nghìn ngày chờ đợi",
+      "start_sec": 578,
+      "duration_sec": 22,
+      "end_sec": 600,
+      "t_start": 578,
+      "t_end": 600,
+      "narration_display": "Về pháp lý, luật di sản cho phép xóa hiện vật khỏi đăng ký quốc gia nếu mất sáu năm không tìm thấy, nhưng không tự động xóa sạch. Cần quyết định của bộ trưởng theo khuyến nghị hội đồng chuyên gia, và dữ liệu đăng ký không bị xóa.",
+      "narration_tts": "Về pháp lý, luật di sản cho phép xóa hiện vật khỏi đăng ký quốc gia nếu mất sáu năm không tìm thấy, nhưng không tự động xóa sạch. Cần quyết định của bộ trưởng theo khuyến nghị hội đồng chuyên gia, và dữ liệu đăng ký không bị xóa.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cuốn luật minh họa không chữ đọc được mở dưới ánh đèn, con dấu để cạnh nhưng không đóng xuống; máy quay cận cảnh chuyển sang tủ trống."
+    },
+    {
+      "beat": 33,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 600,
+      "duration_sec": 18,
+      "end_sec": 618,
+      "t_start": 600,
+      "t_end": 618,
+      "narration_display": "Sau vụ trộm, bảo tàng lắp thêm camera, báo động chống trộm và thêm bảo vệ; nguồn tổng hợp nói có 22 camera. Một bài tạp chí năm 2021 cho biết phòng vàng không còn trưng bày vàng như trước.",
+      "narration_tts": "Sau vụ trộm, bảo tàng lắp thêm ca-mê-ra, báo động chống trộm và thêm bảo vệ; nguồn tổng hợp nói có hai mươi hai ca-mê-ra. Một bài tạp chí năm hai nghìn hai mươi mốt cho biết phòng vàng không còn trưng bày vàng như trước.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: dãy camera mới minh họa quay đồng loạt trong hành lang, máy quay tracking ngược hướng quét; phòng vàng phía xa trống và sáng lạnh hơn trước."
+    },
+    {
+      "beat": 34,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 618,
+      "duration_sec": 20,
+      "end_sec": 638,
+      "t_start": 618,
+      "t_end": 638,
+      "narration_display": "Trong các nguồn tra được tới năm 2023, vụ Sonobudoyo vẫn chưa được phá và hiện vật chưa thu hồi. Chưa tìm thấy bản án hay thông cáo chính thức riêng về vụ trộm để khép lại câu chuyện bằng một kết luận pháp lý.",
+      "narration_tts": "Trong các nguồn tra được tới năm hai nghìn hai mươi ba, vụ sô-nô-bu-đô-yô vẫn chưa được phá và hiện vật chưa thu hồi. Chưa tìm thấy bản án hay thông cáo chính thức riêng về vụ trộm để khép lại câu chuyện bằng một kết luận pháp lý.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: tủ hồ sơ minh họa khép hờ, ngăn kéo trống trượt ra rồi dừng, máy quay kéo lùi; không bịa văn bản tòa án hay thông cáo."
+    },
+    {
+      "beat": 35,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 638,
+      "duration_sec": 16,
+      "end_sec": 654,
+      "t_start": 638,
+      "t_end": 654,
+      "narration_display": "Bí ẩn Sonobudoyo vì thế có hai lớp: kho vàng đã đi đâu, và vì sao một bảo tàng lớn không thể chốt chắc mình đã mất bao nhiêu, mất từ khi nào, qua con đường nào.",
+      "narration_tts": "Bí ẩn sô-nô-bu-đô-yô vì thế có hai lớp: kho vàng đã đi đâu, và vì sao một bảo tàng lớn không thể chốt chắc mình đã mất bao nhiêu, mất từ khi nào, qua con đường nào.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: máy quay vòng quanh bệ mặt nạ trống, ba lớp phản chiếu kính chồng lên nhau rồi tách ra; đổi cảnh rõ, giữ nhịp điện ảnh chậm."
+    },
+    {
+      "beat": 36,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 654,
+      "duration_sec": 24,
+      "end_sec": 678,
+      "t_start": 654,
+      "t_end": 678,
+      "narration_display": "Cho đến khi hiện vật xuất hiện trở lại hoặc hồ sơ chính thức được công bố, mặt nạ vàng Nayan vẫn chỉ còn trong ký ức và danh mục. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+      "narration_tts": "Cho đến khi hiện vật xuất hiện trở lại hoặc hồ sơ chính thức được công bố, mặt nạ vàng na-yan vẫn chỉ còn trong ký ức và danh mục. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+      "visual": "Cinematic Film (rules_movie_life v3.18 M-12); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; ảnh minh họa phải ghi rõ",
+      "visual_prompt": "Cinematic Film: cảnh cuối kéo lùi từ bệ trống ra toàn cảnh phòng vàng, ánh sáng tắt dần nhưng không dùng outro; CTA trung lập xuất hiện ở khâu dựng, không đọc cứng tên kênh."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "87, 75 hay 54 hiện vật?",
+      "beat_range": [
+        1,
+        3
+      ],
+      "start_sec": 0,
+      "end_sec": 57,
+      "duration_sec": 57,
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "87, 75 hay 54 hiện vật?",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Đêm wayang, sáng kính vỡ",
+      "beat_range": [
+        10,
+        12
+      ],
+      "start_sec": 168,
+      "end_sec": 223,
+      "duration_sec": 55,
+      "start_beat": 10,
+      "end_beat": 12,
+      "hook_title": "Đêm wayang, sáng kính vỡ",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Ba con số không khớp",
+      "beat_range": [
+        16,
+        18
+      ],
+      "start_sec": 283,
+      "end_sec": 341,
+      "duration_sec": 58,
+      "start_beat": 16,
+      "end_beat": 18,
+      "hook_title": "Ba con số không khớp",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Nghi vấn không thành bản án",
+      "beat_range": [
+        22,
+        24
+      ],
+      "start_sec": 394,
+      "end_sec": 450,
+      "duration_sec": 56,
+      "start_beat": 22,
+      "end_beat": 24,
+      "hook_title": "Nghi vấn không thành bản án",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "1000 ngày chờ kho vàng",
+      "beat_range": [
+        28,
+        30
+      ],
+      "start_sec": 506,
+      "end_sec": 561,
+      "duration_sec": 55,
+      "start_beat": 28,
+      "end_beat": 30,
+      "hook_title": "1000 ngày chờ kho vàng",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Mặt nạ vàng vẫn mất tích",
+      "beat_range": [
+        33,
+        35
+      ],
+      "start_sec": 600,
+      "end_sec": 654,
+      "duration_sec": 54,
+      "start_beat": 33,
+      "end_beat": 35,
+      "hook_title": "Mặt nạ vàng vẫn mất tích",
+      "cta_text": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    }
+  ],
+  "full_script": "Một mặt nạ vàng nguyên vẹn cùng hàng chục hiện vật nghìn năm tuổi biến mất khỏi phòng vàng của bảo tàng Sonobudoyo. Sáng hôm sau chỉ còn kính vỡ, còn camera cũ không ghi lại được khoảnh khắc quyết định. Điều lạ hơn là con số mất mát cứ thay đổi theo thời gian: ban đầu là 87 hiện vật, sau đó thành 75, rồi nghiên cứu về sau lại ghi 54. Ngay cả số lượng bị mất cũng trở thành một bí ẩn. Vụ việc được nhiều nguồn coi là vụ mất sưu tập bảo tàng lớn nhất lịch sử Indonesia. Nhưng hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, và thời điểm trộm chính xác đến nay vẫn chưa chắc chắn. Bảo tàng Sonobudoyo nằm ở Yogyakarta, gần cung điện Yogyakarta, và được khánh thành ngày 06/11/1935. Đây không phải một kho chứa vô danh, mà là nơi lưu giữ những lớp lịch sử lâu đời của vùng đất này. Phòng sưu tập vàng nằm ở phần giữa bảo tàng. Theo lời cán bộ được báo chí ghi lại năm 2010, phòng này không mở tự do cho khách; khi được phép vào, khách phải có bảo vệ đi kèm. Hiện vật bị mất chủ yếu là vàng thời Mataram Kuno và Majapahit, thuộc thế kỷ 8 đến thế kỷ 10. Trong số đó có trang sức vàng, lá và phiến vàng, tượng, cùng một phần nhỏ bằng đồng và bạc. Vật biểu tượng là Topeng Emas Nayan, mặt nạ vàng Nayan. Nó được mô tả là mặt nạ vàng nguyên vẹn duy nhất thuộc sở hữu bảo tàng ở Indonesia vào thời điểm đó, kích thước khoảng 15 x 10 cm, nặng 73 g. Mặt nạ được tìm thấy khoảng năm 1960 ở vùng Nayan gần Yogyakarta. Giá trị của nó không nằm ở một con số tiền chính thức, vì nguồn tra được không có định giá thống nhất; mất mát lớn nhất là chứng cứ lịch sử. Trước khi mất mát được phát hiện, bảo tàng có buổi ghi hình của TVRI vào ngày 05/08/2010. Chi tiết tưởng như bình thường này về sau trở thành một mốc khiến người ta phải xét lại thời điểm vụ trộm. Tối 10/08/2010, bảo tàng có biểu diễn wayang kulit tới khoảng 22:00. Khi tiếng nhạc và bóng rối khép lại, không ai biết phòng vàng đã thay đổi từ lúc nào, hay sẽ thay đổi trong đêm đó. Sáng thứ Tư 11/08/2010, khoảng 09:00 giờ địa phương, mất mát được phát hiện. Cửa hoặc thông gió của tủ kính mở, ngói bị xáo trộn, nhiều kính vỡ, và những hiện vật quý không còn ở vị trí cũ. Tin tức năm 2010 cho biết hiện vật mất từ ba tủ kính trưng bày. Ba tủ kính bị phá không chỉ để lại khoảng trống, mà còn đặt câu hỏi vì sao một vụ xâm nhập như vậy không bị phát hiện ngay. Cảnh sát Yogyakarta khi đó cho biết đã hỏi bốn cán bộ bảo tàng, trong đó có Martono. Ông nói hiện vật bị mất là bản gốc, không phải bản sao, một khẳng định khiến mức độ thiệt hại càng nặng hơn. Martono cũng nói camera CCTV đã cũ mười năm, thuộc loại thủ công và không bao phủ hết phòng. Nguồn sau này thống nhất rằng hệ thống báo động và CCTV khi xảy ra vụ việc không hoạt động hoặc đã tắt. Không có nhân chứng trực tiếp lúc trộm, và các nguồn tổng hợp tra được nói khám nghiệm không tìm thấy dấu vân tay thủ phạm. Đường đột nhập qua cửa sổ nhỏ hay pendapa phía đông chỉ là tái dựng hiện trường, không phải kết luận tòa án. Con số đầu tiên được báo chí và cảnh sát công bố vào tháng 08/2010 là 87 hiện vật. Đó là con số khiến công chúng hình dung ngay một kho báu lớn vừa bị lấy đi trong một đêm. Sau đó, đội đánh giá chín người do Thống đốc Sri Sultan Hamengkubuwana X lập đã đếm lại và đưa ra con số 75. Phần chênh lệch được nói là thất lạc hoặc rải rác, chứ không đơn giản biến mất khỏi hồ sơ. Về sau, nghiên cứu và luận văn năm 2018 cùng các tổng hợp hiện nay lại ghi 54 hiện vật. Danh sách chi tiết có 56 dòng, vì hai dòng cuối mang tên Mangkuk I và II có thể được bổ sung sau, chưa chắc chắn. Tổng lượng vàng thường được kể là khoảng 3 kg, gắn với 17 loại sưu tập vàng thế kỷ 8 đến thế kỷ 10. Nhưng đó là ước tính, không phải kết quả cân đo pháp y đã được công bố. Đến năm 2016, trưởng bảo tàng vẫn nói 75 loại hiện vật, tổng khoảng 3 kg. Vì vậy, kể vụ này bằng một con số duy nhất sẽ làm mất đi chính điểm bất thường nhất của hồ sơ. Thời điểm trộm cũng không khóa chặt được. Giả thuyết chính là đêm 10 rạng 11/08/2010, nhưng trưởng bảo tàng năm 2016 nêu nghi vấn mất mát có thể xảy ra sớm hơn, sau buổi ghi hình TVRI ngày 05/08. Năm 2011, cảnh sát điều tra dấu hiệu bất thường và khả năng báo cáo mất cắp bị dàn dựng. Đó là hướng điều tra được báo chí ghi lại, không phải kết luận rằng vụ trộm chỉ là một màn kịch. Khoảng năm 2013, nghi vấn thu hẹp vào hai nhân viên vì báo động và CCTV bị nghi cố ý tắt. Tuy nhiên, nguồn tra được không có cáo buộc chính thức hay bản án, nên nghi vấn không thể kể thành tội danh. Vì vậy, không cá nhân nào trong câu chuyện này được nêu là thủ phạm. Những người được hỏi, phát hiện, báo cáo hay phát biểu trước báo chí chỉ giữ đúng vai trò đó trong nguồn, không hơn. Một bài viết năm 2023 còn nêu nghi vấn mười lăm nhân viên thông đồng, với bốn người chính. Nhưng chi tiết ấy chưa có hồ sơ công bố để đối chiếu, nên chỉ có thể nhắc như một tuyên bố chưa được kiểm chứng. Chợ đen quốc tế, nhà sưu tập tư nhân hay mạng lưới tiêu thụ cũng chỉ là nghi vấn của quan chức và nhà vận động. Chưa có hiện vật thu hồi hay bản án nào chứng minh đường đi của kho vàng. Điều tra được coi là đình trệ từ năm 2014. Khi trả lời phỏng vấn ngày 07/01/2016, trưởng bảo tàng Riharyani dùng cụm jalan di tempat, nghĩa là dậm chân tại chỗ, để nói về tiến triển vụ việc. Ngoài phòng trưng bày, vụ mất mát không bị lãng quên ngay. Giai đoạn 2010 đến 2011 có biểu tình, và MADYA, tổ chức vận động bảo vệ di sản văn hóa, liên tục lên tiếng đòi làm rõ trách nhiệm. Tháng 05/2013, lễ selametan nyewu được tổ chức để kỷ niệm 1000 ngày mất hiện vật. Một nghi lễ tưởng nhớ cho đồ vật vô tri cho thấy kho vàng đã trở thành vết thương của ký ức cộng đồng. Khảo sát của MADYA năm 2013 cho thấy đa số người dân DIY không hài lòng với cách xử lý vụ việc. Đó là kết quả khảo sát của tổ chức vận động, và cần được hiểu đúng trong giới hạn ấy. Tháng 12/2018, Barahmus DIY hy vọng Polda nâng cấp vụ việc lên type A để tạo lại động lực điều tra. Hy vọng ấy cho thấy hồ sơ chưa bị cộng đồng chấp nhận là đã khép lại. Về pháp lý, luật di sản cho phép xóa hiện vật khỏi đăng ký quốc gia nếu mất sáu năm không tìm thấy, nhưng không tự động xóa sạch. Cần quyết định của bộ trưởng theo khuyến nghị hội đồng chuyên gia, và dữ liệu đăng ký không bị xóa. Sau vụ trộm, bảo tàng lắp thêm camera, báo động chống trộm và thêm bảo vệ; nguồn tổng hợp nói có 22 camera. Một bài tạp chí năm 2021 cho biết phòng vàng không còn trưng bày vàng như trước. Trong các nguồn tra được tới năm 2023, vụ Sonobudoyo vẫn chưa được phá và hiện vật chưa thu hồi. Chưa tìm thấy bản án hay thông cáo chính thức riêng về vụ trộm để khép lại câu chuyện bằng một kết luận pháp lý. Bí ẩn Sonobudoyo vì thế có hai lớp: kho vàng đã đi đâu, và vì sao một bảo tàng lớn không thể chốt chắc mình đã mất bao nhiêu, mất từ khi nào, qua con đường nào. Cho đến khi hiện vật xuất hiện trở lại hoặc hồ sơ chính thức được công bố, mặt nạ vàng Nayan vẫn chỉ còn trong ký ức và danh mục. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "full_script_tts": "Một mặt nạ vàng nguyên vẹn cùng hàng chục hiện vật nghìn năm tuổi biến mất khỏi phòng vàng của bảo tàng sô-nô-bu-đô-yô. Sáng hôm sau chỉ còn kính vỡ, còn ca-mê-ra cũ không ghi lại được khoảnh khắc quyết định. Điều lạ hơn là con số mất mát cứ thay đổi theo thời gian: ban đầu là tám mươi bảy hiện vật, sau đó thành bảy mươi lăm, rồi nghiên cứu về sau lại ghi năm mươi bốn. Ngay cả số lượng bị mất cũng trở thành một bí ẩn. Vụ việc được nhiều nguồn coi là vụ mất sưu tập bảo tàng lớn nhất lịch sử in-đô-nê-xi-a. Nhưng hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, và thời điểm trộm chính xác đến nay vẫn chưa chắc chắn. Bảo tàng sô-nô-bu-đô-yô nằm ở dô-gia-các-ta, gần cung điện dô-gia-các-ta, và được khánh thành ngày sáu tháng mười một năm một nghìn chín trăm ba mươi lăm. Đây không phải một kho chứa vô danh, mà là nơi lưu giữ những lớp lịch sử lâu đời của vùng đất này. Phòng sưu tập vàng nằm ở phần giữa bảo tàng. Theo lời cán bộ được báo chí ghi lại năm hai nghìn mười, phòng này không mở tự do cho khách; khi được phép vào, khách phải có bảo vệ đi kèm. Hiện vật bị mất chủ yếu là vàng thời ma-ta-ram cu-nô và ma-gia-pa-hít, thuộc thế kỷ tám đến thế kỷ mười. Trong số đó có trang sức vàng, lá và phiến vàng, tượng, cùng một phần nhỏ bằng đồng và bạc. Vật biểu tượng là tô-peng ê-mát na-yan, mặt nạ vàng na-yan. Nó được mô tả là mặt nạ vàng nguyên vẹn duy nhất thuộc sở hữu bảo tàng ở in-đô-nê-xi-a vào thời điểm đó, kích thước khoảng mười lăm nhân mười xăng-ti-mét, nặng bảy mươi ba gam. Mặt nạ được tìm thấy khoảng năm một nghìn chín trăm sáu mươi ở vùng na-yan gần dô-gia-các-ta. Giá trị của nó không nằm ở một con số tiền chính thức, vì nguồn tra được không có định giá thống nhất; mất mát lớn nhất là chứng cứ lịch sử. Trước khi mất mát được phát hiện, bảo tàng có buổi ghi hình của tê-vê-ê-rờ-i vào ngày năm tháng tám năm hai nghìn mười. Chi tiết tưởng như bình thường này về sau trở thành một mốc khiến người ta phải xét lại thời điểm vụ trộm. Tối mười tháng tám năm hai nghìn mười, bảo tàng có biểu diễn oa-dang cu-lít tới khoảng hai mươi hai giờ. Khi tiếng nhạc và bóng rối khép lại, không ai biết phòng vàng đã thay đổi từ lúc nào, hay sẽ thay đổi trong đêm đó. Sáng thứ Tư mười một tháng tám năm hai nghìn mười, khoảng chín giờ địa phương, mất mát được phát hiện. Cửa hoặc thông gió của tủ kính mở, ngói bị xáo trộn, nhiều kính vỡ, và những hiện vật quý không còn ở vị trí cũ. Tin tức năm hai nghìn mười cho biết hiện vật mất từ ba tủ kính trưng bày. Ba tủ kính bị phá không chỉ để lại khoảng trống, mà còn đặt câu hỏi vì sao một vụ xâm nhập như vậy không bị phát hiện ngay. Cảnh sát dô-gia-các-ta khi đó cho biết đã hỏi bốn cán bộ bảo tàng, trong đó có mar-tô-nô. Ông nói hiện vật bị mất là bản gốc, không phải bản sao, một khẳng định khiến mức độ thiệt hại càng nặng hơn. Mar-tô-nô cũng nói ca-mê-ra giám sát đã cũ mười năm, thuộc loại thủ công và không bao phủ hết phòng. Nguồn sau này thống nhất rằng hệ thống báo động và ca-mê-ra giám sát khi xảy ra vụ việc không hoạt động hoặc đã tắt. Không có nhân chứng trực tiếp lúc trộm, và các nguồn tổng hợp tra được nói khám nghiệm không tìm thấy dấu vân tay thủ phạm. Đường đột nhập qua cửa sổ nhỏ hay pen-đa-pa phía đông chỉ là tái dựng hiện trường, không phải kết luận tòa án. Con số đầu tiên được báo chí và cảnh sát công bố vào tháng tám năm hai nghìn mười là tám mươi bảy hiện vật. Đó là con số khiến công chúng hình dung ngay một kho báu lớn vừa bị lấy đi trong một đêm. Sau đó, đội đánh giá chín người do Thống đốc sri sun-tan ha-meng-cu-bu-ô-na mười lập đã đếm lại và đưa ra con số bảy mươi lăm. Phần chênh lệch được nói là thất lạc hoặc rải rác, chứ không đơn giản biến mất khỏi hồ sơ. Về sau, nghiên cứu và luận văn năm hai nghìn mười tám cùng các tổng hợp hiện nay lại ghi năm mươi bốn hiện vật. Danh sách chi tiết có năm mươi sáu dòng, vì hai dòng cuối mang tên mang-cúc một và hai có thể được bổ sung sau, chưa chắc chắn. Tổng lượng vàng thường được kể là khoảng ba ki-lô-gam, gắn với mười bảy loại sưu tập vàng thế kỷ tám đến thế kỷ mười. Nhưng đó là ước tính, không phải kết quả cân đo pháp y đã được công bố. Đến năm hai nghìn mười sáu, trưởng bảo tàng vẫn nói bảy mươi lăm loại hiện vật, tổng khoảng ba ki-lô-gam. Vì vậy, kể vụ này bằng một con số duy nhất sẽ làm mất đi chính điểm bất thường nhất của hồ sơ. Thời điểm trộm cũng không khóa chặt được. Giả thuyết chính là đêm mười rạng mười một tháng tám năm hai nghìn mười, nhưng trưởng bảo tàng năm hai nghìn mười sáu nêu nghi vấn mất mát có thể xảy ra sớm hơn, sau buổi ghi hình tê-vê-ê-rờ-i ngày năm tháng tám. Năm hai nghìn mười một, cảnh sát điều tra dấu hiệu bất thường và khả năng báo cáo mất cắp bị dàn dựng. Đó là hướng điều tra được báo chí ghi lại, không phải kết luận rằng vụ trộm chỉ là một màn kịch. Khoảng năm hai nghìn mười ba, nghi vấn thu hẹp vào hai nhân viên vì báo động và ca-mê-ra giám sát bị nghi cố ý tắt. Tuy nhiên, nguồn tra được không có cáo buộc chính thức hay bản án, nên nghi vấn không thể kể thành tội danh. Vì vậy, không cá nhân nào trong câu chuyện này được nêu là thủ phạm. Những người được hỏi, phát hiện, báo cáo hay phát biểu trước báo chí chỉ giữ đúng vai trò đó trong nguồn, không hơn. Một bài viết năm hai nghìn hai mươi ba còn nêu nghi vấn mười lăm nhân viên thông đồng, với bốn người chính. Nhưng chi tiết ấy chưa có hồ sơ công bố để đối chiếu, nên chỉ có thể nhắc như một tuyên bố chưa được kiểm chứng. Chợ đen quốc tế, nhà sưu tập tư nhân hay mạng lưới tiêu thụ cũng chỉ là nghi vấn của quan chức và nhà vận động. Chưa có hiện vật thu hồi hay bản án nào chứng minh đường đi của kho vàng. Điều tra được coi là đình trệ từ năm hai nghìn mười bốn. Khi trả lời phỏng vấn ngày bảy tháng một năm hai nghìn mười sáu, trưởng bảo tàng ri-ha-ry-a-ni dùng cụm gia-lan đi tem-pát, nghĩa là dậm chân tại chỗ, để nói về tiến triển vụ việc. Ngoài phòng trưng bày, vụ mất mát không bị lãng quên ngay. Giai đoạn hai nghìn mười đến hai nghìn mười một có biểu tình, và mát-đa, tổ chức vận động bảo vệ di sản văn hóa, liên tục lên tiếng đòi làm rõ trách nhiệm. Tháng năm năm hai nghìn mười ba, lễ sơ-la-mơ-tan nheo-u được tổ chức để kỷ niệm một nghìn ngày mất hiện vật. Một nghi lễ tưởng nhớ cho đồ vật vô tri cho thấy kho vàng đã trở thành vết thương của ký ức cộng đồng. Khảo sát của mát-đa năm hai nghìn mười ba cho thấy đa số người dân đê-i-oai không hài lòng với cách xử lý vụ việc. Đó là kết quả khảo sát của tổ chức vận động, và cần được hiểu đúng trong giới hạn ấy. Tháng mười hai năm hai nghìn mười tám, ba-rát-mút đê-i-oai hy vọng pôn-đa nâng cấp vụ việc lên loại a để tạo lại động lực điều tra. Hy vọng ấy cho thấy hồ sơ chưa bị cộng đồng chấp nhận là đã khép lại. Về pháp lý, luật di sản cho phép xóa hiện vật khỏi đăng ký quốc gia nếu mất sáu năm không tìm thấy, nhưng không tự động xóa sạch. Cần quyết định của bộ trưởng theo khuyến nghị hội đồng chuyên gia, và dữ liệu đăng ký không bị xóa. Sau vụ trộm, bảo tàng lắp thêm ca-mê-ra, báo động chống trộm và thêm bảo vệ; nguồn tổng hợp nói có hai mươi hai ca-mê-ra. Một bài tạp chí năm hai nghìn hai mươi mốt cho biết phòng vàng không còn trưng bày vàng như trước. Trong các nguồn tra được tới năm hai nghìn hai mươi ba, vụ sô-nô-bu-đô-yô vẫn chưa được phá và hiện vật chưa thu hồi. Chưa tìm thấy bản án hay thông cáo chính thức riêng về vụ trộm để khép lại câu chuyện bằng một kết luận pháp lý. Bí ẩn sô-nô-bu-đô-yô vì thế có hai lớp: kho vàng đã đi đâu, và vì sao một bảo tàng lớn không thể chốt chắc mình đã mất bao nhiêu, mất từ khi nào, qua con đường nào. Cho đến khi hiện vật xuất hiện trở lại hoặc hồ sơ chính thức được công bố, mặt nạ vàng na-yan vẫn chỉ còn trong ký ức và danh mục. Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+  "cta_cue": {
+    "cta_cue_display": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "cta_cue_tts": "Nếu muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "position": "Cuối beat 36",
+    "note": "Kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh."
+  },
+  "hook_title": "Mặt nạ vàng biến mất, ba con số không khớp",
+  "written_by": "writer",
+  "ref": "Hub #9538 (research giao CĐ0, trả lời #9427); dossier:ky_an_chau_a_sonobudoyo_01",
+  "style": "Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); ảnh minh họa phải ghi rõ, không cắt ảnh/clip đài truyền hình",
+  "brief_from": "research",
+  "brief_task_id": "9538",
+  "disclaimer": "Vụ Sonobudoyo chưa được phá trong nguồn tra được tới 2023; chưa tìm thấy bản án/thông cáo chính thức riêng về vụ trộm. Kịch bản chỉ dùng dossier research, tách fact khỏi tranh cãi/nghi vấn, không nêu cá nhân là thủ phạm, không bịa giá trị tiền. Hình ảnh dựng là minh họa.",
+  "compliance_notes": [
+    "Dossier research đã lập/duyệt: dossier:ky_an_chau_a_sonobudoyo_01 (Hub #9538, trả lời #9427); cổng M-07 ghi rõ chưa tìm thấy bản án/thông cáo chính thức riêng, không bịa hai loại văn bản này.",
+    "Kiểm trùng 30 ngày: research tra web 15/12/2026 không thấy Sonobudoyo gắn với Tra Án Special/Vụ Án Có Thật/Lật Án trong kết quả trả về; không phải chứng nhận tuyệt đối, rà lại lịch nội bộ trước CĐ6.",
+    "Không nhắc tên kênh Dấu Vết Xưa trong narration; hook beat 1-3 trong 30-60s; CTA cuối trung lập, không đọc cứng tên kênh.",
+    "Số hiện vật kể đủ thứ tự 87 ban đầu -> 75 đội đánh giá của thống đốc -> 54 nghiên cứu sau; khoảng 3 kg là ước tính, không phải cân đo pháp y.",
+    "Thời điểm trộm chưa chắc: đêm 10 rạng 11/08/2010 là giả thuyết chính, nghi vấn sớm hơn sau ghi hình TVRI 05/08/2010 được ghi rõ là nghi vấn.",
+    "Không nêu cá nhân là thủ phạm; nghi vấn nhân viên/chợ đen/bản sao chỉ kể kèm caveat chưa kết luận/chưa có hồ sơ công bố đối chiếu.",
+    "Không bịa giá trị tiền; không nêu huyện nơi tìm thấy mặt nạ Nayan vì nguồn lệch địa danh, chỉ nói vùng Nayan gần Yogyakarta khoảng năm 1960.",
+    "HOLD Public; mục tiêu 19:30 17/12 chỉ hứa khi qc_video ĐẠT và Quyết duyệt riêng."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "check_script.py --report",
+    "gate2_tts_numbers_as_words": "không chữ số thô trong narration_tts/full_script_tts/beats narration_tts",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "7 chương tại beat 1, 4, 10, 16, 22, 28, 33; section 3-5 từ; mốc chương cách nhau >=25s",
+    "gate5_glossary_tts": "27 tên riêng/thuật ngữ có trường tts theo dossier + TVRI/Riharyani/pendapa/Mangkuk/Polda/DIY/Indonesia",
+    "gate6_sources": "sources + fact_check_sources gồm HNN, Jurno.id, ARCAblog, luận văn UII/UAJY, trang chính thức bảo tàng, luật DPR; id.wikipedia chỉ tra danh mục",
+    "gate7_ky_an": "dossier đã duyệt #9538; không nhắc Dấu Vết Xưa trong narration; hook 3 beat đầu; vụ chưa phá, không bản án/thông cáo bịa, không nêu thủ phạm",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không thương vong/graphic; không giật gân bạo lực; nghi vấn ghi rõ chưa kết luận",
+    "gate10_sha256": "SHA-256 raw bytes in từ check_script.py --report, không strip newline cuối",
+    "shorts_candidates": "6 ứng viên 3 beat không chồng lấn cho Short Cinematic Film dọc 9:16 ở khâu dựng"
+  },
+  "style_analysis": "Hook 3 beat đầu vào mặt nạ vàng, kính vỡ và ba con số 87-75-54; hồi cảnh bảo tàng/phòng vàng; đêm wayang kulit và sáng phát hiện; tranh cãi số lượng/thời điểm; điều tra nghi vấn không kết luận; 1000 ngày và pháp lý đăng ký; coda chưa thu hồi + CTA trung lập.",
+  "dossier_key": "dossier:ky_an_chau_a_sonobudoyo_01"
+}

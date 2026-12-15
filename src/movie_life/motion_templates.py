@@ -2086,6 +2086,23 @@ def render_d_hud_beat(
 # ============================================================================
 
 
+
+def validate_evidence_links(beat: int, evidence: dict[str, Any]) -> None:
+    """Reject sidecar links whose endpoints are missing from the same beat."""
+    links = evidence.get("links") or []
+    if not links:
+        return
+    pins = [str(pin["id"]) for pin in (evidence.get("pins") or []) if pin.get("id")]
+    pin_ids = set(pins)
+    if len(pin_ids) != len(pins):
+        raise ValueError(f"Beat {beat:02d}: duplicate evidence pin IDs")
+    for link in links:
+        source = str(link.get("from") or "")
+        target = str(link.get("to") or "")
+        if source not in pin_ids or target not in pin_ids or source == target:
+            raise ValueError(f"Beat {beat:02d}: invalid local evidence link {source!r} → {target!r}")
+
+
 def pre_render_episode_motion(
     script_json: Path,
     out_dir: Path,
@@ -2118,6 +2135,7 @@ def pre_render_episode_motion(
         entries = raw_sc.get("beats") if isinstance(raw_sc, dict) else raw_sc
         for item in entries or []:
             b_no = int(item.get("beat", item.get("id")))
+            validate_evidence_links(b_no, item.get("evidence") or {})
             sidecar_by_beat[b_no] = item
 
     timings_by_beat: dict[int, dict[str, Any]] = {}

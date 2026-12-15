@@ -30,38 +30,28 @@
         "pins": [
           {
             "id": "b8_tuc_bien",
-            "x": 500,
-            "y": 450,
+            "x": 235,
+            "y": 180,
             "label": "Toàn thư tục biên — Lê Hy biên soạn"
           },
           {
             "id": "b8_le_hy",
-            "x": 700,
-            "y": 300,
+            "x": 535,
+            "y": 180,
             "label": "Lê Hy — người chép sử"
           },
           {
             "id": "b8_sach_tuan",
-            "x": 300,
-            "y": 650,
+            "x": 760,
+            "y": 485,
             "label": "Sách Tuân mất 1697 — ngày thi hành án không rõ"
           }
         ],
         "links": [
           {
-            "from": "b12_le_hy",
-            "to": "b8_le_hy",
-            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
-          },
-          {
-            "from": "b25_loi_can_an",
+            "from": "b8_le_hy",
             "to": "b8_tuc_bien",
-            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
-          },
-          {
-            "from": "b25_sach_tuan",
-            "to": "b8_sach_tuan",
-            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+            "note": "Lê Hy biên soạn phần Tục biên"
           }
         ]
       }
@@ -82,38 +72,28 @@
         "pins": [
           {
             "id": "b12_le_hy",
-            "x": 700,
-            "y": 300,
+            "x": 240,
+            "y": 465,
             "label": "Lê Hy — Tham tụng, người nhờ vả"
           },
           {
             "id": "b12_quyen_thi",
-            "x": 500,
-            "y": 650,
+            "x": 540,
+            "y": 465,
             "label": "Quyển thi — hình dáng giấy đóng"
           },
           {
             "id": "b12_sach_tuan",
-            "x": 300,
-            "y": 300,
+            "x": 770,
+            "y": 150,
             "label": "Ngô Sách Tuân — Phó chủ khảo"
           }
         ],
         "links": [
           {
             "from": "b12_le_hy",
-            "to": "b16_le_hy",
-            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
-          },
-          {
-            "from": "b12_quyen_thi",
-            "to": "b16_quyen_thi",
-            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
-          },
-          {
-            "from": "b12_le_hy",
-            "to": "b8_le_hy",
-            "note": "Lê Hy nhờ vả → Lê Hy chép sử"
+            "to": "b12_quyen_thi",
+            "note": "Lê Hy chỉ rõ hình dáng giấy đóng quyển thi"
           }
         ]
       }
@@ -134,38 +114,28 @@
         "pins": [
           {
             "id": "b16_quyen_thi",
-            "x": 500,
-            "y": 600,
+            "x": 480,
+            "y": 295,
             "label": "Quyển thi giấy Thanh Hoa"
           },
           {
             "id": "b16_giam_khao",
-            "x": 750,
-            "y": 350,
+            "x": 780,
+            "y": 295,
             "label": "Quan giám khảo — phê lấy đỗ"
           },
           {
             "id": "b16_le_hy",
-            "x": 250,
-            "y": 300,
+            "x": 200,
+            "y": 145,
             "label": "Con Lê Hy — không trúng cách"
           }
         ],
         "links": [
           {
-            "from": "b12_le_hy",
-            "to": "b16_le_hy",
-            "note": "Lê Hy nhờ vả → con Lê Hy thi trượt"
-          },
-          {
-            "from": "b12_quyen_thi",
-            "to": "b16_quyen_thi",
-            "note": "Hình dáng giấy đóng → quyển thi giấy Thanh Hoa"
-          },
-          {
             "from": "b16_quyen_thi",
-            "to": "b25_loi_can_an",
-            "note": "Quyển thi gian lận → lời cẩn án"
+            "to": "b16_giam_khao",
+            "note": "Giám khảo phê lấy đỗ quyển thi"
           }
         ]
       }
@@ -186,38 +156,28 @@
         "pins": [
           {
             "id": "b25_loi_can_an",
-            "x": 500,
-            "y": 450,
+            "x": 690,
+            "y": 170,
             "label": "Lời cẩn án — tội hai người như nhau"
           },
           {
             "id": "b25_sach_tuan",
-            "x": 300,
-            "y": 650,
+            "x": 390,
+            "y": 170,
             "label": "Sách Tuân bị trị"
           },
           {
             "id": "b25_le_hy",
-            "x": 700,
-            "y": 650,
+            "x": 270,
+            "y": 475,
             "label": "Cha con Lê Hy không ai xét hỏi"
           }
         ],
         "links": [
           {
-            "from": "b16_quyen_thi",
-            "to": "b25_loi_can_an",
-            "note": "Quyển thi gian lận → lời cẩn án"
-          },
-          {
             "from": "b25_loi_can_an",
-            "to": "b8_tuc_bien",
-            "note": "Lời cẩn án ↔ tục biên do Lê Hy soạn"
-          },
-          {
-            "from": "b25_sach_tuan",
-            "to": "b8_sach_tuan",
-            "note": "Sách Tuân bị trị → Sách Tuân mất 1697"
+            "to": "b25_sach_tuan",
+            "note": "Lời cẩn án nêu riêng Sách Tuân bị trị"
           }
         ]
       }

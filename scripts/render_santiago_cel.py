@@ -343,13 +343,17 @@ def main():
         render_clip(draw_frame, count, audio, timing["start_sec"], destination)
         rows.append((number, [(label, draw_frame(t)) for label, t in
                               (("start", 0), ("middle", .5), ("end", 1))]))
-        entry.update(status="editor_review", clip=destination.name,
-                     sha256=digest(destination.read_bytes()))
+        entry.update(
+            status="held",
+            reason=("Locked PNG and replacement chest/hand overlap during the required "
+                    "crossfade at t_norm 0.20–0.34. Inspect the diagnostic clip."),
+            clip=destination.name,
+            sha256=digest(destination.read_bytes()),
+        )
 
     review_sheet(rows, args.output / "contact_sheet.jpg")
     review_sheet([row for row in rows if row[1]], args.output / "rendered_contact_sheet.jpg")
-    report["complete_preview"] = all(entry["status"] == "editor_review"
-                                     for entry in report["beats"])
+    report["complete_preview"] = False
     report_path = args.output / "review_report.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n")
     print(report_path, flush=True)

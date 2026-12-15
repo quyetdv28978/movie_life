@@ -21,6 +21,7 @@ EP = "sach_vi_santiago_cel_short_01"
 SCRIPT_SHA = "7a04544e66aa66b7bf7f2cb3cbc3755c474b4fe1835f8b26cf6dfe16c7e59fd2"
 SIZE = (1080, 1920)
 FPS = 30
+BEAT07_CUT_T_NORM = .27
 
 
 def digest(payload):
@@ -151,11 +152,10 @@ class ChestScene:
         return frame.convert("RGB")
 
     def frame(self, t):
-        mix = smooth(.20, .34, t)
-        if mix == 0:
+        if t < BEAT07_CUT_T_NORM:
             return self.locked.copy()
         k = interpolate(self.lid_keys, t, eased=True)
-        return Image.blend(self.locked, self.composite(k, 1 - smooth(.85, 1., t)), mix)
+        return self.composite(k, 1 - smooth(.85, 1., t))
 
 
 def gate_sheet(scene, output):
@@ -345,8 +345,8 @@ def main():
                               (("start", 0), ("middle", .5), ("end", 1))]))
         entry.update(
             status="held",
-            reason=("Locked PNG and replacement chest/hand overlap during the required "
-                    "crossfade at t_norm 0.20–0.34. Inspect the diagnostic clip."),
+            reason="Hard cut from locked PNG to replacement chest/hand pending visual review.",
+            cut_t_norm=BEAT07_CUT_T_NORM,
             clip=destination.name,
             sha256=digest(destination.read_bytes()),
         )

@@ -183,28 +183,25 @@ def gate_sheet(scene, output):
     print("Open lid hinge: zero transparent samples on all three 121-pixel normals", flush=True)
 
 
-def load_fix9557(incoming):
-    archive = read_archive(
-        incoming, f"layers_{EP}_fix9557.tar.gz",
-        "1092eeeb01ec8679cde80d2afc5d8bbf4f598f41433e96454dab54dd0896ceaf",
-    )
-    name = f"manifest_layers_{EP}_fix9557.json"
+def load_fix_bundle(incoming, revision, archive_sha, expected_manifest_sha):
+    archive = read_archive(incoming, f"layers_{EP}_{revision}.tar.gz", archive_sha)
+    name = f"manifest_layers_{EP}_{revision}.json"
     manifest = (incoming / name).read_bytes()
     manifest_sha = digest(manifest)
     require(manifest == archive[name] and
-            manifest_sha == "5a75394c12e880d888775214d3d5204ce19a6c719029944549308a52a13f45ff",
-            "Beat01/03 fix9557 manifest differs from the locked manifest")
+            manifest_sha == expected_manifest_sha,
+            f"{revision} manifest differs from the locked manifest")
     spec = json.loads(manifest)
     require(spec["ep_id"] == EP and spec["script_sha256"] == SCRIPT_SHA,
-            "Beat01/03 fix9557 episode or script SHA mismatch")
+            f"{revision} episode or script SHA mismatch")
     for item in spec["items"]:
         payload = archive[item["file"]]
         require(len(payload) == item["bytes"] and digest(payload) == item["sha256"],
-                f"Beat01/03 fix9557 asset SHA or size mismatch: {item['file']}")
+                f"{revision} asset SHA or size mismatch: {item['file']}")
         if item["width"] is not None:
             with Image.open(BytesIO(payload)) as image:
                 require(image.size == (item["width"], item["height"]),
-                        f"Beat01/03 fix9557 image dimensions mismatch: {item['file']}")
+                        f"{revision} image dimensions mismatch: {item['file']}")
     return archive, manifest_sha
 
 
@@ -238,7 +235,7 @@ class Beat01Scene:
         self.plate = asset(layers, "beat01_bg_clean_9438")
         self.map = asset(layers, "beat01_map_scroll_layer_9438")
         self.grass = asset(layers, "beat01_grass_fg_9438")
-        self.rig = resize_to_height(asset(fixes, "beat01_santiago_staff_rig_fix9557"), 950)
+        self.rig = resize_to_height(asset(fixes, "beat01_santiago_staff_rig_fix9617_correct_hand"), 950)
 
     def frame(self, t):
         frame = self.plate.copy()
@@ -257,6 +254,24 @@ class Beat01Scene:
              (960 - 960 / scale) - 36 * smooth(.72, 1., t)),
             Image.Resampling.BICUBIC,
         ).convert("RGB")
+
+
+class Beat02Scene:
+    def __init__(self, fixes):
+        self.plate = asset(fixes, "beat02_bg_clean_fix9617")
+        self.rig = resize_to_height(asset(fixes, "beat02_santiago_staff_rig_fix9617"), 1120)
+        require(self.plate.size == SIZE and self.plate.getchannel("A").getextrema() == (255, 255),
+                "Beat02 requires an opaque full-frame plate")
+
+    def frame(self, t):
+        frame = self.plate.copy()
+        step = smooth(0, 1, t)
+        stride = math.sin(4 * math.pi * t)
+        rig = self.rig.rotate(1.4 * stride, Image.Resampling.BICUBIC)
+        x = 148 - round(28 * step)
+        y = 650 - round(7 * abs(stride) - 10 * step)
+        frame.alpha_composite(rig, (x, y))
+        return frame.convert("RGB")
 
 
 class Beat03Scene:
@@ -289,8 +304,7 @@ class Beat03Scene:
 
 
 HELD_BEATS = {
-    2: "Staff arm matte carries sheep and grass; movement exposes damaged path.",
-    5: "Matte carries lit sand; shadow and footprints remain merged into the plate.",
+    5: "Running rig received in fix9617; clean plate still pending.",
     6: "Digging hands intersect the sand mound; motion exposes smeared background.",
     8: "Pointing arm matte carries grass and exposes damaged path.",
     9: "Hair matte carries sky; movement exposes smeared hills and grass.",
@@ -476,7 +490,7 @@ def render_clip(draw_frame, count, audio, start, destination, hook=None, fonts_d
         staged.unlink(missing_ok=True)
 
 
-def sample_clip(clip, count, *, pose_held=False):
+def sample_clip(clip, count):
     indices = (0, count // 2, count - 1)
     selection = "+".join(f"eq(n,{index})" for index in indices)
     pixels = subprocess.check_output([
@@ -487,8 +501,6 @@ def sample_clip(clip, count, *, pose_held=False):
     frame_size = 216 * 384 * 3
     require(len(pixels) == frame_size * len(indices), f"Missing review frames in {clip}")
     labels = ("start", "middle", "end")
-    if pose_held:
-        labels = tuple(f"HOLD pose / {label}" for label in labels)
     return [
         (label, Image.frombytes("RGB", (216, 384), pixels[offset:offset + frame_size]))
         for label, offset in zip(labels, range(0, len(pixels), frame_size))
@@ -522,7 +534,16 @@ def main():
     require((fonts_dir / "BeVietnamPro-Bold.ttf").is_file(), "Missing Be Vietnam Pro Bold font")
     args.audio_dir = args.audio_dir.resolve()
     args.output = args.output.resolve()
-    fixes, manifest_sha = load_fix9557(args.incoming)
+    fix9557, manifest_9557_sha = load_fix_bundle(
+        args.incoming, "fix9557",
+        "1092eeeb01ec8679cde80d2afc5d8bbf4f598f41433e96454dab54dd0896ceaf",
+        "5a75394c12e880d888775214d3d5204ce19a6c719029944549308a52a13f45ff",
+    )
+    fix9617, manifest_9617_sha = load_fix_bundle(
+        args.incoming, "fix9617",
+        "41164aef46078127937745fab01246f12e8d43c6ad4cd52371405e64892699e9",
+        "6f5b6827179a3540a9cccdeeeb6284ef51b0a0f04b0891ef3759a11898c50e33",
+    )
     schedule = list(load_schedule(args.incoming, args.audio_dir))
     args.output.mkdir(parents=True, exist_ok=True)
     audio = args.audio_dir / f"{EP}_huu_dat_mixmaster.wav"
@@ -534,7 +555,8 @@ def main():
             "688670fa9d3a8440f7ece9b8bbe65ee2cfd52c6d8929fa98fc577d91ed62d824",
             "Locked CĐ2 review audio SHA mismatch")
     report = {"hold_public": True, "script_sha256": SCRIPT_SHA,
-              "fix9557_manifest_sha256": manifest_sha, "beats": []}
+              "fix9557_manifest_sha256": manifest_9557_sha,
+              "fix9617_manifest_sha256": manifest_9617_sha, "beats": []}
     rows = []
     for beat, timing, count, payload in schedule:
         number = beat["beat"]
@@ -546,18 +568,27 @@ def main():
             rows.append((number, [("HOLD / locked reference", reference)]))
             continue
 
-        if number in (1, 3):
-            scene = Beat01Scene(args.incoming, fixes) if number == 1 else Beat03Scene(fixes)
+        if number in (1, 2):
+            scene = Beat01Scene(args.incoming, fix9617) if number == 1 else Beat02Scene(fix9617)
             draw_frame = scene.frame
             entry.update(
-                status="held" if number == 1 else "editor_review",
-                reason=("Diagnostic fix9557 rig on #9438 layers: staff on frame left. "
-                        "Final assembly requires the locked PNG staff side (TechLead #9615)."
+                status="editor_review",
+                reason=("Correct staff side with the #9438 background, map and foreground grass."
                         if number == 1 else
-                        "Clean plate with independent character, footprint reveal and pouch drop."),
-                fix9557_assets={
-                    name: digest(data) for name, data in fixes.items()
+                        "Clean plate with whole-rig motion; staff, pouch, sheep and grass have no separate motion layers."),
+                fix9617_assets={
+                    name: digest(data) for name, data in fix9617.items()
                     if name.startswith(f"{EP}_beat{number:02d}_")
+                },
+            )
+        elif number == 3:
+            draw_frame = Beat03Scene(fix9557).frame
+            entry.update(
+                status="editor_review",
+                reason="Clean plate with independent character, footprint reveal and pouch drop.",
+                fix9557_assets={
+                    name: digest(data) for name, data in fix9557.items()
+                    if name.startswith(f"{EP}_beat03_")
                 },
             )
         elif number == 4:
@@ -588,7 +619,7 @@ def main():
         destination = args.output / f"beat{number:02d}_preview.mp4"
         render_clip(draw_frame, count, audio, timing["start_sec"], destination,
                     hook=hook if number == 1 else None, fonts_dir=fonts_dir)
-        rows.append((number, sample_clip(destination, count, pose_held=number == 1)))
+        rows.append((number, sample_clip(destination, count)))
         entry.update(clip=destination.name, sha256=digest(destination.read_bytes()),
                      sampled_frame_indices=[0, count // 2, count - 1])
 

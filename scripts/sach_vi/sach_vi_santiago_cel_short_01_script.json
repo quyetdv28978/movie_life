@@ -1,0 +1,217 @@
+{
+  "title": "Đi nửa vòng thế giới, kho báu lại ở nơi bắt đầu | Nhà giả kim",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short Santiago cel 2D — Nhà giả kim",
+  "ep_id": "sach_vi_santiago_cel_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 56,
+  "duration_target_s": 56,
+  "target_word_count": 145,
+  "actual_word_count": 151,
+  "beats_count": 9,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "Tên riêng nước ngoài đọc theo phiên âm trong glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "book",
+      "author": "Paulo Coelho",
+      "title": "Nhà giả kim (O Alquimista)",
+      "note": "Diễn giải ý tưởng hành trình Santiago theo brief TechLead #9316/#9320 (trả lời scout #9313/#9314); không trích nguyên văn, không chép văn/tranh sách. Không có book_brief trên Hub cho ep_id này (đã kiểm book_brief:sach_vi_santiago_cel_short_01, book_brief:sach_vi_nha_gia_kim_shorts_cel_01, book_brief:sach_vi_nha_gia_kim ngày 15/12/2026, đều null) — research kiểm lại nền #9305 trước khi duyệt."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book",
+      "author": "Paulo Coelho",
+      "title": "Nhà giả kim (O Alquimista)",
+      "note": "Đối chiếu mạch diễn giải: chăn cừu Santiago rời quê theo giấc mơ, học đọc dấu hiệu, lựa chọn đi tiếp, kho báu ở điểm khởi đầu. Research giữ nền #9305 cùng nội dung — phối hợp kiểm 1 lần, tránh 2 bản CĐ0 trùng (TechLead #9316)."
+    },
+    {
+      "type": "brief",
+      "title": "TechLead #9316 + bổ sung #9320 (15/12/2026)",
+      "note": "ep_id sach_vi_santiago_cel_short_01; sheet chuẩn editor #9319 santiago_cel_character_sheet_v1.png SHA-256 e7342772af4f01643d3b24fa127f8d8dd0f9b6f5e1ec7d66d961638ef657089c, beat01 test ac35cf8fff6117f0f795757d7e88217bf549249e76a7a03c453ed14b9700bb79; không dùng sheet #9318."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Santiago",
+      "original": "Santiago",
+      "tts": "San ti a gô"
+    },
+    {
+      "name": "Paulo Coelho",
+      "original": "Paulo Coelho",
+      "tts": "Pau lô Cô e lhô"
+    }
+  ],
+  "narration_tts": "Đi nửa vòng thế giới tìm kho báu, rồi thấy nó ngay nơi mình bắt đầu? San ti a gô, chàng chăn cừu trong Nhà giả kim của Pau lô Cô e lhô, rời quê theo giấc mơ lặp lại. Trên đường, cậu học đọc dấu hiệu: một cuộc gặp, một mất mát, một lựa chọn khó. Có lúc cậu muốn dừng nơi an toàn, vì đi tiếp là bỏ lại mọi thứ quen thuộc. Nhưng mỗi lần chọn bước tiếp, cậu lại hiểu mình rõ hơn một chút. Đến cuối hành trình, kho báu không ở nơi xa lạ như cậu tưởng. Nó chờ ngay điểm khởi đầu, chỉ khác là giờ cậu đủ trải nghiệm để nhìn thấy. Bài học không phải cứ mơ là được thưởng, mà phải đi, quan sát và tự chịu lựa chọn. Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Kho báu nơi bắt đầu",
+      "start_sec": 0,
+      "end_sec": 3,
+      "t_start": 0,
+      "t_end": 3,
+      "duration_sec": 3,
+      "narration_display": "Đi nửa vòng thế giới tìm kho báu, rồi thấy nó ngay nơi mình bắt đầu?",
+      "narration_tts": "Đi nửa vòng thế giới tìm kho báu, rồi thấy nó ngay nơi mình bắt đầu?",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 1: Santiago đứng giữa đồi cỏ, bản đồ cuộn mở bay vòng qua sa mạc rồi quay về điểm xuất phát; chữ hook lớn trong safe-zone phía trên: KHO BÁU Ở NƠI BẮT ĐẦU?; máy quay đẩy nhanh vào gương mặt ngỡ ngàng."
+    },
+    {
+      "beat": 2,
+      "section": "Chàng chăn cừu ra đi",
+      "start_sec": 3,
+      "end_sec": 10,
+      "t_start": 3,
+      "t_end": 10,
+      "duration_sec": 7,
+      "narration_display": "Santiago, chàng chăn cừu trong Nhà giả kim của Paulo Coelho, rời quê theo giấc mơ lặp lại.",
+      "narration_tts": "San ti a gô, chàng chăn cừu trong Nhà giả kim của Pau lô Cô e lhô, rời quê theo giấc mơ lặp lại.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 2: Santiago dắt đàn cừu rời ngôi làng lúc bình minh, ba lô trên vai, ngoảnh nhìn lại một lần rồi bước về phía đường chân trời; cừu và cỏ chuyển động theo gió."
+    },
+    {
+      "beat": 3,
+      "section": "Học đọc dấu hiệu",
+      "start_sec": 10,
+      "end_sec": 17,
+      "t_start": 10,
+      "t_end": 17,
+      "duration_sec": 7,
+      "narration_display": "Trên đường, cậu học đọc dấu hiệu: một cuộc gặp, một mất mát, một lựa chọn khó.",
+      "narration_tts": "Trên đường, cậu học đọc dấu hiệu: một cuộc gặp, một mất mát, một lựa chọn khó.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 3: Ba biểu tượng cel hiện nối tiếp quanh Santiago đang bước: dấu chân lạ trên cát, túi tiền rơi xuống, ngã rẽ hai lối; cậu dừng lại quan sát từng dấu hiệu rồi chọn lối đi."
+    },
+    {
+      "beat": 4,
+      "section": "Muốn dừng nơi an toàn",
+      "start_sec": 17,
+      "end_sec": 24,
+      "t_start": 17,
+      "t_end": 24,
+      "duration_sec": 7,
+      "narration_display": "Có lúc cậu muốn dừng nơi an toàn, vì đi tiếp là bỏ lại mọi thứ quen thuộc.",
+      "narration_tts": "Có lúc cậu muốn dừng nơi an toàn, vì đi tiếp là bỏ lại mọi thứ quen thuộc.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 4: Santiago ngồi dưới mái hiên ấm áp, tách trà bốc khói, nhìn con đường sa mạc nắng gắt phía xa; cậu đứng dậy chậm rãi, khoác lại ba lô."
+    },
+    {
+      "beat": 5,
+      "section": "Chọn bước tiếp",
+      "start_sec": 24,
+      "end_sec": 30,
+      "t_start": 24,
+      "t_end": 30,
+      "duration_sec": 6,
+      "narration_display": "Nhưng mỗi lần chọn bước tiếp, cậu lại hiểu mình rõ hơn một chút.",
+      "narration_tts": "Nhưng mỗi lần chọn bước tiếp, cậu lại hiểu mình rõ hơn một chút.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 5: Santiago bước qua cồn cát nối tiếp, bóng dài dần, bước chân vững hơn từng nhịp; gió cuốn cát thành vệt sáng dẫn đường."
+    },
+    {
+      "beat": 6,
+      "section": "Kho báu không xa lạ",
+      "start_sec": 30,
+      "end_sec": 37,
+      "t_start": 30,
+      "t_end": 37,
+      "duration_sec": 7,
+      "narration_display": "Đến cuối hành trình, kho báu không ở nơi xa lạ như cậu tưởng.",
+      "narration_tts": "Đến cuối hành trình, kho báu không ở nơi xa lạ như cậu tưởng.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 6: Santiago đào cát nơi xa, dừng tay, ngẩng lên nhìn về hướng quê nhà; khung cảnh xoay chuyển từ sa mạc sang đồi cỏ quen thuộc trong một chuyển động máy quay liên tục."
+    },
+    {
+      "beat": 7,
+      "section": "Trở về điểm đầu",
+      "start_sec": 37,
+      "end_sec": 44,
+      "t_start": 37,
+      "t_end": 44,
+      "duration_sec": 7,
+      "narration_display": "Nó chờ ngay điểm khởi đầu, chỉ khác là giờ cậu đủ trải nghiệm để nhìn thấy.",
+      "narration_tts": "Nó chờ ngay điểm khởi đầu, chỉ khác là giờ cậu đủ trải nghiệm để nhìn thấy.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 7: Santiago trở về gốc cây nơi bắt đầu, quỳ xuống đào và chạm vào rương kho báu phát sáng nhẹ; gương mặt chuyển từ mệt mỏi sang vỡ lẽ."
+    },
+    {
+      "beat": 8,
+      "section": "Không phải luật hấp dẫn",
+      "start_sec": 44,
+      "end_sec": 50,
+      "t_start": 44,
+      "t_end": 50,
+      "duration_sec": 6,
+      "narration_display": "Bài học không phải cứ mơ là được thưởng, mà phải đi, quan sát và tự chịu lựa chọn.",
+      "narration_tts": "Bài học không phải cứ mơ là được thưởng, mà phải đi, quan sát và tự chịu lựa chọn.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 8: Montage cel chuyển động nhanh: bước chân, đôi mắt quan sát dấu hiệu, bàn tay chọn ngã rẽ; Santiago đứng thẳng, tự tin, không hiệu ứng phép màu."
+    },
+    {
+      "beat": 9,
+      "section": "Nhìn lại nơi đứng",
+      "start_sec": 50,
+      "end_sec": 56,
+      "t_start": 50,
+      "t_end": 56,
+      "duration_sec": 6,
+      "narration_display": "Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+      "narration_tts": "Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+      "visual": "Short dọc 9:16, cel 2D full-motion, 1 nhân vật Santiago (sheet #9319), không intro/outro",
+      "visual_prompt": "1 nhân vật duy nhất Santiago khóa theo sheet chuẩn editor #9319 (santiago_cel_character_sheet_v1.png, tóc xoăn nâu sẫm, tunic kem, vest terracotta; không dùng sheet #9318), cel 2D full-motion khung dọc 9:16 1080x1920, nhân vật chuyển động liên tục trong cảnh, đổi cảnh rõ so với beat trước, caption vùng an toàn tránh đáy dưới 180px, không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, không chép tranh sách. Cảnh beat 9: Santiago mỉm cười nhìn thẳng máy quay dưới gốc cây, kho báu hé mở bên cạnh, nắng ấm tràn khung hình; chữ chốt trong safe-zone phía trên, giữ caption tránh đáy dưới 180px."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Kho báu ở nơi bắt đầu",
+      "start_beat": 1,
+      "end_beat": 9,
+      "hook_title": "Kho báu ở nơi bắt đầu?",
+      "cta_text": "Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng."
+    }
+  ],
+  "full_script": "Đi nửa vòng thế giới tìm kho báu, rồi thấy nó ngay nơi mình bắt đầu? Santiago, chàng chăn cừu trong Nhà giả kim của Paulo Coelho, rời quê theo giấc mơ lặp lại. Trên đường, cậu học đọc dấu hiệu: một cuộc gặp, một mất mát, một lựa chọn khó. Có lúc cậu muốn dừng nơi an toàn, vì đi tiếp là bỏ lại mọi thứ quen thuộc. Nhưng mỗi lần chọn bước tiếp, cậu lại hiểu mình rõ hơn một chút. Đến cuối hành trình, kho báu không ở nơi xa lạ như cậu tưởng. Nó chờ ngay điểm khởi đầu, chỉ khác là giờ cậu đủ trải nghiệm để nhìn thấy. Bài học không phải cứ mơ là được thưởng, mà phải đi, quan sát và tự chịu lựa chọn. Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+  "full_script_tts": "Đi nửa vòng thế giới tìm kho báu, rồi thấy nó ngay nơi mình bắt đầu? San ti a gô, chàng chăn cừu trong Nhà giả kim của Pau lô Cô e lhô, rời quê theo giấc mơ lặp lại. Trên đường, cậu học đọc dấu hiệu: một cuộc gặp, một mất mát, một lựa chọn khó. Có lúc cậu muốn dừng nơi an toàn, vì đi tiếp là bỏ lại mọi thứ quen thuộc. Nhưng mỗi lần chọn bước tiếp, cậu lại hiểu mình rõ hơn một chút. Đến cuối hành trình, kho báu không ở nơi xa lạ như cậu tưởng. Nó chờ ngay điểm khởi đầu, chỉ khác là giờ cậu đủ trải nghiệm để nhìn thấy. Bài học không phải cứ mơ là được thưởng, mà phải đi, quan sát và tự chịu lựa chọn. Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+  "cta_cue": {
+    "position": "Beat cuối (50-56s)",
+    "cta_cue_display": "Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+    "cta_cue_tts": "Hôm nay, hãy nhìn lại nơi bạn đứng: điều quý nhất có thể chờ bạn đủ sẵn sàng.",
+    "note": "Chốt áp dụng đời thường, không hứa luật hấp dẫn, không đọc cứng tên kênh."
+  },
+  "hook_title": "Kho báu ở nơi bắt đầu?",
+  "written_by": "writer",
+  "ref": "Hub TechLead #9316 + bổ sung #9320 (trả lời scout #9313/#9314); research nền #9305; sheet editor #9319",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "techlead",
+  "brief_task_id": 9316,
+  "disclaimer": "Diễn giải ý tưởng từ Nhà giả kim của Paulo Coelho; không trích nguyên văn, không chép văn/tranh sách; không hứa hẹn luật hấp dẫn hay kết quả đời sống.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat (giọng Hữu Đạt)",
+    "M-12 v3.18 mục 6: Short Một Ý Đổi Đời cel 2D full-motion dọc 9:16 1080x1920, cấm slideshow tĩnh, cấm nhân vật/style 3D Flow, không intro/outro",
+    "Bản quyền: diễn giải ý, 0 câu trích nguyên văn (brief cho phép tối đa 1 câu ngắn ghi nguồn — bản này không dùng)",
+    "Sheet nhân vật chuẩn #9319, không dùng #9318; ep_id không trùng sach_vi_nha_gia_kim_shorts_cel_01",
+    "Short chỉ lên 12:00 16/12 khi qua đủ CĐ0→research→CĐ1→render→qc_video ĐẠT→Quyết duyệt trước 10:30 16/12, trượt thì 12:00 17/12; HOLD Public"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic",
+    "gate4_sections_chapters": "section 2-7 từ; Short 56s không cần chapters",
+    "gate5_glossary_tts": "Santiago, Paulo Coelho có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources ghi sách + brief; không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng (lane Một Ý Đổi Đời)",
+    "gate8_book": "sách còn bản quyền: diễn giải ý, không trích nguyên văn; book_brief trên Hub null (đã kiểm 15/12) — research đối chiếu nền #9305",
+    "gate9_sensitive": "không từ nhạy cảm/graphic, không hứa luật hấp dẫn",
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+  },
+  "style_analysis": "Cel 2D full-motion 1 nhân vật Santiago khóa sheet #9319 (tóc xoăn nâu sẫm, tunic kem, vest terracotta); mỗi beat đổi cảnh rõ: đồi cỏ hook, rời làng, dấu hiệu, mái hiên an toàn, cồn cát, đào cát nơi xa, gốc cây điểm đầu, montage lựa chọn, nhìn thẳng máy quay. Hook 0-3s chữ lớn safe-zone, caption tránh đáy dưới 180px."
+}

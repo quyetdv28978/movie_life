@@ -256,21 +256,88 @@ class Beat01Scene:
         ).convert("RGB")
 
 
+def warp_mesh(image, columns, rows, source_point):
+    vertices = {(x, y): source_point(x, y) for y in rows for x in columns}
+    left, top = columns[0], rows[0]
+    mesh = []
+    for y, bottom in zip(rows, rows[1:]):
+        for x, right in zip(columns, columns[1:]):
+            box = (x - left, y - top, right - left, bottom - top)
+            quad = (*vertices[x, y], *vertices[x, bottom],
+                    *vertices[right, bottom], *vertices[right, y])
+            mesh.append((box, quad))
+    return image.transform((columns[-1] - left, rows[-1] - top),
+                           Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
+
+
 class Beat02Scene:
+    # Head centers in the locked plate, ordered front to back.
+    SHEEP = ((644, 1057), (816, 1064), (704, 976), (887, 990),
+             (789, 920), (992, 943), (920, 900))
+
     def __init__(self, fixes):
         self.plate = asset(fixes, "beat02_bg_clean_fix9617")
-        self.rig = resize_to_height(asset(fixes, "beat02_santiago_staff_rig_fix9617"), 1120)
+        pose = resize_to_height(asset(fixes, "beat02_santiago_staff_rig_fix9617"), 1120)
+        self.rig = pose.crop((0, 0, pose.width, pose.height + 16))
         require(self.plate.size == SIZE and self.plate.getchannel("A").getextrema() == (255, 255),
                 "Beat02 requires an opaque full-frame plate")
 
+    def background(self, t):
+        plate = self.plate.copy()
+
+        def sheep_point(x, y):
+            offset = sum(
+                math.sin(math.tau * (5 * t + index * .31))
+                * (1 - smooth(0, 1, math.hypot((x - cx) / 58, (y - cy) / 54)))
+                for index, (cx, cy) in enumerate(self.SHEEP)
+            )
+            return x, y - 8 * offset
+
+        sheep = warp_mesh(self.plate, tuple(range(576, 1073, 16)),
+                          tuple(range(832, 1137, 16)), sheep_point)
+        plate.paste(sheep, (576, 832))
+
+        def plate_point(x, y):
+            # Crop overscan at every depth so the pan never exposes a frame edge.
+            travel = 9 + 93 * smooth(1080, 1920, y)
+            return 103 + .90 * x - t * travel, 92 + .90 * y
+
+        return warp_mesh(plate, (0, SIZE[0]), (0, 1080, 1260, 1440, 1620, 1800, 1920),
+                         plate_point)
+
+    def stepping_rig(self, phase, bob):
+        feet = []
+        for center, offset in ((222, 0), (532, .5)):
+            stride = (phase + offset) % 1
+            if stride < .5:
+                shift, lift = -9 + 36 * stride, 0
+            else:
+                swing = 2 * stride - 1
+                shift = 9 - 18 * smooth(0, 1, swing)
+                lift = 32 * math.sin(math.pi * swing)
+            feet.append((center, shift, bob - lift))
+
+        def leg_point(x, y):
+            dx, dy = 0, 0
+            for center, shift, rise in feet:
+                weight = (1 - smooth(95, 155, abs(x - center))) * smooth(928, 1050, y)
+                dx += shift * weight
+                dy += rise * weight
+            return x - dx, y - dy
+
+        rig = self.rig.copy()
+        columns = (*range(0, rig.width, 24), rig.width)
+        # Start below the staff tip to keep the locked silhouette intact.
+        rows = tuple(range(928, rig.height + 1, 16))
+        lower_legs = warp_mesh(self.rig, columns, rows, leg_point)
+        rig.paste(lower_legs, (0, 928))
+        return rig
+
     def frame(self, t):
-        frame = self.plate.copy()
-        step = smooth(0, 1, t)
-        stride = math.sin(4 * math.pi * t)
-        rig = self.rig.rotate(1.4 * stride, Image.Resampling.BICUBIC)
-        x = 148 - round(28 * step)
-        y = 650 - round(7 * abs(stride) - 10 * step)
-        frame.alpha_composite(rig, (x, y))
+        phase = 6.5 * t
+        bob = round(12 * math.sin(math.tau * phase) ** 2)
+        frame = self.background(t)
+        frame.alpha_composite(self.stepping_rig(phase, bob), (148 - round(10 * t), 650 - bob))
         return frame.convert("RGB")
 
 
@@ -575,7 +642,7 @@ def main():
                 status="editor_review",
                 reason=("Correct staff side with the #9438 background, map and foreground grass."
                         if number == 1 else
-                        "Clean plate with whole-rig motion; staff, pouch, sheep and grass have no separate motion layers."),
+                        "On-twos steps with the locked upper rig, staggered sheep bobs and depth-based plate parallax."),
                 fix9617_assets={
                     name: digest(data) for name, data in fix9617.items()
                     if name.startswith(f"{EP}_beat{number:02d}_")

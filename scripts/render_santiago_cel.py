@@ -187,7 +187,6 @@ HELD_BEATS = {
     1: "Character and staff matte carries sky, grass and map pixels.",
     2: "Staff arm matte carries sheep and grass; movement exposes damaged path.",
     3: "Hair matte carries sand; footprints and pouch are merged into the plate.",
-    4: "Standing pose exposes smearing on the canopy, mat and surrounding props.",
     5: "Matte carries lit sand; shadow and footprints remain merged into the plate.",
     6: "Digging hands intersect the sand mound; motion exposes smeared background.",
     8: "Pointing arm matte carries grass and exposes damaged path.",
@@ -195,7 +194,7 @@ HELD_BEATS = {
 }
 
 
-def verify_pushup(incoming):
+def load_pushup(incoming):
     """Apply the #9556 lock before accepting any replacement for beat04."""
     archive = read_archive(incoming, f"layers_{EP}_fix9445.tar.gz",
                            "c83d769fc87d4d9f2697210108cf8853f5bdf84cef8fd706221f8ee14378bd95")
@@ -216,7 +215,83 @@ def verify_pushup(incoming):
     require(image.size == (item["width"], item["height"]) and
             image.getchannel("A").getbbox() == tuple(item["alpha_bbox"]),
             "Beat04 fix9445 pose geometry differs from its manifest")
-    return digest(archive[filename])
+    return image, digest(archive[filename])
+
+
+class Beat04Scene:
+    def __init__(self, incoming, locked):
+        clean_archive = read_archive(
+            incoming, f"clean_plate_{EP}_fix9541.tar.gz",
+            "0ce8371a5b889c98b2991519c0d5749c423b4c9128f07cb0eb17610897b5ce2c",
+        )
+        manifest_name = f"manifest_clean_plate_{EP}_fix9541.json"
+        manifest = (incoming / manifest_name).read_bytes()
+        require(
+            manifest == clean_archive[manifest_name] and
+            digest(manifest) == "a7342706b80503ccbbb446cbf5a534080e603c8891666c83aba9c60a5633e6ca",
+            "Beat04 fix9541 manifest differs from the locked manifest",
+        )
+        spec = json.loads(manifest)
+        require(spec["script_sha256"] == SCRIPT_SHA and
+                spec["source_png_sha256"] == digest(locked),
+                "Beat04 fix9541 does not match the locked CĐ0/CĐ1")
+        for item in spec["items"]:
+            payload = clean_archive[item["file"]]
+            require(len(payload) == item["bytes"] and digest(payload) == item["sha256"],
+                    f"Beat04 fix9541 asset SHA or size mismatch: {item['file']}")
+
+        plate_name = f"{EP}_beat04_bg_clean_fix9541.png"
+        self.plate_sha = digest(clean_archive[plate_name])
+        self.plate = asset(clean_archive, plate_name)
+        self.seated = Image.open(BytesIO(locked)).convert("RGBA")
+        require(self.plate.size == SIZE and self.seated.size == SIZE and
+                self.plate.getchannel("A").getextrema() == (255, 255),
+                "Beat04 requires an opaque, full-frame clean plate")
+
+        pushup, self.pushup_sha = load_pushup(incoming)
+        layers = read_archive(incoming, f"layers_{EP}_9438.tar.gz",
+                              "9b558a66d8f7391978a6a9cac7d7d0617750f7f10c151cc2f33233563e674aaf")
+        self.standing_sha = digest(layers[f"{EP}_beat04_pose_standing_9438.png"])
+        standing = asset(layers, "beat04_pose_standing_9438")
+        self.pushup = self.fit_pose(pushup, 760)
+        self.standing = self.fit_pose(standing, 1335)
+
+    @staticmethod
+    def fit_pose(image, height):
+        pose = image.crop(image.getchannel("A").getbbox())
+        return pose.resize((round(pose.width * height / pose.height), height),
+                           Image.Resampling.LANCZOS)
+
+    def frame(self, t):
+        if t < .82:
+            frame = self.seated.copy()
+        else:
+            frame = self.plate.copy()
+            if t < .94:
+                pose = self.pushup
+                settle = smooth(.82, .94, t)
+                foot_x, foot_y = 431 + round(9 * settle), 1661 - round(7 * settle)
+            else:
+                pose = self.standing
+                settle = smooth(.94, 1, t)
+                foot_x, foot_y = 344 + round(6 * settle), 1661 - round(3 * settle)
+            # The poses include the satchel. The staff stays on the mat.
+            frame.alpha_composite(pose, (foot_x - pose.width // 2, foot_y - pose.height))
+
+        # Add two light wisps over the steam already painted above the cup.
+        steam = Image.new("RGBA", (105, 120))
+        draw = ImageDraw.Draw(steam)
+        for phase in (0, .5):
+            age = (2 * t + phase) % 1
+            bottom = 111 - 61 * age
+            points = [
+                (54 + 8 * math.sin(.27 * step + 5 * age), bottom - 2 * step)
+                for step in range(17)
+            ]
+            opacity = round(92 * math.sin(math.pi * age))
+            draw.line(points, fill=(255, 246, 217, opacity), width=3)
+        frame.alpha_composite(steam, (768, 1430))
+        return frame.convert("RGB")
 
 
 def load_schedule(incoming, audio_dir):
@@ -325,31 +400,40 @@ def main():
         report["beats"].append(entry)
         if number in HELD_BEATS:
             entry.update(status="held", reason=HELD_BEATS[number])
-            if number == 4:
-                try:
-                    entry["locked_pushup_sha256"] = verify_pushup(args.incoming)
-                except (ValueError, KeyError, OSError, tarfile.TarError) as error:
-                    entry["input_error"] = str(error)
             rows.append((number, []))
             continue
 
-        scene = ChestScene(args.incoming, Image.open(BytesIO(payload)))
-        gate_sheet(scene, args.output)
+        if number == 4:
+            scene = Beat04Scene(args.incoming, payload)
+            draw_frame = scene.frame
+            samples = (("seated", 0), ("push-up", .87), ("standing", 1))
+            entry.update(
+                status="editor_review",
+                reason="Clean plate and three poses assembled; editor visual review pending.",
+                clean_plate_sha256=scene.plate_sha,
+                locked_pushup_sha256=scene.pushup_sha,
+                standing_sha256=scene.standing_sha,
+                pose_cuts_t_norm=[.82, .94],
+                staff="on mat throughout",
+            )
+        else:
+            chest_scene = ChestScene(args.incoming, Image.open(BytesIO(payload)))
+            gate_sheet(chest_scene, args.output)
 
-        def draw_frame(t):
-            return add_dust(scene.frame(t), t)
+            def draw_frame(t):
+                return add_dust(chest_scene.frame(t), t)
+
+            samples = (("start", 0), ("middle", .5), ("end", 1))
+            entry.update(
+                status="held",
+                reason="Hard cut from locked PNG to replacement chest/hand pending visual review.",
+                cut_t_norm=BEAT07_CUT_T_NORM,
+            )
 
         destination = args.output / f"beat{number:02d}_preview.mp4"
         render_clip(draw_frame, count, audio, timing["start_sec"], destination)
-        rows.append((number, [(label, draw_frame(t)) for label, t in
-                              (("start", 0), ("middle", .5), ("end", 1))]))
-        entry.update(
-            status="held",
-            reason="Hard cut from locked PNG to replacement chest/hand pending visual review.",
-            cut_t_norm=BEAT07_CUT_T_NORM,
-            clip=destination.name,
-            sha256=digest(destination.read_bytes()),
-        )
+        rows.append((number, [(label, draw_frame(t)) for label, t in samples]))
+        entry.update(clip=destination.name, sha256=digest(destination.read_bytes()))
 
     review_sheet(rows, args.output / "contact_sheet.jpg")
     review_sheet([row for row in rows if row[1]], args.output / "rendered_contact_sheet.jpg")

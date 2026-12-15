@@ -183,10 +183,113 @@ def gate_sheet(scene, output):
     print("Open lid hinge: zero transparent samples on all three 121-pixel normals", flush=True)
 
 
+def load_fix9557(incoming):
+    archive = read_archive(
+        incoming, f"layers_{EP}_fix9557.tar.gz",
+        "1092eeeb01ec8679cde80d2afc5d8bbf4f598f41433e96454dab54dd0896ceaf",
+    )
+    name = f"manifest_layers_{EP}_fix9557.json"
+    manifest = (incoming / name).read_bytes()
+    manifest_sha = digest(manifest)
+    require(manifest == archive[name] and
+            manifest_sha == "5a75394c12e880d888775214d3d5204ce19a6c719029944549308a52a13f45ff",
+            "Beat01/03 fix9557 manifest differs from the locked manifest")
+    spec = json.loads(manifest)
+    require(spec["ep_id"] == EP and spec["script_sha256"] == SCRIPT_SHA,
+            "Beat01/03 fix9557 episode or script SHA mismatch")
+    for item in spec["items"]:
+        payload = archive[item["file"]]
+        require(len(payload) == item["bytes"] and digest(payload) == item["sha256"],
+                f"Beat01/03 fix9557 asset SHA or size mismatch: {item['file']}")
+        if item["width"] is not None:
+            with Image.open(BytesIO(payload)) as image:
+                require(image.size == (item["width"], item["height"]),
+                        f"Beat01/03 fix9557 image dimensions mismatch: {item['file']}")
+    return archive, manifest_sha
+
+
+def resize_to_height(image, height):
+    return image.resize((round(image.width * height / image.height), height),
+                        Image.Resampling.LANCZOS)
+
+
+def resize_to_width(image, width):
+    return image.resize((width, round(image.height * width / image.width)),
+                        Image.Resampling.LANCZOS)
+
+
+def reveal_rows(frame, layer, progress, feather):
+    # Build the mask in original frame coordinates so footprints stay registered.
+    bounds = layer.getchannel("A").getbbox()
+    left, top, right, bottom = bounds
+    edge = top + progress * (bottom - top + feather)
+    rows = Image.new("L", (1, bottom - top))
+    rows.putdata([round(255 * max(0, min(1, (edge - y) / feather)))
+                  for y in range(top, bottom)])
+    tile = layer.crop(bounds)
+    tile.putalpha(ImageChops.multiply(tile.getchannel("A"), rows.resize(tile.size)))
+    frame.alpha_composite(tile, (left, top))
+
+
+class Beat01Scene:
+    def __init__(self, incoming, fixes):
+        layers = read_archive(incoming, f"layers_{EP}_9438.tar.gz",
+                              "9b558a66d8f7391978a6a9cac7d7d0617750f7f10c151cc2f33233563e674aaf")
+        self.plate = asset(layers, "beat01_bg_clean_9438")
+        self.map = asset(layers, "beat01_map_scroll_layer_9438")
+        self.grass = asset(layers, "beat01_grass_fg_9438")
+        self.rig = resize_to_height(asset(fixes, "beat01_santiago_staff_rig_fix9557"), 950)
+
+    def frame(self, t):
+        frame = self.plate.copy()
+        map_progress = interpolate([(0, .28), (.35, .70), (.70, 1.)], t)
+        reveal_rows(frame, self.map, map_progress, 105)
+        bob = round(-10 * math.sin(math.pi * smooth(0, .70, t)))
+        drift = round(12 * smooth(.20, .82, t))
+        frame.alpha_composite(self.rig, (158 + drift, 550 + bob))
+        wind = 2.4 * math.sin(4 * math.pi * t)
+        grass = self.grass.rotate(wind, Image.Resampling.BICUBIC, center=(540, 420))
+        frame.alpha_composite(grass, (0, 1500))
+        scale = 1 + .12 * smooth(.72, 1., t)
+        return frame.transform(
+            SIZE, Image.Transform.AFFINE,
+            (1 / scale, 0, 540 - 540 / scale, 0, 1 / scale,
+             (960 - 960 / scale) - 36 * smooth(.72, 1., t)),
+            Image.Resampling.BICUBIC,
+        ).convert("RGB")
+
+
+class Beat03Scene:
+    def __init__(self, fixes):
+        self.plate = asset(fixes, "beat03_bg_clean_fix9557")
+        self.footprints = asset(fixes, "beat03_footprints_layer_fix9557")
+        self.pouch = resize_to_width(asset(fixes, "beat03_coin_pouch_layer_fix9557"), 230)
+        self.rig = resize_to_height(asset(fixes, "beat03_santiago_staff_rig_fix9557"), 860)
+        require(self.plate.size == self.footprints.size == SIZE and
+                self.plate.getchannel("A").getextrema() == (255, 255),
+                "Beat03 requires an opaque plate and registered full-frame footprints")
+
+    def frame(self, t):
+        frame = self.plate.copy()
+        reveal_rows(frame, self.footprints, smooth(.02, .28, t), 55)
+        if t > .43:
+            fall = smooth(.43, .52, t)
+            bounce = interpolate([(.52, 0), (.56, -8), (.60, 0)], max(t, .52), eased=True)
+            pouch = self.pouch
+            if fall < 1:
+                pouch = pouch.copy()
+                pouch.putalpha(pouch.getchannel("A").point(lambda alpha: round(alpha * fall)))
+            frame.alpha_composite(pouch, (430, 1534 + round(26 * fall + bounce)))
+
+        step = smooth(.72, 1., t)
+        rig = self.rig.rotate(-2 * step, Image.Resampling.BICUBIC, center=(220, 805))
+        frame.alpha_composite(rig, (70 + round(34 * step),
+                                    740 + round(10 * step - 7 * math.sin(math.pi * step))))
+        return frame.convert("RGB")
+
+
 HELD_BEATS = {
-    1: "Character and staff matte carries sky, grass and map pixels.",
     2: "Staff arm matte carries sheep and grass; movement exposes damaged path.",
-    3: "Hair matte carries sand; footprints and pouch are merged into the plate.",
     5: "Matte carries lit sand; shadow and footprints remain merged into the plate.",
     6: "Digging hands intersect the sand mound; motion exposes smeared background.",
     8: "Pointing arm matte carries grass and exposes damaged path.",
@@ -308,7 +411,11 @@ def load_schedule(incoming, audio_dir):
     require((canvas["width"], canvas["height"], canvas["fps"]) == (*SIZE, FPS),
             "Unexpected sidecar canvas or frame rate")
     beats = sidecar["beats"]
-    timings = json.loads((audio_dir / "beat_timings.json").read_bytes())
+    timing_payload = (audio_dir / "beat_timings.json").read_bytes()
+    require(digest(timing_payload) ==
+            "99a725b435678b8c16d3f16938647f448263f0961c6e4a4e60881caac3aa281e",
+            "Locked CĐ2/CĐ3 review timing SHA mismatch")
+    timings = json.loads(timing_payload)
     require([beat["beat"] for beat in beats] == [timing["beat"] for timing in timings]
             == list(range(1, 10)), "Expected nine ordered sidecar beats and audio timings")
     previous_end = 0
@@ -337,7 +444,7 @@ def add_dust(frame, t):
     return Image.alpha_composite(frame.convert("RGBA"), overlay).convert("RGB")
 
 
-def render_clip(draw_frame, count, audio, start, destination):
+def render_clip(draw_frame, count, audio, start, destination, hook=None, fonts_dir=None):
     staged = destination.with_suffix(".tmp.mp4")
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
@@ -348,8 +455,13 @@ def render_clip(draw_frame, count, audio, start, destination):
         "-c:a", "aac", "-b:a", "160k", "-t", str(count / FPS),
         "-movflags", "+faststart", str(staged),
     ]
+    if hook is not None:
+        # FFmpeg receives the ASS as a local relative path for filter parsing.
+        command[1:1] = ["-filter_threads", "1"]
+        command[-1:-1] = ["-vf", f"ass={hook.name}:fontsdir={fonts_dir}"]
+    working_dir = hook.parent if hook is not None else None
     try:
-        with subprocess.Popen(command, stdin=subprocess.PIPE) as process:
+        with subprocess.Popen(command, stdin=subprocess.PIPE, cwd=working_dir) as process:
             with process.stdin:
                 last_pose = max(1, ((count - 1) // 2) * 2)
                 for index in range(0, count, 2):
@@ -364,6 +476,25 @@ def render_clip(draw_frame, count, audio, start, destination):
         staged.unlink(missing_ok=True)
 
 
+def sample_clip(clip, count, *, pose_held=False):
+    indices = (0, count // 2, count - 1)
+    selection = "+".join(f"eq(n,{index})" for index in indices)
+    pixels = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-threads", "2", "-i", str(clip),
+        "-vf", f"select='{selection}',scale=216:384", "-fps_mode", "passthrough",
+        "-threads", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ])
+    frame_size = 216 * 384 * 3
+    require(len(pixels) == frame_size * len(indices), f"Missing review frames in {clip}")
+    labels = ("start", "middle", "end")
+    if pose_held:
+        labels = tuple(f"HOLD pose / {label}" for label in labels)
+    return [
+        (label, Image.frombytes("RGB", (216, 384), pixels[offset:offset + frame_size]))
+        for label, offset in zip(labels, range(0, len(pixels), frame_size))
+    ]
+
+
 def review_sheet(rows, output):
     width, height = 216, 384
     row_height = height + 29
@@ -371,10 +502,6 @@ def review_sheet(rows, output):
     draw = ImageDraw.Draw(sheet)
     for row, (beat, images) in enumerate(rows):
         top = row * row_height
-        if not images:
-            draw.text((8, top + 8), f"Beat {beat:02d}  -  HOLD / matte or clean plate",
-                      fill="white")
-            continue
         for column, (label, frame) in enumerate(images):
             left = width * column
             draw.text((left + 8, top + 8), f"Beat {beat:02d} / {label}", fill="white")
@@ -388,11 +515,26 @@ def main():
     parser.add_argument("incoming", type=Path)
     parser.add_argument("audio_dir", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--fonts-dir", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "assets" / "fonts")
     args = parser.parse_args()
+    fonts_dir = args.fonts_dir.resolve()
+    require((fonts_dir / "BeVietnamPro-Bold.ttf").is_file(), "Missing Be Vietnam Pro Bold font")
+    args.audio_dir = args.audio_dir.resolve()
+    args.output = args.output.resolve()
+    fixes, manifest_sha = load_fix9557(args.incoming)
     schedule = list(load_schedule(args.incoming, args.audio_dir))
     args.output.mkdir(parents=True, exist_ok=True)
     audio = args.audio_dir / f"{EP}_huu_dat_mixmaster.wav"
-    report = {"hold_public": True, "script_sha256": SCRIPT_SHA, "beats": []}
+    hook = args.audio_dir.parent / "hook_lop2.ass"
+    require(digest(hook.read_bytes()) ==
+            "59b1f19e35d38742222a568635ce101d6329f59edf0fe1fdc29daaadf4691be5",
+            "Locked hook ASS SHA mismatch")
+    require(digest(audio.read_bytes()) ==
+            "688670fa9d3a8440f7ece9b8bbe65ee2cfd52c6d8929fa98fc577d91ed62d824",
+            "Locked CĐ2 review audio SHA mismatch")
+    report = {"hold_public": True, "script_sha256": SCRIPT_SHA,
+              "fix9557_manifest_sha256": manifest_sha, "beats": []}
     rows = []
     for beat, timing, count, payload in schedule:
         number = beat["beat"]
@@ -400,13 +542,27 @@ def main():
         report["beats"].append(entry)
         if number in HELD_BEATS:
             entry.update(status="held", reason=HELD_BEATS[number])
-            rows.append((number, []))
+            reference = Image.open(BytesIO(payload)).convert("RGB")
+            rows.append((number, [("HOLD / locked reference", reference)]))
             continue
 
-        if number == 4:
+        if number in (1, 3):
+            scene = Beat01Scene(args.incoming, fixes) if number == 1 else Beat03Scene(fixes)
+            draw_frame = scene.frame
+            entry.update(
+                status="held" if number == 1 else "editor_review",
+                reason=("Diagnostic fix9557 rig on #9438 layers: staff on frame left. "
+                        "Final assembly requires the locked PNG staff side (TechLead #9615)."
+                        if number == 1 else
+                        "Clean plate with independent character, footprint reveal and pouch drop."),
+                fix9557_assets={
+                    name: digest(data) for name, data in fixes.items()
+                    if name.startswith(f"{EP}_beat{number:02d}_")
+                },
+            )
+        elif number == 4:
             scene = Beat04Scene(args.incoming, payload)
             draw_frame = scene.frame
-            samples = (("seated", 0), ("push-up", .87), ("standing", 1))
             entry.update(
                 status="editor_review",
                 reason="Clean plate and three poses assembled; editor visual review pending.",
@@ -423,7 +579,6 @@ def main():
             def draw_frame(t):
                 return add_dust(chest_scene.frame(t), t)
 
-            samples = (("start", 0), ("middle", .5), ("end", 1))
             entry.update(
                 status="held",
                 reason="Hard cut from locked PNG to replacement chest/hand pending visual review.",
@@ -431,12 +586,14 @@ def main():
             )
 
         destination = args.output / f"beat{number:02d}_preview.mp4"
-        render_clip(draw_frame, count, audio, timing["start_sec"], destination)
-        rows.append((number, [(label, draw_frame(t)) for label, t in samples]))
-        entry.update(clip=destination.name, sha256=digest(destination.read_bytes()))
+        render_clip(draw_frame, count, audio, timing["start_sec"], destination,
+                    hook=hook if number == 1 else None, fonts_dir=fonts_dir)
+        rows.append((number, sample_clip(destination, count, pose_held=number == 1)))
+        entry.update(clip=destination.name, sha256=digest(destination.read_bytes()),
+                     sampled_frame_indices=[0, count // 2, count - 1])
 
     review_sheet(rows, args.output / "contact_sheet.jpg")
-    review_sheet([row for row in rows if row[1]], args.output / "rendered_contact_sheet.jpg")
+    review_sheet([row for row in rows if row[0] not in HELD_BEATS], args.output / "rendered_contact_sheet.jpg")
     report["complete_preview"] = False
     report_path = args.output / "review_report.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n")

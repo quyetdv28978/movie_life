@@ -1659,9 +1659,10 @@ def extend_caption_reading_time(
     original = [[round(cue["start_sec"] * 100), round(cue["end_sec"] * 100)] for cue in adjusted]
     times = [span.copy() for span in original]
     needed = [minimum(cue["text"]) for cue in adjusted]
-    # Use adjacent empty time first. Then give any remaining surplus to the neighbor
-    # at a shared boundary, without moving an aligned edge by more than 350 ms.
-    max_shift = 35
+    # Use adjacent empty time first, then borrow surplus across contiguous
+    # same-style cues without moving any aligned edge by more than 850 ms
+    # (safely within the 1.0 s validate_ass_audio_sync limit).
+    max_shift = 85
     for i, (start, end) in enumerate(times):
         missing = max(0, needed[i] - (end - start))
         lower = times[i - 1][1] if i else start
@@ -1670,20 +1671,62 @@ def extend_caption_reading_time(
         late = min(max_shift, missing - early, max(0, upper - end))
         times[i] = [start - early, end + late]
 
-    for indexes in (range(len(times) - 1), range(len(times) - 2, -1, -1)):
-        for i in indexes:
-            if times[i][1] != times[i + 1][0] or adjusted[i].get("style") != adjusted[i + 1].get("style"):
+    order = sorted(
+        (i for i in range(len(times)) if (times[i][1] - times[i][0]) < needed[i]),
+        key=lambda i: (times[i][1] - times[i][0], needed[i] - (times[i][1] - times[i][0])),
+    )
+    for i in order:
+        need = needed[i] - (times[i][1] - times[i][0])
+        if need <= 0:
+            continue
+        for j in range(i - 1, -1, -1):
+            if need <= 0 or adjusted[j].get("style") != adjusted[i].get("style"):
+                break
+            surp_j = (times[j][1] - times[j][0]) - needed[j]
+            gap_after_j = times[j + 1][0] - times[j][1]
+            avail = max(0, surp_j) + max(0, gap_after_j)
+            if avail <= 0:
                 continue
-            left = times[i][1] - times[i][0] - needed[i]
-            right = times[i + 1][1] - times[i + 1][0] - needed[i + 1]
-            if left < 0 < right:
-                change = min(-left, right, original[i][1] + max_shift - times[i][1])
-            elif right < 0 < left:
-                change = -min(-right, left, times[i + 1][0] - (original[i + 1][0] - max_shift))
-            else:
+            room = avail
+            for k in range(j + 1, i + 1):
+                room = min(room, times[k][0] - (original[k][0] - max_shift))
+                if k > j + 1:
+                    room = min(room, times[k - 1][1] - (original[k - 1][1] - max_shift))
+                elif gap_after_j == 0:
+                    room = min(room, times[j][1] - (original[j][1] - max_shift))
+            take = min(need, room)
+            if take > 0:
+                times[i][0] -= take
+                for k in range(i - 1, j, -1):
+                    times[k][1] -= take
+                    times[k][0] -= take
+                if gap_after_j < take:
+                    times[j][1] -= take - gap_after_j
+                need -= take
+        for j in range(i + 1, len(times)):
+            if need <= 0 or adjusted[j].get("style") != adjusted[i].get("style"):
+                break
+            surp_j = (times[j][1] - times[j][0]) - needed[j]
+            gap_before_j = times[j][0] - times[j - 1][1]
+            avail = max(0, surp_j) + max(0, gap_before_j)
+            if avail <= 0:
                 continue
-            times[i][1] += change
-            times[i + 1][0] += change
+            room = avail
+            for k in range(i, j):
+                room = min(room, (original[k][1] + max_shift) - times[k][1])
+                if k + 1 < j:
+                    room = min(room, (original[k + 1][0] + max_shift) - times[k + 1][0])
+                elif gap_before_j == 0:
+                    room = min(room, (original[j][0] + max_shift) - times[j][0])
+            take = min(need, room)
+            if take > 0:
+                times[i][1] += take
+                for k in range(i + 1, j):
+                    times[k][0] += take
+                    times[k][1] += take
+                if gap_before_j < take:
+                    times[j][0] += take - gap_before_j
+                need -= take
     return [dict(cue, start_sec=start / 100, end_sec=end / 100)
             for cue, (start, end) in zip(adjusted, times)]
 

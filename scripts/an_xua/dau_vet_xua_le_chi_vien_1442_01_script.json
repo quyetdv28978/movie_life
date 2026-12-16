@@ -1,0 +1,545 @@
+{
+  "title": "Minh oan sau 22 năm: Vì sao chiếu chỉ không một dòng về Nguyễn Thị Lộ?",
+  "series": "Dấu Vết Xưa",
+  "episode": "chua_danh_so",
+  "ep_id": "dau_vet_xua_le_chi_vien_1442_01",
+  "format": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 585,
+  "duration_target_s": 540,
+  "target_word_count": 1300,
+  "actual_word_count": 1376,
+  "beats_count": 24,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ trong narration_display/narration_tts",
+    "ngày tháng ghi rõ âm lịch",
+    "CTA đăng ký trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Lịch triều hiến chương loại chí",
+      "url": "",
+      "note": "Nguồn chính thứ ba trong dossier scout #9997, dùng đối chiếu; kịch bản không gán chi tiết riêng nào cho nguồn này ngoài dossier."
+    },
+    {
+      "type": "doi_chieu_phu",
+      "publisher": "Dân Việt (danviet.vn)",
+      "title": "Bài đối chiếu vụ Lệ Chi Viên, dẫn Báo Nhân Dân/Bảo tàng Lịch sử Quốc gia/Viện Hán Nôm",
+      "url": "danviet.vn",
+      "note": "Đối chiếu phụ theo dossier scout #9997; không dùng số view YouTube (yt_scout_probe lỗi HTTP 429, cấm đoán view)."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Lịch triều hiến chương loại chí",
+      "url": "",
+      "note": "Nguồn chính thứ ba trong dossier scout #9997, dùng đối chiếu; kịch bản không gán chi tiết riêng nào cho nguồn này ngoài dossier."
+    },
+    {
+      "type": "doi_chieu_phu",
+      "publisher": "Dân Việt (danviet.vn)",
+      "title": "Bài đối chiếu vụ Lệ Chi Viên, dẫn Báo Nhân Dân/Bảo tàng Lịch sử Quốc gia/Viện Hán Nôm",
+      "url": "danviet.vn",
+      "note": "Đối chiếu phụ theo dossier scout #9997; không dùng số view YouTube (yt_scout_probe lỗi HTTP 429, cấm đoán view)."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lê Thái Tông",
+      "original": "Lê Thái Tông",
+      "tts": "Lê Thái Tông"
+    },
+    {
+      "name": "Nguyễn Thị Lộ",
+      "original": "Nguyễn Thị Lộ",
+      "tts": "Nguyễn Thị Lộ"
+    },
+    {
+      "name": "Nguyễn Trãi",
+      "original": "Nguyễn Trãi",
+      "tts": "Nguyễn Trãi"
+    },
+    {
+      "name": "Lệ Chi Viên",
+      "original": "Lệ Chi Viên",
+      "tts": "Lệ Chi Viên"
+    },
+    {
+      "name": "Đại Lai",
+      "original": "Đại Lai",
+      "tts": "Đại Lai"
+    },
+    {
+      "name": "Gia Bình",
+      "original": "Gia Bình",
+      "tts": "Gia Bình"
+    },
+    {
+      "name": "Bình Ngô đại cáo",
+      "original": "Bình Ngô đại cáo",
+      "tts": "Bình Ngô đại cáo"
+    },
+    {
+      "name": "Côn Sơn",
+      "original": "Côn Sơn",
+      "tts": "Côn Sơn"
+    },
+    {
+      "name": "Bang Cơ",
+      "original": "Bang Cơ",
+      "tts": "Bang Cơ"
+    },
+    {
+      "name": "Lê Nhân Tông",
+      "original": "Lê Nhân Tông",
+      "tts": "Lê Nhân Tông"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư",
+      "original": "Đại Việt sử ký toàn thư",
+      "tts": "Đại Việt sử ký toàn thư"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "original": "Khâm định Việt sử thông giám cương mục",
+      "tts": "Khâm định Việt sử thông giám cương mục"
+    },
+    {
+      "name": "Lịch triều hiến chương loại chí",
+      "original": "Lịch triều hiến chương loại chí",
+      "tts": "Lịch triều hiến chương loại chí"
+    },
+    {
+      "name": "Ngô Sĩ Liên",
+      "original": "Ngô Sĩ Liên",
+      "tts": "Ngô Sĩ Liên"
+    },
+    {
+      "name": "Nguyễn Thị Anh",
+      "original": "Nguyễn Thị Anh",
+      "tts": "Nguyễn Thị Anh"
+    },
+    {
+      "name": "Lê Thánh Tông",
+      "original": "Lê Thánh Tông",
+      "tts": "Lê Thánh Tông"
+    },
+    {
+      "name": "Tán Trù bá",
+      "original": "Tán Trù bá",
+      "tts": "Tán Trù bá"
+    },
+    {
+      "name": "Nguyễn Anh Vũ",
+      "original": "Nguyễn Anh Vũ",
+      "tts": "Nguyễn Anh Vũ"
+    },
+    {
+      "name": "Đồng tri châu",
+      "original": "Đồng tri châu",
+      "tts": "Đồng tri châu"
+    }
+  ],
+  "narration_tts": "Đêm mùng bốn tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà sau một đêm ở vườn vải Đại Lai cùng Lễ nghi học sĩ Nguyễn Thị Lộ. Mười hai ngày sau, Nguyễn Trãi bị xử tru di tam tộc. Hai mươi hai năm sau, triều đình minh oan cho ông, nhưng chiếu chỉ không có một dòng nào về người vợ của ông. Nếu bản án năm một nghìn bốn trăm bốn mươi hai đã khép lại mọi chuyện, vì sao chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn lại im lặng về Nguyễn Thị Lộ? Tập này không khẳng định nguyên nhân cái chết của nhà vua. Chúng ta chỉ tách rõ ba lớp: điều chính sử ghi, điều học giả giả thuyết, và điều dã sử kể lại. Đại Lai thuộc Gia Định xưa, nay là Gia Bình, Bắc Ninh. Trong hành cung giữa vườn vải, nhà vua qua đêm với Nguyễn Thị Lộ, người giữ chức Lễ nghi học sĩ, rồi đột ngột qua đời. Thi hài nhà vua được đoàn tùy tùng bí mật đưa về kinh, và đến mùng sáu tháng tám mới phát tang. Khoảng lặng hai ngày giữa cái chết và lễ phát tang là nơi nghi vấn bắt đầu bám rễ. Nhưng một khoảng lặng trong trình tự sự kiện chưa tự nó chứng minh điều gì. Nguyễn Thị Lộ không chỉ là vợ của Nguyễn Trãi. Bà là người có tài văn chương và giữ chức Lễ nghi học sĩ trong triều. Chính vị trí ấy khiến bà có mặt trong hành cung đêm đó, và cũng khiến tên bà bị gắn chặt vào cáo buộc giết vua ngay sau khi thi hài về kinh. Nguyễn Trãi là tác giả Bình Ngô đại cáo năm một nghìn bốn trăm hai mươi tám và gắn bó với Côn Sơn. Một công thần khai quốc bị tru di tam tộc chỉ mười hai ngày sau khi vua mất: tốc độ ấy là chi tiết khiến hậu thế không ngừng hỏi lại. Sau khi Lê Thái Tông mất, thái tử Bang Cơ mới hai tuổi lên ngôi, tức vua Lê Nhân Tông. Một triều đình có vua còn quá nhỏ là một triều đình cần quyết định nhanh. Và quyết định nặng nhất đã đến vào ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vườn vải. Ngày mười sáu tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, Nguyễn Trãi bị xử tru di tam tộc. Kịch bản này không dựng lại cảnh hành hình. Điều cần nhìn thẳng là trình tự: vua mất, thi hài bí mật về kinh, phát tang, vua nhỏ lên ngôi, rồi bản án diệt tộc, tất cả gói trong mười hai ngày. Theo chính sử, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài được đưa về kinh. Cần nói chính xác: đó là cáo buộc mà sử sách ghi lại về quyết định của triều đình. Một cáo buộc được ghi trong sử không tự động trở thành bằng chứng về điều đã xảy ra trong phòng kín đêm ấy. Để không kể theo cảm tính, tập này đối chiếu ba nguồn chính sử: Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Lịch triều hiến chương loại chí. Dân Việt, dẫn nguồn Báo Nhân Dân, Bảo tàng Lịch sử Quốc gia và Viện Hán Nôm, được dùng làm đối chiếu phụ. Đại Việt sử ký toàn thư và Cương mục thống nhất ở điểm nhà vua bạo bệnh, mất đột ngột, và Cương mục ghi cụ thể hơn là sốt rét. Cùng lúc, hai nguồn này vẫn ghi Nguyễn Thị Lộ bị buộc tội giết vua. Hai lớp thông tin ấy cùng tồn tại trong chính sử, và không được trộn thành một kết luận duy nhất. Sử thần Ngô Sĩ Liên có nhận định liên quan tới rượu và nữ sắc khi bàn về cái chết của nhà vua. Đó là nhận định đạo đức của một sử thần đời sau, không phải chẩn đoán y học. Đọc sử mà lẫn hai thứ này, chúng ta sẽ biến lời bình thành bằng chứng. Ngay cả tuổi của Lê Thái Tông khi mất, các nguồn cũng ghi khác nhau, mười tám hay hai mươi tùy cách tính. Nơi tài liệu còn lệch, kịch bản phải nói rõ là còn lệch. Từ đây, mọi cách giải thích sẽ được đặt vào đúng ngăn của nó. Ngăn thứ nhất là cáo buộc của triều đình. Ngăn thứ hai là bạo bệnh. Ngăn thứ ba là giả thuyết về hậu cung. Ngăn thứ tư là dã sử. Chỉ cần một chi tiết bị đặt sai ngăn, toàn bộ câu chuyện sẽ bị kể sai. Ngăn thứ nhất: triều đình năm một nghìn bốn trăm bốn mươi hai kết luận Nguyễn Thị Lộ giết vua, và Nguyễn Trãi bị tru di tam tộc. Đây là sự thật về một quyết định chính trị và tư pháp đã xảy ra. Nhưng nó chưa trả lời được câu hỏi y học và sự kiện: nhà vua thực sự chết vì điều gì trong đêm ấy? Ngăn thứ hai: chính sử ghi nhà vua bạo bệnh, mất đột ngột, Cương mục nói sốt rét. Nếu chỉ đọc lớp thông tin này, cái chết có thể là một cơn bệnh cấp tính. Nhưng chữ có thể phải được giữ nguyên, vì dossier không có tài liệu y học nào để kiểm chứng thêm. Ngăn thứ ba: giả thuyết của một số học giả liên quan tới hậu cung và Nguyễn Thị Anh. Dossier xếp đây là giả thuyết chưa được chứng minh, nên tập này không gán động cơ, không dựng âm mưu và không biến một nhân vật lịch sử thành thủ phạm chỉ vì câu chuyện nghe hợp lý. Ngăn thứ tư: chuyện rắn báo oan. Đây là dã sử, lớp kể dân gian sinh ra để giải thích một bi kịch khó chấp nhận. Nó có thể nói nhiều về tâm lý hậu thế, nhưng không được kể như sự thật, và hình ảnh con rắn không được dùng như bằng chứng trong tập này. Hai mươi hai năm sau, năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan cho Nguyễn Trãi. Đó là văn kiện chính thức phục hồi danh dự cho người đã bị tru di tam tộc. Nhưng khi đọc kỹ chiếu chỉ ấy, một cái tên quen thuộc hoàn toàn vắng mặt: Nguyễn Thị Lộ. Chiếu năm một nghìn bốn trăm sáu mươi bốn truy tặng Nguyễn Trãi tước Tán Trù bá, và người con sống sót Nguyễn Anh Vũ được làm Đồng tri châu. Triều đình đời sau đã sửa lại số phận của gia đình Nguyễn Trãi trên giấy tờ chính thức. Chỉ riêng phần cáo buộc dành cho Nguyễn Thị Lộ là không được nhắc tới. Sự im lặng ấy không tự nó tuyên Nguyễn Thị Lộ vô tội. Nó cũng không tự nó giữ nguyên tội danh cho bà. Nó chỉ là một khoảng trống trong văn kiện minh oan, và chính khoảng trống đó khiến vụ án Lệ Chi Viên vẫn còn một nửa chưa được triều đình đời sau chạm tới. Hãy nhìn lại toàn bộ trục thời gian: mùng bốn tháng tám vua mất ở vườn vải, mùng sáu phát tang, mười sáu tháng tám Nguyễn Trãi bị tru di tam tộc, và năm một nghìn bốn trăm sáu mươi bốn chiếu minh oan không nhắc Nguyễn Thị Lộ. Bốn mốc này là xương sống tài liệu của tập, phần còn lại phải mang nhãn giả thuyết hoặc dã sử. Kết luận của hậu thế chỉ nên thay đổi khi có tài liệu sơ cấp mới đủ sức kiểm chứng: một văn kiện triều đình khác, một ghi chép độc lập cùng thời, hay bằng chứng vật chất rõ ràng. Trước lúc đó, câu trả lời trung thực nhất vẫn là: chưa đủ căn cứ để khẳng định nguyên nhân cái chết của nhà vua. Vậy theo bạn, sự im lặng của chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn là một giới hạn của văn kiện, một lựa chọn của triều đình, hay chỉ là phần hồ sơ đã thất lạc theo thời gian? Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Đêm vườn vải định mệnh",
+      "start_sec": 0,
+      "duration_sec": 29,
+      "end_sec": 29,
+      "t_start": 0,
+      "t_end": 29,
+      "narration_display": "Đêm mùng bốn tháng tám âm lịch năm 1442, vua Lê Thái Tông băng hà sau một đêm ở vườn vải Đại Lai cùng Lễ nghi học sĩ Nguyễn Thị Lộ. Mười hai ngày sau, Nguyễn Trãi bị xử tru di tam tộc. Hai mươi hai năm sau, triều đình minh oan cho ông, nhưng chiếu chỉ không có một dòng nào về người vợ của ông.",
+      "narration_tts": "Đêm mùng bốn tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà sau một đêm ở vườn vải Đại Lai cùng Lễ nghi học sĩ Nguyễn Thị Lộ. Mười hai ngày sau, Nguyễn Trãi bị xử tru di tam tộc. Hai mươi hai năm sau, triều đình minh oan cho ông, nhưng chiếu chỉ không có một dòng nào về người vợ của ông.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9, cảnh mở đêm: vườn vải Đại Lai dưới trăng, đèn hành cung hắt qua tán lá, bóng người phụ nữ đứng xa bên hiên, máy quay đẩy chậm tới một cuộn chiếu chỉ còn niêm phong; đổi cảnh rõ, không mặt thật, không cảnh bạo lực, nhãn tiếng Việt 'Đêm vườn vải'."
+    },
+    {
+      "beat": 2,
+      "section": "Câu hỏi còn bỏ ngỏ",
+      "start_sec": 29,
+      "duration_sec": 25,
+      "end_sec": 54,
+      "t_start": 29,
+      "t_end": 54,
+      "narration_display": "Nếu bản án năm 1442 đã khép lại mọi chuyện, vì sao chiếu minh oan năm 1464 lại im lặng về Nguyễn Thị Lộ? Tập này không khẳng định nguyên nhân cái chết của nhà vua. Chúng ta chỉ tách rõ ba lớp: điều chính sử ghi, điều học giả giả thuyết, và điều dã sử kể lại.",
+      "narration_tts": "Nếu bản án năm một nghìn bốn trăm bốn mươi hai đã khép lại mọi chuyện, vì sao chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn lại im lặng về Nguyễn Thị Lộ? Tập này không khẳng định nguyên nhân cái chết của nhà vua. Chúng ta chỉ tách rõ ba lớp: điều chính sử ghi, điều học giả giả thuyết, và điều dã sử kể lại.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: bàn hồ sơ tối, ba ngăn tài liệu lần lượt sáng đèn với nhãn 'Chính sử', 'Giả thuyết', 'Dã sử', một cuộn chiếu chỉ nằm cạnh khoảng giấy trống; camera lia ngang chậm, đổi cảnh rõ từng lớp nhãn."
+    },
+    {
+      "beat": 3,
+      "section": "Hành cung giữa vườn vải",
+      "start_sec": 54,
+      "duration_sec": 16,
+      "end_sec": 70,
+      "t_start": 54,
+      "t_end": 70,
+      "narration_display": "Đại Lai thuộc Gia Định xưa, nay là Gia Bình, Bắc Ninh. Trong hành cung giữa vườn vải, nhà vua qua đêm với Nguyễn Thị Lộ, người giữ chức Lễ nghi học sĩ, rồi đột ngột qua đời.",
+      "narration_tts": "Đại Lai thuộc Gia Định xưa, nay là Gia Bình, Bắc Ninh. Trong hành cung giữa vườn vải, nhà vua qua đêm với Nguyễn Thị Lộ, người giữ chức Lễ nghi học sĩ, rồi đột ngột qua đời.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: hành cung gỗ giữa vườn vải ban đêm, đèn lồng lay nhẹ, chùm vải chín ở tiền cảnh, cửa phòng khép kín, không nhân vật cận mặt; máy quay trượt ngang qua hàng cây, ánh sáng lạnh dần."
+    },
+    {
+      "beat": 4,
+      "section": "Đoàn người về kinh",
+      "start_sec": 70,
+      "duration_sec": 24,
+      "end_sec": 94,
+      "t_start": 70,
+      "t_end": 94,
+      "narration_display": "Thi hài nhà vua được đoàn tùy tùng bí mật đưa về kinh, và đến mùng sáu tháng tám mới phát tang. Khoảng lặng hai ngày giữa cái chết và lễ phát tang là nơi nghi vấn bắt đầu bám rễ. Nhưng một khoảng lặng trong trình tự sự kiện chưa tự nó chứng minh điều gì.",
+      "narration_tts": "Thi hài nhà vua được đoàn tùy tùng bí mật đưa về kinh, và đến mùng sáu tháng tám mới phát tang. Khoảng lặng hai ngày giữa cái chết và lễ phát tang là nơi nghi vấn bắt đầu bám rễ. Nhưng một khoảng lặng trong trình tự sự kiện chưa tự nó chứng minh điều gì.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: đoàn người mang kiệu phủ vải đi trong đêm qua cổng thành, đuốc tắt dần phía sau, rồi cắt sang cổng cung lúc rạng sáng với dải khăn tang trắng; chuyển cảnh rõ, không phô bày thi hài."
+    },
+    {
+      "beat": 5,
+      "section": "Người phụ nữ tài văn chương",
+      "start_sec": 94,
+      "duration_sec": 25,
+      "end_sec": 119,
+      "t_start": 94,
+      "t_end": 119,
+      "narration_display": "Nguyễn Thị Lộ không chỉ là vợ của Nguyễn Trãi. Bà là người có tài văn chương và giữ chức Lễ nghi học sĩ trong triều. Chính vị trí ấy khiến bà có mặt trong hành cung đêm đó, và cũng khiến tên bà bị gắn chặt vào cáo buộc giết vua ngay sau khi thi hài về kinh.",
+      "narration_tts": "Nguyễn Thị Lộ không chỉ là vợ của Nguyễn Trãi. Bà là người có tài văn chương và giữ chức Lễ nghi học sĩ trong triều. Chính vị trí ấy khiến bà có mặt trong hành cung đêm đó, và cũng khiến tên bà bị gắn chặt vào cáo buộc giết vua ngay sau khi thi hài về kinh.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: bàn viết cổ với bút lông, nghiên mực và trang giấy dang dở, bóng người phụ nữ trong trang phục triều Lê ngồi viết ở hậu cảnh mờ; camera lấy nét từ ngòi bút tới con dấu Lễ nghi học sĩ minh họa."
+    },
+    {
+      "beat": 6,
+      "section": "Người viết Bình Ngô đại cáo",
+      "start_sec": 119,
+      "duration_sec": 20,
+      "end_sec": 139,
+      "t_start": 119,
+      "t_end": 139,
+      "narration_display": "Nguyễn Trãi là tác giả Bình Ngô đại cáo năm 1428 và gắn bó với Côn Sơn. Một công thần khai quốc bị tru di tam tộc chỉ mười hai ngày sau khi vua mất: tốc độ ấy là chi tiết khiến hậu thế không ngừng hỏi lại.",
+      "narration_tts": "Nguyễn Trãi là tác giả Bình Ngô đại cáo năm một nghìn bốn trăm hai mươi tám và gắn bó với Côn Sơn. Một công thần khai quốc bị tru di tam tộc chỉ mười hai ngày sau khi vua mất: tốc độ ấy là chi tiết khiến hậu thế không ngừng hỏi lại.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: cuộn cáo văn mở trên bàn đá, bút lông đặt cạnh, cắt sang mái chùa Côn Sơn trong sương sớm; hai không gian nối bằng chuyển động camera cùng hướng, không chữ giả cổ khó đọc."
+    },
+    {
+      "beat": 7,
+      "section": "Mười hai ngày định mệnh",
+      "start_sec": 139,
+      "duration_sec": 25,
+      "end_sec": 164,
+      "t_start": 139,
+      "t_end": 164,
+      "narration_display": "Sau khi Lê Thái Tông mất, thái tử Bang Cơ mới hai tuổi lên ngôi, tức vua Lê Nhân Tông. Một triều đình có vua còn quá nhỏ là một triều đình cần quyết định nhanh. Và quyết định nặng nhất đã đến vào ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vườn vải.",
+      "narration_tts": "Sau khi Lê Thái Tông mất, thái tử Bang Cơ mới hai tuổi lên ngôi, tức vua Lê Nhân Tông. Một triều đình có vua còn quá nhỏ là một triều đình cần quyết định nhanh. Và quyết định nặng nhất đã đến vào ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vườn vải.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngai vàng lớn trong điện tối, một chiếc áo bào nhỏ đặt trên ghế, ấn ngọc và chiếu chỉ ở tiền cảnh, các bóng quan đứng xa hai bên; camera hạ thấp dần, đổi cảnh rõ."
+    },
+    {
+      "beat": 8,
+      "section": "Bản án ngày mười sáu",
+      "start_sec": 164,
+      "duration_sec": 25,
+      "end_sec": 189,
+      "t_start": 164,
+      "t_end": 189,
+      "narration_display": "Ngày mười sáu tháng tám âm lịch năm 1442, Nguyễn Trãi bị xử tru di tam tộc. Kịch bản này không dựng lại cảnh hành hình. Điều cần nhìn thẳng là trình tự: vua mất, thi hài bí mật về kinh, phát tang, vua nhỏ lên ngôi, rồi bản án diệt tộc, tất cả gói trong mười hai ngày.",
+      "narration_tts": "Ngày mười sáu tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, Nguyễn Trãi bị xử tru di tam tộc. Kịch bản này không dựng lại cảnh hành hình. Điều cần nhìn thẳng là trình tự: vua mất, thi hài bí mật về kinh, phát tang, vua nhỏ lên ngôi, rồi bản án diệt tộc, tất cả gói trong mười hai ngày.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: lịch tre minh họa với ba mốc mùng bốn, mùng sáu và mười sáu tháng tám lần lượt được đánh dấu, bàn án và con dấu đóng xuống trang giấy ở cuối cảnh; không hình ảnh hành hình, không máu."
+    },
+    {
+      "beat": 9,
+      "section": "Cáo buộc trong chính sử",
+      "start_sec": 189,
+      "duration_sec": 26,
+      "end_sec": 215,
+      "t_start": 189,
+      "t_end": 215,
+      "narration_display": "Theo chính sử, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài được đưa về kinh. Cần nói chính xác: đó là cáo buộc mà sử sách ghi lại về quyết định của triều đình. Một cáo buộc được ghi trong sử không tự động trở thành bằng chứng về điều đã xảy ra trong phòng kín đêm ấy.",
+      "narration_tts": "Theo chính sử, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài được đưa về kinh. Cần nói chính xác: đó là cáo buộc mà sử sách ghi lại về quyết định của triều đình. Một cáo buộc được ghi trong sử không tự động trở thành bằng chứng về điều đã xảy ra trong phòng kín đêm ấy.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: trang sử cổ minh họa, một dòng chữ được khoanh sáng, bên cạnh là hồ sơ trống ghi nhãn 'Chứng cứ trực tiếp'; camera đẩy vào khoảng trống, nhấn mạnh phần chưa có."
+    },
+    {
+      "beat": 10,
+      "section": "Ba cuốn chính sử",
+      "start_sec": 215,
+      "duration_sec": 25,
+      "end_sec": 240,
+      "t_start": 215,
+      "t_end": 240,
+      "narration_display": "Để không kể theo cảm tính, tập này đối chiếu ba nguồn chính sử: Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Lịch triều hiến chương loại chí. Dân Việt, dẫn nguồn Báo Nhân Dân, Bảo tàng Lịch sử Quốc gia và Viện Hán Nôm, được dùng làm đối chiếu phụ.",
+      "narration_tts": "Để không kể theo cảm tính, tập này đối chiếu ba nguồn chính sử: Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Lịch triều hiến chương loại chí. Dân Việt, dẫn nguồn Báo Nhân Dân, Bảo tàng Lịch sử Quốc gia và Viện Hán Nôm, được dùng làm đối chiếu phụ.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ba cuốn sách cổ đặt cạnh nhau trên bàn gỗ, bìa minh họa mang tên ba bộ sử, một tờ báo hiện đại đặt thấp hơn ở góc bàn; camera lia chậm từ trái sang phải."
+    },
+    {
+      "beat": 11,
+      "section": "Bạo bệnh hay đột tử",
+      "start_sec": 240,
+      "duration_sec": 28,
+      "end_sec": 268,
+      "t_start": 240,
+      "t_end": 268,
+      "narration_display": "Đại Việt sử ký toàn thư và Cương mục thống nhất ở điểm nhà vua bạo bệnh, mất đột ngột, và Cương mục ghi cụ thể hơn là sốt rét. Cùng lúc, hai nguồn này vẫn ghi Nguyễn Thị Lộ bị buộc tội giết vua. Hai lớp thông tin ấy cùng tồn tại trong chính sử, và không được trộn thành một kết luận duy nhất.",
+      "narration_tts": "Đại Việt sử ký toàn thư và Cương mục thống nhất ở điểm nhà vua bạo bệnh, mất đột ngột, và Cương mục ghi cụ thể hơn là sốt rét. Cùng lúc, hai nguồn này vẫn ghi Nguyễn Thị Lộ bị buộc tội giết vua. Hai lớp thông tin ấy cùng tồn tại trong chính sử, và không được trộn thành một kết luận duy nhất.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: bảng đối chiếu ba cột hiện dần trên nền bàn hồ sơ, hai cột đầu sáng lên với cụm 'bạo bệnh, mất đột ngột' và 'sốt rét', cột cáo buộc tách riêng bằng đường kẻ đỏ; chuyển động đồ họa rõ theo lời kể."
+    },
+    {
+      "beat": 12,
+      "section": "Nhận định của sử thần",
+      "start_sec": 268,
+      "duration_sec": 24,
+      "end_sec": 292,
+      "t_start": 268,
+      "t_end": 292,
+      "narration_display": "Sử thần Ngô Sĩ Liên có nhận định liên quan tới rượu và nữ sắc khi bàn về cái chết của nhà vua. Đó là nhận định đạo đức của một sử thần đời sau, không phải chẩn đoán y học. Đọc sử mà lẫn hai thứ này, chúng ta sẽ biến lời bình thành bằng chứng.",
+      "narration_tts": "Sử thần Ngô Sĩ Liên có nhận định liên quan tới rượu và nữ sắc khi bàn về cái chết của nhà vua. Đó là nhận định đạo đức của một sử thần đời sau, không phải chẩn đoán y học. Đọc sử mà lẫn hai thứ này, chúng ta sẽ biến lời bình thành bằng chứng.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: chén rượu nhỏ và cuốn sử đặt cạnh nhau, một thẻ nhãn 'Nhận định sử thần' trượt vào che trước chén rượu, thẻ 'Chẩn đoán y học' bị gạch chéo; đổi cảnh rõ, không nhân vật uống rượu."
+    },
+    {
+      "beat": 13,
+      "section": "Tuổi vua còn lệch",
+      "start_sec": 292,
+      "duration_sec": 15,
+      "end_sec": 307,
+      "t_start": 292,
+      "t_end": 307,
+      "narration_display": "Ngay cả tuổi của Lê Thái Tông khi mất, các nguồn cũng ghi khác nhau, mười tám hay hai mươi tùy cách tính. Nơi tài liệu còn lệch, kịch bản phải nói rõ là còn lệch.",
+      "narration_tts": "Ngay cả tuổi của Lê Thái Tông khi mất, các nguồn cũng ghi khác nhau, mười tám hay hai mươi tùy cách tính. Nơi tài liệu còn lệch, kịch bản phải nói rõ là còn lệch.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: hai thẻ hồ sơ ghi '18' và '20' đặt hai bên một dấu hỏi lớn trên bàn, camera lấy nét luân phiên rồi dừng ở dấu hỏi; nhãn tiếng Việt 'Khác nhau theo cách tính'."
+    },
+    {
+      "beat": 14,
+      "section": "Bốn ngăn hồ sơ",
+      "start_sec": 307,
+      "duration_sec": 26,
+      "end_sec": 333,
+      "t_start": 307,
+      "t_end": 333,
+      "narration_display": "Từ đây, mọi cách giải thích sẽ được đặt vào đúng ngăn của nó. Ngăn thứ nhất là cáo buộc của triều đình. Ngăn thứ hai là bạo bệnh. Ngăn thứ ba là giả thuyết về hậu cung. Ngăn thứ tư là dã sử. Chỉ cần một chi tiết bị đặt sai ngăn, toàn bộ câu chuyện sẽ bị kể sai.",
+      "narration_tts": "Từ đây, mọi cách giải thích sẽ được đặt vào đúng ngăn của nó. Ngăn thứ nhất là cáo buộc của triều đình. Ngăn thứ hai là bạo bệnh. Ngăn thứ ba là giả thuyết về hậu cung. Ngăn thứ tư là dã sử. Chỉ cần một chi tiết bị đặt sai ngăn, toàn bộ câu chuyện sẽ bị kể sai.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: tủ hồ sơ gỗ bốn ngăn mở lần lượt, mỗi ngăn có nhãn 'Cáo buộc triều đình', 'Bạo bệnh', 'Giả thuyết hậu cung', 'Dã sử'; camera tiến thẳng vào tủ, đèn từng ngăn bật theo lời kể."
+    },
+    {
+      "beat": 15,
+      "section": "Ngăn một cáo buộc",
+      "start_sec": 333,
+      "duration_sec": 26,
+      "end_sec": 359,
+      "t_start": 333,
+      "t_end": 359,
+      "narration_display": "Ngăn thứ nhất: triều đình năm 1442 kết luận Nguyễn Thị Lộ giết vua, và Nguyễn Trãi bị tru di tam tộc. Đây là sự thật về một quyết định chính trị và tư pháp đã xảy ra. Nhưng nó chưa trả lời được câu hỏi y học và sự kiện: nhà vua thực sự chết vì điều gì trong đêm ấy?",
+      "narration_tts": "Ngăn thứ nhất: triều đình năm một nghìn bốn trăm bốn mươi hai kết luận Nguyễn Thị Lộ giết vua, và Nguyễn Trãi bị tru di tam tộc. Đây là sự thật về một quyết định chính trị và tư pháp đã xảy ra. Nhưng nó chưa trả lời được câu hỏi y học và sự kiện: nhà vua thực sự chết vì điều gì trong đêm ấy?",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngăn hồ sơ thứ nhất mở ra, con dấu triều đình đóng lên trang cáo buộc minh họa, rồi camera rút lại để lộ khoảng trống phía sau trang giấy; không cảnh xử án bạo lực."
+    },
+    {
+      "beat": 16,
+      "section": "Ngăn hai bạo bệnh",
+      "start_sec": 359,
+      "duration_sec": 24,
+      "end_sec": 383,
+      "t_start": 359,
+      "t_end": 383,
+      "narration_display": "Ngăn thứ hai: chính sử ghi nhà vua bạo bệnh, mất đột ngột, Cương mục nói sốt rét. Nếu chỉ đọc lớp thông tin này, cái chết có thể là một cơn bệnh cấp tính. Nhưng chữ có thể phải được giữ nguyên, vì dossier không có tài liệu y học nào để kiểm chứng thêm.",
+      "narration_tts": "Ngăn thứ hai: chính sử ghi nhà vua bạo bệnh, mất đột ngột, Cương mục nói sốt rét. Nếu chỉ đọc lớp thông tin này, cái chết có thể là một cơn bệnh cấp tính. Nhưng chữ có thể phải được giữ nguyên, vì dossier không có tài liệu y học nào để kiểm chứng thêm.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngăn thứ hai mở ra với trang sử ghi 'sốt rét' và hình minh họa lá cây thuốc đặt cạnh, một thẻ 'chưa kiểm chứng y học' hiện ở góc khung; ánh sáng dịu, đổi cảnh rõ."
+    },
+    {
+      "beat": 17,
+      "section": "Ngăn ba giả thuyết",
+      "start_sec": 383,
+      "duration_sec": 25,
+      "end_sec": 408,
+      "t_start": 383,
+      "t_end": 408,
+      "narration_display": "Ngăn thứ ba: giả thuyết của một số học giả liên quan tới hậu cung và Nguyễn Thị Anh. Dossier xếp đây là giả thuyết chưa được chứng minh, nên tập này không gán động cơ, không dựng âm mưu và không biến một nhân vật lịch sử thành thủ phạm chỉ vì câu chuyện nghe hợp lý.",
+      "narration_tts": "Ngăn thứ ba: giả thuyết của một số học giả liên quan tới hậu cung và Nguyễn Thị Anh. Dossier xếp đây là giả thuyết chưa được chứng minh, nên tập này không gán động cơ, không dựng âm mưu và không biến một nhân vật lịch sử thành thủ phạm chỉ vì câu chuyện nghe hợp lý.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngăn thứ ba mở hé, bên trong chỉ có một thẻ ghi 'Giả thuyết, chưa chứng minh' và bóng rèm hậu cung mờ phía xa; camera dừng lại, không đẩy vào, thể hiện giới hạn tài liệu."
+    },
+    {
+      "beat": 18,
+      "section": "Ngăn bốn dã sử",
+      "start_sec": 408,
+      "duration_sec": 24,
+      "end_sec": 432,
+      "t_start": 408,
+      "t_end": 432,
+      "narration_display": "Ngăn thứ tư: chuyện rắn báo oan. Đây là dã sử, lớp kể dân gian sinh ra để giải thích một bi kịch khó chấp nhận. Nó có thể nói nhiều về tâm lý hậu thế, nhưng không được kể như sự thật, và hình ảnh con rắn không được dùng như bằng chứng trong tập này.",
+      "narration_tts": "Ngăn thứ tư: chuyện rắn báo oan. Đây là dã sử, lớp kể dân gian sinh ra để giải thích một bi kịch khó chấp nhận. Nó có thể nói nhiều về tâm lý hậu thế, nhưng không được kể như sự thật, và hình ảnh con rắn không được dùng như bằng chứng trong tập này.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngăn thứ tư mở ra với tranh dân gian minh họa mờ và thẻ nhãn 'Dã sử' lớn che phần hình, không dùng hình rắn như sự kiện thật; đèn ấm kiểu kể chuyện dân gian rồi tắt dần."
+    },
+    {
+      "beat": 19,
+      "section": "Minh oan một nửa",
+      "start_sec": 432,
+      "duration_sec": 23,
+      "end_sec": 455,
+      "t_start": 432,
+      "t_end": 455,
+      "narration_display": "Hai mươi hai năm sau, năm 1464, vua Lê Thánh Tông ban chiếu minh oan cho Nguyễn Trãi. Đó là văn kiện chính thức phục hồi danh dự cho người đã bị tru di tam tộc. Nhưng khi đọc kỹ chiếu chỉ ấy, một cái tên quen thuộc hoàn toàn vắng mặt: Nguyễn Thị Lộ.",
+      "narration_tts": "Hai mươi hai năm sau, năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan cho Nguyễn Trãi. Đó là văn kiện chính thức phục hồi danh dự cho người đã bị tru di tam tộc. Nhưng khi đọc kỹ chiếu chỉ ấy, một cái tên quen thuộc hoàn toàn vắng mặt: Nguyễn Thị Lộ.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: cuộn chiếu minh oan mở dần trên bàn dưới ánh sáng ban ngày, camera lia dọc trang giấy rồi dừng ở khoảng trống cuối văn kiện; nhãn tiếng Việt 'Chiếu minh oan 1464'."
+    },
+    {
+      "beat": 20,
+      "section": "Danh dự được phục hồi",
+      "start_sec": 455,
+      "duration_sec": 25,
+      "end_sec": 480,
+      "t_start": 455,
+      "t_end": 480,
+      "narration_display": "Chiếu năm 1464 truy tặng Nguyễn Trãi tước Tán Trù bá, và người con sống sót Nguyễn Anh Vũ được làm Đồng tri châu. Triều đình đời sau đã sửa lại số phận của gia đình Nguyễn Trãi trên giấy tờ chính thức. Chỉ riêng phần cáo buộc dành cho Nguyễn Thị Lộ là không được nhắc tới.",
+      "narration_tts": "Chiếu năm một nghìn bốn trăm sáu mươi bốn truy tặng Nguyễn Trãi tước Tán Trù bá, và người con sống sót Nguyễn Anh Vũ được làm Đồng tri châu. Triều đình đời sau đã sửa lại số phận của gia đình Nguyễn Trãi trên giấy tờ chính thức. Chỉ riêng phần cáo buộc dành cho Nguyễn Thị Lộ là không được nhắc tới.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: con dấu truy tặng đóng cạnh tên Nguyễn Trãi minh họa, một thẻ chức quan 'Đồng tri châu' đặt bên cạnh, phía còn lại của bàn vẫn trống; đổi cảnh rõ, không chữ Hán giả."
+    },
+    {
+      "beat": 21,
+      "section": "Im lặng không phải kết luận",
+      "start_sec": 480,
+      "duration_sec": 25,
+      "end_sec": 505,
+      "t_start": 480,
+      "t_end": 505,
+      "narration_display": "Sự im lặng ấy không tự nó tuyên Nguyễn Thị Lộ vô tội. Nó cũng không tự nó giữ nguyên tội danh cho bà. Nó chỉ là một khoảng trống trong văn kiện minh oan, và chính khoảng trống đó khiến vụ án Lệ Chi Viên vẫn còn một nửa chưa được triều đình đời sau chạm tới.",
+      "narration_tts": "Sự im lặng ấy không tự nó tuyên Nguyễn Thị Lộ vô tội. Nó cũng không tự nó giữ nguyên tội danh cho bà. Nó chỉ là một khoảng trống trong văn kiện minh oan, và chính khoảng trống đó khiến vụ án Lệ Chi Viên vẫn còn một nửa chưa được triều đình đời sau chạm tới.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: hai thẻ 'Vô tội' và 'Giữ nguyên tội' đặt hai bên khoảng giấy trống, cả hai cùng mờ dần, chỉ khoảng trống còn sáng; camera tĩnh, nhấn mạnh điều chưa kết luận."
+    },
+    {
+      "beat": 22,
+      "section": "Nhìn lại mười hai ngày",
+      "start_sec": 505,
+      "duration_sec": 27,
+      "end_sec": 532,
+      "t_start": 505,
+      "t_end": 532,
+      "narration_display": "Hãy nhìn lại toàn bộ trục thời gian: mùng bốn tháng tám vua mất ở vườn vải, mùng sáu phát tang, mười sáu tháng tám Nguyễn Trãi bị tru di tam tộc, và năm 1464 chiếu minh oan không nhắc Nguyễn Thị Lộ. Bốn mốc này là xương sống tài liệu của tập, phần còn lại phải mang nhãn giả thuyết hoặc dã sử.",
+      "narration_tts": "Hãy nhìn lại toàn bộ trục thời gian: mùng bốn tháng tám vua mất ở vườn vải, mùng sáu phát tang, mười sáu tháng tám Nguyễn Trãi bị tru di tam tộc, và năm một nghìn bốn trăm sáu mươi bốn chiếu minh oan không nhắc Nguyễn Thị Lộ. Bốn mốc này là xương sống tài liệu của tập, phần còn lại phải mang nhãn giả thuyết hoặc dã sử.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: tuyến thời gian ngang hiện dần với bốn mốc '4/8/1442', '6/8', '16/8', '1464' gắn với vườn vải, cổng cung, con dấu và chiếu chỉ; camera trượt dọc tuyến, đổi cảnh rõ từng mốc."
+    },
+    {
+      "beat": 23,
+      "section": "Điều gì đổi kết luận",
+      "start_sec": 532,
+      "duration_sec": 28,
+      "end_sec": 560,
+      "t_start": 532,
+      "t_end": 560,
+      "narration_display": "Kết luận của hậu thế chỉ nên thay đổi khi có tài liệu sơ cấp mới đủ sức kiểm chứng: một văn kiện triều đình khác, một ghi chép độc lập cùng thời, hay bằng chứng vật chất rõ ràng. Trước lúc đó, câu trả lời trung thực nhất vẫn là: chưa đủ căn cứ để khẳng định nguyên nhân cái chết của nhà vua.",
+      "narration_tts": "Kết luận của hậu thế chỉ nên thay đổi khi có tài liệu sơ cấp mới đủ sức kiểm chứng: một văn kiện triều đình khác, một ghi chép độc lập cùng thời, hay bằng chứng vật chất rõ ràng. Trước lúc đó, câu trả lời trung thực nhất vẫn là: chưa đủ căn cứ để khẳng định nguyên nhân cái chết của nhà vua.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: ngăn hồ sơ trống cuối cùng mở ra dưới đèn, một thẻ ghi 'Chờ tài liệu sơ cấp' đặt vào, các ngăn còn lại khép dần phía sau; đổi cảnh rõ, ánh sáng tập trung vào ngăn trống."
+    },
+    {
+      "beat": 24,
+      "section": "Câu hỏi để lại",
+      "start_sec": 560,
+      "duration_sec": 25,
+      "end_sec": 585,
+      "t_start": 560,
+      "t_end": 585,
+      "narration_display": "Vậy theo bạn, sự im lặng của chiếu minh oan năm 1464 là một giới hạn của văn kiện, một lựa chọn của triều đình, hay chỉ là phần hồ sơ đã thất lạc theo thời gian? Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+      "narration_tts": "Vậy theo bạn, sự im lặng của chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn là một giới hạn của văn kiện, một lựa chọn của triều đình, hay chỉ là phần hồ sơ đã thất lạc theo thời gian? Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật",
+      "visual_prompt": "Cinematic Film 16:9: vườn vải lúc bình minh, đèn hành cung tắt, cuộn chiếu chỉ khép lại trên bàn đá, camera bay lùi qua tán vải ra toàn cảnh; kết mở, không intro/outro, nhãn cuối 'Minh oan một nửa'."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Minh oan một nửa",
+      "start_beat": 1,
+      "end_beat": 2,
+      "hook_title": "Chiếu minh oan không nhắc Nguyễn Thị Lộ",
+      "cta_text": "Đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo."
+    },
+    {
+      "title": "Bốn ngăn hồ sơ Lệ Chi Viên",
+      "start_beat": 14,
+      "end_beat": 18,
+      "hook_title": "Chính sử, giả thuyết hay dã sử?",
+      "cta_text": "Đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo."
+    }
+  ],
+  "full_script": "Đêm mùng bốn tháng tám âm lịch năm 1442, vua Lê Thái Tông băng hà sau một đêm ở vườn vải Đại Lai cùng Lễ nghi học sĩ Nguyễn Thị Lộ. Mười hai ngày sau, Nguyễn Trãi bị xử tru di tam tộc. Hai mươi hai năm sau, triều đình minh oan cho ông, nhưng chiếu chỉ không có một dòng nào về người vợ của ông. Nếu bản án năm 1442 đã khép lại mọi chuyện, vì sao chiếu minh oan năm 1464 lại im lặng về Nguyễn Thị Lộ? Tập này không khẳng định nguyên nhân cái chết của nhà vua. Chúng ta chỉ tách rõ ba lớp: điều chính sử ghi, điều học giả giả thuyết, và điều dã sử kể lại. Đại Lai thuộc Gia Định xưa, nay là Gia Bình, Bắc Ninh. Trong hành cung giữa vườn vải, nhà vua qua đêm với Nguyễn Thị Lộ, người giữ chức Lễ nghi học sĩ, rồi đột ngột qua đời. Thi hài nhà vua được đoàn tùy tùng bí mật đưa về kinh, và đến mùng sáu tháng tám mới phát tang. Khoảng lặng hai ngày giữa cái chết và lễ phát tang là nơi nghi vấn bắt đầu bám rễ. Nhưng một khoảng lặng trong trình tự sự kiện chưa tự nó chứng minh điều gì. Nguyễn Thị Lộ không chỉ là vợ của Nguyễn Trãi. Bà là người có tài văn chương và giữ chức Lễ nghi học sĩ trong triều. Chính vị trí ấy khiến bà có mặt trong hành cung đêm đó, và cũng khiến tên bà bị gắn chặt vào cáo buộc giết vua ngay sau khi thi hài về kinh. Nguyễn Trãi là tác giả Bình Ngô đại cáo năm 1428 và gắn bó với Côn Sơn. Một công thần khai quốc bị tru di tam tộc chỉ mười hai ngày sau khi vua mất: tốc độ ấy là chi tiết khiến hậu thế không ngừng hỏi lại. Sau khi Lê Thái Tông mất, thái tử Bang Cơ mới hai tuổi lên ngôi, tức vua Lê Nhân Tông. Một triều đình có vua còn quá nhỏ là một triều đình cần quyết định nhanh. Và quyết định nặng nhất đã đến vào ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vườn vải. Ngày mười sáu tháng tám âm lịch năm 1442, Nguyễn Trãi bị xử tru di tam tộc. Kịch bản này không dựng lại cảnh hành hình. Điều cần nhìn thẳng là trình tự: vua mất, thi hài bí mật về kinh, phát tang, vua nhỏ lên ngôi, rồi bản án diệt tộc, tất cả gói trong mười hai ngày. Theo chính sử, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài được đưa về kinh. Cần nói chính xác: đó là cáo buộc mà sử sách ghi lại về quyết định của triều đình. Một cáo buộc được ghi trong sử không tự động trở thành bằng chứng về điều đã xảy ra trong phòng kín đêm ấy. Để không kể theo cảm tính, tập này đối chiếu ba nguồn chính sử: Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Lịch triều hiến chương loại chí. Dân Việt, dẫn nguồn Báo Nhân Dân, Bảo tàng Lịch sử Quốc gia và Viện Hán Nôm, được dùng làm đối chiếu phụ. Đại Việt sử ký toàn thư và Cương mục thống nhất ở điểm nhà vua bạo bệnh, mất đột ngột, và Cương mục ghi cụ thể hơn là sốt rét. Cùng lúc, hai nguồn này vẫn ghi Nguyễn Thị Lộ bị buộc tội giết vua. Hai lớp thông tin ấy cùng tồn tại trong chính sử, và không được trộn thành một kết luận duy nhất. Sử thần Ngô Sĩ Liên có nhận định liên quan tới rượu và nữ sắc khi bàn về cái chết của nhà vua. Đó là nhận định đạo đức của một sử thần đời sau, không phải chẩn đoán y học. Đọc sử mà lẫn hai thứ này, chúng ta sẽ biến lời bình thành bằng chứng. Ngay cả tuổi của Lê Thái Tông khi mất, các nguồn cũng ghi khác nhau, mười tám hay hai mươi tùy cách tính. Nơi tài liệu còn lệch, kịch bản phải nói rõ là còn lệch. Từ đây, mọi cách giải thích sẽ được đặt vào đúng ngăn của nó. Ngăn thứ nhất là cáo buộc của triều đình. Ngăn thứ hai là bạo bệnh. Ngăn thứ ba là giả thuyết về hậu cung. Ngăn thứ tư là dã sử. Chỉ cần một chi tiết bị đặt sai ngăn, toàn bộ câu chuyện sẽ bị kể sai. Ngăn thứ nhất: triều đình năm 1442 kết luận Nguyễn Thị Lộ giết vua, và Nguyễn Trãi bị tru di tam tộc. Đây là sự thật về một quyết định chính trị và tư pháp đã xảy ra. Nhưng nó chưa trả lời được câu hỏi y học và sự kiện: nhà vua thực sự chết vì điều gì trong đêm ấy? Ngăn thứ hai: chính sử ghi nhà vua bạo bệnh, mất đột ngột, Cương mục nói sốt rét. Nếu chỉ đọc lớp thông tin này, cái chết có thể là một cơn bệnh cấp tính. Nhưng chữ có thể phải được giữ nguyên, vì dossier không có tài liệu y học nào để kiểm chứng thêm. Ngăn thứ ba: giả thuyết của một số học giả liên quan tới hậu cung và Nguyễn Thị Anh. Dossier xếp đây là giả thuyết chưa được chứng minh, nên tập này không gán động cơ, không dựng âm mưu và không biến một nhân vật lịch sử thành thủ phạm chỉ vì câu chuyện nghe hợp lý. Ngăn thứ tư: chuyện rắn báo oan. Đây là dã sử, lớp kể dân gian sinh ra để giải thích một bi kịch khó chấp nhận. Nó có thể nói nhiều về tâm lý hậu thế, nhưng không được kể như sự thật, và hình ảnh con rắn không được dùng như bằng chứng trong tập này. Hai mươi hai năm sau, năm 1464, vua Lê Thánh Tông ban chiếu minh oan cho Nguyễn Trãi. Đó là văn kiện chính thức phục hồi danh dự cho người đã bị tru di tam tộc. Nhưng khi đọc kỹ chiếu chỉ ấy, một cái tên quen thuộc hoàn toàn vắng mặt: Nguyễn Thị Lộ. Chiếu năm 1464 truy tặng Nguyễn Trãi tước Tán Trù bá, và người con sống sót Nguyễn Anh Vũ được làm Đồng tri châu. Triều đình đời sau đã sửa lại số phận của gia đình Nguyễn Trãi trên giấy tờ chính thức. Chỉ riêng phần cáo buộc dành cho Nguyễn Thị Lộ là không được nhắc tới. Sự im lặng ấy không tự nó tuyên Nguyễn Thị Lộ vô tội. Nó cũng không tự nó giữ nguyên tội danh cho bà. Nó chỉ là một khoảng trống trong văn kiện minh oan, và chính khoảng trống đó khiến vụ án Lệ Chi Viên vẫn còn một nửa chưa được triều đình đời sau chạm tới. Hãy nhìn lại toàn bộ trục thời gian: mùng bốn tháng tám vua mất ở vườn vải, mùng sáu phát tang, mười sáu tháng tám Nguyễn Trãi bị tru di tam tộc, và năm 1464 chiếu minh oan không nhắc Nguyễn Thị Lộ. Bốn mốc này là xương sống tài liệu của tập, phần còn lại phải mang nhãn giả thuyết hoặc dã sử. Kết luận của hậu thế chỉ nên thay đổi khi có tài liệu sơ cấp mới đủ sức kiểm chứng: một văn kiện triều đình khác, một ghi chép độc lập cùng thời, hay bằng chứng vật chất rõ ràng. Trước lúc đó, câu trả lời trung thực nhất vẫn là: chưa đủ căn cứ để khẳng định nguyên nhân cái chết của nhà vua. Vậy theo bạn, sự im lặng của chiếu minh oan năm 1464 là một giới hạn của văn kiện, một lựa chọn của triều đình, hay chỉ là phần hồ sơ đã thất lạc theo thời gian? Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+  "full_script_tts": "Đêm mùng bốn tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà sau một đêm ở vườn vải Đại Lai cùng Lễ nghi học sĩ Nguyễn Thị Lộ. Mười hai ngày sau, Nguyễn Trãi bị xử tru di tam tộc. Hai mươi hai năm sau, triều đình minh oan cho ông, nhưng chiếu chỉ không có một dòng nào về người vợ của ông. Nếu bản án năm một nghìn bốn trăm bốn mươi hai đã khép lại mọi chuyện, vì sao chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn lại im lặng về Nguyễn Thị Lộ? Tập này không khẳng định nguyên nhân cái chết của nhà vua. Chúng ta chỉ tách rõ ba lớp: điều chính sử ghi, điều học giả giả thuyết, và điều dã sử kể lại. Đại Lai thuộc Gia Định xưa, nay là Gia Bình, Bắc Ninh. Trong hành cung giữa vườn vải, nhà vua qua đêm với Nguyễn Thị Lộ, người giữ chức Lễ nghi học sĩ, rồi đột ngột qua đời. Thi hài nhà vua được đoàn tùy tùng bí mật đưa về kinh, và đến mùng sáu tháng tám mới phát tang. Khoảng lặng hai ngày giữa cái chết và lễ phát tang là nơi nghi vấn bắt đầu bám rễ. Nhưng một khoảng lặng trong trình tự sự kiện chưa tự nó chứng minh điều gì. Nguyễn Thị Lộ không chỉ là vợ của Nguyễn Trãi. Bà là người có tài văn chương và giữ chức Lễ nghi học sĩ trong triều. Chính vị trí ấy khiến bà có mặt trong hành cung đêm đó, và cũng khiến tên bà bị gắn chặt vào cáo buộc giết vua ngay sau khi thi hài về kinh. Nguyễn Trãi là tác giả Bình Ngô đại cáo năm một nghìn bốn trăm hai mươi tám và gắn bó với Côn Sơn. Một công thần khai quốc bị tru di tam tộc chỉ mười hai ngày sau khi vua mất: tốc độ ấy là chi tiết khiến hậu thế không ngừng hỏi lại. Sau khi Lê Thái Tông mất, thái tử Bang Cơ mới hai tuổi lên ngôi, tức vua Lê Nhân Tông. Một triều đình có vua còn quá nhỏ là một triều đình cần quyết định nhanh. Và quyết định nặng nhất đã đến vào ngày mười sáu tháng tám âm lịch, mười hai ngày sau đêm vườn vải. Ngày mười sáu tháng tám âm lịch năm một nghìn bốn trăm bốn mươi hai, Nguyễn Trãi bị xử tru di tam tộc. Kịch bản này không dựng lại cảnh hành hình. Điều cần nhìn thẳng là trình tự: vua mất, thi hài bí mật về kinh, phát tang, vua nhỏ lên ngôi, rồi bản án diệt tộc, tất cả gói trong mười hai ngày. Theo chính sử, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài được đưa về kinh. Cần nói chính xác: đó là cáo buộc mà sử sách ghi lại về quyết định của triều đình. Một cáo buộc được ghi trong sử không tự động trở thành bằng chứng về điều đã xảy ra trong phòng kín đêm ấy. Để không kể theo cảm tính, tập này đối chiếu ba nguồn chính sử: Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục và Lịch triều hiến chương loại chí. Dân Việt, dẫn nguồn Báo Nhân Dân, Bảo tàng Lịch sử Quốc gia và Viện Hán Nôm, được dùng làm đối chiếu phụ. Đại Việt sử ký toàn thư và Cương mục thống nhất ở điểm nhà vua bạo bệnh, mất đột ngột, và Cương mục ghi cụ thể hơn là sốt rét. Cùng lúc, hai nguồn này vẫn ghi Nguyễn Thị Lộ bị buộc tội giết vua. Hai lớp thông tin ấy cùng tồn tại trong chính sử, và không được trộn thành một kết luận duy nhất. Sử thần Ngô Sĩ Liên có nhận định liên quan tới rượu và nữ sắc khi bàn về cái chết của nhà vua. Đó là nhận định đạo đức của một sử thần đời sau, không phải chẩn đoán y học. Đọc sử mà lẫn hai thứ này, chúng ta sẽ biến lời bình thành bằng chứng. Ngay cả tuổi của Lê Thái Tông khi mất, các nguồn cũng ghi khác nhau, mười tám hay hai mươi tùy cách tính. Nơi tài liệu còn lệch, kịch bản phải nói rõ là còn lệch. Từ đây, mọi cách giải thích sẽ được đặt vào đúng ngăn của nó. Ngăn thứ nhất là cáo buộc của triều đình. Ngăn thứ hai là bạo bệnh. Ngăn thứ ba là giả thuyết về hậu cung. Ngăn thứ tư là dã sử. Chỉ cần một chi tiết bị đặt sai ngăn, toàn bộ câu chuyện sẽ bị kể sai. Ngăn thứ nhất: triều đình năm một nghìn bốn trăm bốn mươi hai kết luận Nguyễn Thị Lộ giết vua, và Nguyễn Trãi bị tru di tam tộc. Đây là sự thật về một quyết định chính trị và tư pháp đã xảy ra. Nhưng nó chưa trả lời được câu hỏi y học và sự kiện: nhà vua thực sự chết vì điều gì trong đêm ấy? Ngăn thứ hai: chính sử ghi nhà vua bạo bệnh, mất đột ngột, Cương mục nói sốt rét. Nếu chỉ đọc lớp thông tin này, cái chết có thể là một cơn bệnh cấp tính. Nhưng chữ có thể phải được giữ nguyên, vì dossier không có tài liệu y học nào để kiểm chứng thêm. Ngăn thứ ba: giả thuyết của một số học giả liên quan tới hậu cung và Nguyễn Thị Anh. Dossier xếp đây là giả thuyết chưa được chứng minh, nên tập này không gán động cơ, không dựng âm mưu và không biến một nhân vật lịch sử thành thủ phạm chỉ vì câu chuyện nghe hợp lý. Ngăn thứ tư: chuyện rắn báo oan. Đây là dã sử, lớp kể dân gian sinh ra để giải thích một bi kịch khó chấp nhận. Nó có thể nói nhiều về tâm lý hậu thế, nhưng không được kể như sự thật, và hình ảnh con rắn không được dùng như bằng chứng trong tập này. Hai mươi hai năm sau, năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan cho Nguyễn Trãi. Đó là văn kiện chính thức phục hồi danh dự cho người đã bị tru di tam tộc. Nhưng khi đọc kỹ chiếu chỉ ấy, một cái tên quen thuộc hoàn toàn vắng mặt: Nguyễn Thị Lộ. Chiếu năm một nghìn bốn trăm sáu mươi bốn truy tặng Nguyễn Trãi tước Tán Trù bá, và người con sống sót Nguyễn Anh Vũ được làm Đồng tri châu. Triều đình đời sau đã sửa lại số phận của gia đình Nguyễn Trãi trên giấy tờ chính thức. Chỉ riêng phần cáo buộc dành cho Nguyễn Thị Lộ là không được nhắc tới. Sự im lặng ấy không tự nó tuyên Nguyễn Thị Lộ vô tội. Nó cũng không tự nó giữ nguyên tội danh cho bà. Nó chỉ là một khoảng trống trong văn kiện minh oan, và chính khoảng trống đó khiến vụ án Lệ Chi Viên vẫn còn một nửa chưa được triều đình đời sau chạm tới. Hãy nhìn lại toàn bộ trục thời gian: mùng bốn tháng tám vua mất ở vườn vải, mùng sáu phát tang, mười sáu tháng tám Nguyễn Trãi bị tru di tam tộc, và năm một nghìn bốn trăm sáu mươi bốn chiếu minh oan không nhắc Nguyễn Thị Lộ. Bốn mốc này là xương sống tài liệu của tập, phần còn lại phải mang nhãn giả thuyết hoặc dã sử. Kết luận của hậu thế chỉ nên thay đổi khi có tài liệu sơ cấp mới đủ sức kiểm chứng: một văn kiện triều đình khác, một ghi chép độc lập cùng thời, hay bằng chứng vật chất rõ ràng. Trước lúc đó, câu trả lời trung thực nhất vẫn là: chưa đủ căn cứ để khẳng định nguyên nhân cái chết của nhà vua. Vậy theo bạn, sự im lặng của chiếu minh oan năm một nghìn bốn trăm sáu mươi bốn là một giới hạn của văn kiện, một lựa chọn của triều đình, hay chỉ là phần hồ sơ đã thất lạc theo thời gian? Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+    "cta_cue_tts": "Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+    "note": "CTA trung lập, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Minh oan sau 22 năm, vì sao chiếu chỉ im lặng về Nguyễn Thị Lộ?",
+  "written_by": "writer",
+  "ref": "Hub #10072 (scout, từ dossier #9997); dossier:dau_vet_xua_le_chi_vien_1442_01",
+  "style": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không mặt thật, không dựng cảnh hành hình, không dùng hình rắn như sự thật",
+  "brief_from": "scout",
+  "brief_task_id": "10072",
+  "disclaimer": "Kịch bản không khẳng định nguyên nhân cái chết của vua Lê Thái Tông. Phân tầng rõ chính sử/giả thuyết/dã sử từng beat: cáo buộc triều đình 1442, bạo bệnh/sốt rét theo chính sử, giả thuyết hậu cung Nguyễn Thị Anh chưa chứng minh, rắn báo oan là dã sử. Ngày tháng ghi âm lịch; tuổi vua 18/20 khác nhau theo cách tính, ghi rõ chưa thống nhất. Hình dựng là minh họa.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12/M-20 Cinematic Film 16:9, segment bám vật thể/tình tiết dossier để AGY chốt template_plan.json khớp hình-lời",
+    "Không intro/outro",
+    "HOLD Public M-08, Quyết duyệt từng tập sau qc_video CĐ5 + quét flicker",
+    "Không đoán view YouTube (probe 429 theo dossier)",
+    "Không khẳng định nguyên nhân chết của vua; không hình rắn như sự thật; không dựng cảnh hành hình"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "check_script.py --report",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô; năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "section 2-7 từ; chương chính tại beat 1, 7, 10, 14, 19, 22 cách nhau trên 25 giây",
+    "gate5_glossary_tts": "tên riêng Việt có tts trong glossary",
+    "gate6_sources": "3 chính sử + Dân Việt đối chiếu phụ từ dossier scout #9997",
+    "gate7_ky_an": "không áp dụng (lane Dấu Vết Xưa)",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không dựng hành hình/máu; tru di tam tộc nêu như sự kiện lịch sử không chi tiết bạo lực",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report, không strip newline cuối"
+  },
+  "style_analysis": "Hook minh oan một nửa; đêm vườn vải và đoàn đưa thi hài về kinh; hai nhân vật; mười hai ngày tới bản án; đối chiếu ba chính sử; bốn ngăn hồ sơ phân tầng cáo buộc/bạo bệnh/giả thuyết/dã sử; chiếu minh oan 1464 và khoảng trống về Nguyễn Thị Lộ; kết bằng câu hỏi mở + CTA trung lập.",
+  "dossier_key": "dossier:dau_vet_xua_le_chi_vien_1442_01"
+}

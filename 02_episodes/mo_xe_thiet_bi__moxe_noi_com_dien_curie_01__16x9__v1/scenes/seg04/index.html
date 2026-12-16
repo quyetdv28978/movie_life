@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Điểm Curie buông tay</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, lerp, smoothstep, smootherstep } from "/core/runtime/motion.js";
+import { resolveScene } from "/core/runtime/cinema.js";
+
+const shots = [
+  {"start": 0.0, "end": 9.26, "title": "Dưới điểm Curie"},
+  {"start": 9.26, "end": 18.7, "title": "Mất trật tự từ"},
+  {"start": 18.7, "end": 29.5, "title": "Mỗi vật liệu một điểm Curie"},
+  {"start": 29.5, "end": 39.34, "title": "Khoảng 103°C — tùy thiết kế"},
+  {"start": 39.34, "end": 47.98, "title": "Ferit buông tay"},
+  {"start": 47.98, "end": 56.22, "title": "Chuyển pha thành chuyển động"},
+];
+const stage = new ExplainerStage({
+  id: "lesics-engineering-3d", title: document.title, duration: 56.22, fps: 30,
+  bg: "#F2F2F2", chapters: shots,
+});
+const V = THREE.Vector3;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(15, 1, .2, 90);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .96;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+function resize(w, h) {
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+}
+resize(stage.W, stage.H);
+stage.onResize(resize);
+
+// Machined edges reflect a pair of rectangular softboxes and dark studio flags.
+function studio() {
+  const w = 512, h = 256, rgb = new Float32Array(w*h*4);
+  for (let y=0; y<h; ++y) for (let x=0; x<w; ++x) {
+    const u = x/w, v = y/h;
+    let l = .09 + .44*v;
+    if (v > .74) l = 1.24;
+    if (v < .28) l = .32;
+    if (v > .37 && v < .45) l = .025;
+    if (v > .36 && v < .83 && ((u>.53 && u<.61) || (u>.81 && u<.855))) l = 3.4;
+    if (v > .48 && v < .58 && u < .47) l = 1.65;
+    rgb.set([l, l, l*1.012, 1], 4*(x+y*w));
+  }
+  const map = new THREE.DataTexture(rgb,w,h,THREE.RGBAFormat,THREE.FloatType);
+  map.mapping = THREE.EquirectangularReflectionMapping;
+  map.needsUpdate = true;
+  return map;
+}
+scene.environment = studio();
+scene.environmentIntensity = .68;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdadddf, .76));
+const key = new THREE.DirectionalLight(0xfffaf5, 2.04);
+key.position.set(-6, 8, 10);
+key.castShadow = true;
+key.shadow.mapSize.set(1536,1536);
+Object.assign(key.shadow.camera, {left:-8, right:8, top:8, bottom:-8, near:.2, far:26});
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.bias = -.00014;
+key.shadow.normalBias = .005;
+scene.add(key);
+const bounce = new THREE.DirectionalLight(0xf2f7ff, 1.24);
+bounce.position.set(6,2,-5);
+scene.add(bounce);
+
+const alloy = (color,metalness,roughness) =>
+  new THREE.MeshStandardMaterial({color,metalness,roughness});
+const steel = alloy("#A5A5A4",.64,.44);
+const shaft = alloy("#C9C9C7",.93,.235);
+const iron = alloy("#777776",.56,.48);
+const paint = alloy("#404042",.41,.48);
+const magnet = alloy("#252527",.24,.56);
+const gasket = alloy("#151518",.22,.6);
+const bronze = alloy("#804222",.62,.39);
+const copper = alloy("#AC683C",.64,.315);
+const ferrite = alloy("#326779",.22,.49);
+const bright = color => new THREE.MeshBasicMaterial({color,toneMapped:false});
+const cyan = bright("#02AFBE"), gold = bright("#B9572E");
+const group = parent => {
+  const g = new THREE.Group();
+  parent.add(g);
+  return g;
+};
+function part(parent, geo, material, x=0, y=0, z=0) {
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow = mesh.receiveShadow = !material.isMeshBasicMaterial;
+  parent.add(mesh);
+  return mesh;
+}
+const degrees = Math.PI/180;
+
+// The assembly axis is local Z. Revolve a chamfered section for solid metal edges.
+function ring(parent, mat, r, R, z0, z1, bevel=.025, sides=96) {
+  const b = Math.min(bevel,(R-r)*.45,(z1-z0)*.45);
+  const section = [
+    [R,z0+b],[R,z1-b],[R-b,z1],[r+b,z1],[r,z1-b],
+    [r,z0+b],[r+b,z0],[R-b,z0],[R,z0+b]
+  ].map(([x,y])=>new THREE.Vector2(x,y));
+  const geo = new THREE.LatheGeometry(section,sides);
+  geo.rotateX(Math.PI/2);
+  return part(parent,geo,mat);
+}
+function plate(parent,shape,material,depth,bevel=.018) {
+  const g = new THREE.ExtrudeGeometry(shape, {depth, bevelSegments:2,
+    bevelThickness:bevel,bevelSize:bevel,curveSegments:32});
+  return part(parent,g,material,0,0,-depth/2);
+}
+function sector(parent, mat, r, R, start, end, depth, bevel=.013) {
+  const s = new THREE.Shape();
+  s.absarc(0,0,R,start,end,false);
+  s.absarc(0,0,r,end,start,true);
+  s.closePath();
+  return plate(parent,s,mat,depth,bevel);
+}
+function bolt(parent,x,y,z,scale=1) {
+  const screw = group(parent);
+  screw.position.set(x,y,z);
+  screw.scale.setScalar(scale);
+  ring(screw,shaft,.054,.112,0,.045,.009,24);
+  ring(screw,gasket,0,.065,.032,.046,.002,6);
+}
+
+const specimen = group(scene);
+const lattice = group(specimen);
+const externalField = group(specimen);
+const scales = group(scene);
+const ironSample = group(scales);
+const ferriteSample = group(scales);
+const gauge = group(scene);
+const mechanism = group(scene);
+const link = group(mechanism);
+const cutaway = group(mechanism);
+const releasedMagnet = group(mechanism);
+const spring = group(mechanism);
+const base = group(mechanism);
+const contact = group(mechanism);
+const signal = group(mechanism);
+
+const ceramic = alloy("#d0dfe4",.10,.64);
+const grain = alloy("#427388",.19,.71);
+const rimBlue = alloy("#7cabb6",.47,.45);
+const glaze = alloy("#4a768b",.38,.37);
+const copperAlloy = alloy("#9a512f",.68,.43);
+const shell = alloy("#c8d1dc",.48,.41);
+const lamp = alloy("#7d4435",.24,.49);
+const scaleLiquid = alloy("#ae3628",.06,.42);
+scaleLiquid.emissive = new THREE.Color("#ff671f");
+scaleLiquid.emissiveIntensity = .25;
+
+function panelOutline() {
+  const s=new THREE.Shape();
+  const x=2.38,y=1.39,r=.18;
+  s.moveTo(-x+r,-y);
+  s.lineTo(x-r,-y);
+  s.quadraticCurveTo(x,-y,x,-y+r);
+  s.lineTo(x,y-r);
+  s.quadraticCurveTo(x,y,x-r,y);
+  s.lineTo(-x+r,y);
+  s.quadraticCurveTo(-x,y,-x,y-r);
+  s.lineTo(-x,-y+r);
+  s.quadraticCurveTo(-x,-y,-x+r,-y);
+  return s;
+}
+
+const underside = plate(specimen,panelOutline(),grain,.52,.048);
+underside.position.z = -.37;
+const surface = plate(specimen,panelOutline(),ceramic,.074,.021);
+surface.position.z = -.065;
+const trim = plate(specimen,panelOutline(),rimBlue,.063,.015);
+trim.scale.set(1.015,1.015,1);
+trim.position.z = -.127;
+
+const grainMap = document.createElement("canvas");
+grainMap.width = grainMap.height = 384;
+const grainCtx = grainMap.getContext("2d");
+grainCtx.fillStyle="#dbe5e8";
+grainCtx.fillRect(0,0,384,384);
+for (let i=0;i<2100;i++) {
+  const x=384*((i*.75487766)%1), y=384*((i*.56984029)%1);
+  const r=.22+(i%9)*.10;
+  grainCtx.beginPath();
+  grainCtx.ellipse(x,y,r*(1+(i%3)*.66),r,i*.44,0,TAU);
+  grainCtx.fillStyle=i%3?"rgba(62,97,112,.18)":"rgba(255,255,255,.65)";
+  grainCtx.fill();
+}
+const grainTexture = new THREE.CanvasTexture(grainMap);
+grainTexture.colorSpace = THREE.SRGBColorSpace;
+const skinMat = new THREE.MeshStandardMaterial({
+  map:grainTexture,transparent:true,opacity:.72,roughness:.72,
+  polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,
+});
+part(specimen,new THREE.PlaneGeometry(4.66,2.66),skinMat,0,0,-.0216);
+
+function thread(parent,mat,points,radius,segments=56) {
+  const path = new THREE.CatmullRomCurve3(points);
+  const tube = new THREE.TubeGeometry(path,segments,radius,12,false);
+  return part(parent,tube,mat);
+}
+
+function arrow(parent,curve,material,r,head) {
+  const body = part(parent,new THREE.TubeGeometry(curve,28,r,8,false),material);
+  const tip = part(parent,new THREE.ConeGeometry(r*2.45,head,16),material);
+  const tangent = curve.getTangent(1);
+  tip.position.copy(curve.getPoint(1)).addScaledVector(tangent,head*.39);
+  tip.quaternion.setFromUnitVectors(new V(0,1,0),tangent);
+  return {body,tip};
+}
+
+const moments = [];
+const fieldInk = new THREE.MeshBasicMaterial({
+  color:"#00888c",transparent:true,opacity:.67,depthWrite:false,toneMapped:false,
+});
+function drawMoment(row,col) {
+  const g=group(lattice);
+  const idx=row*9+col;
+  g.position.set((col-4)*.49,(row-2)*.46,.066);
+  const trace = new THREE.LineCurve3(new V(-.124,0,0),new V(.091,0,0));
+  const {body,tip}=arrow(g,trace,cyan,.021,.071);
+  const turn = (idx*2.39996323)%TAU;
+  const tilt = .91*Math.sin(idx*1.613+.32);
+  const p = ((idx*17+3)%43)/43;
+  const root = ring(lattice,glaze,.040,.070,-.025,.014,.006,24);
+  root.position.x = g.position.x;
+  root.position.y = g.position.y;
+  return {g,body,tip,turn,tilt,p};
+}
+for (let row=0;row<5;row++) {
+  for (let col=0;col<9;col++) moments.push(drawMoment(row,col));
+}
+for (let i=0;i<6;i++) {
+  const offset=i*.098;
+  const rise=offset*.69;
+  for (const sign of [-1,1]) {
+    const branch = new THREE.CubicBezierCurve3(
+      new V(-2.19,-.14+sign*rise,.19),
+      new V(-2.70,sign*(1.46+offset),.67),
+      new V(2.74,sign*(1.46+offset),.67),
+      new V(2.18,-.14+sign*rise,.19),
+    );
+    arrow(externalField,branch,fieldInk,.008,.059);
+  }
+}
+
+function layeredSample(parent,mat,ringMat,size) {
+  ring(parent,mat,0,size,-.19,.18,.046,112);
+  ring(parent,ringMat,size*.68,size*.94,.181,.220,.012);
+  ring(parent,mat,0,size*.62,.18,.232,.008,80);
+  ring(parent,ringMat,size*.42,size*.45,-.207,-.181,.008,64);
+  const inset = ring(parent,mat,size*.44,size*.47,-.230,-.207,.008,64);
+  inset.material.roughness=.56;
+  return parent;
+}
+layeredSample(ironSample,iron,shaft,.82);
+layeredSample(ferriteSample,ferrite,rimBlue,.78);
+ironSample.position.set(-.62,.86,.08);
+ferriteSample.position.set(-.40,-.86,.12);
+
+const thermometer = group(gauge);
+const scaleGlass = new THREE.MeshPhysicalMaterial({
+  color:0xdee8ec,metalness:.08,roughness:.15,
+  transparent:true,opacity:.43,depthWrite:false,
+});
+const glassTube = ring(thermometer,scaleGlass,.138,.166,-1.14,1.26,.024,72);
+glassTube.renderOrder=3;
+ring(thermometer,shaft,.132,.192,-1.19,-1.108,.020,72);
+ring(thermometer,shaft,.132,.192,1.231,1.30,.019,72);
+const stem = ring(thermometer,scaleLiquid,0,.122,0,1,.026,56);
+const bulb = new THREE.SphereGeometry(.224,48,32);
+part(thermometer,bulb,scaleGlass,0,0,-1.15).renderOrder=4;
+part(thermometer,new THREE.SphereGeometry(.161,34,24),scaleLiquid,0,0,-1.137);
+thermometer.rotation.x=-Math.PI/2;
+
+const gaugeBoard = group(gauge,.31,0,-.31);
+const gaugeBoardOutline = new THREE.Shape();
+const corners = [
+  [-.44,-1.38],[.66,-1.38],[.74,-1.31],[.74,1.31],
+  [.66,1.38],[-.44,1.38],[-.53,1.30],[-.53,-1.29],
+];
+for (const [i,[x,y]] of corners.entries()) {
+  if (i===0) gaugeBoardOutline.moveTo(x,y);
+  else gaugeBoardOutline.lineTo(x,y);
+}
+gaugeBoardOutline.closePath();
+plate(gaugeBoard,gaugeBoardOutline,ceramic,.10,.029);
+const tickMat=alloy("#526672",.27,.65);
+for (let i=0;i<13;i++) {
+  const y=-1.09+i*.184;
+  const width=i%3===0?.31:.13;
+  const marker=part(gaugeBoard,new THREE.BoxGeometry(width,.014,.018),tickMat,.39,y,.067);
+  marker.material.polygonOffset=true;
+  marker.material.polygonOffsetFactor=-1;
+  marker.material.polygonOffsetUnits=-1;
+}
+const coldBand=alloy("#20969b",.09,.54);
+const warmBand=alloy("#b55335",.14,.45);
+part(gaugeBoard,new THREE.BoxGeometry(.43,.020,.030),coldBand,.365,-.34,.071);
+part(gaugeBoard,new THREE.BoxGeometry(.43,.022,.030),warmBand,.365,.70,.072);
+
+const pressureDisk = group(cutaway,0,1.20,0);
+pressureDisk.rotation.x=-Math.PI/2;
+ring(pressureDisk,shell,.22,1.21,-.125,-.05,.022);
+ring(pressureDisk,shaft,.20,1.31,-.049,.067,.039);
+ring(pressureDisk,steel,1.18,1.34,.058,.096,.012);
+ring(pressureDisk,shaft,.26,1.24,.093,.158,.022);
+ring(pressureDisk,iron,.17,.34,-.19,-.125,.017);
+for (let i=0;i<8;i++) {
+  const a=TAU*i/8;
+  bolt(pressureDisk,1.126*Math.sin(a),1.126*Math.cos(a),.165,.62);
+}
+const ferriteDisc = group(cutaway,0,.97,0);
+ferriteDisc.rotation.x=-Math.PI/2;
+ring(ferriteDisc,ferrite,0,.342,-.119,.105,.028);
+ring(ferriteDisc,rimBlue,.31,.359,.079,.131,.014);
+ring(ferriteDisc,shaft,.181,.331,.129,.149,.006);
+ring(ferriteDisc,iron,.235,.345,-.134,-.114,.006);
+
+releasedMagnet.rotation.x=-Math.PI/2;
+ring(releasedMagnet,magnet,0,.308,-.115,.097,.031);
+ring(releasedMagnet,bronze,.21,.302,.083,.108,.009);
+ring(releasedMagnet,shaft,.13,.249,.110,.135,.008);
+ring(releasedMagnet,paint,.095,.27,-.141,-.107,.009);
+ring(releasedMagnet,shaft,0,.085,-.300,-.135,.017);
+
+const springSeat=group(base,0,-.68,0);
+springSeat.rotation.x=-Math.PI/2;
+ring(springSeat,shaft,.131,.35,-.054,.029,.018);
+ring(springSeat,gasket,.076,.17,-.094,-.028,.015);
+ring(springSeat,iron,.073,.135,-.24,-.064,.015);
+const frameBrackets = group(base,0,-.72,0);
+frameBrackets.rotation.x=Math.PI/2;
+for (const [a,b] of [[.18,2.80],[3.42,4.95]]) {
+  sector(frameBrackets,steel,.33,1.15,a,b,.14,.035);
+}
+for (let i=0;i<5;i++) {
+  const angle=.53+i*.48;
+  bolt(frameBrackets,.93*Math.cos(angle),.93*Math.sin(angle),-.153,.77);
+}
+
+const springWire = [];
+for (let i=0;i<=220;i++) {
+  const p=i/220;
+  const angle=TAU*p*5.8;
+  const rad=.254+.027*Math.sin(Math.PI*p);
+  const rise=p+.038*smoothstep(0,.08,p)-.43*Math.max(0,p-.92);
+  springWire.push(new V(rad*Math.cos(angle),rise,rad*Math.sin(angle)));
+}
+const coil = thread(spring,shaft,springWire,.038,196);
+const upperSeat = group(spring);
+upperSeat.rotation.x=-Math.PI/2;
+ring(upperSeat,iron,.080,.275,-.031,.034,.013);
+
+function shapedLink() {
+  const shape = new THREE.Shape();
+  shape.moveTo(-.85,.08);
+  shape.lineTo(-.67,.18);
+  shape.lineTo(-.17,.11);
+  shape.lineTo(-.02,.19);
+  shape.lineTo(.17,.14);
+  shape.lineTo(.98,.10);
+  shape.lineTo(1.10,.06);
+  shape.lineTo(1.10,-.09);
+  shape.lineTo(.11,-.11);
+  shape.lineTo(-.05,-.16);
+  shape.lineTo(-.24,-.10);
+  shape.lineTo(-.65,-.045);
+  shape.lineTo(-.83,-.063);
+  shape.closePath();
+  const hole = new THREE.Path();
+  hole.absarc(0,0,.057,0,TAU,true);
+  shape.holes.push(hole);
+  return shape;
+}
+const lever = plate(link,shapedLink(),steel,.124,.018);
+lever.position.z = -.054;
+const leverNode = group(link,1.03,0,0);
+const keyShape = new THREE.Shape();
+keyShape.moveTo(-.22,-.113);
+keyShape.quadraticCurveTo(-.28,0,-.16,.122);
+keyShape.lineTo(.19,.122);
+keyShape.quadraticCurveTo(.29,.07,.27,-.04);
+keyShape.quadraticCurveTo(.26,-.113,.18,-.113);
+keyShape.closePath();
+plate(leverNode,keyShape,paint,.37,.034);
+bolt(link,0,0,.113,.86);
+ring(link,shaft,0,.058,-.15,.15,.012);
+link.position.set(.54,-.29,.05);
+const latchPost = group(base,.58,-.29,.05);
+ring(latchPost,steel,.06,.138,-.198,-.077,.021);
+ring(latchPost,gasket,.056,.122,-.228,-.185,.011);
+
+function springLeaf(parent,color) {
+  const profile = new THREE.Shape();
+  profile.moveTo(-.48,-.088);
+  profile.lineTo(-.41,-.003);
+  profile.lineTo(-.25,.033);
+  profile.lineTo(.46,.033);
+  profile.quadraticCurveTo(.51,.019,.47,-.049);
+  profile.lineTo(-.21,-.054);
+  profile.lineTo(-.38,-.09);
+  profile.closePath();
+  return plate(parent,profile,color,.134,.012);
+}
+contact.position.set(.88,-.69,.53);
+const closingLeaf = group(contact,0,.208,0);
+const anchoredLeaf = group(contact);
+springLeaf(closingLeaf,copperAlloy);
+springLeaf(anchoredLeaf,bronze);
+const lowerStud=group(anchoredLeaf,.31,.052,0);
+lowerStud.rotation.x=-Math.PI/2;
+ring(lowerStud,shaft,0,.081,-.013,.035,.014);
+const upperStud=group(closingLeaf,.31,-.045,0);
+upperStud.rotation.x=Math.PI/2;
+ring(upperStud,shaft,0,.083,-.020,.034,.012);
+const wireRoute=[
+  new V(1.09,-.61,.53),new V(1.53,-.53,.52),new V(1.58,-.26,.49),
+  new V(1.56,.65,.25),new V(1.07,1.11,.18),
+];
+thread(base,gasket,wireRoute,.053);
+thread(base,bronze,wireRoute.slice(0,2),.025,12);
+
+signal.position.set(1.31,-.245,.45);
+ring(signal,paint,0,.144,-.074,.006,.019);
+ring(signal,steel,.084,.126,0,.017,.006);
+ring(signal,lamp,0,.082,.016,.036,.010);
+lamp.emissive = new THREE.Color("#ff5d2e");
+lamp.emissiveIntensity=.91;
+
+const familyFrame = [
+  [-2.66,-1.65,.65],[2.66,-1.65,.65],
+  [-2.66,1.65,.65],[2.66,1.65,.65],
+  [-2.66,-1.65,-.48],[2.66,-1.65,-.48],
+  [-2.66,1.65,-.48],[2.66,1.65,-.48],
+];
+const sampleFrame = [
+  [-1.50,-1.69,-.43],[.43,-1.69,-.43],
+  [1.01,1.74,-.43],[-1.43,1.74,-.43],
+  [-1.63,-1.69,.52],[.43,-1.69,.52],
+  [1.01,1.74,.52],[-1.43,1.74,.52],
+];
+const gaugeFrame = [
+  [-.38,-1.43,-.44],[1.16,-1.43,-.44],
+  [-.38,1.43,-.44],[1.16,1.43,-.44],
+  [-.38,-1.43,.38],[1.16,-1.43,.38],
+  [-.38,1.43,.38],[1.16,1.43,.38],
+];
+const mechanicalFrame = [
+  [-1.35,-.85,-1.34],[1.93,-.85,-1.34],
+  [-1.35,1.39,-1.34],[1.93,1.39,-1.34],
+  [-1.35,-.85,1.37],[1.93,-.85,1.37],
+  [-1.35,1.39,1.37],[1.93,1.39,1.37],
+];
+const frameBoxes=[familyFrame,familyFrame,sampleFrame,gaugeFrame,mechanicalFrame,mechanicalFrame];
+const poses = [
+  {yaw:[31,19],tilt:[14,22],center:.35,width:.62,height:.68},
+  {yaw:[23,9],tilt:[20,10],center:.37,width:.65,height:.72},
+  {yaw:[19,31],tilt:[10,19],center:.37,width:.47,height:.65},
+  {yaw:[16,6],tilt:[13,3],center:.36,width:.44,height:.64},
+  {yaw:[42,25],tilt:[14,21],center:.38,width:.65,height:.68},
+  {yaw:[37,48],tilt:[18,12],center:.37,width:.62,height:.67},
+];
+
+// Same perspective envelope fit as the studio template. The hull is measured
+// through the prospective camera quaternion before fixing the crop.
+const eye=46;
+function compose(st,k,p) {
+  const {W,H,isPortrait:vertical,safe} = st;
+  const v=poses[k];
+  const d=.24*p+.76*smoothstep(0,1,p);
+  const yaw=lerp(...v.yaw,d);
+  const tilt=lerp(...v.tilt,d);
+  const view = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(tilt*degrees,yaw*degrees,0,"ZXY")
+  );
+  const box=frameBoxes[k];
+  let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+  const point=new V();
+  for (const [x,y,z] of box) {
+    point.set(x,y,z).applyQuaternion(view);
+    const u=point.x/(eye-point.z),v=-point.y/(eye-point.z);
+    left=Math.min(left,u);
+    right=Math.max(right,u);
+    top=Math.min(top,v);
+    bottom=Math.max(bottom,v);
+  }
+  const width=vertical?safe.w*.93:W*v.width;
+  const height=vertical?safe.h*.53:H*v.height;
+  const f=Math.min(width/(right-left),height/(bottom-top));
+  const cx=vertical?W/2:W*v.center;
+  const cy=vertical?H*.43:H*.50;
+  camera.quaternion.copy(view).invert();
+  camera.position.set(0,0,eye).applyQuaternion(camera.quaternion);
+  camera.fov=2*Math.atan(H/(2*f))/degrees;
+  camera.setViewOffset(W,H,W/2-cx+f*(left+right)/2,H/2-cy+f*(top+bottom)/2,W,H);
+}
+
+function animate(t,k,p) {
+  specimen.visible=k<2;
+  scales.visible=k===2;
+  gauge.visible=k===3;
+  mechanism.visible=k>=4;
+  const disorder = k===1 ? smoothstep(.13,.66,p) : 0;
+  const external = (1-disorder)*.71;
+  const jitter = .07+.15*disorder;
+  for(const {g,turn,tilt,p:phase} of moments) {
+    const turbulence = Math.sin(t*(4+1.7*phase)+TAU*phase);
+    g.rotation.z=lerp(.09,turn,disorder)+jitter*turbulence;
+    g.rotation.y=tilt*disorder+.125*disorder*Math.cos(t*4.9+TAU*phase);
+  }
+  exteriorVisibility(external);
+  const shift=smootherstep(.18,.68,p);
+  ironSample.rotation.y=.17+.64*p;
+  ironSample.rotation.z=.13+.14*p;
+  ferriteSample.rotation.y=.25+.39*p;
+  ferriteSample.rotation.z=-.10-.13*p;
+  ferriteSample.position.y=lerp(-.16,-.815,shift);
+  stem.position.z=-1.104;
+  stem.scale.z=lerp(.71,1.82,smootherstep(.16,.75,p));
+
+  const release = k===4 ? smootherstep(.22,.46,p) : 1;
+  const flip = k===5 ? smootherstep(.12,.22,p) : release*.18;
+  const springLength=lerp(.83,1.19,release);
+  releasedMagnet.position.y=lerp(.626,.287,release);
+  spring.position.y=-.646;
+  coil.scale.y=springLength;
+  upperSeat.position.y=springLength*.744;
+  // Hinge signs align the lever and the moving leaf with the opening gap.
+  link.rotation.z=lerp(-.23,.21,flip);
+  closingLeaf.rotation.z=lerp(0,.19,flip);
+  closingLeaf.position.y=lerp(.15,.43,flip);
+  lamp.emissiveIntensity=1.32*(1-flip);
+}
+
+function exteriorVisibility(external) {
+  fieldInk.opacity=external;
+  externalField.visible=external>.022;
+}
+
+const font = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+function label(st,text,x,y,size,options={}) {
+  return st.drawText(text,x,y,{family:font,weight:700,size,color:"#222326",
+    align:"center",baseline:"middle",role:"component",...options});
+}
+function backdrop({ctx,W,H,isPortrait:v},white) {
+  if(white) { ctx.fillStyle="#FFFFFF"; ctx.fillRect(0,0,W,H); return; }
+  ctx.save();
+  // The grey set falls off faster along its long axis. At 16:9 the top
+  // midpoint is ~233, side midpoints ~202 and corners ~156 on the 8-bit scale.
+  const sx=v ? .76 : 1, sy=v ? 1 : .76;
+  ctx.scale(W/sx,H/sy);
+  const g=ctx.createRadialGradient(sx/2,sy/2,0,sx/2,sy/2,Math.hypot(sx,sy)/2);
+  g.addColorStop(0,"#FCFCFC"); g.addColorStop(.34,"#F4F4F4");
+  g.addColorStop(.566,"#EBEBEB"); g.addColorStop(.61,"#E9E9E9");
+  g.addColorStop(.70,"#DFDFDF"); g.addColorStop(.795,"#CACACA");
+  g.addColorStop(1,"#999999");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,sx,sy);
+  ctx.restore();
+}
+
+function pill(st,text,x,y,width,size,accent="#176770") {
+  const {ctx}=st;
+  const h=size+26;
+  ctx.beginPath();
+  ctx.roundRect(x-width/2,y-h/2,width,h,Math.min(17,h*.27));
+  ctx.fillStyle="#fffffff5";
+  ctx.fill();
+  ctx.lineWidth=2;
+  ctx.strokeStyle="#7495a3";
+  ctx.stroke();
+  label(st,text,x,y,size,{maxWidth:width-30,color:accent,role:"label"});
+}
+
+function segmentLeader(st,part,point) {
+  const v = new V(...point).applyMatrix4(part.matrixWorld).project(camera);
+  return [(v.x+1)*st.W/2,(1-v.y)*st.H/2];
+}
+
+function tapLabel(st,text,part,position,x,y,p,width,size) {
+  const {ctx,isPortrait:P}=st;
+  const [px,py]=segmentLeader(st,part,position);
+  const direction=px>x?1:-1;
+  const near = P ? [x,y+Math.sign(py-y)*29] : [x+direction*width/2,y];
+  const bend = P ? [near[0],near[1]+Math.sign(py-y)*34] : [near[0]+direction*35,near[1]];
+  const u=smootherstep(0,.21,p);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(px,py);
+  ctx.lineTo(lerp(px,bend[0],u),lerp(py,bend[1],u));
+  if (u>.993) ctx.lineTo(...near);
+  ctx.strokeStyle="#f8fcff";
+  ctx.lineWidth=6;
+  ctx.stroke();
+  ctx.strokeStyle="#28525f";
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(px,py,6,0,TAU);
+  ctx.fillStyle="#078795";
+  ctx.fill();
+  ctx.restore();
+  pill(st,text,x,y,width,size);
+}
+
+function drawScale(st,k,p) {
+  const {W,H,ctx,isPortrait:P}=st;
+  const cx = P ? W*.23 : W*.69;
+  const textX = P ? W*.61 : W*.821;
+  const span = P ? H*.16 : H*.44;
+  const top = P ? H*.69 : H*.285;
+  const bottom=top+span;
+  const yIron = top+.036*span;
+  const yWater = top+.83*span;
+  const yAlloy = lerp(top+.46*span,top+.74*span,smootherstep(.20,.78,p));
+  ctx.save();
+  ctx.strokeStyle="#8da5ab";
+  ctx.lineWidth=7;
+  ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(cx,top);
+  ctx.lineTo(cx,bottom);
+  ctx.stroke();
+  for (let i=0;i<=10;i++) {
+    const y=top+(bottom-top)*i/10;
+    const r=i%5===0?21:11;
+    ctx.strokeStyle="#64818e";
+    ctx.lineWidth=i%5===0?3:2;
+    ctx.beginPath();
+    ctx.moveTo(cx-r,y);
+    ctx.lineTo(cx+r,y);
+    ctx.stroke();
+  }
+  const entries=k===2?[
+    {y:yIron, text:"Sắt nguyên chất: khoảng 770°C", color:"#91582b", pad:0},
+    {y:yAlloy, text:"Ferit pha chế: ngay trên 100°C", color:"#1c6874", pad:-17},
+  ]:[
+    {y:top+.26*span,text:"Khoảng 103°C — tùy thiết kế",color:"#a13e2e",pad:0},
+    {y:top+.72*span,text:"Quanh 100°C khi còn nước",color:"#157b83",pad:0},
+  ];
+  for (const {y,text,color,pad} of entries) {
+    ctx.beginPath();
+    ctx.arc(cx,y,10,0,TAU);
+    ctx.fillStyle=color;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx+12,y);
+    ctx.lineTo(textX-(P?W*.28:W*.13),y+pad);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=2.5;
+    ctx.stroke();
+    pill(st,text,textX,y+pad,P?W*.58:W*.284,31,color);
+  }
+  if (k===2) {
+    ctx.strokeStyle="#34818b";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(cx-32,yWater);
+    ctx.lineTo(cx+32,yWater);
+    ctx.stroke();
+  }
+  if (k===3) {
+    const current = lerp(top+.72*span,top+.26*span,smootherstep(.16,.75,p));
+    ctx.beginPath();
+    ctx.moveTo(cx-14,current);
+    ctx.lineTo(cx-43,current-12);
+    ctx.lineTo(cx-43,current+12);
+    ctx.closePath();
+    ctx.fillStyle="#bb592f";
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawCurieThreshold(st,x,y,p,hot) {
+  const {ctx,W}=st;
+  const width=st.isPortrait?W*.62:W*.26;
+  const past=hot?smootherstep(.12,.66,p):0;
+  const cy=y+57;
+  const start=x-width*.44;
+  const end=x+width*.44;
+  const trigger=x+width*.10;
+  ctx.save();
+  ctx.lineWidth=9;
+  ctx.strokeStyle="#c9ddde";
+  ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(start,cy);
+  ctx.lineTo(end,cy);
+  ctx.stroke();
+  ctx.strokeStyle=hot?"#c97645":"#2f8d97";
+  ctx.beginPath();
+  ctx.moveTo(start,cy);
+  ctx.lineTo(lerp(x-width*.16,x+width*.33,past),cy);
+  ctx.stroke();
+  ctx.lineWidth=3;
+  ctx.strokeStyle="#955b42";
+  ctx.beginPath();
+  ctx.moveTo(trigger,cy-20);
+  ctx.lineTo(trigger,cy+20);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function soundWave(st,x,y,p) {
+  const {ctx}=st;
+  const q=smootherstep(.20,.34,p)*(1-smootherstep(.40,.78,p));
+  if (q<.02) return;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.strokeStyle="#a75530";
+  ctx.lineWidth=5;
+  ctx.globalAlpha=q*.91;
+  for (const radius of [23,40,57]) {
+    ctx.beginPath();
+    ctx.arc(0,0,radius+smootherstep(.2,.55,p)*27,-.53,.53);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function annotate(st,k,p) {
+  const {W,H,safe,isPortrait:P}=st;
+  const titleX=P?W/2:safe.left+22;
+  const titleY=safe.top+75;
+  label(st,shots[k].title,titleX,titleY,P?58:68,{
+    align:P?"center":"left",maxWidth:safe.w-44,color:"#16292f",role:"title"
+  });
+  const center=P?W/2:W*.81;
+  const width=P?W*.69:W*.285;
+  if (k===0 || k===1) {
+    const y=P?H*.708:H*.415;
+    const hot=k===1;
+    pill(st,hot?"Các mô men mất trật tự":"Các mô men cùng hướng",center,y,
+      width,P?43:39,hot?"#a35030":"#156570");
+    drawCurieThreshold(st,center,y,p,hot);
+    label(st,"Điểm Curie",center,y+105,31,{
+      maxWidth:width,color:"#704e43",role:"label"
+    });
+  } else if (k===2 || k===3) {
+    drawScale(st,k,p);
+  } else if (k===4) {
+    const row=P?H*.70:H*.365;
+    tapLabel(st,"Ferit cảm nhiệt",ferriteDisc,[0,0,.075],center,row,p,width,35);
+    tapLabel(st,"Nam châm tách ra",releasedMagnet,[0,0,.061],center,row+H*.095,p,width,35);
+    pill(st,"Lò xo thắng thế",center,row+H*.207,width,38,"#9a4930");
+  } else {
+    const y=P?H*.69:H*.37;
+    tapLabel(st,"NẤU: đèn tắt",signal,[0,0,.039],center,y,p,width,35);
+    tapLabel(st,"Tiếp điểm mở",closingLeaf,[.32,-.03,.08],center,y+H*.093,p,width,35);
+    label(st,"TÁCH!",center,y+H*.211,64,{
+      maxWidth:width,color:"#a7562f",role:"label",
+      alpha:smootherstep(.13,.29,p)
+    });
+    const [x,py]=segmentLeader(st,leverNode,[.23,0,.09]);
+    soundWave(st,x,py,p);
+  }
+}
+
+stage.start((t,st)=>{
+  const {index:k,progress:p}=resolveScene(t,shots);
+  animate(t,k,p);
+  compose(st,k,p);
+  backdrop(st,k===2 || k===5);
+  renderer.render(scene,camera);
+  st.ctx.drawImage(renderer.domElement,0,0,st.W,st.H);
+  annotate(st,k,p);
+});
+
+</script>
+</body>
+</html>

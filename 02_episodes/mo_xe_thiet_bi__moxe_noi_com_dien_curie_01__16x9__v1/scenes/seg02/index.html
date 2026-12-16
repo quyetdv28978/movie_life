@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nước giữ trần nhiệt độ</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, TAU } from "/core/runtime/motion.js";
+
+// Each camera change is tied to the locked local chapter timeline.
+const shots = [
+  { start: 0, end: 9.66, title: "Nước sôi ở áp suất thường", scale: 137, elevation: 22, yaw: -19 },
+  { start: 9.66, end: 17.90, title: "Nhiệt ẩn hóa hơi", scale: 129, elevation: 19, yaw: 13 },
+  { start: 17.90, end: 26.54, title: "Hạt gạo hút nước và nở", scale: 157, elevation: 24, yaw: -26 },
+  { start: 26.54, end: 35.34, title: "Hai đường rút nước", scale: 142, elevation: 18, yaw: 3 },
+  { start: 35.34, end: 44.70, title: "Màng nước giữ nhiệt", scale: 178, elevation: 12, yaw: -7 },
+  { start: 44.70, end: 53.98, title: "Hết nước tự do", scale: 194, elevation: 13, yaw: -8 },
+];
+window.DUR = 53.98;
+const st = new ExplainerStage({
+  id: "intuitive-3d-physics", title: document.title, bg: "#000000",
+  duration: window.DUR, fps: 30,
+  chapters: shots.map(({start,end,title}) => ({start,end,title})),
+});
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setClearColor(0x060a12);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const up = V(0, 1, 0);
+const deg = Math.PI / 180;
+const { sin, cos, PI } = Math;
+function light(color, intensity, x, y, z) {
+  const lamp = new THREE.DirectionalLight(color, intensity);
+  lamp.position.set(x, y, z);
+  scene.add(lamp);
+  return lamp;
+}
+// Keep a dark underside on the metal. The high back light catches the rolled
+// edges without lifting the black background or bleaching the large flat faces.
+scene.add(new THREE.HemisphereLight(0xeaf1ff, 0xac99e8, 0.62));
+const key = light(0xfff5e2, 2.85, -5, 9, 5);
+key.castShadow = true;
+Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 26 });
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.mapSize.set(1536, 1536);
+key.shadow.normalBias = 0.012;
+key.shadow.bias = -0.00025;
+light(0xb3dbff, 1.9, 5, 2.6, -5.5);
+light(0xfffaff, 0.67, 4, 0.5, 6);
+
+// The frustum is offset so the model and its projected labels share a pixel origin.
+function orbit(azimuth, elevation, scale, cx, cy) {
+  const a = azimuth * deg, e = elevation * deg;
+  camera.position.set(30 * sin(a) * cos(e), 30 * sin(e), 30 * cos(a) * cos(e));
+  camera.lookAt(0, 0, 0);
+  Object.assign(camera, {
+    left: -cx / scale, right: (st.W - cx) / scale,
+    top: cy / scale, bottom: (cy - st.H) / scale
+  });
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+}
+function project(x, y, z) {
+  const v = V(x, y, z).project(camera);
+  return [(1 + v.x) * st.W / 2, (1 - v.y) * st.H / 2];
+}
+
+const enamel = (color, specular = 0x444444, shininess = 42) =>
+  new THREE.MeshPhongMaterial({ color, specular, shininess });
+const gold = enamel(0xffbf17, 0xffeb91, 48);
+const blue = enamel(0x349fff, 0xbbebff);
+const red = enamel(0xff0710, 0xb04a3e, 47);
+const silver = enamel(0xdce5fb, 0xffffff);
+const dark = enamel(0x1b2033);
+const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const unitBox = new THREE.BoxGeometry();
+const sphere = new THREE.SphereGeometry(1, 24, 16);
+const cylinder = new THREE.CylinderGeometry(1, 1, 1, 56);
+function group(parent) {
+  const g = new THREE.Group();
+  parent.add(g);
+  return g;
+}
+function mesh(parent, geometry, material, x, y, z) {
+  const m = new THREE.Mesh(geometry, material);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = material !== white;
+  parent.add(m);
+  return m;
+}
+function box(g, mat, x, y, z, w, h, d, bevel = 0) {
+  if (bevel) return mesh(g, new RoundedBoxGeometry(w, h, d, 2, bevel), mat, x, y, z);
+  const m = mesh(g, unitBox, mat, x, y, z);
+  m.scale.set(w, h, d);
+  return m;
+}
+function drum(g, mat, x, y, z, radius, height) {
+  const m = mesh(g, cylinder, mat, x, y, z);
+  m.scale.set(radius, height, radius);
+  return m;
+}
+function ball(g, mat, x, y, z, r) {
+  const m = mesh(g, sphere, mat, x, y, z);
+  m.scale.setScalar(r);
+  return m;
+}
+function rod(g, mat, a, b, r) {
+  const diff = b.clone().sub(a);
+  const m = drum(g, mat, ...a.clone().lerp(b, 0.5).toArray(), r, diff.length());
+  m.quaternion.setFromUnitVectors(up, diff.normalize());
+  return m;
+}
+function ring(g, mat, x, y, z, r, tube) {
+  const m = mesh(g, new THREE.TorusGeometry(r, tube, 16, 96), mat, x, y, z);
+  m.rotation.x = PI / 2;
+  return m;
+}
+// Revolve a single profile so the bevel, shoulder and point share an axis.
+const arrowProfile = [
+  [0, 0], [0.47, 0], [0.53, 0.006], [0.55, 0.014], [0.55, 0.028],
+  [0.55, 0.627], [0.55, 0.64], [0.6, 0.65], [0.95, 0.65],
+  [1, 0.659], [1, 0.671], [0.956, 0.687], [0.04, 0.99], [0, 1]
+];
+function revolve(profile) {
+  return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), 48);
+}
+const arrowGeo = revolve(arrowProfile);
+const longArrowGeo = revolve(arrowProfile.map(([x, y]) => [x, y < 0.5 ? y : 0.55 + 0.45 * y]));
+function arrow(g, mat, start, end, radius) {
+  const delta = end.clone().sub(start);
+  const geo = delta.length() > 13 * radius ? longArrowGeo : arrowGeo;
+  const m = mesh(g, geo, mat, ...start.toArray());
+  m.quaternion.setFromUnitVectors(up, delta.clone().normalize());
+  m.scale.set(radius, delta.length(), radius);
+  return m;
+}
+
+// Pass the highlight from one arrow to the next in circuit order.
+// Never slide an arrow backwards along the conductor during a reset.
+function currentArrow(parent, a, b, radius) {
+  const mat = red.clone();
+  const m = arrow(parent, mat, a, b, radius);
+  const length = m.scale.y;
+  return (strength, phase) => {
+    const show = smoothstep(0.01, 0.15, strength);
+    m.visible = show > 0.14;
+    const pulse = (0.5 + 0.5 * cos(TAU * phase)) ** 5;
+    const r = radius * Math.sqrt(strength) * (1 + 0.06 * pulse) * show;
+    m.scale.set(r, length * (0.8 + 0.2 * strength) * show, r);
+    mat.emissive.setRGB(0.045 + 0.4 * pulse, 0.018 * pulse, 0.006 * pulse);
+  };
+}
+const shell = enamel(0x17253c, 0x7499c4, 40);
+const lining = enamel(0x526481, 0xbed7ff, 65);
+const cut = enamel(0xc4d4e5, 0xf5f9ff, 70);
+const hot = enamel(0xcc4119, 0xffba70, 66);
+const baseMetal = enamel(0x38323d, 0x96c6ff, 51);
+const grainIvory = enamel(0xf4e6c1, 0xfff4d4, 34);
+const grainShade = enamel(0xdebc7e, 0xdfc29c, 22);
+const water = new THREE.MeshPhongMaterial({
+  color: 0x247ecc, specular: 0xadf3ff, shininess: 84,
+  transparent: true, opacity: 0.58, depthWrite: false,
+  polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+});
+const waterTop = water.clone();
+waterTop.color.setHex(0x64d6ff);
+waterTop.opacity = 0.68;
+const steam = new THREE.MeshPhongMaterial({
+  color: 0xc8eafa, emissive: 0x243c49, transparent: true, opacity: 0.35,
+  depthWrite: false,
+});
+const planeMat = new THREE.MeshBasicMaterial({
+  color: 0x5ecefe, transparent: true, opacity: 0.13, side: THREE.DoubleSide,
+  depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+});
+const faceMat = cut.clone();
+faceMat.side = THREE.DoubleSide;
+faceMat.polygonOffset = true;
+faceMat.polygonOffsetFactor = -1;
+faceMat.polygonOffsetUnits = -1;
+const floorMaterial = new THREE.MeshPhongMaterial({ color: 0x080e19, shininess: 8 });
+const kettle = group(scene);
+const enlarged = group(scene);
+const theta = PI / 2;
+const sweep = PI;
+const half = (profile) => new THREE.LatheGeometry(
+  profile.map(([r, y]) => new THREE.Vector2(r, y)), 72, theta, sweep);
+
+function wallFace(parent, profile, mat, offset = 0) {
+  const shape = new THREE.Shape(profile.map(([r, y]) => new THREE.Vector2(r, y)));
+  for (const side of [-1, 1]) {
+    const geo = new THREE.ShapeGeometry(shape);
+    const edge = mesh(parent, geo, mat, 0, 0, offset);
+    if (side < 0) edge.rotation.y = PI;
+    edge.castShadow = false;
+  }
+}
+
+function sectionShell(parent, profile, mat, edge) {
+  const wall = mesh(parent, half(profile), mat, 0, 0, 0);
+  wall.material.side = THREE.DoubleSide;
+  wallFace(parent, profile, edge, 0.007);
+  return wall;
+}
+
+const casing = [
+  [0.03, -1.41], [1.7, -1.41], [2.4, -1.35], [2.72, -1.18], [2.83, -.92],
+  [2.9, -.38], [2.92, .4], [2.88, 1.01], [2.76, 1.36], [2.62, 1.49],
+  [2.54, 1.47], [2.52, 1.36], [2.65, 1.21], [2.71, .9], [2.72, .31],
+  [2.67, -.46], [2.60, -.96], [2.45, -1.11], [1.65, -1.2], [0.03, -1.2],
+];
+const bowl = [
+  [0.01, -.83], [1.71, -.83], [2.14, -.78], [2.38, -.57], [2.52, -.24],
+  [2.61, .22], [2.64, .78], [2.63, 1.25], [2.70, 1.32], [2.73, 1.40],
+  [2.66, 1.47], [2.56, 1.44], [2.48, 1.32], [2.49, .76], [2.47, .24],
+  [2.39, -.23], [2.27, -.49], [2.06, -.65], [1.70, -.70], [0.01, -.70],
+];
+const heater = [
+  [0.02,-1.13], [1.51,-1.13], [1.94,-1.08], [2.31,-.98],
+  [2.36,-.91], [2.33,-.85], [1.8,-.84], [0.02,-.84], [0.02,-1.13],
+];
+sectionShell(kettle, casing, shell, faceMat);
+const bowlWall = sectionShell(kettle, bowl, lining, faceMat);
+sectionShell(kettle, heater, baseMetal, faceMat);
+sectionShell(kettle, [
+  [.06,-.88], [1.69,-.875], [2.22,-.915], [2.25,-.97], [2.08,-1.02],
+  [1.72,-.94], [.06,-.94], [.06,-.88],
+], hot, faceMat);
+
+function handles(parent) {
+  for (const side of [-1, 1]) {
+    const root = group(parent);
+    root.position.set(side * 2.78, .75, -.33);
+    const bridge = box(root, shell, side * .19, 0, 0, .59, .27, .84, .12);
+    bridge.rotation.z = side * .08;
+    box(root, baseMetal, side * .30, -.09, 0, .52, .11, .65, .05);
+    for (const z of [-.24, .24]) {
+      ball(root, silver, .05, .015, z, .075);
+    }
+  }
+}
+
+function heatingTurns(parent) {
+  for (const radius of [.76, 1.12, 1.47, 1.83, 2.14]) {
+    const turn = new THREE.TorusGeometry(radius, .038, 10, 80, PI);
+    const ringMesh = mesh(parent, turn, hot, 0, -1.04, -0.006);
+    ringMesh.rotation.x = -PI/2;
+  }
+  for (const x of [-2.09,2.09]) {
+    const lead = rod(parent, gold, V(x,-1.07,-.30), V(x*1.03,-1.29,-.58), .054);
+    lead.castShadow = false;
+  }
+}
+handles(kettle);
+heatingTurns(kettle);
+
+const lid = group(kettle);
+sectionShell(lid, [
+  [0, .41], [.24, .4], [.63, .34], [1.22, .26], [1.73, .17], [2.18, .08],
+  [2.59, -.02], [2.66, .035], [2.64, .13], [2.29, .24],
+  [1.92, .32], [1.32, .42], [.64, .5], [0,.51],
+], shell, faceMat);
+const lidSeal = new THREE.TorusGeometry(2.56,.027,8,80,PI);
+mesh(lid,lidSeal,silver,0,.015,-.005).rotation.x = -PI/2;
+box(lid,shell,0,.58,-.43,.63,.20,.42,.10);
+rod(lid,cut,V(1.39,.20,-1.0),V(1.59,.30,-1.0),.13);
+ring(lid,dark,1.49,.275,-1,0.21,.052);
+lid.position.y = 1.66;
+
+const liquid = group(kettle);
+const liquidProfile = [[0,0],[1.99,0],[2.07,.07],[2.22,.22],[2.29,.56],[2.3,1],[0,1]];
+const liquidBody = mesh(liquid,half(liquidProfile),water,0,0,0);
+liquidBody.castShadow = false;
+wallFace(liquid,liquidProfile,water,0.021);
+const cap = new THREE.CircleGeometry(2.30,80,0,PI);
+const meniscus = mesh(liquid,cap,waterTop,0,1,0);
+meniscus.rotation.x = -PI/2;
+meniscus.castShadow = false;
+meniscus.renderOrder = 4;
+const ripples = [];
+for (const [x,z] of [[-1.48,-.7],[-.6,-.92],[.36,-1.2],[1.49,-.54], [.94,-.38]]) {
+  const r = ring(kettle,waterTop,x,.58,z,.5,.014);
+  r.castShadow = false;
+  r.renderOrder = 5;
+  ripples.push(r);
+}
+
+const riceProfile = [
+  [0,-.32],[.033,-.315],[.074,-.284],[.112,-.235],[.129,-.16],
+  [.136,-.055],[.141,.053],[.134,.15],[.12,.23],[.08,.295],[.035,.319],[0,.326],
+];
+const riceGeometry = revolve(riceProfile);
+function rice(parent, x, y, z, factor, slope) {
+  const g = group(parent);
+  g.position.set(x,y,z);
+  const ker = mesh(g,riceGeometry,grainIvory,0,0,0);
+  ker.rotation.z = slope;
+  ker.scale.set(factor, factor, factor);
+  const seam = [];
+  for (let i=0; i<=7; i++) {
+    const f = i / 7;
+    seam.push(V(.018 + .018 * sin(PI*f), lerp(-.2,.19,f), .12+.021*sin(PI*f)));
+  }
+  const lineGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seam), 10,.007,6,false);
+  const line = mesh(g,lineGeo,grainShade,0,0,0);
+  line.rotation.z = slope;
+  line.scale.copy(ker.scale);
+  line.castShadow = false;
+  return g;
+}
+
+const grains = [];
+for (let i = 0; i < 30; i++) {
+  const phi = .32 + (i * 2.399963) % 2.51;
+  const r = .43 + 1.57 * Math.sqrt((i + .25) / 30);
+  const y = -.58 + (i % 3) * .055;
+  const g = rice(kettle, r*cos(phi),y,-r*sin(phi), .60+(i%5)*.061, (i%5-2)*.52+.96);
+  g.rotation.y = i*.72;
+  grains.push(g);
+}
+const macroRice = [
+  rice(enlarged,-1.28,-.26,-.38,3.7,.95),
+  rice(enlarged,.05,.14,.18,4.35,1.23),
+  rice(enlarged,1.2,-.56,-.47,4.0,-.92),
+  rice(enlarged,.8,.79,-.94,3.4,-.5),
+  rice(enlarged,-.8,.88,-1.36,3.4,1.4),
+];
+
+const macroHeights = macroRice.map(grain => grain.position.y);
+
+const plumes = Array.from({length:22}, (_,i) => {
+  const m = ball(kettle,steam,0,0,0,.2);
+  m.castShadow = false;
+  m.renderOrder = 6;
+  return {m, i, phi: .4+(i*2.39)%2.33};
+});
+const bubbles = Array.from({length:32}, (_,i) => {
+  const m = ball(kettle,waterTop,0,-.5,0,.05);
+  m.castShadow = false;
+  return {m,i,phi: .21+(i*2.39)%2.6, spread: .21 + (i%8)*.25};
+});
+const absorbing = Array.from({length:10}, (_,i) => {
+  const m = ball(enlarged,blue,0,0,0,.07);
+  return {m,i,grain:macroRice[i%macroRice.length]};
+});
+
+const heatArrows = Array.from({length:6},(_,i) => {
+  const x = -1.8 + .72*i;
+  return currentArrow(kettle,V(x,-1.10,-.22),V(x*.91,-.32,-.29),.095);
+});
+const evaporation = arrow(kettle,cut,V(.31,.69,-.54),V(.75,1.81,-.62),.15);
+const uptake = arrow(kettle,blue,V(-.27,.21,-.40),V(-1.21,-.39,-.37),.17);
+for (const item of [evaporation, uptake]) item.castShadow = false;
+
+const pane = mesh(kettle,new THREE.PlaneGeometry(5.02,2.31,8,4),planeMat,0,2.16,-.6);
+pane.rotation.x = -PI/2;
+pane.castShadow = false;
+pane.renderOrder = 3;
+const ceiling = new THREE.GridHelper(5.02,10,0x488dff,0x284a6f);
+kettle.add(ceiling);
+ceiling.rotation.y = 0.03;
+ceiling.scale.z = .465;
+ceiling.position.set(0,2.172,-.6);
+
+const floor = mesh(scene,new THREE.PlaneGeometry(140,140),floorMaterial,0,-1.53,0);
+floor.rotation.x = -PI/2;
+floor.castShadow = false;
+const shadowDisc = ring(kettle,dark,0,-1.47,0,2.26,.08);
+shadowDisc.castShadow = false;
+
+const styles = [
+  { headline:"Quanh 100°C", detail:"Nước sôi", accent:"#BCEFff" },
+  { headline:"Trần 100°C", detail:"Nhiệt ẩn hóa hơi", accent:"#BCEFff" },
+  { headline:"Hạt gạo trương nở", detail:"Mực nước hạ dần", accent:"#FFE5AB" },
+  { headline:"Gạo hút", detail:"Bốc hơi", accent:"#BCEFff" },
+  { headline:"Đáy nồi quanh 100°C", detail:"Còn màng nước", accent:"#BCEFff" },
+  { headline:"Vượt 100°C", detail:"Đáy nồi nóng lên", accent:"#FFD3A6" },
+];
+const wetLevels = [.9,.75,.73,.56,.07,0];
+const family = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+function label(text, x, y, size, width, face, edge, angle = 0, alpha = 1) {
+  if (alpha <= 0.001) return;
+  const ctx = st.ctx;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  const opts = { family, style: "italic", size, weight: 700, maxWidth: width,
+    baseline: "middle", align: "center", alpha, role: "concept" };
+  // Offset the colored sides in camera space, registering just the front face.
+  for (let i = size > 70 ? 8 : 5; i >= 1; i--) {
+    st.drawText(text, -i, i, { ...opts, color: edge, decorative: true, strokeColor: edge, strokeWidth: 2 });
+  }
+  st.drawText(text, 0, 0, { ...opts, color: face, strokeWidth: 1.1, strokeColor: "#161322" });
+  ctx.restore();
+}
+
+function meter(x,y,width,height,p,threshold) {
+  const ctx = st.ctx;
+  ctx.save();
+  ctx.translate(x,y);
+  const sx = width*.50;
+  const top = -height*.50;
+  const stop = height*.32;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(sx,top);
+  ctx.lineTo(sx,stop);
+  ctx.lineWidth = 32;
+  ctx.strokeStyle = "#273446";
+  ctx.stroke();
+  ctx.lineWidth = 16;
+  ctx.strokeStyle = "#ff7750";
+  ctx.beginPath();
+  ctx.moveTo(sx,stop);
+  ctx.lineTo(sx,lerp(stop,top,p));
+  ctx.stroke();
+  ctx.fillStyle = "#ff7750";
+  ctx.beginPath();
+  ctx.arc(sx,stop,22,0,TAU);
+  ctx.fill();
+  for (let k=0;k<5;k++) {
+    const tick = lerp(stop,top,k/4);
+    ctx.beginPath();
+    ctx.moveTo(sx+26,tick);
+    ctx.lineTo(sx+38+(k===2?12:0),tick);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = k===2?"#ffdf9b":"#788ba7";
+    ctx.stroke();
+    if (k===2 && threshold) {
+      ctx.moveTo(3,tick);
+      ctx.lineTo(sx-25,tick);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function hourglass(x,y,level) {
+  const ctx = st.ctx;
+  const neck = [[-46,-98],[46,-98],[39,-62],[10,-15],[5,0],[11,17],[39,63],[46,98],[-46,98],
+    [-39,63],[-11,17],[-5,0],[-10,-15],[-39,-62]];
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.beginPath();
+  for (const [i,point] of neck.entries()) i===0?ctx.moveTo(...point):ctx.lineTo(...point);
+  ctx.closePath();
+  ctx.fillStyle="#18304b";
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle="#59caf7";
+  ctx.fillRect(-50,-13-82*level,100,82*level);
+  ctx.fillRect(-50,100-(1-level)*73,100,(1-level)*73);
+  ctx.fillRect(-2,-10,4,86);
+  ctx.restore();
+  ctx.strokeStyle="#a9d9f0";
+  ctx.lineWidth=4;
+  ctx.stroke();
+  ctx.strokeStyle="#627e9e";
+  ctx.lineWidth=7;
+  ctx.lineCap="round";
+  for (const edge of [-99,99]) {
+    ctx.beginPath();
+    ctx.moveTo(-55,edge);
+    ctx.lineTo(55,edge);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function leader(from, to, color) {
+  const ctx = st.ctx;
+  ctx.save();
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(...from);
+  ctx.lineTo(to[0]-22,to[1]);
+  ctx.lineTo(...to);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(from[0],from[1],5.0,0,TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+function sceneIndex(t) {
+  const i = shots.findIndex(shot => t < shot.end);
+  return i < 0 ? shots.length-1 : i;
+}
+
+function pose(t,i,u) {
+  const tall = st.isPortrait;
+  const shot = shots[i];
+  const body = i!==2;
+  kettle.visible = body;
+  enlarged.visible = !body;
+  const shrink = i===3 ? smoothstep(.05,.92,u) : 0;
+  const h = wetLevels[i] * (1-.80*shrink);
+  const evaporationFade = i===5 ? .16*(1-smoothstep(.08,.64,u)) : .52+.48*h;
+  liquid.visible = h>0;
+  liquid.position.y = -.676;
+  liquid.scale.y = h*1.4;
+  lid.visible = body && i<4;
+  lid.position.y = i===1 ? 1.49 : 1.76;
+  pane.visible = ceiling.visible = i===1;
+  evaporation.visible = uptake.visible = i===3;
+  lid.position.x = i===1 ? .14 : 0;
+  evaporation.scale.x = evaporation.scale.z = .14 + .03*sin(TAU*t*.8);
+  uptake.scale.x = uptake.scale.z = .15 + .035*sin(TAU*t*.8+.12);
+  const excess = i===5 ? smoothstep(.08,.91,u) : 0;
+  lining.color.setRGB(0.31+.36*excess,.39-.11*excess,.48-.30*excess);
+  lining.emissive.setRGB(.28*excess,.07*excess,0);
+  hot.emissive.setRGB(.76+.10*sin(TAU*t*.44),.07,.01);
+  bowlWall.material.shininess = lerp(65,47,excess);
+  const zoom = shot.scale + 6*sin(u*PI) + (i===5?14*u:0);
+  const x = tall ? st.W*.5 : st.W*.41;
+  const y = tall ? st.H*.48 : 520-(i>=4?71:0);
+  orbit(shot.yaw+9*u,shot.elevation+2*sin(u*PI),zoom*(tall?.84:1),x,y);
+  for (const [j,r] of ripples.entries()) {
+    const phase = (t*.63+j*.278)%1;
+    r.visible = h>.015;
+    r.position.y = liquid.position.y+liquid.scale.y+.012;
+    r.scale.setScalar(.14+.80*phase);
+  }
+  for (const {m,i:j,phi} of plumes) {
+    const phase = (t*(.46+(j%4)*.038)+j*.281)%1;
+    const radius = .2+(j%6)*.21;
+    const y0 = .06 + h;
+    m.position.set(radius*cos(phi)+phase*(i===1?.81:.2), y0+phase*2.15, -radius*sin(phi));
+    const s = (.06+.31*phase)*sin(phase*PI)*evaporationFade;
+    m.scale.set(s*(1+.35*phase),s*.75,s);
+  }
+  for (const {m,i:j,phi,spread} of bubbles) {
+    const phase = (t*(.78+.08*(j%5))+j*.373)%1;
+    m.visible = h>.015;
+    m.position.set(spread*cos(phi),-.66+phase*h*1.37,-spread*sin(phi));
+    m.scale.setScalar((.03+.085*phase)*sin(phase*PI)*Math.min(1,h*13));
+  }
+  const cook = Math.min(1,.4+i*.11+u*.06);
+  for (const g of grains) g.scale.set(lerp(.78,1.16,cook),lerp(.78,1.28,cook),lerp(.78,1.13,cook));
+  for (const [j,g] of macroRice.entries()) {
+    const bloom = smoothstep(.05,.91,u);
+    g.scale.set(lerp(.60,1.15,bloom),lerp(.70,1.26,bloom),lerp(.70,1.12,bloom));
+    g.position.y = macroHeights[j] + .03*sin(t*1.8+j);
+  }
+  for (const {m,i:j,grain} of absorbing) {
+    const phase = (u*2.4+j*.192)%1;
+    const a = j*2.399;
+    const r = lerp(1.11,.05,phase);
+    m.position.set(grain.position.x+r*cos(a),grain.position.y+r*sin(a),grain.position.z+.3*r);
+    m.scale.setScalar(.11*sin(PI*phase));
+  }
+  heatArrows.forEach((update,k) => update(i===2?0: .7 + .25*sin(t*2+k*.36),t*.8-k/6));
+  return {h,excess};
+}
+
+function overlay(i,u,excess) {
+  const tall=st.isPortrait;
+  const style=styles[i];
+  const x=tall?st.W/2:1480;
+  const y=tall?185:353;
+  const title = shots[i].title;
+  if (!tall) {
+    st.drawText(title,st.safe.left+20,st.safe.top+10,
+      { family,size:38,color:"#A0B1C8",align:"left",role:"label",maxWidth:1180 });
+  }
+  label(style.headline,x,y,tall?49:50,tall?760:630,style.accent,"#214061");
+  if (i===2) {
+    hourglass(tall?780:x,tall?1200:555,1-smoothstep(.03,.97,u));
+  } else if (i===3) {
+    const tx=tall?780:x-110;
+    leader(project(.74,1.65,-.62),[tx,tall?1137:565],"#93B7D6");
+    leader(project(-1.12,-.31,-.37),[tx,tall?980:392],"#72C5FF");
+  } else {
+    meter(x-(tall?0:78),tall?1520:560,160,318,.47+excess*.48,i===1 || i===4);
+  }
+  label(style.detail,x,tall?340:762,tall?37:35,545,"#F4F7FF","#344765",0,.94);
+}
+
+function layout() {
+  renderer.setSize(st.W,st.H,false);
+}
+layout();
+st.onResize(layout);
+st.start(t => {
+  const i=sceneIndex(t);
+  const shot=shots[i];
+  const u=clamp((t-shot.start)/(shot.end-shot.start));
+  const {excess}=pose(t,i,u);
+  renderer.render(scene,camera);
+  // On headless ANGLE/EGL, wait for the rice pass before copying WebGL into the 2D canvas.
+  if (i === 2 && st.captureMode) renderer.getContext().finish();
+  st.ctx.drawImage(renderer.domElement,0,0);
+  overlay(i,u,excess);
+});
+</script>
+</body>
+</html>

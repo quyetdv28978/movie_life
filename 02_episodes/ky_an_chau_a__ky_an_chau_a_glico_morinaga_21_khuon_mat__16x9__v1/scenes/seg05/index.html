@@ -558,9 +558,9 @@ function choreography(index, u) {
   const day=index===4;
   scene.background.set(day ? 0x7d6c59 : 0x0d131a);
   scene.fog.color.set(day ? 0xa49178 : 0x14222e);
-  scene.fog.density=index===1?.047:day?.01:.027;
+  scene.fog.density=index===1?.028:day?.01:.027;
   key.color.setHex(day ? 0xffddbc : 0xc2d3ee);
-  key.intensity=day?3.1:index===5?.35:1.34;
+  key.intensity=day?3.1:index===5?.35:index===1?1.68:1.34;
   edge.intensity=day?.63:index===5?.23:1.02;
   fill.intensity=day?.9:index===5?.14:.53;
   scene.environmentIntensity=day?.32:index===5?.1:.21;
@@ -756,7 +756,7 @@ st.start(t=>{
       break;
     }
     case 1:
-      view(full,V(-8,1.25,3.4),lerp(.68,.41,u),lerp(.37,.73,u),lerp(18,27,u),.42,.57);
+      view(full,V(-8,1.25,3.4),lerp(.68,.41,u),lerp(.37,.73,u),lerp(18,27,u),.343,.55);
       headline(["1,3 TRIỆU LƯỢT","28 VỤ LIÊN QUAN"],W*.763,H*.353,W*.392);
       sceneTitle("Kyodo, 2000",W*.763,H*.592,28,W*.25,{color:"#ead2bc"});
       break;

@@ -2,6 +2,14 @@
 # B0b on-demand Docker job runner: concurrency=1, disk guard, low CPU/IO priority, auto-cleanup.
 set -euo pipefail
 
+# The CĐ2/CĐ3 dispatcher selects a job only after acquiring the shared heavy lock.
+if [[ "${1:-}" == "--dispatch-cd23" ]]; then
+  shift
+  exec 9>>"${MOVIE_LIFE_LOCK:-/tmp/movie_life_job.lock}"
+  flock -n -E 75 9 || exit "$?"
+  exec python3 "$(dirname "${BASH_SOURCE[0]}")/cd23-queue.py" "$@" dispatch
+fi
+
 DRY_RUN=0
 if [[ "${1:-}" == "--dry-run" ]]; then
   DRY_RUN=1

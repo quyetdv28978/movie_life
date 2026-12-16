@@ -15,8 +15,6 @@ LOCAL_OUT="${3:?Missing local output dir}"
 LIGHTNING_BIN="${LIGHTNING_BIN:-/opt/data/.local/bin/lightning}"
 STUDIO="${LIGHTNING_STUDIO:-movie-life}"
 TEAMSPACE="${LIGHTNING_TEAMSPACE:-general}"
-# lightning CLI has no --teamspace flag after `studio start/stop` (exit 2);
-# it reads the teamspace from the environment instead.
 export LIGHTNING_TEAMSPACE="$TEAMSPACE"
 MACHINE="${LIGHTNING_MACHINE:-}"
 KEEP_RUNNING="${LIGHTNING_KEEP_RUNNING:-0}"
@@ -26,19 +24,19 @@ SSH_HOST="${LIGHTNING_SSH_HOST:-lightning-movie}"
 JOB_NAME="$(basename "$LOCAL_DIR")_$(date +%s)"
 REMOTE_DIR="~/work/${JOB_NAME}"
 
-# Ensure HOME sees /opt/data/.lightning/login.json
-export HOME="${HOME:-/opt/data}"
-if [ ! -f "$HOME/.lightning/login.json" ] && [ -f /opt/data/.lightning/login.json ]; then
-  mkdir -p "$HOME/.lightning"
-  cp /opt/data/.lightning/login.json "$HOME/.lightning/login.json"
-  chmod 600 "$HOME/.lightning/login.json"
-fi
+# Single source of truth for OAuth rotating login.json (never copy across directories!)
+export HOME="/opt/data"
+export LIGHTNING_LOGIN_PATH="/opt/data/.lightning/login.json"
+CLI_LOCK="/opt/data/.lightning/cli.lock"
 
-STARTED_BY_US=0
+lcli() {
+  flock "$CLI_LOCK" "$LIGHTNING_BIN" "$@"
+}
+
 cleanup() {
   if [ "$KEEP_RUNNING" != "1" ] && [ -x "$LIGHTNING_BIN" ]; then
     echo "[lightning] Auto-stopping studio ${STUDIO} (${TEAMSPACE}) to save credits ..."
-    "$LIGHTNING_BIN" studio stop "$STUDIO" >/dev/null 2>&1 || true
+    lcli studio stop "$STUDIO" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT
@@ -46,12 +44,19 @@ trap cleanup EXIT
 if [ -x "$LIGHTNING_BIN" ]; then
   echo "[lightning] Ensuring studio ${STUDIO} (${TEAMSPACE}) is running ..."
   if [ -n "$MACHINE" ]; then
-    "$LIGHTNING_BIN" studio start "$STUDIO" --machine "$MACHINE"
+    lcli studio start "$STUDIO" --machine "$MACHINE"
   else
-    "$LIGHTNING_BIN" studio start "$STUDIO"
+    lcli studio start "$STUDIO"
   fi
-  STARTED_BY_US=1
 fi
+
+# Wait until SSH daemon inside Studio accepts connections (up to 90s after wake)
+for attempt in $(seq 1 18); do
+  if ssh -F "$SSH_CFG" -o BatchMode=yes -o ConnectTimeout=8 "$SSH_HOST" "true" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 5
+done
 
 mkdir -p "$LOCAL_OUT"
 echo "[lightning] Syncing $LOCAL_DIR -> ${SSH_HOST}:${REMOTE_DIR} ..."

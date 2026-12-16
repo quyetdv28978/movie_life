@@ -470,7 +470,10 @@ def render_evidence_beat(
     sync_gate: dict[str, Any] = {"checked": False, "status": "skipped", "reason": "non_highlight_motion"}
     if continuous_highlight and highlight_window is not None:
         start, end = highlight_window
-        if not 0 <= start < end <= frames / fps:
+        max_end = frames / fps
+        if end > max_end and end - max_end <= 1e-4:
+            end = max_end
+        if not 0 <= start < end <= max_end:
             raise ValueError(f"Invalid aligned highlight window {highlight_window}")
         sync_gate = {
             "checked": True,

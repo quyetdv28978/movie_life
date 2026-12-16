@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng tách không hẹn giờ</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, clamp, lerp, smoothstep, Easing } from "/core/runtime/motion.js";
+
+const shots = [
+  {"start": 0.0, "end": 9.1, "title": "Cần NẤU bật 'tách!' · Không hẹn giờ"},
+  {"start": 9.1, "end": 18.06, "title": "Nút cảm nhiệt giữa mâm nhiệt đáy nồi"},
+  {"start": 18.06, "end": 27.66, "title": "Chuỗi 4 mắt xích vật lý tự ngắt"},
+  {"start": 27.66, "end": 36.14, "title": "Tín hiệu gián tiếp: hết nước tự do"},
+  {"start": 36.14, "end": 44.46, "title": "Đồ thị trần 100°C & cú vọt cần canh"},
+  {"start": 44.46, "end": 53.74, "title": "Hai nhân vật: Nước sôi + Vật liệu từ tính"},
+];
+
+const stage = new ExplainerStage({
+  id: "curie-seg01-whiteboard",
+  title: "Tiếng tách không hẹn giờ",
+  duration: 53.74, fps: 30, bg: "#FFFFFF",
+  chapters: shots.map((shot) => ({...shot})),
+});
+
+const c = stage.ctx;
+const ink = "#131315", white = "#FFFFFF", blue = "#0876B5", red = "#C82B39";
+const green = "#247E55", purple = "#8346B5", amber = "#A44C03";
+const round = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+const pen = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+const { sin, cos, PI } = Math;
+const ramp = (t,start,d) => smoothstep(start,start+d,t);
+
+function at(x,y,k,fn,angle=0,alpha=1) {
+  if (alpha <= 0 || k <= 0) return;
+  c.save();
+  c.translate(x,y);
+  c.rotate(angle);
+  c.scale(k,k);
+  c.globalAlpha *= clamp(alpha);
+  fn();
+  c.restore();
+}
+
+function label(text,x,y,size,maxWidth,color=ink,family=pen,stroke=0,role="label") {
+  stage.drawText(text,x,y,{ size, maxWidth, family, weight:700, color, role,
+    strokeColor:color, strokeWidth:stroke, align:"center", baseline:"middle" });
+}
+
+function blend(x,y,u,v,...colors) {
+  const g = c.createLinearGradient(x,y,u,v);
+  colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));
+  return g;
+}
+
+function paint(p,fill,edge,w=4) {
+  if (fill) { c.fillStyle=fill; c.fill(p); }
+  if (edge) { c.strokeStyle=edge; c.lineWidth=w; c.stroke(p); }
+}
+const shape = (d,...args) => paint(new Path2D(d),...args);
+const line = (d,col=ink,w=5) => shape(d,null,col,w);
+function oval(x,y,rx,ry,fill,edge,w,rot=0) {
+  const p=new Path2D();
+  p.ellipse(x,y,rx,ry,rot,0,TAU);
+  paint(p,fill,edge,w);
+}
+
+// A stroke and its marker nib use the very same curve, even on reverse seeks.
+function curve(x,y,a,b,h,k,u,v) {
+  return s=>{
+    const r=1-s;
+    return [r**3*x+3*r*r*s*a+3*r*s*s*h+s**3*u, r**3*y+3*r*r*s*b+3*r*s*s*k+s**3*v];
+  };
+}
+const ring = (x,y,w,h) => s=>{
+  const a=TAU*(s*1.045-.19);
+  return [x+w*cos(a)+3*sin(3*a), y+h*sin(a)-5*cos(a)+4*s];
+};
+function trace(fn,p,col=ink,w=5,arrow=false) {
+  if(p<=0) return;
+  const path=new Path2D();
+  path.moveTo(...fn(0));
+  const n=Math.ceil(100*p);
+  for(let i=1;i<=n;i++) path.lineTo(...fn(i*p/n));
+  paint(path,null,col,w);
+  if(arrow && p>.92) {
+    const [x,y]=fn(p),[a,b]=fn(p-.02);
+    at(x,y,clamp((p-.92)/.08),()=>line("M-24 -13 Q-14 -4 0 0 L-23 14",col,w),Math.atan2(y-b,x-a));
+  }
+}
+
+// Pan across the drawing, leaving the chapter heading pinned to the board.
+function frame(st,zoom,dx,dy,draw) {
+  st.useCamera({zoom,x:-dx/zoom,y:-dy/zoom},draw);
+}
+
+// Move the opaque hand off the page between strokes. Project the tip only
+// after all camera and portrait transforms, including during entry/exit.
+let writing;
+function write(fn,t,start,d,col=ink,w=5,arrow=false,size=1,angle=0,below=false) {
+  const p=ramp(t,start,d);
+  trace(fn,p,col,w,arrow);
+  if(t<start-.28 || t>start+d+.32) return;
+  const [x,y]=fn(p);
+  const tip=c.getTransform().transformPoint(new DOMPoint(x,y));
+  const lift=1-ramp(t,start-.28,.28)+ramp(t,start+d,.32);
+  const offX=below ? tip.x+125 : stage.W+36;
+  const offY=below ? stage.H+130 : tip.y+28;
+  writing=()=>at(lerp(tip.x,offX,lift),lerp(tip.y,offY,lift),size*(stage.isPortrait?.84:1),
+    markerHand,angle+.032*sin(10*t)+.08*lift);
+}
+
+// Right hand, index finger curled over the barrel, thumb on the near side.
+function markerHand() {
+  const skin=blend(128,-85,231,172,"#FFE7CF","#F7C39F","#E1966F","#BD6846","#EDAA81","#FFCFAC");
+  const crease="#A65639";
+  c.shadowOffsetY=11; c.shadowOffsetX=3; c.shadowBlur=17; c.shadowColor="#46250F35";
+  shape("M191 198 Q277 164 319 103 L402 157 L313 289Z",blend(249,148,331,239,"#6C81A5","#D9E8FE","#FFFFFF","#B5CBE5"),"#8896AD",2);
+  c.shadowColor="transparent";
+  for(let i=0;i<7;i++) line(`M${213+9*i} ${211+8*i} q88 -18 128 -87`,"#567DA52E",1.6);
+  line("M209 214 Q299 184 334 118 M224 228 Q307 203 352 124","#FFFFFFBC",3);
+  shape("M258 267 Q348 242 378 137 Q480 188 561 288 L1520 1210 L820 1370 L329 450 Q322 344 258 267Z",
+    blend(329,397,507,179,"#08080B","#1E1D24","#121119","#2D2C34","#101017"));
+  line("M267 273 Q350 244 385 145 M348 319 Q378 297 402 222","#4D4A54",2.5);
+  line("M311 280 Q395 364 438 530","#09090D",8);
+  line("M318 281 Q403 365 441 509","#39363B",2);
+  for(let i=0;i<3;i++) at(332+21*i,302+29*i,1,()=>{
+    oval(2,4,14,11,"#060508");
+    oval(0,0,13,10,blend(0,-9,0,9,"#66636B","#24232A","#131018"),"#060609",2);
+    oval(-4,0,2,2,"#050405");oval(4,0,2,2,"#050405");
+  },-.72);
+  c.shadowColor="#46250F35";
+  shape("M208 214 C170 195 129 181 115 142 Q67 123 77 86 Q56 66 68 42 Q36 37 45 4 L101 -54 Q140 -93 182 -69 Q228 -44 260 -1 Q282 21 292 70 L327 115 Q302 189 208 214Z",skin,crease,2.3);
+  c.shadowColor="transparent";
+  shape("M49 11 Q44 33 71 44 Q56 69 80 86 Q69 122 146 152 L177 32Z",blend(58,69,143,44,"#D77D53","#712817","#B35534"));
+  shape("M68 43 Q105 54 143 30 Q130 82 87 90 Q55 76 68 43",blend(68,54,127,48,"#EBA37D","#AE4C2C","#70281B"));
+  line("M80 85 Q98 97 112 81 M70 43 Q90 53 105 42","#923E28",3);
+  line("M68 52 Q65 68 76 74 M80 95 Q78 110 95 122 M51 19 Q51 28 62 34","#FFD4A6",3);
+  // Felt nib, tapered shoulder and lacquered cap.
+  at(0,0,1,()=>{
+    shape("M0 0 L12 -7 L31 -8 L31 8 L11 6Z","#151315");
+    shape("M15 -8 L43 -18 H340 Q366 -18 368 0 Q366 19 340 19 H43 L15 9Z",
+      blend(0,-18,0,19,"#171417","#55565B","#0D0B0C","#272327","#050507"),"#130F10",2);
+    shape("M41 -17 H282 V18 H41Z",blend(0,-17,0,18,"#B9B8B9","#FFFFFF","#FDFEFE","#C5C6C8","#797B83"));
+    for(const i of [44,51,253,264,274]) line("M"+i+" -16 v33",ink,4);
+    line("M289 -10 L351 -10","#B3B2B5",2);
+    line("M19 -5 L37 -12 M59 -13 H245","#FFFFFFB3",2);
+    for(let i=0;i<5;i++) line(`M${288+i*3} -14 v28`,"#05040A99",1.5);
+    line("M282 -16 V17","#030303",5);
+  },-.19);
+  shape("M237 -21 C208 -43 183 -80 149 -87 C111 -95 86 -73 62 -49 L38 -24 Q30 -9 48 -5 Q80 1 105 -28 Q127 -44 142 -34 L172 -5Z",
+    skin);
+  shape("M40 -20 Q109 -64 157 -36 Q126 -49 94 -18 Q53 7 40 -20",blend(90,-41,96,-4,"#D8875F00","#D67A477F"));
+  line("M37 -21 C66 -58 104 -101 149 -87 Q180 -84 221 -37 M38 -20 Q37 10 88 -14 L116 -35",crease,2.6);
+  line("M50 -31 Q103 -91 147 -80 M216 -37 Q270 4 285 63","#FFF1D7B8",5);
+  line("M86 -57 Q96 -56 102 -47 M94 -61 Q103 -56 105 -50 M173 -64 l11 8","#97513366",1.6);
+  shape("M89 0 C77 -25 109 -43 135 -26 Q151 -15 162 5 C176 26 219 32 230 73 L237 136 Q165 188 123 114 Q112 96 110 63Z",
+    blend(95,0,195,127,"#F7B697","#FCD0B0","#EAA67D","#B65B3910"));
+  line("M119 98 Q112 82 109 56 L88 1 C79 -30 113 -41 137 -24 Q151 -13 162 5 Q175 22 199 32",crease,2.4);
+  shape("M94 -8 Q106 -25 123 -17 Q134 -13 137 6 Q127 21 104 17Z","#F5B8A4","#C37D63",1.6);
+  line("M99 -7 Q112 -21 122 -13","#FFE8D0",3);
+  line("M121 51 Q135 56 149 43 M128 59 Q140 59 147 52 M198 144 Q214 151 231 145 M178 -47 l13 3","#B95D3DB0",2);
+  line("M204 199 Q275 177 316 111","#FFEDD6",5);
+  oval(270,204,11,8,"#BDCCDF","#657288",2,-.6);
+  oval(269,202,8,5,"#EEF4FF",null,0,-.6);
+  line("M267 204 L272 201","#71839C",2);
+}
+
+const steel = "#416478";
+const shellInk = "#263947";
+const waterBlue = "#1889BA";
+const heatOrange = "#E15B2A";
+const warning = "#B03237";
+const grass = "#3E8359";
+const yellow = "#E3A54D";
+const mist = "#ECF7FC";
+const pageX = 960;
+const pageY = 465;
+
+function title(text, x = pageX, y = 128, width = 1480) {
+  label(text, x, y, 75, width, ink, round, 0, "title");
+}
+
+function note(text, x, y, width = 520, color = ink, size = 37) {
+  label(text, x, y, size, width, color, pen);
+}
+
+function page(st, draw) {
+  const fit = Math.min(st.W / 1920, st.H / 1080);
+  const down = st.isPortrait ? -55 : 0;
+  at((st.W - 1920 * fit) / 2, (st.H - 1080 * fit) / 2 + down, fit, draw);
+}
+
+function glassBox(x, y, w, h, radius, fill, edge = shellInk, stroke = 4) {
+  const path = new Path2D();
+  path.roundRect(x, y, w, h, radius);
+  paint(path, fill, edge, stroke);
+}
+
+function fillShadow(x, y, w, h) {
+  c.save();
+  c.shadowColor = "#314B6339";
+  c.shadowBlur = 39;
+  oval(x, y, w, h, "#8298A62C");
+  c.restore();
+}
+
+function panel(x, y, w, h, color) {
+  glassBox(x + 8, y + 12, w, h, 35, "#91A5B020", null);
+  glassBox(x, y, w, h, 35, "#FFFFFF", color, 5);
+  line(`M${x + 17} ${y + h - 65} v${-h + 120}`, "#FFFFFF", 11);
+}
+
+function tip(x1, y1, x2, y2, time, start, color, hand = false) {
+  const path = curve(
+    x1, y1,
+    lerp(x1, x2, .33), y1 - 12,
+    lerp(x1, x2, .66), y2 + 12,
+    x2, y2,
+  );
+  if (hand) write(path, time, start, .85, color, 6, true, .73);
+  else trace(path, ramp(time, start, .85), color, 6, true);
+}
+
+function grain(x, y, growth, angle) {
+  at(x, y, growth, () => {
+    oval(0, 0, 16, 7, "#F6E3B6", "#BC9658", 1.5);
+    line("M-9 2 Q0 -3 10 0", "#FFF9E5", 2);
+  }, angle);
+}
+
+function vesselPath() {
+  return new Path2D("M-230 -126 Q-217 69 -164 108 Q0 134 164 108 Q217 68 230 -126 Z");
+}
+
+function bowl(t, level, growth, {heat = 0, vapor = false, gauge = false} = {}) {
+  const inner = vesselPath();
+  shape("M-245 -134 Q-225 86 -174 118 Q0 153 174 118 Q226 86 245 -134Z",
+    blend(0,-134,0,135,"#D3E4ED","#6B8491","#A6BAC2","#EDF4F7"),
+    shellInk,
+    5,
+  );
+  paint(inner, "#F0F7FA", "#6E8D9C", 2.8);
+  const surface = 104 - 190 * clamp(level) + 2.6 * sin(t * 2.4);
+  c.save();
+  c.clip(inner);
+  shape(
+    `M-246 ${surface} Q-105 ${surface - 15} 0 ${surface} T246 ${surface} V148 H-246Z`,
+    blend(0,surface,0,143,"#B3E9F9","#67C4E8","#52A8C9","#379ABA"),
+  );
+  line(`M-245 ${surface} Q-125 ${surface - 8} 0 ${surface} T245 ${surface}`, "#157BAB", 3.25);
+  for (let row = 0; row < 5; row += 1) {
+    for (let column = 0; column < 15; column += 1) {
+      const i = row * 15 + column;
+      const x = -190 + 27 * column + sin(i * 4.37) * 8;
+      const y = 104 - row * lerp(10, 18, growth) + 4 * sin(i * 6.13);
+      grain(x, y, lerp(.75, 1.15, growth), sin(i * 3.23) * .7);
+    }
+  }
+  if (vapor) {
+    for (let i = 0; i < 13; i += 1) {
+      const phase = (t * .35 + i * .39) % 1;
+      const x = sin(i * 4.31) * 169;
+      const y = lerp(98, surface, phase);
+      const r = 3 + phase * 8;
+      oval(x + sin(4 * phase) * 12, y, r, r, "#FFFFFF70", "#E2FEFFE0", 2);
+    }
+  }
+  c.restore();
+  line("M-229 -126 Q0 -108 229 -126", "#F8FCFE", 7);
+  line("M-230 -127 Q0 -105 229 -127", "#5C7E92", 2);
+  if (heat > 0) {
+    at(0, 120, 1, () => {
+      line("M-168 3 Q0 27 168 3", "#FF9C49", 12);
+      line("M-126 5 Q0 20 126 5", "#FFCC76", 5);
+    }, 0, heat);
+  }
+  if (gauge) {
+    for (let i = 0; i < 6; i += 1) {
+      const y = 78 - i * 30;
+      line(`M187 ${y} h${i % 2 ? 18 : 37}`, steel, 3);
+    }
+    line(`M187 ${surface} h43`, waterBlue, 5);
+  }
+}
+
+function heatingPlate(heat, aux) {
+  const shade = blend(-134, 0, 134, 0, "#D7DFE0","#5E747C","#CEDADD","#788F97");
+  shape("M-204 6 Q0 31 204 6 L187 40 Q0 72 -187 40Z", shade, shellInk, 4);
+  shape("M-178 9 Q0 -19 178 9 Q0 34 -178 9Z", "#D4E3E5", "#415563", 3);
+  if (aux > 0) {
+    at(0, 11, 1, () => {
+      oval(0,0,164,16,null,"#E2A743",8);
+      oval(0,0,150,11,null,"#FFCA69",3.5);
+    }, 0, aux);
+  }
+  if (heat > 0) {
+    at(0, 11, 1, () => {
+      oval(0,0,133,12,null,"#EB622C",11);
+      oval(0,0,112,8,null,"#FFB164",4.5);
+    }, 0, heat);
+  }
+  for (let i = -3; i <= 3; i += 1) {
+    const x = i * 45;
+    line(`M${x} 47 l6 10`, "#F0F8F9", 2);
+  }
+}
+
+function puck(t, split = 0, scale = 1) {
+  const upper = blend(-46,-36,38,14,"#667589","#424F63","#242E45");
+  const lower = blend(-55,6,48,68,"#BD463B","#9C4148","#662C3B");
+  at(0, 0, scale, () => {
+    shape("M-47 -31 Q0 -49 47 -31 V-3 Q0 17 -47 -3Z", upper, "#253047", 3.5);
+    oval(0,-31,45,12,"#748291","#374859",3);
+    line("M-29 -32 Q0 -40 25 -33", "#C9D4D9", 2);
+    at(0, split, 1, () => {
+      shape("M-49 2 Q0 -9 49 2 V30 Q0 51 -49 30Z", lower, "#653135", 3.5);
+      oval(0, 3, 47, 12, "#CE6355", "#713D48", 3);
+      line("M-35 4 Q-4 -3 24 3", "#F9A98B", 2.5);
+      const path = new Path2D();
+      path.moveTo(0, 36);
+      for (let i = 0; i < 70; i += 1) {
+        const step = i / 69;
+        path.lineTo(21 * sin(step * TAU * 5), 36 + step * (61 + (1 - split / 36) * 10));
+      }
+      paint(path, null, "#3B566B", 6);
+      line(`M-29 ${108 + 1.5 * sin(t * 4)} h58`, "#7B8C9B", 7);
+    });
+  });
+}
+
+function steam(t, count = 3, spread = 75) {
+  for (let i = 0; i < count; i += 1) {
+    const x = (i - (count - 1) / 2) * spread;
+    const phase = (t / 2.9 + i / count) % 1;
+    const rise = 32 + 22 * phase;
+    at(x, -30 * phase, 1, () => {
+      line(`M0 0 C-37 ${-rise * .47} 37 ${-rise * .64} 1 ${-rise}`, "#73ABC6", 5);
+    }, 0, sin(phase * PI) * .7);
+  }
+}
+
+function cookBody(t, {water = .5, rice = .8, lever = 0, heat = .9, warm = 0, cut = true, gauge = false} = {}) {
+  fillShadow(8, 223, 274, 25);
+  shape("M-278 -151 Q-273 148 -215 193 Q22 226 237 185 Q285 110 278 -151Z",
+    blend(-260,-28,218,104,"#73909F","#AEC1C9","#E3EDF1","#FFFFFF","#A6BCC4"),
+    shellInk,
+    7,
+  );
+  shape("M-208 173 L-223 222 H-153 L-129 190Z", "#2C4655", shellInk, 4);
+  shape("M146 193 L165 222 H225 L219 173Z", "#2C4655", shellInk, 4);
+  line("M-258 83 Q-229 164 -172 161", "#E8F3F5", 5);
+  line("M249 109 Q232 149 210 153", "#688392", 5);
+  oval(0,-151,277,38,"#7E9AA6",shellInk,6);
+  oval(0,-147,239,26,"#334E5D","#D4E3E9",4);
+  if (cut) {
+    glassBox(-228, -140, 456, 308, 49, "#FAFCFC", "#5D8091", 4);
+    at(0, -12, .9, () => bowl(t, water, rice, {heat, vapor: heat > .42, gauge}));
+    at(0, 87, .91, () => heatingPlate(heat, warm));
+    at(0, 114, .42, () => puck(t, lever * 20));
+    shape("M-95 143 Q12 150 121 123 L134 130 Q-5 168 -93 156Z", "#5C7887", shellInk, 3);
+    oval(121,128,7,7,"#E3EEF1",shellInk,2);
+  } else {
+    shape("M-268 -140 Q-237 -210 -67 -210 H63 Q210 -209 266 -140Z",
+      blend(-120,-211,165,-139,"#55798B","#D8E7EF","#A4BBCA"),
+      shellInk,
+      5,
+    );
+    glassBox(-64,-231,128,25,12,"#3B5666",shellInk,4);
+  }
+  at(273, 74 - 43 * lever, 1, () => {
+    glassBox(-17,-18,88,37,12,blend(0,-20,0,20,"#7C97A7","#2A485C"),shellInk,4);
+    line("M-4 -11 h60", "#DCECF2", 3);
+  }, -.2 * lever);
+  for (const item of [
+    {x: -258, on: heat, lit: "#F58C5E", dull: "#5B7480"},
+    {x: -231, on: warm, lit: "#FFC252", dull: "#5B7480"},
+  ]) {
+    const shade = item.on > .3 ? item.lit : item.dull;
+    oval(item.x, 122, 8, 8, shade, shellInk, 2.5);
+    if (item.on > .3) oval(item.x - 2, 119, 2.5, 2.5, "#FFF2C5");
+  }
+}
+
+function clickBurst(t, x, y, elapsed) {
+  if (elapsed < 0) return;
+  const grow = ramp(elapsed, 0, .6);
+  const glow = 1 - .54 * ramp(elapsed, .4, 1.8);
+  at(x, y, 1, () => {
+    for (let i = 0; i < 3; i += 1) {
+      const r = 20 + i * 26 + 35 * grow;
+      const path = new Path2D();
+      path.arc(0, 0, r, -1.05, .58);
+      paint(path, null, heatOrange, 6 - i);
+    }
+  }, .02 * sin(t * 14), glow);
+}
+
+function clock(t) {
+  fillShadow(6, 105, 97, 13);
+  oval(0,0,104,104,blend(0,-90,0,104,"#FFFFFF","#F0F6F8"),steel,6);
+  for (let i = 0; i < 12; i += 1) {
+    at(0,0,1,()=>line("M0 -84 v13",steel,4),i*TAU/12);
+  }
+  at(0,0,1,()=>line("M0 0 v-52",shellInk,10),.65);
+  at(0,0,1,()=>line("M0 0 v-71",steel,6),t*.35);
+  oval(0,0,7,7,heatOrange,steel,2);
+  trace(curve(-89,88,-30,30,42,-27,96,-99),ramp(t,.7,.9),warning,11);
+}
+
+function fieldLines(t, weakening) {
+  const alpha = 1 - .62 * weakening;
+  at(0, 0, 1, () => {
+    for (let i = 0; i < 4; i += 1) {
+      const bulge = 30 + i * 21;
+      const path = new Path2D();
+      path.moveTo(-15, -31);
+      path.bezierCurveTo(-bulge, -58, -bulge, 59, -13, 29);
+      path.moveTo(15, -31);
+      path.bezierCurveTo(bulge, -58, bulge, 59, 13, 29);
+      paint(path, null, i % 2 ? "#925FAC" : "#6279AC", 3);
+    }
+    const phase = t % 1;
+    oval(-70 + 4 * sin(phase * PI), -39 + 74 * phase, 4, 4, "#A37DCA");
+  }, 0, alpha);
+}
+
+function waterIcon(t) {
+  const wave = 3 * sin(t * 3);
+  shape("M0 -80 Q-29 -25 -48 3 C-96 77 98 77 48 3 Q31 -22 0 -80Z",
+    blend(-38,-60,38,42,"#F4FDFF","#9FE4FA","#2098C9","#4FAFCD"), "#256584", 5);
+  line(`M-51 ${28 + wave} Q-15 ${15 + wave} 3 ${26 + wave} T55 ${29 - wave}`, "#E9FDFF", 4);
+  at(0,-71,.67,() => steam(t,3,49));
+}
+
+function heatIcon(t) {
+  at(0, 38, .42, () => heatingPlate(.9,.25));
+  for (let i = 0; i < 3; i += 1) {
+    const base = -42 + i * 42;
+    const wave = t * 3.2 + i * 1.2;
+    line(`M${base} 21 c-19 -15 ${23 + 8 * sin(wave)} -38 0 -58`, "#E27739", 5);
+  }
+}
+
+function magneticIcon(t) {
+  fieldLines(t, .18);
+  at(0,-11,.78,()=>puck(t,12));
+}
+
+function releaseIcon(t) {
+  const held = 1 - ramp(t,.25,1);
+  at(0,-24,.79,()=>puck(t,20*(1-held)));
+  clickBurst(t,36,35,t-.7);
+}
+
+const chainIcons = [waterIcon, heatIcon, magneticIcon, releaseIcon];
+const chainColors = [waterBlue, heatOrange, purple, grass];
+
+function sequence(st, t, labels, finalState) {
+  const step = finalState ? 1.95 : 1.63;
+  const y = finalState ? 502 : 434;
+  for (let i = 0; i < labels.length; i += 1) {
+    const x = 305 + i * 437;
+    const shownAt = i * step + .32;
+    const appear = ramp(t, shownAt, .5);
+    const moving = i === Math.min(Math.floor(t / step), 3);
+    at(x, y + (1 - appear)*20, 1 + 0.022 * sin(t * 3) * Number(moving), () => {
+      panel(-166, -133, 332, 267, chainColors[i]);
+      at(0,-26,.7,()=>chainIcons[i](Math.max(0,t-shownAt)));
+      note(labels[i][0],0,65,295,chainColors[i],34);
+      if (labels[i][1]) note(labels[i][1],0,101,295,chainColors[i],32);
+    }, 0, appear);
+    if (i > 0) {
+      tip(x - 259, y, x - 184, y, t, shownAt - .28, steel, true);
+    }
+  }
+}
+
+function titleRule(t, color) {
+  const path = curve(635,187,785,174,1098,174,1285,188);
+  trace(path,ramp(t,.12,.65),color,5);
+}
+
+function switchWithoutClock(st, t) {
+  const release = Easing.easeOutBack(clamp((t-6.25)/.43));
+  const attention = ramp(t, 4.85, 1.16);
+  title("Nồi cơm không xem giờ");
+  titleRule(t, waterBlue);
+  at(805, 475, 1.39 + .055 * attention, () => {
+    cookBody(t, {
+      water: lerp(.56,.045,ramp(t,0,6.4)),
+      rice: lerp(.29,1,ramp(t,0,6.5)),
+      lever: release,
+      heat: 1-.77*release,
+      warm: release,
+    });
+    at(0,-145,1,()=>steam(t,3,74));
+    clickBurst(t, 332, 51, t-6.25);
+  });
+  note("NẤU", 1300, 650, 195, heatOrange, 49);
+  at(1504, 420, .97, () => clock(t));
+  note("Không hẹn giờ", 1508, 590, 290, steel, 38);
+  if (t > 6.24) {
+    at(1360, 318, 1 + .035 * sin(t * 5), () => {
+      note("Tách!", 0, 0, 285, warning, 79);
+    }, -.11, ramp(t,6.24,.28));
+  }
+}
+
+function underneath(st, t) {
+  const push = ramp(t, 0, 3.1);
+  title("Bí mật ở đáy nồi");
+  titleRule(t, steel);
+  at(634 - 20 * push, 469 + 24 * push, 1.17 + .13 * push, () => {
+    cookBody(t, {water:.24, rice:.86, heat:.75, warm:0, lever:0});
+  }, 0, 1 - .44 * push);
+  write(curve(675,620,805,738,961,612,1115,568),t,1.5,1.08,steel,7,true,.82);
+  at(1350, 464, 1, () => {
+    fillShadow(8, 208, 194, 23);
+    oval(0,0,218,218,"#F0F8FC","#7FA4B6",5);
+    oval(0,0,201,201,"#FBFEFF","#DAE8EE",3);
+    c.save();
+    const aperture = new Path2D();
+    aperture.ellipse(0,0,197,197,0,0,TAU);
+    c.clip(aperture);
+    at(0,-125,.88,()=>bowl(t,.21,.74));
+    at(0,-43,.93,()=>heatingPlate(.83,0));
+    at(0,27,1.12,()=>puck(t,15 * ramp(t,5.55,1.14)));
+    line("M-195 -15 H-88 M88 -15 H195","#CA8B70",3);
+    c.restore();
+  });
+  note("Nút cảm nhiệt", 1350, 733, 452, waterBlue, 47);
+  trace(ring(1350,464,226,221),ramp(t,2.65,1.08),waterBlue,6);
+}
+
+function causality(st, t) {
+  title("Bốn mắt xích tự ngắt");
+  titleRule(t, steel);
+  sequence(st, t, [
+    ["Nước", "giữ nhiệt"],
+    ["Đáy nồi", "nóng lên"],
+    ["Mất", "từ tính"],
+    ["Lò xo", "bật cần"],
+  ], false);
+  at(958, 683, .47, () => {
+    cookBody(t, {
+      water: .63 * (1-ramp(t,3.0,2.7)),
+      rice:.54 + .46*ramp(t,1.7,3),
+      lever:ramp(t,6.15,.33),
+      heat:1-.71*ramp(t,6.15,.33),
+      warm:ramp(t,6.15,.4),
+    });
+  });
+}
+
+function freeWater(st, t) {
+  const dry = ramp(t, 2, 5.25);
+  const drawnLevel = .71*(1-dry) + .02;
+  title("Nồi nhận tín hiệu gián tiếp");
+  titleRule(t, waterBlue);
+  at(707, 476 + 17 * dry, 2.03 + .12 * dry, () => {
+    fillShadow(0,119,188,13);
+    bowl(t,drawnLevel,.55 + .44 * dry,{heat:.45+.54*dry,vapor:dry<.96,gauge:true});
+  });
+  const scaleY = lerp(335,678,dry);
+  line("M1262 332 V677","#ABC1CB",7);
+  for (let i = 0; i < 5; i += 1) {
+    const y = 335 + 82 * i;
+    line(`M1243 ${y} h${i % 2 ? 37 : 62}`,steel,3);
+  }
+  oval(1263,scaleY,13,13,dry > .87 ? heatOrange : waterBlue,white,3);
+  note("Nước tự do", 1481, 425, 360, waterBlue, 46);
+  note(dry > .85 ? "Gần như đã hết" : "Mực nước đang hạ", 1485, 560, 417, dry > .85 ? warning : steel, 39);
+  if (t > 6) write(ring(723,680,343,65),t,6,.9,warning,7,false,.63,-.25);
+}
+
+function plateau(st, t) {
+  title("Cú vọt nhiệt cần canh");
+  titleRule(t, heatOrange);
+  line("M434 708 H1555 m-22 -14 22 14 -22 14 M435 708 V289 m-13 24 13 -24 13 24",steel,5);
+  note("Nhiệt độ", 304, 304, 272, steel, 40);
+  note("Thời gian", 1509, 767, 260, steel, 37);
+  c.save();
+  c.setLineDash([13,12]);
+  line("M436 532 H1450","#A7C7D4",3);
+  c.restore();
+  note("100°C", 323, 531, 220, waterBlue, 57);
+  const rising = curve(455,666,571,641,606,537,707,532);
+  const level = curve(707,532,814,532,983,533,1133,532);
+  const jump = curve(1133,532,1210,531,1215,343,1422,305);
+  write(rising,t,.3,.78,waterBlue,8,false,.65);
+  write(level,t,1.15,2.26,waterBlue,8,false,.65);
+  write(jump,t,3.66,1.55,heatOrange,8,true,.65);
+  if (t > 4.8) {
+    write(ring(1170,501,105,89),t,4.81,.85,warning,7,false,.65,-.27);
+    at(1211,648,1,()=>note("Cú vọt cần canh",0,0,514,warning,44),0,ramp(t,5.5,.45));
+  }
+  note("Còn nước", 836, 470, 300, waterBlue, 36);
+}
+
+function boilingAndFerit(st, t) {
+  const pull = ramp(t,0,3);
+  title("Hai mắt xích quyết định");
+  titleRule(t, waterBlue);
+  const left = 417 - 26*pull;
+  const right = 1531 + 18*pull;
+  const p1 = .5 + .5*ramp(t,.57,1.6);
+  const p2 = .44 + .56*ramp(t,3.15,1.7);
+  at(left, 450, 1, () => {
+    panel(-216,-168,432,354,waterBlue);
+    at(0,-33,1.28,()=>waterIcon(t),0,p1);
+    note("Nước sôi", 0, 116, 375, waterBlue, 52);
+  });
+  at(right, 450, 1, () => {
+    panel(-216,-168,432,354,purple);
+    at(0,-47,1.16,()=>magneticIcon(t),0,p2);
+    note("Vật liệu từ tính", 0, 116, 394, purple, 48);
+  });
+  at(966,487,.77,()=>cookBody(t,{water:.3,rice:.82,heat:.76,warm:0}));
+  tip(left + 225, 489, 742, 480, t, 1.5, waterBlue);
+  tip(right - 223, 489, 1203, 480, t, 4, purple);
+  trace(ring(left,533,180,55),ramp(t,1.85,.73),waterBlue,5);
+  trace(ring(right,533,196,53),ramp(t,4.3,.73),purple,5);
+}
+
+const shotFunctions = [
+  switchWithoutClock,
+  underneath,
+  causality,
+  freeWater,
+  plateau,
+  boilingAndFerit,
+];
+
+stage.start((t, st) => {
+  c.save();
+  c.fillStyle = white;
+  c.fillRect(0, 0, st.W, st.H);
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  writing = null;
+  const next = shots.findIndex((shot) => t < shot.end);
+  const index = next < 0 ? shots.length - 1 : next;
+  const elapsed = Math.max(0, t - shots[index].start);
+  const drift = sin(Math.min(elapsed, 6) * .27) * .002;
+  frame(st, 1 + drift, 0, 0, () => {
+    page(st, () => shotFunctions[index](st, elapsed));
+  });
+  if (writing) writing();
+  c.restore();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+{
+  "title": "Nồi cơm biết cơm chín nhờ nam châm Curie buông tay",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": 1,
+  "ep_id": "moxe_noi_com_dien_curie_01",
+  "format": "Dài 16:9, mix đa mẫu M-20 rules_movie_life v3.19 (AGY chốt template_plan.json theo từng segment), whiteboard/code-motion tách lớp exploded teardown, mặt cắt ngang nồi cơm; không intro/outro (M-16). Bản A2 viết lại theo Nhánh 3 TechLead #10035 sau khi AGY #10049 xác nhận bản A SHA cũ đã mất, không mạo danh SHA cũ.",
+  "duration_sec": 576,
+  "duration_target_s": 576,
+  "target_word_count": 1330,
+  "actual_word_count": 1404,
+  "beats_count": 36,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "Curie đọc quy-ri, ferit đọc phê-rít, Toshiba đọc tô-si-ba, ER-4 đọc e rờ bốn theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "IEEE Spectrum",
+      "title": "The First Automatic Rice Cooker's Unlikely Inventor",
+      "url": "https://spectrum.ieee.org/toshiba-rice-cooker",
+      "note": "Nồi tự động Toshiba bán 10/12/1955; nồi hai lớp, nước ngoài sôi giữ 100°C, bốc hơi hết thì nhiệt vọt lên, công tắc lưỡng kim cong ngắt mạch; khoảng 20 phút cho một cốc nước ngoài. ER-4 là lưỡng kim, không phải ferit Curie."
+    },
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Curie point",
+      "url": "https://www.britannica.com/science/Curie-point",
+      "note": "Điểm Curie: dưới ngưỡng mô men từ sắp xếp tự phát, trên ngưỡng trật tự bị phá, chỉ còn thuận từ yếu; sắt nguyên chất khoảng 770°C."
+    },
+    {
+      "type": "reference",
+      "publisher": "Courage Magnet (NST)",
+      "title": "Magnetic Material in Rice Cookers - Thermally Sensitive Ferrite",
+      "url": "https://www.couragemagnet.com/magnet-blog/3316.html",
+      "note": "Ferit cảm nhiệt mất từ tính quanh 103°C (điểm Curie); ấn cần nam châm hút vào ferit đóng mạch; còn nước nhiệt dưới điểm sôi, hết nước vượt 100°C, lò xo kéo cần bật ngắt gia nhiệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "SLM Magnet",
+      "title": "How a Rice Cooker Switches to Keep Warm: The Curie Effect",
+      "url": "https://www.slmmagnet.com/news/Blog/rice-cooker-curie-temperature.html",
+      "note": "Bộ giới hạn nhiệt từ dưới lòng nồi: nam châm vĩnh cửu + phần tử từ mềm nhạy nhiệt; còn nước quanh 100°C, ngắt khoảng 103°C là ví dụ, giá trị thật tùy thiết kế; lò xo tách tiếp điểm chuyển giữ ấm."
+    },
+    {
+      "type": "reference",
+      "publisher": "Fermi News",
+      "title": "How a rice cooker knows the rice is done: latent heat and Curie point",
+      "url": "https://news.fermi.ai/academic-success/rice-cooker-curie-point-switch",
+      "note": "Đối chiếu: nước lỏng giữ cao nguyên nhiệt quanh điểm sôi nhờ nhiệt ẩn; ferit chọn điểm Curie ngay trên 100°C; nhiệt độ ngắt chính xác thay đổi theo thiết kế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tiger Corporation",
+      "title": "What is the temperature of a rice cooker's keep warm setting?",
+      "url": "https://www.tiger-corporation.com/en/tha/magazine/weekly-tips/takitate50-12/",
+      "note": "Giữ ấm thường khoảng 60-75°C, thay đổi theo hãng/mẫu nồi; dưới 60°C nguy cơ vi khuẩn, quá cao cơm vàng khô."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "IEEE Spectrum",
+      "title": "The First Automatic Rice Cooker's Unlikely Inventor",
+      "url": "https://spectrum.ieee.org/toshiba-rice-cooker",
+      "note": "Nồi tự động Toshiba bán 10/12/1955; nồi hai lớp, nước ngoài sôi giữ 100°C, bốc hơi hết thì nhiệt vọt lên, công tắc lưỡng kim cong ngắt mạch; khoảng 20 phút cho một cốc nước ngoài. ER-4 là lưỡng kim, không phải ferit Curie."
+    },
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Curie point",
+      "url": "https://www.britannica.com/science/Curie-point",
+      "note": "Điểm Curie: dưới ngưỡng mô men từ sắp xếp tự phát, trên ngưỡng trật tự bị phá, chỉ còn thuận từ yếu; sắt nguyên chất khoảng 770°C."
+    },
+    {
+      "type": "reference",
+      "publisher": "Courage Magnet (NST)",
+      "title": "Magnetic Material in Rice Cookers - Thermally Sensitive Ferrite",
+      "url": "https://www.couragemagnet.com/magnet-blog/3316.html",
+      "note": "Ferit cảm nhiệt mất từ tính quanh 103°C (điểm Curie); ấn cần nam châm hút vào ferit đóng mạch; còn nước nhiệt dưới điểm sôi, hết nước vượt 100°C, lò xo kéo cần bật ngắt gia nhiệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "SLM Magnet",
+      "title": "How a Rice Cooker Switches to Keep Warm: The Curie Effect",
+      "url": "https://www.slmmagnet.com/news/Blog/rice-cooker-curie-temperature.html",
+      "note": "Bộ giới hạn nhiệt từ dưới lòng nồi: nam châm vĩnh cửu + phần tử từ mềm nhạy nhiệt; còn nước quanh 100°C, ngắt khoảng 103°C là ví dụ, giá trị thật tùy thiết kế; lò xo tách tiếp điểm chuyển giữ ấm."
+    },
+    {
+      "type": "reference",
+      "publisher": "Fermi News",
+      "title": "How a rice cooker knows the rice is done: latent heat and Curie point",
+      "url": "https://news.fermi.ai/academic-success/rice-cooker-curie-point-switch",
+      "note": "Đối chiếu: nước lỏng giữ cao nguyên nhiệt quanh điểm sôi nhờ nhiệt ẩn; ferit chọn điểm Curie ngay trên 100°C; nhiệt độ ngắt chính xác thay đổi theo thiết kế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tiger Corporation",
+      "title": "What is the temperature of a rice cooker's keep warm setting?",
+      "url": "https://www.tiger-corporation.com/en/tha/magazine/weekly-tips/takitate50-12/",
+      "note": "Giữ ấm thường khoảng 60-75°C, thay đổi theo hãng/mẫu nồi; dưới 60°C nguy cơ vi khuẩn, quá cao cơm vàng khô."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Curie",
+      "original": "Curie",
+      "tts": "quy-ri"
+    },
+    {
+      "name": "ferit",
+      "original": "ferrite",
+      "tts": "phê-rít"
+    },
+    {
+      "name": "Toshiba",
+      "original": "Toshiba",
+      "tts": "tô-si-ba"
+    },
+    {
+      "name": "ER-4",
+      "original": "ER-4",
+      "tts": "e rờ bốn"
+    }
+  ],
+  "narration_tts": "Nồi cơm điện cơ không hề nếm thử hạt cơm, cũng không đếm ngược như một chiếc đồng hồ hẹn giờ. Vậy mà đúng lúc cơm chín, cần nấu tự bật lên kèm một tiếng tách rất dứt khoát. Bí mật không nằm trong hạt cơm mà nằm ở đáy lòng nồi, nơi một miếng vật liệu từ tính nhỏ đang giữ cả cơ cấu nấu. Nó chỉ cần buông tay đúng một lần là mọi thứ kết thúc. Nghe thì giống phép màu, nhưng đây là một chuỗi nhân quả rất chặt: nước giữ nhiệt độ, đáy nồi nóng lên, vật liệu mất từ tính, rồi lò xo ra tay. Ta sẽ mổ từng mắt xích một. Trước hết phải bỏ một hiểu lầm: nồi cơ không biết cơm đã chín theo nghĩa đen. Nó chỉ nhận một tín hiệu gián tiếp, đó là nước tự do trong lòng nồi đã gần như biến mất. Khi nước còn, nhiệt độ bị khóa quanh một trần cố định. Khi nước hết, trần ấy sụp xuống và nhiệt độ vọt lên. Toàn bộ chiếc nồi chỉ cần canh đúng cú vọt lên đó. Nói cách khác, người ra lệnh dừng nấu không phải bộ đếm thời gian mà là vật lý của nước sôi cộng với một vật liệu từ tính được chọn rất khéo. Hai nhân vật ấy sẽ thay nhau lên sân khấu. Khi còn nước lỏng và đang sôi ở áp suất thường, phần lớn nhiệt cấp vào không làm nước nóng thêm. Nhiệt ấy bị tiêu vào việc biến nước lỏng thành hơi, nên nhiệt độ cứ quanh một trăm độ xê. Hiện tượng ấy gọi là nhiệt ẩn hóa hơi: nước sôi giống một cái trần nhiệt độ, mâm nhiệt có đốt mạnh đến đâu thì lòng nồi cũng khó vượt qua trần khi nước lỏng còn hiện diện. Trong lúc đó hạt gạo hút nước, trương nở và chín dần trong môi trường hơi nước nóng. Nồi không cần đo độ chín của gạo, vì nước đang tự làm chiếc đồng hồ đo thay cho nó. Nước trong nồi giảm đi theo hai đường: một phần chui vào hạt gạo, phần còn lại bốc hơi thoát ra ngoài. Mực nước tự do cứ thấp dần cho tới khi gần như không còn lớp nước lỏng nào. Chừng nào còn nước lỏng chạm đáy, đáy lòng nồi vẫn bị giữ quanh một trăm độ xê. Đó là lý do cơm không cháy trong suốt giai đoạn nấu, dù mâm nhiệt bên dưới vẫn đang chạy hết công suất. Nhưng khi nước tự do đã hết, không còn gì tiêu thụ nhiệt để hóa hơi nữa. Nhiệt cấp vào bắt đầu làm đáy nồi nóng lên thật sự, và nhiệt độ rời khỏi cao nguyên một trăm độ xê rất nhanh. Giờ hãy nhìn vào nhân vật thứ hai: nút cảm nhiệt nằm giữa mâm nhiệt, ép sát vào đáy lòng nồi. Nó gồm ba phần chính là miếng phê-rít nhạy nhiệt, nam châm vĩnh cửu và lò xo. Miếng phê-rít là một loại gốm từ tính được pha chế đặc biệt, áp sát đáy lòng nồi nên nhiệt độ của nó bám theo nhiệt độ đáy nồi. Nó đóng vai trò vừa cảm biến vừa cái khóa giữ cần nấu. Khi bạn ấn cần nấu xuống, cơ cấu đòn bẩy đẩy nam châm vĩnh cửu áp chặt vào miếng phê-rít. Lực hút từ tính giữ chúng dính vào nhau, chống lại lực đẩy ngược của lò xo. Cùng lúc đó, tiếp điểm điện được đóng lại và mâm nhiệt nhận điện chạy hết công suất. Chỉ một cú ấn tay đã khóa cả cơ cấu cơ khí lẫn mạch điện vào trạng thái nấu. Suốt giai đoạn còn nước, miếng phê-rít chỉ quanh một trăm độ xê nên vẫn giữ được từ tính. Nó tiếp tục hút chặt nam châm, cần nấu đứng yên và nồi nấu tiếp mà không cần ai canh chừng. Điểm hay là chiếc khóa này không cần điện để giữ, cũng không cần mạch điều khiển. Chỉ cần lực hút từ tính còn thắng lực lò xo, trạng thái nấu tự nó được duy trì một cách bền bỉ. Mọi vật liệu sắt từ và phê-rít từ đều có một ngưỡng nhiệt độ gọi là điểm quy-ri. Dưới ngưỡng ấy, các mô men từ nguyên tử sắp xếp có trật tự và vật liệu thể hiện từ tính rõ rệt. Khi nhiệt độ chạm điểm quy-ri, chuyển động nhiệt phá vỡ trật tự ấy và từ tính tự phát gần như biến mất, vật liệu chỉ còn đáp ứng từ rất yếu. Đây là một chuyển pha sắc nét của vật liệu. Với sắt nguyên chất, điểm quy-ri cao tới khoảng bảy trăm bảy mươi độ xê, chẳng ích gì cho nồi cơm. Nhưng phê-rít thì pha chế được, nên người ta chọn thành phần để điểm quy-ri nằm ngay trên một trăm độ xê. Trong nhiều thiết kế nồi cơ, ngưỡng ngắt thường được nhắc quanh một trăm lẻ ba độ xê, nhưng con số chính xác tùy từng mẫu nồi. Điều quan trọng là nó nằm trên cao nguyên nước sôi một khoảng vừa đủ. Vậy là khi đáy nồi khô và nóng vượt ngưỡng, miếng phê-rít mất khả năng hút giữ nam châm. Lò xo vốn bị nén bấy lâu bỗng thắng thế và kéo nam châm tách khỏi miếng phê-rít. Cần nấu bật lên, tiếp điểm mở ra và mâm nhiệt chính ngừng chạy hết công suất. Tiếng tách bạn nghe chính là âm thanh của một chuyển pha vật liệu biến thành chuyển động cơ khí. Ý tưởng dùng nước sôi làm tín hiệu dừng nấu không phải mới. Năm một nghìn chín trăm năm mươi lăm, tô-si-ba đưa ra mẫu e rờ bốn, chiếc nồi cơm điện tự động gia đình đầu tiên thành công về mặt thương mại. Mẫu e rờ bốn dùng nồi hai lớp: gạo ở nồi trong, một lượng nước đo sẵn ở nồi ngoài. Nước ngoài sôi giữ nhiệt quanh một trăm độ xê, và khi nó bốc hơi hết thì nhiệt độ bắt đầu vọt lên. Canh cú vọt nhiệt ấy ở mẫu e rờ bốn là một thanh lưỡng kim, hai kim loại ghép nhau giãn nở khác nhau nên cong đi khi nóng. Thanh cong chạm ngưỡng thì ngắt mạch, nồi tự tắt. Lưu ý quan trọng: e rờ bốn là cơ chế lưỡng kim, chưa phải phê-rít điểm quy-ri. Hai cơ chế khác nhau nhưng cùng khai thác một tín hiệu chung, đó là nhiệt độ vọt lên khi nước đã cạn. Về sau, nút phê-rít điểm quy-ri trở thành giải pháp gọn nhẹ cho nồi một lòng: cảm biến và khóa giữ gộp trong một cụm nhỏ ngay giữa mâm nhiệt, cho cú ngắt dứt khoát và lặp lại ổn định. Ngày nay nồi điện tử và nồi cao tần dùng cảm biến nhiệt điện tử cùng bo mạch điều khiển, đo nhiệt độ liên tục và chỉnh công suất theo chương trình. Nhưng cao nguyên nước sôi vẫn là nền vật lý chung. Sau tiếng tách, nồi cơ thường chuyển sang giữ ấm bằng mạch công suất thấp riêng. Nhiệt độ giữ ấm thường quanh sáu mươi độ xê tới bảy mươi lăm độ xê tùy hãng và mẫu nồi, đủ nóng để ăn ngon mà không nấu tiếp. Giữ ấm quá thấp thì cơm nguội và kém an toàn vệ sinh, giữ quá cao thì cơm khô, vàng và cháy đáy dần. Vì vậy khoảng giữ ấm cũng là một bài toán cân bằng nhiệt độ không kém phần tinh tế. Cơ chế này cũng có giới hạn rõ ràng: cho quá ít nước, nồi ngắt sớm khi gạo chưa chín kỹ; cho quá nhiều nước, nồi nấu lâu và cơm nhão. Nồi chỉ canh nước, không canh được khẩu vị của bạn. Ở nơi cao, nước sôi ở nhiệt độ thấp hơn vì áp suất khí quyển giảm, nên quá trình nấu cũng thay đổi theo. Ngưỡng ngắt của phê-rít vẫn cố định theo thiết kế, đó là điều cần nhớ khi dùng nồi cơ. Nếu cần nấu không giữ được hoặc nồi ngắt bất thường, đừng tự tháo sửa phần điện và cơ cấu cảm nhiệt. Hãy rút điện và đưa tới thợ kỹ thuật, vì đây là thiết bị điện gia nhiệt công suất lớn. Tóm lại, nồi cơm cơ không biết cơm chín, nó biết nước đã hết. Nước giữ trần một trăm độ xê, phê-rít chạm điểm quy-ri rồi buông tay, lò xo làm phần còn lại. Vật lý, gọn trong một tiếng tách.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 0,
+      "duration_sec": 16,
+      "end_sec": 16,
+      "t_start": 0,
+      "t_end": 16,
+      "narration_display": "Nồi cơm điện cơ không hề nếm thử hạt cơm, cũng không đếm ngược như một chiếc đồng hồ hẹn giờ. Vậy mà đúng lúc cơm chín, cần nấu tự bật lên kèm một tiếng tách rất dứt khoát.",
+      "narration_tts": "Nồi cơm điện cơ không hề nếm thử hạt cơm, cũng không đếm ngược như một chiếc đồng hồ hẹn giờ. Vậy mà đúng lúc cơm chín, cần nấu tự bật lên kèm một tiếng tách rất dứt khoát.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Khổ ngang 16:9, mặt cắt nồi cơm điện cơ trên nền whiteboard: lòng nồi đầy cơm, cần gạt nhãn NẤU bật lên kèm sóng âm 'tách!', đồng hồ hẹn giờ ở góc bị gạch chéo. Đổi cảnh mở đầu: từ nồi trống sang khoảnh khắc cần bật."
+    },
+    {
+      "beat": 2,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 16,
+      "duration_sec": 16,
+      "end_sec": 32,
+      "t_start": 16,
+      "t_end": 32,
+      "narration_display": "Bí mật không nằm trong hạt cơm mà nằm ở đáy lòng nồi, nơi một miếng vật liệu từ tính nhỏ đang giữ cả cơ cấu nấu. Nó chỉ cần buông tay đúng một lần là mọi thứ kết thúc.",
+      "narration_tts": "Bí mật không nằm trong hạt cơm mà nằm ở đáy lòng nồi, nơi một miếng vật liệu từ tính nhỏ đang giữ cả cơ cấu nấu. Nó chỉ cần buông tay đúng một lần là mọi thứ kết thúc.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Camera đẩy từ toàn cảnh nồi xuống nút tròn giữa mâm nhiệt, phóng to thành vòng tròn chi tiết có nhãn 'nút cảm nhiệt'; các bộ phận khác mờ dần để dồn mắt vào nút."
+    },
+    {
+      "beat": 3,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 32,
+      "duration_sec": 16,
+      "end_sec": 48,
+      "t_start": 32,
+      "t_end": 48,
+      "narration_display": "Nghe thì giống phép màu, nhưng đây là một chuỗi nhân quả rất chặt: nước giữ nhiệt độ, đáy nồi nóng lên, vật liệu mất từ tính, rồi lò xo ra tay. Ta sẽ mổ từng mắt xích một.",
+      "narration_tts": "Nghe thì giống phép màu, nhưng đây là một chuỗi nhân quả rất chặt: nước giữ nhiệt độ, đáy nồi nóng lên, vật liệu mất từ tính, rồi lò xo ra tay. Ta sẽ mổ từng mắt xích một.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Sơ đồ bốn thẻ nối mũi tên hiện dần theo lời kể: 'nước giữ nhiệt' → 'đáy nồi nóng lên' → 'mất từ tính' → 'lò xo bật cần'; mỗi thẻ sáng lên đúng nhịp nhắc tới."
+    },
+    {
+      "beat": 4,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 48,
+      "duration_sec": 16,
+      "end_sec": 64,
+      "t_start": 48,
+      "t_end": 64,
+      "narration_display": "Trước hết phải bỏ một hiểu lầm: nồi cơ không biết cơm đã chín theo nghĩa đen. Nó chỉ nhận một tín hiệu gián tiếp, đó là nước tự do trong lòng nồi đã gần như biến mất.",
+      "narration_tts": "Trước hết phải bỏ một hiểu lầm: nồi cơ không biết cơm đã chín theo nghĩa đen. Nó chỉ nhận một tín hiệu gián tiếp, đó là nước tự do trong lòng nồi đã gần như biến mất.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt lòng nồi: hạt gạo nở dần, mực nước tự do hạ xuống từng nấc có vạch đo; nhãn 'tín hiệu gián tiếp: hết nước tự do' hiện cạnh đáy nồi, không có cảm biến nào chạm vào hạt cơm."
+    },
+    {
+      "beat": 5,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 64,
+      "duration_sec": 16,
+      "end_sec": 80,
+      "t_start": 64,
+      "t_end": 80,
+      "narration_display": "Khi nước còn, nhiệt độ bị khóa quanh một trần cố định. Khi nước hết, trần ấy sụp xuống và nhiệt độ vọt lên. Toàn bộ chiếc nồi chỉ cần canh đúng cú vọt lên đó.",
+      "narration_tts": "Khi nước còn, nhiệt độ bị khóa quanh một trần cố định. Khi nước hết, trần ấy sụp xuống và nhiệt độ vọt lên. Toàn bộ chiếc nồi chỉ cần canh đúng cú vọt lên đó.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Đồ thị nhiệt độ theo thời gian vẽ tay hiện dần: đường nằm ngang dài ở mốc 100°C rồi bẻ gấp đi lên; điểm bẻ được khoanh tròn và gắn nhãn 'cú vọt cần canh'."
+    },
+    {
+      "beat": 6,
+      "section": "Tiếng tách không hẹn giờ",
+      "start_sec": 80,
+      "duration_sec": 16,
+      "end_sec": 96,
+      "t_start": 80,
+      "t_end": 96,
+      "narration_display": "Nói cách khác, người ra lệnh dừng nấu không phải bộ đếm thời gian mà là vật lý của nước sôi cộng với một vật liệu từ tính được chọn rất khéo. Hai nhân vật ấy sẽ thay nhau lên sân khấu.",
+      "narration_tts": "Nói cách khác, người ra lệnh dừng nấu không phải bộ đếm thời gian mà là vật lý của nước sôi cộng với một vật liệu từ tính được chọn rất khéo. Hai nhân vật ấy sẽ thay nhau lên sân khấu.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hai thẻ nhân vật hiện hai bên nồi: thẻ trái vẽ giọt nước sôi nhãn 'nước sôi', thẻ phải vẽ miếng ferit nhãn 'vật liệu từ tính'; ánh sáng sân khấu lần lượt chiếu vào từng thẻ."
+    },
+    {
+      "beat": 7,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 96,
+      "duration_sec": 16,
+      "end_sec": 112,
+      "t_start": 96,
+      "t_end": 112,
+      "narration_display": "Khi còn nước lỏng và đang sôi ở áp suất thường, phần lớn nhiệt cấp vào không làm nước nóng thêm. Nhiệt ấy bị tiêu vào việc biến nước lỏng thành hơi, nên nhiệt độ cứ quanh 100°C.",
+      "narration_tts": "Khi còn nước lỏng và đang sôi ở áp suất thường, phần lớn nhiệt cấp vào không làm nước nóng thêm. Nhiệt ấy bị tiêu vào việc biến nước lỏng thành hơi, nên nhiệt độ cứ quanh một trăm độ xê.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt lòng nồi sôi sủi bọt, mũi tên nhiệt từ mâm nhiệt đi vào nước rồi chuyển thành hơi bốc lên; nhiệt kế nhãn 'quanh 100°C' đứng yên dù mâm nhiệt vẫn đỏ."
+    },
+    {
+      "beat": 8,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 112,
+      "duration_sec": 16,
+      "end_sec": 128,
+      "t_start": 112,
+      "t_end": 128,
+      "narration_display": "Hiện tượng ấy gọi là nhiệt ẩn hóa hơi: nước sôi giống một cái trần nhiệt độ, mâm nhiệt có đốt mạnh đến đâu thì lòng nồi cũng khó vượt qua trần khi nước lỏng còn hiện diện.",
+      "narration_tts": "Hiện tượng ấy gọi là nhiệt ẩn hóa hơi: nước sôi giống một cái trần nhiệt độ, mâm nhiệt có đốt mạnh đến đâu thì lòng nồi cũng khó vượt qua trần khi nước lỏng còn hiện diện.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hình ẩn dụ trần nhà ngang trên lòng nồi ghi 'trần 100°C', các mũi tên nhiệt đập vào trần rồi rẽ thành hơi nước thoát qua khe nắp; trần giữ nguyên không nứt."
+    },
+    {
+      "beat": 9,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 128,
+      "duration_sec": 16,
+      "end_sec": 144,
+      "t_start": 128,
+      "t_end": 144,
+      "narration_display": "Trong lúc đó hạt gạo hút nước, trương nở và chín dần trong môi trường hơi nước nóng. Nồi không cần đo độ chín của gạo, vì nước đang tự làm chiếc đồng hồ đo thay cho nó.",
+      "narration_tts": "Trong lúc đó hạt gạo hút nước, trương nở và chín dần trong môi trường hơi nước nóng. Nồi không cần đo độ chín của gạo, vì nước đang tự làm chiếc đồng hồ đo thay cho nó.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Phóng to vài hạt gạo trong lòng nồi: hạt hút nước, nở to và mềm ra theo từng khung hình; đồng hồ cát vẽ bằng mực nước hạ dần ở bên cạnh."
+    },
+    {
+      "beat": 10,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 144,
+      "duration_sec": 16,
+      "end_sec": 160,
+      "t_start": 144,
+      "t_end": 160,
+      "narration_display": "Nước trong nồi giảm đi theo hai đường: một phần chui vào hạt gạo, phần còn lại bốc hơi thoát ra ngoài. Mực nước tự do cứ thấp dần cho tới khi gần như không còn lớp nước lỏng nào.",
+      "narration_tts": "Nước trong nồi giảm đi theo hai đường: một phần chui vào hạt gạo, phần còn lại bốc hơi thoát ra ngoài. Mực nước tự do cứ thấp dần cho tới khi gần như không còn lớp nước lỏng nào.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hai mũi tên rời khỏi lớp nước: một mũi tên chui vào hạt gạo nhãn 'gạo hút', một mũi tên bốc lên nhãn 'bốc hơi'; mực nước hạ xuống tới sát đáy lòng nồi."
+    },
+    {
+      "beat": 11,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 160,
+      "duration_sec": 16,
+      "end_sec": 176,
+      "t_start": 160,
+      "t_end": 176,
+      "narration_display": "Chừng nào còn nước lỏng chạm đáy, đáy lòng nồi vẫn bị giữ quanh 100°C. Đó là lý do cơm không cháy trong suốt giai đoạn nấu, dù mâm nhiệt bên dưới vẫn đang chạy hết công suất.",
+      "narration_tts": "Chừng nào còn nước lỏng chạm đáy, đáy lòng nồi vẫn bị giữ quanh một trăm độ xê. Đó là lý do cơm không cháy trong suốt giai đoạn nấu, dù mâm nhiệt bên dưới vẫn đang chạy hết công suất.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cận cảnh đáy lòng nồi còn lớp nước mỏng sôi lăn tăn, nhãn 'đáy nồi quanh 100°C'; bên dưới mâm nhiệt đỏ rực nhưng nhiệt kế đáy nồi không nhích lên."
+    },
+    {
+      "beat": 12,
+      "section": "Nước giữ trần nhiệt độ",
+      "start_sec": 176,
+      "duration_sec": 16,
+      "end_sec": 192,
+      "t_start": 176,
+      "t_end": 192,
+      "narration_display": "Nhưng khi nước tự do đã hết, không còn gì tiêu thụ nhiệt để hóa hơi nữa. Nhiệt cấp vào bắt đầu làm đáy nồi nóng lên thật sự, và nhiệt độ rời khỏi cao nguyên 100°C rất nhanh.",
+      "narration_tts": "Nhưng khi nước tự do đã hết, không còn gì tiêu thụ nhiệt để hóa hơi nữa. Nhiệt cấp vào bắt đầu làm đáy nồi nóng lên thật sự, và nhiệt độ rời khỏi cao nguyên một trăm độ xê rất nhanh.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cùng mặt cắt nhưng đáy nồi khô, hơi nước thưa dần; kim nhiệt kế rời mốc 100°C và leo lên, đáy lòng nồi đổi màu nóng hơn, nhãn 'hết nước tự do'."
+    },
+    {
+      "beat": 13,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 192,
+      "duration_sec": 16,
+      "end_sec": 208,
+      "t_start": 192,
+      "t_end": 208,
+      "narration_display": "Giờ hãy nhìn vào nhân vật thứ hai: nút cảm nhiệt nằm giữa mâm nhiệt, ép sát vào đáy lòng nồi. Nó gồm ba phần chính là miếng ferit nhạy nhiệt, nam châm vĩnh cửu và lò xo.",
+      "narration_tts": "Giờ hãy nhìn vào nhân vật thứ hai: nút cảm nhiệt nằm giữa mâm nhiệt, ép sát vào đáy lòng nồi. Nó gồm ba phần chính là miếng phê-rít nhạy nhiệt, nam châm vĩnh cửu và lò xo.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Tách lớp exploded nút cảm nhiệt thành ba phần xếp dọc có nhãn tiếng Việt: 'ferit cảm nhiệt' trên cùng chạm đáy nồi, 'nam châm vĩnh cửu' ở giữa, 'lò xo' bên dưới; nền whiteboard, nét vẽ tay."
+    },
+    {
+      "beat": 14,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 208,
+      "duration_sec": 16,
+      "end_sec": 224,
+      "t_start": 208,
+      "t_end": 224,
+      "narration_display": "Miếng ferit là một loại gốm từ tính được pha chế đặc biệt, áp sát đáy lòng nồi nên nhiệt độ của nó bám theo nhiệt độ đáy nồi. Nó đóng vai trò vừa cảm biến vừa cái khóa giữ cần nấu.",
+      "narration_tts": "Miếng phê-rít là một loại gốm từ tính được pha chế đặc biệt, áp sát đáy lòng nồi nên nhiệt độ của nó bám theo nhiệt độ đáy nồi. Nó đóng vai trò vừa cảm biến vừa cái khóa giữ cần nấu.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Phóng to miếng ferit áp vào đáy lòng nồi, vệt nhiệt truyền từ đáy nồi sang miếng ferit đổi màu đồng bộ; nhãn kép 'cảm biến + khóa giữ' gắn cạnh miếng ferit."
+    },
+    {
+      "beat": 15,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 224,
+      "duration_sec": 16,
+      "end_sec": 240,
+      "t_start": 224,
+      "t_end": 240,
+      "narration_display": "Khi bạn ấn cần nấu xuống, cơ cấu đòn bẩy đẩy nam châm vĩnh cửu áp chặt vào miếng ferit. Lực hút từ tính giữ chúng dính vào nhau, chống lại lực đẩy ngược của lò xo.",
+      "narration_tts": "Khi bạn ấn cần nấu xuống, cơ cấu đòn bẩy đẩy nam châm vĩnh cửu áp chặt vào miếng phê-rít. Lực hút từ tính giữ chúng dính vào nhau, chống lại lực đẩy ngược của lò xo.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hoạt cảnh cần gạt NẤU bị ấn xuống, đòn bẩy nâng nam châm áp vào ferit, lò xo bị nén lại; mũi tên lực hút và lực lò xo đối đầu nhau, nhãn 'lực hút thắng thế'."
+    },
+    {
+      "beat": 16,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 240,
+      "duration_sec": 16,
+      "end_sec": 256,
+      "t_start": 240,
+      "t_end": 256,
+      "narration_display": "Cùng lúc đó, tiếp điểm điện được đóng lại và mâm nhiệt nhận điện chạy hết công suất. Chỉ một cú ấn tay đã khóa cả cơ cấu cơ khí lẫn mạch điện vào trạng thái nấu.",
+      "narration_tts": "Cùng lúc đó, tiếp điểm điện được đóng lại và mâm nhiệt nhận điện chạy hết công suất. Chỉ một cú ấn tay đã khóa cả cơ cấu cơ khí lẫn mạch điện vào trạng thái nấu.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cận cảnh hai lá tiếp điểm chạm nhau, dòng điện vẽ thành vệt sáng chạy xuống mâm nhiệt làm mâm đỏ dần; nhãn 'tiếp điểm đóng — mâm nhiệt chạy'."
+    },
+    {
+      "beat": 17,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 256,
+      "duration_sec": 16,
+      "end_sec": 272,
+      "t_start": 256,
+      "t_end": 272,
+      "narration_display": "Suốt giai đoạn còn nước, miếng ferit chỉ quanh 100°C nên vẫn giữ được từ tính. Nó tiếp tục hút chặt nam châm, cần nấu đứng yên và nồi nấu tiếp mà không cần ai canh chừng.",
+      "narration_tts": "Suốt giai đoạn còn nước, miếng phê-rít chỉ quanh một trăm độ xê nên vẫn giữ được từ tính. Nó tiếp tục hút chặt nam châm, cần nấu đứng yên và nồi nấu tiếp mà không cần ai canh chừng.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt tổng thể: nước sôi trong lòng nồi, đường sức từ giữa ferit và nam châm vẽ đậm nét, cần NẤU đứng yên; đồng hồ treo tường ở góc quay nhanh mà cần không nhúc nhích."
+    },
+    {
+      "beat": 18,
+      "section": "Nút cảm nhiệt ba phần",
+      "start_sec": 272,
+      "duration_sec": 16,
+      "end_sec": 288,
+      "t_start": 272,
+      "t_end": 288,
+      "narration_display": "Điểm hay là chiếc khóa này không cần điện để giữ, cũng không cần mạch điều khiển. Chỉ cần lực hút từ tính còn thắng lực lò xo, trạng thái nấu tự nó được duy trì một cách bền bỉ.",
+      "narration_tts": "Điểm hay là chiếc khóa này không cần điện để giữ, cũng không cần mạch điều khiển. Chỉ cần lực hút từ tính còn thắng lực lò xo, trạng thái nấu tự nó được duy trì một cách bền bỉ.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Sơ đồ cân lực hai bên: đĩa cân 'lực hút từ tính' nặng hơn đĩa 'lực lò xo', cán cân nghiêng về phía giữ nấu; biểu tượng mạch điện điều khiển bị gạch chéo mờ ở nền."
+    },
+    {
+      "beat": 19,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 288,
+      "duration_sec": 16,
+      "end_sec": 304,
+      "t_start": 288,
+      "t_end": 304,
+      "narration_display": "Mọi vật liệu sắt từ và ferit từ đều có một ngưỡng nhiệt độ gọi là điểm Curie. Dưới ngưỡng ấy, các mô men từ nguyên tử sắp xếp có trật tự và vật liệu thể hiện từ tính rõ rệt.",
+      "narration_tts": "Mọi vật liệu sắt từ và phê-rít từ đều có một ngưỡng nhiệt độ gọi là điểm quy-ri. Dưới ngưỡng ấy, các mô men từ nguyên tử sắp xếp có trật tự và vật liệu thể hiện từ tính rõ rệt.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Phóng vào cấu trúc vi mô miếng ferit: các mũi tên mô men từ nhỏ xếp cùng hướng ngay ngắn, nhãn 'dưới điểm Curie: trật tự từ'; nhiệt kế bên cạnh còn dưới ngưỡng."
+    },
+    {
+      "beat": 20,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 304,
+      "duration_sec": 16,
+      "end_sec": 320,
+      "t_start": 304,
+      "t_end": 320,
+      "narration_display": "Khi nhiệt độ chạm điểm Curie, chuyển động nhiệt phá vỡ trật tự ấy và từ tính tự phát gần như biến mất, vật liệu chỉ còn đáp ứng từ rất yếu. Đây là một chuyển pha sắc nét của vật liệu.",
+      "narration_tts": "Khi nhiệt độ chạm điểm quy-ri, chuyển động nhiệt phá vỡ trật tự ấy và từ tính tự phát gần như biến mất, vật liệu chỉ còn đáp ứng từ rất yếu. Đây là một chuyển pha sắc nét của vật liệu.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cùng khung vi mô nhưng nhiệt kế chạm ngưỡng, các mũi tên mô men từ rối loạn chỉ mọi hướng, nhãn 'trên điểm Curie: mất trật tự'; đường sức từ bên ngoài mờ hẳn."
+    },
+    {
+      "beat": 21,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 320,
+      "duration_sec": 16,
+      "end_sec": 336,
+      "t_start": 320,
+      "t_end": 336,
+      "narration_display": "Với sắt nguyên chất, điểm Curie cao tới khoảng 770°C, chẳng ích gì cho nồi cơm. Nhưng ferit thì pha chế được, nên người ta chọn thành phần để điểm Curie nằm ngay trên 100°C.",
+      "narration_tts": "Với sắt nguyên chất, điểm quy-ri cao tới khoảng bảy trăm bảy mươi độ xê, chẳng ích gì cho nồi cơm. Nhưng phê-rít thì pha chế được, nên người ta chọn thành phần để điểm quy-ri nằm ngay trên một trăm độ xê.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Thang nhiệt độ dọc: mốc sắt 770°C ở trên cao, mốc ferit nồi cơm ngay trên 100°C ở dưới; tay vẽ kéo một thanh trượt thành phần làm mốc ferit dịch xuống sát mốc nước sôi."
+    },
+    {
+      "beat": 22,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 336,
+      "duration_sec": 16,
+      "end_sec": 352,
+      "t_start": 336,
+      "t_end": 352,
+      "narration_display": "Trong nhiều thiết kế nồi cơ, ngưỡng ngắt thường được nhắc quanh 103°C, nhưng con số chính xác tùy từng mẫu nồi. Điều quan trọng là nó nằm trên cao nguyên nước sôi một khoảng vừa đủ.",
+      "narration_tts": "Trong nhiều thiết kế nồi cơ, ngưỡng ngắt thường được nhắc quanh một trăm lẻ ba độ xê, nhưng con số chính xác tùy từng mẫu nồi. Điều quan trọng là nó nằm trên cao nguyên nước sôi một khoảng vừa đủ.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Nhiệt kế phóng to với vùng xanh 'quanh 100°C còn nước' và vạch đỏ 'khoảng 103°C ngắt nấu — tùy thiết kế'; kim nhiệt kế leo từ vùng xanh chạm vạch đỏ."
+    },
+    {
+      "beat": 23,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 352,
+      "duration_sec": 16,
+      "end_sec": 368,
+      "t_start": 352,
+      "t_end": 368,
+      "narration_display": "Vậy là khi đáy nồi khô và nóng vượt ngưỡng, miếng ferit mất khả năng hút giữ nam châm. Lò xo vốn bị nén bấy lâu bỗng thắng thế và kéo nam châm tách khỏi miếng ferit.",
+      "narration_tts": "Vậy là khi đáy nồi khô và nóng vượt ngưỡng, miếng phê-rít mất khả năng hút giữ nam châm. Lò xo vốn bị nén bấy lâu bỗng thắng thế và kéo nam châm tách khỏi miếng phê-rít.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cận cảnh nút cảm nhiệt: đường sức hút đứt hẳn, lò xo giãn ra đẩy nam châm tách khỏi ferit tạo khoảng hở rõ rệt, nhãn 'lò xo thắng thế'."
+    },
+    {
+      "beat": 24,
+      "section": "Điểm Curie buông tay",
+      "start_sec": 368,
+      "duration_sec": 16,
+      "end_sec": 384,
+      "t_start": 368,
+      "t_end": 384,
+      "narration_display": "Cần nấu bật lên, tiếp điểm mở ra và mâm nhiệt chính ngừng chạy hết công suất. Tiếng tách bạn nghe chính là âm thanh của một chuyển pha vật liệu biến thành chuyển động cơ khí.",
+      "narration_tts": "Cần nấu bật lên, tiếp điểm mở ra và mâm nhiệt chính ngừng chạy hết công suất. Tiếng tách bạn nghe chính là âm thanh của một chuyển pha vật liệu biến thành chuyển động cơ khí.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cần gạt bật lên kèm sóng âm 'tách!', tiếp điểm mở rõ khoảng hở, đèn nhãn NẤU tắt; mũi tên nối từ miếng ferit tới cần gạt ghi 'chuyển pha thành chuyển động'."
+    },
+    {
+      "beat": 25,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 384,
+      "duration_sec": 16,
+      "end_sec": 400,
+      "t_start": 384,
+      "t_end": 400,
+      "narration_display": "Ý tưởng dùng nước sôi làm tín hiệu dừng nấu không phải mới. Năm 1955, Toshiba đưa ra mẫu ER-4, chiếc nồi cơm điện tự động gia đình đầu tiên thành công về mặt thương mại.",
+      "narration_tts": "Ý tưởng dùng nước sôi làm tín hiệu dừng nấu không phải mới. Năm một nghìn chín trăm năm mươi lăm, tô-si-ba đưa ra mẫu e rờ bốn, chiếc nồi cơm điện tự động gia đình đầu tiên thành công về mặt thương mại.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Khung hình phong cách bản vẽ kỹ thuật năm 1955: nồi cơm hai lớp kiểu cũ hiện trên giấy kẻ ô, nhãn 'Toshiba ER-4 — 1955'; nét vẽ tay, tông màu giấy cũ."
+    },
+    {
+      "beat": 26,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 400,
+      "duration_sec": 16,
+      "end_sec": 416,
+      "t_start": 400,
+      "t_end": 416,
+      "narration_display": "Mẫu ER-4 dùng nồi hai lớp: gạo ở nồi trong, một lượng nước đo sẵn ở nồi ngoài. Nước ngoài sôi giữ nhiệt quanh 100°C, và khi nó bốc hơi hết thì nhiệt độ bắt đầu vọt lên.",
+      "narration_tts": "Mẫu e rờ bốn dùng nồi hai lớp: gạo ở nồi trong, một lượng nước đo sẵn ở nồi ngoài. Nước ngoài sôi giữ nhiệt quanh một trăm độ xê, và khi nó bốc hơi hết thì nhiệt độ bắt đầu vọt lên.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt nồi hai lớp: nồi trong chứa gạo, khoang ngoài chứa nước đo sẵn có vạch mức; hơi nước thoát dần, nhãn 'nước ngoài bốc hơi hết'."
+    },
+    {
+      "beat": 27,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 416,
+      "duration_sec": 16,
+      "end_sec": 432,
+      "t_start": 416,
+      "t_end": 432,
+      "narration_display": "Canh cú vọt nhiệt ấy ở mẫu ER-4 là một thanh lưỡng kim, hai kim loại ghép nhau giãn nở khác nhau nên cong đi khi nóng. Thanh cong chạm ngưỡng thì ngắt mạch, nồi tự tắt.",
+      "narration_tts": "Canh cú vọt nhiệt ấy ở mẫu e rờ bốn là một thanh lưỡng kim, hai kim loại ghép nhau giãn nở khác nhau nên cong đi khi nóng. Thanh cong chạm ngưỡng thì ngắt mạch, nồi tự tắt.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Phóng to thanh lưỡng kim hai lớp màu khác nhau cong dần khi nhiệt kế vượt 100°C, đầu thanh tách khỏi tiếp điểm; nhãn 'lưỡng kim cong — ngắt mạch'."
+    },
+    {
+      "beat": 28,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 432,
+      "duration_sec": 16,
+      "end_sec": 448,
+      "t_start": 432,
+      "t_end": 448,
+      "narration_display": "Lưu ý quan trọng: ER-4 là cơ chế lưỡng kim, chưa phải ferit điểm Curie. Hai cơ chế khác nhau nhưng cùng khai thác một tín hiệu chung, đó là nhiệt độ vọt lên khi nước đã cạn.",
+      "narration_tts": "Lưu ý quan trọng: e rờ bốn là cơ chế lưỡng kim, chưa phải phê-rít điểm quy-ri. Hai cơ chế khác nhau nhưng cùng khai thác một tín hiệu chung, đó là nhiệt độ vọt lên khi nước đã cạn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hai thẻ so sánh cạnh nhau: thẻ trái thanh lưỡng kim nhãn 'ER-4: lưỡng kim', thẻ phải miếng ferit nhãn 'nồi cơ sau này: điểm Curie'; mũi tên chung ở giữa ghi 'cùng tín hiệu hết nước'."
+    },
+    {
+      "beat": 29,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 448,
+      "duration_sec": 16,
+      "end_sec": 464,
+      "t_start": 448,
+      "t_end": 464,
+      "narration_display": "Về sau, nút ferit điểm Curie trở thành giải pháp gọn nhẹ cho nồi một lòng: cảm biến và khóa giữ gộp trong một cụm nhỏ ngay giữa mâm nhiệt, cho cú ngắt dứt khoát và lặp lại ổn định.",
+      "narration_tts": "Về sau, nút phê-rít điểm quy-ri trở thành giải pháp gọn nhẹ cho nồi một lòng: cảm biến và khóa giữ gộp trong một cụm nhỏ ngay giữa mâm nhiệt, cho cú ngắt dứt khoát và lặp lại ổn định.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Chuyển cảnh từ nồi hai lớp cồng kềnh sang nồi một lòng hiện đại dạng cơ, cụm nút cảm nhiệt nhỏ ở giữa mâm nhiệt được khoanh sáng; nhãn 'một lòng — cụm ferit gọn nhẹ'."
+    },
+    {
+      "beat": 30,
+      "section": "Từ lưỡng kim tới ferit",
+      "start_sec": 464,
+      "duration_sec": 16,
+      "end_sec": 480,
+      "t_start": 464,
+      "t_end": 480,
+      "narration_display": "Ngày nay nồi điện tử và nồi cao tần dùng cảm biến nhiệt điện tử cùng bo mạch điều khiển, đo nhiệt độ liên tục và chỉnh công suất theo chương trình. Nhưng cao nguyên nước sôi vẫn là nền vật lý chung.",
+      "narration_tts": "Ngày nay nồi điện tử và nồi cao tần dùng cảm biến nhiệt điện tử cùng bo mạch điều khiển, đo nhiệt độ liên tục và chỉnh công suất theo chương trình. Nhưng cao nguyên nước sôi vẫn là nền vật lý chung.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt nồi điện tử: cảm biến nhỏ ở đáy nồi nối dây tới bo mạch có vi điều khiển, biểu đồ nhiệt độ số hiện trên màn hình; đường cao nguyên 100°C vẫn được tô đậm."
+    },
+    {
+      "beat": 31,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 480,
+      "duration_sec": 16,
+      "end_sec": 496,
+      "t_start": 480,
+      "t_end": 496,
+      "narration_display": "Sau tiếng tách, nồi cơ thường chuyển sang giữ ấm bằng mạch công suất thấp riêng. Nhiệt độ giữ ấm thường quanh 60°C tới 75°C tùy hãng và mẫu nồi, đủ nóng để ăn ngon mà không nấu tiếp.",
+      "narration_tts": "Sau tiếng tách, nồi cơ thường chuyển sang giữ ấm bằng mạch công suất thấp riêng. Nhiệt độ giữ ấm thường quanh sáu mươi độ xê tới bảy mươi lăm độ xê tùy hãng và mẫu nồi, đủ nóng để ăn ngon mà không nấu tiếp.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Đèn nhãn chuyển từ NẤU sang GIỮ ẤM, mâm nhiệt chính dịu màu, vòng gia nhiệt phụ sáng nhẹ; nhiệt kế dừng trong vùng '60–75°C tùy mẫu nồi'."
+    },
+    {
+      "beat": 32,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 496,
+      "duration_sec": 16,
+      "end_sec": 512,
+      "t_start": 496,
+      "t_end": 512,
+      "narration_display": "Giữ ấm quá thấp thì cơm nguội và kém an toàn vệ sinh, giữ quá cao thì cơm khô, vàng và cháy đáy dần. Vì vậy khoảng giữ ấm cũng là một bài toán cân bằng nhiệt độ không kém phần tinh tế.",
+      "narration_tts": "Giữ ấm quá thấp thì cơm nguội và kém an toàn vệ sinh, giữ quá cao thì cơm khô, vàng và cháy đáy dần. Vì vậy khoảng giữ ấm cũng là một bài toán cân bằng nhiệt độ không kém phần tinh tế.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Thang nhiệt độ giữ ấm ba vùng: vùng thấp nhãn 'nguội — kém an toàn', vùng giữa nhãn 'vừa ăn', vùng cao nhãn 'khô vàng cháy đáy'; kim nhiệt kế dừng ở vùng giữa."
+    },
+    {
+      "beat": 33,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 512,
+      "duration_sec": 16,
+      "end_sec": 528,
+      "t_start": 512,
+      "t_end": 528,
+      "narration_display": "Cơ chế này cũng có giới hạn rõ ràng: cho quá ít nước, nồi ngắt sớm khi gạo chưa chín kỹ; cho quá nhiều nước, nồi nấu lâu và cơm nhão. Nồi chỉ canh nước, không canh được khẩu vị của bạn.",
+      "narration_tts": "Cơ chế này cũng có giới hạn rõ ràng: cho quá ít nước, nồi ngắt sớm khi gạo chưa chín kỹ; cho quá nhiều nước, nồi nấu lâu và cơm nhão. Nồi chỉ canh nước, không canh được khẩu vị của bạn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Hai lòng nồi cạnh nhau: bên trái ít nước, cần bật sớm, hạt gạo còn cứng nhãn 'ngắt sớm'; bên phải nhiều nước, cơm nhão nhãn 'nấu lâu'; ở giữa là mực nước vừa có vạch chuẩn."
+    },
+    {
+      "beat": 34,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 528,
+      "duration_sec": 16,
+      "end_sec": 544,
+      "t_start": 528,
+      "t_end": 544,
+      "narration_display": "Ở nơi cao, nước sôi ở nhiệt độ thấp hơn vì áp suất khí quyển giảm, nên quá trình nấu cũng thay đổi theo. Ngưỡng ngắt của ferit vẫn cố định theo thiết kế, đó là điều cần nhớ khi dùng nồi cơ.",
+      "narration_tts": "Ở nơi cao, nước sôi ở nhiệt độ thấp hơn vì áp suất khí quyển giảm, nên quá trình nấu cũng thay đổi theo. Ngưỡng ngắt của phê-rít vẫn cố định theo thiết kế, đó là điều cần nhớ khi dùng nồi cơ.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Bản đồ cao độ đơn giản: nồi cơm ở đồng bằng nhãn 'nước sôi quanh 100°C', nồi ở vùng núi nhãn 'sôi ở nhiệt độ thấp hơn'; vạch ngưỡng ferit giữ nguyên không đổi."
+    },
+    {
+      "beat": 35,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 544,
+      "duration_sec": 16,
+      "end_sec": 560,
+      "t_start": 544,
+      "t_end": 560,
+      "narration_display": "Nếu cần nấu không giữ được hoặc nồi ngắt bất thường, đừng tự tháo sửa phần điện và cơ cấu cảm nhiệt. Hãy rút điện và đưa tới thợ kỹ thuật, vì đây là thiết bị điện gia nhiệt công suất lớn.",
+      "narration_tts": "Nếu cần nấu không giữ được hoặc nồi ngắt bất thường, đừng tự tháo sửa phần điện và cơ cấu cảm nhiệt. Hãy rút điện và đưa tới thợ kỹ thuật, vì đây là thiết bị điện gia nhiệt công suất lớn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Nồi cơm với cần gạt bật bất thường, biểu tượng phích điện được rút ra, mũi tên chỉ tới quầy kỹ thuật; nhãn 'không tự tháo sửa — đưa thợ kỹ thuật', không vẽ cảnh tháo máy."
+    },
+    {
+      "beat": 36,
+      "section": "Giữ ấm và giới hạn",
+      "start_sec": 560,
+      "duration_sec": 16,
+      "end_sec": 576,
+      "t_start": 560,
+      "t_end": 576,
+      "narration_display": "Tóm lại, nồi cơm cơ không biết cơm chín, nó biết nước đã hết. Nước giữ trần 100°C, ferit chạm điểm Curie rồi buông tay, lò xo làm phần còn lại. Vật lý, gọn trong một tiếng tách.",
+      "narration_tts": "Tóm lại, nồi cơm cơ không biết cơm chín, nó biết nước đã hết. Nước giữ trần một trăm độ xê, phê-rít chạm điểm quy-ri rồi buông tay, lò xo làm phần còn lại. Vật lý, gọn trong một tiếng tách.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, mix đa mẫu M-20 do AGY chốt template_plan; whiteboard/code-motion tách lớp exploded teardown, hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Sơ đồ tổng kết bốn thẻ nối mũi tên như đầu tập nhưng hoàn chỉnh: 'còn nước → quanh 100°C', 'hết nước → nóng lên', 'điểm Curie → buông tay', 'lò xo → tách!'; nồi giữ ấm phía sau, nhãn CTA nhẹ ở góc."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Nồi cơm không biết cơm chín",
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Nồi cơm không hề biết cơm đã chín",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Điểm Curie buông tay",
+      "start_beat": 21,
+      "end_beat": 23,
+      "hook_title": "Khoảng 103 độ, nam châm buông tay",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    }
+  ],
+  "full_script": "Nồi cơm điện cơ không hề nếm thử hạt cơm, cũng không đếm ngược như một chiếc đồng hồ hẹn giờ. Vậy mà đúng lúc cơm chín, cần nấu tự bật lên kèm một tiếng tách rất dứt khoát. Bí mật không nằm trong hạt cơm mà nằm ở đáy lòng nồi, nơi một miếng vật liệu từ tính nhỏ đang giữ cả cơ cấu nấu. Nó chỉ cần buông tay đúng một lần là mọi thứ kết thúc. Nghe thì giống phép màu, nhưng đây là một chuỗi nhân quả rất chặt: nước giữ nhiệt độ, đáy nồi nóng lên, vật liệu mất từ tính, rồi lò xo ra tay. Ta sẽ mổ từng mắt xích một. Trước hết phải bỏ một hiểu lầm: nồi cơ không biết cơm đã chín theo nghĩa đen. Nó chỉ nhận một tín hiệu gián tiếp, đó là nước tự do trong lòng nồi đã gần như biến mất. Khi nước còn, nhiệt độ bị khóa quanh một trần cố định. Khi nước hết, trần ấy sụp xuống và nhiệt độ vọt lên. Toàn bộ chiếc nồi chỉ cần canh đúng cú vọt lên đó. Nói cách khác, người ra lệnh dừng nấu không phải bộ đếm thời gian mà là vật lý của nước sôi cộng với một vật liệu từ tính được chọn rất khéo. Hai nhân vật ấy sẽ thay nhau lên sân khấu. Khi còn nước lỏng và đang sôi ở áp suất thường, phần lớn nhiệt cấp vào không làm nước nóng thêm. Nhiệt ấy bị tiêu vào việc biến nước lỏng thành hơi, nên nhiệt độ cứ quanh 100°C. Hiện tượng ấy gọi là nhiệt ẩn hóa hơi: nước sôi giống một cái trần nhiệt độ, mâm nhiệt có đốt mạnh đến đâu thì lòng nồi cũng khó vượt qua trần khi nước lỏng còn hiện diện. Trong lúc đó hạt gạo hút nước, trương nở và chín dần trong môi trường hơi nước nóng. Nồi không cần đo độ chín của gạo, vì nước đang tự làm chiếc đồng hồ đo thay cho nó. Nước trong nồi giảm đi theo hai đường: một phần chui vào hạt gạo, phần còn lại bốc hơi thoát ra ngoài. Mực nước tự do cứ thấp dần cho tới khi gần như không còn lớp nước lỏng nào. Chừng nào còn nước lỏng chạm đáy, đáy lòng nồi vẫn bị giữ quanh 100°C. Đó là lý do cơm không cháy trong suốt giai đoạn nấu, dù mâm nhiệt bên dưới vẫn đang chạy hết công suất. Nhưng khi nước tự do đã hết, không còn gì tiêu thụ nhiệt để hóa hơi nữa. Nhiệt cấp vào bắt đầu làm đáy nồi nóng lên thật sự, và nhiệt độ rời khỏi cao nguyên 100°C rất nhanh. Giờ hãy nhìn vào nhân vật thứ hai: nút cảm nhiệt nằm giữa mâm nhiệt, ép sát vào đáy lòng nồi. Nó gồm ba phần chính là miếng ferit nhạy nhiệt, nam châm vĩnh cửu và lò xo. Miếng ferit là một loại gốm từ tính được pha chế đặc biệt, áp sát đáy lòng nồi nên nhiệt độ của nó bám theo nhiệt độ đáy nồi. Nó đóng vai trò vừa cảm biến vừa cái khóa giữ cần nấu. Khi bạn ấn cần nấu xuống, cơ cấu đòn bẩy đẩy nam châm vĩnh cửu áp chặt vào miếng ferit. Lực hút từ tính giữ chúng dính vào nhau, chống lại lực đẩy ngược của lò xo. Cùng lúc đó, tiếp điểm điện được đóng lại và mâm nhiệt nhận điện chạy hết công suất. Chỉ một cú ấn tay đã khóa cả cơ cấu cơ khí lẫn mạch điện vào trạng thái nấu. Suốt giai đoạn còn nước, miếng ferit chỉ quanh 100°C nên vẫn giữ được từ tính. Nó tiếp tục hút chặt nam châm, cần nấu đứng yên và nồi nấu tiếp mà không cần ai canh chừng. Điểm hay là chiếc khóa này không cần điện để giữ, cũng không cần mạch điều khiển. Chỉ cần lực hút từ tính còn thắng lực lò xo, trạng thái nấu tự nó được duy trì một cách bền bỉ. Mọi vật liệu sắt từ và ferit từ đều có một ngưỡng nhiệt độ gọi là điểm Curie. Dưới ngưỡng ấy, các mô men từ nguyên tử sắp xếp có trật tự và vật liệu thể hiện từ tính rõ rệt. Khi nhiệt độ chạm điểm Curie, chuyển động nhiệt phá vỡ trật tự ấy và từ tính tự phát gần như biến mất, vật liệu chỉ còn đáp ứng từ rất yếu. Đây là một chuyển pha sắc nét của vật liệu. Với sắt nguyên chất, điểm Curie cao tới khoảng 770°C, chẳng ích gì cho nồi cơm. Nhưng ferit thì pha chế được, nên người ta chọn thành phần để điểm Curie nằm ngay trên 100°C. Trong nhiều thiết kế nồi cơ, ngưỡng ngắt thường được nhắc quanh 103°C, nhưng con số chính xác tùy từng mẫu nồi. Điều quan trọng là nó nằm trên cao nguyên nước sôi một khoảng vừa đủ. Vậy là khi đáy nồi khô và nóng vượt ngưỡng, miếng ferit mất khả năng hút giữ nam châm. Lò xo vốn bị nén bấy lâu bỗng thắng thế và kéo nam châm tách khỏi miếng ferit. Cần nấu bật lên, tiếp điểm mở ra và mâm nhiệt chính ngừng chạy hết công suất. Tiếng tách bạn nghe chính là âm thanh của một chuyển pha vật liệu biến thành chuyển động cơ khí. Ý tưởng dùng nước sôi làm tín hiệu dừng nấu không phải mới. Năm 1955, Toshiba đưa ra mẫu ER-4, chiếc nồi cơm điện tự động gia đình đầu tiên thành công về mặt thương mại. Mẫu ER-4 dùng nồi hai lớp: gạo ở nồi trong, một lượng nước đo sẵn ở nồi ngoài. Nước ngoài sôi giữ nhiệt quanh 100°C, và khi nó bốc hơi hết thì nhiệt độ bắt đầu vọt lên. Canh cú vọt nhiệt ấy ở mẫu ER-4 là một thanh lưỡng kim, hai kim loại ghép nhau giãn nở khác nhau nên cong đi khi nóng. Thanh cong chạm ngưỡng thì ngắt mạch, nồi tự tắt. Lưu ý quan trọng: ER-4 là cơ chế lưỡng kim, chưa phải ferit điểm Curie. Hai cơ chế khác nhau nhưng cùng khai thác một tín hiệu chung, đó là nhiệt độ vọt lên khi nước đã cạn. Về sau, nút ferit điểm Curie trở thành giải pháp gọn nhẹ cho nồi một lòng: cảm biến và khóa giữ gộp trong một cụm nhỏ ngay giữa mâm nhiệt, cho cú ngắt dứt khoát và lặp lại ổn định. Ngày nay nồi điện tử và nồi cao tần dùng cảm biến nhiệt điện tử cùng bo mạch điều khiển, đo nhiệt độ liên tục và chỉnh công suất theo chương trình. Nhưng cao nguyên nước sôi vẫn là nền vật lý chung. Sau tiếng tách, nồi cơ thường chuyển sang giữ ấm bằng mạch công suất thấp riêng. Nhiệt độ giữ ấm thường quanh 60°C tới 75°C tùy hãng và mẫu nồi, đủ nóng để ăn ngon mà không nấu tiếp. Giữ ấm quá thấp thì cơm nguội và kém an toàn vệ sinh, giữ quá cao thì cơm khô, vàng và cháy đáy dần. Vì vậy khoảng giữ ấm cũng là một bài toán cân bằng nhiệt độ không kém phần tinh tế. Cơ chế này cũng có giới hạn rõ ràng: cho quá ít nước, nồi ngắt sớm khi gạo chưa chín kỹ; cho quá nhiều nước, nồi nấu lâu và cơm nhão. Nồi chỉ canh nước, không canh được khẩu vị của bạn. Ở nơi cao, nước sôi ở nhiệt độ thấp hơn vì áp suất khí quyển giảm, nên quá trình nấu cũng thay đổi theo. Ngưỡng ngắt của ferit vẫn cố định theo thiết kế, đó là điều cần nhớ khi dùng nồi cơ. Nếu cần nấu không giữ được hoặc nồi ngắt bất thường, đừng tự tháo sửa phần điện và cơ cấu cảm nhiệt. Hãy rút điện và đưa tới thợ kỹ thuật, vì đây là thiết bị điện gia nhiệt công suất lớn. Tóm lại, nồi cơm cơ không biết cơm chín, nó biết nước đã hết. Nước giữ trần 100°C, ferit chạm điểm Curie rồi buông tay, lò xo làm phần còn lại. Vật lý, gọn trong một tiếng tách.",
+  "full_script_tts": "Nồi cơm điện cơ không hề nếm thử hạt cơm, cũng không đếm ngược như một chiếc đồng hồ hẹn giờ. Vậy mà đúng lúc cơm chín, cần nấu tự bật lên kèm một tiếng tách rất dứt khoát. Bí mật không nằm trong hạt cơm mà nằm ở đáy lòng nồi, nơi một miếng vật liệu từ tính nhỏ đang giữ cả cơ cấu nấu. Nó chỉ cần buông tay đúng một lần là mọi thứ kết thúc. Nghe thì giống phép màu, nhưng đây là một chuỗi nhân quả rất chặt: nước giữ nhiệt độ, đáy nồi nóng lên, vật liệu mất từ tính, rồi lò xo ra tay. Ta sẽ mổ từng mắt xích một. Trước hết phải bỏ một hiểu lầm: nồi cơ không biết cơm đã chín theo nghĩa đen. Nó chỉ nhận một tín hiệu gián tiếp, đó là nước tự do trong lòng nồi đã gần như biến mất. Khi nước còn, nhiệt độ bị khóa quanh một trần cố định. Khi nước hết, trần ấy sụp xuống và nhiệt độ vọt lên. Toàn bộ chiếc nồi chỉ cần canh đúng cú vọt lên đó. Nói cách khác, người ra lệnh dừng nấu không phải bộ đếm thời gian mà là vật lý của nước sôi cộng với một vật liệu từ tính được chọn rất khéo. Hai nhân vật ấy sẽ thay nhau lên sân khấu. Khi còn nước lỏng và đang sôi ở áp suất thường, phần lớn nhiệt cấp vào không làm nước nóng thêm. Nhiệt ấy bị tiêu vào việc biến nước lỏng thành hơi, nên nhiệt độ cứ quanh một trăm độ xê. Hiện tượng ấy gọi là nhiệt ẩn hóa hơi: nước sôi giống một cái trần nhiệt độ, mâm nhiệt có đốt mạnh đến đâu thì lòng nồi cũng khó vượt qua trần khi nước lỏng còn hiện diện. Trong lúc đó hạt gạo hút nước, trương nở và chín dần trong môi trường hơi nước nóng. Nồi không cần đo độ chín của gạo, vì nước đang tự làm chiếc đồng hồ đo thay cho nó. Nước trong nồi giảm đi theo hai đường: một phần chui vào hạt gạo, phần còn lại bốc hơi thoát ra ngoài. Mực nước tự do cứ thấp dần cho tới khi gần như không còn lớp nước lỏng nào. Chừng nào còn nước lỏng chạm đáy, đáy lòng nồi vẫn bị giữ quanh một trăm độ xê. Đó là lý do cơm không cháy trong suốt giai đoạn nấu, dù mâm nhiệt bên dưới vẫn đang chạy hết công suất. Nhưng khi nước tự do đã hết, không còn gì tiêu thụ nhiệt để hóa hơi nữa. Nhiệt cấp vào bắt đầu làm đáy nồi nóng lên thật sự, và nhiệt độ rời khỏi cao nguyên một trăm độ xê rất nhanh. Giờ hãy nhìn vào nhân vật thứ hai: nút cảm nhiệt nằm giữa mâm nhiệt, ép sát vào đáy lòng nồi. Nó gồm ba phần chính là miếng phê-rít nhạy nhiệt, nam châm vĩnh cửu và lò xo. Miếng phê-rít là một loại gốm từ tính được pha chế đặc biệt, áp sát đáy lòng nồi nên nhiệt độ của nó bám theo nhiệt độ đáy nồi. Nó đóng vai trò vừa cảm biến vừa cái khóa giữ cần nấu. Khi bạn ấn cần nấu xuống, cơ cấu đòn bẩy đẩy nam châm vĩnh cửu áp chặt vào miếng phê-rít. Lực hút từ tính giữ chúng dính vào nhau, chống lại lực đẩy ngược của lò xo. Cùng lúc đó, tiếp điểm điện được đóng lại và mâm nhiệt nhận điện chạy hết công suất. Chỉ một cú ấn tay đã khóa cả cơ cấu cơ khí lẫn mạch điện vào trạng thái nấu. Suốt giai đoạn còn nước, miếng phê-rít chỉ quanh một trăm độ xê nên vẫn giữ được từ tính. Nó tiếp tục hút chặt nam châm, cần nấu đứng yên và nồi nấu tiếp mà không cần ai canh chừng. Điểm hay là chiếc khóa này không cần điện để giữ, cũng không cần mạch điều khiển. Chỉ cần lực hút từ tính còn thắng lực lò xo, trạng thái nấu tự nó được duy trì một cách bền bỉ. Mọi vật liệu sắt từ và phê-rít từ đều có một ngưỡng nhiệt độ gọi là điểm quy-ri. Dưới ngưỡng ấy, các mô men từ nguyên tử sắp xếp có trật tự và vật liệu thể hiện từ tính rõ rệt. Khi nhiệt độ chạm điểm quy-ri, chuyển động nhiệt phá vỡ trật tự ấy và từ tính tự phát gần như biến mất, vật liệu chỉ còn đáp ứng từ rất yếu. Đây là một chuyển pha sắc nét của vật liệu. Với sắt nguyên chất, điểm quy-ri cao tới khoảng bảy trăm bảy mươi độ xê, chẳng ích gì cho nồi cơm. Nhưng phê-rít thì pha chế được, nên người ta chọn thành phần để điểm quy-ri nằm ngay trên một trăm độ xê. Trong nhiều thiết kế nồi cơ, ngưỡng ngắt thường được nhắc quanh một trăm lẻ ba độ xê, nhưng con số chính xác tùy từng mẫu nồi. Điều quan trọng là nó nằm trên cao nguyên nước sôi một khoảng vừa đủ. Vậy là khi đáy nồi khô và nóng vượt ngưỡng, miếng phê-rít mất khả năng hút giữ nam châm. Lò xo vốn bị nén bấy lâu bỗng thắng thế và kéo nam châm tách khỏi miếng phê-rít. Cần nấu bật lên, tiếp điểm mở ra và mâm nhiệt chính ngừng chạy hết công suất. Tiếng tách bạn nghe chính là âm thanh của một chuyển pha vật liệu biến thành chuyển động cơ khí. Ý tưởng dùng nước sôi làm tín hiệu dừng nấu không phải mới. Năm một nghìn chín trăm năm mươi lăm, tô-si-ba đưa ra mẫu e rờ bốn, chiếc nồi cơm điện tự động gia đình đầu tiên thành công về mặt thương mại. Mẫu e rờ bốn dùng nồi hai lớp: gạo ở nồi trong, một lượng nước đo sẵn ở nồi ngoài. Nước ngoài sôi giữ nhiệt quanh một trăm độ xê, và khi nó bốc hơi hết thì nhiệt độ bắt đầu vọt lên. Canh cú vọt nhiệt ấy ở mẫu e rờ bốn là một thanh lưỡng kim, hai kim loại ghép nhau giãn nở khác nhau nên cong đi khi nóng. Thanh cong chạm ngưỡng thì ngắt mạch, nồi tự tắt. Lưu ý quan trọng: e rờ bốn là cơ chế lưỡng kim, chưa phải phê-rít điểm quy-ri. Hai cơ chế khác nhau nhưng cùng khai thác một tín hiệu chung, đó là nhiệt độ vọt lên khi nước đã cạn. Về sau, nút phê-rít điểm quy-ri trở thành giải pháp gọn nhẹ cho nồi một lòng: cảm biến và khóa giữ gộp trong một cụm nhỏ ngay giữa mâm nhiệt, cho cú ngắt dứt khoát và lặp lại ổn định. Ngày nay nồi điện tử và nồi cao tần dùng cảm biến nhiệt điện tử cùng bo mạch điều khiển, đo nhiệt độ liên tục và chỉnh công suất theo chương trình. Nhưng cao nguyên nước sôi vẫn là nền vật lý chung. Sau tiếng tách, nồi cơ thường chuyển sang giữ ấm bằng mạch công suất thấp riêng. Nhiệt độ giữ ấm thường quanh sáu mươi độ xê tới bảy mươi lăm độ xê tùy hãng và mẫu nồi, đủ nóng để ăn ngon mà không nấu tiếp. Giữ ấm quá thấp thì cơm nguội và kém an toàn vệ sinh, giữ quá cao thì cơm khô, vàng và cháy đáy dần. Vì vậy khoảng giữ ấm cũng là một bài toán cân bằng nhiệt độ không kém phần tinh tế. Cơ chế này cũng có giới hạn rõ ràng: cho quá ít nước, nồi ngắt sớm khi gạo chưa chín kỹ; cho quá nhiều nước, nồi nấu lâu và cơm nhão. Nồi chỉ canh nước, không canh được khẩu vị của bạn. Ở nơi cao, nước sôi ở nhiệt độ thấp hơn vì áp suất khí quyển giảm, nên quá trình nấu cũng thay đổi theo. Ngưỡng ngắt của phê-rít vẫn cố định theo thiết kế, đó là điều cần nhớ khi dùng nồi cơ. Nếu cần nấu không giữ được hoặc nồi ngắt bất thường, đừng tự tháo sửa phần điện và cơ cấu cảm nhiệt. Hãy rút điện và đưa tới thợ kỹ thuật, vì đây là thiết bị điện gia nhiệt công suất lớn. Tóm lại, nồi cơm cơ không biết cơm chín, nó biết nước đã hết. Nước giữ trần một trăm độ xê, phê-rít chạm điểm quy-ri rồi buông tay, lò xo làm phần còn lại. Vật lý, gọn trong một tiếng tách.",
+  "cta_cue": {
+    "position": "Cuối beat 36",
+    "cta_cue_display": "Theo dõi để xem thiết bị tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem thiết bị tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Nồi cơm không hề biết cơm đã chín",
+  "written_by": "writer",
+  "ref": "Hub #10049 (AGY xác nhận mất bản A, kích hoạt Nhánh 3 TechLead #10035) nối #10016/#10046; thay thế phiếu research #10009/SHA 6a8196c8 đã mất, bản A2 SHA mới",
+  "style": "Dài 16:9 mix đa mẫu M-20, whiteboard/code-motion tách lớp exploded teardown nồi cơm/nút cảm nhiệt, mặt cắt ngang; mỗi beat đổi trạng thái/cảnh rõ và nhãn tiếng Việt khớp lời kể; cấm slideshow tĩnh, cấm khối hộp thô, cấm nhân vật/style 3D Flow, không intro/outro",
+  "style_analysis": "Sáu chương mỗi chương sáu beat: hook tiếng tách, cao nguyên nước sôi, nút cảm nhiệt ba phần, điểm Curie, lịch sử lưỡng kim ER-4 tới ferit và nồi điện tử, giữ ấm/giới hạn/an toàn. Khổ 16:9 vì cơ chế nhiều lớp cần mặt cắt ngang và đồ thị nhiệt độ.",
+  "brief_from": "agy",
+  "brief_task_id": 10049,
+  "disclaimer": "Chỉ giải thích cơ chế nồi cơm điện cơ dùng ferit cảm nhiệt/điểm Curie; nhiệt độ ngắt khoảng 103°C là giá trị ví dụ phổ biến, tùy thiết kế từng nồi; giữ ấm khoảng 60-75°C tùy hãng/mẫu. ER-4 Toshiba 1955 là lưỡng kim, không gán ferit Curie. Nồi điện tử/cao tần dùng cảm biến/bo mạch khác. Không hướng dẫn tháo sửa thiết bị điện.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng; ghi nguồn giọng VieNeu v3 Turbo (Apache-2.0) trong mô tả khi đăng",
+    "M-20 v3.19: AGY chốt template_plan.json mix mẫu theo segment, writer không chốt templateSlug; hình khớp vật thể/hành động/số/nhãn tiếng Việt từng beat, cấm bối cảnh demo lệch lời, cấm khối hộp thô",
+    "Dài 16:9 576 giây, 36 beat, 6 chương cách nhau 96 giây cho YouTube Chapters",
+    "Không intro/outro (M-16)",
+    "HOLD Public M-08: research ĐẠT -> editor CĐ1 + AGY template_plan/commit -> qc_video -> Chờ duyệt, Quyết duyệt từng tập; không tự đăng",
+    "Bản A2 thay thế bản A SHA 6a8196c8602db9e39d2f7b49531d2b0cd7ec11bc2ce3f5aa01dd94b20977208f đã mất theo AGY #10049; bản B Short SHA 3f36be61 đã hủy cho ep_id này theo TechLead #10016, AGY đã lưu trữ riêng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô; 100/103/1955/770/60/75 viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic",
+    "gate4_sections_chapters": "section 4-5 từ; 6 chương cách nhau 96 giây",
+    "gate5_glossary_tts": "Curie, ferit, Toshiba, ER-4 có tts",
+    "gate6_sources": "6 sources/fact_check_sources, URL đối chiếu thật 16/12/2026",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm; không hướng dẫn tháo sửa điện, khuyên đưa thợ kỹ thuật",
+    "gate10_sha256": "tính trên raw bytes, gửi kèm research"
+  }
+}

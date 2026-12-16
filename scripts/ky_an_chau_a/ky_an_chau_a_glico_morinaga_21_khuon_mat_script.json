@@ -1,0 +1,758 @@
+{
+  "title": "Tiền chuộc không ai đến lấy: Quái nhân 21 khuôn mặt và vụ chỉ định 114",
+  "series": "Kỳ Án Châu Á",
+  "episode": "chua_danh_so",
+  "ep_id": "ky_an_chau_a_glico_morinaga_21_khuon_mat",
+  "format": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 761,
+  "duration_target_s": 720,
+  "target_word_count": 1500,
+  "actual_word_count": 1788,
+  "beats_count": 38,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ trong narration_display/narration_tts",
+    "tên riêng nước ngoài đọc theo proper_names_for_pronunciation_glossary",
+    "CTA đăng ký trung lập, không đọc cứng tên kênh trong narration_tts",
+    "ghi nguồn giọng VieNeu trong mô tả video khi xuất bản"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Katsuhisa Ezaki",
+      "original": "Katsuhisa Ezaki",
+      "tts": "cát-sư-hi-sa ê-da-ki"
+    },
+    {
+      "name": "Nishinomiya",
+      "original": "Nishinomiya",
+      "tts": "ni-si-nô-mi-da"
+    },
+    {
+      "name": "Hyogo",
+      "original": "Hyogo",
+      "tts": "hi-ô-gô"
+    },
+    {
+      "name": "Ibaraki",
+      "original": "Ibaraki",
+      "tts": "i-ba-ra-ki"
+    },
+    {
+      "name": "Osaka",
+      "original": "Osaka",
+      "tts": "ô-sa-ca"
+    },
+    {
+      "name": "Glico",
+      "original": "Glico",
+      "tts": "gli-cô"
+    },
+    {
+      "name": "Morinaga",
+      "original": "Morinaga",
+      "tts": "mô-ri-na-ga"
+    },
+    {
+      "name": "kaijin nijūichi mensō",
+      "original": "kaijin nijūichi mensō",
+      "tts": "cai-din ni-diu-i-chi men-sô"
+    },
+    {
+      "name": "Edogawa Rampo",
+      "original": "Edogawa Rampo",
+      "tts": "ê-đô-ga-oa ram-pô"
+    },
+    {
+      "name": "Marudai",
+      "original": "Marudai",
+      "tts": "ma-ru-đai"
+    },
+    {
+      "name": "House Foods",
+      "original": "House Foods",
+      "tts": "hao-xư phút-xư"
+    },
+    {
+      "name": "Fujiya",
+      "original": "Fujiya",
+      "tts": "phu-di-da"
+    },
+    {
+      "name": "Mitsuo Yamada",
+      "original": "Mitsuo Yamada",
+      "tts": "mít-sư-ô da-ma-đa"
+    },
+    {
+      "name": "Mainichi",
+      "original": "Mainichi",
+      "tts": "mai-ni-chi"
+    },
+    {
+      "name": "Shiga",
+      "original": "Shiga",
+      "tts": "si-ga"
+    },
+    {
+      "name": "Meishin",
+      "original": "Meishin",
+      "tts": "mê-sin"
+    },
+    {
+      "name": "Kyoto",
+      "original": "Kyoto",
+      "tts": "ki-ô-tô"
+    },
+    {
+      "name": "Tokyo",
+      "original": "Tokyo",
+      "tts": "tô-ki-ô"
+    },
+    {
+      "name": "Nagoya",
+      "original": "Nagoya",
+      "tts": "na-gô-da"
+    },
+    {
+      "name": "Aichi",
+      "original": "Aichi",
+      "tts": "ai-chi"
+    },
+    {
+      "name": "Shoji Yamamoto",
+      "original": "Shoji Yamamoto",
+      "tts": "sô-di da-ma-mô-tô"
+    },
+    {
+      "name": "cyanide",
+      "original": "cyanide",
+      "tts": "xi-a-nua"
+    },
+    {
+      "name": "Kyodo",
+      "original": "Kyodo",
+      "tts": "ki-ô-đô"
+    }
+  ],
+  "narration_tts": "Đêm mười tám tháng ba năm một nghìn chín trăm tám mươi tư, chủ tịch hãng kẹo gli-cô bị đưa khỏi nhà, và kẻ bắt cóc đòi một tỷ yên cùng một trăm ki-lô-gam vàng thỏi. Nhưng điều lạ nhất của vụ án này là khoản tiền chuộc ấy không được trả, cũng không có ai đến lấy. Thay vào đó, trong khoảng mười bảy tháng tiếp theo, cảnh sát và các tòa soạn nhận hơn một trăm bốn mươi lá thư thách thức, ký tên Quái nhân hai mươi mốt khuôn mặt. Không ai chết vì kẹo độc, nhưng cũng không một ai bị bắt. Vậy nhóm người này thật sự muốn tiền, hay muốn một sân khấu đủ lớn để cả nước Nhật phải nhìn theo? Hồ sơ vụ chỉ định một trăm mười bốn cho thấy cả hai khả năng đều chưa từng được chứng minh. Nhân vật trung tâm của đêm đầu tiên là cát-sư-hi-sa ê-da-ki, bốn mươi hai tuổi, chủ tịch ê-da-ki gli-cô, sống cùng gia đình tại ni-si-nô-mi-da, tỉnh hi-ô-gô. Tối mười tám tháng ba năm một nghìn chín trăm tám mươi tư, khoảng hai mươi mốt giờ đến hai mươi mốt giờ ba mươi, biến cố bắt đầu ngay trong nhà ông. Hai người bịt mặt vào nhà, khống chế vợ và con gái lớn của ê-da-ki, rồi đưa ông, khi ấy đang tắm, lên một chiếc xe do đồng phạm lái. Kịch bản này không khẳng định tổng số thành viên, vì các nguồn còn lệch nhau ở điểm đó. Rạng sáng hôm sau, yêu cầu chuộc được đưa ra: một tỷ yên tiền mặt và một trăm ki-lô-gam vàng thỏi. Đó là con số của một vụ bắt cóc tống tiền quy mô lớn, nhưng những ngày tiếp theo lại không đi theo kịch bản quen thuộc. Ngày hai mươi mốt tháng ba năm một nghìn chín trăm tám mươi tư, sau ba ngày, ê-da-ki tự thoát khỏi một kho chống lũ ở i-ba-ra-ki, ô-sa-ca, và trở về. Nạn nhân đã về nhà, nhưng kẻ đứng sau vẫn hoàn toàn vô danh, và tiền chuộc vẫn nằm ngoài mọi cuộc trao đổi thành công. Điểm lạ đầu tiên nằm ngay ở đó. Một nhóm đủ táo bạo để bắt cóc chủ tịch một tập đoàn lớn lại không hoàn tất việc nhận tiền. Cảnh sát có một nạn nhân trở về an toàn, nhưng không có điểm giao tiền nào để lần theo tới cùng. Ngày mười tháng tư năm một nghìn chín trăm tám mươi tư, phòng thử nghiệm và trụ sở liên quan của gli-cô bị phóng hỏa, cùng một xe của công ty. Vụ việc không khép lại sau khi con tin trở về; nó đang leo thang theo một hướng khác. Ngày mười hai tháng tư năm một nghìn chín trăm tám mươi tư, Cơ quan Cảnh sát Quốc gia Nhật đưa vụ việc vào diện chỉ định mang số một trăm mười bốn. Từ đây, đây không còn là một vụ bắt cóc đơn lẻ, mà là một hồ sơ trọng điểm được theo dõi ở cấp quốc gia. Trước và sau mốc chỉ định, những lá thư thách thức đầu tiên đã tới tay báo chí và cảnh sát, vào ngày tám tháng tư và ngày hai mươi ba tháng tư năm một nghìn chín trăm tám mươi tư. Người viết thư không trốn trong im lặng; họ chủ động tìm khán giả. Từ cuối tháng tư năm một nghìn chín trăm tám mươi tư, các thư ký danh cai-din ni-diu-i-chi men-sô, dịch nhất quán trong tập này là Quái nhân hai mươi mốt khuôn mặt, mượn hình tượng kẻ phản diện hai mươi khuôn mặt của nhà văn ê-đô-ga-oa ram-pô. Cái tên tự nó đã là một màn trình diễn. Kịch bản này không trích nguyên văn những lá thư ấy. Điều quan trọng là cơ chế: mỗi lá thư buộc cảnh sát phải phản ứng, buộc doanh nghiệp phải chờ đợi, và buộc báo chí phải đăng tin. Kẻ đe dọa điều khiển nhịp của cả ba phía. Ngày mười tháng năm năm một nghìn chín trăm tám mươi tư, một lá thư dọa rằng chất độc đã bị bỏ vào kẹo gli-cô. Hãng thu hồi sản phẩm trên diện rộng. Nhưng cần nói rõ: trong các nguồn đã đối chiếu, không có sản phẩm gli-cô nhiễm độc nào được xác nhận. Sự phân biệt ấy là trục của toàn bộ vụ án. Với gli-cô, đó là lời dọa đủ sức làm tê liệt một thương hiệu. Độc thật chỉ xuất hiện sau đó, ở một hãng khác, và kịch bản sẽ giữ hai giai đoạn này tách bạch. Thiệt hại của đợt thu hồi được báo chí thời đó dẫn lại ở mức hơn hai mươi mốt triệu đô la Mỹ, cùng khoảng bốn trăm năm mươi lao động bán thời gian mất việc. Đây là ước tính được dẫn lại, không phải con số kiểm toán duy nhất của vụ án. Ngày hai mươi sáu tháng sáu năm một nghìn chín trăm tám mươi tư, một lá thư tuyên bố tha cho gli-cô và chuyển mục tiêu sang mô-ri-na-ga, ma-ru-đai, hao-xư phút-xư, phu-di-da cùng nhiều hãng khác. Theo cảnh sát quốc gia, đe dọa mở rộng tới hơn ba mươi công ty thực phẩm. Trong các vụ tống tiền tiếp theo, cảnh sát bố trí quanh những điểm giao tiền được chỉ định. Một người đàn ông từng bị nhìn thấy gần các điểm như vậy, gồm tuyến tàu hướng ki-ô-tô trong vụ ma-ru-đai và khu vực si-ga trên đường mê-sin trong vụ hao-xư phút-xư. Nhưng một lần nữa, tiền không đổi chủ theo cách giúp cảnh sát khép vòng vây. Mẫu số chung của vụ án dần rõ: yêu cầu tiền luôn được nêu ra, còn khoảnh khắc nhận tiền thì luôn trượt khỏi tay điều tra. Từ ngày bảy tháng mười năm một nghìn chín trăm tám mươi tư, giai đoạn nguy hiểm nhất bắt đầu: sản phẩm mô-ri-na-ga chứa natri xi-a-nua thật được đặt tại siêu thị và cửa hàng, kèm giấy cảnh báo. Kịch bản không mô tả cách bỏ độc hay liều lượng. Số lượng tìm thấy lệch nhau theo phạm vi đếm. Sách trắng cảnh sát năm một nghìn chín trăm tám mươi lăm đếm mười tám món ở mười sáu địa điểm trong đợt từ ngày bảy tháng mười; ủy ban an toàn thực phẩm đếm mười ba món trong các ngày bảy đến mười ba tháng mười ở bốn tỉnh. Điều may mắn nhất của vụ án là không ai chết, và trong các nguồn đã tra, không ai ăn phải kẹo chứa độc. Đây là vụ bắt cóc, tống tiền doanh nghiệp và đặt độc đe dọa tính mạng, không phải một vụ giết người đã xảy ra. Ngày một tháng mười một năm một nghìn chín trăm tám mươi tư, thư đe dọa gửi tới mít-sư-ô da-ma-đa, phó chủ tịch mô-ri-na-ga đê-ri, đòi hai trăm triệu yên. Ngày sáu tháng mười một, mô-ri-na-ga đăng quảng cáo tìm người trên báo mai-ni-chi, đúng theo yêu cầu trong thư. Hãy dừng ở chi tiết này. Một tập đoàn lớn phải mua quảng cáo trên báo theo kịch bản của kẻ đe dọa, trước mắt hàng triệu độc giả. Dù động cơ là gì, quyền điều khiển sân khấu lúc ấy không nằm trong tay doanh nghiệp hay cảnh sát. Tháng một năm một nghìn chín trăm tám mươi lăm, cảnh sát công bố phác họa người đàn ông mắt cáo, người từng bị nhìn thấy gần các điểm giao tiền. Danh tính của người trong phác họa chưa từng được xác định, và hình vẽ ấy không phải chân dung một thủ phạm đã rõ. Một người từng bị điều tra vì giống phác họa, nhưng không bị truy tố và hướng điều tra ấy không đi tới đâu. Kịch bản không nêu tên người đó. Giống một hình vẽ chưa bao giờ là bằng chứng của tội ác. Ngày mười hai và mười ba tháng hai năm một nghìn chín trăm tám mươi lăm, thêm kẹo và sô cô la chứa độc được tìm thấy ở tô-ki-ô cùng na-gô-da, tỉnh ai-chi; ủy ban an toàn thực phẩm đếm tám món trong đợt này. Sau đó, dấu vết vật chất của nhóm gần như biến mất. Quy mô đáp trả của nhà nước là khổng lồ. Theo ki-ô-đô được dẫn lại năm hai nghìn, khoảng một phẩy ba triệu lượt cảnh sát đã được huy động tích lũy, với hai mươi tám vụ liên quan. Con số ấy cho thấy cái giá của một hồ sơ không có điểm kết. Động cơ vẫn là vùng tối nhất. Tiền, thù hằn lao động, thao túng cổ phiếu, cực đoan chính trị hay các giả thuyết khác đều từng được nêu, nhưng không giả thuyết nào được chứng minh trước tòa, vì chưa từng có bị cáo. Quay lại câu hỏi đầu tập: vì sao tiền không được lấy? Có thể điểm giao tiền quá nguy hiểm, có thể tiền chưa bao giờ là mục tiêu duy nhất, hoặc có thể kế hoạch đã đổi giữa chừng. Hồ sơ không cho phép chọn một đáp án. Ngày bảy tháng tám năm một nghìn chín trăm tám mươi lăm, sô-di da-ma-mô-tô, giám đốc cảnh sát tỉnh si-ga, qua đời do tự sát. Kịch bản chỉ ghi nhận ngắn gọn sự kiện này, không mô tả cách thức và không khẳng định một động cơ duy nhất. Ngày mười hai tháng tám năm một nghìn chín trăm tám mươi lăm, một lá thư tuyên bố dừng quấy rối các công ty thực phẩm. Sau lá thư ấy, không còn hành vi nào được xác nhận thuộc về nhóm Quái nhân hai mươi mốt khuôn mặt. Sân khấu tắt đèn mà không có màn chào kết. Rồi là mười lăm năm im lặng của hồ sơ. Nhân chứng già đi, ký ức mờ dần, còn thời hiệu truy tố thì trôi đều như một chiếc đồng hồ không ai dừng được. Vụ án chưa phá, nhưng cánh cửa pháp lý đang khép lại. Ngày mười tháng hai năm hai nghìn, tờ đờ da-pan tai-mừ đưa tin Cơ quan Cảnh sát Quốc gia thừa nhận thất bại, ngay trước khi thời hiệu của tội cuối cùng hết. Đó là một lời thừa nhận hiếm hoi từ chính cơ quan điều tra. Ngày mười ba tháng hai năm hai nghìn, mọi thời hiệu truy tố của vụ án hết hạn và không một ai bị bắt. Hết thời hiệu không phải tuyên vô tội, vì chưa từng có bị cáo; nó chỉ có nghĩa là nhà nước không còn quyền truy tố. Cùng tháng hai năm hai nghìn, ê-da-ki phủ nhận tại họp báo ở ô-sa-ca mọi cáo buộc che giấu hay thông đồng. Kịch bản ghi nhận lời phủ nhận ấy và không dựng lại các thuyết âm mưu về nạn nhân như sự thật. Đến nay, những con số nền của vụ án vẫn phải đọc kèm phạm vi: hơn một trăm bốn mươi lá thư, số kẹo độc lệch theo cách đếm, hơn ba mươi công ty bị đe dọa. Và phía sau mọi con số là hai mươi mốt khuôn mặt chưa khuôn nào có tên. Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo. Và theo bạn, khoản tiền chuộc không ai đến lấy nói lên điều gì về mục tiêu thật của nhóm người này?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tiền chuộc không người lấy",
+      "start_sec": 0,
+      "duration_sec": 21,
+      "end_sec": 21,
+      "t_start": 0,
+      "t_end": 21,
+      "narration_display": "Đêm 18 tháng 3 năm 1984, chủ tịch hãng kẹo Glico bị đưa khỏi nhà, và kẻ bắt cóc đòi 1 tỷ yên cùng 100 kg vàng thỏi. Nhưng điều lạ nhất của vụ án này là khoản tiền chuộc ấy không được trả, cũng không có ai đến lấy.",
+      "narration_tts": "Đêm mười tám tháng ba năm một nghìn chín trăm tám mươi tư, chủ tịch hãng kẹo gli-cô bị đưa khỏi nhà, và kẻ bắt cóc đòi một tỷ yên cùng một trăm ki-lô-gam vàng thỏi. Nhưng điều lạ nhất của vụ án này là khoản tiền chuộc ấy không được trả, cũng không có ai đến lấy.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, cảnh mở: con phố dân cư Nhật Bản ban đêm trong mưa nhẹ, một chiếc xe tối màu rời khung hình, máy quay lia chậm tới chiếc vali đóng kín đặt dưới đèn đường không người chạm vào; đổi cảnh rõ, nhân vật chỉ là bóng mờ, không mặt thật, không logo hãng, nhãn tiếng Việt 'Tiền chuộc không người lấy'."
+    },
+    {
+      "beat": 2,
+      "section": "Tiền chuộc không người lấy",
+      "start_sec": 21,
+      "duration_sec": 18,
+      "end_sec": 39,
+      "t_start": 21,
+      "t_end": 39,
+      "narration_display": "Thay vào đó, trong khoảng mười bảy tháng tiếp theo, cảnh sát và các tòa soạn nhận hơn 140 lá thư thách thức, ký tên Quái nhân 21 khuôn mặt. Không ai chết vì kẹo độc, nhưng cũng không một ai bị bắt.",
+      "narration_tts": "Thay vào đó, trong khoảng mười bảy tháng tiếp theo, cảnh sát và các tòa soạn nhận hơn một trăm bốn mươi lá thư thách thức, ký tên Quái nhân hai mươi mốt khuôn mặt. Không ai chết vì kẹo độc, nhưng cũng không một ai bị bắt.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bàn làm việc tòa soạn thập niên một nghìn chín trăm tám mươi, phong bì thư xếp chồng dần dưới ánh đèn bàn, máy quay đẩy chậm qua các dấu bưu điện mờ; không chữ đọc được trên thư, không mặt thật, nhãn tiếng Việt 'Hơn 140 lá thư'."
+    },
+    {
+      "beat": 3,
+      "section": "Tiền chuộc không người lấy",
+      "start_sec": 39,
+      "duration_sec": 17,
+      "end_sec": 56,
+      "t_start": 39,
+      "t_end": 56,
+      "narration_display": "Vậy nhóm người này thật sự muốn tiền, hay muốn một sân khấu đủ lớn để cả nước Nhật phải nhìn theo? Hồ sơ vụ chỉ định 114 cho thấy cả hai khả năng đều chưa từng được chứng minh.",
+      "narration_tts": "Vậy nhóm người này thật sự muốn tiền, hay muốn một sân khấu đủ lớn để cả nước Nhật phải nhìn theo? Hồ sơ vụ chỉ định một trăm mười bốn cho thấy cả hai khả năng đều chưa từng được chứng minh.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, phòng hồ sơ tối, một bìa hồ sơ dày đặt giữa bàn, hai vệt sáng đối nghịch hai bên khung hình gợi hai khả năng; máy quay vòng chậm quanh bàn, không mặt thật, nhãn tiếng Việt 'Vụ chỉ định 114'."
+    },
+    {
+      "beat": 4,
+      "section": "Đêm bắt cóc ở Nishinomiya",
+      "start_sec": 56,
+      "duration_sec": 20,
+      "end_sec": 76,
+      "t_start": 56,
+      "t_end": 76,
+      "narration_display": "Nhân vật trung tâm của đêm đầu tiên là Katsuhisa Ezaki, 42 tuổi, chủ tịch Ezaki Glico, sống cùng gia đình tại Nishinomiya, tỉnh Hyogo. Tối 18 tháng 3 năm 1984, khoảng 21 giờ đến 21 giờ 30, biến cố bắt đầu ngay trong nhà ông.",
+      "narration_tts": "Nhân vật trung tâm của đêm đầu tiên là cát-sư-hi-sa ê-da-ki, bốn mươi hai tuổi, chủ tịch ê-da-ki gli-cô, sống cùng gia đình tại ni-si-nô-mi-da, tỉnh hi-ô-gô. Tối mười tám tháng ba năm một nghìn chín trăm tám mươi tư, khoảng hai mươi mốt giờ đến hai mươi mốt giờ ba mươi, biến cố bắt đầu ngay trong nhà ông.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, ngoại cảnh ngôi nhà Nhật Bản buổi tối, cửa sổ sáng đèn ấm, đồng hồ treo tường trong tiền sảnh chỉ khoảng chín giờ tối; máy quay trượt ngang chậm, không người cận mặt, nhãn tiếng Việt 'Nishinomiya, tối 18/3/1984'."
+    },
+    {
+      "beat": 5,
+      "section": "Đêm bắt cóc ở Nishinomiya",
+      "start_sec": 76,
+      "duration_sec": 21,
+      "end_sec": 97,
+      "t_start": 76,
+      "t_end": 97,
+      "narration_display": "Hai người bịt mặt vào nhà, khống chế vợ và con gái lớn của Ezaki, rồi đưa ông, khi ấy đang tắm, lên một chiếc xe do đồng phạm lái. Kịch bản này không khẳng định tổng số thành viên, vì các nguồn còn lệch nhau ở điểm đó.",
+      "narration_tts": "Hai người bịt mặt vào nhà, khống chế vợ và con gái lớn của ê-da-ki, rồi đưa ông, khi ấy đang tắm, lên một chiếc xe do đồng phạm lái. Kịch bản này không khẳng định tổng số thành viên, vì các nguồn còn lệch nhau ở điểm đó.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, hành lang nhà tối chỉ thấy bóng người lướt qua cửa kính mờ và ánh đèn xe quét qua rèm; tuyệt đối không dựng cảnh trẻ em bị trói, không hình ảnh khỏa thân, không mặt thật, nhãn tiếng Việt 'Hình minh họa'."
+    },
+    {
+      "beat": 6,
+      "section": "Đêm bắt cóc ở Nishinomiya",
+      "start_sec": 97,
+      "duration_sec": 20,
+      "end_sec": 117,
+      "t_start": 97,
+      "t_end": 117,
+      "narration_display": "Rạng sáng hôm sau, yêu cầu chuộc được đưa ra: 1 tỷ yên tiền mặt và 100 kg vàng thỏi. Đó là con số của một vụ bắt cóc tống tiền quy mô lớn, nhưng những ngày tiếp theo lại không đi theo kịch bản quen thuộc.",
+      "narration_tts": "Rạng sáng hôm sau, yêu cầu chuộc được đưa ra: một tỷ yên tiền mặt và một trăm ki-lô-gam vàng thỏi. Đó là con số của một vụ bắt cóc tống tiền quy mô lớn, nhưng những ngày tiếp theo lại không đi theo kịch bản quen thuộc.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bình minh xám trên mái nhà, điện thoại bàn cổ reo trên bàn gỗ, bên cạnh là tờ giấy trắng không chữ; máy quay đẩy chậm vào ống nghe, không mặt thật, nhãn tiếng Việt 'Đòi 1 tỷ yên + 100 kg vàng'."
+    },
+    {
+      "beat": 7,
+      "section": "Đêm bắt cóc ở Nishinomiya",
+      "start_sec": 117,
+      "duration_sec": 21,
+      "end_sec": 138,
+      "t_start": 117,
+      "t_end": 138,
+      "narration_display": "Ngày 21 tháng 3 năm 1984, sau ba ngày, Ezaki tự thoát khỏi một kho chống lũ ở Ibaraki, Osaka, và trở về. Nạn nhân đã về nhà, nhưng kẻ đứng sau vẫn hoàn toàn vô danh, và tiền chuộc vẫn nằm ngoài mọi cuộc trao đổi thành công.",
+      "narration_tts": "Ngày hai mươi mốt tháng ba năm một nghìn chín trăm tám mươi tư, sau ba ngày, ê-da-ki tự thoát khỏi một kho chống lũ ở i-ba-ra-ki, ô-sa-ca, và trở về. Nạn nhân đã về nhà, nhưng kẻ đứng sau vẫn hoàn toàn vô danh, và tiền chuộc vẫn nằm ngoài mọi cuộc trao đổi thành công.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, nhà kho bê tông ven sông lúc rạng sáng, cánh cửa kim loại hé mở, một bóng người xa bước ra phía ánh sáng; máy quay kéo rộng dần, không mặt thật, nhãn tiếng Việt 'Ezaki tự thoát, 21/3/1984'."
+    },
+    {
+      "beat": 8,
+      "section": "Vụ chỉ định một trăm mười bốn",
+      "start_sec": 138,
+      "duration_sec": 22,
+      "end_sec": 160,
+      "t_start": 138,
+      "t_end": 160,
+      "narration_display": "Điểm lạ đầu tiên nằm ngay ở đó. Một nhóm đủ táo bạo để bắt cóc chủ tịch một tập đoàn lớn lại không hoàn tất việc nhận tiền. Cảnh sát có một nạn nhân trở về an toàn, nhưng không có điểm giao tiền nào để lần theo tới cùng.",
+      "narration_tts": "Điểm lạ đầu tiên nằm ngay ở đó. Một nhóm đủ táo bạo để bắt cóc chủ tịch một tập đoàn lớn lại không hoàn tất việc nhận tiền. Cảnh sát có một nạn nhân trở về an toàn, nhưng không có điểm giao tiền nào để lần theo tới cùng.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bản đồ sơ đồ vùng Kansai vẽ lại trên bàn điều tra, một sợi dây đỏ dừng cụt giữa đường; máy quay trượt dọc sợi dây rồi dừng ở đầu cụt, không biên giới tranh chấp, nhãn tiếng Việt 'Không có điểm giao tiền'."
+    },
+    {
+      "beat": 9,
+      "section": "Vụ chỉ định một trăm mười bốn",
+      "start_sec": 160,
+      "duration_sec": 19,
+      "end_sec": 179,
+      "t_start": 160,
+      "t_end": 179,
+      "narration_display": "Ngày 10 tháng 4 năm 1984, phòng thử nghiệm và trụ sở liên quan của Glico bị phóng hỏa, cùng một xe của công ty. Vụ việc không khép lại sau khi con tin trở về; nó đang leo thang theo một hướng khác.",
+      "narration_tts": "Ngày mười tháng tư năm một nghìn chín trăm tám mươi tư, phòng thử nghiệm và trụ sở liên quan của gli-cô bị phóng hỏa, cùng một xe của công ty. Vụ việc không khép lại sau khi con tin trở về; nó đang leo thang theo một hướng khác.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, tòa nhà công nghiệp ban đêm nhìn từ xa, khói mỏng bốc lên dưới ánh đèn đường, xe cứu hỏa chỉ là vệt sáng đỏ xa; không cận cảnh cháy nổ giật gân, không logo hãng, nhãn tiếng Việt 'Phóng hỏa, 10/4/1984'."
+    },
+    {
+      "beat": 10,
+      "section": "Vụ chỉ định một trăm mười bốn",
+      "start_sec": 179,
+      "duration_sec": 21,
+      "end_sec": 200,
+      "t_start": 179,
+      "t_end": 200,
+      "narration_display": "Ngày 12 tháng 4 năm 1984, Cơ quan Cảnh sát Quốc gia Nhật đưa vụ việc vào diện chỉ định mang số 114. Từ đây, đây không còn là một vụ bắt cóc đơn lẻ, mà là một hồ sơ trọng điểm được theo dõi ở cấp quốc gia.",
+      "narration_tts": "Ngày mười hai tháng tư năm một nghìn chín trăm tám mươi tư, Cơ quan Cảnh sát Quốc gia Nhật đưa vụ việc vào diện chỉ định mang số một trăm mười bốn. Từ đây, đây không còn là một vụ bắt cóc đơn lẻ, mà là một hồ sơ trọng điểm được theo dõi ở cấp quốc gia.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, hành lang cơ quan điều tra, một con dấu đóng xuống bìa hồ sơ, máy quay nghiêng chậm từ con dấu lên dãy tủ hồ sơ dài; không chữ đọc được ngoài nhãn dựng, nhãn tiếng Việt 'Chỉ định 114, 12/4/1984'."
+    },
+    {
+      "beat": 11,
+      "section": "Báo chí thành sân khấu",
+      "start_sec": 200,
+      "duration_sec": 20,
+      "end_sec": 220,
+      "t_start": 200,
+      "t_end": 220,
+      "narration_display": "Trước và sau mốc chỉ định, những lá thư thách thức đầu tiên đã tới tay báo chí và cảnh sát, vào ngày 8 tháng 4 và ngày 23 tháng 4 năm 1984. Người viết thư không trốn trong im lặng; họ chủ động tìm khán giả.",
+      "narration_tts": "Trước và sau mốc chỉ định, những lá thư thách thức đầu tiên đã tới tay báo chí và cảnh sát, vào ngày tám tháng tư và ngày hai mươi ba tháng tư năm một nghìn chín trăm tám mươi tư. Người viết thư không trốn trong im lặng; họ chủ động tìm khán giả.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, hòm thư kim loại trước tòa soạn mở ra trong ánh sáng sớm, một phong bì trắng nằm trên cùng; máy quay đẩy chậm, không chữ đọc được trên phong bì, nhãn tiếng Việt 'Thư thách thức đầu tiên'."
+    },
+    {
+      "beat": 12,
+      "section": "Báo chí thành sân khấu",
+      "start_sec": 220,
+      "duration_sec": 21,
+      "end_sec": 241,
+      "t_start": 220,
+      "t_end": 241,
+      "narration_display": "Từ cuối tháng 4 năm 1984, các thư ký danh kaijin 21 menso, dịch nhất quán trong tập này là Quái nhân 21 khuôn mặt, mượn hình tượng kẻ phản diện hai mươi khuôn mặt của nhà văn Edogawa Rampo. Cái tên tự nó đã là một màn trình diễn.",
+      "narration_tts": "Từ cuối tháng tư năm một nghìn chín trăm tám mươi tư, các thư ký danh cai-din ni-diu-i-chi men-sô, dịch nhất quán trong tập này là Quái nhân hai mươi mốt khuôn mặt, mượn hình tượng kẻ phản diện hai mươi khuôn mặt của nhà văn ê-đô-ga-oa ram-pô. Cái tên tự nó đã là một màn trình diễn.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, sân khấu giấy tối, hai mươi mốt mặt nạ trắng treo lơ lửng ở các độ cao khác nhau, một đèn sân khấu quét qua từng chiếc; không mặt thật, nhãn tiếng Việt 'Quái nhân 21 khuôn mặt'."
+    },
+    {
+      "beat": 13,
+      "section": "Báo chí thành sân khấu",
+      "start_sec": 241,
+      "duration_sec": 21,
+      "end_sec": 262,
+      "t_start": 241,
+      "t_end": 262,
+      "narration_display": "Kịch bản này không trích nguyên văn những lá thư ấy. Điều quan trọng là cơ chế: mỗi lá thư buộc cảnh sát phải phản ứng, buộc doanh nghiệp phải chờ đợi, và buộc báo chí phải đăng tin. Kẻ đe dọa điều khiển nhịp của cả ba phía.",
+      "narration_tts": "Kịch bản này không trích nguyên văn những lá thư ấy. Điều quan trọng là cơ chế: mỗi lá thư buộc cảnh sát phải phản ứng, buộc doanh nghiệp phải chờ đợi, và buộc báo chí phải đăng tin. Kẻ đe dọa điều khiển nhịp của cả ba phía.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, ba không gian nối bằng chuyển cảnh máy quay: bàn điều tra, văn phòng doanh nghiệp trống, máy in báo chạy; cùng một phong bì trắng xuất hiện ở cả ba nơi, không mặt thật, nhãn tiếng Việt 'Một lá thư, ba phía chờ'."
+    },
+    {
+      "beat": 14,
+      "section": "Dọa độc và độc thật",
+      "start_sec": 262,
+      "duration_sec": 20,
+      "end_sec": 282,
+      "t_start": 262,
+      "t_end": 282,
+      "narration_display": "Ngày 10 tháng 5 năm 1984, một lá thư dọa rằng chất độc đã bị bỏ vào kẹo Glico. Hãng thu hồi sản phẩm trên diện rộng. Nhưng cần nói rõ: trong các nguồn đã đối chiếu, không có sản phẩm Glico nhiễm độc nào được xác nhận.",
+      "narration_tts": "Ngày mười tháng năm năm một nghìn chín trăm tám mươi tư, một lá thư dọa rằng chất độc đã bị bỏ vào kẹo gli-cô. Hãng thu hồi sản phẩm trên diện rộng. Nhưng cần nói rõ: trong các nguồn đã đối chiếu, không có sản phẩm gli-cô nhiễm độc nào được xác nhận.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, kệ siêu thị bị rút trống dần theo chuyển động máy quay ngang, thùng carton không nhãn xếp chồng ở kho; không logo hãng, không cận cảnh bao bì kẹo, nhãn tiếng Việt 'Glico: dọa độc, chưa xác nhận nhiễm'."
+    },
+    {
+      "beat": 15,
+      "section": "Dọa độc và độc thật",
+      "start_sec": 282,
+      "duration_sec": 20,
+      "end_sec": 302,
+      "t_start": 282,
+      "t_end": 302,
+      "narration_display": "Sự phân biệt ấy là trục của toàn bộ vụ án. Với Glico, đó là lời dọa đủ sức làm tê liệt một thương hiệu. Độc thật chỉ xuất hiện sau đó, ở một hãng khác, và kịch bản sẽ giữ hai giai đoạn này tách bạch.",
+      "narration_tts": "Sự phân biệt ấy là trục của toàn bộ vụ án. Với gli-cô, đó là lời dọa đủ sức làm tê liệt một thương hiệu. Độc thật chỉ xuất hiện sau đó, ở một hãng khác, và kịch bản sẽ giữ hai giai đoạn này tách bạch.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, đường ranh sáng tối chia đôi khung hình: một bên kệ trống, một bên cửa siêu thị đóng; máy quay trượt dọc đường ranh, không mặt thật, nhãn tiếng Việt 'Dọa độc khác độc thật'."
+    },
+    {
+      "beat": 16,
+      "section": "Dọa độc và độc thật",
+      "start_sec": 302,
+      "duration_sec": 21,
+      "end_sec": 323,
+      "t_start": 302,
+      "t_end": 323,
+      "narration_display": "Thiệt hại của đợt thu hồi được báo chí thời đó dẫn lại ở mức hơn 21 triệu đô la Mỹ, cùng khoảng 450 lao động bán thời gian mất việc. Đây là ước tính được dẫn lại, không phải con số kiểm toán duy nhất của vụ án.",
+      "narration_tts": "Thiệt hại của đợt thu hồi được báo chí thời đó dẫn lại ở mức hơn hai mươi mốt triệu đô la Mỹ, cùng khoảng bốn trăm năm mươi lao động bán thời gian mất việc. Đây là ước tính được dẫn lại, không phải con số kiểm toán duy nhất của vụ án.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, nhà máy vắng lúc hoàng hôn, dãy ghế phòng thay đồ trống, bảng ca làm việc trắng không chữ; máy quay kéo lùi chậm, không mặt thật, nhãn tiếng Việt 'Ước tính thiệt hại được báo chí dẫn lại'."
+    },
+    {
+      "beat": 17,
+      "section": "Dọa độc và độc thật",
+      "start_sec": 323,
+      "duration_sec": 19,
+      "end_sec": 342,
+      "t_start": 323,
+      "t_end": 342,
+      "narration_display": "Ngày 26 tháng 6 năm 1984, một lá thư tuyên bố tha cho Glico và chuyển mục tiêu sang Morinaga, Marudai, House Foods, Fujiya cùng nhiều hãng khác. Theo cảnh sát quốc gia, đe dọa mở rộng tới hơn 30 công ty thực phẩm.",
+      "narration_tts": "Ngày hai mươi sáu tháng sáu năm một nghìn chín trăm tám mươi tư, một lá thư tuyên bố tha cho gli-cô và chuyển mục tiêu sang mô-ri-na-ga, ma-ru-đai, hao-xư phút-xư, phu-di-da cùng nhiều hãng khác. Theo cảnh sát quốc gia, đe dọa mở rộng tới hơn ba mươi công ty thực phẩm.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bản đồ sơ đồ Nhật Bản vẽ lại, các chấm sáng lan dần từ một điểm ra nhiều thành phố; máy quay bay chậm trên bản đồ, không logo hãng, nhãn tiếng Việt 'Hơn 30 công ty bị đe dọa'."
+    },
+    {
+      "beat": 18,
+      "section": "Điểm giao tiền hụt",
+      "start_sec": 342,
+      "duration_sec": 22,
+      "end_sec": 364,
+      "t_start": 342,
+      "t_end": 364,
+      "narration_display": "Trong các vụ tống tiền tiếp theo, cảnh sát bố trí quanh những điểm giao tiền được chỉ định. Một người đàn ông từng bị nhìn thấy gần các điểm như vậy, gồm tuyến tàu hướng Kyoto trong vụ Marudai và khu vực Shiga trên đường Meishin trong vụ House Foods.",
+      "narration_tts": "Trong các vụ tống tiền tiếp theo, cảnh sát bố trí quanh những điểm giao tiền được chỉ định. Một người đàn ông từng bị nhìn thấy gần các điểm như vậy, gồm tuyến tàu hướng ki-ô-tô trong vụ ma-ru-đai và khu vực si-ga trên đường mê-sin trong vụ hao-xư phút-xư.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, sân ga đêm và đường cao tốc nhìn từ xa nối bằng chuyển cảnh, một bóng người đội mũ đứng ngoài vùng sáng rồi khuất; chỉ dùng bóng mờ, ghi rõ minh họa, nhãn tiếng Việt 'Bóng người gần điểm giao tiền'."
+    },
+    {
+      "beat": 19,
+      "section": "Điểm giao tiền hụt",
+      "start_sec": 364,
+      "duration_sec": 18,
+      "end_sec": 382,
+      "t_start": 364,
+      "t_end": 382,
+      "narration_display": "Nhưng một lần nữa, tiền không đổi chủ theo cách giúp cảnh sát khép vòng vây. Mẫu số chung của vụ án dần rõ: yêu cầu tiền luôn được nêu ra, còn khoảnh khắc nhận tiền thì luôn trượt khỏi tay điều tra.",
+      "narration_tts": "Nhưng một lần nữa, tiền không đổi chủ theo cách giúp cảnh sát khép vòng vây. Mẫu số chung của vụ án dần rõ: yêu cầu tiền luôn được nêu ra, còn khoảnh khắc nhận tiền thì luôn trượt khỏi tay điều tra.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, chiếc vali đặt trên băng ghế sân ga trống, đèn tín hiệu đổi màu, máy quay vòng quanh vali mà không ai bước vào khung; không mặt thật, nhãn tiếng Việt 'Khoảnh khắc nhận tiền luôn trượt'."
+    },
+    {
+      "beat": 20,
+      "section": "Độc thật xuất hiện",
+      "start_sec": 382,
+      "duration_sec": 19,
+      "end_sec": 401,
+      "t_start": 382,
+      "t_end": 401,
+      "narration_display": "Từ ngày 7 tháng 10 năm 1984, giai đoạn nguy hiểm nhất bắt đầu: sản phẩm Morinaga chứa natri xyanua thật được đặt tại siêu thị và cửa hàng, kèm giấy cảnh báo. Kịch bản không mô tả cách bỏ độc hay liều lượng.",
+      "narration_tts": "Từ ngày bảy tháng mười năm một nghìn chín trăm tám mươi tư, giai đoạn nguy hiểm nhất bắt đầu: sản phẩm mô-ri-na-ga chứa natri xi-a-nua thật được đặt tại siêu thị và cửa hàng, kèm giấy cảnh báo. Kịch bản không mô tả cách bỏ độc hay liều lượng.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, cửa siêu thị đóng sớm, dây phong tỏa mờ phía trước, nhân viên chỉ là bóng xa; tuyệt đối không cận cảnh kẹo hay nhãn cảnh báo, không logo hãng, nhãn tiếng Việt 'Morinaga: độc thật, từ 7/10/1984'."
+    },
+    {
+      "beat": 21,
+      "section": "Độc thật xuất hiện",
+      "start_sec": 401,
+      "duration_sec": 21,
+      "end_sec": 422,
+      "t_start": 401,
+      "t_end": 422,
+      "narration_display": "Số lượng tìm thấy lệch nhau theo phạm vi đếm. Sách trắng cảnh sát năm 1985 đếm 18 món ở 16 địa điểm trong đợt từ ngày 7 tháng 10; ủy ban an toàn thực phẩm đếm 13 món trong các ngày 7 đến 13 tháng 10 ở bốn tỉnh.",
+      "narration_tts": "Số lượng tìm thấy lệch nhau theo phạm vi đếm. Sách trắng cảnh sát năm một nghìn chín trăm tám mươi lăm đếm mười tám món ở mười sáu địa điểm trong đợt từ ngày bảy tháng mười; ủy ban an toàn thực phẩm đếm mười ba món trong các ngày bảy đến mười ba tháng mười ở bốn tỉnh.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, hai cột số liệu dựng bằng khối giấy trên bàn hồ sơ, máy quay trượt từ cột này sang cột kia mà không cột nào thắng thế; nhãn tiếng Việt 'Số đếm lệch theo phạm vi'."
+    },
+    {
+      "beat": 22,
+      "section": "Độc thật xuất hiện",
+      "start_sec": 422,
+      "duration_sec": 21,
+      "end_sec": 443,
+      "t_start": 422,
+      "t_end": 443,
+      "narration_display": "Điều may mắn nhất của vụ án là không ai chết, và trong các nguồn đã tra, không ai ăn phải kẹo chứa độc. Đây là vụ bắt cóc, tống tiền doanh nghiệp và đặt độc đe dọa tính mạng, không phải một vụ giết người đã xảy ra.",
+      "narration_tts": "Điều may mắn nhất của vụ án là không ai chết, và trong các nguồn đã tra, không ai ăn phải kẹo chứa độc. Đây là vụ bắt cóc, tống tiền doanh nghiệp và đặt độc đe dọa tính mạng, không phải một vụ giết người đã xảy ra.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, kệ hàng trống dưới ánh sáng ban ngày bình yên, một tấm biển đóng cửa lật nhẹ trong gió; máy quay tĩnh rồi đẩy chậm, không người, nhãn tiếng Việt 'Không ai chết vì kẹo độc'."
+    },
+    {
+      "beat": 23,
+      "section": "Quảng cáo theo kịch bản lạ",
+      "start_sec": 443,
+      "duration_sec": 17,
+      "end_sec": 460,
+      "t_start": 443,
+      "t_end": 460,
+      "narration_display": "Ngày 1 tháng 11 năm 1984, thư đe dọa gửi tới Mitsuo Yamada, phó chủ tịch Morinaga Dairy, đòi 200 triệu yên. Ngày 6 tháng 11, Morinaga đăng quảng cáo tìm người trên báo Mainichi, đúng theo yêu cầu trong thư.",
+      "narration_tts": "Ngày một tháng mười một năm một nghìn chín trăm tám mươi tư, thư đe dọa gửi tới mít-sư-ô da-ma-đa, phó chủ tịch mô-ri-na-ga đê-ri, đòi hai trăm triệu yên. Ngày sáu tháng mười một, mô-ri-na-ga đăng quảng cáo tìm người trên báo mai-ni-chi, đúng theo yêu cầu trong thư.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, trang báo khổ lớn trải trên bàn, một ô quảng cáo trống viền đậm ở giữa trang; máy quay đẩy chậm vào ô trống, không chữ đọc được, không logo, nhãn tiếng Việt 'Quảng cáo tìm người, 6/11/1984'."
+    },
+    {
+      "beat": 24,
+      "section": "Quảng cáo theo kịch bản lạ",
+      "start_sec": 460,
+      "duration_sec": 21,
+      "end_sec": 481,
+      "t_start": 460,
+      "t_end": 481,
+      "narration_display": "Hãy dừng ở chi tiết này. Một tập đoàn lớn phải mua quảng cáo trên báo theo kịch bản của kẻ đe dọa, trước mắt hàng triệu độc giả. Dù động cơ là gì, quyền điều khiển sân khấu lúc ấy không nằm trong tay doanh nghiệp hay cảnh sát.",
+      "narration_tts": "Hãy dừng ở chi tiết này. Một tập đoàn lớn phải mua quảng cáo trên báo theo kịch bản của kẻ đe dọa, trước mắt hàng triệu độc giả. Dù động cơ là gì, quyền điều khiển sân khấu lúc ấy không nằm trong tay doanh nghiệp hay cảnh sát.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, máy in báo chạy trong xưởng tối, tờ báo trắng cuộn qua khung hình như một tấm màn sân khấu; máy quay trượt dọc dây chuyền, không mặt thật, nhãn tiếng Việt 'Ai điều khiển sân khấu?'."
+    },
+    {
+      "beat": 25,
+      "section": "Khuôn mặt mắt cáo",
+      "start_sec": 481,
+      "duration_sec": 21,
+      "end_sec": 502,
+      "t_start": 481,
+      "t_end": 502,
+      "narration_display": "Tháng 1 năm 1985, cảnh sát công bố phác họa người đàn ông mắt cáo, người từng bị nhìn thấy gần các điểm giao tiền. Danh tính của người trong phác họa chưa từng được xác định, và hình vẽ ấy không phải chân dung một thủ phạm đã rõ.",
+      "narration_tts": "Tháng một năm một nghìn chín trăm tám mươi lăm, cảnh sát công bố phác họa người đàn ông mắt cáo, người từng bị nhìn thấy gần các điểm giao tiền. Danh tính của người trong phác họa chưa từng được xác định, và hình vẽ ấy không phải chân dung một thủ phạm đã rõ.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, tờ giấy phác họa chỉ hiện dạng bóng mờ sau lớp kính, nét vẽ không rõ mặt; máy quay trượt ngang chậm, ghi rõ phác họa điều tra, nhãn tiếng Việt 'Mắt cáo: danh tính chưa xác định'."
+    },
+    {
+      "beat": 26,
+      "section": "Khuôn mặt mắt cáo",
+      "start_sec": 502,
+      "duration_sec": 19,
+      "end_sec": 521,
+      "t_start": 502,
+      "t_end": 521,
+      "narration_display": "Một người từng bị điều tra vì giống phác họa, nhưng không bị truy tố và hướng điều tra ấy không đi tới đâu. Kịch bản không nêu tên người đó. Giống một hình vẽ chưa bao giờ là bằng chứng của tội ác.",
+      "narration_tts": "Một người từng bị điều tra vì giống phác họa, nhưng không bị truy tố và hướng điều tra ấy không đi tới đâu. Kịch bản không nêu tên người đó. Giống một hình vẽ chưa bao giờ là bằng chứng của tội ác.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, hành lang điều tra dài, một cánh cửa khép lại nhẹ ở cuối hành lang, ánh sáng tắt dần; không người, không mặt thật, nhãn tiếng Việt 'Giống phác họa không phải bằng chứng'."
+    },
+    {
+      "beat": 27,
+      "section": "Đợt độc cuối cùng",
+      "start_sec": 521,
+      "duration_sec": 21,
+      "end_sec": 542,
+      "t_start": 521,
+      "t_end": 542,
+      "narration_display": "Ngày 12 và 13 tháng 2 năm 1985, thêm kẹo và sô cô la chứa độc được tìm thấy ở Tokyo cùng Nagoya, tỉnh Aichi; ủy ban an toàn thực phẩm đếm 8 món trong đợt này. Sau đó, dấu vết vật chất của nhóm gần như biến mất.",
+      "narration_tts": "Ngày mười hai và mười ba tháng hai năm một nghìn chín trăm tám mươi lăm, thêm kẹo và sô cô la chứa độc được tìm thấy ở tô-ki-ô cùng na-gô-da, tỉnh ai-chi; ủy ban an toàn thực phẩm đếm tám món trong đợt này. Sau đó, dấu vết vật chất của nhóm gần như biến mất.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bản đồ sơ đồ hai thành phố nối bằng đường tàu sáng rồi tắt dần; máy quay bay chậm trên bản đồ vẽ lại, không cận cảnh kẹo, nhãn tiếng Việt 'Đợt tìm thấy cuối, 2/1985'."
+    },
+    {
+      "beat": 28,
+      "section": "Quy mô điều tra khổng lồ",
+      "start_sec": 542,
+      "duration_sec": 21,
+      "end_sec": 563,
+      "t_start": 542,
+      "t_end": 563,
+      "narration_display": "Quy mô đáp trả của nhà nước là khổng lồ. Theo Kyodo được dẫn lại năm 2000, khoảng 1,3 triệu lượt cảnh sát đã được huy động tích lũy, với 28 vụ liên quan. Con số ấy cho thấy cái giá của một hồ sơ không có điểm kết.",
+      "narration_tts": "Quy mô đáp trả của nhà nước là khổng lồ. Theo ki-ô-đô được dẫn lại năm hai nghìn, khoảng một phẩy ba triệu lượt cảnh sát đã được huy động tích lũy, với hai mươi tám vụ liên quan. Con số ấy cho thấy cái giá của một hồ sơ không có điểm kết.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, sân trụ sở cảnh sát nhìn từ trên cao, hàng xe tuần tra xếp dài trong sương sớm; máy quay kéo rộng dần, không mặt thật, nhãn tiếng Việt 'Khoảng 1,3 triệu lượt cảnh sát huy động'."
+    },
+    {
+      "beat": 29,
+      "section": "Động cơ chưa chứng minh",
+      "start_sec": 563,
+      "duration_sec": 19,
+      "end_sec": 582,
+      "t_start": 563,
+      "t_end": 582,
+      "narration_display": "Động cơ vẫn là vùng tối nhất. Tiền, thù hằn lao động, thao túng cổ phiếu, cực đoan chính trị hay các giả thuyết khác đều từng được nêu, nhưng không giả thuyết nào được chứng minh trước tòa, vì chưa từng có bị cáo.",
+      "narration_tts": "Động cơ vẫn là vùng tối nhất. Tiền, thù hằn lao động, thao túng cổ phiếu, cực đoan chính trị hay các giả thuyết khác đều từng được nêu, nhưng không giả thuyết nào được chứng minh trước tòa, vì chưa từng có bị cáo.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, năm cánh cửa đóng kín dọc hành lang tối, ánh sáng lọt qua khe từng cửa rồi tắt; máy quay trượt ngang chậm, không người, nhãn tiếng Việt 'Mọi động cơ đều là giả thuyết'."
+    },
+    {
+      "beat": 30,
+      "section": "Động cơ chưa chứng minh",
+      "start_sec": 582,
+      "duration_sec": 21,
+      "end_sec": 603,
+      "t_start": 582,
+      "t_end": 603,
+      "narration_display": "Quay lại câu hỏi đầu tập: vì sao tiền không được lấy? Có thể điểm giao tiền quá nguy hiểm, có thể tiền chưa bao giờ là mục tiêu duy nhất, hoặc có thể kế hoạch đã đổi giữa chừng. Hồ sơ không cho phép chọn một đáp án.",
+      "narration_tts": "Quay lại câu hỏi đầu tập: vì sao tiền không được lấy? Có thể điểm giao tiền quá nguy hiểm, có thể tiền chưa bao giờ là mục tiêu duy nhất, hoặc có thể kế hoạch đã đổi giữa chừng. Hồ sơ không cho phép chọn một đáp án.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, chiếc vali dưới đèn đường ở cảnh mở quay trở lại, mưa đã tạnh, máy quay vòng chậm quanh vali lần cuối; không người chạm vào, nhãn tiếng Việt 'Vì sao tiền không được lấy?'."
+    },
+    {
+      "beat": 31,
+      "section": "Lá thư dừng lại",
+      "start_sec": 603,
+      "duration_sec": 18,
+      "end_sec": 621,
+      "t_start": 603,
+      "t_end": 621,
+      "narration_display": "Ngày 7 tháng 8 năm 1985, Shoji Yamamoto, giám đốc cảnh sát tỉnh Shiga, qua đời do tự sát. Kịch bản chỉ ghi nhận ngắn gọn sự kiện này, không mô tả cách thức và không khẳng định một động cơ duy nhất.",
+      "narration_tts": "Ngày bảy tháng tám năm một nghìn chín trăm tám mươi lăm, sô-di da-ma-mô-tô, giám đốc cảnh sát tỉnh si-ga, qua đời do tự sát. Kịch bản chỉ ghi nhận ngắn gọn sự kiện này, không mô tả cách thức và không khẳng định một động cơ duy nhất.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, văn phòng trống buổi chiều, ghế làm việc ngay ngắn, rèm cửa lay nhẹ; tuyệt đối không dựng lại sự việc, không người, nhãn tiếng Việt 'Tháng 8/1985'."
+    },
+    {
+      "beat": 32,
+      "section": "Lá thư dừng lại",
+      "start_sec": 621,
+      "duration_sec": 21,
+      "end_sec": 642,
+      "t_start": 621,
+      "t_end": 642,
+      "narration_display": "Ngày 12 tháng 8 năm 1985, một lá thư tuyên bố dừng quấy rối các công ty thực phẩm. Sau lá thư ấy, không còn hành vi nào được xác nhận thuộc về nhóm Quái nhân 21 khuôn mặt. Sân khấu tắt đèn mà không có màn chào kết.",
+      "narration_tts": "Ngày mười hai tháng tám năm một nghìn chín trăm tám mươi lăm, một lá thư tuyên bố dừng quấy rối các công ty thực phẩm. Sau lá thư ấy, không còn hành vi nào được xác nhận thuộc về nhóm Quái nhân hai mươi mốt khuôn mặt. Sân khấu tắt đèn mà không có màn chào kết.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, sân khấu giấy với hai mươi mốt mặt nạ trắng, đèn sân khấu tắt dần từng vùng cho tới tối hẳn; máy quay kéo lùi chậm, nhãn tiếng Việt 'Thư tuyên bố dừng, 12/8/1985'."
+    },
+    {
+      "beat": 33,
+      "section": "Thời hiệu khép lại",
+      "start_sec": 642,
+      "duration_sec": 20,
+      "end_sec": 662,
+      "t_start": 642,
+      "t_end": 662,
+      "narration_display": "Rồi là mười lăm năm im lặng của hồ sơ. Nhân chứng già đi, ký ức mờ dần, còn thời hiệu truy tố thì trôi đều như một chiếc đồng hồ không ai dừng được. Vụ án chưa phá, nhưng cánh cửa pháp lý đang khép lại.",
+      "narration_tts": "Rồi là mười lăm năm im lặng của hồ sơ. Nhân chứng già đi, ký ức mờ dần, còn thời hiệu truy tố thì trôi đều như một chiếc đồng hồ không ai dừng được. Vụ án chưa phá, nhưng cánh cửa pháp lý đang khép lại.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, đồng hồ treo tường trong phòng hồ sơ, kim phút quay nhanh dần qua các mùa sáng tối ngoài cửa sổ; máy quay đẩy chậm vào mặt đồng hồ, nhãn tiếng Việt 'Mười lăm năm im lặng'."
+    },
+    {
+      "beat": 34,
+      "section": "Thời hiệu khép lại",
+      "start_sec": 662,
+      "duration_sec": 20,
+      "end_sec": 682,
+      "t_start": 662,
+      "t_end": 682,
+      "narration_display": "Ngày 10 tháng 2 năm 2000, tờ The Japan Times đưa tin Cơ quan Cảnh sát Quốc gia thừa nhận thất bại, ngay trước khi thời hiệu của tội cuối cùng hết. Đó là một lời thừa nhận hiếm hoi từ chính cơ quan điều tra.",
+      "narration_tts": "Ngày mười tháng hai năm hai nghìn, tờ đờ da-pan tai-mừ đưa tin Cơ quan Cảnh sát Quốc gia thừa nhận thất bại, ngay trước khi thời hiệu của tội cuối cùng hết. Đó là một lời thừa nhận hiếm hoi từ chính cơ quan điều tra.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, phòng họp báo trống với dãy micro không người phát biểu, ánh đèn máy ảnh chớp một lần rồi tắt; không mặt thật, nhãn tiếng Việt 'Cảnh sát thừa nhận thất bại, 2/2000'."
+    },
+    {
+      "beat": 35,
+      "section": "Thời hiệu khép lại",
+      "start_sec": 682,
+      "duration_sec": 20,
+      "end_sec": 702,
+      "t_start": 682,
+      "t_end": 702,
+      "narration_display": "Ngày 13 tháng 2 năm 2000, mọi thời hiệu truy tố của vụ án hết hạn và không một ai bị bắt. Hết thời hiệu không phải tuyên vô tội, vì chưa từng có bị cáo; nó chỉ có nghĩa là nhà nước không còn quyền truy tố.",
+      "narration_tts": "Ngày mười ba tháng hai năm hai nghìn, mọi thời hiệu truy tố của vụ án hết hạn và không một ai bị bắt. Hết thời hiệu không phải tuyên vô tội, vì chưa từng có bị cáo; nó chỉ có nghĩa là nhà nước không còn quyền truy tố.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bìa hồ sơ dày được đặt vào tủ lưu trữ, cánh tủ khép lại chậm, vệt sáng cuối cùng biến mất; không người cận mặt, nhãn tiếng Việt 'Hết thời hiệu, 13/2/2000'."
+    },
+    {
+      "beat": 36,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 702,
+      "duration_sec": 18,
+      "end_sec": 720,
+      "t_start": 702,
+      "t_end": 720,
+      "narration_display": "Cùng tháng 2 năm 2000, Ezaki phủ nhận tại họp báo ở Osaka mọi cáo buộc che giấu hay thông đồng. Kịch bản ghi nhận lời phủ nhận ấy và không dựng lại các thuyết âm mưu về nạn nhân như sự thật.",
+      "narration_tts": "Cùng tháng hai năm hai nghìn, ê-da-ki phủ nhận tại họp báo ở ô-sa-ca mọi cáo buộc che giấu hay thông đồng. Kịch bản ghi nhận lời phủ nhận ấy và không dựng lại các thuyết âm mưu về nạn nhân như sự thật.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bàn họp báo nhìn từ phía sau khán phòng trống, một bóng người xa ngồi một mình dưới đèn; không mặt thật, nhãn tiếng Việt 'Ezaki phủ nhận thông đồng, 2/2000'."
+    },
+    {
+      "beat": 37,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 720,
+      "duration_sec": 21,
+      "end_sec": 741,
+      "t_start": 720,
+      "t_end": 741,
+      "narration_display": "Đến nay, những con số nền của vụ án vẫn phải đọc kèm phạm vi: hơn 140 lá thư, số kẹo độc lệch theo cách đếm, hơn 30 công ty bị đe dọa. Và phía sau mọi con số là hai mươi mốt khuôn mặt chưa khuôn nào có tên.",
+      "narration_tts": "Đến nay, những con số nền của vụ án vẫn phải đọc kèm phạm vi: hơn một trăm bốn mươi lá thư, số kẹo độc lệch theo cách đếm, hơn ba mươi công ty bị đe dọa. Và phía sau mọi con số là hai mươi mốt khuôn mặt chưa khuôn nào có tên.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, bàn hồ sơ với các thẻ số liệu giấy xếp cạnh hai mươi mốt mặt nạ trắng thu nhỏ; máy quay trượt chậm qua từng thẻ, nhãn tiếng Việt 'Chưa khuôn mặt nào có tên'."
+    },
+    {
+      "beat": 38,
+      "section": "Hồ sơ còn bỏ ngỏ",
+      "start_sec": 741,
+      "duration_sec": 20,
+      "end_sec": 761,
+      "t_start": 741,
+      "t_end": 761,
+      "narration_display": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo. Và theo bạn, khoản tiền chuộc không ai đến lấy nói lên điều gì về mục tiêu thật của nhóm người này?",
+      "narration_tts": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo. Và theo bạn, khoản tiền chuộc không ai đến lấy nói lên điều gì về mục tiêu thật của nhóm người này?",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20); đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro; hình dựng là minh họa, không ảnh báo chí/logo có bản quyền",
+      "visual_prompt": "Cinematic Film 16:9, con phố đêm ở cảnh mở nay đã sáng đèn bình yên, chiếc vali không còn ở đó, máy quay kéo rộng dần lên bầu trời; không mặt thật, nhãn tiếng Việt 'Theo bạn, vì sao tiền không được lấy?'."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Tiền chuộc không ai đến lấy",
+      "beat_range": [
+        1,
+        3
+      ],
+      "start_sec": 0,
+      "end_sec": 56,
+      "duration_sec": 56,
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Tiền chuộc không ai đến lấy",
+      "cta_text": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    },
+    {
+      "title": "Quảng cáo theo kịch bản kẻ đe dọa",
+      "beat_range": [
+        23,
+        24
+      ],
+      "start_sec": 443,
+      "end_sec": 481,
+      "duration_sec": 38,
+      "start_beat": 23,
+      "end_beat": 24,
+      "hook_title": "Tập đoàn đăng quảng cáo theo yêu cầu kẻ đe dọa",
+      "cta_text": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo."
+    }
+  ],
+  "full_script": "Đêm 18 tháng 3 năm 1984, chủ tịch hãng kẹo Glico bị đưa khỏi nhà, và kẻ bắt cóc đòi 1 tỷ yên cùng 100 kg vàng thỏi. Nhưng điều lạ nhất của vụ án này là khoản tiền chuộc ấy không được trả, cũng không có ai đến lấy. Thay vào đó, trong khoảng mười bảy tháng tiếp theo, cảnh sát và các tòa soạn nhận hơn 140 lá thư thách thức, ký tên Quái nhân 21 khuôn mặt. Không ai chết vì kẹo độc, nhưng cũng không một ai bị bắt. Vậy nhóm người này thật sự muốn tiền, hay muốn một sân khấu đủ lớn để cả nước Nhật phải nhìn theo? Hồ sơ vụ chỉ định 114 cho thấy cả hai khả năng đều chưa từng được chứng minh. Nhân vật trung tâm của đêm đầu tiên là Katsuhisa Ezaki, 42 tuổi, chủ tịch Ezaki Glico, sống cùng gia đình tại Nishinomiya, tỉnh Hyogo. Tối 18 tháng 3 năm 1984, khoảng 21 giờ đến 21 giờ 30, biến cố bắt đầu ngay trong nhà ông. Hai người bịt mặt vào nhà, khống chế vợ và con gái lớn của Ezaki, rồi đưa ông, khi ấy đang tắm, lên một chiếc xe do đồng phạm lái. Kịch bản này không khẳng định tổng số thành viên, vì các nguồn còn lệch nhau ở điểm đó. Rạng sáng hôm sau, yêu cầu chuộc được đưa ra: 1 tỷ yên tiền mặt và 100 kg vàng thỏi. Đó là con số của một vụ bắt cóc tống tiền quy mô lớn, nhưng những ngày tiếp theo lại không đi theo kịch bản quen thuộc. Ngày 21 tháng 3 năm 1984, sau ba ngày, Ezaki tự thoát khỏi một kho chống lũ ở Ibaraki, Osaka, và trở về. Nạn nhân đã về nhà, nhưng kẻ đứng sau vẫn hoàn toàn vô danh, và tiền chuộc vẫn nằm ngoài mọi cuộc trao đổi thành công. Điểm lạ đầu tiên nằm ngay ở đó. Một nhóm đủ táo bạo để bắt cóc chủ tịch một tập đoàn lớn lại không hoàn tất việc nhận tiền. Cảnh sát có một nạn nhân trở về an toàn, nhưng không có điểm giao tiền nào để lần theo tới cùng. Ngày 10 tháng 4 năm 1984, phòng thử nghiệm và trụ sở liên quan của Glico bị phóng hỏa, cùng một xe của công ty. Vụ việc không khép lại sau khi con tin trở về; nó đang leo thang theo một hướng khác. Ngày 12 tháng 4 năm 1984, Cơ quan Cảnh sát Quốc gia Nhật đưa vụ việc vào diện chỉ định mang số 114. Từ đây, đây không còn là một vụ bắt cóc đơn lẻ, mà là một hồ sơ trọng điểm được theo dõi ở cấp quốc gia. Trước và sau mốc chỉ định, những lá thư thách thức đầu tiên đã tới tay báo chí và cảnh sát, vào ngày 8 tháng 4 và ngày 23 tháng 4 năm 1984. Người viết thư không trốn trong im lặng; họ chủ động tìm khán giả. Từ cuối tháng 4 năm 1984, các thư ký danh kaijin 21 menso, dịch nhất quán trong tập này là Quái nhân 21 khuôn mặt, mượn hình tượng kẻ phản diện hai mươi khuôn mặt của nhà văn Edogawa Rampo. Cái tên tự nó đã là một màn trình diễn. Kịch bản này không trích nguyên văn những lá thư ấy. Điều quan trọng là cơ chế: mỗi lá thư buộc cảnh sát phải phản ứng, buộc doanh nghiệp phải chờ đợi, và buộc báo chí phải đăng tin. Kẻ đe dọa điều khiển nhịp của cả ba phía. Ngày 10 tháng 5 năm 1984, một lá thư dọa rằng chất độc đã bị bỏ vào kẹo Glico. Hãng thu hồi sản phẩm trên diện rộng. Nhưng cần nói rõ: trong các nguồn đã đối chiếu, không có sản phẩm Glico nhiễm độc nào được xác nhận. Sự phân biệt ấy là trục của toàn bộ vụ án. Với Glico, đó là lời dọa đủ sức làm tê liệt một thương hiệu. Độc thật chỉ xuất hiện sau đó, ở một hãng khác, và kịch bản sẽ giữ hai giai đoạn này tách bạch. Thiệt hại của đợt thu hồi được báo chí thời đó dẫn lại ở mức hơn 21 triệu đô la Mỹ, cùng khoảng 450 lao động bán thời gian mất việc. Đây là ước tính được dẫn lại, không phải con số kiểm toán duy nhất của vụ án. Ngày 26 tháng 6 năm 1984, một lá thư tuyên bố tha cho Glico và chuyển mục tiêu sang Morinaga, Marudai, House Foods, Fujiya cùng nhiều hãng khác. Theo cảnh sát quốc gia, đe dọa mở rộng tới hơn 30 công ty thực phẩm. Trong các vụ tống tiền tiếp theo, cảnh sát bố trí quanh những điểm giao tiền được chỉ định. Một người đàn ông từng bị nhìn thấy gần các điểm như vậy, gồm tuyến tàu hướng Kyoto trong vụ Marudai và khu vực Shiga trên đường Meishin trong vụ House Foods. Nhưng một lần nữa, tiền không đổi chủ theo cách giúp cảnh sát khép vòng vây. Mẫu số chung của vụ án dần rõ: yêu cầu tiền luôn được nêu ra, còn khoảnh khắc nhận tiền thì luôn trượt khỏi tay điều tra. Từ ngày 7 tháng 10 năm 1984, giai đoạn nguy hiểm nhất bắt đầu: sản phẩm Morinaga chứa natri xyanua thật được đặt tại siêu thị và cửa hàng, kèm giấy cảnh báo. Kịch bản không mô tả cách bỏ độc hay liều lượng. Số lượng tìm thấy lệch nhau theo phạm vi đếm. Sách trắng cảnh sát năm 1985 đếm 18 món ở 16 địa điểm trong đợt từ ngày 7 tháng 10; ủy ban an toàn thực phẩm đếm 13 món trong các ngày 7 đến 13 tháng 10 ở bốn tỉnh. Điều may mắn nhất của vụ án là không ai chết, và trong các nguồn đã tra, không ai ăn phải kẹo chứa độc. Đây là vụ bắt cóc, tống tiền doanh nghiệp và đặt độc đe dọa tính mạng, không phải một vụ giết người đã xảy ra. Ngày 1 tháng 11 năm 1984, thư đe dọa gửi tới Mitsuo Yamada, phó chủ tịch Morinaga Dairy, đòi 200 triệu yên. Ngày 6 tháng 11, Morinaga đăng quảng cáo tìm người trên báo Mainichi, đúng theo yêu cầu trong thư. Hãy dừng ở chi tiết này. Một tập đoàn lớn phải mua quảng cáo trên báo theo kịch bản của kẻ đe dọa, trước mắt hàng triệu độc giả. Dù động cơ là gì, quyền điều khiển sân khấu lúc ấy không nằm trong tay doanh nghiệp hay cảnh sát. Tháng 1 năm 1985, cảnh sát công bố phác họa người đàn ông mắt cáo, người từng bị nhìn thấy gần các điểm giao tiền. Danh tính của người trong phác họa chưa từng được xác định, và hình vẽ ấy không phải chân dung một thủ phạm đã rõ. Một người từng bị điều tra vì giống phác họa, nhưng không bị truy tố và hướng điều tra ấy không đi tới đâu. Kịch bản không nêu tên người đó. Giống một hình vẽ chưa bao giờ là bằng chứng của tội ác. Ngày 12 và 13 tháng 2 năm 1985, thêm kẹo và sô cô la chứa độc được tìm thấy ở Tokyo cùng Nagoya, tỉnh Aichi; ủy ban an toàn thực phẩm đếm 8 món trong đợt này. Sau đó, dấu vết vật chất của nhóm gần như biến mất. Quy mô đáp trả của nhà nước là khổng lồ. Theo Kyodo được dẫn lại năm 2000, khoảng 1,3 triệu lượt cảnh sát đã được huy động tích lũy, với 28 vụ liên quan. Con số ấy cho thấy cái giá của một hồ sơ không có điểm kết. Động cơ vẫn là vùng tối nhất. Tiền, thù hằn lao động, thao túng cổ phiếu, cực đoan chính trị hay các giả thuyết khác đều từng được nêu, nhưng không giả thuyết nào được chứng minh trước tòa, vì chưa từng có bị cáo. Quay lại câu hỏi đầu tập: vì sao tiền không được lấy? Có thể điểm giao tiền quá nguy hiểm, có thể tiền chưa bao giờ là mục tiêu duy nhất, hoặc có thể kế hoạch đã đổi giữa chừng. Hồ sơ không cho phép chọn một đáp án. Ngày 7 tháng 8 năm 1985, Shoji Yamamoto, giám đốc cảnh sát tỉnh Shiga, qua đời do tự sát. Kịch bản chỉ ghi nhận ngắn gọn sự kiện này, không mô tả cách thức và không khẳng định một động cơ duy nhất. Ngày 12 tháng 8 năm 1985, một lá thư tuyên bố dừng quấy rối các công ty thực phẩm. Sau lá thư ấy, không còn hành vi nào được xác nhận thuộc về nhóm Quái nhân 21 khuôn mặt. Sân khấu tắt đèn mà không có màn chào kết. Rồi là mười lăm năm im lặng của hồ sơ. Nhân chứng già đi, ký ức mờ dần, còn thời hiệu truy tố thì trôi đều như một chiếc đồng hồ không ai dừng được. Vụ án chưa phá, nhưng cánh cửa pháp lý đang khép lại. Ngày 10 tháng 2 năm 2000, tờ The Japan Times đưa tin Cơ quan Cảnh sát Quốc gia thừa nhận thất bại, ngay trước khi thời hiệu của tội cuối cùng hết. Đó là một lời thừa nhận hiếm hoi từ chính cơ quan điều tra. Ngày 13 tháng 2 năm 2000, mọi thời hiệu truy tố của vụ án hết hạn và không một ai bị bắt. Hết thời hiệu không phải tuyên vô tội, vì chưa từng có bị cáo; nó chỉ có nghĩa là nhà nước không còn quyền truy tố. Cùng tháng 2 năm 2000, Ezaki phủ nhận tại họp báo ở Osaka mọi cáo buộc che giấu hay thông đồng. Kịch bản ghi nhận lời phủ nhận ấy và không dựng lại các thuyết âm mưu về nạn nhân như sự thật. Đến nay, những con số nền của vụ án vẫn phải đọc kèm phạm vi: hơn 140 lá thư, số kẹo độc lệch theo cách đếm, hơn 30 công ty bị đe dọa. Và phía sau mọi con số là hai mươi mốt khuôn mặt chưa khuôn nào có tên. Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo. Và theo bạn, khoản tiền chuộc không ai đến lấy nói lên điều gì về mục tiêu thật của nhóm người này?",
+  "full_script_tts": "Đêm mười tám tháng ba năm một nghìn chín trăm tám mươi tư, chủ tịch hãng kẹo gli-cô bị đưa khỏi nhà, và kẻ bắt cóc đòi một tỷ yên cùng một trăm ki-lô-gam vàng thỏi. Nhưng điều lạ nhất của vụ án này là khoản tiền chuộc ấy không được trả, cũng không có ai đến lấy. Thay vào đó, trong khoảng mười bảy tháng tiếp theo, cảnh sát và các tòa soạn nhận hơn một trăm bốn mươi lá thư thách thức, ký tên Quái nhân hai mươi mốt khuôn mặt. Không ai chết vì kẹo độc, nhưng cũng không một ai bị bắt. Vậy nhóm người này thật sự muốn tiền, hay muốn một sân khấu đủ lớn để cả nước Nhật phải nhìn theo? Hồ sơ vụ chỉ định một trăm mười bốn cho thấy cả hai khả năng đều chưa từng được chứng minh. Nhân vật trung tâm của đêm đầu tiên là cát-sư-hi-sa ê-da-ki, bốn mươi hai tuổi, chủ tịch ê-da-ki gli-cô, sống cùng gia đình tại ni-si-nô-mi-da, tỉnh hi-ô-gô. Tối mười tám tháng ba năm một nghìn chín trăm tám mươi tư, khoảng hai mươi mốt giờ đến hai mươi mốt giờ ba mươi, biến cố bắt đầu ngay trong nhà ông. Hai người bịt mặt vào nhà, khống chế vợ và con gái lớn của ê-da-ki, rồi đưa ông, khi ấy đang tắm, lên một chiếc xe do đồng phạm lái. Kịch bản này không khẳng định tổng số thành viên, vì các nguồn còn lệch nhau ở điểm đó. Rạng sáng hôm sau, yêu cầu chuộc được đưa ra: một tỷ yên tiền mặt và một trăm ki-lô-gam vàng thỏi. Đó là con số của một vụ bắt cóc tống tiền quy mô lớn, nhưng những ngày tiếp theo lại không đi theo kịch bản quen thuộc. Ngày hai mươi mốt tháng ba năm một nghìn chín trăm tám mươi tư, sau ba ngày, ê-da-ki tự thoát khỏi một kho chống lũ ở i-ba-ra-ki, ô-sa-ca, và trở về. Nạn nhân đã về nhà, nhưng kẻ đứng sau vẫn hoàn toàn vô danh, và tiền chuộc vẫn nằm ngoài mọi cuộc trao đổi thành công. Điểm lạ đầu tiên nằm ngay ở đó. Một nhóm đủ táo bạo để bắt cóc chủ tịch một tập đoàn lớn lại không hoàn tất việc nhận tiền. Cảnh sát có một nạn nhân trở về an toàn, nhưng không có điểm giao tiền nào để lần theo tới cùng. Ngày mười tháng tư năm một nghìn chín trăm tám mươi tư, phòng thử nghiệm và trụ sở liên quan của gli-cô bị phóng hỏa, cùng một xe của công ty. Vụ việc không khép lại sau khi con tin trở về; nó đang leo thang theo một hướng khác. Ngày mười hai tháng tư năm một nghìn chín trăm tám mươi tư, Cơ quan Cảnh sát Quốc gia Nhật đưa vụ việc vào diện chỉ định mang số một trăm mười bốn. Từ đây, đây không còn là một vụ bắt cóc đơn lẻ, mà là một hồ sơ trọng điểm được theo dõi ở cấp quốc gia. Trước và sau mốc chỉ định, những lá thư thách thức đầu tiên đã tới tay báo chí và cảnh sát, vào ngày tám tháng tư và ngày hai mươi ba tháng tư năm một nghìn chín trăm tám mươi tư. Người viết thư không trốn trong im lặng; họ chủ động tìm khán giả. Từ cuối tháng tư năm một nghìn chín trăm tám mươi tư, các thư ký danh cai-din ni-diu-i-chi men-sô, dịch nhất quán trong tập này là Quái nhân hai mươi mốt khuôn mặt, mượn hình tượng kẻ phản diện hai mươi khuôn mặt của nhà văn ê-đô-ga-oa ram-pô. Cái tên tự nó đã là một màn trình diễn. Kịch bản này không trích nguyên văn những lá thư ấy. Điều quan trọng là cơ chế: mỗi lá thư buộc cảnh sát phải phản ứng, buộc doanh nghiệp phải chờ đợi, và buộc báo chí phải đăng tin. Kẻ đe dọa điều khiển nhịp của cả ba phía. Ngày mười tháng năm năm một nghìn chín trăm tám mươi tư, một lá thư dọa rằng chất độc đã bị bỏ vào kẹo gli-cô. Hãng thu hồi sản phẩm trên diện rộng. Nhưng cần nói rõ: trong các nguồn đã đối chiếu, không có sản phẩm gli-cô nhiễm độc nào được xác nhận. Sự phân biệt ấy là trục của toàn bộ vụ án. Với gli-cô, đó là lời dọa đủ sức làm tê liệt một thương hiệu. Độc thật chỉ xuất hiện sau đó, ở một hãng khác, và kịch bản sẽ giữ hai giai đoạn này tách bạch. Thiệt hại của đợt thu hồi được báo chí thời đó dẫn lại ở mức hơn hai mươi mốt triệu đô la Mỹ, cùng khoảng bốn trăm năm mươi lao động bán thời gian mất việc. Đây là ước tính được dẫn lại, không phải con số kiểm toán duy nhất của vụ án. Ngày hai mươi sáu tháng sáu năm một nghìn chín trăm tám mươi tư, một lá thư tuyên bố tha cho gli-cô và chuyển mục tiêu sang mô-ri-na-ga, ma-ru-đai, hao-xư phút-xư, phu-di-da cùng nhiều hãng khác. Theo cảnh sát quốc gia, đe dọa mở rộng tới hơn ba mươi công ty thực phẩm. Trong các vụ tống tiền tiếp theo, cảnh sát bố trí quanh những điểm giao tiền được chỉ định. Một người đàn ông từng bị nhìn thấy gần các điểm như vậy, gồm tuyến tàu hướng ki-ô-tô trong vụ ma-ru-đai và khu vực si-ga trên đường mê-sin trong vụ hao-xư phút-xư. Nhưng một lần nữa, tiền không đổi chủ theo cách giúp cảnh sát khép vòng vây. Mẫu số chung của vụ án dần rõ: yêu cầu tiền luôn được nêu ra, còn khoảnh khắc nhận tiền thì luôn trượt khỏi tay điều tra. Từ ngày bảy tháng mười năm một nghìn chín trăm tám mươi tư, giai đoạn nguy hiểm nhất bắt đầu: sản phẩm mô-ri-na-ga chứa natri xi-a-nua thật được đặt tại siêu thị và cửa hàng, kèm giấy cảnh báo. Kịch bản không mô tả cách bỏ độc hay liều lượng. Số lượng tìm thấy lệch nhau theo phạm vi đếm. Sách trắng cảnh sát năm một nghìn chín trăm tám mươi lăm đếm mười tám món ở mười sáu địa điểm trong đợt từ ngày bảy tháng mười; ủy ban an toàn thực phẩm đếm mười ba món trong các ngày bảy đến mười ba tháng mười ở bốn tỉnh. Điều may mắn nhất của vụ án là không ai chết, và trong các nguồn đã tra, không ai ăn phải kẹo chứa độc. Đây là vụ bắt cóc, tống tiền doanh nghiệp và đặt độc đe dọa tính mạng, không phải một vụ giết người đã xảy ra. Ngày một tháng mười một năm một nghìn chín trăm tám mươi tư, thư đe dọa gửi tới mít-sư-ô da-ma-đa, phó chủ tịch mô-ri-na-ga đê-ri, đòi hai trăm triệu yên. Ngày sáu tháng mười một, mô-ri-na-ga đăng quảng cáo tìm người trên báo mai-ni-chi, đúng theo yêu cầu trong thư. Hãy dừng ở chi tiết này. Một tập đoàn lớn phải mua quảng cáo trên báo theo kịch bản của kẻ đe dọa, trước mắt hàng triệu độc giả. Dù động cơ là gì, quyền điều khiển sân khấu lúc ấy không nằm trong tay doanh nghiệp hay cảnh sát. Tháng một năm một nghìn chín trăm tám mươi lăm, cảnh sát công bố phác họa người đàn ông mắt cáo, người từng bị nhìn thấy gần các điểm giao tiền. Danh tính của người trong phác họa chưa từng được xác định, và hình vẽ ấy không phải chân dung một thủ phạm đã rõ. Một người từng bị điều tra vì giống phác họa, nhưng không bị truy tố và hướng điều tra ấy không đi tới đâu. Kịch bản không nêu tên người đó. Giống một hình vẽ chưa bao giờ là bằng chứng của tội ác. Ngày mười hai và mười ba tháng hai năm một nghìn chín trăm tám mươi lăm, thêm kẹo và sô cô la chứa độc được tìm thấy ở tô-ki-ô cùng na-gô-da, tỉnh ai-chi; ủy ban an toàn thực phẩm đếm tám món trong đợt này. Sau đó, dấu vết vật chất của nhóm gần như biến mất. Quy mô đáp trả của nhà nước là khổng lồ. Theo ki-ô-đô được dẫn lại năm hai nghìn, khoảng một phẩy ba triệu lượt cảnh sát đã được huy động tích lũy, với hai mươi tám vụ liên quan. Con số ấy cho thấy cái giá của một hồ sơ không có điểm kết. Động cơ vẫn là vùng tối nhất. Tiền, thù hằn lao động, thao túng cổ phiếu, cực đoan chính trị hay các giả thuyết khác đều từng được nêu, nhưng không giả thuyết nào được chứng minh trước tòa, vì chưa từng có bị cáo. Quay lại câu hỏi đầu tập: vì sao tiền không được lấy? Có thể điểm giao tiền quá nguy hiểm, có thể tiền chưa bao giờ là mục tiêu duy nhất, hoặc có thể kế hoạch đã đổi giữa chừng. Hồ sơ không cho phép chọn một đáp án. Ngày bảy tháng tám năm một nghìn chín trăm tám mươi lăm, sô-di da-ma-mô-tô, giám đốc cảnh sát tỉnh si-ga, qua đời do tự sát. Kịch bản chỉ ghi nhận ngắn gọn sự kiện này, không mô tả cách thức và không khẳng định một động cơ duy nhất. Ngày mười hai tháng tám năm một nghìn chín trăm tám mươi lăm, một lá thư tuyên bố dừng quấy rối các công ty thực phẩm. Sau lá thư ấy, không còn hành vi nào được xác nhận thuộc về nhóm Quái nhân hai mươi mốt khuôn mặt. Sân khấu tắt đèn mà không có màn chào kết. Rồi là mười lăm năm im lặng của hồ sơ. Nhân chứng già đi, ký ức mờ dần, còn thời hiệu truy tố thì trôi đều như một chiếc đồng hồ không ai dừng được. Vụ án chưa phá, nhưng cánh cửa pháp lý đang khép lại. Ngày mười tháng hai năm hai nghìn, tờ đờ da-pan tai-mừ đưa tin Cơ quan Cảnh sát Quốc gia thừa nhận thất bại, ngay trước khi thời hiệu của tội cuối cùng hết. Đó là một lời thừa nhận hiếm hoi từ chính cơ quan điều tra. Ngày mười ba tháng hai năm hai nghìn, mọi thời hiệu truy tố của vụ án hết hạn và không một ai bị bắt. Hết thời hiệu không phải tuyên vô tội, vì chưa từng có bị cáo; nó chỉ có nghĩa là nhà nước không còn quyền truy tố. Cùng tháng hai năm hai nghìn, ê-da-ki phủ nhận tại họp báo ở ô-sa-ca mọi cáo buộc che giấu hay thông đồng. Kịch bản ghi nhận lời phủ nhận ấy và không dựng lại các thuyết âm mưu về nạn nhân như sự thật. Đến nay, những con số nền của vụ án vẫn phải đọc kèm phạm vi: hơn một trăm bốn mươi lá thư, số kẹo độc lệch theo cách đếm, hơn ba mươi công ty bị đe dọa. Và phía sau mọi con số là hai mươi mốt khuôn mặt chưa khuôn nào có tên. Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo. Và theo bạn, khoản tiền chuộc không ai đến lấy nói lên điều gì về mục tiêu thật của nhóm người này?",
+  "cta_cue": {
+    "cta_cue_display": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "cta_cue_tts": "Nếu bạn muốn theo dõi những hồ sơ còn bỏ ngỏ như thế này, hãy đăng ký kênh để xem các tập tiếp theo.",
+    "position": "Đầu beat 38",
+    "note": "Kêu gọi đăng ký kênh trung lập, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Tiền chuộc không ai đến lấy",
+  "written_by": "writer",
+  "ref": "Hub #10026 (research trả lời #10010, từ #9996); dossier:ky_an_chau_a_glico_morinaga_21_khuon_mat",
+  "style": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro); hình dựng là minh họa, không dùng ảnh báo chí/logo Glico-Morinaga có bản quyền làm hình chính",
+  "brief_from": "research",
+  "brief_task_id": "10026",
+  "disclaimer": "Vụ Glico-Morinaga chưa được phá; không ai bị bắt hay truy tố nên không có bản án. Kịch bản chỉ dùng dossier research đã duyệt, giữ nguyên các điểm lệch số liệu theo phạm vi đếm, không nêu cá nhân bị điều tra là thủ phạm, không mô tả cách bỏ độc hay cách tự sát. Hình ảnh dựng là minh họa. Nếu mô tả video nhắc cái chết của Yamamoto, kèm dòng hỗ trợ khủng hoảng tinh thần theo dossier.",
+  "compliance_notes": [
+    "Dossier research đã lập/duyệt: dossier:ky_an_chau_a_glico_morinaga_21_khuon_mat (Hub #10026, trả lời #10010); cổng M-07 ĐẠT với NPA Police White Paper 1985 + Asahi Shimbun + The Japan Times 10/02/2000, không có bản án vì không ai bị bắt/truy tố, cấm bịa bản án.",
+    "Kiểm trùng 30 ngày theo dossier: không thấy Tra Án Special/Vụ Án Có Thật/Lật Án làm vụ này; kênh Âm Bản Kỳ Án đã đăng cùng vụ khoảng 13 ngày trước nên kịch bản chọn góc riêng tiền chuộc không ai lấy + thư biến báo chí thành sân khấu, không dùng lại tiêu đề/cấu trúc/mở đầu hộp kẹo của họ.",
+    "Không nhắc tên kênh Dấu Vết Xưa trong kịch bản; hook 3 beat đầu; CTA đăng ký trung lập, không đọc cứng tên kênh trong narration_tts.",
+    "Khóa dossier giữ nguyên: số kẹo độc ghi theo phạm vi đếm NPA/FSC, không chốt tổng duy nhất; hơn 140 lá thư; không nêu tên người bị điều tra giống phác họa mắt cáo; không mô tả cách tự sát của Yamamoto; phân biệt dọa độc Glico với độc thật Morinaga; không ai chết vì kẹo độc.",
+    "Không tái hiện chi tiết cách bỏ độc/liều lượng/cách chế cyanide; không dựng cảnh trẻ em bị trói cận mặt hay hình ảnh khỏa thân; phác họa mắt cáo chỉ dạng bóng/mờ ghi minh họa.",
+    "HOLD Public giữ nguyên; Quyết duyệt từng tập trước khi đăng."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "check_script.py --report",
+    "gate2_tts_numbers_as_words": "không chữ số thô trong narration_tts/full_script_tts/beats narration_tts",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "chương chính tại beat 1 (0s), 4 (56s), 8 (138s), 11 (200s), 14 (262s), 18 (342s), 20 (382s), 23 (443s), 25 (481s), 29 (563s), 31 (603s), 33 (642s), 36 (702s); tối thiểu 3 chương cách nhau trên 25 giây",
+    "gate7_ky_an": "dossier đã duyệt, kiểm trùng 30 ngày theo dossier, không nhắc Dấu Vết Xưa, hook 3 beat đầu",
+    "gate9_sensitive": "không chi tiết bỏ độc, không mô tả cách tự sát, không nêu tên người bị điều tra, không graphic trẻ em"
+  },
+  "style_analysis": "Hook tiền chuộc không ai đến lấy + hơn 140 lá thư; đêm bắt cóc Nishinomiya; vụ chỉ định 114; báo chí thành sân khấu; phân biệt dọa độc Glico và độc thật Morinaga; điểm giao tiền hụt; quảng cáo Mainichi theo kịch bản kẻ đe dọa; phác họa mắt cáo; quy mô điều tra; động cơ giả thuyết; lá thư dừng 1985; thời hiệu khép 2000; coda hồ sơ bỏ ngỏ + CTA trung lập.",
+  "dossier_key": "dossier:ky_an_chau_a_glico_morinaga_21_khuon_mat"
+}

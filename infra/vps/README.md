@@ -52,3 +52,37 @@ gdrive:movie_life/out/
         ├── 03_Kich_Ban_Code/          # Kịch bản (*_script.json), metadata, manifest, báo cáo JSON, script/code
         └── 04_Anh_Review/             # cd1_images/, thumbnails/, review_frames/, ảnh minh họa
 ```
+
+## Hàng đợi Modal CĐ2+CĐ3 (M-04)
+
+AGY hoặc Support nhập job từ checkout chứa mã hàng đợi. Luôn đặt
+`--root` là workspace VPS chính để các phiên dùng cùng kho biên nhận.
+Ví dụ dưới đây dùng runner CĐ2+CĐ3 dành cho plan 16:9 KorvaTTS huu_dat.
+
+```sh
+root=/opt/data/workspace/movie_life
+queue="$root/infra/vps/cd23-queue.py"
+runner="$root/infra/modal/prepare_cd23.py"
+script="$root/scripts/sach_vi/<ep_id>_script.json"
+python3 "$queue" --root "$root" enqueue <ep_id> <sha256_raw> \
+  --script "$script" --kind long --duration <giay> \
+  --runner "$runner" --runner-arg "$script" --runner-arg <sha256_raw>
+python3 "$queue" --root "$root" status
+python3 "$queue" --root "$root" status cd23-000001
+```
+
+Nếu có thời điểm phiếu giao việc đã sẵn sàng được xác minh, truyền
+`--ready-at <ISO8601 có múi giờ>`. Biên nhận lưu thời điểm này vào
+`ready` và `queued_at`, còn `recorded_at` lưu lúc ghi nhận thực tế.
+Khi bỏ cờ, ba mốc lấy theo lúc enqueue. Kho SQLite và log nằm trong
+`work/_m04_cd23/`. `position` tính tại thời điểm đọc. `pid` là PID Docker
+client và chỉ xuất hiện khi launch. Enqueue lại cùng tập, SHA và công đoạn
+trả biên nhận cũ, kể cả job đã thất bại.
+
+Dispatcher khởi động detached khi có enqueue. Sau khi VPS hoặc phiên Hermes
+khởi động lại, chạy `python3 "$queue" --root "$root" start` để đọc tiếp kho cũ.
+Dispatcher dùng khóa nặng của `run-job.sh`, kiểm đĩa trống >14 GiB trên ổ
+chứa `work/` và gọi container giới hạn 2,5 CPU, 4 GiB RAM. Tuyến Docker
+dùng image Hermes đã cài trên VPS và mount riêng thư mục Modal Python cùng
+tệp cấu hình Modal ở chế độ chỉ đọc. Runner phải được đặt trong workspace.
+Job bị ngắt cần đối chiếu log, container và Modal trước khi xử lý tiếp.

@@ -1,0 +1,725 @@
+{
+  "title": "Bộ não có hai người lái — và một chương sách tác giả tự nhận sai",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Tư duy nhanh và chậm",
+  "ep_id": "sach_vi_tu_duy_nhanh_cham_01",
+  "format": "Whiteboard Vẽ Tay 16:9 (rules_movie_life v3.18 M-12, chỉ video dài; sơ đồ luận điểm hiện dần theo beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 613.4,
+  "duration_target_s": 613.4,
+  "target_word_count": 1350,
+  "actual_word_count": 1442,
+  "beats_count": 36,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi năm/số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "tên riêng/thuật ngữ đọc theo glossary",
+    "CTA nhẹ, trung lập, không đọc cứng tên kênh trong narration_tts",
+    "câu trích tiếng Anh của Kahneman 2017 chỉ hiện ở narration_display, narration_tts đọc bản dịch tiếng Việt"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_tu_duy_nhanh_cham_01",
+      "url": "",
+      "note": "Brief qua phiếu #10088; sách còn bản quyền, chỉ diễn đạt lại luận điểm, một câu trích ngắn của Kahneman 2017 kèm nguồn, không sách lậu, không trích dài, không kể lại thay sách."
+    },
+    {
+      "type": "dossier",
+      "publisher": "scout (Hub)",
+      "title": "dossier:sach_vi_tu_duy_nhanh_cham_01",
+      "url": "",
+      "note": "Dossier scout #9997: hook gậy-bóng, cấu trúc S1-S6, guardrail priming/ego depletion, số liệu ghi nguồn từng beat."
+    },
+    {
+      "type": "book",
+      "publisher": "Alpha Books / NXB Thế Giới",
+      "title": "Tư duy nhanh và chậm — Daniel Kahneman (2011), dịch Hương Lan & Xuân Thanh",
+      "url": "",
+      "note": "Thông tin bản Việt theo book_brief/dossier; 5 phần, 38 chương."
+    },
+    {
+      "type": "reference",
+      "publisher": "Nature Human Behaviour",
+      "title": "Ruggeri et al. 2020, 4:622-633, DOI 10.1038/s41562-020-0886-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32424259/",
+      "note": "Lặp lại đa quốc gia prospect theory: n=4.098, 19 nước, 13 ngôn ngữ, 94% mục lặp lại được (suy giảm một phần), 12/13 tương phản lặp lại."
+    },
+    {
+      "type": "reference",
+      "publisher": "PLoS ONE",
+      "title": "Doyen et al. 2012, 7(1):e29081, DOI 10.1371/journal.pone.0029081",
+      "url": "",
+      "note": "Đo bằng cảm biến hồng ngoại; hiệu ứng đi chậm chỉ xuất hiện khi người làm thí nghiệm kỳ vọng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Replicability-Index",
+      "title": "Schimmack, Heene & Kesavan 2017",
+      "url": "",
+      "note": "31 nghiên cứu trong 12 bài trích ở chương 4, 100% có ý nghĩa thống kê, trung vị sức mạnh quan sát 57%, R-Index tổng 14, 11/12 bài R-Index <50."
+    },
+    {
+      "type": "reference",
+      "publisher": "Retraction Watch",
+      "title": "Kahneman tự nhận 14/02/2017: I placed too much faith in underpowered studies",
+      "url": "https://retractionwatch.com/2017/02/20/placed-much-faith-underpowered-studies-nobel-prize-winner-admits-mistakes/",
+      "note": "Câu trích ngắn duy nhất trong tập, kèm nguồn; không phải rút lại/thu hồi sách."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_tu_duy_nhanh_cham_01",
+      "url": "",
+      "note": "Brief qua phiếu #10088; sách còn bản quyền, chỉ diễn đạt lại luận điểm, một câu trích ngắn của Kahneman 2017 kèm nguồn, không sách lậu, không trích dài, không kể lại thay sách."
+    },
+    {
+      "type": "dossier",
+      "publisher": "scout (Hub)",
+      "title": "dossier:sach_vi_tu_duy_nhanh_cham_01",
+      "url": "",
+      "note": "Dossier scout #9997: hook gậy-bóng, cấu trúc S1-S6, guardrail priming/ego depletion, số liệu ghi nguồn từng beat."
+    },
+    {
+      "type": "book",
+      "publisher": "Alpha Books / NXB Thế Giới",
+      "title": "Tư duy nhanh và chậm — Daniel Kahneman (2011), dịch Hương Lan & Xuân Thanh",
+      "url": "",
+      "note": "Thông tin bản Việt theo book_brief/dossier; 5 phần, 38 chương."
+    },
+    {
+      "type": "reference",
+      "publisher": "Nature Human Behaviour",
+      "title": "Ruggeri et al. 2020, 4:622-633, DOI 10.1038/s41562-020-0886-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32424259/",
+      "note": "Lặp lại đa quốc gia prospect theory: n=4.098, 19 nước, 13 ngôn ngữ, 94% mục lặp lại được (suy giảm một phần), 12/13 tương phản lặp lại."
+    },
+    {
+      "type": "reference",
+      "publisher": "PLoS ONE",
+      "title": "Doyen et al. 2012, 7(1):e29081, DOI 10.1371/journal.pone.0029081",
+      "url": "",
+      "note": "Đo bằng cảm biến hồng ngoại; hiệu ứng đi chậm chỉ xuất hiện khi người làm thí nghiệm kỳ vọng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Replicability-Index",
+      "title": "Schimmack, Heene & Kesavan 2017",
+      "url": "",
+      "note": "31 nghiên cứu trong 12 bài trích ở chương 4, 100% có ý nghĩa thống kê, trung vị sức mạnh quan sát 57%, R-Index tổng 14, 11/12 bài R-Index <50."
+    },
+    {
+      "type": "reference",
+      "publisher": "Retraction Watch",
+      "title": "Kahneman tự nhận 14/02/2017: I placed too much faith in underpowered studies",
+      "url": "https://retractionwatch.com/2017/02/20/placed-much-faith-underpowered-studies-nobel-prize-winner-admits-mistakes/",
+      "note": "Câu trích ngắn duy nhất trong tập, kèm nguồn; không phải rút lại/thu hồi sách."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Daniel Kahneman",
+      "original": "Daniel Kahneman",
+      "tts": "Đa-ni-en Ca-nơ-man"
+    },
+    {
+      "name": "Amos Tversky",
+      "original": "Amos Tversky",
+      "tts": "A-mốt Tờ-véc-xki"
+    },
+    {
+      "name": "prospect theory",
+      "original": "prospect theory",
+      "tts": "prốt-xpéc thi-ơ-ri"
+    },
+    {
+      "name": "priming",
+      "original": "priming",
+      "tts": "prai-ming"
+    },
+    {
+      "name": "premortem",
+      "original": "premortem",
+      "tts": "pri-mo-tem"
+    },
+    {
+      "name": "WYSIATI",
+      "original": "WYSIATI",
+      "tts": "uai-si-a-ti"
+    },
+    {
+      "name": "Ruggeri",
+      "original": "Ruggeri",
+      "tts": "Ru-giê-ri"
+    },
+    {
+      "name": "Doyen",
+      "original": "Doyen",
+      "tts": "Đoay-en"
+    },
+    {
+      "name": "Bargh",
+      "original": "Bargh",
+      "tts": "Bác"
+    },
+    {
+      "name": "Schimmack",
+      "original": "Schimmack",
+      "tts": "Si-mác"
+    },
+    {
+      "name": "ego depletion",
+      "original": "ego depletion",
+      "tts": "i-gô đi-pli-sần"
+    },
+    {
+      "name": "checklist",
+      "original": "checklist",
+      "tts": "chéc-lít"
+    },
+    {
+      "name": "Nature Human Behaviour",
+      "original": "Nature Human Behaviour",
+      "tts": "Nây-chơ Hiu-man Bê-hây-vi-ơ"
+    },
+    {
+      "name": "R-Index",
+      "original": "R-Index",
+      "tts": "a-in-đéc"
+    }
+  ],
+  "narration_tts": "Một cây gậy và một quả bóng có giá tổng cộng một phẩy mười đô. Cây gậy đắt hơn quả bóng đúng một đô. Hỏi quả bóng giá bao nhiêu? Hãy trả lời thật nhanh, đừng tính vội. Nếu đầu bạn vừa bật ra đáp án mười xu, bạn không hề đơn độc, nhưng đáp án đó sai. Nếu bóng mười xu thì gậy một đô mười xu, tổng sẽ thành một đô hai mươi xu. Đáp án đúng là năm xu. Bóng năm xu, gậy một đô năm xu, vừa đắt hơn đúng một đô và tổng đúng một đô mười xu. Bài toán dễ, nhưng cảm giác chắc chắn đến trước phép kiểm tra. Đó là ý tưởng trung tâm của tập này, từ cuốn Tư duy nhanh và chậm của Đa-ni-en Ca-nơ-man, xuất bản năm hai nghìn mười một. Cảm giác chắc chắn của tư duy nhanh không phải là bằng chứng. Ca-nơ-man mô tả hai chế độ tư duy. Hệ một nhanh, tự động, ít tốn sức: nó nhận diện khuôn mặt, đoán đáp án, nhảy tới kết luận. Hệ hai chậm, tốn sức, làm phép tính và kiểm tra lại. Nhưng hãy nhớ điều chính Ca-nơ-man cảnh báo: Hệ một và Hệ hai là ẩn dụ, những nhân vật hư cấu để dễ nói chuyện. Chúng không phải hai vùng não riêng, càng không phải não trái và não phải. Vấn đề là Hệ hai thường lười. Nó nhận gợi ý của Hệ một rồi gật đầu cho qua, nhất là khi đáp án nghe có vẻ hợp lý. Bài toán gậy bóng là ví dụ nhỏ nhất của thói quen ấy. Một cơ chế nữa là sự dễ dàng nhận thức. Điều gì quen thuộc, rõ ràng, dễ xử lý thì cảm thấy đúng và dễ chịu hơn. Nhưng cảm giác dễ chịu ấy không nói gì về đúng sai. Ca-nơ-man gọi xu hướng này là uai-si-a-ti: cái bạn thấy là tất cả những gì có. Hệ một dựng câu chuyện mạch lạc từ ít dữ kiện sẵn có, và bỏ qua những gì mình chưa biết. Cuốn sách gồm năm phần, ba mươi tám chương. Tập này chỉ lấy một sợi chỉ xuyên suốt: vì sao ta tin nhanh, phần nào của lập luận đứng vững khi kiểm chứng, và phần nào đã sụp đổ. Hãy xem hiệu ứng neo. Con số đầu tiên bạn nghe, dù liên quan hay không, vẫn kéo phán đoán của bạn về phía nó. Giá niêm yết đầu tiên, con số mở đầu đàm phán, đều là chiếc neo như vậy. Rồi đến hiệu ứng khung. Cùng một lựa chọn, diễn đạt theo hướng được hay hướng mất, có thể khiến ta đổi ý. Cách đặt vấn đề không trung tính như ta tưởng, dù dữ kiện không hề thay đổi. Phần được nhắc nhiều nhất là prốt-xpéc thi-ơ-ri, lý thuyết triển vọng, do Ca-nơ-man và A-mốt Tờ-véc-xki công bố năm một nghìn chín trăm bảy mươi chín, trước cuốn sách hơn ba thập kỷ. Đây là công trình chung, không phải của riêng Ca-nơ-man. Ý chính: ta đánh giá kết quả theo lời hay lỗ so với một điểm tham chiếu, chứ không chỉ theo tổng tài sản cuối cùng. Cùng một số tiền, đến từ đâu và so với mốc nào, cảm giác đã khác hẳn. Và mất mát thường đau hơn niềm vui của khoản lời tương đương. Sách nói điều này theo hướng định tính, nên tập này không gán một tỉ lệ cố định kiểu đau gấp đôi khi chưa có nguồn riêng. Hệ quả là ta thường chọn chắc chắn khi đang được lời, nhưng lại sẵn sàng mạo hiểm khi đang lỗ, mong gỡ lại. Hai cánh cửa: một cửa chắc chắn, một cửa canh bạc, và lựa chọn đổi theo khung. Nghe rất thuyết phục. Nhưng thuyết phục chưa phải kiểm chứng. Vậy phần nào của cuốn sách đứng vững khi các nhóm độc lập lặp lại thí nghiệm, và phần nào không? Ta kiểm tra cả hai phía. Phía đứng vững trước. Năm hai nghìn hai mươi, nhóm của Ru-giê-ri công bố trên Nây-chơ Hiu-man Bê-hây-vi-ơ một nghiên cứu lặp lại các mẫu hình của lý thuyết triển vọng ở nhiều nước cùng lúc. Nghiên cứu có bốn nghìn không trăm chín mươi tám người tham gia, ở mười chín nước, dùng mười ba ngôn ngữ. Đây không còn là một phòng thí nghiệm nhỏ với vài chục sinh viên, mà là phép thử quy mô lớn, đăng ký trước cách làm. Kết quả: chín mươi bốn phần trăm số mục lặp lại được, dù hiệu ứng có suy giảm một phần, và mười hai trên mười ba tương phản lý thuyết chính lặp lại đúng hướng. Nền tảng thực nghiệm của lý thuyết triển vọng, nói chung, đứng vững. Nhưng lưu ý cách đọc đúng: điều đó không có nghĩa mọi khẳng định khác trong sách đều đúng. Mỗi chương phải tự chịu phép kiểm của riêng nó. Và chương yếu nhất, theo chính tác giả, là chương bốn. Chương bốn nói về prai-ming, tức mồi gợi ý: ý tưởng rằng một gợi ý nhỏ trong môi trường có thể âm thầm đổi hành vi. Ví dụ nổi tiếng: đọc các từ gợi tuổi già, rồi bước đi chậm hơn. Thí nghiệm gốc của nhóm Bác từng được kể lại khắp nơi như bằng chứng rằng tâm trí bị điều khiển trong vô thức. Nhưng khi các nhóm khác lặp lại cẩn thận hơn, hiệu ứng biến mất. Năm hai nghìn mười hai, nhóm của Đoay-en đo tốc độ đi bằng cảm biến hồng ngoại thay vì đồng hồ bấm tay. Kết quả: người tham gia chỉ đi chậm hơn khi chính người làm thí nghiệm kỳ vọng họ đi chậm. Nói cách khác, thứ ảnh hưởng kết quả có thể là kỳ vọng của người đo, không phải các từ gợi tuổi già. Một bài học khó chịu về cách ta tự lừa mình ngay trong phòng thí nghiệm. Năm hai nghìn mười bảy, Si-mác và cộng sự rà soát ba mươi mốt nghiên cứu trong mười hai bài báo được trích ở chương bốn. Tất cả đều có ý nghĩa thống kê, nhưng chỉ số a-in-đéc tổng chỉ là mười bốn, và mười một trên mười hai bài dưới mức năm mươi. Ngày mười bốn tháng hai năm hai nghìn mười bảy, chính Ca-nơ-man viết công khai một câu ngắn, dịch ra là: tôi đã đặt quá nhiều niềm tin vào các nghiên cứu thiếu sức mạnh thống kê. Ông không rút lại cuốn sách, và sách không bị thu hồi. Ông thừa nhận đã tin quá mức vào những nghiên cứu yếu ở chương prai-ming. Vì vậy, đừng trình bày prai-ming hay i-gô đi-pli-sần như sự thật đã chứng minh. Vậy bài học thực tế là gì? Biết tên các thiên kiến không tự tắt được thiên kiến. Bạn vẫn trả lời mười xu trong đầu, dù đã thuộc bài. Sách nghiêng về giải pháp quy trình hơn là tự nhắc hãy lý trí hơn. Thay vì tin cảm giác chắc chắn, hãy thiết kế một bước kiểm tra chậm lại trước quyết định lớn: tiền bạc, công việc, sức khỏe. Bước kiểm tra phải nằm trong quy trình, không phụ thuộc tâm trạng hôm đó. Công cụ thứ nhất là chéc-lít, danh sách kiểm tra viết sẵn khi đầu óc còn tỉnh táo. Đến lúc quyết định, bạn đi theo danh sách thay vì đi theo cảm giác. Đây là ví dụ minh họa của kênh, không phải trích từ sách. Công cụ thứ hai là pri-mo-tem: trước khi bắt đầu, hãy tưởng tượng dự án đã thất bại, rồi viết ra mọi lý do có thể. Cách này cho phép nói điều khó nghe khi còn kịp sửa. Công cụ thứ ba là góc nhìn bên ngoài: thay vì hỏi dự án của mình sẽ ra sao, hãy hỏi những dự án tương tự thường kết thúc thế nào. Con số tham chiếu bên ngoài là chiếc neo tốt, thay cho neo ngẫu nhiên. Trước một khoản mua lớn, hãy tự tạo neo thứ hai: giá ở nơi khác, chi phí cơ hội, hoặc câu hỏi nếu không mua thì sao. Hai chiếc neo đối chứng nhau tốt hơn một cảm giác chắc chắn. Một ý để mang về: đừng tin cảm giác chắc chắn, hãy xây bước kiểm tra. Phần vững của cuốn sách và phần sụp của nó cùng dạy một điều: ngay cả chuyên gia cũng cần quy trình kiểm chứng. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và lần tới khi đáp án bật ra quá nhanh, hãy dừng một nhịp, rồi kiểm tra lại như bài toán năm xu.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Bài toán gậy và bóng",
+      "start_sec": 0.0,
+      "end_sec": 15.3,
+      "t_start": 0.0,
+      "t_end": 15.3,
+      "duration_sec": 15.3,
+      "narration_display": "Một cây gậy và một quả bóng có giá tổng cộng 1,10 đô. Cây gậy đắt hơn quả bóng đúng 1 đô. Hỏi quả bóng giá bao nhiêu? Hãy trả lời thật nhanh, đừng tính vội.",
+      "narration_tts": "Một cây gậy và một quả bóng có giá tổng cộng một phẩy mười đô. Cây gậy đắt hơn quả bóng đúng một đô. Hỏi quả bóng giá bao nhiêu? Hãy trả lời thật nhanh, đừng tính vội.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: bảng trắng trống, bàn tay vẽ sạch một cây gậy và một quả bóng cạnh nhau, một thẻ giá lớn để trống cho editor gắn số, dấu hỏi hiện dần phía trên; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 2,
+      "section": "Đáp án mười xu sai",
+      "start_sec": 15.3,
+      "end_sec": 31.5,
+      "t_start": 15.3,
+      "t_end": 31.5,
+      "duration_sec": 16.2,
+      "narration_display": "Nếu đầu bạn vừa bật ra đáp án mười xu, bạn không hề đơn độc, nhưng đáp án đó sai. Nếu bóng mười xu thì gậy một đô mười xu, tổng sẽ thành một đô hai mươi xu.",
+      "narration_tts": "Nếu đầu bạn vừa bật ra đáp án mười xu, bạn không hề đơn độc, nhưng đáp án đó sai. Nếu bóng mười xu thì gậy một đô mười xu, tổng sẽ thành một đô hai mươi xu.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: sơ đồ hai cột giá vẽ tay hiện dần, cột đáp án trực giác bị gạch chéo đỏ, mũi tên cộng dồn cho thấy tổng vượt thẻ giá ban đầu; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 3,
+      "section": "Năm xu mới đúng",
+      "start_sec": 31.5,
+      "end_sec": 48.5,
+      "t_start": 31.5,
+      "t_end": 48.5,
+      "duration_sec": 17.0,
+      "narration_display": "Đáp án đúng là năm xu. Bóng năm xu, gậy một đô năm xu, vừa đắt hơn đúng một đô và tổng đúng một đô mười xu. Bài toán dễ, nhưng cảm giác chắc chắn đến trước phép kiểm tra.",
+      "narration_tts": "Đáp án đúng là năm xu. Bóng năm xu, gậy một đô năm xu, vừa đắt hơn đúng một đô và tổng đúng một đô mười xu. Bài toán dễ, nhưng cảm giác chắc chắn đến trước phép kiểm tra.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai cột giá vẽ lại cân bằng, quả bóng nhỏ và cây gậy dài đặt trên cùng một cân thăng bằng, dấu kiểm xanh hiện cuối beat; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 4,
+      "section": "Cảm giác chắc chắn lừa ta",
+      "start_sec": 48.5,
+      "end_sec": 63.8,
+      "t_start": 48.5,
+      "t_end": 63.8,
+      "duration_sec": 15.3,
+      "narration_display": "Đó là ý tưởng trung tâm của tập này, từ cuốn Tư duy nhanh và chậm của Daniel Kahneman, xuất bản năm 2011. Cảm giác chắc chắn của tư duy nhanh không phải là bằng chứng.",
+      "narration_tts": "Đó là ý tưởng trung tâm của tập này, từ cuốn Tư duy nhanh và chậm của Đa-ni-en Ca-nơ-man, xuất bản năm hai nghìn mười một. Cảm giác chắc chắn của tư duy nhanh không phải là bằng chứng.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: bìa sách vẽ tay không chữ đặt giữa bảng, hai mũi tên rẽ nhánh: một mũi tên chớp nhanh, một mũi tên vòng chậm qua ô kiểm tra; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 5,
+      "section": "Hai hệ tư duy",
+      "start_sec": 63.8,
+      "end_sec": 80.8,
+      "t_start": 63.8,
+      "t_end": 80.8,
+      "duration_sec": 17.0,
+      "narration_display": "Kahneman mô tả hai chế độ tư duy. Hệ 1 nhanh, tự động, ít tốn sức: nó nhận diện khuôn mặt, đoán đáp án, nhảy tới kết luận. Hệ 2 chậm, tốn sức, làm phép tính và kiểm tra lại.",
+      "narration_tts": "Ca-nơ-man mô tả hai chế độ tư duy. Hệ một nhanh, tự động, ít tốn sức: nó nhận diện khuôn mặt, đoán đáp án, nhảy tới kết luận. Hệ hai chậm, tốn sức, làm phép tính và kiểm tra lại.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai nhân vật vẽ tay đối diện nhau trên bảng: một nhân vật chạy nhanh với tia chớp, một nhân vật ngồi bàn tính với đồng hồ cát, sơ đồ nối hai bên hiện dần; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 6,
+      "section": "Chỉ là ẩn dụ thôi",
+      "start_sec": 80.8,
+      "end_sec": 97.8,
+      "t_start": 80.8,
+      "t_end": 97.8,
+      "duration_sec": 17.0,
+      "narration_display": "Nhưng hãy nhớ điều chính Kahneman cảnh báo: Hệ 1 và Hệ 2 là ẩn dụ, những nhân vật hư cấu để dễ nói chuyện. Chúng không phải hai vùng não riêng, càng không phải não trái và não phải.",
+      "narration_tts": "Nhưng hãy nhớ điều chính Ca-nơ-man cảnh báo: Hệ một và Hệ hai là ẩn dụ, những nhân vật hư cấu để dễ nói chuyện. Chúng không phải hai vùng não riêng, càng không phải não trái và não phải.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai nhân vật vẽ tay thu nhỏ thành nhãn dán trên cùng một hình bộ não vẽ tay nguyên khối, dấu gạch chéo trên đường chia đôi bộ não; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 7,
+      "section": "Người kiểm soát lười biếng",
+      "start_sec": 97.8,
+      "end_sec": 115.7,
+      "t_start": 97.8,
+      "t_end": 115.7,
+      "duration_sec": 17.9,
+      "narration_display": "Vấn đề là Hệ 2 thường lười. Nó nhận gợi ý của Hệ 1 rồi gật đầu cho qua, nhất là khi đáp án nghe có vẻ hợp lý. Bài toán gậy bóng là ví dụ nhỏ nhất của thói quen ấy.",
+      "narration_tts": "Vấn đề là Hệ hai thường lười. Nó nhận gợi ý của Hệ một rồi gật đầu cho qua, nhất là khi đáp án nghe có vẻ hợp lý. Bài toán gậy bóng là ví dụ nhỏ nhất của thói quen ấy.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: nhân vật chậm ngả lưng trên ghế, đóng dấu gật đầu lên tờ đáp án do nhân vật nhanh đưa tới, cây gậy và quả bóng nhỏ ở góc bảng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 8,
+      "section": "Dễ xử lý tưởng là đúng",
+      "start_sec": 115.7,
+      "end_sec": 132.3,
+      "t_start": 115.7,
+      "t_end": 132.3,
+      "duration_sec": 16.6,
+      "narration_display": "Một cơ chế nữa là sự dễ dàng nhận thức. Điều gì quen thuộc, rõ ràng, dễ xử lý thì cảm thấy đúng và dễ chịu hơn. Nhưng cảm giác dễ chịu ấy không nói gì về đúng sai.",
+      "narration_tts": "Một cơ chế nữa là sự dễ dàng nhận thức. Điều gì quen thuộc, rõ ràng, dễ xử lý thì cảm thấy đúng và dễ chịu hơn. Nhưng cảm giác dễ chịu ấy không nói gì về đúng sai.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: ba tấm thẻ vẽ tay xếp hàng: thẻ chữ rõ nét sáng lên, thẻ mờ bị đẩy ra sau, một chiếc cân nhỏ cho thấy cảm giác không cân được sự thật; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 9,
+      "section": "Thấy gì tin nấy",
+      "start_sec": 132.3,
+      "end_sec": 148.0,
+      "t_start": 132.3,
+      "t_end": 148.0,
+      "duration_sec": 15.7,
+      "narration_display": "Kahneman gọi xu hướng này là WYSIATI: cái bạn thấy là tất cả những gì có. Hệ 1 dựng câu chuyện mạch lạc từ ít dữ kiện sẵn có, và bỏ qua những gì mình chưa biết.",
+      "narration_tts": "Ca-nơ-man gọi xu hướng này là uai-si-a-ti: cái bạn thấy là tất cả những gì có. Hệ một dựng câu chuyện mạch lạc từ ít dữ kiện sẵn có, và bỏ qua những gì mình chưa biết.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: một khung cửa sổ nhỏ vẽ tay nhìn ra mảnh sân hẹp, ngoài khung là khoảng bảng trắng lớn còn trống được khoanh nét đứt; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 10,
+      "section": "Cuốn sách năm phần",
+      "start_sec": 148.0,
+      "end_sec": 163.7,
+      "t_start": 148.0,
+      "t_end": 163.7,
+      "duration_sec": 15.7,
+      "narration_display": "Cuốn sách gồm 5 phần, 38 chương. Tập này chỉ lấy một sợi chỉ xuyên suốt: vì sao ta tin nhanh, phần nào của lập luận đứng vững khi kiểm chứng, và phần nào đã sụp đổ.",
+      "narration_tts": "Cuốn sách gồm năm phần, ba mươi tám chương. Tập này chỉ lấy một sợi chỉ xuyên suốt: vì sao ta tin nhanh, phần nào của lập luận đứng vững khi kiểm chứng, và phần nào đã sụp đổ.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: sơ đồ năm ô chương vẽ tay nối bằng một sợi chỉ đỏ chạy xuyên qua, hai ô cuối được đánh dấu hỏi; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 11,
+      "section": "Con số đầu tiên neo lại",
+      "start_sec": 163.7,
+      "end_sec": 181.6,
+      "t_start": 163.7,
+      "t_end": 181.6,
+      "duration_sec": 17.9,
+      "narration_display": "Hãy xem hiệu ứng neo. Con số đầu tiên bạn nghe, dù liên quan hay không, vẫn kéo phán đoán của bạn về phía nó. Giá niêm yết đầu tiên, con số mở đầu đàm phán, đều là chiếc neo như vậy.",
+      "narration_tts": "Hãy xem hiệu ứng neo. Con số đầu tiên bạn nghe, dù liên quan hay không, vẫn kéo phán đoán của bạn về phía nó. Giá niêm yết đầu tiên, con số mở đầu đàm phán, đều là chiếc neo như vậy.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: một chiếc neo vẽ tay thả xuống bảng, sợi dây kéo lệch kim của một chiếc cân phán đoán về phía con số đầu tiên; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 12,
+      "section": "Khung đặt vấn đề",
+      "start_sec": 181.6,
+      "end_sec": 198.6,
+      "t_start": 181.6,
+      "t_end": 198.6,
+      "duration_sec": 17.0,
+      "narration_display": "Rồi đến hiệu ứng khung. Cùng một lựa chọn, diễn đạt theo hướng được hay hướng mất, có thể khiến ta đổi ý. Cách đặt vấn đề không trung tính như ta tưởng, dù dữ kiện không hề thay đổi.",
+      "narration_tts": "Rồi đến hiệu ứng khung. Cùng một lựa chọn, diễn đạt theo hướng được hay hướng mất, có thể khiến ta đổi ý. Cách đặt vấn đề không trung tính như ta tưởng, dù dữ kiện không hề thay đổi.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: cùng một chiếc cốc vẽ tay đặt trong hai khung tranh khác nhau, một khung sáng và một khung tối, mũi tên lựa chọn đổi hướng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 13,
+      "section": "Lý thuyết triển vọng",
+      "start_sec": 198.6,
+      "end_sec": 214.8,
+      "t_start": 198.6,
+      "t_end": 214.8,
+      "duration_sec": 16.2,
+      "narration_display": "Phần được nhắc nhiều nhất là prospect theory, lý thuyết triển vọng, do Kahneman và Amos Tversky công bố năm 1979, trước cuốn sách hơn ba thập kỷ. Đây là công trình chung, không phải của riêng Kahneman.",
+      "narration_tts": "Phần được nhắc nhiều nhất là prốt-xpéc thi-ơ-ri, lý thuyết triển vọng, do Ca-nơ-man và A-mốt Tờ-véc-xki công bố năm một nghìn chín trăm bảy mươi chín, trước cuốn sách hơn ba thập kỷ. Đây là công trình chung, không phải của riêng Ca-nơ-man.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai nhân vật học giả vẽ tay đứng hai bên một trục đồ thị trống, mốc thời gian chạy dài phía dưới bảng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 14,
+      "section": "Lời lỗ so với điểm mốc",
+      "start_sec": 214.8,
+      "end_sec": 233.1,
+      "t_start": 214.8,
+      "t_end": 233.1,
+      "duration_sec": 18.3,
+      "narration_display": "Ý chính: ta đánh giá kết quả theo lời hay lỗ so với một điểm tham chiếu, chứ không chỉ theo tổng tài sản cuối cùng. Cùng một số tiền, đến từ đâu và so với mốc nào, cảm giác đã khác hẳn.",
+      "narration_tts": "Ý chính: ta đánh giá kết quả theo lời hay lỗ so với một điểm tham chiếu, chứ không chỉ theo tổng tài sản cuối cùng. Cùng một số tiền, đến từ đâu và so với mốc nào, cảm giác đã khác hẳn.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: một trục số vẽ tay với điểm mốc ở giữa, hai mũi tên lời và lỗ tỏa ra hai phía, một túi tiền di chuyển dọc trục; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 15,
+      "section": "Mất mát đau hơn được",
+      "start_sec": 233.1,
+      "end_sec": 250.1,
+      "t_start": 233.1,
+      "t_end": 250.1,
+      "duration_sec": 17.0,
+      "narration_display": "Và mất mát thường đau hơn niềm vui của khoản lời tương đương. Sách nói điều này theo hướng định tính, nên tập này không gán một tỉ lệ cố định kiểu đau gấp đôi khi chưa có nguồn riêng.",
+      "narration_tts": "Và mất mát thường đau hơn niềm vui của khoản lời tương đương. Sách nói điều này theo hướng định tính, nên tập này không gán một tỉ lệ cố định kiểu đau gấp đôi khi chưa có nguồn riêng.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: đường cong hình chữ S vẽ tay hiện dần trên trục, nhánh phía lỗ dốc hơn nhánh phía lời, không gắn số lên đồ thị; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 16,
+      "section": "Chắc chắn khi được lời",
+      "start_sec": 250.1,
+      "end_sec": 267.5,
+      "t_start": 250.1,
+      "t_end": 267.5,
+      "duration_sec": 17.4,
+      "narration_display": "Hệ quả là ta thường chọn chắc chắn khi đang được lời, nhưng lại sẵn sàng mạo hiểm khi đang lỗ, mong gỡ lại. Hai cánh cửa: một cửa chắc chắn, một cửa canh bạc, và lựa chọn đổi theo khung.",
+      "narration_tts": "Hệ quả là ta thường chọn chắc chắn khi đang được lời, nhưng lại sẵn sàng mạo hiểm khi đang lỗ, mong gỡ lại. Hai cánh cửa: một cửa chắc chắn, một cửa canh bạc, và lựa chọn đổi theo khung.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai cánh cửa vẽ tay: một cửa mở sẵn thấy phần thưởng nhỏ, một cửa đóng với dấu hỏi, nhân vật đổi hướng bước theo khung sáng tối; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 17,
+      "section": "Đừng vội tin toàn bộ",
+      "start_sec": 267.5,
+      "end_sec": 283.7,
+      "t_start": 267.5,
+      "t_end": 283.7,
+      "duration_sec": 16.2,
+      "narration_display": "Nghe rất thuyết phục. Nhưng thuyết phục chưa phải kiểm chứng. Vậy phần nào của cuốn sách đứng vững khi các nhóm độc lập lặp lại thí nghiệm, và phần nào không? Ta kiểm tra cả hai phía.",
+      "narration_tts": "Nghe rất thuyết phục. Nhưng thuyết phục chưa phải kiểm chứng. Vậy phần nào của cuốn sách đứng vững khi các nhóm độc lập lặp lại thí nghiệm, và phần nào không? Ta kiểm tra cả hai phía.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: bảng trắng chia hai cột vẽ tay, một cột dấu kiểm và một cột dấu hỏi, kính lúp rà qua từng cột; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 18,
+      "section": "Kiểm chứng đa quốc gia",
+      "start_sec": 283.7,
+      "end_sec": 297.7,
+      "t_start": 283.7,
+      "t_end": 297.7,
+      "duration_sec": 14.0,
+      "narration_display": "Phía đứng vững trước. Năm 2020, nhóm của Ruggeri công bố trên Nature Human Behaviour một nghiên cứu lặp lại các mẫu hình của lý thuyết triển vọng ở nhiều nước cùng lúc.",
+      "narration_tts": "Phía đứng vững trước. Năm hai nghìn hai mươi, nhóm của Ru-giê-ri công bố trên Nây-chơ Hiu-man Bê-hây-vi-ơ một nghiên cứu lặp lại các mẫu hình của lý thuyết triển vọng ở nhiều nước cùng lúc.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: bản đồ thế giới vẽ tay đơn giản, các chấm sáng bật dần ở nhiều khu vực, đường cong chữ S nhỏ ở góc bảng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 19,
+      "section": "Bốn nghìn người tham gia",
+      "start_sec": 297.7,
+      "end_sec": 314.7,
+      "t_start": 297.7,
+      "t_end": 314.7,
+      "duration_sec": 17.0,
+      "narration_display": "Nghiên cứu có 4.098 người tham gia, ở 19 nước, dùng 13 ngôn ngữ. Đây không còn là một phòng thí nghiệm nhỏ với vài chục sinh viên, mà là phép thử quy mô lớn, đăng ký trước cách làm.",
+      "narration_tts": "Nghiên cứu có bốn nghìn không trăm chín mươi tám người tham gia, ở mười chín nước, dùng mười ba ngôn ngữ. Đây không còn là một phòng thí nghiệm nhỏ với vài chục sinh viên, mà là phép thử quy mô lớn, đăng ký trước cách làm.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hàng nhân vật vẽ tay nhân lên thành đám đông nhỏ trên bảng, các bong bóng thoại nhiều kiểu chữ tượng trưng cho nhiều ngôn ngữ; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 20,
+      "section": "Chín mươi bốn phần trăm",
+      "start_sec": 314.7,
+      "end_sec": 332.6,
+      "t_start": 314.7,
+      "t_end": 332.6,
+      "duration_sec": 17.9,
+      "narration_display": "Kết quả: 94% số mục lặp lại được, dù hiệu ứng có suy giảm một phần, và 12 trên 13 tương phản lý thuyết chính lặp lại đúng hướng. Nền tảng thực nghiệm của lý thuyết triển vọng, nói chung, đứng vững.",
+      "narration_tts": "Kết quả: chín mươi bốn phần trăm số mục lặp lại được, dù hiệu ứng có suy giảm một phần, và mười hai trên mười ba tương phản lý thuyết chính lặp lại đúng hướng. Nền tảng thực nghiệm của lý thuyết triển vọng, nói chung, đứng vững.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: lưới ô vuông vẽ tay hiện dần, gần như mọi ô được tô dấu kiểm, một ô còn trống, thanh tỉ lệ chạy phía dưới; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 21,
+      "section": "Không suy ra mọi thứ",
+      "start_sec": 332.6,
+      "end_sec": 349.6,
+      "t_start": 332.6,
+      "t_end": 349.6,
+      "duration_sec": 17.0,
+      "narration_display": "Nhưng lưu ý cách đọc đúng: điều đó không có nghĩa mọi khẳng định khác trong sách đều đúng. Mỗi chương phải tự chịu phép kiểm của riêng nó. Và chương yếu nhất, theo chính tác giả, là chương 4.",
+      "narration_tts": "Nhưng lưu ý cách đọc đúng: điều đó không có nghĩa mọi khẳng định khác trong sách đều đúng. Mỗi chương phải tự chịu phép kiểm của riêng nó. Và chương yếu nhất, theo chính tác giả, là chương bốn.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: một chồng sách vẽ tay, một cuốn ở giữa được rút ra và đặt riêng dưới kính lúp, các cuốn còn lại giữ nguyên; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 22,
+      "section": "Chương bốn về priming",
+      "start_sec": 349.6,
+      "end_sec": 367.0,
+      "t_start": 349.6,
+      "t_end": 367.0,
+      "duration_sec": 17.4,
+      "narration_display": "Chương 4 nói về priming, tức mồi gợi ý: ý tưởng rằng một gợi ý nhỏ trong môi trường có thể âm thầm đổi hành vi. Ví dụ nổi tiếng: đọc các từ gợi tuổi già, rồi bước đi chậm hơn.",
+      "narration_tts": "Chương bốn nói về prai-ming, tức mồi gợi ý: ý tưởng rằng một gợi ý nhỏ trong môi trường có thể âm thầm đổi hành vi. Ví dụ nổi tiếng: đọc các từ gợi tuổi già, rồi bước đi chậm hơn.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hành lang vẽ tay, các thẻ từ bay quanh nhân vật, bước chân của nhân vật chậm dần theo vệt dấu chân thưa ra; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 23,
+      "section": "Thí nghiệm của Bargh",
+      "start_sec": 367.0,
+      "end_sec": 383.2,
+      "t_start": 367.0,
+      "t_end": 383.2,
+      "duration_sec": 16.2,
+      "narration_display": "Thí nghiệm gốc của nhóm Bargh từng được kể lại khắp nơi như bằng chứng rằng tâm trí bị điều khiển trong vô thức. Nhưng khi các nhóm khác lặp lại cẩn thận hơn, hiệu ứng biến mất.",
+      "narration_tts": "Thí nghiệm gốc của nhóm Bác từng được kể lại khắp nơi như bằng chứng rằng tâm trí bị điều khiển trong vô thức. Nhưng khi các nhóm khác lặp lại cẩn thận hơn, hiệu ứng biến mất.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: cùng hành lang vẽ tay nhưng vệt dấu chân đều nhau, chiếc đồng hồ bấm giờ ở góc bảng bị gạch chéo; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 24,
+      "section": "Cảm biến hồng ngoại",
+      "start_sec": 383.2,
+      "end_sec": 400.2,
+      "t_start": 383.2,
+      "t_end": 400.2,
+      "duration_sec": 17.0,
+      "narration_display": "Năm 2012, nhóm của Doyen đo tốc độ đi bằng cảm biến hồng ngoại thay vì đồng hồ bấm tay. Kết quả: người tham gia chỉ đi chậm hơn khi chính người làm thí nghiệm kỳ vọng họ đi chậm.",
+      "narration_tts": "Năm hai nghìn mười hai, nhóm của Đoay-en đo tốc độ đi bằng cảm biến hồng ngoại thay vì đồng hồ bấm tay. Kết quả: người tham gia chỉ đi chậm hơn khi chính người làm thí nghiệm kỳ vọng họ đi chậm.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai tia cảm biến hồng ngoại vẽ tay cắt ngang hành lang, nhân vật đi qua, người quan sát đứng sau tấm kính với bong bóng kỳ vọng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 25,
+      "section": "Kỳ vọng của người đo",
+      "start_sec": 400.2,
+      "end_sec": 416.8,
+      "t_start": 400.2,
+      "t_end": 416.8,
+      "duration_sec": 16.6,
+      "narration_display": "Nói cách khác, thứ ảnh hưởng kết quả có thể là kỳ vọng của người đo, không phải các từ gợi tuổi già. Một bài học khó chịu về cách ta tự lừa mình ngay trong phòng thí nghiệm.",
+      "narration_tts": "Nói cách khác, thứ ảnh hưởng kết quả có thể là kỳ vọng của người đo, không phải các từ gợi tuổi già. Một bài học khó chịu về cách ta tự lừa mình ngay trong phòng thí nghiệm.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: kính lúp vẽ tay soi vào người quan sát thay vì nhân vật đi bộ, bong bóng kỳ vọng phóng to trên bảng; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 26,
+      "section": "Chỉ số R rất thấp",
+      "start_sec": 416.8,
+      "end_sec": 435.5,
+      "t_start": 416.8,
+      "t_end": 435.5,
+      "duration_sec": 18.7,
+      "narration_display": "Năm 2017, Schimmack và cộng sự rà soát 31 nghiên cứu trong 12 bài báo được trích ở chương 4. Tất cả đều có ý nghĩa thống kê, nhưng chỉ số R-Index tổng chỉ là 14, và 11 trên 12 bài dưới mức 50.",
+      "narration_tts": "Năm hai nghìn mười bảy, Si-mác và cộng sự rà soát ba mươi mốt nghiên cứu trong mười hai bài báo được trích ở chương bốn. Tất cả đều có ý nghĩa thống kê, nhưng chỉ số a-in-đéc tổng chỉ là mười bốn, và mười một trên mười hai bài dưới mức năm mươi.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hàng thẻ nghiên cứu vẽ tay xếp trên bảng, một thanh đo thấp hiện phía dưới, hầu hết thẻ bị đánh dấu cảnh báo; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 27,
+      "section": "Tác giả tự nhận sai",
+      "start_sec": 435.5,
+      "end_sec": 453.4,
+      "t_start": 435.5,
+      "t_end": 453.4,
+      "duration_sec": 17.9,
+      "narration_display": "Ngày 14 tháng 2 năm 2017, chính Kahneman viết công khai, nguyên văn một câu ngắn: I placed too much faith in underpowered studies. Nghĩa là: tôi đã đặt quá nhiều niềm tin vào các nghiên cứu thiếu sức mạnh thống kê.",
+      "narration_tts": "Ngày mười bốn tháng hai năm hai nghìn mười bảy, chính Ca-nơ-man viết công khai một câu ngắn, dịch ra là: tôi đã đặt quá nhiều niềm tin vào các nghiên cứu thiếu sức mạnh thống kê.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: trang giấy vẽ tay trên bảng với một dòng chữ để trống cho editor gắn trích dẫn, nhân vật học giả cúi đầu bên cạnh; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 28,
+      "section": "Không phải thu hồi sách",
+      "start_sec": 453.4,
+      "end_sec": 471.3,
+      "t_start": 453.4,
+      "t_end": 471.3,
+      "duration_sec": 17.9,
+      "narration_display": "Ông không rút lại cuốn sách, và sách không bị thu hồi. Ông thừa nhận đã tin quá mức vào những nghiên cứu yếu ở chương priming. Vì vậy, đừng trình bày priming hay ego depletion như sự thật đã chứng minh.",
+      "narration_tts": "Ông không rút lại cuốn sách, và sách không bị thu hồi. Ông thừa nhận đã tin quá mức vào những nghiên cứu yếu ở chương prai-ming. Vì vậy, đừng trình bày prai-ming hay i-gô đi-pli-sần như sự thật đã chứng minh.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: cuốn sách vẽ tay vẫn đứng trên kệ, một chương được đánh dấu thẻ cảnh báo vàng, các chương khác giữ nguyên; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 29,
+      "section": "Biết tên chưa tắt được",
+      "start_sec": 471.3,
+      "end_sec": 490.4,
+      "t_start": 471.3,
+      "t_end": 490.4,
+      "duration_sec": 19.1,
+      "narration_display": "Vậy bài học thực tế là gì? Biết tên các thiên kiến không tự tắt được thiên kiến. Bạn vẫn trả lời mười xu trong đầu, dù đã thuộc bài. Sách nghiêng về giải pháp quy trình hơn là tự nhắc hãy lý trí hơn.",
+      "narration_tts": "Vậy bài học thực tế là gì? Biết tên các thiên kiến không tự tắt được thiên kiến. Bạn vẫn trả lời mười xu trong đầu, dù đã thuộc bài. Sách nghiêng về giải pháp quy trình hơn là tự nhắc hãy lý trí hơn.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: nhân vật vẽ tay đội mũ tốt nghiệp đứng trước bài toán gậy bóng, bong bóng đáp án sai vẫn bật lên, một tờ quy trình hiện bên cạnh; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 30,
+      "section": "Xây bước kiểm tra chậm",
+      "start_sec": 490.4,
+      "end_sec": 507.8,
+      "t_start": 490.4,
+      "t_end": 507.8,
+      "duration_sec": 17.4,
+      "narration_display": "Thay vì tin cảm giác chắc chắn, hãy thiết kế một bước kiểm tra chậm lại trước quyết định lớn: tiền bạc, công việc, sức khỏe. Bước kiểm tra phải nằm trong quy trình, không phụ thuộc tâm trạng hôm đó.",
+      "narration_tts": "Thay vì tin cảm giác chắc chắn, hãy thiết kế một bước kiểm tra chậm lại trước quyết định lớn: tiền bạc, công việc, sức khỏe. Bước kiểm tra phải nằm trong quy trình, không phụ thuộc tâm trạng hôm đó.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: sơ đồ quy trình vẽ tay ba ô nối tiếp nhau, ô giữa là cổng kiểm tra có kính lúp, nhân vật đi qua từng ô; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 31,
+      "section": "Danh sách kiểm tra",
+      "start_sec": 507.8,
+      "end_sec": 527.4,
+      "t_start": 507.8,
+      "t_end": 527.4,
+      "duration_sec": 19.6,
+      "narration_display": "Công cụ thứ nhất là checklist, danh sách kiểm tra viết sẵn khi đầu óc còn tỉnh táo. Đến lúc quyết định, bạn đi theo danh sách thay vì đi theo cảm giác. Đây là ví dụ minh họa của kênh, không phải trích từ sách.",
+      "narration_tts": "Công cụ thứ nhất là chéc-lít, danh sách kiểm tra viết sẵn khi đầu óc còn tỉnh táo. Đến lúc quyết định, bạn đi theo danh sách thay vì đi theo cảm giác. Đây là ví dụ minh họa của kênh, không phải trích từ sách.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: tờ danh sách kiểm tra vẽ tay lớn giữa bảng, các ô vuông được tích dần, nhãn minh họa của kênh ở góc; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 32,
+      "section": "Premortem trước quyết định",
+      "start_sec": 527.4,
+      "end_sec": 543.6,
+      "t_start": 527.4,
+      "t_end": 543.6,
+      "duration_sec": 16.2,
+      "narration_display": "Công cụ thứ hai là premortem: trước khi bắt đầu, hãy tưởng tượng dự án đã thất bại, rồi viết ra mọi lý do có thể. Cách này cho phép nói điều khó nghe khi còn kịp sửa.",
+      "narration_tts": "Công cụ thứ hai là pri-mo-tem: trước khi bắt đầu, hãy tưởng tượng dự án đã thất bại, rồi viết ra mọi lý do có thể. Cách này cho phép nói điều khó nghe khi còn kịp sửa.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: dòng thời gian vẽ tay chạy tới điểm thất bại tưởng tượng, các nhánh lý do tỏa ngược về điểm bắt đầu; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 33,
+      "section": "Góc nhìn bên ngoài",
+      "start_sec": 543.6,
+      "end_sec": 563.2,
+      "t_start": 543.6,
+      "t_end": 563.2,
+      "duration_sec": 19.6,
+      "narration_display": "Công cụ thứ ba là góc nhìn bên ngoài: thay vì hỏi dự án của mình sẽ ra sao, hãy hỏi những dự án tương tự thường kết thúc thế nào. Con số tham chiếu bên ngoài là chiếc neo tốt, thay cho neo ngẫu nhiên.",
+      "narration_tts": "Công cụ thứ ba là góc nhìn bên ngoài: thay vì hỏi dự án của mình sẽ ra sao, hãy hỏi những dự án tương tự thường kết thúc thế nào. Con số tham chiếu bên ngoài là chiếc neo tốt, thay cho neo ngẫu nhiên.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: nhân vật vẽ tay bước ra ngoài khung dự án của mình, nhìn hàng dự án tương tự xếp dọc bảng với các mốc kết quả; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 34,
+      "section": "So sánh hai chiếc neo",
+      "start_sec": 563.2,
+      "end_sec": 580.2,
+      "t_start": 563.2,
+      "t_end": 580.2,
+      "duration_sec": 17.0,
+      "narration_display": "Trước một khoản mua lớn, hãy tự tạo neo thứ hai: giá ở nơi khác, chi phí cơ hội, hoặc câu hỏi nếu không mua thì sao. Hai chiếc neo đối chứng nhau tốt hơn một cảm giác chắc chắn.",
+      "narration_tts": "Trước một khoản mua lớn, hãy tự tạo neo thứ hai: giá ở nơi khác, chi phí cơ hội, hoặc câu hỏi nếu không mua thì sao. Hai chiếc neo đối chứng nhau tốt hơn một cảm giác chắc chắn.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: hai chiếc neo vẽ tay hai bên một chiếc cân, thẻ giá ở giữa cân bằng lại, nhân vật đứng quan sát; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 35,
+      "section": "Một ý mang về",
+      "start_sec": 580.2,
+      "end_sec": 597.2,
+      "t_start": 580.2,
+      "t_end": 597.2,
+      "duration_sec": 17.0,
+      "narration_display": "Một ý để mang về: đừng tin cảm giác chắc chắn, hãy xây bước kiểm tra. Phần vững của cuốn sách và phần sụp của nó cùng dạy một điều: ngay cả chuyên gia cũng cần quy trình kiểm chứng.",
+      "narration_tts": "Một ý để mang về: đừng tin cảm giác chắc chắn, hãy xây bước kiểm tra. Phần vững của cuốn sách và phần sụp của nó cùng dạy một điều: ngay cả chuyên gia cũng cần quy trình kiểm chứng.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: bảng trắng tổng kết vẽ tay: cây gậy, quả bóng, đường cong chữ S và cổng kiểm tra xếp thành một sơ đồ duy nhất; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    },
+    {
+      "beat": 36,
+      "section": "Hẹn ý tưởng tiếp theo",
+      "start_sec": 597.2,
+      "end_sec": 613.4,
+      "t_start": 597.2,
+      "t_end": 613.4,
+      "duration_sec": 16.2,
+      "narration_display": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và lần tới khi đáp án bật ra quá nhanh, hãy dừng một nhịp, rồi kiểm tra lại như bài toán năm xu.",
+      "narration_tts": "Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và lần tới khi đáp án bật ra quá nhanh, hãy dừng một nhịp, rồi kiểm tra lại như bài toán năm xu.",
+      "visual": "Whiteboard Vẽ Tay",
+      "visual_prompt": "Whiteboard Vẽ Tay 16:9, nét vẽ sạch rõ trên bảng trắng, sơ đồ luận điểm hiện dần theo lời kể, đổi cảnh rõ so với beat trước: cuốn sách vẽ tay khép lại bên cạnh quả bóng nhỏ và dấu kiểm xanh, nhân vật mỉm cười vẫy tay; không slideshow ảnh tĩnh, không nhân vật/style 3D, không intro/outro, số và nhãn chữ do editor gắn khi dựng"
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Gậy và bóng 1,10 đô: đáp án không phải mười xu",
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Đáp án bật ra đầu tiên thường sai",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Chương sách tác giả tự nhận sai",
+      "start_beat": 26,
+      "end_beat": 28,
+      "hook_title": "Kahneman tự nhận tin nhầm nghiên cứu yếu",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    },
+    {
+      "title": "Biết tên thiên kiến chưa tắt được thiên kiến",
+      "start_beat": 29,
+      "end_beat": 31,
+      "hook_title": "Hãy xây bước kiểm tra, đừng tin cảm giác",
+      "cta_text": "Theo dõi để xem ý tưởng tiếp theo."
+    }
+  ],
+  "full_script": "Một cây gậy và một quả bóng có giá tổng cộng 1,10 đô. Cây gậy đắt hơn quả bóng đúng 1 đô. Hỏi quả bóng giá bao nhiêu? Hãy trả lời thật nhanh, đừng tính vội. Nếu đầu bạn vừa bật ra đáp án mười xu, bạn không hề đơn độc, nhưng đáp án đó sai. Nếu bóng mười xu thì gậy một đô mười xu, tổng sẽ thành một đô hai mươi xu. Đáp án đúng là năm xu. Bóng năm xu, gậy một đô năm xu, vừa đắt hơn đúng một đô và tổng đúng một đô mười xu. Bài toán dễ, nhưng cảm giác chắc chắn đến trước phép kiểm tra. Đó là ý tưởng trung tâm của tập này, từ cuốn Tư duy nhanh và chậm của Daniel Kahneman, xuất bản năm 2011. Cảm giác chắc chắn của tư duy nhanh không phải là bằng chứng. Kahneman mô tả hai chế độ tư duy. Hệ 1 nhanh, tự động, ít tốn sức: nó nhận diện khuôn mặt, đoán đáp án, nhảy tới kết luận. Hệ 2 chậm, tốn sức, làm phép tính và kiểm tra lại. Nhưng hãy nhớ điều chính Kahneman cảnh báo: Hệ 1 và Hệ 2 là ẩn dụ, những nhân vật hư cấu để dễ nói chuyện. Chúng không phải hai vùng não riêng, càng không phải não trái và não phải. Vấn đề là Hệ 2 thường lười. Nó nhận gợi ý của Hệ 1 rồi gật đầu cho qua, nhất là khi đáp án nghe có vẻ hợp lý. Bài toán gậy bóng là ví dụ nhỏ nhất của thói quen ấy. Một cơ chế nữa là sự dễ dàng nhận thức. Điều gì quen thuộc, rõ ràng, dễ xử lý thì cảm thấy đúng và dễ chịu hơn. Nhưng cảm giác dễ chịu ấy không nói gì về đúng sai. Kahneman gọi xu hướng này là WYSIATI: cái bạn thấy là tất cả những gì có. Hệ 1 dựng câu chuyện mạch lạc từ ít dữ kiện sẵn có, và bỏ qua những gì mình chưa biết. Cuốn sách gồm 5 phần, 38 chương. Tập này chỉ lấy một sợi chỉ xuyên suốt: vì sao ta tin nhanh, phần nào của lập luận đứng vững khi kiểm chứng, và phần nào đã sụp đổ. Hãy xem hiệu ứng neo. Con số đầu tiên bạn nghe, dù liên quan hay không, vẫn kéo phán đoán của bạn về phía nó. Giá niêm yết đầu tiên, con số mở đầu đàm phán, đều là chiếc neo như vậy. Rồi đến hiệu ứng khung. Cùng một lựa chọn, diễn đạt theo hướng được hay hướng mất, có thể khiến ta đổi ý. Cách đặt vấn đề không trung tính như ta tưởng, dù dữ kiện không hề thay đổi. Phần được nhắc nhiều nhất là prospect theory, lý thuyết triển vọng, do Kahneman và Amos Tversky công bố năm 1979, trước cuốn sách hơn ba thập kỷ. Đây là công trình chung, không phải của riêng Kahneman. Ý chính: ta đánh giá kết quả theo lời hay lỗ so với một điểm tham chiếu, chứ không chỉ theo tổng tài sản cuối cùng. Cùng một số tiền, đến từ đâu và so với mốc nào, cảm giác đã khác hẳn. Và mất mát thường đau hơn niềm vui của khoản lời tương đương. Sách nói điều này theo hướng định tính, nên tập này không gán một tỉ lệ cố định kiểu đau gấp đôi khi chưa có nguồn riêng. Hệ quả là ta thường chọn chắc chắn khi đang được lời, nhưng lại sẵn sàng mạo hiểm khi đang lỗ, mong gỡ lại. Hai cánh cửa: một cửa chắc chắn, một cửa canh bạc, và lựa chọn đổi theo khung. Nghe rất thuyết phục. Nhưng thuyết phục chưa phải kiểm chứng. Vậy phần nào của cuốn sách đứng vững khi các nhóm độc lập lặp lại thí nghiệm, và phần nào không? Ta kiểm tra cả hai phía. Phía đứng vững trước. Năm 2020, nhóm của Ruggeri công bố trên Nature Human Behaviour một nghiên cứu lặp lại các mẫu hình của lý thuyết triển vọng ở nhiều nước cùng lúc. Nghiên cứu có 4.098 người tham gia, ở 19 nước, dùng 13 ngôn ngữ. Đây không còn là một phòng thí nghiệm nhỏ với vài chục sinh viên, mà là phép thử quy mô lớn, đăng ký trước cách làm. Kết quả: 94% số mục lặp lại được, dù hiệu ứng có suy giảm một phần, và 12 trên 13 tương phản lý thuyết chính lặp lại đúng hướng. Nền tảng thực nghiệm của lý thuyết triển vọng, nói chung, đứng vững. Nhưng lưu ý cách đọc đúng: điều đó không có nghĩa mọi khẳng định khác trong sách đều đúng. Mỗi chương phải tự chịu phép kiểm của riêng nó. Và chương yếu nhất, theo chính tác giả, là chương 4. Chương 4 nói về priming, tức mồi gợi ý: ý tưởng rằng một gợi ý nhỏ trong môi trường có thể âm thầm đổi hành vi. Ví dụ nổi tiếng: đọc các từ gợi tuổi già, rồi bước đi chậm hơn. Thí nghiệm gốc của nhóm Bargh từng được kể lại khắp nơi như bằng chứng rằng tâm trí bị điều khiển trong vô thức. Nhưng khi các nhóm khác lặp lại cẩn thận hơn, hiệu ứng biến mất. Năm 2012, nhóm của Doyen đo tốc độ đi bằng cảm biến hồng ngoại thay vì đồng hồ bấm tay. Kết quả: người tham gia chỉ đi chậm hơn khi chính người làm thí nghiệm kỳ vọng họ đi chậm. Nói cách khác, thứ ảnh hưởng kết quả có thể là kỳ vọng của người đo, không phải các từ gợi tuổi già. Một bài học khó chịu về cách ta tự lừa mình ngay trong phòng thí nghiệm. Năm 2017, Schimmack và cộng sự rà soát 31 nghiên cứu trong 12 bài báo được trích ở chương 4. Tất cả đều có ý nghĩa thống kê, nhưng chỉ số R-Index tổng chỉ là 14, và 11 trên 12 bài dưới mức 50. Ngày 14 tháng 2 năm 2017, chính Kahneman viết công khai, nguyên văn một câu ngắn: I placed too much faith in underpowered studies. Nghĩa là: tôi đã đặt quá nhiều niềm tin vào các nghiên cứu thiếu sức mạnh thống kê. Ông không rút lại cuốn sách, và sách không bị thu hồi. Ông thừa nhận đã tin quá mức vào những nghiên cứu yếu ở chương priming. Vì vậy, đừng trình bày priming hay ego depletion như sự thật đã chứng minh. Vậy bài học thực tế là gì? Biết tên các thiên kiến không tự tắt được thiên kiến. Bạn vẫn trả lời mười xu trong đầu, dù đã thuộc bài. Sách nghiêng về giải pháp quy trình hơn là tự nhắc hãy lý trí hơn. Thay vì tin cảm giác chắc chắn, hãy thiết kế một bước kiểm tra chậm lại trước quyết định lớn: tiền bạc, công việc, sức khỏe. Bước kiểm tra phải nằm trong quy trình, không phụ thuộc tâm trạng hôm đó. Công cụ thứ nhất là checklist, danh sách kiểm tra viết sẵn khi đầu óc còn tỉnh táo. Đến lúc quyết định, bạn đi theo danh sách thay vì đi theo cảm giác. Đây là ví dụ minh họa của kênh, không phải trích từ sách. Công cụ thứ hai là premortem: trước khi bắt đầu, hãy tưởng tượng dự án đã thất bại, rồi viết ra mọi lý do có thể. Cách này cho phép nói điều khó nghe khi còn kịp sửa. Công cụ thứ ba là góc nhìn bên ngoài: thay vì hỏi dự án của mình sẽ ra sao, hãy hỏi những dự án tương tự thường kết thúc thế nào. Con số tham chiếu bên ngoài là chiếc neo tốt, thay cho neo ngẫu nhiên. Trước một khoản mua lớn, hãy tự tạo neo thứ hai: giá ở nơi khác, chi phí cơ hội, hoặc câu hỏi nếu không mua thì sao. Hai chiếc neo đối chứng nhau tốt hơn một cảm giác chắc chắn. Một ý để mang về: đừng tin cảm giác chắc chắn, hãy xây bước kiểm tra. Phần vững của cuốn sách và phần sụp của nó cùng dạy một điều: ngay cả chuyên gia cũng cần quy trình kiểm chứng. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và lần tới khi đáp án bật ra quá nhanh, hãy dừng một nhịp, rồi kiểm tra lại như bài toán năm xu.",
+  "full_script_tts": "Một cây gậy và một quả bóng có giá tổng cộng một phẩy mười đô. Cây gậy đắt hơn quả bóng đúng một đô. Hỏi quả bóng giá bao nhiêu? Hãy trả lời thật nhanh, đừng tính vội. Nếu đầu bạn vừa bật ra đáp án mười xu, bạn không hề đơn độc, nhưng đáp án đó sai. Nếu bóng mười xu thì gậy một đô mười xu, tổng sẽ thành một đô hai mươi xu. Đáp án đúng là năm xu. Bóng năm xu, gậy một đô năm xu, vừa đắt hơn đúng một đô và tổng đúng một đô mười xu. Bài toán dễ, nhưng cảm giác chắc chắn đến trước phép kiểm tra. Đó là ý tưởng trung tâm của tập này, từ cuốn Tư duy nhanh và chậm của Đa-ni-en Ca-nơ-man, xuất bản năm hai nghìn mười một. Cảm giác chắc chắn của tư duy nhanh không phải là bằng chứng. Ca-nơ-man mô tả hai chế độ tư duy. Hệ một nhanh, tự động, ít tốn sức: nó nhận diện khuôn mặt, đoán đáp án, nhảy tới kết luận. Hệ hai chậm, tốn sức, làm phép tính và kiểm tra lại. Nhưng hãy nhớ điều chính Ca-nơ-man cảnh báo: Hệ một và Hệ hai là ẩn dụ, những nhân vật hư cấu để dễ nói chuyện. Chúng không phải hai vùng não riêng, càng không phải não trái và não phải. Vấn đề là Hệ hai thường lười. Nó nhận gợi ý của Hệ một rồi gật đầu cho qua, nhất là khi đáp án nghe có vẻ hợp lý. Bài toán gậy bóng là ví dụ nhỏ nhất của thói quen ấy. Một cơ chế nữa là sự dễ dàng nhận thức. Điều gì quen thuộc, rõ ràng, dễ xử lý thì cảm thấy đúng và dễ chịu hơn. Nhưng cảm giác dễ chịu ấy không nói gì về đúng sai. Ca-nơ-man gọi xu hướng này là uai-si-a-ti: cái bạn thấy là tất cả những gì có. Hệ một dựng câu chuyện mạch lạc từ ít dữ kiện sẵn có, và bỏ qua những gì mình chưa biết. Cuốn sách gồm năm phần, ba mươi tám chương. Tập này chỉ lấy một sợi chỉ xuyên suốt: vì sao ta tin nhanh, phần nào của lập luận đứng vững khi kiểm chứng, và phần nào đã sụp đổ. Hãy xem hiệu ứng neo. Con số đầu tiên bạn nghe, dù liên quan hay không, vẫn kéo phán đoán của bạn về phía nó. Giá niêm yết đầu tiên, con số mở đầu đàm phán, đều là chiếc neo như vậy. Rồi đến hiệu ứng khung. Cùng một lựa chọn, diễn đạt theo hướng được hay hướng mất, có thể khiến ta đổi ý. Cách đặt vấn đề không trung tính như ta tưởng, dù dữ kiện không hề thay đổi. Phần được nhắc nhiều nhất là prốt-xpéc thi-ơ-ri, lý thuyết triển vọng, do Ca-nơ-man và A-mốt Tờ-véc-xki công bố năm một nghìn chín trăm bảy mươi chín, trước cuốn sách hơn ba thập kỷ. Đây là công trình chung, không phải của riêng Ca-nơ-man. Ý chính: ta đánh giá kết quả theo lời hay lỗ so với một điểm tham chiếu, chứ không chỉ theo tổng tài sản cuối cùng. Cùng một số tiền, đến từ đâu và so với mốc nào, cảm giác đã khác hẳn. Và mất mát thường đau hơn niềm vui của khoản lời tương đương. Sách nói điều này theo hướng định tính, nên tập này không gán một tỉ lệ cố định kiểu đau gấp đôi khi chưa có nguồn riêng. Hệ quả là ta thường chọn chắc chắn khi đang được lời, nhưng lại sẵn sàng mạo hiểm khi đang lỗ, mong gỡ lại. Hai cánh cửa: một cửa chắc chắn, một cửa canh bạc, và lựa chọn đổi theo khung. Nghe rất thuyết phục. Nhưng thuyết phục chưa phải kiểm chứng. Vậy phần nào của cuốn sách đứng vững khi các nhóm độc lập lặp lại thí nghiệm, và phần nào không? Ta kiểm tra cả hai phía. Phía đứng vững trước. Năm hai nghìn hai mươi, nhóm của Ru-giê-ri công bố trên Nây-chơ Hiu-man Bê-hây-vi-ơ một nghiên cứu lặp lại các mẫu hình của lý thuyết triển vọng ở nhiều nước cùng lúc. Nghiên cứu có bốn nghìn không trăm chín mươi tám người tham gia, ở mười chín nước, dùng mười ba ngôn ngữ. Đây không còn là một phòng thí nghiệm nhỏ với vài chục sinh viên, mà là phép thử quy mô lớn, đăng ký trước cách làm. Kết quả: chín mươi bốn phần trăm số mục lặp lại được, dù hiệu ứng có suy giảm một phần, và mười hai trên mười ba tương phản lý thuyết chính lặp lại đúng hướng. Nền tảng thực nghiệm của lý thuyết triển vọng, nói chung, đứng vững. Nhưng lưu ý cách đọc đúng: điều đó không có nghĩa mọi khẳng định khác trong sách đều đúng. Mỗi chương phải tự chịu phép kiểm của riêng nó. Và chương yếu nhất, theo chính tác giả, là chương bốn. Chương bốn nói về prai-ming, tức mồi gợi ý: ý tưởng rằng một gợi ý nhỏ trong môi trường có thể âm thầm đổi hành vi. Ví dụ nổi tiếng: đọc các từ gợi tuổi già, rồi bước đi chậm hơn. Thí nghiệm gốc của nhóm Bác từng được kể lại khắp nơi như bằng chứng rằng tâm trí bị điều khiển trong vô thức. Nhưng khi các nhóm khác lặp lại cẩn thận hơn, hiệu ứng biến mất. Năm hai nghìn mười hai, nhóm của Đoay-en đo tốc độ đi bằng cảm biến hồng ngoại thay vì đồng hồ bấm tay. Kết quả: người tham gia chỉ đi chậm hơn khi chính người làm thí nghiệm kỳ vọng họ đi chậm. Nói cách khác, thứ ảnh hưởng kết quả có thể là kỳ vọng của người đo, không phải các từ gợi tuổi già. Một bài học khó chịu về cách ta tự lừa mình ngay trong phòng thí nghiệm. Năm hai nghìn mười bảy, Si-mác và cộng sự rà soát ba mươi mốt nghiên cứu trong mười hai bài báo được trích ở chương bốn. Tất cả đều có ý nghĩa thống kê, nhưng chỉ số a-in-đéc tổng chỉ là mười bốn, và mười một trên mười hai bài dưới mức năm mươi. Ngày mười bốn tháng hai năm hai nghìn mười bảy, chính Ca-nơ-man viết công khai một câu ngắn, dịch ra là: tôi đã đặt quá nhiều niềm tin vào các nghiên cứu thiếu sức mạnh thống kê. Ông không rút lại cuốn sách, và sách không bị thu hồi. Ông thừa nhận đã tin quá mức vào những nghiên cứu yếu ở chương prai-ming. Vì vậy, đừng trình bày prai-ming hay i-gô đi-pli-sần như sự thật đã chứng minh. Vậy bài học thực tế là gì? Biết tên các thiên kiến không tự tắt được thiên kiến. Bạn vẫn trả lời mười xu trong đầu, dù đã thuộc bài. Sách nghiêng về giải pháp quy trình hơn là tự nhắc hãy lý trí hơn. Thay vì tin cảm giác chắc chắn, hãy thiết kế một bước kiểm tra chậm lại trước quyết định lớn: tiền bạc, công việc, sức khỏe. Bước kiểm tra phải nằm trong quy trình, không phụ thuộc tâm trạng hôm đó. Công cụ thứ nhất là chéc-lít, danh sách kiểm tra viết sẵn khi đầu óc còn tỉnh táo. Đến lúc quyết định, bạn đi theo danh sách thay vì đi theo cảm giác. Đây là ví dụ minh họa của kênh, không phải trích từ sách. Công cụ thứ hai là pri-mo-tem: trước khi bắt đầu, hãy tưởng tượng dự án đã thất bại, rồi viết ra mọi lý do có thể. Cách này cho phép nói điều khó nghe khi còn kịp sửa. Công cụ thứ ba là góc nhìn bên ngoài: thay vì hỏi dự án của mình sẽ ra sao, hãy hỏi những dự án tương tự thường kết thúc thế nào. Con số tham chiếu bên ngoài là chiếc neo tốt, thay cho neo ngẫu nhiên. Trước một khoản mua lớn, hãy tự tạo neo thứ hai: giá ở nơi khác, chi phí cơ hội, hoặc câu hỏi nếu không mua thì sao. Hai chiếc neo đối chứng nhau tốt hơn một cảm giác chắc chắn. Một ý để mang về: đừng tin cảm giác chắc chắn, hãy xây bước kiểm tra. Phần vững của cuốn sách và phần sụp của nó cùng dạy một điều: ngay cả chuyên gia cũng cần quy trình kiểm chứng. Nếu ý tưởng này hữu ích, hãy theo dõi để xem ý tưởng tiếp theo. Và lần tới khi đáp án bật ra quá nhanh, hãy dừng một nhịp, rồi kiểm tra lại như bài toán năm xu.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem ý tưởng tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem ý tưởng tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Gậy và bóng 1,10 đô, bóng giá bao nhiêu?",
+  "written_by": "writer",
+  "ref": "Hub #10088 (scout giao CĐ0, book_brief:sach_vi_tu_duy_nhanh_cham_01 + dossier:sach_vi_tu_duy_nhanh_cham_01)",
+  "style": "Whiteboard Vẽ Tay 16:9; sơ đồ luận điểm hiện dần theo beat; không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10088",
+  "disclaimer": "Sách còn bản quyền: kịch bản chỉ diễn đạt lại luận điểm từ book_brief:sach_vi_tu_duy_nhanh_cham_01 + dossier, không sách lậu, không trích dài, không kể lại thay sách; trích ngắn duy nhất là câu tự nhận của Kahneman 14/02/2017 kèm nguồn. Hệ 1/Hệ 2 là ẩn dụ, không phải hai vùng não. Không trình bày priming/ego depletion như đã chứng minh; không gán tỉ lệ cố định cho loss aversion. Ví dụ đời thường là minh họa của kênh. HOLD Public M-08, Quyết duyệt từng tập.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12 Whiteboard Vẽ Tay 16:9 chỉ video dài, nét vẽ sạch rõ, sơ đồ luận điểm hiện dần",
+    "Không intro/outro, không slideshow tĩnh, không nhân vật/style 3D Flow",
+    "HOLD Public M-08, Quyết duyệt từng tập",
+    "Prospect theory ghi công Kahneman & Tversky 1979; không nói Kahneman rút lại/thu hồi sách",
+    "Số liệu Ruggeri 2020 / Doyen 2012 / Schimmack 2017 ghi nguồn trong sources và từng beat liên quan"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py --report",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô; năm/số/tỉ lệ viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic check_script.py",
+    "gate4_sections_chapters": "section 2-7 từ; chương chính cách nhau >=25s (beat 1/5/11/18/22/29)",
+    "gate5_glossary_tts": "Kahneman, Tversky, prospect theory, priming, premortem, WYSIATI, Ruggeri, Doyen, Bargh, Schimmack đều có tts",
+    "gate6_sources": "sources + fact_check_sources từ book_brief + dossier + Ruggeri/Doyen/Schimmack/Retraction Watch",
+    "gate7_ky_an": "không áp dụng (lane sách)",
+    "gate8_book": "sách còn bản quyền, chỉ book_brief + dossier, một câu trích ngắn kèm nguồn",
+    "gate9_sensitive": "không từ nhạy cảm/graphic; priming/ego depletion ghi rõ chưa chứng minh",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report, không strip newline cuối"
+  },
+  "style_analysis": "Hook gậy-bóng trên bảng trắng; hai nhân vật Hệ 1/Hệ 2 là ẩn dụ; neo/khung/đường cong chữ S; đối chứng Ruggeri 2020 phần đứng vững và chương 4 priming sụp đổ; kết checklist/premortem/góc nhìn bên ngoài."
+}

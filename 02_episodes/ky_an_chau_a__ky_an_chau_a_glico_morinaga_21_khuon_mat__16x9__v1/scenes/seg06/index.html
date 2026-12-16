@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hồ sơ 114 · Hết thời hiệu</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createRng, lerp, noise2D, smoothstep, TAU, withAlpha } from "/core/runtime/motion.js";
+
+import { loadEpisodeScene, sans, serif } from "./shared.mjs";
+
+const episode = await loadEpisodeScene("seg06");
+const stage = new ExplainerStage({
+  id: "lemmino-noir-dossier", title: document.title, bg: "#101010",
+  fps: 30, duration: episode.duration, chapters: episode.chapters,
+});
+
+const ink = "#101010", paper = "#EAE9E5", red = "#D83D43", cyan = "#98B7BA", amber = "#C7AD79";
+const mono = sans;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const { ctx } = stage;
+function label(s, x, y, size, maxWidth, opts = {}) {
+  stage.drawText(s, x, y, { family: mono, weight: 400, color: paper, baseline: "middle",
+    size, maxWidth, ...opts });
+}
+function sheet(w, h = w) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return c;
+}
+function path(points, stroke, width, fill) {
+  ctx.beginPath();
+  for (const [x,y] of points) ctx.lineTo(x,y);
+  if (fill) { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.lineWidth = width; ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+
+// Engraved plates, drawn procedurally with separate contours and fine hatch marks.
+const print = sheet(616,760);
+{
+  const g = print.getContext("2d"), rng = createRng(114);
+  const parchment = g.createLinearGradient(0,0,616,760);
+  parchment.addColorStop(0,"#fbfaf3");
+  parchment.addColorStop(.67,"#e2dfd4");
+  parchment.addColorStop(1,"#b4ada1");
+  g.fillStyle=parchment;
+  g.fillRect(0,0,616,760);
+  for(let i=0;i<32000;i++){
+    g.fillStyle=i%3===0?"#fff9":"#33282724";
+    g.fillRect(rng()*616,rng()*760,.45+rng()*1.9,.5+rng()*1.3);
+  }
+  g.strokeStyle="#972c37";
+  g.lineWidth=2;
+  for(let edge=0;edge<3;edge++) g.strokeRect(17+edge*6,20+edge*6,582-edge*12,720-edge*12);
+  for(let i=0;i<21;i++){
+    const col=i%3,row=Math.floor(i/3),x=113+col*195,y=79+row*100;
+    const angle=(rng()-.5)*.19;
+    g.save();
+    g.translate(x,y);
+    g.rotate(angle);
+    g.scale(1+(rng()-.5)*.17,1+(rng()-.5)*.12);
+    const outline=new Path2D();
+    outline.moveTo(-38,-32);
+    outline.bezierCurveTo(-63,-3,-35,27,-12,45);
+    outline.bezierCurveTo(0,56,27,37,40,9);
+    outline.bezierCurveTo(59,-25,39,-44,8,-45);
+    outline.bezierCurveTo(-8,-46,-27,-42,-38,-32);
+    const mask=g.createLinearGradient(-52,-18,53,35);
+    mask.addColorStop(0,"#9d9388");
+    mask.addColorStop(.33,"#f5eee3");
+    mask.addColorStop(.65,"#fffdf3");
+    mask.addColorStop(1,"#b8a89e");
+    g.fillStyle=mask;
+    g.fill(outline);
+    g.save();
+    g.clip(outline);
+    g.lineWidth=.71;
+    for(let hatch=0;hatch<38;hatch++){
+      const a=hatch*2.7-62;
+      g.strokeStyle=hatch%3===0?"#843e475d":"#32202445";
+      g.beginPath();
+      g.moveTo(a,-55);
+      g.quadraticCurveTo(a-36,6,a+1,53);
+      g.stroke();
+    }
+    g.restore();
+    g.strokeStyle="#962d3a";
+    g.lineWidth=2;
+    g.stroke(outline);
+    g.fillStyle="#372f30";
+    for(const sign of [-1,1]){
+      g.beginPath();
+      g.ellipse(sign*(18+rng()*3),-6,9.6,2.7,.11*sign,0,TAU);
+      g.fill();
+    }
+    g.beginPath();
+    g.moveTo(-3,3);
+    g.quadraticCurveTo(-8,14,3,12);
+    g.moveTo(-11,26);
+    g.quadraticCurveTo(0,30,12,25);
+    g.stroke();
+    g.restore();
+  }
+}
+
+function grainTile() {
+  const tile = sheet(384), g = tile.getContext("2d"), rng = createRng(1984);
+  const data = g.createImageData(tile.width, tile.height);
+  for (let i=0; i<data.data.length; i+=4) {
+    const v = rng() > .5 ? 255 : 0;
+    data.data.set([v,v,v,Math.floor(33*rng()**2)],i);
+  }
+  g.putImageData(data,0,0);
+  return ctx.createPattern(tile,"repeat");
+}
+const grain = grainTile();
+function distress(t, strength) {
+  ctx.save();
+  const f = Math.floor(t*30);
+  ctx.translate(-((f*83)%384),-((f*131)%384));
+  ctx.fillStyle = grain;
+  ctx.globalAlpha = strength;
+  ctx.fillRect(0,0,stage.W+384,stage.H+384);
+  ctx.restore();
+}
+function vignette(amount) {
+  ctx.save();
+  ctx.scale(stage.W,stage.H);
+  const g = ctx.createRadialGradient(.5,.49,.19,.5,.49,.72);
+  g.addColorStop(0,"#0000");
+  g.addColorStop(.62,withAlpha("#000000",amount*.38));
+  g.addColorStop(1,withAlpha("#000000",amount));
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,1,1);
+  ctx.restore();
+}
+
+// A slightly irregular deckle is fixed to the paper, independent of the film grain.
+function portrait(x,y,h,plaque,locator=false) {
+  const w = h * (locator ? .757 : .816), edge = h*(plaque ? .018 : .022);
+  const corners = [[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
+  const rim = [];
+  for (let k=0; k<4; k++) {
+    const [ax,ay] = corners[k], [bx,by] = corners[(k+1)%4];
+    for (let j=0; j<180; j++) {
+      const chip = noise2D(j*.46,k,11)*1.7 + noise2D(j*.065,k,23)*2;
+      rim.push([lerp(ax,bx,j/180)+(k%2?chip:0),lerp(ay,by,j/180)+(k%2?0:chip)]);
+    }
+  }
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.shadowColor = locator ? "#fff9" : plaque ? "#000b" : "#b3233730";
+  ctx.shadowBlur = locator ? 39 : 17;
+  path(rim,null,0,plaque ? "#F1F0EC" : "#EC3740");
+  ctx.shadowBlur = 0;
+  ctx.beginPath();
+  ctx.rect(-w/2+edge,-h/2+edge,w-2*edge,h-2*edge);
+  ctx.clip();
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(print,-w/2+edge,-h/2+edge,w-2*edge,locator?(w-2*edge)*print.height/print.width:h-2*edge);
+  ctx.save();
+  ctx.globalAlpha *= .71;
+  ctx.fillStyle = grain;
+  ctx.fillRect(-w/2,-h/2,w,h);
+  ctx.restore();
+  if (locator) {
+    const wash=ctx.createLinearGradient(0,h*.18,0,h*.49);
+    wash.addColorStop(0,"#09090900");
+    wash.addColorStop(.72,"#090909f8");
+    wash.addColorStop(1,"#090909");
+    ctx.fillStyle=wash;
+    ctx.fillRect(-w/2,h*.17,w,h*.34);
+    label("CHỈ ĐỊNH 114",0,h*.369,h*.043,w*.87,
+      {family:sans,weight:600,align:"center",letterSpacing:4});
+  }
+  ctx.restore();
+  if (plaque) {
+    const bw = w*.703, bh = h*(locator ? .112 : .078);
+    ctx.fillStyle = "#0a0a0a";
+    ctx.strokeStyle = paper;
+    ctx.lineWidth = h*.008;
+    ctx.fillRect(x-bw/2,y+h/2-bh/2,bw,bh);
+    ctx.strokeRect(x-bw/2,y+h/2-bh/2,bw,bh);
+    label(locator?"HỒ SƠ 114":"21 KHUÔN MẶT",x,y+h/2,h*(locator ? .052 : .033),bw-34,
+      {family:locator?mono:serif,align:"center",letterSpacing:locator?1:4});
+  }
+}
+
+function archive(st,p) {
+  const {W,H,safe,isPortrait:P} = st;
+  ctx.fillStyle = ink;
+  ctx.fillRect(0,0,W,H);
+  const move=smoothstep(.02,.34,p);
+  const left=P?W/2:W*.264, top=P?safe.top+safe.h*.32:H*.488;
+  const h=P?782:644, x=P?W/2:W*.48, y=P?top+h*.5+130:H*.478;
+  const width=P?safe.w*.91:safe.right-x-29, align=P?"center":"left";
+  st.useCamera({zoom:1+.022*p},()=>{
+    portrait(lerp(W*.48,left,move),top,h,true);
+    const lines=[
+      [">140 lá thư thách thức", "#eae9e5"],
+      ["NPA: 18 món tại 16 điểm", "#d9d4cb"],
+      ["FSC: 13 món tại 4 tỉnh, 8 món đợt sau", "#d9d4cb"],
+      [">30 công ty bị đe dọa", "#eae9e5"],
+      ["21 khuôn mặt chưa có tên", "#ed9597"],
+    ];
+    lines.forEach(([text,color],i)=>{
+      const at=.09+i*.11;
+      const alpha=smoothstep(at,at+.12,p);
+      label(text,x,y+(i-2)*77,P?36:38,width,{align,color,alpha,family:i===4?serif:sans});
+    });
+  });
+  vignette(.18);
+}
+
+function timeSurvey(st,p) {
+  survey(st,4.45,p*.46);
+  ctx.fillStyle="#101010c0";
+  ctx.fillRect(0,0,st.W,st.H);
+  const x=st.W*.55, y=st.H*.49, r=st.H*(.25+p*.0075);
+  const first=-Math.PI*1.14, last=Math.PI*.14;
+  ctx.save();
+  ctx.strokeStyle="#eae9e540";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.arc(x,y,r,first,last);
+  ctx.stroke();
+  ctx.strokeStyle=red;
+  ctx.lineWidth=8;
+  ctx.beginPath();
+  ctx.arc(x,y,r,first,lerp(first,last,.04+.96*p));
+  ctx.stroke();
+  for(let i=0;i<=15;i++){
+    const a=lerp(first,last,i/15);
+    const edge=r-(i%5===0?19:9);
+    ctx.strokeStyle=i/15<=p?"#e99291":"#eae9e55c";
+    ctx.lineWidth=i%5===0?4:2;
+    ctx.beginPath();
+    ctx.moveTo(x+Math.cos(a)*edge,y+Math.sin(a)*edge);
+    ctx.lineTo(x+Math.cos(a)*(r-2),y+Math.sin(a)*(r-2));
+    ctx.stroke();
+  }
+  ctx.restore();
+  label("1985",x-r-32,y+140,32,135,{align:"center"});
+  label("2000",x+r+32,y+140,32,135,{align:"center"});
+  label("15 năm",x,y-42,88,300,{align:"center",family:serif,color:"#efe9dd"});
+  label("Đồng hồ thời hiệu",x,y+31,29,300,{align:"center",color:"#dda3a1"});
+}
+
+// Oblique survey. Blocks share crooked lot lines but keep separate party walls.
+// The 18 by 9 footprint is reused in the plaster cutaway.
+const camera = new THREE.PerspectiveCamera(30,16/9,.2,450);
+function rig(st,focus,yaw,elevation,distance) {
+  const r = Math.cos(elevation)*distance;
+  camera.aspect = st.W/st.H;
+  camera.position.set(r*Math.sin(yaw),Math.sin(elevation)*distance,r*Math.cos(yaw)).add(focus);
+  camera.lookAt(focus);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+}
+function project(x,y,z) {
+  const a = V(x,y,z).project(camera);
+  return [(1+a.x)*stage.W/2,(1-a.y)*stage.H/2];
+}
+const lots = [];
+function streetPlan() {
+  const rng = createRng("Spitalfields");
+  for (const [near,far,split,slope] of [
+    [-108,-79,-5,.16],[-75,-54,-21,.11],[-49,-21,17,-.06],
+    [-17,5,0,0],[12,36,-48,.035],[40,65,-48,.065],[71,107,-48,.16]
+  ]) {
+    for (const sign of [-1,1]) {
+      let x = split + sign*(near===-17 ? 11 : near>5 ? 3.6 : 2);
+      while (Math.abs(x)<125) {
+        const w = 3.2+rng()*6.8, d = far-near, gap = rng()<.16 ? 3 : .14;
+        const a = Math.min(x,x+sign*w), b = a+w;
+        const lane = Math.sin(a*.08)*1.3;
+        const parcel = (l,r,t,bt,h) => {
+          const front = i=>i*slope+lane;
+          lots.push({ corners:[[l,t+front(l)],[r,t+front(r)],[r,bt+front(r)],[l,bt+front(l)]],
+            h, tone:Math.floor(37+rng()*24) });
+        };
+        const depth = d*(.23+rng()*.22);
+        parcel(a,b,near,near+depth,.35+rng()*1.5);
+        parcel(a,b,far-d*(.24+rng()*.24),far,.4+rng()*1.4);
+        if (rng()<.73) parcel(a,a+w*.39,near+depth+.1,far-d*.49,.25+rng()*.6);
+        x += sign*(w+gap);
+      }
+    }
+  }
+}
+streetPlan();
+
+// Low-frequency variations in the aerial print travel with the streets.
+// Expose the cleaner drafting layer as the camera racks focus onto the lot.
+const emulsion = sheet(512);
+{
+  const g=emulsion.getContext("2d"), data=g.createImageData(512,512);
+  for (let y=0;y<512;y++) for (let x=0;x<512;x++) {
+    const n=noise2D(x/32,y/29,46)*51+noise2D(x/7,y/6,38)*81+noise2D(x/2,y/2,12)*109;
+    const k=4*(512*y+x);
+    data.data[k]=data.data[k+1]=data.data[k+2]=112+n;
+    data.data[k+3]=255;
+  }
+  g.putImageData(data,0,0);
+}
+
+// A half-resolution diffusion plate keeps the optical blur independent of
+// the full-resolution lettering. Overscan the edges before filtering.
+const diffusion = sheet(1);
+function defocus(frame,W,H,blur) {
+  if(diffusion.width!==W/2+64 || diffusion.height!==H/2+64) {
+    diffusion.width=W/2+64;
+    diffusion.height=H/2+64;
+  }
+  const g=diffusion.getContext("2d");
+  g.clearRect(0,0,diffusion.width,diffusion.height);
+  g.filter="blur("+blur*.5+"px)";
+  g.drawImage(frame,32,32,W/2,H/2);
+  g.filter="none";
+  ctx.drawImage(diffusion,32,32,W/2,H/2,0,0,W,H);
+}
+
+function survey(st,u,p) {
+  const {W,H,isPortrait:P} = st;
+  const resolve = smoothstep(1.63,3.27,u);
+  const advance = p*.3+.7*smoothstep(1.2,4.23,u);
+  rig(st,V(lerp(P?-13:-25,0,advance),0,lerp(4.6,2.4,advance)),
+    lerp(-.43,-.22,p),lerp(1.14,.88,p),(P?1.75:1)*lerp(139,60,advance));
+  const gray=(value)=>`rgb(${value},${value},${value})`;
+  const toneAt=(value)=>gray(lerp(value,value*.43,resolve));
+  ctx.fillStyle = toneAt(148);
+  ctx.fillRect(0,0,W,H);
+  const pt = ([x,z],h=0)=>project(x,h,z);
+  for (const z of [5.32,5.58,11,11.25]) path([pt([-100,z]),pt([100,z])],toneAt(72),2);
+  const visible = lots.filter(({corners})=>{
+    const [x,y] = pt(corners[0]);
+    return x>-500 && x<st.W+500 && y>-580 && y<st.H+540;
+  });
+  visible.sort((a,b)=>pt(a.corners[0])[1]-pt(b.corners[0])[1]);
+  for (const {corners,h} of visible) {
+    const shade=corners.map(([x,z])=>pt([x+1.52*h,z-.87*h]));
+    path(shade,null,0,"#1315179e");
+  }
+  function block(c,h,tone,focus) {
+    const base=c.map(v=>pt(v)), roof=c.map(v=>pt(v,h));
+    const edge = focus ? "#F8948F" : withAlpha("#cbcecb",.26+.29*resolve);
+    for(const i of [3,2]) {
+      const j=(i+1)%4;
+      path([base[i],base[j],roof[j],roof[i]],focus?red:toneAt(49),1,focus?"#75292B":toneAt(i===3?68:37));
+    }
+    const slate=(tone-37)*4+58;
+    path(roof,edge,focus?2.8:1.25,focus?"#B4262C":toneAt(slate));
+    const along=(a,b,f)=>[lerp(a[0],b[0],f),lerp(a[1],b[1],f)];
+    const mid1=along(roof[0],roof[3],.5), mid2=along(roof[1],roof[2],.5);
+    if (focus) {
+      // A shallow street elevation grows out of the footprint. The middle bay
+      // and its three landings align with the section in the next shot.
+      for (let i=0;i<4;i++) {
+        const a=h*(i+.13)/4,b=h*(i+.8)/4;
+        for(const x of [-7.6,-5.35,-3.1,0,3.1,5.35,7.6]){
+          const d=x===0?1.78:.58;
+          path([pt([x-d,4.5],a),pt([x+d,4.5],a),pt([x+d,4.5],b),pt([x-d,4.5],b)],
+            withAlpha("#FF9388",.61*lift),1,withAlpha("#26080F",.71*lift));
+        }
+      }
+      // Keep the circulation core in register with the red bay in the following cut.
+      const line = (a,b,color="#FFD3C6",w=1.7)=>path([pt(a,h),pt(b,h)],color,w);
+      const core = [[-2,-2],[2,-2],[2,4.5],[-2,4.5]].map(v=>pt(v,h));
+      path(core,"#FFE8DE",2,"#E14A49");
+      for (const s of [-1,1]) {
+        for (const x of [2,5.5]) {
+          line([s*x,-4.5],[s*x,.94]);
+          line([s*x,2.48],[s*x,4.5]);
+        }
+        for (const x of [2,5.5]) line([s*x,0],[s*(x+2.48),0]);
+        for(let k=0;k<10;k++) line([.1*s,2.3-k*.3],[1.78*s,2.3-k*.3],"#FFD3C6",1);
+      }
+      line([-2,2.4],[2,2.4]);
+      for (const z of [-4.5,4.5]) for(let i=-3;i<=3;i++) {
+        if(i===0 && z>0)continue;
+        line([2.44*i-.57,z],[2.44*i+.57,z],"#FFFAF5",4);
+      }
+      return;
+    }
+    const ridgeL=along(mid1,mid2,.13), ridgeR=along(mid1,mid2,.87);
+    ridgeL[1]-=8; ridgeR[1]-=8;
+    path([roof[0],roof[1],ridgeR,ridgeL],edge,1,toneAt(slate*.52));
+    path([roof[2],roof[3],ridgeL,ridgeR],edge,1,toneAt(slate+49));
+    path([roof[3],roof[0],ridgeL],edge,1,toneAt(slate+8));
+    path([ridgeL,ridgeR],edge,1.6);
+    // Chimney stacks and dormers break up the rows of roofs.
+    for (const f of [.21,.74]) {
+      const a=along(ridgeL,ridgeR,f);
+      path([a,[a[0]+11,a[1]-2]],"#10121799",5);
+      path([a,[a[0],a[1]-6]],toneAt(212),5);
+    }
+  }
+  for (const lot of visible) block(lot.corners,lot.h,lot.tone,false);
+  if (resolve<1) {
+    const [x,y]=pt([0,0]), [x1,y1]=pt([1,0]), [x2,y2]=pt([0,1]);
+    ctx.save();
+    ctx.transform(x1-x,y1-y,x2-x,y2-y,x,y);
+    ctx.globalAlpha=.39*(1-resolve);
+    ctx.drawImage(emulsion,-138,-138,276,276);
+    ctx.restore();
+  }
+  const corners = [[-9,-4.5],[9,-4.5],[9,4.5],[-9,4.5]];
+  const lift = smoothstep(2.56,4.06,u);
+  ctx.save();
+  ctx.shadowBlur=lerp(45,14,resolve);
+  ctx.shadowColor=withAlpha(red,.89-.4*lift);
+  block(corners,1+3.7*lift,0,true);
+  ctx.restore();
+  // The survey grid anchors the archive footprint.
+  const origin=pt([0,4.5]);
+  ctx.setLineDash([9,9]);
+  for(const r of [14,24]) {
+    path(Array.from({length:161},(_,i)=>pt([r*Math.cos(i*TAU/160),4.5+r*Math.sin(i*TAU/160)])),
+      withAlpha(cyan,.59*resolve),1.35);
+  }
+  ctx.setLineDash([]);
+  const route = [pt([-48,67]),pt([-48,8.35]),pt([0,8.35]),origin];
+  const length = route.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot(x-route[i][0],y-route[i][1]),0);
+  ctx.save();
+  ctx.setLineDash([length,length]);
+  ctx.lineDashOffset=length*(1-smoothstep(-.79,2.1,u));
+  ctx.shadowColor="#edb833";
+  ctx.shadowBlur=lerp(30,4,resolve);
+  path(route,amber,lerp(25,4,resolve));
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#FFEBBF";
+  ctx.beginPath();
+  ctx.arc(...origin,6*smoothstep(2,2.32,u),0,TAU);
+  ctx.fill();
+  ctx.restore();
+  defocus(st.canvas,W,H,lerp(20,1.15,resolve));
+  vignette(.79);
+  if (u<2.38) {
+    ctx.save();
+    const leave=smoothstep(1.69,2.38,u);
+    ctx.globalAlpha=1-leave;
+    portrait(W/2,H*.49,(P?755:623)*(1+.032*p+.062*leave),true,true);
+    ctx.restore();
+  }
+}
+
+// Plaster maquette. Each storey is a separate rigid assembly, so lifting a floor
+// also lifts its joinery, glazing, stair stringers and shadows.
+const scene = new THREE.Scene();
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .98;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+scene.background = new THREE.Color("#C9CDD0");
+scene.fog = new THREE.FogExp2("#C9CDD0",.003);
+const sky = new THREE.HemisphereLight(0xe7f1ff,0xa1a29b,.54);
+const key = new THREE.DirectionalLight(0xfffbf3,3.74);
+key.position.set(-23,26,10);
+key.castShadow = true;
+key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-21,right:21,bottom:-20,top:22,near:.3,far:85});
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.bias = -.00018;
+key.shadow.normalBias = .014;
+const bounce = new THREE.DirectionalLight(0xe6f7ff,.18);
+bounce.position.set(8,6,-12);
+const spill = new THREE.PointLight(0xff071c,18,8.7,1.65);
+spill.position.set(.62,4.57,4.12);
+scene.add(sky,key,bounce,spill);
+
+const plaster = "#C9CDD0", trim = "#E3E4E1", lead = "#646A70", glass = "#313B42";
+const unit = new THREE.BoxGeometry(), crown = new THREE.IcosahedronGeometry(1,0);
+const clay = new THREE.MeshStandardMaterial({roughness:.94,flatShading:true});
+const stairPaint = clay.clone();
+const vermilion = new THREE.Color("#F13841");
+function assembly(build,material=clay) {
+  const group = new THREE.Group(), batches = new Map();
+  function box(x,y,z,w,h,d,c,rx=0,ry=0,rz=0,geo=unit) {
+    if (!batches.has(geo)) batches.set(geo,[]);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz));
+    batches.get(geo).push([new THREE.Matrix4().compose(V(x,y,z),q,V(w,h,d)),new THREE.Color(c)]);
+  }
+  build(box);
+  for (const [geometry,parts] of batches) {
+    const mesh = new THREE.InstancedMesh(geometry,material,parts.length);
+    parts.forEach(([matrix,color],i)=>{ mesh.setMatrixAt(i,matrix); mesh.setColorAt(i,color); });
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  scene.add(group);
+  return group;
+}
+
+const pitch = 3.2;
+function storey(level,section=false) {
+  return assembly(box=>{
+    // Perforated walls, with the glazing recessed behind true openings.
+    function windows(front,span,start,count,side=0) {
+      const w=span/count;
+      function part(x,y,z,a,b,c,col) {
+        if (side) box(side*(8.86+z),y,x,c,b,a,col);
+        else box(x,y,front*(4.36+z),a,b,c,col);
+      }
+      part(start+span/2,.44,0,span,.88,.27,plaster);
+      part(start+span/2,2.88,0,span,.64,.27,plaster);
+      part(start+span/2,.15,.145,span,.07,.085,"#a0a5a7");
+      part(start+span/2,3.09,.15,span,.092,.12,trim);
+      for(let i=0;i<count;i++) {
+        const x=start+w*(i+.5), post=(w-1.13)*.5;
+        for (const s of [-1,1]) {
+          part(x+s*(.565+post/2),1.72,0,post,1.68,.27,plaster);
+          part(x+s*.55,1.72,0,.08,1.68,.11,trim);
+        }
+        part(x,1.72,-.066,1.08,1.68,.04,(i+level)%4===1?"#566269":glass);
+        part(x,1.72,0,.046,1.68,.068,trim);
+        for (const y of [1.38,1.98]) part(x,y,.007,1.07,.047,.07,trim);
+        part(x,.87,.13,1.31,.095,.28,trim);
+        part(x,2.61,.13,1.34,.105,.16,trim);
+      }
+    }
+    windows(-1,section?10.9:17.44,-8.72,section?5:8);
+    for (const s of [-1,1]) {
+      if (section && s===1) {
+        box(1.02,-.108,-3.32,2.04,.216,2.36,"#B4B9BB");
+        // The removed wing leaves only a fine survey trace beneath the annotation.
+        for(const x of [2,5.5,8.86]) box(x,-.212,0,.03,.015,8.95,"#969D9F");
+        for(const z of [-4.45,0,4.45]) box(5.45,-.212,z,6.91,.015,.032,"#969D9F");
+        continue;
+      }
+      windows(1,6.64,s<0?-8.72:2.08,3);
+      windows(0,9,-4.5,4,s);
+      box(s*5.52,-.108,0,6.96,.216,9,"#B4B9BB");
+      box(s*1.02,-.108,-3.32,2.04,.216,2.36,"#B4B9BB");
+      // Cross walls with open doorways, fireplaces and flues.
+      for (const x of [2.04,5.5]) {
+        box(s*x,1.49,-1.3,.19,2.98,6.02,plaster);
+        box(s*x,1.49,3.7,.19,2.98,1.22,plaster);
+        box(s*x,2.6,2.4,.19,.76,1.4,plaster);
+        for(const z of [1.71,3.09]) box(s*x,1.11,z,.26,2.22,.09,trim);
+        box(s*x,.083,-1.3,.27,.166,5.96,"#888f92");
+      }
+      for(const x of [3.76,7.14]) {
+        box(s*(x-.59),1.49,-.1,2.2,2.98,.17,plaster);
+        box(s*(x+1.54),1.49,-.1,.32,2.98,.17,plaster);
+        box(s*(x+.97),2.6,-.1,1,.76,.17,plaster);
+      }
+      box(s*5.5,1.49,-3.76,1.05,2.98,.9,"#AAAFB2");
+      // Recessed hearths, lintels and sill reveals remain legible from above.
+      for(const offset of [-1,1]) {
+        box(s*(5.5+offset*.54),.48,-3.71,.08,.94,.7,glass);
+        box(s*(5.5+offset*.6),1.02,-3.71,.19,.1,1.01,trim);
+        box(s*(5.5+offset*.78),.032,-3.71,.58,.064,1.03,lead);
+      }
+      for(const x of [3.76,7.14]) {
+        for(const z of [-.23,.03]) box(s*(x-.59),.078,z,2.2,.156,.072,"#899094");
+        box(s*(x+.46),1.1,.32,.055,2.2,.94,"#9aa0a5",0,-s*.29);
+      }
+      if(level===3) {
+        box(s*5.5,3.47,-3.76,1.05,.98,.9,plaster);
+        box(s*5.5,3.98,-3.76,1.22,.14,1.02,trim);
+        for(const dx of [-.29,0,.29]) box(s*5.5+dx,4.24,-3.76,.21,.44,.25,lead);
+      }
+    }
+  });
+}
+function flights(level,section=false) {
+  return assembly(box=>{
+    const accent = level===1 ? "#fff" : "#e9e9e9";
+    box(0,-.11,3.39,4,.22,2.22,accent);
+    box(0,1.5,-1.39,4,.2,1.36,accent);
+    // Two opposing flights of ten risers between landings.
+    for (const dir of [-1,1]) {
+      const x=dir*.94, y=dir===-1?0:1.6;
+      for(let k=0;k<10;k++) {
+        const z=.79+dir*(k-4.5)*.3;
+        const top=y+(k+1)*.16;
+        box(x,top-.091,z,1.68,.182,.302,accent);
+        box(x,top-.017,z-dir*.147,1.7,.034,.04,"#fff");
+        box(dir*.15,top+.425,z,.043,.85,.045,"#939393");
+      }
+      box(dir*.15,y+1.73,.79,.083,.085,3.48,"#999",-dir*Math.atan2(1.6,3));
+      box(x,y+.64,.79,1.65,.14,3.4,"#aaa",-dir*Math.atan2(1.6,3));
+    }
+    const postHeight = section && level===1 ? .94 : 2.98;
+    for (const x of [-1.9,1.9]) box(x,postHeight/2,4.34,.2,postHeight,.25,accent);
+    if(section) {
+      if (level===0) for (const x of [-1.9,1.9]) box(x,2.34,-1.95,.17,4.68,.19,accent);
+      if (level===0) box(0,3.18,4.37,4.04,.096,.28,"#fff");
+    }
+    if(level>0) {
+      for(let k=-10;k<=10;k++) box(k*.18,.46,4.37,.045,.92,.045,"#aaa");
+      box(0,.94,4.37,3.8,.09,.1,accent);
+    }
+    if (!section) {
+      box(0,2.86,4.36,3.88,.26,.24,accent);
+      box(0,2.96,4.51,4.05,.055,.08,"#fff");
+      box(0,1.49,-2.1,4,2.98,.125,"#bbb");
+      for (const side of [-1,1]) {
+        box(side*1.889,1.49,-.25,.13,2.98,3.74,accent);
+        box(side*1.889,2.64,2.92,.13,.68,2.65,accent);
+        box(side*1.889,1.15,3.83,.13,2.3,.93,accent);
+        box(side*1.889,-.105,1.19,.2,.21,6.55,"#ccc");
+      }
+    }
+  },stairPaint);
+}
+const floors = Array.from({length:4},(_,i)=>storey(i));
+const stairs = Array.from({length:3},(_,i)=>flights(i));
+const sectionBase = storey(0,true);
+const sectionCore = [flights(0,true),flights(1,true)];
+sectionCore[1].position.y = pitch;
+const cap = assembly(box=>{
+  box(0,-.11,3.39,4,.22,2.22,"#ddd");
+  box(0,1.5,-2.1,4,3,.125,"#bbb");
+  for (const x of [-1.9,1.9]) {
+    box(x,1.49,4.34,.2,2.98,.25,"#eee");
+    box(x,1.49,-.25,.14,2.98,3.74,"#eee");
+    box(x,2.65,2.98,.14,.67,2.77,"#eee");
+    box(x,1.15,3.83,.14,2.3,.93,"#eee");
+    box(x,-.105,1.19,.2,.21,6.55,"#ccc");
+  }
+  for(let k=-10;k<=10;k++) box(k*.18,.46,4.37,.045,.92,.045,"#999");
+  box(0,.94,4.37,3.8,.09,.1,"#ddd");
+  box(0,2.53,4.36,3.88,.93,.24,"#eee");
+  box(0,3.11,1.16,4.09,.24,6.75,"#fff");
+},stairPaint);
+
+// The isolated stair stack sits inside a low section of the same footprint.
+// Wall returns mark the doorways, leaving an unobstructed view to each level.
+const footings = assembly(box=>{
+  box(0,-.121,0,18,.192,9.01,"#bfc4c6");
+  for(const s of [-1,1]){
+    box(s*5.5,.44,-4.39,7,.88,.22,plaster);
+    box(s*8.89,.44,0,.22,.88,9,plaster);
+    box(s*5.5,.23,4.39,7,.46,.22,plaster);
+    for(const x of [2.12,5.5]){
+      box(s*x,.35,-1.36,.18,.7,6.05,plaster);
+      box(s*x,.35,3.78,.18,.7,1.38,plaster);
+      for(const z of [1.72,3.09]) box(s*x,.61,z,.21,1.22,.12,trim);
+    }
+    for(const x of [3.46,6.84]) {
+      box(s*x,.35,-.1,2.6,.7,.17,plaster);
+      box(s*x,.06,-.23,2.6,.12,.1,lead);
+    }
+    box(s*5.5,.73,-3.76,1.05,1.46,.9,"#a6abae");
+    box(s*5.5,1.49,-3.76,1.18,.09,1,trim);
+  }
+});
+
+assembly(box=>{
+  const rng = createRng("Hồ sơ lưu trữ 114");
+  box(0,-.54,0,220,.36,220,"#C9CDD0");
+  box(0,-.29,0,22,.14,12.4,plaster);
+  for(const z of [6.2,6.55,10.9,11.25,-6.4,-6.65]) box(0,-.35,z,100,.025,.055,"#909599");
+  for(const x of [-11.3,11.3]) box(x,-.35,0,.05,.03,12.5,lead);
+  for (let x=-34;x<=34;x+=2) box(x,-.214,5.35,.018,.016,1.7,"#979EA1");
+  for (const x of [-30,29]) {
+    for(const z of [-12,-2,7]) {
+      const h = 2+rng()*5;
+      box(x,h/2-.34,z,10,h,8,"#ABAFB2");
+      box(x,h-.35,z,10.3,.19,8.3,plaster);
+    }
+  }
+  for(let i=-3;i<=3;i++) {
+    const h = 3+4*rng();
+    box(i*8,h/2-.34,-36,7.8,h,9,"#ABAFB2");
+    box(i*8,h-.34,-36,8,.18,9.2,plaster);
+  }
+  // Small groups of leaves catch the raking key separately from the canopy.
+  for (const [x,z] of [[-14,5.5],[-15.2,2.5],[-15,-1],[-16,-4],[-16.5,-8],[15,-9],[17,-5],[-8,12.9],[-4.6,13.4],[-1.4,13.7]]) {
+    box(x,1.2,z,.26,3,.27,"#565449");
+    const height=3.1+rng()*.84;
+    for(let k=0;k<33;k++) {
+      const a=TAU*rng(), b=Math.acos(2*rng()-1), r=1.63*Math.cbrt(rng());
+      const px=x+r*Math.cos(a)*Math.sin(b),py=height+r*Math.cos(b),pz=z+r*Math.sin(a)*Math.sin(b);
+      box(px,py,pz,.78,.85,.8,"#233820",a,b,0,crown);
+      for(let j=0;j<10;j++){
+        const t=rng()*TAU,v=Math.acos(rng()*2-1),d=.28+rng()*.26;
+        const color=["#1D3923","#335526","#536C28","#3B5D23","#19341D"][Math.floor(rng()*5)];
+        box(px+.7*Math.cos(t)*Math.sin(v),py+.7*Math.cos(v),pz+.7*Math.sin(t)*Math.sin(v),
+          d,d*.82,d*.9,color,t,v,a,crown);
+      }
+    }
+  }
+});
+
+const cupboard = assembly(box=>{
+  box(0,3.65,2.2,3.04,2.16,.2,"#252529");
+  for(const x of [-1.53,1.53]){
+    box(x,3.65,2.55,.19,2.22,.86,"#5a5a60");
+    box(x,3.65,2.98,.2,2.22,.09,"#a5a3a3");
+  }
+  for(let i=0;i<5;i++){
+    const y=2.62+i*.524;
+    box(0,y,2.61,3.24,.11,.88,"#8b898b");
+    if(i===4)continue;
+    for(let k=0;k<11;k++){
+      const x=(k-5)*.255;
+      const shade=k%3===0?"#9a464a":k%4===0?"#a39e96":"#d6ccba";
+      box(x,y+.23,2.76,.184,.41,.4,shade,0,0,(k%5-2)*.028);
+      box(x,y+.25,2.966,.091,.157,.009,"#eee9df");
+    }
+  }
+});
+const door = assembly(box=>{
+  box(1.48,.0,.05,2.96,2.19,.1,"#646166");
+  box(1.48,.0,.113,2.68,1.92,.028,"#444245");
+  for(let k=0;k<6;k++)box(1.48,.35+k*.07,.131,2.13,.024,.021,"#868083");
+  box(2.69,-.05,.164,.119,.404,.055,"#c6b3a0");
+  for(const y of [-.76,.76]) box(.083,y,.15,.158,.276,.062,"#9b8d88");
+});
+door.position.set(-1.48,3.65,3.08);
+
+// The sharp centre follows the model. Keep all landings in focus in elevation.
+function focusPrint(W,H,cx,cy,tower,detail) {
+  const frame=renderer.domElement;
+  ctx.drawImage(frame,0,0);
+  ctx.save();
+  ctx.translate(cx,cy);
+  const rx=tower ? H*.41 : detail ? H*.71 : W*.61;
+  const ry=tower ? H*.77 : H*.58;
+  ctx.scale(rx,ry);
+  const mask=ctx.createRadialGradient(0,0,.25,0,0,1);
+  mask.addColorStop(0,"#0000");
+  mask.addColorStop(.33,tower?"#0000":"#0002");
+  mask.addColorStop(.72,"#000b");
+  mask.addColorStop(1,"#000");
+  ctx.fillStyle=mask;
+  ctx.globalCompositeOperation="destination-out";
+  ctx.fillRect(-cx/rx,-cy/ry,W/rx,H/ry);
+  ctx.restore();
+  ctx.save();
+  ctx.globalCompositeOperation="destination-over";
+  defocus(frame,W,H,tower?12:15);
+  ctx.drawImage(frame,0,0);
+  ctx.restore();
+}
+function bloom(x,y,radius,strength) {
+  const light=ctx.createRadialGradient(x,y,0,x,y,radius);
+  light.addColorStop(0,withAlpha("#ff1220",strength));
+  light.addColorStop(.35,withAlpha("#fc152c",strength*.66));
+  light.addColorStop(1,"#eb243100");
+  ctx.fillStyle=light;
+  ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+}
+function legalMarker(st,u,tower) {
+  const {W,H,safe,isPortrait:P}=st;
+  const fade=tower ? smoothstep(.13,.54,u)*(1-smoothstep(2.56,2.85,u)) : smoothstep(2.85,3.15,u);
+  const side=tower?-1:1;
+  const [ax,ay]=project(side*1.89,3.18,4.46);
+  const x=P?W/2:tower?safe.left+502:safe.right-453;
+  const y=P?safe.top+117:tower?H*.4:H*.315;
+  const align=P?"center":tower?"right":"left";
+  ctx.save();
+  ctx.globalAlpha=fade;
+  const end=P?[x+side*191,y+76]:[x-side*31,y+62];
+  const margin=W*(tower ? .113 : .887);
+  const bend=P?[[margin,ay-65],[margin,end[1]+64]]:[[end[0],ay-70]];
+  path([[ax,ay],...bend,end],"#542026",2.3);
+  ctx.fillStyle="#ffdaac";
+  ctx.strokeStyle="#991e28";
+  ctx.beginPath();
+  ctx.arc(ax,ay,7,0,TAU);
+  ctx.fill();
+  ctx.stroke();
+  ctx.translate(P?x:x+side*110,y+33);
+  ctx.scale(1.65,1);
+  const wash=ctx.createRadialGradient(0,0,20,0,0,175);
+  wash.addColorStop(0,"#dce0e3f5");
+  wash.addColorStop(.44,"#dce0e3b8");
+  wash.addColorStop(1,"#dce0e300");
+  ctx.fillStyle=wash;
+  ctx.fillRect(-175,-175,350,350);
+  ctx.restore();
+  const style={align,color:"#161618",alpha:fade,shadowBlur:6,shadowColor:"#ffffffb5"};
+  label(tower?"13/02/2000":"0 BỊ CÁO",x,y,P?75:58,381,{...style,letterSpacing:3});
+  label(tower?"Hết quyền truy tố":"Chưa từng có phiên tòa",x,y+(P?78:63),P?46:35,381,
+    {...style,family:serif,style:"italic"});
+}
+
+function building(st,u,p,close) {
+  const {W,H,isPortrait:P}=st;
+  const tower=close && u<2.85, detail=close && !tower;
+  const lift=close ? 0 : smoothstep(.04,1.97,u)*(1-smoothstep(2.1,4.68,u));
+  const reveal=close ? 1 : smoothstep(1.87,3.54,u);
+  stairPaint.color.set(plaster).lerp(vermilion,reveal);
+  sectionBase.visible=detail;
+  sectionCore.forEach(part=>{part.visible=detail;});
+  footings.visible=tower;
+  floors.forEach((floor,i)=>{
+    floor.visible=!close;
+    floor.position.y=i*(pitch+1.24*lift);
+    const core=stairs[i] || cap;
+    core.position.y=floor.position.y;
+    core.visible=!detail;
+  });
+  if (tower) {
+    // Establish all four levels and descend toward the first landing.
+    const drift=u/2.85;
+    rig(st,V(P?0:-1.94,P?7.51:6.46,1.16),lerp(-.27,-.09,drift),lerp(.55,.37,drift),
+      P?lerp(45,42,drift):lerp(35.6,32.7,drift));
+  } else if (detail) {
+    // Move from the archive elevation to the closed cabinet.
+    const push=(u-2.85)/2.65;
+    rig(st,V(P?-.18:2.16,P?4.1:3.7,P?1.24:1.72),lerp(-.43,-.22,push),lerp(.78,.95,push),
+      P?lerp(36,33,push):lerp(27,23.7,push));
+  } else {
+    const arc=.68*p+.32*smoothstep(0,1,p);
+    rig(st,V(P?0:-1.34*(1-arc),5.56+.54*arc+2.13*lift,0),lerp(.97,.32,arc),lerp(.715,.416,arc),
+      P?lerp(90,84,arc):lerp(54,42,arc)+4.18*lift);
+  }
+  cupboard.visible=!tower;
+  door.visible=!tower;
+  door.rotation.y=lerp(-1.27,0,smoothstep(.04,.77,p));
+  scene.fog.density=P ? .00165 : .00285;
+  spill.intensity=reveal*(detail?18:tower?31:15);
+  if(renderer.domElement.width!==W || renderer.domElement.height!==H) renderer.setSize(W,H,false);
+  renderer.render(scene,camera);
+  const [cx,cy]=project(0,detail?3.47:tower?6.34:6.4+1.86*lift,detail?2.55:1.2);
+  focusPrint(W,H,cx,cy,tower,detail);
+  vignette(tower ? .73 : .85);
+  if (tower) {
+    const alpha=smoothstep(0,.56,u)*(1-smoothstep(2.39,2.82,u));
+    for(let i=3;i>=1;i--){
+      const [x,y]=project(2.72,i*pitch+.14,4.44);
+      const active=i===1;
+      bloom(x,y,P?135:106,alpha*(active ? .76 : .46));
+      label(String(i),x,y,P?46:36,65,
+        {family:serif,weight:700,style:"italic",align:"center",alpha:alpha*(active?1:.86),
+          color:"#fffaf1",shadowColor:"#86131a",shadowBlur:8});
+    }
+  }
+  if(close)legalMarker(st,u,tower);
+}
+function newsroom(st,u,osaka) {
+  const {W,H}=st;
+  const g=ctx.createRadialGradient(W*.54,H*.43,0,W*.54,H*.43,W*.59);
+  g.addColorStop(0,osaka?"#79716b":"#eeeae2");
+  g.addColorStop(.48,osaka?"#332d2c":"#bdb8ad");
+  g.addColorStop(1,"#151317");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,H);
+  ctx.save();
+  const zoom=osaka?1-.052*u:1+.027*u;
+  ctx.translate(W*.55,H*.54);
+  ctx.scale(zoom,zoom);
+  ctx.translate(-W*.55,-H*.54);
+  const tabletop=H*.64;
+  ctx.fillStyle=osaka?"#927761":"#474147";
+  ctx.fillRect(W*.15,tabletop,W*.70,H*.058);
+  ctx.fillStyle="#251e22";
+  ctx.fillRect(W*.17,tabletop+H*.054,W*.66,H*.14);
+  if(osaka){
+    ctx.save();
+    ctx.filter="blur(15px)";
+    ctx.fillStyle="#211f24";
+    ctx.beginPath();
+    ctx.ellipse(W*.53,H*.446,W*.024,H*.055,.06,0,TAU);
+    ctx.ellipse(W*.53,H*.575,W*.071,H*.106,.05,0,TAU);
+    ctx.fill();
+    ctx.restore();
+    for(let row=0;row<3;row++)for(let col=0;col<10;col++){
+      const x=W*.09+col*W*.089,y=H*(.735+row*.059);
+      ctx.fillStyle=["#2d252a","#221d22","#141419"][row];
+      ctx.beginPath();
+      ctx.roundRect(x,y,W*.069,H*.058,[10,10,0,0]);
+      ctx.fill();
+    }
+  }
+  for(let i=0;i<(osaka?3:7);i++){
+    const x=W*(.29+i*(osaka?.19:.071)), y=tabletop;
+    ctx.fillStyle="#17171b";
+    ctx.beginPath();
+    ctx.ellipse(x,y,32,9,0,0,TAU);
+    ctx.fill();
+    ctx.strokeStyle="#665b57";
+    ctx.lineWidth=6;
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.bezierCurveTo(x-13,y-26,x+29,y-44,x+41,y-56);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(x+41,y-56);
+    ctx.rotate(-.36);
+    ctx.fillStyle="#2b272b";
+    ctx.beginPath();
+    ctx.roundRect(-17,-9,48,18,8);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+  label(osaka?"Họp báo Osaka":"The Japan Times",W*.51,H*.32,59,W*.71,
+    {family:serif,align:"center",color:osaka?paper:"#23191c"});
+  label(osaka?"Hình minh họa":"10/02/2000 · Cơ quan Cảnh sát Quốc gia Nhật",W*.51,H*.401,31,W*.74,
+    {align:"center",color:osaka?"#efc7b0":"#362a2b"});
+  const flash=osaka?0:.15*Math.exp(-90*(u-.13)**2);
+  ctx.fillStyle=withAlpha("#f9ead5",flash);
+  ctx.fillRect(0,0,W,H);
+  vignette(.28);
+}
+
+function eveningStreet(st,p) {
+  survey(st,4.45,.76-.39*p);
+  const {W,H}=st;
+  ctx.fillStyle="#10141e9e";
+  ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation="screen";
+  for(let i=0;i<12;i++){
+    const worldX=-35+i*5.4;
+    const [x,y]=project(worldX,0,i%2===0?5.43:10.94);
+    const r=24+(i%4)*6;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,"#ffe09d92");
+    g.addColorStop(.31,"#dd9d4a55");
+    g.addColorStop(1,"#b1612000");
+    ctx.fillStyle=g;
+    ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  ctx.globalCompositeOperation="source-over";
+  vignette(.39);
+}
+
+stage.start((t,st)=>{
+  const {index,progress:p}=episode.at(t);
+  if(index===0)timeSurvey(st,p);
+  if(index===1 || index===3)newsroom(st,p,index===3);
+  if(index===2)building(st,p*5.35,p,true);
+  if(index===4)archive(st,p);
+  if(index===5)eveningStreet(st,p);
+  distress(t,index===4?.19:.26);
+  episode.draw(st,t);
+});
+</script>
+</body>
+</html>

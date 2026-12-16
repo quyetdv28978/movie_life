@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ 114 · Điều tra 1985</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, TAU, createRng, Easing } from "/core/runtime/motion.js";
+import { loadEpisodeScene, sans, serif } from "./shared.mjs";
+
+const episode = await loadEpisodeScene("seg05");
+const st = new ExplainerStage({
+  id: "split-timeline-heist", title: document.title, duration: episode.duration,
+  fps: 30, chapters: episode.chapters, bg: "#0d131a",
+});
+
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const PI = Math.PI, {sin, cos} = Math;
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,110);
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.04;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+const resize = () => renderer.setSize(st.W,st.H,false);
+st.onResize(resize);
+resize();
+
+// A photographic light tent. The high white slits travel across the enamel,
+// chrome and smoked glass as the camera rounds the car.
+function lightTent() {
+  const w=512, h=256, pixels=new Uint16Array(w*h*4);
+  const half=THREE.DataUtils.toHalfFloat;
+  for(let j=0; j<h; ++j) for(let i=0; i<w; ++i) {
+    const u=i/w, v=j/h, k=4*(j*w+i);
+    const strip = v>.62 && v<.68 && u>.12 && u<.48;
+    const skylight = v>.8 && v<.97;
+    const card = v>.37 && v<.77 && (Math.abs(u-.81)<.038 || Math.abs(u-.53)<.01);
+    const l=strip ? 6.2 : skylight ? 2.3 : card ? 4.8 : v<.48 ? .12 : v<.57 ? .026 : .42;
+    pixels[k]=half(l*.96); pixels[k+1]=half(l); pixels[k+2]=half(l*1.08); pixels[k+3]=half(1);
+  }
+  const env=new THREE.DataTexture(pixels,w,h,THREE.RGBAFormat,THREE.HalfFloatType);
+  env.mapping=THREE.EquirectangularReflectionMapping;
+  env.needsUpdate=true;
+  return env;
+}
+scene.environment=lightTent();
+scene.environmentIntensity=.32;
+scene.background=new THREE.Color(0x0d131a);
+const key=new THREE.DirectionalLight(0xfff2de,2.93);
+key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:36});
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.normalBias=.009;
+key.shadow.bias=-.00016;
+const edge=new THREE.DirectionalLight(0xe1f0ff,1.82);
+edge.position.set(4,2.9,-6);
+scene.add(key,key.target,edge,new THREE.HemisphereLight(0xf6f8ff,0xa89e98,.56));
+
+function group(parent,x=0,y=0,z=0) {
+  const g=new THREE.Group();
+  parent.add(g);
+  g.position.set(x,y,z);
+  return g;
+}
+function mat(color,roughness=.78,metalness=0,props={}) {
+  return new THREE.MeshStandardMaterial({color,roughness,metalness,...props});
+}
+function part(parent,geo,m,x=0,y=0,z=0) {
+  const a=new THREE.Mesh(geo,m);
+  a.position.set(x,y,z);
+  a.castShadow=a.receiveShadow=true;
+  parent.add(a);
+  return a;
+}
+const unit=new THREE.BoxGeometry();
+const roundBoxes=new Map();
+function box(p,m,x,y,z,w,h,d,r=0) {
+  if(!r) {
+    const a=part(p,unit,m,x,y,z);
+    a.scale.set(w,h,d);
+    return a;
+  }
+  const id=[w,h,d,r].join();
+  if(!roundBoxes.has(id)) {
+    // Clamp a subdivided shell to the inner box, then offset along its normals.
+    const geo=new THREE.BoxGeometry(2,2,2,5,5,5);
+    const {position,normal}=geo.attributes, point=V(), n=V();
+    const inner=V(w/2-r,h/2-r,d/2-r);
+    for(let i=0;i<position.count;i++) {
+      point.fromBufferAttribute(position,i);
+      n.copy(point).clampScalar(-.2,.2);
+      n.subVectors(point,n).normalize();
+      point.clampScalar(-.2,.2).multiplyScalar(5).multiply(inner).addScaledVector(n,r);
+      position.setXYZ(i,...point);
+      normal.setXYZ(i,...n);
+    }
+    roundBoxes.set(id,geo);
+  }
+  return part(p,roundBoxes.get(id),m,x,y,z);
+}
+function cylinder(p,m,x,y,z,r,len,axis="y",count=32) {
+  const a=part(p,new THREE.CylinderGeometry(r,r,len,count),m,x,y,z);
+  if(axis==="z") a.rotation.x=PI/2;
+  if(axis==="x") a.rotation.z=PI/2;
+  return a;
+}
+function plate(p,m,outline,depth,x,y,z,r=.008) {
+  const shape=new THREE.Shape(outline.map(([a,b])=>new THREE.Vector2(a,b)));
+  return part(p,new THREE.ExtrudeGeometry(shape,{
+    depth,bevelEnabled:r>0,bevelThickness:r,bevelSize:r,bevelSegments:3
+  }),m,x,y,z-depth/2);
+}
+function bar(p,m,a,b,r) {
+  const d=b.clone().sub(a);
+  const o=cylinder(p,m,...a.clone().lerp(b,.5),r,d.length(),"y",12);
+  o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());
+  return o;
+}
+
+// Soft occlusion painted into the contact planes complements the cast shadows.
+const quad=new THREE.PlaneGeometry();
+function shade(p,x,y,z,w,h,opacity,wall=false,spread=2) {
+  const tex=document.createElement("canvas");
+  tex.width=tex.height=96;
+  const c=tex.getContext("2d"), pix=c.createImageData(96,96);
+  for(let i=0;i<96*96;i++) {
+    const a=Math.abs((i%96-47.5)/48), b=Math.abs((Math.floor(i/96)-47.5)/48);
+    pix.data[i*4+3]=255*(1-smoothstep(.05,1,a**spread))*(1-smoothstep(.05,1,b**spread));
+  }
+  c.putImageData(pix,0,0);
+  const map=new THREE.CanvasTexture(tex);
+  const o=part(p,quad,new THREE.MeshBasicMaterial({map,transparent:true,opacity,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),x,y,z);
+  o.scale.set(w,h,1);
+  if(!wall) o.rotation.x=-PI/2;
+  o.castShadow=o.receiveShadow=false;
+  return o;
+}
+// A low-amplitude, repeating mineral surface catches the raking key.
+const surface=document.createElement("canvas");
+surface.width=surface.height=256;
+const paintCtx=surface.getContext("2d"), noise=paintCtx.createImageData(256,256);
+const rand=createRng(731);
+for(let i=0;i<noise.data.length;i+=4) {
+  const value=rand()>.978?62:110+rand()*45;
+  noise.data.set([value,value,value,255],i);
+}
+paintCtx.putImageData(noise,0,0);
+function relief(x,y) {
+  const tex=new THREE.CanvasTexture(surface);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.repeat.set(x,y);
+  return tex;
+}
+const stone=mat(0xc9bfac), trim=mat(0xeee3cc), bevel=mat(0xaa9f89);
+const street=mat(0x908b81), iron=mat(0x494846,.43,.46);
+const voidMat=mat(0x101d22), glass=mat(0x282630,.26,.19);
+const plaster=mat(0xc9bfac,.92,0,{bumpMap:relief(19,2.5),bumpScale:.008});
+street.bumpMap=relief(27,15);
+street.bumpScale=.018;
+const wall=group(scene);
+const sill=4.52;
+box(wall,street,0,-.14,10,90,.28,50);
+box(wall,plaster,0,sill/2,-.4,80,sill,.8);
+box(wall,plaster,0,11.76,-.4,80,9.52,.8);
+for(const s of [-1,1]) box(wall,plaster,s*20.54,5.76,-.4,38.92,2.48,.8);
+box(wall,voidMat,0,5.76,-1.12,2.8,2.7,.13);
+box(wall,voidMat,0,sill-.06,-.85,2.2,.12,.5);
+// The deep window reveals separate the office from the stone facade.
+for(const s of [-1,1]) box(wall,voidMat,s*1.059,5.73,-.546,.046,2.42,1.056);
+shade(wall,0,.106,.11,75,.95,.65);
+shade(wall,0,.24,.005,75,.98,.35,true);
+shade(wall,0,.004,1.4,75,.64,.48);
+for(let i=-24;i<=24;i++) {
+  box(wall,bevel,i*1.38,.024,.75,1.375,.15,1.49,.014);
+  box(wall,trim,i*1.38,.05,1.42,1.373,.116,.19,.012);
+}
+// Thin recessed catches of light on the stone courses between bays.
+for(const y of [1.49,5.94,7.45]) {
+  for(const s of [-1,1]) {
+    box(wall,bevel,s*5.91,y,.001,8.1,.017,.009);
+    box(wall,stone,s*5.91,y-.018,.004,8.1,.013,.015);
+  }
+}
+for(const [y,d,h] of [[.28,.12,.35],[.49,.16,.06],[2.49,.045,.06],[2.67,.07,.08],
+  [2.76,.044,.08],[3.78,.055,.045],[3.89,.09,.095],[7.57,.14,.15],[7.7,.24,.09]]) {
+  box(wall,y<.4?bevel:stone,0,y,0,75,h,d*2);
+  shade(wall,0,y-h*.5,.003,75,.13,.24,true);
+}
+for(let i=-5;i<=5;i++) {
+  if(Math.abs(i)===1) continue;
+  const x=i*5.86;
+  box(wall,stone,x,2.07,.048,3.72,3.19,.108);
+  box(wall,bevel,x,1.44,.11,1.82,1.94,.02);
+  box(wall,stone,x,1.423,.126,1.758,1.9,.022);
+  for(const s of [-1,1]) {
+    box(wall,stone,x+s*1.78,3.91,.1,.23,7.55,.17);
+    for(const y of [.54,2.61,3.76,7.22]) box(wall,trim,x+s*1.78,y,.14,.35,.151,.23,.015);
+  }
+  const pipe=x+2.17;
+  cylinder(wall,iron,pipe,8.15,.309,.068,15.9);
+  shade(wall,pipe+.01,7.8,.006,.42,18,.34,true);
+  for(const y of [.34,1.86,4.18,6.66,8.7,11.1]) {
+    cylinder(wall,iron,pipe,y,.309,.09,.096);
+    cylinder(wall,iron,pipe,y+.045,.309,.096,.019);
+    box(wall,iron,pipe,y,.151,.22,.067,.302);
+  }
+  cylinder(wall,iron,pipe,.176,.309,.103,.154);
+  box(wall,iron,pipe,.102,.391,.46,.009,.5);
+  for(let j=-3;j<=3;j++) box(wall,voidMat,pipe+.053*j,.108,.393,.032,.008,.403);
+}
+
+// The arched surround stays fixed while the entire glazed sash pivots out.
+function arch(r) {
+  return Array.from({length:33},(_,i)=>[r*cos(i*PI/32),1.45+r*sin(i*PI/32)]);
+}
+const officeGlass = mat(0xf0cf9e,.4,.03,{
+  transparent:true, opacity:.27, depthWrite:false, polygonOffset:true,
+  polygonOffsetFactor:-1, polygonOffsetUnits:-1,
+});
+function windowBay() {
+  const w=group(wall,0,sill,.035);
+  for(const s of [-1,1]) {
+    const arc=arch(1.04).slice(16).map(([a,b])=>[s*Math.abs(a),b]);
+    const corner=[[s*1.08,2.51],[0,2.51],...arc];
+    plate(w,stone,corner,.12,0,0,-.096,0);
+    box(w,trim,s*1.17,.715,.057,.25,1.46,.31,.014);
+    box(w,bevel,s*1.05,.715,.04,.06,1.46,.22);
+    box(w,trim,s*1.19,1.44,.08,.37,.13,.37,.018);
+    shade(w,s*1.29,.81,-.03,.44,1.96,.22,true);
+  }
+  for(const [r,b,z,m] of [[1.04,1.29,.06,trim],[1.007,1.08,.175,bevel],[1.27,1.34,.16,trim]]) {
+    plate(w,m,[...arch(r),...arch(b).reverse()],.23,0,0,z);
+  }
+  // Individual wedge stones follow the curve without breaking the inner lip.
+  const wedge=(r,t)=>[r*cos(t),1.45+r*sin(t)];
+  for(let j=0;j<11;j++) {
+    const a=j*PI/11+.009,b=(j+1)*PI/11-.009;
+    plate(w,trim,[wedge(1.083,a),wedge(1.26,a),wedge(1.26,b),wedge(1.083,b)],.066,0,0,.176,.006);
+  }
+  plate(w,trim,[[-.09,2.41],[.09,2.41],[.16,2.86],[-.16,2.86]],.34,0,0,.171);
+  box(w,trim,0,-.072,.106,2.99,.144,.774,.021);
+  box(w,bevel,0,-.154,.129,2.84,.038,.583,.008);
+  box(w,stone,0,-.22,.075,2.72,.16,.37,.02);
+  shade(w,0,-.29,-.032,3.73,.84,.48,true);
+  const hinge=group(w,-.976,.03,.213), frame=group(hinge,.976);
+  plate(frame,officeGlass,[[-.96,0],[.96,0],...arch(.96)],.063,0,0,0);
+  plate(frame,trim,[...arch(.922),...arch(1).reverse()],.119,0,0,0);
+  for(const i of [-1,0,1]) box(frame,trim,i*.96,i===0?1.2:.73,0,.081,i===0?2.4:1.46,.143,.007);
+  for(const y of [.027,.75,1.45]) box(frame,trim,0,y,0,1.98,.084,.14,.008);
+  for(const y of [.18,1.22]) {
+    cylinder(hinge,iron,0,y,0,.05,.23);
+    for(const s of [-1,1]) cylinder(hinge,iron,0,y+s*.093,0,.059,.025);
+  }
+  for(const s of [-1,1]) {
+    box(frame,iron,.96,.758,s*.079,.069,.216,.027,.011);
+    cylinder(frame,iron,.96,.757,s*.108,.03,.072,"z");
+    box(frame,iron,.883,.757,s*.146,.191,.04,.037,.016);
+  }
+  return hinge;
+}
+const sash=windowBay();
+
+// Compact 1970s saloon. X follows the street, +Z faces the pavement camera.
+const paint=mat(0x242f3c,.28,.36);
+const ivory=mat(0xffe7b4,.22,.26), chrome=mat(0xe5e6e1,.18,.88);
+const tyre=mat(0x17161a,.83), rubber=mat(0x242025,.54), cabin=mat(0x221b18,.92);
+const autoGlass=mat(0x111d29,.22,.27,{side:THREE.DoubleSide});
+// Reflect long breaks in the opposite cornice. Anchor these to the street so
+// the bands sweep across the panes as either the sedan or the camera moves.
+autoGlass.onBeforeCompile=shader=>{
+  shader.vertexShader="varying vec3 streetPoint;\n"+shader.vertexShader.replace(
+    "#include <worldpos_vertex>",
+    "streetPoint = (modelMatrix * vec4(transformed, 1.0)).xyz;"
+    +"\n#include <worldpos_vertex>");
+  shader.fragmentShader="varying vec3 streetPoint;\n"+shader.fragmentShader.replace(
+    "#include <emissivemap_fragment>",`
+    #include <emissivemap_fragment>
+    vec3 sight = inverseTransformDirection(vec3(0.,0.,1.),viewMatrix);
+    float h = smoothstep(.90,1.46,streetPoint.y);
+    float bay = streetPoint.x + .54*streetPoint.z - .6*h - 3.5*sight.x;
+    float gap = abs(fract(bay*.24)-.5);
+    float bands = 1.-smoothstep(.035,.074,gap);
+    bands += .65*(1.-smoothstep(.004,.015,abs(gap-.091)));
+    totalEmissiveRadiance += vec3(.53,.71,.90)*(.021*h + bands*(.013+.04*h));
+  `);
+};
+const lamp=mat(0xffedd6,.21,.15,{emissive:0xffdb99,emissiveIntensity:.35});
+const brake=mat(0x950f05,.3,.24,{emissive:0xff1403});
+const signal=mat(0xf59125,.26,.16);
+const car=group(scene,0,0,2.61), body=group(car);
+shade(car,0,.009,0,5.95,2.99,.44,false,1.45);
+shade(car,0,.011,0,4.82,2.08,.77,false,3);
+const wheels=[];
+for(const s of [-1,1]) for(const x of [-1.45,1.45]) {
+  const wheel=group(car,x,.328,.792*s);
+  wheels.push(wheel);
+  shade(car,x,.016,.8*s,1.08,.57,.84);
+  cylinder(wheel,tyre,0,0,0,.327,.214,"z",48);
+  for(const [r,t,d,m] of [[.287,.041,.084,tyre],[.255,.006,.108,rubber],[.209,.018,.112,chrome],
+    [.164,.009,.118,iron],[.117,.01,.128,chrome]]) {
+    part(wheel,new THREE.TorusGeometry(r,t,8,48),m,0,0,d*s);
+  }
+  cylinder(wheel,iron,0,0,s*.109,.204,.024,"z");
+  cylinder(wheel,chrome,0,0,s*.126,.146,.03,"z");
+  cylinder(wheel,iron,0,0,s*.144,.067,.012,"z");
+  cylinder(wheel,chrome,0,0,s*.153,.043,.012,"z");
+  for(let j=0;j<5;j++) {
+    const a=TAU*j/5;
+    cylinder(wheel,iron,.095*cos(a),.095*sin(a),s*.148,.014,.018,"z",6);
+  }
+  for(let i=0;i<10;i++) {
+    const a=TAU*i/10;
+    cylinder(wheel,rubber,.174*cos(a),.174*sin(a),.124*s,.019,.009,"z",10);
+  }
+}
+box(body,rubber,0,.436,0,4.197,.23,1.31,.09);
+// Leave the rear passenger aperture open all the way down to the sill.
+box(body,cabin,-.811,.591,0,.543,.153,1.36,.068);
+box(body,cabin,-1.102,.885,0,.164,.689,1.429,.075).rotation.z=.137;
+box(body,cabin,-.555,.862,-.728,1.08,.61,.08,.028);
+for(const s of [-1,1]) {
+  box(body,cabin,.063,.945,s*.384,.146,.659,.616,.061).rotation.z=.1;
+  box(body,cabin,.034,1.291,s*.384,.136,.15,.355,.061);
+}
+box(body,paint,1.602,.735,0,1.1,.347,1.766,.074);
+box(body,paint,-1.803,.735,0,.725,.347,1.766,.065);
+box(body,paint,.88,.802,0,1.852,.181,1.767,.063);
+box(body,paint,-1.491,.802,0,.765,.181,1.767,.063);
+box(body,ivory,-.285,1.46,0,1.972,.108,1.46,.052);
+box(body,chrome,-.285,1.423,0,2.02,.04,1.48,.018);
+box(body,paint,-.285,1.441,0,1.99,.043,1.487,.02);
+for(const s of [-1,1]) {
+  const f=s>0;
+  const end=f?1.21:-1.76, top=f ? .68:-1.26;
+  const slope=box(body,autoGlass,(top+end)/2,1.16,0,Math.hypot(end-top,.512),.054,1.495,.024);
+  slope.rotation.z=-s*Math.atan2(.512,Math.abs(end-top));
+  for(const d of [-1,1]) {
+    bar(body,paint,V(end,.892,.809*d),V(top,1.434,.716*d),.048);
+    bar(body,chrome,V(end,.896,.771*d),V(top,1.439,.687*d),.014);
+  }
+  box(body,chrome,2.163*s,.441,0,.158,.155,1.84,.056);
+  box(body,tyre,2.246*s,.445,0,.022,.059,1.637,.01);
+  box(body,rubber,2.167*s,.687,0,.035,.253,1.592,.013);
+  box(body,chrome,2.219*s,.552,0,.036,.12,.428,.011);
+  box(body,voidMat,2.239*s,.552,0,.009,.102,.392);
+  for(const q of [-1,1]) cylinder(body,chrome,s*2.246,.576,q*.169,.008,.009,"x",8);
+  for(const d of [-1,1]) {
+    box(body,iron,s*2.204,.424,d*.49,.118,.22,.064,.024);
+    if(f) {
+      cylinder(body,chrome,2.192,.708,d*.687,.127,.072,"x");
+      cylinder(body,lamp,2.233,.708,d*.687,.097,.022,"x");
+      for(let j=-2;j<=2;j++) {
+        const rib=Math.sqrt(.097**2-(j*.033)**2);
+        bar(body,lamp,V(2.245,.708-rib,d*.687+j*.033),V(2.245,.708+rib,d*.687+j*.033),.006);
+      }
+      box(body,signal,2.157,.72,d*.829,.041,.142,.063,.017);
+      box(body,chrome,1.632,.909,d*.546,.89,.012,.016);
+      box(body,ivory,1.63,.91,d*.556,.89,.014,.015);
+    } else {
+      box(body,chrome,-2.188,.681,d*.648,.059,.25,.373,.026);
+      box(body,brake,-2.223,.685,d*.648,.029,.19,.329,.012);
+      box(body,lamp,-2.24,.681,d*.548,.01,.153,.051);
+      box(body,signal,-2.24,.681,d*.771,.01,.153,.052);
+      for(const k of [-1,1]) box(body,rubber,-2.242,.681,d*.659+k*.085,.012,.173,.013);
+    }
+  }
+}
+for(let i=-12;i<=12;i++) box(body,chrome,2.191,.693,i*.042,.022,.214,.013);
+box(body,chrome,2.206,.696,0,.021,.018,1.11);
+cylinder(body,chrome,2.226,.693,0,.062,.017,"x");
+cylinder(body,iron,2.236,.693,0,.041,.008,"x");
+// Two parked blades with separate, splayed arms on the windscreen.
+for(const s of [-1,1]) {
+  const z=.322*s;
+  cylinder(body,chrome,1.258,.921,z-.127,.025,.034);
+  bar(body,rubber,V(1.258,.94,z-.127),V(1.165,1.016,z+.025),.013);
+  bar(body,iron,V(1.183,.998,z-.24),V(1.143,1.034,z+.24),.012);
+}
+const rearDoor=group(body,-.075,0,.883);
+for(const s of [-1,1]) {
+  const z=.885*s;
+  for(const d of [-1,1]) {
+    const rim=Array.from({length:25},(_,i)=>[1.45+.36*cos(i*PI/24),.337+.36*sin(i*PI/24)]);
+    const edgeX=d>0?2.124:2.135;
+    const outline=[[.985,.342],[edgeX,.342],[edgeX,.833],[.985,.876]];
+    outline.splice(1,0,...rim.reverse());
+    plate(body,paint,outline.map(([x,y])=>[x*d,y]),.091,0,0,z-.053*s,.016);
+    const lip=part(body,new THREE.TorusGeometry(.361,.013,8,36,PI),chrome,d*1.45,.337,z+.011*s);
+    lip.castShadow=false;
+    box(body,chrome,d*1.555,.766,z+.01*s,1.14,.024,.024);
+    box(body,ivory,d*1.54,.867,z,1.11,.025,.023);
+  }
+  box(body,tyre,.502,.626,z*.958,1.078,.527,.041);
+  box(body,chrome,0,.324,z,2.15,.052,.034);
+  // Deep inset panes, pillars and quarter lights follow the door leaves.
+  function sidePane(p,points,offset) {
+    const verts=points.map(([x,y])=>V(x-offset,y,s*(.813-.176*(y-.88))-(p===body?0:.883)));
+    const geo=new THREE.BufferGeometry().setFromPoints(verts);
+    geo.setIndex([0,1,2,0,2,3]);
+    geo.computeVertexNormals();
+    part(p,geo,autoGlass);
+    verts.forEach((v,i)=>{
+      const b=verts[(i+1)%4];
+      bar(p,paint,v,b,.043);
+      const trim=V(0,0,s*.042);
+      bar(p,chrome,v.clone().add(trim),b.clone().add(trim),.011);
+    });
+  }
+  sidePane(body,[[-1.709,.921],[-1.119,.921],[-1.119,1.395],[-1.261,1.395]],0);
+  for(const rear of [true,false]) {
+    const p=rear && s>0 ? rearDoor : body, dx=p===body?0:-.075;
+    const x=(rear?-.586:.49)-dx, Z=p===body?z:0;
+    box(p,paint,x,.615,Z-.031*s,1.055,.541,.079,.028);
+    box(p,chrome,x,.763,Z+.014*s,1.056,.021,.021);
+    box(p,ivory,x,.879,Z,1.052,.028,.032);
+    box(p,chrome,x-.315,.814,Z+.029*s,.169,.029,.04,.012);
+    sidePane(p,rear?[[-1.065,.921],[-.084,.921],[-.084,1.395],[-1.065,1.395]]:
+      [[-.005,.921],[1.127,.921],[.658,1.395],[-.005,1.395]],dx);
+  }
+  bar(body,chrome,V(.806,.917,z),V(.757,1.024,z+s*.091),.018);
+  box(body,chrome,.748,1.046,z+s*.11,.071,.105,.166,.031);
+  box(body,autoGlass,.712,1.046,z+s*.11,.006,.078,.128,.003);
+}
+// The original detailed saloon serves as a period police car.
+const lightBlue=mat(0x3c78ae,.31,.17,{emissive:0x215fa2,emissiveIntensity:1.12});
+const lightRed=mat(0x9b3030,.32,.12,{emissive:0x8f1717,emissiveIntensity:.72});
+const beacon=group(body,-.3,1.535,0);
+box(beacon,chrome,0,.015,0,.52,.053,.75,.022);
+for(const [z,m] of [[-.235,lightBlue],[.235,lightRed]]) {
+  box(beacon,m,0,.085,z,.46,.13,.28,.038);
+  for(let j=-2;j<=2;j++) box(beacon,chrome,0,.153,z+j*.038,.28,.009,.008);
+}
+for(const z of [-.942,.942]) {
+  const trim=box(body,ivory,-.043,.75,z,1.69,.104,.017,.008);
+  trim.material.polygonOffset=true;
+  trim.material.polygonOffsetFactor=-1;
+  trim.material.polygonOffsetUnits=-1;
+  cylinder(body,chrome,.46,.74,z*1.013,.052,.013,"z",20);
+}
+const convoy = group(scene);
+for(const [x,z] of [[-5,2.83],[-10.2,2.83],[-15.4,2.83],[-20.6,2.83],[-5,5.78],[-10.2,5.78],[-15.4,5.78]]) {
+  const unit=car.clone(true);
+  unit.position.set(x,0,z);
+  for(const mesh of unit.children) {
+    if(mesh.material?.transparent) mesh.visible=false;
+  }
+  convoy.add(unit);
+}
+const fog=new THREE.FogExp2(0x14222e,.03);
+scene.fog=fog;
+const fill=scene.children.find(o=>o.isHemisphereLight);
+const handrail=mat(0xb6b5ac,.42,.52);
+
+const parcel=group(scene,1.95,0,1.13);
+const shell=mat(0x37291e,.56,.04);
+const seamMat=mat(0x15120f,.65);
+const stitch=mat(0xc89c66,.64);
+const brass=mat(0xa6854a,.32,.62);
+const bag=group(parcel,0,.33,0);
+bag.rotation.y=.15;
+box(bag,shell,0,0,0,1.22,.62,.365,.107);
+box(bag,seamMat,0,-.036,0,1.235,.042,.371,.042);
+for(const side of [-1,1]) {
+  const face=side*.184;
+  box(bag,seamMat,0,.013,face,1,.44,.012,.044);
+  box(bag,shell,0,.014,face*1.037,.961,.408,.014,.045);
+  for(let i=-10;i<=10;i++) {
+    for(const y of [-.185,.215]) box(bag,stitch,i*.043,y,face*1.079,.022,.008,.008,.003);
+  }
+  for(const x of [-.278,.278]) {
+    box(bag,brass,x,.278,face*.9,.108,.089,.046,.018);
+    box(bag,seamMat,x,.278,face*1.081,.042,.048,.008,.007);
+  }
+}
+for(const x of [-.205,.205]) {
+  box(bag,brass,x,.327,0,.14,.052,.12,.01);
+  bar(bag,seamMat,V(x,.342,0),V(x*.88,.49,0),.033);
+}
+bar(bag,seamMat,V(-.18,.49,0),V(.18,.49,0),.034);
+shade(parcel,0,.024,0,1.8,1.1,.61);
+const pole=group(parcel,-1.05,0,-.37);
+cylinder(pole,iron,0,.17,0,.205,.32);
+cylinder(pole,handrail,0,2.12,0,.041,4.1);
+bar(pole,iron,V(0,4.12,0),V(.85,4.30,.21),.044);
+bar(pole,iron,V(.85,4.30,.21),V(1.14,4.21,.25),.044);
+const casing=box(pole,iron,1.17,4.17,.25,.49,.13,.31,.055);
+const diffuser=mat(0xe9c991,.25,.04,{emissive:0xf7c98b,emissiveIntensity:1.2});
+box(pole,diffuser,casing.position.x,4.103,.25,.392,.033,.239,.026);
+const streetLight=new THREE.SpotLight(0xffd7a3,32,10,.57,.68,1.46);
+streetLight.position.set(1.17,4.05,.25);
+streetLight.target.position.set(1,0,.2);
+pole.add(streetLight,streetLight.target);
+
+const office=group(scene,0,sill,-.65);
+const amberWall=mat(0xd1a376,.9,.02);
+const oak=mat(0x826245,.57,.05);
+const paper=mat(0xd3c8a9,.93);
+const cloth=mat(0x8a7156,.95,.02,{side:THREE.DoubleSide});
+box(office,amberWall,0,1.17,-1.28,2.17,2.67,.049,.022);
+box(office,oak,0,-.11,-.48,2.19,.08,1.86);
+for(let i=-5;i<=5;i++) box(office,amberWall,i*.19,-.06,-.48,.175,.018,1.86,.004);
+const desk=group(office,-.09,.03,-.52);
+box(desk,oak,0,.79,0,1.17,.084,.62,.043);
+box(desk,oak,0,.66,-.26,1.06,.2,.061,.015);
+for(const x of [-.47,.47]) for(const z of [-.235,.235]) {
+  box(desk,oak,x,.39,z,.076,.72,.076,.014);
+}
+for(let i=0;i<4;i++) box(desk,paper,-.265,.84+i*.013,.04,.3,.014,.227,.006).rotation.y=.045*i;
+const chair=group(office,.42,0,-.18);
+box(chair,oak,0,.47,0,.36,.055,.36,.029);
+box(chair,oak,0,.73,-.164,.349,.34,.039,.036);
+for(const x of [-.139,.139]) for(const z of [-.135,.135]) {
+  box(chair,oak,x,.21,z,.042,.42,.04,.009);
+}
+const curtains = [];
+for(const side of [-1,1]) {
+  const width=.53, height=2.24, geometry=new THREE.PlaneGeometry(width,height,24,14);
+  const folds=geometry.attributes.position;
+  for(let i=0;i<folds.count;i++) {
+    folds.setZ(i,.052*cos(7*TAU*folds.getX(i)/width)+.022*folds.getY(i));
+  }
+  geometry.computeVertexNormals();
+  const curtain=part(office,geometry,cloth,.755*side,1.19,.33);
+  curtains.push(curtain);
+  for(let i=0;i<8;i++) cylinder(office,brass,.755*side+(i-3.5)*.064,2.33,.36,.015,.052);
+}
+bar(office,brass,V(-1.03,2.35,.34),V(1.03,2.35,.34),.02);
+const windowLight=new THREE.PointLight(0xffdbaf,8,5,1.7);
+windowLight.position.set(.2,1.65,.07);
+office.add(windowLight);
+
+const finalTable=group(scene,-.25,0,1.12);
+const envelope=group(finalTable,0,.82,0);
+box(finalTable,oak,0,.731,0,1.88,.12,1.14,.054);
+for(const x of [-.77,.77]) for(const z of [-.45,.45]) {
+  box(finalTable,oak,x,.34,z,.084,.68,.084,.017);
+}
+box(envelope,paper,0,0,0,.85,.027,.52,.022);
+for(const x of [-1,1]) bar(envelope,stitch,V(0,.017,-.078),V(x*.383,.017,.22),.007);
+cylinder(envelope,lightRed,0,.026,-.069,.055,.013,"y",24);
+const finalLamp=new THREE.SpotLight(0xffd3a0,22,6,.64,.78,1.52);
+finalLamp.position.set(0,3.58,1.5);
+finalLamp.target.position.set(0,.83,1.18);
+finalTable.add(finalLamp,finalLamp.target);
+
+function choreography(index, u) {
+  const day=index===4;
+  scene.background.set(day ? 0x7d6c59 : 0x0d131a);
+  scene.fog.color.set(day ? 0xa49178 : 0x14222e);
+  scene.fog.density=index===1?.047:day?.01:.027;
+  key.color.setHex(day ? 0xffddbc : 0xc2d3ee);
+  key.intensity=day?3.1:index===5?.35:1.34;
+  edge.intensity=day?.63:index===5?.23:1.02;
+  fill.intensity=day?.9:index===5?.14:.53;
+  scene.environmentIntensity=day?.32:index===5?.1:.21;
+  car.visible=index<2;
+  convoy.visible=index===1;
+  parcel.visible=index===3;
+  office.visible=day;
+  finalTable.visible=index===5;
+  car.position.x=index===0?lerp(-3.6,2.6,u):-1.72;
+  wheels.forEach(w=>w.rotation.z=-car.position.x/.328);
+  brake.emissiveIntensity=.12;
+  lightBlue.emissiveIntensity=index===0?lerp(.83,.08,u):.62;
+  lightRed.emissiveIntensity=index===0?lerp(.53,.08,u):.42;
+  sash.rotation.y=day?-.28:0;
+  curtains.forEach((curtain,i)=>{curtain.rotation.y=sin(u*TAU+i)*.038;});
+  finalLamp.intensity=lerp(27,0,smoothstep(.7,.99,u));
+  key.target.position.set(index===1 ? -8 : car.visible ? car.position.x : 0,2.3,1);
+  key.position.set(key.target.position.x-6.2,13.75,11);
+  renderer.shadowMap.needsUpdate=true;
+}
+
+// Composite each viewport directly onto the native Stage canvas. Pixel
+// anchors shift the lens without turning the verticals into converging lines.
+const {ctx}=st;
+function view(rect,focus,az,el,span,ax=.5,ay=.5) {
+  const [x,y,w,h]=rect, height=span*h/w;
+  camera.left=-span*ax; camera.right=span*(1-ax);
+  camera.top=height*ay; camera.bottom=height*(ay-1);
+  camera.position.copy(focus).addScaledVector(V(sin(az)*cos(el),sin(el),cos(az)*cos(el)),42);
+  camera.lookAt(focus);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  renderer.setViewport(x,st.H-y-h,w,h);
+  renderer.setScissor(x,st.H-y-h,w,h);
+  renderer.setScissorTest(true);
+  renderer.render(scene,camera);
+  ctx.drawImage(renderer.domElement,x,y,w,h,x,y,w,h);
+
+  function project(point) {
+    const ndc=point.clone().project(camera);
+    return [x+(1+ndc.x)*w/2,y+(1-ndc.y)*h/2];
+  }
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x,y,w,h);
+  ctx.clip();
+  ctx.translate(x+w/2,y+h/2);
+  ctx.scale(w/2,h/2);
+  const vignette=ctx.createRadialGradient(-.12,-.14,.20,0,0,1.48);
+  vignette.addColorStop(0,"rgba(24,18,12,0)");
+  vignette.addColorStop(.53,"rgba(23,19,15,.095)");
+  vignette.addColorStop(1,"rgba(19,16,13,.65)");
+  ctx.fillStyle=vignette;
+  ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
+  return { project };
+}
+const grain=document.createElement("canvas");
+grain.width=grain.height=256;
+const gc=grain.getContext("2d"), img=gc.createImageData(256,256), rng=createRng(263);
+for(let i=0;i<img.data.length;i+=4) {
+  img.data[i]=img.data[i+1]=img.data[i+2]=255*rng();
+  img.data[i+3]=8;
+}
+gc.putImageData(img,0,0);
+const stock=ctx.createPattern(grain,"repeat");
+const red="#9f403a", family=sans;
+
+// Measure once at the intended weight. Both lines share the same point
+// size, with square red overhangs cut to the actual advance of each line.
+function headline(lines,x,y,width,alpha=1) {
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.font="900 100px "+family;
+  const longest=Math.max(...lines.map(s=>ctx.measureText(s).width));
+  const size=Math.min(st.isPortrait?126:122,100*width/(longest+37));
+  const line=size*1.036;
+  ctx.font="900 "+size.toFixed(1)+"px "+family;
+  const cap=ctx.measureText("H").actualBoundingBoxAscent || size*.72;
+  const widths=lines.map(s=>ctx.measureText(s).width+size*.34);
+  ctx.fillStyle=red;
+  widths.forEach((w,i)=>ctx.fillRect(x-w/2,y+i*line,w,line+1));
+  lines.forEach((s,i)=>st.drawText(s,x,y+(i+.5)*line+cap/2,{
+    align:"center",size,weight:900,family,role:"headline",color:"#ffffff",
+    strokeColor:"#ffffff",strokeWidth:size*.029
+  }));
+  ctx.restore();
+  return {x,y,step:line,widths};
+}
+function sceneTitle(text,x,y,size,width,options={}) {
+  st.drawText(text,x,y,{family:sans,size,weight:700,baseline:"middle",color:"#f5f1e9",
+    align:"center",maxWidth:width,...options});
+}
+
+function eventTrack(u) {
+  const {W,H}=st, x0=W*.17,x1=W*.77,y=H*.73;
+  ctx.save();
+  ctx.strokeStyle="#cadbdf88";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(x0,y);
+  ctx.lineTo(x1,y);
+  ctx.stroke();
+  [[x0,"Tokyo"],[x1,"Nagoya"]].forEach(([x,name])=>{
+    ctx.beginPath();
+    ctx.arc(x,y,12,0,TAU);
+    ctx.fillStyle="#d9dde0";
+    ctx.fill();
+    sceneTitle(name,x,y-38,31,W*.14);
+  });
+  const x=lerp(x0,x1,smoothstep(0,.84,u));
+  ctx.beginPath();
+  ctx.arc(x,y,7,0,TAU);
+  ctx.fillStyle="#efad89";
+  ctx.fill();
+  ctx.restore();
+}
+
+function hypotheses(u) {
+  const {W,H}=st, step=W*.147, x0=W*.206, top=H*.29, height=H*.39;
+  const cards=["Tiền chuộc","Thù hằn lao động","Thao túng cổ phiếu","Cực đoan chính trị","Giả thuyết khác"];
+  cards.forEach((title,i)=>{
+    const x=x0+i*step,w=step*.82;
+    ctx.save();
+    ctx.globalAlpha=.72+.28*smoothstep(i*.10,.17+i*.10,u);
+    ctx.fillStyle="#0d151be8";
+    ctx.fillRect(x-w/2-9,top-7,w+18,height+14);
+    const panel=ctx.createLinearGradient(x-w/2,top,x+w/2,top+height);
+    panel.addColorStop(0,"#53636b");
+    panel.addColorStop(.49,"#33454e");
+    panel.addColorStop(1,"#18282f");
+    ctx.fillStyle=panel;
+    ctx.fillRect(x-w/2,top,w,height);
+    ctx.strokeStyle="#a4b4b4";
+    ctx.lineWidth=2;
+    for(let row=0;row<2;row++) ctx.strokeRect(x-w*.38,top+25+row*height*.46,w*.76,height*.379);
+    ctx.fillStyle="#cfb086";
+    ctx.beginPath();
+    ctx.ellipse(x+w*.35,top+height*.53,7,10,.1,0,TAU);
+    ctx.fill();
+    sceneTitle(title,x,top+height+29,25,w+18);
+    ctx.restore();
+  });
+  sceneTitle("CHƯA CHỨNG MINH TRƯỚC TÒA",W/2,H*.773,33,W*.72,{color:"#f1c0a8"});
+}
+
+function pressMasks(u) {
+  const {W,H}=st, x0=W*.607, y0=H*.325;
+  for(let i=0;i<21;i++) {
+    const col=i%7,row=Math.floor(i/7),x=x0+col*W*.049,y=y0+row*H*.115;
+    const glow=1-smoothstep(.53+col*.045,.66+col*.052,u);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(.79+.21*(1-u),.79+.21*(1-u));
+    ctx.globalAlpha=.06+.94*glow;
+    ctx.fillStyle="#f0ece1";
+    ctx.strokeStyle="#c0655b";
+    ctx.lineWidth=2.1;
+    ctx.beginPath();
+    ctx.moveTo(-30,-31);
+    ctx.bezierCurveTo(-47,-15,-31,26,-7,41);
+    ctx.bezierCurveTo(8,52,36,21,38,-13);
+    ctx.bezierCurveTo(40,-37,-11,-45,-30,-31);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle="#312c2d";
+    for(const sign of [-1,1]) {
+      ctx.beginPath();
+      ctx.ellipse(sign*15,-7,9,3,sign*.2,0,TAU);
+      ctx.fill();
+    }
+    ctx.strokeStyle="#725050";
+    ctx.beginPath();
+    ctx.moveTo(-8,22);
+    ctx.quadraticCurveTo(0,25,9,21);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+st.start(t=>{
+  const {W,H}=st;
+  const full=[0,0,W,H], {index,progress:u}=episode.at(t);
+  choreography(index,u);
+  const carFocus=V(car.position.x,.75,car.position.z);
+  ctx.fillStyle="#0d131a";
+  ctx.fillRect(0,0,W,H);
+  switch(index) {
+    case 0: {
+      const track=.38*u+.62*Easing.easeOutQuad(u);
+      view(full,carFocus,lerp(1.06,.36,track),lerp(.53,.36,track),lerp(14.3,11,track),.43,.59);
+      eventTrack(u);
+      break;
+    }
+    case 1:
+      view(full,V(-8,1.25,3.4),lerp(.68,.41,u),lerp(.37,.73,u),lerp(18,27,u),.42,.57);
+      headline(["1,3 TRIỆU LƯỢT","28 VỤ LIÊN QUAN"],W*.763,H*.353,W*.392);
+      sceneTitle("Kyodo, 2000",W*.763,H*.592,28,W*.25,{color:"#ead2bc"});
+      break;
+    case 2: {
+      const a=[0,0,W/2-4,H], b=[W/2+4,0,W/2-4,H];
+      view(a,V(-9,2.05,.1),lerp(.17,.29,u),.28,11,.5,.54);
+      view(b,V(6,2.4,.2),lerp(-.15,-.27,u),.26,11,.5,.54);
+      hypotheses(u);
+      break;
+    }
+    case 3:
+      view(full,V(1.63,1.05,1.13),lerp(.51,.88,u),lerp(.38,.54,u),lerp(7.3,6.6,u),.45,.477);
+      sceneTitle("Điểm giao nguy hiểm?",W*.735,H*.36,34,W*.34,{family:serif});
+      sceneTitle("Mục tiêu khác? Đổi kế hoạch?",W*.735,H*.426,31,W*.34,{family:serif,color:"#ddbaa0"});
+      break;
+    case 4:
+      view(full,V(0,sill+1.15,.05),.109,.094,lerp(7.92,7.74,u),.5,.489);
+      sceneTitle("07/08/1985 · SHIGA",W*.5,H*.714,37,W*.55);
+      sceneTitle("Shoji Yamamoto qua đời",W*.5,H*.771,29,W*.55,{color:"#edd7bb"});
+      break;
+    case 5:
+      view(full,V(.1,1,1.15),lerp(.43,.34,u),lerp(.5,.67,u),lerp(5.35,7,u),.37,.56);
+      pressMasks(u);
+      break;
+  }
+  ctx.fillStyle=stock;
+  ctx.fillRect(0,0,W,H);
+  episode.draw(st,t);
+});
+</script>
+</body>
+</html>

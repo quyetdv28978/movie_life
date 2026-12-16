@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vụ Chỉ Định 114 · Sân Khấu Của 21 Khuôn Mặt</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { TAU, clamp, lerp, smoothstep, smootherstep, createRng, noise2D } from "/core/runtime/motion.js";
+
+import { loadEpisodeScene } from "./shared.mjs";
+
+const episode = await loadEpisodeScene("seg02");
+const stage = new ExplainerStage({
+  id: "seg02-magnates-corkboard",
+  title: document.title,
+  duration: episode.duration,
+  fps: 30,
+  chapters: episode.chapters,
+});
+
+const world = createPhysicalWorld("noir-maquette", { floor: false, fogDensity: 0, exposure: 1.04 });
+const { scene, camera, renderer, sun, hemi, rim } = world;
+const V = THREE.Vector3;
+const serif = '"DejaVu Serif", Georgia, serif';
+const sans = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+const mono = '"DejaVu Sans Mono", "DejaVu Sans", Inter, "Noto Sans", sans-serif';
+const ink = "#201f1e", oxblood = "#a51522", ivory = "#fff4dc";
+const pitch = 7.6;
+const centers = [0.08, 0.24, 0.03, 0.16].map((y, i) => new V(pitch * i, y, 0.18));
+
+// The desk is horizontal. The front of the cork is z = 0, with the lens on +Z.
+scene.background = new THREE.Color("#171213");
+scene.environmentIntensity = 0.24;
+hemi.intensity = 0.44;
+hemi.color.set("#a9cbff");
+hemi.groundColor.set("#66504d");
+sun.castShadow = false;
+sun.position.set(4, 3, 7);
+sun.color.set("#ffe7c5");
+sun.intensity = 0.19;
+rim.position.set(7, 2, 0.9);
+rim.color.set("#9ecaff");
+rim.intensity = 1.08;
+const key = new THREE.SpotLight(0xffdfb8, 178, 18, 0.69, 0.79, 2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1;
+key.shadow.camera.far = 16;
+key.shadow.bias = -0.00011;
+key.shadow.normalBias = 0.005;
+key.shadow.intensity = 0.86;
+scene.add(key, key.target);
+
+// All plates are exposed once on local canvases. Only the ink reveals change in time.
+function surface(w, h) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  return canvas.getContext("2d");
+}
+function texture(g, repeatX = 1, repeatY = 1) {
+  const map = new THREE.CanvasTexture(g.canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(repeatX, repeatY);
+  return map;
+}
+function rect(g, x, y, w, h, color) {
+  g.fillStyle = color;
+  g.fillRect(x, y, w, h);
+}
+function rule(g, x, y, x2, y2, color = ink, weight = 2) {
+  g.strokeStyle = color;
+  g.lineWidth = weight;
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x2, y2);
+  g.stroke();
+}
+function type(g, str, x, y, size, face = mono, color = ink, align = "left", weight = 700, limit = 0) {
+  g.font = weight + " " + size + "px " + face;
+  if (limit) {
+    const width = g.measureText(str).width;
+    if (width > limit) g.font = weight + " " + size * limit / width + "px " + face;
+  }
+  g.textBaseline = "alphabetic";
+  g.textAlign = align;
+  g.fillStyle = color;
+  g.fillText(str, x, y);
+}
+function grain(g, seed, strength) {
+  const { width, height } = g.canvas;
+  const img = g.getImageData(0, 0, width, height);
+  const data = img.data, rng = createRng(seed);
+  for (let i = 0; i < data.length; i += 4) {
+    const n = (rng() + rng() - 1) * strength;
+    data[i] += n;
+    data[i + 1] += n;
+    data[i + 2] += n;
+  }
+  g.putImageData(img, 0, 0);
+}
+function stock(w, h, seed, paper = "#eddfc1") {
+  const g = surface(w, h), rand = createRng(seed);
+  rect(g, 0, 0, w, h, paper);
+  const patina = g.createLinearGradient(0, 0, w, h);
+  for (const [p, c] of [[0, "#76361c30"], [0.24, "#ffffff18"], [0.55, "#884c2109"], [1, "#64351038"]])
+    patina.addColorStop(p, c);
+  rect(g, 0, 0, w, h, patina);
+  for (let i = 0; i < 2200; i++) {
+    const x = w * rand(), y = h * rand();
+    rect(g, x, y, rand() * 9, 0.5 + rand(), rand() < 0.6 ? "#50250018" : "#fffbdf4a");
+  }
+  // Darken the cut edge and leave the inside of the paper white.
+  for (let inset = 0; inset < 7; inset++) {
+    g.strokeStyle = inset === 0 ? "#6c46299b" : inset === 1 ? "#fffce4d4" : "#6a3e1811";
+    g.strokeRect(inset + 0.5, inset + 0.5, w - 2 * inset - 1, h - 2 * inset - 1);
+  }
+  return g;
+}
+
+// Cyanotype emulsion and hand-drawn inserts on the original corkboard stock.
+function evidence(title, eyebrow, seed = 114, paper = "#eee4cd") {
+  const g = stock(1040, 920, seed, paper);
+  type(g, eyebrow, 48, 72, 34, sans, "#524b43", "left", 700, 944);
+  rule(g, 44, 91, 996, 91, ink, 5);
+  rule(g, 44, 101, 996, 101, ink, 2);
+  type(g, title, 520, 174, 60, serif, ink, "center", 700, 940);
+  rule(g, 44, 205, 996, 205, ink, 2);
+  return g;
+}
+
+function photograph(storefront) {
+  const g = surface(960, 700), rand = createRng(114);
+  const sky = g.createLinearGradient(0, 0, 0, 530);
+  sky.addColorStop(0, "#101a32");
+  sky.addColorStop(1, "#5e6674");
+  rect(g, 0, 0, 960, 700, sky);
+  const distant = g.createRadialGradient(666, 325, 5, 666, 325, 380);
+  distant.addColorStop(0, "#dcaf7447");
+  distant.addColorStop(1, "#dcaf7400");
+  rect(g, 0, 0, 960, 650, distant);
+  for (let i = 0; i < 90; i++) {
+    const x = rand() * 960, y = 420 - rand() * 35;
+    rect(g, x, y, 12 + rand() * 35, 130, i % 2 ? "#233446" : "#303841");
+  }
+  const road = g.createLinearGradient(0, 490, 0, 700);
+  road.addColorStop(0, "#262c36");
+  road.addColorStop(1, "#141e2b");
+  rect(g, 0, 494, 960, 206, road);
+  rule(g, 0, 582, 960, 612, "#383e49", 4);
+  rule(g, 620, 700, 960, 570, "#b3aaa136", 6);
+  const housing = g.createLinearGradient(158, 250, 745, 505);
+  ["#77848a", "#36404c", "#192531"].forEach((c, i) => housing.addColorStop(i / 2, c));
+  const x = storefront ? 108 : 231;
+  const y = storefront ? 240 : 342;
+  const w = storefront ? 747 : 512;
+  rect(g, x, y, w, 509 - y, housing);
+  g.beginPath();
+  g.moveTo(x + w, y);
+  g.lineTo(x + w + 56, y - 38);
+  g.lineTo(x + w + 56, 480);
+  g.lineTo(x + w, 509);
+  g.fillStyle = "#172333";
+  g.fill();
+  for (let run = 0; run < 5; run++) {
+    rule(g, x, y + run * 12, x + w, y + run * 12, run % 2 ? "#586c77" : "#18212e", 4);
+  }
+  for (let j = 0; j < 5; j++) {
+    const bayX = x + 12 + j * (w - 22) / 5;
+    const bayW = (w - 75) / 5;
+    const bayY = storefront ? 321 : 408;
+    rect(g, bayX, bayY, bayW, 493 - bayY, "#182534");
+    rect(g, bayX + 6, bayY + 5, bayW - 12, 487 - bayY, storefront ? "#404f5c" : "#42505a");
+    for (let l = bayY + 11; l < 487; l += 9) {
+      rule(g, bayX + 6, l, bayX + bayW - 7, l, "#172031", 2);
+    }
+    rect(g, bayX + bayW - 9, bayY + 10, 3, 462 - bayY, "#a3a6a15c");
+  }
+  if (storefront) {
+    // A closed storefront beyond an indistinct barrier, with no labels or product packaging.
+    rule(g, 168, 552, 761, 529, "#a8996eaa", 17);
+    rule(g, 171, 548, 759, 525, "#d8cfa269", 5);
+    for (const x of [165, 765]) rect(g, x, 490, 8, 130, "#343a43");
+    rect(g, 434, 379, 63, 76, "#d8dadd");
+    for (let i = 0; i < 4; i++) rule(g, 444, 395 + i * 11, 486, 395 + i * 11, "#6a665c", 2);
+  } else {
+    // Only a distant haze and one small, unmarked parked vehicle indicate the event.
+    for (let i = 0; i < 62; i++) {
+      const u = rand(), a = rand(), xx = 695 - u * 105 + rand() * 80;
+      const yy = 391 - u * 201;
+      g.fillStyle = "rgba(169,173,177," + (.018 + .04 * a) * (1 - u) + ")";
+      g.beginPath();
+      g.ellipse(xx, yy, 11 + 20 * u, 10 + 19 * u, u * .6, 0, TAU);
+      g.fill();
+    }
+    const carX = 811, carY = 494;
+    g.beginPath();
+    g.moveTo(carX-41, carY+14);
+    g.lineTo(carX-39, carY);
+    g.lineTo(carX-19, carY-5);
+    g.lineTo(carX-10, carY-18);
+    g.lineTo(carX+19, carY-18);
+    g.lineTo(carX+31, carY-4);
+    g.lineTo(carX+44, carY+1);
+    g.lineTo(carX+47, carY+14);
+    g.closePath();
+    g.fillStyle = "#1a2332";
+    g.fill();
+    for (const offset of [-21, 28]) {
+      g.beginPath();
+      g.arc(carX + offset, carY + 13, 8, 0, TAU);
+      g.fill();
+    }
+    const signal = g.createRadialGradient(894, 464, 1, 894, 464, 44);
+    signal.addColorStop(0, "#af492d88");
+    signal.addColorStop(1, "#af492d00");
+    rect(g, 844, 420, 100, 96, signal);
+  }
+  const vignette = g.createRadialGradient(501, 367, 150, 501, 367, 620);
+  vignette.addColorStop(0, "#090f1800");
+  vignette.addColorStop(1, "#090f18b5");
+  rect(g, 0, 0, 960, 700, vignette);
+  grain(g, 799, 22);
+  return g.canvas;
+}
+
+function mountedPhoto(storefront) {
+  const g = stock(1040, 920, 87);
+  g.drawImage(photograph(storefront), 40, 41);
+  g.strokeStyle = "#624d37";
+  g.lineWidth = 4;
+  g.strokeRect(39, 40, 962, 702);
+  rule(g, 39, 751, 1001, 751, "#fff4df", 3);
+  type(g, storefront ? "CỬA HÀNG PHONG TỎA" : "HIỆN TRƯỜNG PHÓNG HỎA", 48, 826, 57, sans, ink, "left", 700, 944);
+  type(g, storefront ? "Từ 07/10/1984  ·  Giấy cảnh báo" : "10/04/1984  ·  Hiện trường nhìn từ xa", 49, 875, 33, sans, oxblood);
+  return g;
+}
+
+function envelope(g, x, y, w, h) {
+  rect(g, x + 5, y + 7, w, h, "#30251733");
+  const paper = g.createLinearGradient(x, y, x + w, y + h);
+  paper.addColorStop(0, "#fcf3e0");
+  paper.addColorStop(1, "#d8c8a7");
+  rect(g, x, y, w, h, paper);
+  g.strokeStyle = "#887357";
+  g.lineWidth = 3;
+  g.strokeRect(x, y, w, h);
+  rule(g, x, y + .19*h, x + w*.5, y + h*.57, "#a29079", 3);
+  rule(g, x + w, y + .19*h, x + w*.5, y + h*.57, "#a29079", 3);
+  rule(g, x, y + h, x + w*.36, y + h*.49, "#a2907977", 2);
+  rule(g, x + w, y + h, x + w*.64, y + h*.49, "#a2907977", 2);
+}
+
+function brief(title, detail = "") {
+  const g = stock(680, 398, 24, "#ead8ad");
+  rule(g, 33, 65, 647, 65, ink, 3);
+  rule(g, 33, 73, 647, 73, "#43382f93", 2);
+  type(g, title, 40, 192, 52, serif, ink, "left", 700, 598);
+  if (detail) type(g, detail, 40, 263, 35, sans, oxblood, "left", 700, 598);
+  rule(g, 37, 300, 643, 300, "#43382f63", 2);
+  return g;
+}
+
+function paperCopy(kind) {
+  const g = stock(630, 840, 33 + kind, ["#c1ac88","#acb4aa","#ccaf8d","#c6bea9","#d0c2a2"][kind]);
+  const rand = createRng(899 + kind);
+  type(g, "HỒ SƠ ĐIỀU TRA", 46, 83, 43, serif, ink, "left", 700, 530);
+  rule(g, 40, 100, 588, 100, ink, 4);
+  for (let i = 0; i < 20; i++) {
+    const y = 152 + i * 32;
+    rule(g, 40, y + 8, 588, y + 8, "#604832a0");
+    if (rand() < 0.26) redaction(g, 55, y - 20, 294, 23);
+    else for (let j = 0; j < 8; j++) {
+      const x = 57 + j * 61, w = 14 + rand() * 30;
+      rule(g, x, y - 2, x + w, y - 2, "#6048329a", 3);
+    }
+  }
+  rule(g, 377, 115, 377, 802);
+  return g;
+}
+
+function kansai() {
+  const g = evidence("Sơ đồ vùng Kansai", "HỒ SƠ 114  ·  03/1984", 88, "#e7e3c4");
+  rect(g, 57, 243, 926, 569, "#b1c2b9");
+  g.save();
+  g.beginPath();
+  g.rect(57, 243, 926, 569);
+  g.clip();
+  g.beginPath();
+  g.moveTo(38, 236);
+  for (const pt of [[1001,230],[999,819],[788,808],[725,686],[729,620],[650,576],[578,577],
+    [490,628],[466,732],[359,728],[305,679],[345,597],[383,560],[304,523],[179,614],[55,688]]) {
+    g.lineTo(...pt);
+  }
+  g.closePath();
+  g.fillStyle = "#d7d5a9";
+  g.fill();
+  g.strokeStyle = "#768d85";
+  g.lineWidth = 9;
+  g.stroke();
+  for (let i = 0; i < 7; i++) rule(g, 55, 240 + 90 * i, 987, 240 + 90 * i, "#364c4c29", 2);
+  for (let i = 0; i < 11; i++) rule(g, 59 + 89 * i, 238, 59 + 89 * i, 817, "#364c4c29", 2);
+  g.restore();
+  type(g, "VỊNH OSAKA", 386, 772, 29, sans, "#314a52", "center");
+  for (const [x,y,label,offset] of [[410,506,"Nishinomiya",-51],[735,415,"Ibaraki",-49]]) {
+    g.fillStyle = "#982027";
+    g.beginPath();
+    g.arc(x, y, 14, 0, TAU);
+    g.fill();
+    type(g, label, x, y + offset, 38, sans, ink, "center");
+  }
+  type(g, "Sơ đồ minh họa", 59, 867, 36, sans, "#4d5143");
+  return g;
+}
+
+function missingEndpoint(g, p) {
+  g.setLineDash([]);
+  g.lineCap = "round";
+  for (const [lineWidth, color] of [[15,"#62203a61"],[9,oxblood],[3,"#c84f51"]]) {
+    g.lineWidth = lineWidth;
+    g.strokeStyle = color;
+    g.beginPath();
+    g.moveTo(419, 517);
+    g.quadraticCurveTo(451, 515, lerp(419, 568, p), lerp(517, 554, p));
+    g.stroke();
+  }
+  if (p > .87) {
+    g.globalAlpha = smoothstep(.87, 1, p);
+    type(g, "Không có điểm giao tiền", 601, 675, 44, sans, oxblood, "center", 900);
+    g.globalAlpha = 1;
+  }
+}
+function designation() {
+  const g = evidence("Hồ sơ trọng điểm", "CƠ QUAN CẢNH SÁT QUỐC GIA NHẬT", 114);
+  seal(g, 520, 432, 154, "NPA", "#536975");
+  for (let i = 0; i < 11; i++) {
+    const y = 538 + i * 23;
+    if (i % 3 === 0) redaction(g, 139, y + 7, 155 + i * 8, 10);
+    rule(g, 111, y, 929, y, "#413b2b46", 2);
+  }
+  return g;
+}
+function stampDesignation(g, p) {
+  if (p <= 0) return;
+  rect(g, 105, 620, 830, 134, "#f1e5c9e0");
+  imprint(g, "CHỈ ĐỊNH 114  ·  12/04/1984", 520, 688, 817, 107, -.057, p);
+}
+function letters() {
+  const g = evidence("Hai thư thách thức", "TÒA SOẠN  ·  04/1984", 68);
+  for (const [x, date, target] of [[62,"08/04/1984","Cảnh sát"],[562,"23/04/1984","Tòa soạn"]]) {
+    envelope(g, x, 299, 411, 237);
+    type(g, date, x + 204, 609, 46, sans, oxblood, "center");
+    rule(g, x + 205, 655, x + 205, 706, oxblood, 8);
+    type(g, target, x + 206, 761, 48, serif, ink, "center");
+  }
+  return g;
+}
+function mask(g, x, y, i) {
+  g.save();
+  g.translate(x, y);
+  g.rotate((i - 10) * .013);
+  g.scale(1 + (i % 4) * .033, 1);
+  g.beginPath();
+  g.moveTo(-44, -41);
+  g.bezierCurveTo(-28, -69, 35, -71, 49, -34);
+  g.bezierCurveTo(54, 4, 29, 57, 0, 61);
+  g.bezierCurveTo(-25, 59, -48, 15, -44, -41);
+  const wash = g.createLinearGradient(-30,-65,36,61);
+  wash.addColorStop(0,"#fff6df");
+  wash.addColorStop(.56,"#e9dfc9");
+  wash.addColorStop(1,"#aaa69a");
+  g.fillStyle = wash;
+  g.fill();
+  for (const x of [-19, 21]) {
+    g.beginPath();
+    g.ellipse(x, -8, 13, 6, x < 0 ? -.23 : .2, 0, TAU);
+    g.fillStyle = "#251f1c";
+    g.fill();
+  }
+  rule(g, -10, 33, 10, 34, "#5b554b", 2);
+  g.restore();
+}
+function masks() {
+  const g = evidence("Quái nhân 21 khuôn mặt", "BIỂU TƯỢNG MINH HỌA", 67);
+  const velvet = g.createLinearGradient(0, 242, 0, 830);
+  velvet.addColorStop(0,"#403526");
+  velvet.addColorStop(1,"#1b181c");
+  rect(g, 44, 230, 952, 555, velvet);
+  for (let i = 0; i < 21; i++) {
+    const col = i % 7, row = Math.floor(i / 7);
+    const y = 342 + row * 156 + 56 * ((col - 3) / 3) ** 2;
+    mask(g, 122 + 132 * col, y, i);
+  }
+  type(g, "Mượn hình tượng văn học của Edogawa Rampo", 520, 853, 43, serif, ink, "center");
+  return g;
+}
+function triangle() {
+  const g = evidence("Một lá thư, ba phía", "MẠNG LƯỚI PHẢN ỨNG", 71);
+  envelope(g, 387, 403, 266, 159);
+  const points = [[520, 293, "Cảnh sát"],[236, 697, "Doanh nghiệp"],[804, 697, "Báo chí"]];
+  for (const [x,y,label] of points) {
+    rule(g, 520, 502, x, y, oxblood, 9);
+    rect(g, x - 132, y - 41, 264, 83, "#e4d2a6");
+    g.strokeStyle = "#756047";
+    g.lineWidth = 4;
+    g.strokeRect(x - 132, y - 41, 264, 83);
+    type(g, label, x, y + 15, 43, sans, ink, "center", 700, 246);
+  }
+  envelope(g, 387, 403, 266, 159);
+  return g;
+}
+
+function seal(g, x, y, r, initial = "A", color = "#304b61") {
+  g.save();
+  g.translate(x, y);
+  g.strokeStyle = color;
+  for (const k of [0.6, 0.67, 0.92, 1]) {
+    g.lineWidth = k === 0.92 ? 4 : 2;
+    g.beginPath();
+    g.arc(0, 0, r * k, 0, TAU);
+    g.stroke();
+  }
+  for (let i = 0; i < 40; i++) {
+    g.rotate(TAU / 40);
+    rect(g, -2, r * 0.72, 4, r * 0.12, color);
+  }
+  type(g, initial, 0, r * 0.31, r, serif, color, "center");
+  g.restore();
+}
+function imprint(g, text, x, y, w, h, angle, opacity = 1) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(angle);
+  g.globalAlpha = opacity;
+  g.strokeStyle = oxblood;
+  g.lineWidth = h * 0.065;
+  g.strokeRect(-w / 2, -h / 2, w, h);
+  g.lineWidth = 2;
+  g.strokeRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16);
+  type(g, text, 0, h * 0.23, Math.min(h * 0.67, 1.27 * w / text.length), sans, oxblood, "center", 900);
+  const rng = createRng(text);
+  for (let i = 0; i < 550; i++)
+    rect(g, (rng() - 0.5) * w, (rng() - 0.5) * h, rng() * 8, 1 + rng() * 3, "#f5e7c378");
+  g.restore();
+}
+
+
+function redaction(g, x, y, w, h) {
+  rect(g, x, y, w, h, "#141415");
+  rule(g, x - 6, y + 4, x + w + 3, y + 1, "#161514ca", 6);
+  rule(g, x + 4, y + h + 3, x + w - 7, y + h - 1, "#16151499", 5);
+}
+
+
+
+function corkSurface() {
+  const g = surface(768, 768), rng = createRng(376);
+  rect(g, 0, 0, 768, 768, "#855736");
+  const chips = ["#63361d", "#b98859", "#563118", "#c79160", "#371c0f", "#d59e69", "#9e6039"];
+  for (let i = 0; i < 32000; i++) {
+    const x = rng() * 768, y = rng() * 768, r = 1 + 8 * rng() ** 2;
+    g.globalAlpha = 0.14 + rng() * 0.46;
+    g.fillStyle = chips[Math.floor(rng() * chips.length)];
+    g.beginPath();
+    for (let j = 0; j < 6; j++) {
+      const a = TAU * j / 6, d = r * (0.4 + rng());
+      g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.74);
+    }
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  grain(g, 43, 45);
+  return texture(g, 8, 2);
+}
+function oakSurface() {
+  const g = surface(1024, 512);
+  const rand = createRng(335);
+  rect(g, 0, 0, 1024, 512, "#271d1a");
+  for (let i = 0; i < 3100; i++) {
+    const y = rand() * 535 - 10;
+    g.strokeStyle = rand() < 0.47 ? "#95634029" : "#0c090a69";
+    g.lineWidth = 0.2 + rand() * 1.5;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 8)
+      g.lineTo(x, y + 6 * noise2D(x / 260, y / 58, 33) + 3 * Math.sin(x / 87 + y / 49) + rand());
+    g.stroke();
+  }
+  grain(g, 165, 13);
+  return texture(g, 4, 1);
+}
+const unit = new THREE.BoxGeometry();
+function mesh(geo, material, x, y, z, cast = true) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+function block(mat, x, y, z, w, h, d, angle = 0) {
+  const m = mesh(unit, mat, x, y, z);
+  m.scale.set(w, h, d);
+  m.rotation.z = angle;
+  return m;
+}
+const cork = corkSurface(), oak = oakSurface();
+const wood = new THREE.MeshStandardMaterial({ map: oak, bumpMap: oak, bumpScale: 0.012, roughness: 0.42 });
+const brass = PhysicalMaterials.brushedMetal("#e7ac51", 0.82, 0.24);
+const darkMetal = PhysicalMaterials.brushedMetal("#473323", 0.76, 0.32);
+const edge = PhysicalMaterials.paper("#b19a74");
+const kraft = PhysicalMaterials.paper("#bd945c");
+const cotton = PhysicalMaterials.paper("#8a0417");
+const wallCenter = 1.5 * pitch, deskY = -2.24;
+// Soft occlusion under the lifts and the pen. The spot casts the longer shadow.
+const falloff = surface(192,192);
+falloff.shadowColor = "#000";
+falloff.shadowBlur = 9;
+rect(falloff, 13, 13, 166, 166, "#000");
+const shade = new THREE.MeshBasicMaterial({
+  map: texture(falloff), opacity: 0.41, transparent: true, depthWrite: false,
+  polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+});
+const plane = new THREE.PlaneGeometry();
+function contact(x,y,z,w,h,angle,flat = false) {
+  const m = mesh(plane, shade, x, y, z, false);
+  m.rotation.set(flat ? -Math.PI/2 : 0, 0, angle);
+  m.scale.set(w*1.17,h*1.17,1);
+  m.receiveShadow = false;
+}
+mesh(new THREE.PlaneGeometry(40, 10), new THREE.MeshStandardMaterial({
+  map: cork, bumpMap: cork, bumpScale: 0.007, roughness: 0.96,
+}), wallCenter, deskY + 5, 0, false);
+block(wood, wallCenter, deskY - 0.22, 5.88, 40, 0.44, 12);
+block(wood, wallCenter, deskY + 0.14, 0.08, 40, 0.28, 0.29);
+block(brass, wallCenter, deskY + 0.25, 0.232, 40, 0.018, 0.014);
+block(wood, wallCenter, deskY + 0.28, 0.102, 40, 0.046, 0.206);
+block(darkMetal, wallCenter, deskY + 0.217, 0.232, 40, 0.018, 0.025);
+block(darkMetal, wallCenter, deskY + 0.04, 0.24, 40, 0.047, 0.028);
+
+function turned(profile, segments = 32) {
+  return new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), segments);
+}
+const spool = turned([[0.08,0],[0.29,0],[0.31,0.018],[0.31,0.064],[0.28,0.081],
+  [0.13,0.081],[0.13,0.63],[0.3,0.63],[0.31,0.65],[0.31,0.7],[0.3,0.71],[0.08,0.71],[0.08,0]]);
+const windings = turned(Array.from({ length: 73 }, (_, i) => [0.271 + 0.009 * (i % 2), 0.08 + 0.55 * i / 72]));
+const graphite = new THREE.MeshStandardMaterial({ color: "#15171a", roughness: 0.26, metalness: 0.35 });
+const pen = turned([[0.014,-0.93],[0.04,-0.8],[0.058,-0.79],[0.071,-0.72],[0.063,-0.61],
+  [0.074,-0.48],[0.074,0.36],[0.086,0.37],[0.086,0.81],[0.078,0.9],[0.045,0.93],[0,0.94]]);
+const deskPaper = new THREE.MeshStandardMaterial({ map: texture(paperCopy(0)), roughness: 0.86, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+for (const [i, pos] of centers.entries()) {
+  const x = pos.x + (i % 2 ? 1 : -1) * 2.47;
+  if (i === 0 || i === 3) {
+    mesh(spool, brass, x, deskY, 0.76);
+    mesh(windings, cotton, x, deskY, 0.76);
+    contact(x,deskY+0.003,0.76,0.6,0.6,0,true);
+  }
+  const pile = pos.x + (i % 2 ? -1.6 : 1.6);
+  const skew = [0.06,-0.14,0.19,-0.045][i];
+  contact(pile,deskY+0.003,1.35,3.46,2.2,skew,true);
+  for (let j = 0; j < 4; j++) {
+    const folder = block(j % 2 ? edge : kraft, pile, deskY + 0.025 + 0.05 * j, 1.35, 3.4, 0.046, 2.1);
+    folder.rotation.y = skew - 0.12 + j * 0.076;
+  }
+  const sheet = mesh(new THREE.PlaneGeometry(1.52, 2.1), deskPaper, pile, deskY + 0.205, 1.35);
+  sheet.rotation.set(-Math.PI / 2, 0, -1.35 + skew);
+  if (i === 0 || i === 2) {
+    const barrel = mesh(pen, graphite, pile - 0.22, deskY + 0.293, 1.51);
+    const angle = i ? 1.84 : 1.13;
+    barrel.rotation.set(Math.PI / 2, 0, angle);
+    contact(barrel.position.x,deskY+0.21,barrel.position.z,0.17,1.92,-angle,true);
+    for (const [k,r,len] of [[-0.939,0.015,0.045],[-0.79,0.061,0.025],[0.38,0.089,0.04],
+      [0.43,0.088,0.012],[0.82,0.086,0.026]]) {
+      const ring = mesh(new THREE.CylinderGeometry(r,r,len,24),brass,0,0,0);
+      barrel.add(ring);
+      ring.position.y = k;
+    }
+    barrel.add(block(brass,0,0.62,-0.092,0.046,0.4,0.019));
+  }
+}
+
+// Each mount has a cut edge and a slightly curled print above it. Lift the
+// bottom corners away from the board to catch a thin crescent of shadow.
+const paperGeo = new THREE.PlaneGeometry(1, 1, 24, 12);
+const pos = paperGeo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const u = 2 * pos.getX(i), v = 0.5 - pos.getY(i);
+  pos.setZ(i, 0.003 + 0.046 * u ** 4 * (0.26 + v ** 2) + 0.018 * v ** 3);
+}
+paperGeo.computeVertexNormals();
+const mounts = [];
+function plate(g, gloss = false) {
+  grain(g, 483, 16);
+  const mat = PhysicalMaterials.paper("#ffffff");
+  mat.map = texture(g);
+  mat.roughness = gloss ? 0.42 : 0.84;
+  mat.bumpScale = 0.006;
+  mat.polygonOffset = true;
+  mat.polygonOffsetFactor = -1;
+  mat.polygonOffsetUnits = -2;
+  return mat;
+}
+function mount(material, x, y, z, w, h, angle) {
+  contact(x+0.016,y-0.028,z-0.026,w,h,angle);
+  const m = mesh(paperGeo, material, x, y, z);
+  m.rotation.z = angle;
+  m.scale.set(w, h, 1);
+  block(edge, x, y, z - 0.011, w * 0.998, h * 0.998, 0.022, angle);
+  return m;
+}
+function pin(x, y, size = 1) {
+  mounts.push([x, y, size]);
+  return new V(x, y, 0.317);
+}
+function tack(m, offset = 0, size = 1, inset = 0.082) {
+  const p = m.localToWorld(new V(offset, 0.5 - inset / m.scale.y, 0));
+  return pin(p.x, p.y, size);
+}
+function installPins() {
+  // Lathed brass heads, collars and steel shafts share one draw call per finish.
+  const profile = [[0,0.19],[0.063,0.19],[0.069,0.2],[0.069,0.22],[0.042,0.236],
+    [0.033,0.27],[0.033,0.339],[0.092,0.351],[0.106,0.36],[0.106,0.374],
+    [0.101,0.38],[0.105,0.385],[0.098,0.395],[0.088,0.4],[0.081,0.396],
+    [0.076,0.387],[0.071,0.396],[0.042,0.408],[0,0.412]];
+  const pinBrass = PhysicalMaterials.brushedMetal("#ffbf55", 0.79, 0.19);
+  pinBrass.envMap = scene.environment;
+  pinBrass.envMapIntensity = 1.48;
+  pinBrass.bumpScale = 0.001;
+  const shaft = turned([[0.014,0],[0.014,0.225]], 10);
+  const temp = new THREE.Object3D();
+  for (const [geo, mat] of [[turned(profile), pinBrass], [shaft, darkMetal]]) {
+    const batch = new THREE.InstancedMesh(geo, mat, mounts.length);
+    mounts.forEach(([x, y, size], i) => {
+      temp.rotation.x = Math.PI / 2;
+      temp.position.set(x, y, 0);
+      temp.scale.set(size, 1, size);
+      temp.updateMatrix();
+      batch.setMatrixAt(i, temp.matrix);
+    });
+    batch.castShadow = batch.receiveShadow = true;
+    scene.add(batch);
+  }
+}
+
+// Repaint from an immutable master. Rewinding before an annotation removes it.
+const inkTracks = [];
+function annotated(g, progress, draw) {
+  const mat = plate(g);
+  const master = surface(g.canvas.width, g.canvas.height);
+  master.drawImage(g.canvas, 0, 0);
+  let previous;
+  inkTracks.push(t => {
+    const p = progress(t);
+    if (p === previous) return;
+    g.drawImage(master.canvas, 0, 0);
+    g.save();
+    draw(g, p);
+    g.restore();
+    mat.map.needsUpdate = true;
+    previous = p;
+  });
+  return mat;
+}
+const reveal = (start, end) => t => smoothstep(start, end, t);
+const leads = [
+  [annotated(kansai(), reveal(0.46, 7.40), missingEndpoint), 4.57, 3.55, .035],
+  [plate(mountedPhoto(false), true), 4.21, 3.55, -.055],
+  [annotated(designation(), reveal(25.6, 25.94), stampDesignation), 4.25, 3.55, .041],
+  [plate(masks()), 4.63, 3.62, -.045],
+];
+const exhibits = [
+  plate(brief("Đêm 18/03/1984", "Nishinomiya")),
+  plate(brief("Ezaki trở về", "Ibaraki, Osaka")),
+  plate(brief("Hồ sơ trọng điểm", "Cơ quan Cảnh sát Quốc gia")),
+  plate(letters()),
+  plate(triangle()),
+];
+const secondaryLabels = [
+  ["Vụ chỉ định 114", "12/04/1984"], ["Điểm giao tiền bỏ ngỏ"], ["Hai lá thư", "08/04 và 23/04"],
+  ["Hình tượng văn học", "Edogawa Rampo"], ["Ba phía phản ứng"],
+  ["Cảnh sát phản ứng"], ["Báo chí đưa tin"], ["Doanh nghiệp chờ đợi"], ["Kansai", "Sơ đồ minh họa"],
+  ["Không có ai đến lấy"],
+];
+
+const ledgers = Array.from({ length: 5 }, (_, i) => plate(paperCopy(i)));
+const indexCards = secondaryLabels.map(([title, detail]) => plate(brief(title, detail)));
+
+const leadPrints = [];
+const primary = leads.map(([mat, w, h, angle], i) => {
+  const { x, y } = centers[i];
+  const sign = Math.sign(angle);
+  block(kraft, x - 0.19 * sign, y + 0.02, 0.045, w * 1.052, h * 1.036, 0.048, -angle * 0.76);
+  mount(ledgers[i], x + 0.27 * sign, y + 0.01, 0.098, w * 0.94, h * 1.01, -angle * 1.34);
+  const hero = mount(mat, x, y, 0.185, w, h, angle);
+  leadPrints.push(hero);
+  return tack(hero, [-0.22,-0.035,-0.14,-0.035][i], 1.08);
+});
+
+
+const sides = exhibits.map((mat, i) => {
+  const x = (i - 0.5) * pitch + [0.18, -0.08, -0.22, 0.16, -0.18][i];
+  const y = [0.31, 0.18, 0.37, 0.19, 0.25][i], sign = i % 2 ? 1 : -1;
+  const w = i >= 3 ? 3.16 : 2.31, h = i >= 3 ? 2.8 : 2.08;
+  mount(ledgers[(i+1)%5], x + sign * 0.22, y, 0.04, 2.34, 3.15, sign * 0.09);
+  const print = mount(mat, x, y, 0.129, w, h, sign * 0.117);
+  const top = tack(print, -0.13 * sign, 0.87, 0.047);
+  // Seat side runs in the unprinted margins, clear of the names and figures.
+  const corner = (side, v) => {
+    const p = print.localToWorld(new V(side * 0.526, v, 0));
+    return pin(p.x, p.y, 0.76);
+  };
+  const west = corner(-1, -0.32 + sign * 0.11);
+  const east = corner(1, -0.25 - sign * 0.15);
+  const card = mount(indexCards[i], x - 0.13 * sign, [-1.245,-1.38,-1.22,-1.23,-1.32][i],
+    0.153, 1.78, 0.85, -sign * 0.068);
+  const low = tack(card, 0, 0.76, 0.042);
+  const high = tack(mount(indexCards[5+i], x + 0.44 * sign, 2.72, 0.095, 2.54, 1.34, -sign * 0.109), 0, 0.93);
+  return { top, low, high, west, east, print };
+});
+const upper = centers.map(({ x }, i) => {
+  const lean = i % 2 ? 1 : -1;
+  mount(ledgers[(i+3)%5], x - lean * 0.8, 3.6, 0.043, 2.13, 2.54, 0.19 * lean);
+  return tack(mount(indexCards[9-i], x + lean * 0.66, 3.14, 0.134, 2.57, 1.31, -lean * 0.064));
+});
+
+// The string hangs between nail collars. UV ridges follow the twist of the yarn.
+// Use indexed draw ranges on the tube and its soft sheath so a seek can unwind it.
+const twist = surface(512, 32);
+rect(twist, 0, 0, 512, 32, "#ee102e");
+for (let i = -32; i <= 512; i += 16) {
+  rule(twist, i, 0, i + 32, 32, "#6c001c", 4);
+  rule(twist, i + 5, 0, i + 37, 32, "#ff5460", 2);
+}
+grain(twist, 197, 36);
+const yarn = new THREE.MeshStandardMaterial({
+  map: texture(twist, 2, 1), roughness: 0.69, emissive: "#df001c", emissiveIntensity: 0.32,
+});
+const backing = yarn.clone();
+backing.color.set("#cb9291");
+backing.emissiveIntensity = 0.105;
+const glow = new THREE.MeshBasicMaterial({
+  color: "#ff0026", transparent: true, opacity: 0.095, blending: THREE.AdditiveBlending, depthWrite: false,
+});
+const routes = [];
+const slices = 144, radial = 8;
+function thread(a, b, start = -2, length = 0.72, lead = false) {
+  const mid = a.clone().lerp(b, 0.5);
+  mid.y -= Math.min(0.16, a.distanceTo(b) * 0.035);
+  mid.z += 0.07 + routes.length % 4 * 0.039;
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const cord = mesh(new THREE.TubeGeometry(curve, slices, lead ? 0.023 : 0.016, radial), lead ? yarn : backing, 0, 0, 0);
+  const halo = lead ? mesh(new THREE.TubeGeometry(curve, slices, 0.048, radial), glow, 0, 0, 0, false) : null;
+  routes.push({ start, length, curve, cord, halo });
+}
+centers.forEach(({ x }, i) => {
+  const reach = leads[i][1] / 2 + 0.34;
+  const left = pin(x - reach, 2.02 + 0.16 * (i % 2), 0.81);
+  const right = pin(x + reach, 1.99 - 0.18 * (i % 2), 0.84);
+  const lower = pin(x + reach - 0.025, sides[i+1].low.y - 0.035, 0.8);
+  const other = pin(x - reach + 0.02, sides[i].low.y + 0.07, 0.8);
+  const t = [0, 11.26, 22.78, 47.14][i];
+  thread(sides[i].top, left, i ? t - 0.08 : 0.08, i ? 0.53 : 0.56, true);
+  thread(left, primary[i], i ? t + 0.45 : 0.64, i ? 0.64 : 0.81, true);
+  if (i > 0) thread(primary[i], right, t + 2.54, 0.86, true);
+  if (i > 0) thread(right, sides[i + 1].top, t + 3.4, 2.1, true);
+  thread(upper[i], right);
+  thread(upper[i], sides[i].high);
+  thread(sides[i].east, left);
+  thread(sides[i].east, other);
+  thread(sides[i + 1].west, right, t + 1.56, 0.89);
+  thread(sides[i + 1].west, lower);
+  thread(lower, sides[i + 1].low, t + 3.44, 0.78);
+  thread(other, sides[i].low);
+});
+thread(pin(-7.3, 2.66), sides[0].top);
+thread(pin(-6.95, -1.29), sides[0].west);
+thread(sides[4].east, pin(30.4, -0.83));
+const mapStart = new V(-.64, -.18, .28);
+const mapLooseEnd = new V(.21, -.36, .28);
+thread(mapStart, mapLooseEnd, 1.05, 5.9, true);
+installPins();
+
+const tip = mesh(new THREE.SphereGeometry(0.041, 12, 8),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(3.5, 0.42, 0.09) }), 0, 0, 0, false);
+const spill = new THREE.PointLight(0xff0826, 0, 0.78);
+scene.add(spill);
+function trace(t) {
+  tip.visible = false;
+  tip.position.set(0, 0, 0);
+  spill.position.set(0, 0, 0);
+  spill.intensity = 0;
+  for (const { start, length, curve, cord, halo } of routes) {
+    const p = smoothstep(start, start + length, t);
+    const n = Math.round(slices * p);
+    cord.visible = n > 0;
+    cord.geometry.setDrawRange(0, n * radial * 6);
+    if (!halo) continue;
+    halo.visible = n > 0;
+    halo.geometry.setDrawRange(0, n * radial * 6);
+    if (p <= 0 || p >= 1) continue;
+    tip.visible = true;
+    curve.getPointAt(n / slices, tip.position);
+    spill.position.copy(tip.position);
+    spill.intensity = 0.26 * Math.sin(p * Math.PI);
+  }
+}
+
+// World-space particles scatter most strongly within the moving cone. The seeds
+// stay on the GPU, so neither scrubbing nor a different render rate changes them.
+const dust = new THREE.BufferGeometry();
+const motes = [], phases = [], rand = createRng("tungsten");
+for (let i = 0; i < 1800; i++) {
+  motes.push(rand() * 40 - 8, rand() * 8 - 2.2, 0.53 + 6.25 * rand());
+  phases.push(rand() * TAU, rand());
+}
+dust.setAttribute("position", new THREE.Float32BufferAttribute(motes, 3));
+dust.setAttribute("seed", new THREE.Float32BufferAttribute(phases, 2));
+const air = new THREE.ShaderMaterial({
+  uniforms: { time: { value: 0 }, bulb: { value: key.position }, aim: { value: key.target.position } },
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float time;
+    uniform vec3 bulb, aim;
+    attribute vec2 seed;
+    varying float intensity;
+    void main(){
+      float s = time * (0.23 + 0.17 * seed.y) + seed.x;
+      vec3 p = position + vec3(0.19*sin(s),0.17*cos(1.37*s),0.09*sin(2.0*s));
+      p.x += 0.035*time;
+      vec3 ray = normalize(p - bulb);
+      float power = smoothstep(0.67,0.97,dot(ray,normalize(aim - bulb)));
+      intensity = (0.02 + power) * (0.1 + 0.49*seed.y) * (0.67 + 0.33*cos(s*3.0));
+      vec4 view = modelViewMatrix * vec4(p,1.0);
+      gl_Position = projectionMatrix * view;
+      gl_PointSize = clamp((13.0 + 45.0*pow(seed.y,4.0)) / max(0.5,-view.z), 1.3, 19.0);
+    }`,
+  fragmentShader: `
+    varying float intensity;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      gl_FragColor = vec4(1.0,0.68,0.33,intensity*(1.0-smoothstep(0.03,0.5,d)));
+    }`,
+});
+scene.add(new THREE.Points(dust, air));
+
+// Keep the lamp and brass in linear light until after the depth-of-field pass.
+// Use real view depth, including the desk and the yarn in front of the paper.
+camera.near = 0.32;
+camera.far = 55;
+const frame = new THREE.WebGLRenderTarget(1, 1, {
+  type: renderer.extensions.has("EXT_color_buffer_float") ? THREE.HalfFloatType : THREE.UnsignedByteType,
+  depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
+});
+const optics = {
+  plateColor: { value: frame.texture }, plateDepth: { value: frame.depthTexture },
+  texel: { value: new THREE.Vector2() }, clipRange: { value: new THREE.Vector2(camera.near, camera.far) },
+  focus: { value: 10 }, frameNumber: { value: 0 }, sweep: { value: 0 }, pull: { value: 0 },
+};
+const resolve = new THREE.ShaderMaterial({
+  uniforms: optics,
+  depthTest: false, depthWrite: false,
+  vertexShader: `
+    varying vec2 coord;
+    void main(){
+      coord = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }`,
+  fragmentShader: `
+    varying vec2 coord;
+    uniform sampler2D plateColor;
+    uniform sampler2D plateDepth;
+    uniform vec2 texel, clipRange;
+    uniform float focus, frameNumber, sweep, pull;
+    void main(){
+      float d = texture2D(plateDepth,coord).x;
+      float z = clipRange.x * clipRange.y / (clipRange.y - d * (clipRange.y - clipRange.x));
+      vec2 field = coord - vec2(0.5,0.605);
+      float tall = step(texel.y,texel.x);
+      vec2 lens = field*mix(vec2(1.19,0.94),vec2(0.68,1.28),tall);
+      lens.x *= 1.0 - 0.36*pull;
+      float edge = smoothstep(0.27,0.62,length(lens));
+      float header = smoothstep(0.82,0.928,coord.y);
+      float footer = 1.0-smoothstep(0.22,0.338,coord.y);
+      float coc = min(7.8,5.4*smoothstep(0.35,1.94,abs(z-focus)) + 2.55*edge + 4.5*(header+footer));
+      vec3 color = texture2D(plateColor,coord).rgb;
+      if(coc > 0.35){
+        vec2 stepDir = vec2(1.0,0.0);
+        float sum = 1.0;
+        for(int i=0; i<14; ++i){
+          stepDir = mat2(-0.73737,0.67549,-0.67549,-0.73737)*stepDir;
+          vec2 uv = coord + stepDir * texel * coc * sqrt((float(i)+1.0)/14.0);
+          vec3 sampleColor = texture2D(plateColor,uv).rgb;
+          float w = 1.0 + min(2.0,max(sampleColor.r,sampleColor.g))*0.43;
+          color += sampleColor*w;
+          sum += w;
+        }
+        color /= sum;
+      }
+      float beam = (coord.x - 0.72*(1.0-coord.y) - sweep) / (0.13 + 0.28*(1.0-coord.y));
+      float shafts = 0.85 + 0.105*sin(beam*7.5) + 0.045*sin(beam*17.0);
+      color += vec3(0.064,0.037,0.016)*exp(-beam*beam)*shafts*pow(coord.y,2.4);
+      float pool = smoothstep(0.15,0.64,length(lens));
+      color *= mix(vec3(1.0),vec3(0.34,0.41,0.54),pool);
+      float dark = 1.0 - smoothstep(0.0,0.115,dot(color,vec3(0.21,0.72,0.07)));
+      color += vec3(0.0014,0.0035,0.0068)*dark;
+      gl_FragColor = vec4(color,1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      float noise = fract(52.982*fract(dot(gl_FragCoord.xy+frameNumber,vec2(0.06711056,0.00583715))));
+      gl_FragColor.rgb += vec3((noise-0.5)*0.024);
+    }`,
+});
+const screen = new THREE.Scene(), ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), resolve);
+quad.frustumCulled = false;
+screen.add(quad);
+function expose(t, st) {
+  const { W, H } = st;
+  if (frame.width !== W || frame.height !== H) {
+    renderer.setSize(W, H, false);
+    frame.setSize(W, H);
+    optics.texel.value.set(1 / W, 1 / H);
+  }
+  air.uniforms.time.value = t;
+  optics.frameNumber.value = Math.floor(t * 30);
+  renderer.setRenderTarget(frame);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(screen, ortho);
+  st.ctx.drawImage(renderer.domElement, 0, 0, W, H);
+}
+
+// Each set holds its focus prop at the surface of the original curled mount.
+// Per-plate highlights are sparse and keep the print readable.
+function proofLight(print, color, width, height, x, y, z) {
+  const g = surface(256, 256);
+  const reflection = g.createLinearGradient(0, 0, 256, 256);
+  for (const [pos, alpha] of [[0, 0],[.28, 0],[.45, .46],[.52, .72],[.60, .25],[.78, 0],[1, 0]]) {
+    reflection.addColorStop(pos, `rgba(${color},${alpha})`);
+  }
+  rect(g, 0, 0, 256, 256, reflection);
+  const material = new THREE.MeshBasicMaterial({
+    map: texture(g),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -3,
+  });
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+  light.position.set(x, y, z);
+  light.renderOrder = 2;
+  print.add(light);
+  return light;
+}
+
+function fieldClip(print, relativeX, seed) {
+  const head = turned([[0,.005],[.071,.005],[.077,.021],[.057,.032],[.052,.08],[.061,.11],[0,.12]], 32);
+  const fastener = new THREE.Mesh(head, brass);
+  fastener.rotation.x = Math.PI / 2;
+  fastener.position.set(relativeX, .493, .038);
+  fastener.castShadow = true;
+  fastener.receiveShadow = true;
+  print.add(fastener);
+  const rng = createRng(seed), pins = [];
+  for (let i = 0; i < 8; i++) {
+    const point = new V(relativeX + (rng() - .5) * .018, .475 + i * .004, .071);
+    pins.push(point);
+  }
+  const chain = new THREE.CatmullRomCurve3(pins);
+  const scoring = new THREE.Mesh(new THREE.TubeGeometry(chain, 20, .004, 6, false), darkMetal);
+  print.add(scoring);
+}
+
+const waxMark = proofLight(leadPrints[2], "255,232,176", .32, .17, -.22, -.24, .082);
+const paperReflection = proofLight(leadPrints[3], "255,239,213", .40, .48, -.18, -.05, .095);
+fieldClip(leadPrints[0], -.38, 49);
+fieldClip(leadPrints[2], .36, 114);
+fieldClip(leadPrints[3], -.38, 21);
+
+function updateEvidence(t) {
+  const { index, progress } = episode.at(t);
+  const sweep = smootherstep(.10, .89, progress);
+  waxMark.visible = index === 2 && t >= stampTime;
+  waxMark.material.opacity = .16 * smoothstep(.02, .21, t - stampTime);
+  waxMark.position.x = lerp(-.20, .24, sweep);
+  paperReflection.visible = index === 4;
+  paperReflection.material.opacity = .16 * Math.sin(progress * Math.PI);
+  paperReflection.position.x = lerp(-.25, .25, sweep);
+}
+
+const stampTime = 25.76;
+// x, y, frame height, yaw, pitch, roll.
+const shots = [
+  [[-.68,.16,4.83,-.18,.13,.018],[.45,.04,4.42,-.034,.07,-.008]],
+  [[7.18,.05,4.67,-.155,.10,.018],[7.84,.12,4.58,.041,.075,-.011]],
+  [[15.16,-.23,4.13,-.061,.09,-.008],[15.46,.42,5.11,.116,.13,.008]],
+  [[18.21,.06,4.67,-.141,.15,.021],[19.17,.20,4.12,.021,.08,-.011]],
+  [[22.57,.11,4.42,-.081,.10,.005],[23.12,.13,4.32,.056,.074,-.012]],
+  [[26.21,.26,3.83,.102,.101,.018],[25.47,.23,6.22,-.064,.157,.003]],
+];
+const lampTravel = (index, progress) => index === 4 ? lerp(-1.16,1.24,smootherstep(0,1,progress)) : 0;
+
+// Track the evidence in board coordinates. The original light and lens rig
+// follow a per-beat start/end pose with B-roll-style cuts between beat windows.
+function shot(t, portrait) {
+  const { index, progress } = episode.at(t);
+  const [from, to] = shots[index];
+  const u = smootherstep(0, 1, progress);
+  const [x,y,span,yaw,tilt,bank] = from.map((a, i) => lerp(a, to[i], u));
+  return { x, y, span: portrait ? span * .71 : span,
+    yaw: yaw * (portrait ? .7 : 1), tilt, bank };
+}
+function impact(t, hit) {
+  const dt = t - hit;
+  return dt <= 0 ? 0 : Math.exp(-11 * dt) * Math.sin(41 * dt);
+}
+function direct(t, st) {
+  const portrait = st.isPortrait;
+  const { index, progress } = episode.at(t);
+  const { x, y, span, yaw, tilt, bank } = shot(t, portrait);
+  const hit = stampTime === null ? 0 : impact(t, stampTime);
+  const target = new V(x, y + .025 * hit, .2);
+  camera.aspect = st.W / st.H;
+  camera.fov = portrait ? 49 : 33;
+  const distance = span / ((portrait ? camera.aspect : 1) * 2 * Math.tan(camera.fov * Math.PI / 360));
+  camera.position.set(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt))
+    .multiplyScalar(distance).add(target);
+  camera.lookAt(target);
+  camera.rotateZ(bank + .003 * hit);
+  camera.setViewOffset(st.W, st.H, 0, st.H * (portrait ? .082 : .069), st.W, st.H);
+
+  const sweep = lampTravel(index, progress);
+  const pan = Math.sin(progress * 1.64 - .82), travel = Math.cos(progress * 2.25);
+  const pull = index === shots.length - 1 ? smootherstep(.18,.94,progress) : 0;
+  key.position.set(x - 2.8 + .65*pan, y + 4.35, 5.68);
+  key.target.position.set(x + .39*pan + sweep, y + .23*travel, 0);
+  key.angle = .615 + (portrait ? .05 : .18)*pull;
+  key.intensity = (181 + 8*travel) * (1 + .12*pull) * (1 - .09*pan);
+  optics.focus.value = distance - .035;
+  optics.sweep.value = .1 + pan * .09 + sweep*.052;
+  optics.pull.value = portrait ? 0 : pull;
+}
+
+// The image matte fades into the reserved subtitle area.
+function finish(st) {
+  const { ctx: g, W, H } = st;
+  const veil = g.createLinearGradient(0, 0, 0, H);
+  for (const [stop, alpha] of [[0,.48],[.14,0],[.72,0],[.91,.60],[1,.93]]) {
+    veil.addColorStop(stop, "rgba(7,8,13," + alpha + ")");
+  }
+  rect(g, 0, 0, W, H, veil);
+}
+
+stage.start((t, st) => {
+  direct(t, st);
+  for (const update of inkTracks) update(t);
+  updateEvidence(t);
+  trace(t);
+  expose(t, st);
+  finish(st);
+  episode.draw(st, t);
+});
+
+</script>
+</body>
+</html>

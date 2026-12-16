@@ -1,0 +1,67 @@
+--- a/run_modal_mix.py
++++ b/run_modal_mix.py
+@@ -1250,7 +1250,35 @@
+         or (not args.serial_single and total_dur > PARALLEL_SEGMENT_THRESHOLD_SEC and len(segments) >= 2)
+     )
++    subtitle_source = None
++    ass_path = None
++    if plan.get("captionsAss"):
++        sys.path.insert(0, str(MOVIE_LIFE_ROOT / "src"))
++        from movie_life.m20_captions import build_sidecar, burn_locked_ass, require_cps
++
++        if args.serial_single:
++            parser.error("--serial-single is unavailable for a locked ASS plan")
++        ass_path = (plan_path.parent / plan["captionsAss"]).resolve()
++        if not plan.get("masterAudioWav") or not (plan_path.parent / plan["masterAudioWav"]).is_file():
++            raise RuntimeError("Locked ASS rendering requires the continuous master WAV")
++        captions = build_sidecar(ass_path, plan)
++        require_cps(captions)
++        subtitle_source = {
++            "filename": plan["captionsAss"],
++            "sha256": captions["assSha256"],
++            "mode": "single_global_ass_burn_after_concat",
++            "max_cps": captions["maxObservedCps"],
++            "max_cps_limit": captions["maxCpsLimit"],
++        }
++        use_parallel = True
++
+     project_files, explainer_extra_files = _collect_episode_payload(
+         plan_path, plan, include_master_wav=not use_parallel
+     )
++    if ass_path is not None:
++        caption_assets = {
++            plan["captionsAss"], plan.get("captionsJson", "audio/captions.json"),
++            "audio/captions.json", "audio/captions_30s.json",
++        }
++        project_files = {name: data for name, data in project_files.items() if name not in caption_assets}
+
+     queued_at = utc_now()
+@@ -1275,4 +1303,10 @@
+
+         for idx, seg in enumerate(segments):
++            if ass_path is not None:
++                start_frame = math.floor(Decimal(str(seg["timelineStartSec"])) * fps + Decimal("0.5"))
++                end_frame = math.floor(Decimal(str(seg["timelineEndSec"])) * fps + Decimal("0.5"))
++                if end_frame <= start_frame:
++                    raise ValueError(f"M-20 segment has no frames: {seg['id']}")
++                seg = {**seg, "duration": (end_frame - start_frame) / fps}
+             seg_id = str(seg.get("id") or f"seg{idx + 1:02d}")
+             dur_sec = float(seg.get("duration", 0.0))
+@@ -1521,5 +1555,10 @@
+         audio_wav = (plan_path.parent / plan["masterAudioWav"]).resolve() if plan.get("masterAudioWav") else None
+         tmp_mp4 = out_mp4_target.with_suffix(".mp4.part")
+-        if audio_wav and audio_wav.is_file():
++        if ass_path is not None:
++            burn_locked_ass(
++                concat_silent, audio_wav, ass_path, tmp_mp4,
++                ass_sha256=subtitle_source["sha256"], fps=fps, duration=total_dur,
++            )
++        elif audio_wav and audio_wav.is_file():
+             subprocess.run(
+                 [
+@@ -1665,4 +1704,5 @@
+         "ebur128": result["ebur128"],
+         "scene_contract_audit": scene_contract_audit,
++        **({"subtitle_source": subtitle_source} if subtitle_source else {}),
+         "flicker_audit": flicker_audit,
+         "renderer": result.get("renderer") or result["webgl"].get("renderer"),

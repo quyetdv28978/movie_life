@@ -1,30 +1,46 @@
 export const sans = '"DejaVu Sans", Inter, "Noto Sans", sans-serif';
 export const serif = '"DejaVu Serif", Georgia, serif';
 
-async function readJson(filename) {
+async function readInput(filename) {
   const response = await fetch(new URL(filename, import.meta.url));
   if (!response.ok) throw new Error(`Cannot load ${filename}: HTTP ${response.status}`);
-  return response.json();
+  return response;
+}
+
+function assTimeMs(time) {
+  const [hours, minutes, seconds] = time.split(":").map(Number);
+  return Math.round((hours * 3600 + minutes * 60 + seconds) * 1000);
+}
+
+function assCues(input) {
+  return input.split(/\r?\n/).filter((line) => line.startsWith("Dialogue:")).map((line) => {
+    const fields = line.split(",");
+    return {
+      start: assTimeMs(fields[1]),
+      end: assTimeMs(fields[2]),
+      lines: fields.slice(9).join(",").replace(/\{[^}]*\}/g, "").split(/\\[Nn]/),
+    };
+  });
 }
 
 export async function loadEpisodeScene(id) {
-  const [plan, captions] = await Promise.all([
-    readJson("template_plan.json"),
-    readJson("captions.json"),
+  const showCaptions = new URLSearchParams(location.search).get("nocap") !== "1";
+  const [plan, subtitles] = await Promise.all([
+    readInput("template_plan.json").then((response) => response.json()),
+    showCaptions ? readInput("captions.ass").then((response) => response.text()) : "",
   ]);
   const segment = plan.segments.find((scene) => scene.id === id);
-  const track = captions.segments[id];
-  if (!segment || !track || segment.duration !== track.durationSec) {
-    throw new Error(`Scene and caption timing differ for ${id}`);
-  }
+  if (!segment) throw new Error(`Missing segment ${id} in template plan`);
+
+  const cues = assCues(subtitles);
+  if (showCaptions && !cues.length) throw new Error("ASS file contains no dialogue");
+  const timelineStartMs = Math.round(segment.timelineStartSec * 1000);
   const { beatMap, duration } = segment;
   const chapters = beatMap.map((beat) => ({
     title: beat.displayLabel,
     start: beat.localStartSec,
     end: beat.localEndSec,
   }));
-  const showCaptions = new URLSearchParams(location.search).get("nocap") !== "1";
-
   function at(t) {
     const index = Math.max(0, beatMap.findLastIndex((beat) => t >= beat.localStartSec));
     const beat = beatMap[index];
@@ -49,7 +65,9 @@ export async function loadEpisodeScene(id) {
       family: sans, size: 34, maxWidth, baseline: "middle", color: "#f4f0e8",
     });
 
-    const cue = showCaptions && track.localCues.find((entry) => entry.start <= t && t < entry.end);
+    // Keep the original ASS timecodes when the same cue spans two scenes.
+    const timelineMs = timelineStartMs + Math.round(t * 1000);
+    const cue = cues.find((entry) => entry.start <= timelineMs && timelineMs < entry.end);
     if (cue) {
       const size = 47, lineHeight = 61;
       ctx.font = `600 ${size}px ${sans}`;

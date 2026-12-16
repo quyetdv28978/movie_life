@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ Kansai · Hồ sơ 114</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createPhysicalWorld } from "/core/runtime/physical-world.js";
+import { TAU, clamp, lerp, smoothstep, noise2D, createRng } from "/core/runtime/motion.js";
+
+import { loadEpisodeScene } from "./shared.mjs";
+
+const episode = await loadEpisodeScene("seg03");
+const stage = new ExplainerStage({
+  id: "spotlight-map-flyover",
+  title: document.title,
+  duration: episode.duration,
+  fps: 30,
+  chapters: episode.chapters,
+});
+
+const world = createPhysicalWorld("stratosphere-noon", { floor: false, shadowSpan: 8 });
+const { scene, camera, sun, hemi, rim, renderer } = world;
+const V = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
+function group(parent) {
+  const g = new THREE.Group();
+  parent.add(g);
+  return g;
+}
+function mesh(parent, geo, mat, shadow = true) {
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = m.receiveShadow = shadow;
+  parent.add(m);
+  return m;
+}
+const paint = (color, opts={}) => new THREE.MeshStandardMaterial({color, roughness: 0.73, ...opts});
+const chart = group(scene);
+camera.near = 0.12;
+camera.far = 160;
+const white = "#fffdf5", ink = "#102336", ochre = "#ffad08";
+const cube = new THREE.BoxGeometry();
+const dummy = new THREE.Object3D();
+// Batch small exhibit details by material to keep draw calls constant.
+function batch(parent, parts, material = paint(0xffffff)) {
+  const m = new THREE.InstancedMesh(cube, material, parts.length);
+  parts.forEach(([color,x,y,z,w,h,d,rx=0,ry=0,rz=0],i) => {
+    dummy.position.set(x,y,z);
+    dummy.scale.set(w,h,d);
+    dummy.rotation.set(rx,ry,rz);
+    dummy.updateMatrix();
+    m.setMatrixAt(i,dummy.matrix);
+    m.setColorAt(i,new THREE.Color(color));
+  });
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// The data texture is sampled in world coordinates, for the terrain and exhibit materials.
+function field(w,h,bytes,repeat=false) {
+  const tex = new THREE.DataTexture(bytes,w,h,THREE.RedFormat);
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  if (repeat) {
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+  }
+  tex.needsUpdate = true;
+  return tex;
+}
+const rng = createRng("Kansai survey");
+const grain = field(256,256,Uint8Array.from({length:65536},()=>rng()*256),true);
+const clock = {value:0}, detail = {value:grain};
+const surfaceVertex = `
+  varying vec3 p;
+  void main(){
+    p = (modelMatrix * vec4(position,1.)).xyz;
+    gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
+  }`;
+const noiseGLSL = `
+  varying vec3 p;
+  uniform sampler2D detail;
+  uniform float seconds;
+  float n(vec2 q){ return texture2D(detail,q/256.).r; }`;
+function surface(parent, span, uniforms, fragment) {
+  const plane = new THREE.PlaneGeometry(span,span).rotateX(-Math.PI/2);
+  return mesh(parent,plane,new THREE.ShaderMaterial({
+    uniforms:{detail, seconds:clock, ...uniforms},
+    vertexShader:surfaceVertex, fragmentShader:noiseGLSL+fragment,
+    polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1
+  }),false);
+}
+
+// The central Honshu coastline is a schematic. Longitudes increase eastwards.
+// Relief, facility miniatures and markers are exaggerated for legibility.
+const geo = (east,north,y=0) => V((east-137.4)*3.1,y,(35.25-north)*3.8);
+const landmasses=[
+  [
+    [
+      [131.55,34.23],[131.63,34.46],[132.11,34.76],[132.67,35.07],
+      [133.04,35.47],[133.22,35.56],[133.98,35.49],[134.41,35.58],
+      [134.83,35.66],[135.21,35.52],[135.39,35.57],[135.49,35.76],
+      [135.7,35.72],[135.98,35.52],[136.03,35.66],[136.09,35.9],
+      [136.28,36.1],[136.61,36.55],[136.74,36.88],[136.84,37.22],
+      [137.18,37.47],[137.34,37.53],[137.36,37.33],[137.04,37.11],
+      [136.99,36.86],[137.19,36.73],[137.42,36.83],[137.86,36.98],
+      [138.32,37.26],[138.64,37.47],[139.04,37.81],[139.42,38.25],
+      [139.76,38.86],[140.08,39.06],[139.92,39.38],[139.85,39.87],
+      [140.01,40.25],[140.08,40.61],[140.28,40.82],[140.47,41.17],
+      [140.64,41.24],[140.65,40.91],[140.83,40.83],[141.05,40.93],
+      [141.03,41.16],[141.13,41.4],[141.46,41.41],[141.42,40.86],
+      [141.58,40.54],[141.83,40.3],[141.99,39.99],[142.07,39.56],
+      [141.91,39.18],[141.7,38.99],[141.59,38.62],[141.35,38.44],
+      [141.08,38.36],[140.98,38.14],[140.95,37.78],[141.04,37.39],
+      [140.97,36.94],[140.71,36.33],[140.56,36.02],[140.84,35.74],
+      [140.47,35.25],[140.39,35.04],[140.02,34.92],[139.82,35.2],
+      [140.03,35.54],[139.8,35.65],[139.72,35.43],[139.77,35.23],
+      [139.64,35.14],[139.12,35.28],[139.15,34.89],[138.89,34.6],
+      [138.79,34.59],[138.72,34.77],[138.82,35.07],[138.55,35.14],
+      [138.27,34.8],[138.24,34.62],[137.71,34.66],[137.2,34.62],
+      [136.98,34.57],[137.04,34.79],[136.94,35.0],[136.77,34.93],
+      [136.57,34.68],[136.89,34.48],[136.74,34.28],[136.28,34.14],
+      [136.13,33.9],[135.76,33.43],[135.4,33.51],[135.13,33.87],
+      [135.08,34.18],[135.21,34.31],[135.43,34.59],[135.27,34.7],
+      [135.03,34.61],[134.66,34.7],[134.26,34.68],[133.96,34.59],
+      [133.56,34.48],[133.27,34.37],[132.9,34.26],[132.45,34.35],
+      [132.23,34.14],[132.07,33.86],[131.69,34.02],
+    ],
+    [
+      [133.57,35.37,.74,1.15],[134.52,35.24,.55,1.15],
+      [135.32,35.21,.48,1.05],[135.81,35.37,.57,.67],
+      [136.28,35.48,.86,.88],[135.89,34.19,.83,1.63],
+      [136.73,35.91,1.11,1.38],[137.55,36.32,1.37,1.56],
+      [138.11,35.67,1.18,1.27],[138.73,35.36,1.24,.78],
+      [138.79,36.63,1.04,1.19],[139.39,37.18,.99,1.47],
+      [139.56,37.88,.75,1.07],[140.2,38.59,.84,1.1],
+      [140.77,39.35,.91,1.09],[140.63,40.15,.76,.89],
+    ],
+  ],
+  [
+    [
+      [132.03,33.39],[132.3,33.73],[132.61,33.79],[132.73,33.99],
+      [132.96,34.13],[133.14,33.95],[133.52,34.03],[133.9,34.14],
+      [134.18,34.37],[134.61,34.24],[134.66,34.0],[134.76,33.83],
+      [134.25,33.27],[134.17,33.48],[133.77,33.51],[133.48,33.35],
+      [133.1,32.73],[132.75,32.83],[132.63,33.12],[132.33,33.25],
+    ],
+    [[132.67,33.61,.6,.91],[133.38,33.71,.92,1.21],[134.03,33.83,.61,1.01]],
+  ],
+  [
+    [[134.9,34.58],[134.98,34.52],[134.97,34.35],[134.81,34.23],
+      [134.67,34.24],[134.69,34.34],[134.84,34.44]],
+    [[134.84,34.36,.24,.51]],
+  ],
+  [
+    [[134.17,34.54],[134.36,34.56],[134.32,34.42],[134.19,34.41]],
+    [[134.26,34.5,.11,.26]],
+  ],
+  [
+    [[138.17,38.32],[138.51,38.32],[138.56,38.04],[138.35,37.81],
+      [138.19,37.94],[138.39,38.08],[138.23,38.17]],
+    [[138.32,38.14,.49,.49]],
+  ],
+];
+
+function shoreline(points){
+  const edges=points.map(({x,z},i)=>{
+    const next=points[(i+1)%points.length], dx=next.x-x, dz=next.z-z;
+    return {x,z,dx,dz,inv:1/(dx*dx+dz*dz)};
+  });
+  return (x,z)=>{
+    let inside=false, sq=Infinity;
+    for(const e of edges){
+      const a=x-e.x, b=z-e.z;
+      if((b<0)!==(b<e.dz) && a<e.dx*b/e.dz) inside=!inside;
+      const f=clamp((a*e.dx+b*e.dz)*e.inv);
+      sq=Math.min(sq,(a-f*e.dx)**2+(b-f*e.dz)**2);
+    }
+    return (inside?1:-1)*Math.sqrt(sq);
+  };
+}
+const atlasSize=768, scale=atlasSize/32;
+const bathy=new Uint8Array(atlasSize**2);
+const beacon={value:V()};
+const stone=paint(0xffffff,{vertexColors:true,roughness:.89});
+stone.onBeforeCompile=shader=>{
+  shader.uniforms.grit=detail;
+  shader.uniforms.focus=beacon;
+  shader.vertexShader="varying vec3 land;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+    "#include <begin_vertex>\nland=position;");
+  shader.fragmentShader="varying vec3 land; uniform sampler2D grit; uniform vec3 focus;\n"+shader.fragmentShader
+    .replace("#include <color_fragment>",`#include <color_fragment>
+      float level=land.y*10.;
+      float width=max(.018, fwidth(level));
+      float line=(1.-smoothstep(.0,width,abs(fract(level+.5)-.5)))*(1.-smoothstep(.25,.58,width));
+      float grainStone=texture2D(grit,land.xz*.26).r;
+      diffuseColor.rgb *= .73+.48*grainStone;
+      diffuseColor.rgb += vec3(.095,.125,.106)*line;
+    `)
+    .replace("#include <opaque_fragment>",`
+      float grazing=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+      float lightPool=1.-smoothstep(.22,1.78,distance(land.xz,focus.xz));
+      float coastEdge=1.-smoothstep(.015,.091,land.y);
+      outgoingLight+=vec3(.007,.063,.073)*(grazing+.9*coastEdge);
+      outgoingLight+=vec3(.047,.024,.005)*lightPool*(.4+grainStone);
+      #include <opaque_fragment>
+    `);
+};
+const forest=new THREE.Color("#296459"), basalt=new THREE.Color("#516768");
+const rimrock=new THREE.Color("#c8ad80"), shoals=new THREE.Color("#7edacb");
+const lights=[];
+for(const [coastline,peaks] of landmasses){
+  const polygon=coastline.map(([w,n])=>geo(w,n));
+  const sd=shoreline(polygon);
+  const {min,max}=new THREE.Box3().setFromPoints(polygon);
+  const summits=peaks.map(([w,n,h,r])=>[geo(w,n),h,r]);
+  // A shared distance field keeps the offshore depth lines tied to the carved edge.
+  for(let j=Math.floor((min.z+14)*scale);j<(max.z+18)*scale;j++){
+    for(let i=Math.floor((min.x+16)*scale);i<(max.x+20)*scale;i++){
+      if(i<0||i>=atlasSize||j<0||j>=atlasSize) continue;
+      const d=sd((i+.5)/scale-18,(j+.5)/scale-16);
+      const k=j*atlasSize+i;
+      bathy[k]=Math.max(bathy[k],Math.round(255*clamp(1+d/2)));
+    }
+  }
+  const w=max.x-min.x+.18, d=max.z-min.z+.18;
+  const geoLand=new THREE.PlaneGeometry(w,d,Math.ceil(w*20),Math.ceil(d*20));
+  geoLand.rotateX(-Math.PI/2).translate((min.x+max.x)/2,0,(min.z+max.z)/2);
+  const vertices=geoLand.attributes.position, rgb=new Float32Array(vertices.count*3);
+  for(let i=0;i<vertices.count;i++){
+    const x=vertices.getX(i),z=vertices.getZ(i);
+    const fine=noise2D(x*34,z*34,5);
+    const dist=sd(x,z)+.024*noise2D(x*9,z*9,903)+.012*fine;
+    const fold=noise2D(x*4,z*4,84);
+    let height=0;
+    const warp=noise2D(x*3,z*3,385);
+    for(const [center,h,r] of summits){
+      // Valleys radiate from the summits, broadening as they reach the sea.
+      const dx=x-center.x+.039*fold, dz=z-center.z+.044*warp;
+      const distanceSquared=dx*dx+dz*dz;
+      if(distanceSquared>=r*r) continue;
+      const radius=Math.sqrt(distanceSquared)/r;
+      const a=Math.atan2(dz,dx)+.05*fold;
+      const cuts=Math.abs(Math.sin(a*8+warp*1.39)+.45*Math.sin(a*17+2*radius));
+      const flute=1-.108*cuts*smoothstep(.025,.24,radius);
+      height=Math.max(height,h*(1-smoothstep(0,1,Math.pow(radius,.74)))*flute);
+    }
+    const gullies=Math.abs(noise2D(7*x+fold,6*z,82));
+    const y=dist<0 ? Math.max(-.07,dist*3) : .035+smoothstep(0,.27,dist)*
+      (.046+height*(1-.092*gullies+.072*fold)+.022*fold+.009*fine);
+    vertices.setY(i,y);
+    forest.clone().lerp(basalt,clamp(.16+.31*fold+y*.75)).lerp(rimrock,smoothstep(.5,1.43,y))
+      .lerp(shoals,1-smoothstep(0,.048,dist)).multiplyScalar(.87+.18*fine).toArray(rgb,i*3);
+    if(dist>.025 && dist<.14 && noise2D(x*3,z*3,555)>.17 && rng()<.17) lights.push(x,y+.014,z);
+  }
+  geoLand.setAttribute("color",new THREE.BufferAttribute(rgb,3));
+  geoLand.computeVertexNormals();
+  const relief=mesh(chart,geoLand,stone);
+  relief.castShadow=false;
+}
+const towns=new THREE.BufferGeometry();
+towns.setAttribute("position",new THREE.Float32BufferAttribute(lights,3));
+chart.add(new THREE.Points(towns,new THREE.PointsMaterial({size:.014,color:"#ffdc8c",toneMapped:false})));
+
+const focusTone={value:new THREE.Color("#ffd18b")};
+surface(chart,160,{shelf:{value:field(atlasSize,atlasSize,bathy)},focus:beacon,focusTone},`
+  uniform sampler2D shelf;
+  uniform vec3 focus;
+  uniform vec3 focusTone;
+  float contour(float v){
+    float aa=max(.001,fwidth(v));
+    return (1.-smoothstep(.0,1.05*aa,abs(fract(v+.5)-.5)))*(1.-smoothstep(.2,.5,aa));
+  }
+  void main(){
+    vec2 q=p.xz;
+    float shelfDepth=texture2D(shelf,(q+vec2(18.,16.))/32.).r;
+    float trenches=n(q*.83)*.51+n(q*2.1)*.26+n(q*6.2)*.15+n(q*24.)*.08;
+    float depth=shelfDepth*(.967+.066*trenches);
+    float edge=pow(depth,6.);
+    float lamp=1.-smoothstep(.1,2.36,distance(q,focus.xz));
+    vec3 c=mix(vec3(.015,.064,.107),vec3(.03,.22,.28),depth*.76+trenches*.24);
+    c+=vec3(.03,.08,.09)*(trenches-.5);
+    c+=vec3(.015,.233,.263)*edge;
+    c+=vec3(.15,.45,.395)*smoothstep(.96,1.01,depth);
+    c+=vec3(.055,.129,.15)*contour(depth*9.+trenches*.32)*smoothstep(0.,.68,depth);
+    float meridian=contour(q.x/2.1);
+    float parallel=contour(q.y/2.25);
+    c+=vec3(.055,.102,.115)*(.55*max(meridian,parallel)+min(meridian,parallel));
+    c+=vec3(.038,.127,.145)*lamp+focusTone*.26*pow(lamp,6.);
+    gl_FragColor=vec4(c,1.);
+  }`);
+const lamp=new THREE.SpotLight(0xffda92,185,15,.392,.78,2);
+chart.add(lamp,lamp.target);
+
+const basic = color=>new THREE.MeshBasicMaterial({color,toneMapped:false});
+function lane(points, colors){
+  const path=new THREE.CatmullRomCurve3(points);
+  path.arcLengthDivisions=800;
+  const count=840;
+  const groupLane=group(chart);
+  const lines=colors.map((color,i)=>[color,[.04,.029,.014][i]]).map(([c,r],i)=>{
+    const mat=basic(c);
+    mat.polygonOffset=true;
+    mat.polygonOffsetFactor=-i;
+    mat.polygonOffsetUnits=-i;
+    const tip={value:0};
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.tip=tip;
+      shader.vertexShader="varying float along;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+        "#include <begin_vertex>\nalong=uv.x;");
+      shader.fragmentShader="uniform float tip; varying float along;\n"+shader.fragmentShader
+        .replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
+          if(along>tip) discard;`);
+    };
+    const line=mesh(groupLane,new THREE.TubeGeometry(path,count,r,8,false),mat,false);
+    line.position.y=[0,.02,.04][i];
+    line.userData.tip=tip;
+    return line;
+  });
+  return {path,show(p,wide){
+    groupLane.visible=p>0;
+    lines.forEach((l,i)=>{
+      l.visible=wide||i!==0;
+      l.userData.tip.value=p;
+      l.geometry.setDrawRange(0,Math.ceil(p*count)*48);
+    });
+  }};
+}
+const amber=["#814b24","#ffa73f","#fff0ad"];
+const scarlet=["#782b36","#ea5462","#ffd2bc"];
+const railway=["#287186","#66dded","#deffff"];
+const road=["#603b26","#eea047","#fff0ad"];
+
+const osaka=geo(135.50,34.69,.20);
+const kyoto=geo(135.77,35.01,.22);
+const shiga=geo(136.09,35.08,.25);
+const tokyo=geo(139.70,35.68,.20);
+const border=geo(136.31,34.74,.27);
+const factoryPoint=geo(135.01,34.93,.28);
+
+// Keep both route strokes on top of the carved Kansai surface.
+const kyotoTrack=lane([
+  geo(135.53,34.70,.20),geo(135.59,34.79,.23),
+  geo(135.66,34.91,.27),geo(135.71,34.96,.29),kyoto,
+],railway);
+const meishinTrack=lane([
+  kyoto,geo(135.89,35.00,.28),geo(135.96,35.00,.30),
+  geo(136.03,35.04,.28),shiga,geo(136.25,35.15,.38),
+],road);
+const mayBoundary=lane([
+  geo(136.30,33.82,.30),geo(136.29,34.34,.48),border,
+  geo(136.31,35.16,.47),geo(136.32,35.54,.66),
+],amber);
+const octoberBoundary=lane([
+  geo(136.40,33.82,.30),geo(136.39,34.34,.48),geo(136.41,34.74,.27),
+  geo(136.41,35.16,.47),geo(136.42,35.54,.67),
+],scarlet);
+
+function plate(parent,x,y,z,w,d,color) {
+  const mat=paint(color,{
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,
+    metalness:.16,
+  });
+  const floor=mesh(parent,new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),mat);
+  floor.position.set(x,y,z);
+  return floor;
+}
+
+function cardGate(parent,mark,inkColor,baseColor) {
+  const art=document.createElement("canvas");
+  art.width=360;
+  art.height=216;
+  const c=art.getContext("2d");
+  const paper=c.createLinearGradient(0,0,0,216);
+  paper.addColorStop(0,baseColor);
+  paper.addColorStop(1,"#080e17");
+  c.fillStyle=paper;
+  c.fillRect(0,0,360,216);
+  c.strokeStyle=inkColor;
+  c.lineWidth=7;
+  c.strokeRect(11,11,338,194);
+  c.globalAlpha=.34;
+  for(let y=38;y<=178;y+=16){
+    c.fillStyle=inkColor;
+    c.fillRect(20,y,320,1);
+  }
+  c.globalAlpha=1;
+  c.font='700 98px "DejaVu Sans", Inter, "Noto Sans", sans-serif';
+  c.fillStyle=inkColor;
+  c.textAlign="center";
+  c.textBaseline="middle";
+  c.fillText(mark,180,114);
+  const map=new THREE.CanvasTexture(art);
+  map.colorSpace=THREE.SRGBColorSpace;
+  const panel=new THREE.MeshBasicMaterial({
+    map,side:THREE.DoubleSide,toneMapped:false,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
+  });
+  const gate=mesh(parent,new THREE.PlaneGeometry(1.11,.666),panel,false);
+  gate.position.y=.85;
+  batch(parent,[
+    [ink,-.56,.43,0,.045,.86,.065],[ink,.56,.43,0,.045,.86,.065],
+    [ink,0,.52,0,1.18,.032,.05],[ink,0,1.19,0,1.18,.032,.05],
+    ["#7c8586",-.55,.012,0,.21,.023,.21],["#7c8586",.55,.012,0,.21,.023,.21],
+  ]);
+}
+
+const cardMay=group(chart);
+cardMay.position.copy(geo(135.84,34.38,.39));
+cardGate(cardMay,"05","#f8c36a","#5b3b20");
+const cardOctober=group(chart);
+cardOctober.position.copy(geo(136.86,34.65,.35));
+cardGate(cardOctober,"10","#ed7780","#522e38");
+
+const carton=paint(0xffffff,{roughness:.93});
+carton.onBeforeCompile=shader=>{
+  shader.vertexShader="varying vec3 faceDir; varying vec2 boardUV;\n"+shader.vertexShader
+    .replace("#include <begin_vertex>","#include <begin_vertex>\nfaceDir=abs(normal); boardUV=uv;");
+  shader.fragmentShader="varying vec3 faceDir; varying vec2 boardUV;\n"+shader.fragmentShader
+    .replace("#include <color_fragment>",`#include <color_fragment>
+      vec2 c=boardUV;
+      vec2 e=min(c,1.-c);
+      float flutes=mix(43.,19.,faceDir.z);
+      float rib=sin(c.x*flutes*6.283185);
+      float atten=1.-smoothstep(.14,.66,fwidth(c.x)*flutes);
+      diffuseColor.rgb*=.87+.09*rib*atten;
+      diffuseColor.rgb*=.59+.40*smoothstep(.003,.014,min(e.x,e.y));
+      float tape=1.-smoothstep(.075,.082,abs(c.x-.5));
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.63,tape*faceDir.y*.6);
+      float flap=1.-smoothstep(.004,.009,abs(c.x-.5));
+      diffuseColor.rgb*=1.-.23*flap*faceDir.y;
+    `);
+};
+
+const shelves=group(chart);
+shelves.position.copy(osaka).add(V(.05,.19,.28));
+plate(shelves,0,0,0,2.42,1.48,"#385260");
+const posts=[];
+const shelfSteel="#627b7e";
+const shelfEnamel="#a0a79b";
+for(const x of [-.93,-.33,.33,.93]){
+  posts.push([shelfSteel,x,.69,-.33,.055,1.38,.055]);
+  posts.push([shelfSteel,x,.69,.21,.055,1.38,.055]);
+  posts.push([ink,x,.012,-.33,.15,.027,.15]);
+  posts.push([ink,x,.012,.21,.15,.027,.15]);
+  for(let j=0;j<13;j++){
+    posts.push([ink,x,.15+j*.09,.242,.014,.027,.008]);
+  }
+}
+for(const y of [.14,.49,.86,1.19]){
+  posts.push([shelfEnamel,0,y,-.06,1.91,.041,.61]);
+  posts.push([shelfSteel,0,y-.022,.249,1.94,.071,.039]);
+  posts.push([shelfSteel,0,y-.022,-.37,1.94,.071,.039]);
+  posts.push([ink,.0,y+.025,.267,1.89,.035,.012]);
+  for(const x of [-.84,-.47,-.10,.27,.64]){
+    posts.push(["#b0b2a1",x,y+.025,.279,.16,.022,.007]);
+  }
+}
+for(const x of [-.93,.93]){
+  posts.push([shelfSteel,x,.69,-.06,.027,1.26,.03,-.414]);
+  posts.push([shelfSteel,x,.69,-.06,.027,1.26,.03,.414]);
+}
+batch(shelves,posts);
+const cartons=[];
+for(const [x,z,y,tone] of [
+  [-.70,-.04,.266,"#b49a75"],[-.43,-.04,.266,"#ba9f7c"],
+  [.51,-.11,.603,"#967c61"],[.76,-.11,.603,"#c1a882"],
+  [-.13,-.06,.976,"#a58c6d"],[.18,-.06,.976,"#b7a084"],
+]){
+  const parcel=group(shelves);
+  parcel.position.set(x,y,z);
+  batch(parcel,[[tone,0,0,0,.23,.20,.28]],carton);
+  cartons.push([parcel,y,z]);
+}
+
+const works=group(chart);
+works.position.copy(factoryPoint);
+plate(works,0,.01,0,3.24,2.06,"#2f4753");
+const plant= [
+  [ink,0,.41,0,2.53,.78,1.19],["#313f48",0,.43,.601,2.43,.68,.033],
+  ["#65777f",0,.83,0,2.63,.064,1.28],["#60717b",0,.84,-.31,2.63,.055,.70,-.10],
+  ["#7c8587",0,.84,.31,2.63,.055,.70,.10],
+  [ink,-.8,.31,.63,.54,.60,.045],["#4b5b61",-.8,.31,.655,.48,.55,.019],
+  ["#718689",1.14,.90,-.34,.19,.20,.19],["#2b3a46",1.14,1.07,-.34,.13,.19,.13],
+  [ink,.71,.92,-.30,.18,.18,.18],["#72868d",.76,.99,-.30,.16,.03,.17],
+];
+for(let i=0;i<19;i++){
+  const x=-1.23+i*.137;
+  plant.push([i%2?shelfSteel:ink,x,.787,.615,.047,.095,.023]);
+  plant.push([ink,x,.43,-.604,.016,.66,.02]);
+  if(i<15) plant.push(["#647079",x,.34,.659,.095,.015,.009]);
+}
+for(const x of [-.2,.17,.54,.91]){
+  plant.push(["#171e25",x,.58,.626,.27,.18,.029]);
+  plant.push(["#626c67",x-.078,.58,.646,.082,.13,.017],[ink,x+.029,.58,.647,.104,.13,.019]);
+}
+for(let i=0;i<8;i++){
+  const z=.63-i*.17;
+  plant.push(["#6a7e85",1.327,.84,z,.051,.044,.056]);
+  plant.push(["#4b5b64",-1.307,.40,z,.045,.63,.027]);
+}
+for(const x of [-1.49,-1.12,-.72,-.32,.08,.48,.88,1.28]){
+  plant.push([shelfSteel,x,.17,.94,.022,.32,.023]);
+  plant.push([shelfSteel,x,.25,.94,.33,.015,.017]);
+  plant.push([shelfSteel,x,.106,.94,.33,.012,.015]);
+}
+batch(works,plant);
+
+const station=group(chart);
+const meetingPoint=geo(136.29,35.17,.38);
+station.position.copy(meetingPoint).add(V(.14,.02,-.05));
+plate(station,0,0,0,2.90,1.24,"#394858");
+const platform=[
+  [ink,0,.036,0,2.86,.067,1.06],
+  ["#85928e",0,.078,0,2.82,.024,1.04],
+  ["#b59a55",0,.093,.473,2.82,.013,.06],
+  ["#1e2a33",0,-.009,.69,2.84,.03,.17],
+  ["#90a19f",0,.019,.633,2.88,.03,.023],
+  ["#71838c",0,.018,.752,2.88,.029,.023],
+  ["#657779",0,.85,-.25,2.55,.038,.68],
+];
+for(let i=0;i<23;i++){
+  const x=-1.37+i*.124;
+  platform.push(["#765e38",x,.005,.695,.055,.025,.172]);
+  platform.push([i%3===0?"#a28c52":"#bdab6e",x,.102,.477,.022,.005,.023]);
+}
+for(const x of [-1.05,1.05]){
+  platform.push([shelfSteel,x,.42,-.435,.087,.68,.083]);
+  platform.push([ink,x,.109,-.435,.14,.053,.14]);
+  platform.push(["#adb2ac",x,.756,-.435,.107,.041,.11]);
+}
+for(let j=0;j<15;j++){
+  const x=-1.14+j*.161;
+  platform.push([j%2===0?shelfSteel:"#455258",x,.843,-.246,.037,.037,.70]);
+}
+batch(station,platform);
+const seat=group(station);
+seat.position.set(0,.09,-.12);
+const bench=[];
+for(const x of [-.36,.36]){
+  bench.push([shelfSteel,x,.112,.01,.041,.217,.047]);
+  bench.push([shelfSteel,x,.22,-.102,.039,.34,.046,-.12]);
+  bench.push([shelfSteel,x,.012,.01,.111,.02,.14]);
+}
+for(let i=0;i<5;i++){
+  bench.push(["#8e6a4a",0,.218,.104-i*.046,.84,.028,.037]);
+  bench.push(["#997053",0,.276+i*.047,-.111-i*.004,.84,.035,.026]);
+}
+batch(seat,bench);
+const caseBody=group(seat);
+caseBody.position.set(.10,.307,.035);
+batch(caseBody,[
+  ["#1a2227",0,0,0,.32,.139,.213],
+  ["#3c3e3c",0,.026,0,.319,.032,.215],
+  ["#6f6953",0,-.016,.11,.306,.018,.016],
+  ["#b8a47a",-.094,-.02,.124,.047,.048,.019],["#b8a47a",.094,-.02,.124,.047,.048,.019],
+  [ink,-.047,.089,0,.023,.06,.041],[ink,.047,.089,0,.023,.06,.041],
+]);
+const handle=mesh(caseBody,new THREE.TorusGeometry(.048,.009,8,24,Math.PI),paint("#263337"));
+handle.position.set(0,.096,0);
+
+const witness=group(chart);
+witness.position.copy(geo(136.16,35.15,.30)).add(V(.02,0,.25));
+const witnessMat=paint("#132631",{transparent:true,opacity:.68,depthWrite:false,roughness:1});
+const witnessTorso=mesh(witness,new THREE.CapsuleGeometry(.112,.285,8,18),witnessMat,false);
+witnessTorso.position.y=.26;
+const witnessHead=mesh(witness,new THREE.SphereGeometry(.082,24,16),witnessMat,false);
+witnessHead.position.y=.49;
+const witnessBrim=mesh(witness,new THREE.CylinderGeometry(.112,.112,.018,24),witnessMat,false);
+witnessBrim.position.y=.536;
+const witnessCap=mesh(witness,new THREE.CylinderGeometry(.07,.088,.064,24),witnessMat,false);
+witnessCap.position.y=.562;
+
+// Warning points are symbolic and do not assign any company a street address.
+const regionDots=[
+  [134.84,34.83],[135.03,34.72],[135.14,34.83],[135.31,34.69],
+  [135.44,34.82],[135.56,34.70],[135.62,34.85],[135.73,34.93],
+  [135.80,35.05],[135.91,35.18],[136.01,34.91],[136.18,35.06],
+  [136.34,35.29],[136.41,34.81],[136.53,34.96],[136.73,35.08],
+  [136.90,35.19],[137.04,35.27],[137.23,35.45],[137.35,34.87],
+  [137.55,35.12],[137.68,34.83],[137.86,35.02],[138.05,34.92],
+  [138.28,35.03],[138.43,35.22],[138.79,35.54],[139.07,35.42],
+  [139.30,35.65],[139.51,35.65],[139.69,35.82],[139.84,36.03],
+  [139.93,35.67],[140.15,35.76],
+];
+const stars=regionDots.map(([e,n])=>geo(e,n,.39));
+const starGeometry=new THREE.BufferGeometry();
+starGeometry.setAttribute("position",new THREE.Float32BufferAttribute(stars.flatMap(p=>p.toArray()),3));
+const starSpark=new THREE.Points(starGeometry,new THREE.PointsMaterial({
+  color:"#ffc26a",size:.14,toneMapped:false,
+}));
+const starBloom=new THREE.Points(starGeometry,new THREE.PointsMaterial({
+  color:"#febe69",size:.29,transparent:true,opacity:.34,depthWrite:false,blending:THREE.AdditiveBlending,
+}));
+chart.add(starBloom,starSpark);
+
+function ring(parent,radius,thickness,color) {
+  const geometry=new THREE.TorusGeometry(radius,thickness,8,70).rotateX(-Math.PI/2);
+  const mat=basic(color);
+  mat.transparent=true;
+  mat.depthWrite=false;
+  mat.polygonOffset=true;
+  mat.polygonOffsetFactor=-2;
+  mat.polygonOffsetUnits=-3;
+  return mesh(parent,geometry,mat,false);
+}
+const markers=group(chart);
+markers.position.copy(meetingPoint).add(V(0,.026,.15));
+const markerRings=[ring(markers,.63,.016,"#ffe5a2"),ring(markers,.77,.012,"#f5a857")];
+
+function aim(st,point,angle,pitch,distance,fov,x=.5,y=.5){
+  camera.fov=fov;
+  camera.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch))
+    .multiplyScalar(distance).add(point);
+  camera.lookAt(point);
+  // A shifted optical centre preserves parallel screen-space title baselines.
+  camera.setViewOffset(st.W,st.H,(.5-x)*st.W,(.5-y)*st.H,st.W,st.H);
+  camera.updateMatrixWorld();
+}
+function sunlight(isDay,center){
+  sun.target.position.copy(center);
+  sun.position.copy(center).add(isDay ? V(8,10,8) : V(-8,7,-4));
+  sun.color.set(isDay ? 0xffefda : 0xc4e4ff);
+  sun.intensity=isDay ? 3.32 : 1.97;
+  sun.shadow.normalBias=.007;
+  sun.shadow.bias=-.00016;
+  hemi.intensity=isDay ? 1.12 : .66;
+  hemi.groundColor.set(isDay?0x86b5bd:0x77b8c6);
+  rim.color.set(isDay?0xfff3d5:0x64d7eb);
+  rim.position.set(isDay?-7:5,isDay?4:2,-9);
+  rim.intensity=isDay ? 1.56 : 1.21;
+  renderer.toneMappingExposure=isDay ? 1.055 : 1.03;
+  scene.environmentIntensity=isDay ? .33 : .18;
+  scene.fog.color.set(isDay ? 0xd5e6ef : 0x071526);
+  scene.fog.near=isDay ? 19 : 17;
+  scene.fog.far=isDay ? 43 : 48;
+}
+scene.add(sun.target);
+scene.fog=new THREE.Fog(0xd5e6ef,17,44);
+function atlasShot(st,idx,u,t) {
+  const P=st.isPortrait;
+  const ease=smoothstep(0,1,u);
+  let focus=osaka;
+  shelves.visible=idx===0;
+  cardMay.visible=cardOctober.visible=idx===1;
+  works.visible=idx===2;
+  starSpark.visible=starBloom.visible=idx===3;
+  station.visible=markers.visible=idx===5;
+  witness.visible=idx===4;
+  kyotoTrack.show(idx===4 ? smoothstep(0,.43,u) : idx===5 ? 1-u : 0,false);
+  meishinTrack.show(idx===4 ? smoothstep(.38,1,u) : idx===5 ? 1-u : 0,false);
+  mayBoundary.show(idx===1 ? smoothstep(0,.44,u) : 0,true);
+  octoberBoundary.show(idx===1 ? smoothstep(.13,.64,u) : 0,true);
+
+  switch(idx){
+    case 0: {
+      const descend=smoothstep(0,.70,u);
+      const target=osaka.clone().lerp(shelves.position,.63*descend).add(V(0,.30*descend,-.16));
+      aim(st,target,.57-.55*descend,.84-.48*descend,
+        P ? 12-6*descend : 9.6-4.5*descend,P ? 49 : 36,.48,.56);
+      cartons.forEach(([parcel,y,z],i)=>{
+        const withdrawn=smoothstep(.16+i*.044,.31+i*.057,u);
+        parcel.visible=withdrawn<.995;
+        parcel.position.setY(y+.082*withdrawn);
+        parcel.position.setZ(z+.70*withdrawn);
+      });
+      break;
+    }
+    case 1: {
+      focus=border.clone().add(V(0,0,lerp(.48,-.18,ease)));
+      aim(st,focus,-.02+.14*ease,1.01-.18*ease,P ? 12.0 : 9.4,
+        P ? 50 : 36,.5,.54);
+      break;
+    }
+    case 2: {
+      focus=factoryPoint;
+      const target=focus.clone().add(V(-.05,.13,-.07));
+      aim(st,target,.37+.45*ease,.50-.16*ease,P ? 7.8 : 6.6,
+        P ? 48 : 37,.47,.54);
+      break;
+    }
+    case 3: {
+      focus=osaka.clone().lerp(tokyo,ease);
+      const target=osaka.clone().lerp(tokyo,.38+.24*ease);
+      aim(st,target,.18-.18*ease,1.00+.23*ease,P ? 24+3*ease : 16.2+4.5*ease,
+        P ? 50 : 40,.52,.57);
+      starGeometry.setDrawRange(0,Math.ceil(stars.length*(.09+.91*smoothstep(.02,.82,u))));
+      break;
+    }
+    case 4: {
+      const first=u<.46;
+      const r=first ? kyotoTrack : meishinTrack;
+      const q=first ? smoothstep(0,.46,u) : smoothstep(.46,1,u);
+      focus=r.path.getPointAt(q);
+      const target=osaka.clone().lerp(shiga,.35+.36*ease).add(V(0,.17,-.07));
+      aim(st,target,-.24+.26*u,.94-.20*u,P ? 9.3 : 7.1,
+        P ? 49 : 34,.50,.57);
+      break;
+    }
+    case 5: {
+      focus=meetingPoint;
+      const rise=smoothstep(.47,1,u);
+      const target=focus.clone().add(V(0,.15*(1-rise),-.14-.22*rise));
+      aim(st,target,-.25+.77*ease,.43+.47*rise,
+        P ? 6.6+5.2*rise : 5.4+5.0*rise,P ? 49 : 35,.50,.55);
+      markerRings.forEach((ringMesh,i)=>{
+        const wave=.5+.5*Math.sin(t*2.4-i*.75);
+        ringMesh.scale.setScalar(.93+.13*wave);
+        ringMesh.material.opacity=(.56-.18*i+.24*wave)*(1-.36*rise);
+      });
+      break;
+    }
+  }
+
+  beacon.value.copy(focus);
+  lamp.position.copy(focus).add(V(-.72,5.6,1.25));
+  lamp.target.position.copy(focus);
+  lamp.intensity=idx===2 ? 232 : 185;
+  const warn=idx===1 || idx===3;
+  lamp.color.set(warn ? 0xf5ad63 : 0xffda92);
+  focusTone.value.set(warn ? "#e4915a" : "#ffd18b");
+  sunlight(false,focus);
+}
+
+// Evidence copy uses separate lanes from the global beat heading and captions.
+const face='"DejaVu Sans", Inter, "Noto Sans", sans-serif';
+function project(st,v){
+  const p=v.clone().project(camera);
+  return {x:(p.x+1)*st.W/2,y:(1-p.y)*st.H/2};
+}
+function pulse(c,{x,y},t,r){
+  const u=t-Math.floor(t);
+  c.save();
+  c.beginPath(); c.arc(x,y,r*(1+2.15*u),0,TAU);
+  c.strokeStyle=`rgba(255,222,122,${(1-u)*.83})`; c.lineWidth=3; c.stroke();
+  c.beginPath(); c.arc(x,y,r,0,TAU);
+  c.fillStyle="#ffbc23";c.shadowBlur=24;c.shadowColor="#ffaa20";c.fill();
+  c.strokeStyle=white;c.lineWidth=4;c.stroke();c.restore();
+}
+function callout(st,text,location,t,dx,dy,size){
+  const {ctx:c,safe}=st;
+  const a=project(st,location);
+  c.save();
+  c.font="900 "+size+"px "+face;
+  const w=c.measureText(text).width+size*.66,h=size*1.32;
+  const x=clamp(a.x+dx-w/2,safe.left,safe.right-w);
+  const y=clamp(a.y+dy-h/2,st.H * .23,st.H * .57-h);
+  c.shadowColor="#000a";c.shadowBlur=13;
+  c.beginPath();c.moveTo(a.x,a.y);c.lineTo(x+w/2,y+h/2);
+  c.strokeStyle=white;c.lineWidth=3;c.stroke();
+  c.fillStyle="#040607";c.fillRect(x,y,w,h);
+  c.shadowBlur=0;
+  c.fillStyle=ochre;c.fillRect(x,y+h-5,w,5);
+  st.drawText(text,x+w/2,y+h*.745,{size,family:face,weight:900,align:"center",role:"port"});
+  c.restore();
+  pulse(c,a,t,12);
+}
+function briefing(st,lines,options={}) {
+  const {W,H,ctx:c}=st;
+  const {
+    x=W*.065,
+    y=H*.66,
+    w=W*.4,
+    accent="#ffbf69",
+    alpha=1,
+  }=options;
+  const height=44+lines.length*41;
+  c.save();
+  c.globalAlpha=alpha;
+  const shadow=c.createLinearGradient(x,y,x+w,y);
+  shadow.addColorStop(0,"#071421f3");
+  shadow.addColorStop(1,"#0c1b2ce0");
+  c.fillStyle=shadow;
+  c.fillRect(x,y,w,height);
+  c.fillStyle=accent;
+  c.fillRect(x,y,5,height);
+  c.strokeStyle="#afbdc459";
+  c.strokeRect(x+.5,y+.5,w-1,height-1);
+  lines.forEach((line,i)=>{
+    st.drawText(line,x+22,y+40+i*41,{
+      size:i===0?31:24,
+      weight:i===0?800:600,
+      family:face,
+      color:i===0?accent:"#e9edf0",
+      alpha,
+      maxWidth:w-44,
+      role:"evidence",
+    });
+  });
+  c.restore();
+}
+
+function labels(st,idx,t,progress) {
+  const {W,H}=st;
+  if(idx===0){
+    callout(st,"OSAKA",osaka,t,-254,-134,31);
+    briefing(st,[
+      "10/05/1984 · Thu hồi trên kệ hàng",
+      "Glico: 0 mẫu nhiễm độc được xác nhận",
+    ],{x:W*.08,y:H*.69,w:W*.44,accent:"#ffb66e"});
+  }else if(idx===1){
+    briefing(st,["05/1984 · Glico","Dọa độc · gián đoạn kinh doanh"],{
+      x:W*.08,y:H*.67,w:W*.38,accent:"#ffc26c",
+    });
+    briefing(st,["10/1984 · Hãng khác","Độc thật đã được xác nhận"],{
+      x:W*.54,y:H*.67,w:W*.38,accent:"#fa8b91",
+    });
+  }else if(idx===2){
+    briefing(st,[
+      "Ước tính báo chí dẫn lại",
+      "> 21 triệu USD thiệt hại do thu hồi",
+      "~ 450 lao động bán thời gian mất việc",
+    ],{x:W*.08,y:H*.64,w:W*.46});
+  }else if(idx===3){
+    callout(st,"OSAKA",osaka,t,-140,160,27);
+    callout(st,"TOKYO",tokyo,t,166,-139,27);
+    briefing(st,["26/06/1984 · Hơn 30 công ty thực phẩm","Phạm vi đe dọa theo NPA"],{
+      x:W*.08,y:H*.68,w:W*.46,
+    });
+  }else if(idx===4){
+    const first=progress<.46;
+    const target=first?kyoto:shiga;
+    callout(st,first?"KYOTO":"SHIGA",target,t,first?-244:270,-150,30);
+    briefing(st,[
+      first?"Marudai · Tuyến tàu hướng Kyoto":"House Foods · Cao tốc Meishin",
+      "Bóng người minh họa · danh tính chưa xác định",
+    ],{x:W*.08,y:H*.69,w:W*.45,accent:first?"#81dfee":"#ffbc68"});
+  }else{
+    briefing(st,["Điểm hẹn bỏ trống","Chiếc vali còn nguyên trên ghế sân ga · minh họa"],{
+      x:W*.08,y:H*.69,w:W*.46,
+    });
+  }
+}
+
+stage.start((t,st)=>{
+  const {index,progress}=episode.at(t);
+  clock.value=t;
+  atlasShot(st,index,progress,t);
+  world.renderToStage(
+    {ctx:st.ctx,width:st.W,height:st.H},
+    {bgTop:"#071526",bgBottom:"#071526"},
+  );
+  const {ctx:c,W,H}=st;
+  const vignette=c.createRadialGradient(W*.51,H*.46,Math.min(W,H)*.31,W*.51,H*.46,Math.hypot(W,H)*.57);
+  vignette.addColorStop(0,"#00102500");
+  vignette.addColorStop(1,"#010918ba");
+  c.fillStyle=vignette;
+  c.fillRect(0,0,W,H);
+  labels(st,index,t,progress);
+  episode.draw(st,t);
+});
+</script>
+</body>
+</html>

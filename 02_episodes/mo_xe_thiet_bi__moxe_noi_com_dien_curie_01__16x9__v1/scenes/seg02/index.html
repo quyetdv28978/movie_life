@@ -600,6 +600,8 @@ st.start(t => {
   const u=clamp((t-shot.start)/(shot.end-shot.start));
   const {excess}=pose(t,i,u);
   renderer.render(scene,camera);
+  // On headless ANGLE/EGL, wait for the rice pass before copying WebGL into the 2D canvas.
+  if (i === 2 && st.captureMode) renderer.getContext().finish();
   st.ctx.drawImage(renderer.domElement,0,0);
   overlay(i,u,excess);
 });

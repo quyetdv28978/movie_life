@@ -1,0 +1,191 @@
+{
+  "title": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 02",
+  "ep_id": "moxe_khoa_keo_short_02",
+  "format": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 31.9,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 85,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Zipper",
+      "url": "http://en.wikipedia.org/wiki/zippers",
+      "note": "Con trượt chứa rãnh chữ Y, di chuyển dọc hai hàng răng để móc hoặc tách răng; con trượt mòn làm răng không còn thẳng hàng/móc chặt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explore Hall",
+      "title": "Zipper mechanism",
+      "url": "https://explorehall.com/en/how/zipper/",
+      "note": "Hai hàng răng lệch nhau, đầu răng lọt vào khe đối diện và móc nhau; rãnh chữ Y ép răng khi đóng, nêm tách răng khi mở."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/1tZwyZq_2tg",
+      "note": "Bản Short 02 theo brief mới, không ghi đè moxe_khoa_keo_short_01 cũ; giữ hook/góc/kết hai lựa chọn."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Zipper",
+      "url": "http://en.wikipedia.org/wiki/zippers",
+      "note": "Con trượt chứa rãnh chữ Y, di chuyển dọc hai hàng răng để móc hoặc tách răng; con trượt mòn làm răng không còn thẳng hàng/móc chặt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explore Hall",
+      "title": "Zipper mechanism",
+      "url": "https://explorehall.com/en/how/zipper/",
+      "note": "Hai hàng răng lệch nhau, đầu răng lọt vào khe đối diện và móc nhau; rãnh chữ Y ép răng khi đóng, nêm tách răng khi mở."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/1tZwyZq_2tg",
+      "note": "Bản Short 02 theo brief mới, không ghi đè moxe_khoa_keo_short_01 cũ; giữ hook/góc/kết hai lựa chọn."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "khóa kéo",
+      "original": "zipper",
+      "tts": "khóa kéo"
+    }
+  ],
+  "narration_tts": "Khóa kéo không có khóa, sao nó giữ chặt được? Hai hàng răng nằm lệch nhau. Răng bên này chờ lọt vào khe của hàng bên kia. Kéo lên, rãnh chữ Y trong con trượt ép hai hàng răng lại gần, răng móc vào nhau từng cái. Đã móc xong, kéo ngang cũng khó tách, vì mỗi răng bị răng kề giữ lại. Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái một. Khóa kéo hay cúc bấm bền hơn?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Không khóa vẫn chặt",
+      "start_sec": 0.0,
+      "end_sec": 3.7,
+      "t_start": 0.0,
+      "t_end": 3.7,
+      "duration_sec": 3.7,
+      "narration_display": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+      "narration_tts": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: cận cảnh khóa kéo áo được kéo ngang không tách, chữ hook lớn vùng trên: KHÔNG KHÓA, SAO VẪN CHẶT?."
+    },
+    {
+      "beat": 2,
+      "section": "Hai hàng răng lệch",
+      "start_sec": 3.7,
+      "end_sec": 10.0,
+      "t_start": 3.7,
+      "t_end": 10.0,
+      "duration_sec": 6.3,
+      "narration_display": "Hai hàng răng nằm lệch nhau. Răng bên này chờ lọt vào khe của hàng bên kia.",
+      "narration_tts": "Hai hàng răng nằm lệch nhau. Răng bên này chờ lọt vào khe của hàng bên kia.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: exploded teardown hai hàng răng tách ra, răng hai bên so le sáng rõ."
+    },
+    {
+      "beat": 3,
+      "section": "Rãnh chữ Y ép lại",
+      "start_sec": 10.0,
+      "end_sec": 17.4,
+      "t_start": 10.0,
+      "t_end": 17.4,
+      "duration_sec": 7.4,
+      "narration_display": "Kéo lên, rãnh chữ Y trong con trượt ép hai hàng răng lại gần, răng móc vào nhau từng cái.",
+      "narration_tts": "Kéo lên, rãnh chữ Y trong con trượt ép hai hàng răng lại gần, răng móc vào nhau từng cái.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: con trượt trong suốt trượt lên, rãnh chữ Y hiện rõ, răng khép dần phía sau."
+    },
+    {
+      "beat": 4,
+      "section": "Kéo ngang khó tách",
+      "start_sec": 17.4,
+      "end_sec": 23.3,
+      "t_start": 17.4,
+      "t_end": 23.3,
+      "duration_sec": 5.9,
+      "narration_display": "Đã móc xong, kéo ngang cũng khó tách, vì mỗi răng bị răng kề giữ lại.",
+      "narration_tts": "Đã móc xong, kéo ngang cũng khó tách, vì mỗi răng bị răng kề giữ lại.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: hai bàn tay kéo ngang vải, hàng răng vẫn khít, mũi tên lực tản ra hai phía."
+    },
+    {
+      "beat": 5,
+      "section": "Nêm tách răng",
+      "start_sec": 23.3,
+      "end_sec": 28.9,
+      "t_start": 23.3,
+      "t_end": 28.9,
+      "duration_sec": 5.6,
+      "narration_display": "Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái một.",
+      "narration_tts": "Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái một.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: con trượt đi xuống, nêm giữa tách hai hàng răng thành hình chữ V mở."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 28.9,
+      "end_sec": 31.9,
+      "t_start": 28.9,
+      "t_end": 31.9,
+      "duration_sec": 3.0,
+      "narration_display": "Khóa kéo hay cúc bấm bền hơn?",
+      "narration_tts": "Khóa kéo hay cúc bấm bền hơn?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai khung whiteboard: khóa kéo và hàng cúc bấm, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+      "cta_text": "Khóa kéo hay cúc bấm bền hơn?"
+    }
+  ],
+  "full_script": "Khóa kéo không có khóa, sao nó giữ chặt được? Hai hàng răng nằm lệch nhau. Răng bên này chờ lọt vào khe của hàng bên kia. Kéo lên, rãnh chữ Y trong con trượt ép hai hàng răng lại gần, răng móc vào nhau từng cái. Đã móc xong, kéo ngang cũng khó tách, vì mỗi răng bị răng kề giữ lại. Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái một. Khóa kéo hay cúc bấm bền hơn?",
+  "full_script_tts": "Khóa kéo không có khóa, sao nó giữ chặt được? Hai hàng răng nằm lệch nhau. Răng bên này chờ lọt vào khe của hàng bên kia. Kéo lên, rãnh chữ Y trong con trượt ép hai hàng răng lại gần, răng móc vào nhau từng cái. Đã móc xong, kéo ngang cũng khó tách, vì mỗi răng bị răng kề giữ lại. Kéo xuống, nêm giữa chữ Y chen vào, đẩy răng tách ra từng cái một. Khóa kéo hay cúc bấm bền hơn?",
+  "cta_cue": {
+    "position": "Beat cuối (28.9-31.9s)",
+    "cta_cue_display": "Khóa kéo hay cúc bấm bền hơn?",
+    "cta_cue_tts": "Khóa kéo hay cúc bấm bền hơn?",
+    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
+  },
+  "hook_title": "Khóa kéo không có khóa, sao nó giữ chặt được?",
+  "written_by": "writer",
+  "ref": "Scout #10503 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10503",
+  "disclaimer": "Không áp dụng",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng",
+    "M-12/M-21/M-22: Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Dossier/book: không áp dụng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources từ dossier/tập dài đã duyệt + brief scout",
+    "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+  }
+}

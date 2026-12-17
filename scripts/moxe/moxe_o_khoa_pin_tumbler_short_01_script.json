@@ -1,0 +1,247 @@
+{
+  "title": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 01",
+  "ep_id": "moxe_o_khoa_pin_tumbler_short_01",
+  "format": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 34.5,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 93,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Cơ chế pin chìa/pin chặn/lò xo, đường cắt, thường năm hoặc sáu ngăn; chìa chủ thêm pin đệm tạo hai khe; pin bảo vệ spool/serrated."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Wafer tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Wafer_tumbler_lock",
+      "note": "Tấm wafer một mảnh, lỗ chữ nhật giữa tấm, lò xo đẩy tấm thò vào rãnh vỏ; hay bị gọi nhầm là khóa đĩa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Disc tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Disc_tumbler_lock",
+      "note": "Đĩa xoay có rãnh, thanh chặn rơi khi rãnh thẳng hàng; Emil Henriksson sáng chế 1907, Abloy sản xuất từ 1918; không bị bump."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Locksmith's Almanac",
+      "title": "How Locks Work",
+      "url": "https://thelocksmithsalmanac.com/pages/how-locks-work.html",
+      "note": "Đối chiếu pin/wafer/disc detainer/lever; disc detainer không lò xo, chìa xoay đĩa thay vì nâng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockpick World",
+      "title": "Types of Locks",
+      "url": "https://www.lockpickworld.com/pages/types-of-locks",
+      "note": "Đối chiếu dimple (hố trên mặt chìa), tubular (pin vòng tròn, thường bảy hoặc tám), lever (nâng đòn cho rãnh thẳng hàng), nhận diện cơ chế qua hình chìa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explain That Stuff",
+      "title": "How do locks and padlocks work?",
+      "url": "https://www.explainthatstuff.com/yalelock.html",
+      "note": "Khóa warded: gờ cố định chặn chìa, chìa đúng có rãnh né gờ; lever tumbler nâng đòn để chốt trượt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/huA3FD56L34",
+      "note": "Giữ hook/góc/kết hai lựa chọn; cơ chế rút từ tập Họ nhà khóa đã qua research."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Pin tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+      "note": "Cơ chế pin chìa/pin chặn/lò xo, đường cắt, thường năm hoặc sáu ngăn; chìa chủ thêm pin đệm tạo hai khe; pin bảo vệ spool/serrated."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Wafer tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Wafer_tumbler_lock",
+      "note": "Tấm wafer một mảnh, lỗ chữ nhật giữa tấm, lò xo đẩy tấm thò vào rãnh vỏ; hay bị gọi nhầm là khóa đĩa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Wikipedia",
+      "title": "Disc tumbler lock",
+      "url": "https://en.wikipedia.org/wiki/Disc_tumbler_lock",
+      "note": "Đĩa xoay có rãnh, thanh chặn rơi khi rãnh thẳng hàng; Emil Henriksson sáng chế 1907, Abloy sản xuất từ 1918; không bị bump."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Locksmith's Almanac",
+      "title": "How Locks Work",
+      "url": "https://thelocksmithsalmanac.com/pages/how-locks-work.html",
+      "note": "Đối chiếu pin/wafer/disc detainer/lever; disc detainer không lò xo, chìa xoay đĩa thay vì nâng."
+    },
+    {
+      "type": "reference",
+      "publisher": "Lockpick World",
+      "title": "Types of Locks",
+      "url": "https://www.lockpickworld.com/pages/types-of-locks",
+      "note": "Đối chiếu dimple (hố trên mặt chìa), tubular (pin vòng tròn, thường bảy hoặc tám), lever (nâng đòn cho rãnh thẳng hàng), nhận diện cơ chế qua hình chìa."
+    },
+    {
+      "type": "reference",
+      "publisher": "Explain That Stuff",
+      "title": "How do locks and padlocks work?",
+      "url": "https://www.explainthatstuff.com/yalelock.html",
+      "note": "Khóa warded: gờ cố định chặn chìa, chìa đúng có rãnh né gờ; lever tumbler nâng đòn để chốt trượt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/huA3FD56L34",
+      "note": "Giữ hook/góc/kết hai lựa chọn; cơ chế rút từ tập Họ nhà khóa đã qua research."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "pin tumbler",
+      "original": "pin tumbler",
+      "tts": "pin tâm-blờ"
+    }
+  ],
+  "narration_tts": "Chìa sai một răng, sao ổ khóa nhất quyết không mở? Bên trong thường có năm hoặc sáu ngăn. Mỗi ngăn chứa một chồng pin và lò xo đè xuống. Chưa tra chìa, pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ. Lõi không xoay được. Chìa đúng nâng từng chồng pin, để khe giữa hai pin trùng đúng đường cắt. Sai một răng, một chồng pin lệch mức, vẫn ghim chặt lõi. Ổ khóa chỉ đo chiều cao răng chìa. Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Chìa sai không mở",
+      "start_sec": 0.0,
+      "end_sec": 4.1,
+      "t_start": 0.0,
+      "t_end": 4.1,
+      "duration_sec": 4.1,
+      "narration_display": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+      "narration_tts": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: chìa khóa tra vào ổ, tay vặn nhưng lõi đứng yên, chữ hook lớn vùng trên: SAI MỘT RĂNG, KHÔNG MỞ?."
+    },
+    {
+      "beat": 2,
+      "section": "Hàng chồng pin",
+      "start_sec": 4.1,
+      "end_sec": 11.1,
+      "t_start": 4.1,
+      "t_end": 11.1,
+      "duration_sec": 7.0,
+      "narration_display": "Bên trong thường có năm hoặc sáu ngăn. Mỗi ngăn chứa một chồng pin và lò xo đè xuống.",
+      "narration_tts": "Bên trong thường có năm hoặc sáu ngăn. Mỗi ngăn chứa một chồng pin và lò xo đè xuống.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: exploded teardown ổ khóa cắt dọc, các chồng pin tách lớp bay lên rồi xếp lại."
+    },
+    {
+      "beat": 3,
+      "section": "Đường cắt bị ghim",
+      "start_sec": 11.1,
+      "end_sec": 17.8,
+      "t_start": 11.1,
+      "t_end": 17.8,
+      "duration_sec": 6.7,
+      "narration_display": "Chưa tra chìa, pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ. Lõi không xoay được.",
+      "narration_tts": "Chưa tra chìa, pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ. Lõi không xoay được.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: đường cắt sáng đỏ giữa lõi và vỏ, pin chặn bắc ngang như chốt gài."
+    },
+    {
+      "beat": 4,
+      "section": "Chìa đúng nâng pin",
+      "start_sec": 17.8,
+      "end_sec": 23.4,
+      "t_start": 17.8,
+      "t_end": 23.4,
+      "duration_sec": 5.6,
+      "narration_display": "Chìa đúng nâng từng chồng pin, để khe giữa hai pin trùng đúng đường cắt.",
+      "narration_tts": "Chìa đúng nâng từng chồng pin, để khe giữa hai pin trùng đúng đường cắt.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: răng chìa trượt vào, từng chồng pin nhô lên đúng mức, đường cắt chuyển xanh."
+    },
+    {
+      "beat": 5,
+      "section": "Sai một răng",
+      "start_sec": 23.4,
+      "end_sec": 30.8,
+      "t_start": 23.4,
+      "t_end": 30.8,
+      "duration_sec": 7.4,
+      "narration_display": "Sai một răng, một chồng pin lệch mức, vẫn ghim chặt lõi. Ổ khóa chỉ đo chiều cao răng chìa.",
+      "narration_tts": "Sai một răng, một chồng pin lệch mức, vẫn ghim chặt lõi. Ổ khóa chỉ đo chiều cao răng chìa.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: một chồng pin cao hơn hàng, lõi xoay kẹt lại, dấu X hiện trên răng chìa lệch."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 30.8,
+      "end_sec": 34.5,
+      "t_start": 30.8,
+      "t_end": 34.5,
+      "duration_sec": 3.7,
+      "narration_display": "Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+      "narration_tts": "Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai khung: ổ khóa cơ tách lớp và khóa điện tử vân tay, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+      "cta_text": "Khóa cơ còn an toàn, hay khóa điện tử thắng?"
+    }
+  ],
+  "full_script": "Chìa sai một răng, sao ổ khóa nhất quyết không mở? Bên trong thường có năm hoặc sáu ngăn. Mỗi ngăn chứa một chồng pin và lò xo đè xuống. Chưa tra chìa, pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ. Lõi không xoay được. Chìa đúng nâng từng chồng pin, để khe giữa hai pin trùng đúng đường cắt. Sai một răng, một chồng pin lệch mức, vẫn ghim chặt lõi. Ổ khóa chỉ đo chiều cao răng chìa. Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+  "full_script_tts": "Chìa sai một răng, sao ổ khóa nhất quyết không mở? Bên trong thường có năm hoặc sáu ngăn. Mỗi ngăn chứa một chồng pin và lò xo đè xuống. Chưa tra chìa, pin chặn lấn qua đường cắt, ghim lõi khóa vào vỏ. Lõi không xoay được. Chìa đúng nâng từng chồng pin, để khe giữa hai pin trùng đúng đường cắt. Sai một răng, một chồng pin lệch mức, vẫn ghim chặt lõi. Ổ khóa chỉ đo chiều cao răng chìa. Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+  "cta_cue": {
+    "position": "Beat cuối (30.8-34.5s)",
+    "cta_cue_display": "Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+    "cta_cue_tts": "Khóa cơ còn an toàn, hay khóa điện tử thắng?",
+    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
+  },
+  "hook_title": "Chìa sai một răng, sao ổ khóa nhất quyết không mở?",
+  "written_by": "writer",
+  "ref": "Scout #10503 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10503",
+  "disclaimer": "Số ngăn pin thường gặp, tùy mẫu khóa; không hướng dẫn phá khóa.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng",
+    "M-12/M-21/M-22: Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Dossier/book: không áp dụng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources từ dossier/tập dài đã duyệt + brief scout",
+    "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+  }
+}

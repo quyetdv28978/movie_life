@@ -49,10 +49,14 @@ gpu_image = (
         "vieneu==3.8.7",
         "zerotts==0.1.5",
         "faster-whisper==1.2.1",
+        # tokenizers 1.0.0 removed get_vocab and breaks ZeroTTS (M-21, #10508).
+        "tokenizers>=0.20,<0.22",
     )
     .run_commands(
         "pip uninstall -y onnxruntime || true",
-        "pip install --no-cache-dir onnxruntime-gpu==1.32.0 transformers safetensors",
+        # Keep the tokenizers pin here too: this later pip install (transformers)
+        # must not upgrade tokenizers back to 1.0.0.
+        "pip install --no-cache-dir onnxruntime-gpu==1.32.0 transformers safetensors 'tokenizers>=0.20,<0.22'",
     )
     .env(
         {

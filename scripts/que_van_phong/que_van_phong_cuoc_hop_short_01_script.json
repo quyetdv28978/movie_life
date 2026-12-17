@@ -1,0 +1,164 @@
+{
+  "title": "Cuộc họp lẽ ra là tin nhắn",
+  "series": "Que Văn Phòng",
+  "episode": "Short 01",
+  "ep_id": "que_van_phong_cuoc_hop_short_01",
+  "format": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 34.5,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 93,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS tiendat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Que Văn Phòng",
+      "original": "Que Văn Phòng",
+      "tts": "Que Văn Phòng"
+    }
+  ],
+  "narration_tts": "Cuộc họp này lẽ ra chỉ là một tin nhắn? Mở đầu là hỏi thăm thời tiết, rồi nhắc lại cuộc họp hôm qua, rồi mới hỏi ai đang giữ bản mới nhất. Cuối cùng cả phòng chỉ chốt một câu: mai gửi bản cuối trước giờ trưa. Câu đó gửi vào nhóm chat là xong. Ai cần hỏi thì trả lời ngay dưới tin nhắn. Họp vẫn cần khi phải tranh luận, ra quyết định khó, hoặc gỡ một nút thắt thật sự. Họp mười lăm phút đứng, hay nhắn tin là đủ?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Họp hay tin nhắn",
+      "start_sec": 0.0,
+      "end_sec": 3.7,
+      "t_start": 0.0,
+      "t_end": 3.7,
+      "duration_sec": 3.7,
+      "narration_display": "Cuộc họp này lẽ ra chỉ là một tin nhắn?",
+      "narration_tts": "Cuộc họp này lẽ ra chỉ là một tin nhắn?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: phòng họp người que đông quanh bàn dài, một bong bóng tin nhắn nhỏ xíu bay lên giữa phòng, chữ hook lớn vùng trên: HỌP HAY TIN NHẮN?."
+    },
+    {
+      "beat": 2,
+      "section": "Mở đầu vòng vo",
+      "start_sec": 3.7,
+      "end_sec": 12.2,
+      "t_start": 3.7,
+      "t_end": 12.2,
+      "duration_sec": 8.5,
+      "narration_display": "Mở đầu là hỏi thăm thời tiết, rồi nhắc lại cuộc họp hôm qua, rồi mới hỏi ai đang giữ bản mới nhất.",
+      "narration_tts": "Mở đầu là hỏi thăm thời tiết, rồi nhắc lại cuộc họp hôm qua, rồi mới hỏi ai đang giữ bản mới nhất.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: người que chủ trì chỉ vào đồng hồ, các người que còn lại ngáp, bong bóng thoại vòng vòng quanh bàn."
+    },
+    {
+      "beat": 3,
+      "section": "Một câu chốt",
+      "start_sec": 12.2,
+      "end_sec": 17.8,
+      "t_start": 12.2,
+      "t_end": 17.8,
+      "duration_sec": 5.6,
+      "narration_display": "Cuối cùng cả phòng chỉ chốt một câu: mai gửi bản cuối trước giờ trưa.",
+      "narration_tts": "Cuối cùng cả phòng chỉ chốt một câu: mai gửi bản cuối trước giờ trưa.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: cả phòng người que cùng gật đầu, một tờ giấy duy nhất được đóng dấu chốt giữa bàn."
+    },
+    {
+      "beat": 4,
+      "section": "Tin nhắn đủ rồi",
+      "start_sec": 17.8,
+      "end_sec": 24.5,
+      "t_start": 17.8,
+      "t_end": 24.5,
+      "duration_sec": 6.7,
+      "narration_display": "Câu đó gửi vào nhóm chat là xong. Ai cần hỏi thì trả lời ngay dưới tin nhắn.",
+      "narration_tts": "Câu đó gửi vào nhóm chat là xong. Ai cần hỏi thì trả lời ngay dưới tin nhắn.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: điện thoại khổng lồ hiện bong bóng tin nhắn ngắn, người que thả tim và giơ tay đồng ý."
+    },
+    {
+      "beat": 5,
+      "section": "Họp khi cần bàn",
+      "start_sec": 24.5,
+      "end_sec": 31.2,
+      "t_start": 24.5,
+      "t_end": 31.2,
+      "duration_sec": 6.7,
+      "narration_display": "Họp vẫn cần khi phải tranh luận, ra quyết định khó, hoặc gỡ một nút thắt thật sự.",
+      "narration_tts": "Họp vẫn cần khi phải tranh luận, ra quyết định khó, hoặc gỡ một nút thắt thật sự.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: hai người que đối diện bảng trắng vẽ mũi tên rẽ hai hướng, cùng khoanh tròn một hướng."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 31.2,
+      "end_sec": 34.5,
+      "t_start": 31.2,
+      "t_end": 34.5,
+      "duration_sec": 3.3,
+      "narration_display": "Họp 15 phút đứng, hay nhắn tin là đủ?",
+      "narration_tts": "Họp mười lăm phút đứng, hay nhắn tin là đủ?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: màn hình chia đôi người que họp đứng và người que nhắn tin, chữ câu hỏi hai lựa chọn hiện rõ vùng an toàn."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Cuộc họp lẽ ra là tin nhắn",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Cuộc họp này lẽ ra chỉ là một tin nhắn?",
+      "cta_text": "Họp 15 phút đứng, hay nhắn tin là đủ?"
+    }
+  ],
+  "full_script": "Cuộc họp này lẽ ra chỉ là một tin nhắn? Mở đầu là hỏi thăm thời tiết, rồi nhắc lại cuộc họp hôm qua, rồi mới hỏi ai đang giữ bản mới nhất. Cuối cùng cả phòng chỉ chốt một câu: mai gửi bản cuối trước giờ trưa. Câu đó gửi vào nhóm chat là xong. Ai cần hỏi thì trả lời ngay dưới tin nhắn. Họp vẫn cần khi phải tranh luận, ra quyết định khó, hoặc gỡ một nút thắt thật sự. Họp 15 phút đứng, hay nhắn tin là đủ?",
+  "full_script_tts": "Cuộc họp này lẽ ra chỉ là một tin nhắn? Mở đầu là hỏi thăm thời tiết, rồi nhắc lại cuộc họp hôm qua, rồi mới hỏi ai đang giữ bản mới nhất. Cuối cùng cả phòng chỉ chốt một câu: mai gửi bản cuối trước giờ trưa. Câu đó gửi vào nhóm chat là xong. Ai cần hỏi thì trả lời ngay dưới tin nhắn. Họp vẫn cần khi phải tranh luận, ra quyết định khó, hoặc gỡ một nút thắt thật sự. Họp mười lăm phút đứng, hay nhắn tin là đủ?",
+  "cta_cue": {
+    "position": "Beat cuối (31.2-34.5s)",
+    "cta_cue_display": "Họp 15 phút đứng, hay nhắn tin là đủ?",
+    "cta_cue_tts": "Họp mười lăm phút đứng, hay nhắn tin là đủ?",
+    "note": "Kết bằng câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Cuộc họp này lẽ ra chỉ là một tin nhắn?",
+  "written_by": "writer",
+  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511",
+  "style": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10504",
+  "disclaimer": "Tình huống hài công sở hư cấu, không phải số liệu hay khẳng định về một công ty cụ thể.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
+    "Người que hài công sở dọc 9:16, 25-45s, một ý, hook lời+hình 2-3s đầu, kết câu hỏi hai lựa chọn, phụ đề dọc ≤28 ký tự/dòng",
+    "Không slideshow tĩnh, không 3D Flow, không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

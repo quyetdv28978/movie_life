@@ -1,0 +1,183 @@
+{
+  "title": "Deadline còn xa",
+  "series": "Que Văn Phòng",
+  "episode": "Short 01",
+  "ep_id": "que_van_phong_deadline_short_01",
+  "format": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 40.0,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 108,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS tiendat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Economist",
+      "author": "C. Northcote Parkinson",
+      "title": "Parkinson's Law (19/11/1955)",
+      "note": "Bài viết châm biếm nêu quan sát công việc giãn ra lấp đầy thời gian được giao; kịch bản chỉ nêu như quan sát hài, không gán số liệu và không coi là định luật khoa học."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    },
+    {
+      "type": "reference",
+      "publisher": "The Economist",
+      "author": "C. Northcote Parkinson",
+      "title": "Parkinson's Law (19/11/1955)",
+      "note": "Bài viết châm biếm nêu quan sát công việc giãn ra lấp đầy thời gian được giao; kịch bản chỉ nêu như quan sát hài, không gán số liệu và không coi là định luật khoa học."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Parkinson",
+      "original": "Parkinson",
+      "tts": "Pa-kin-sơn"
+    },
+    {
+      "name": "deadline",
+      "original": "deadline",
+      "tts": "đét-lai"
+    }
+  ],
+  "narration_tts": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Còn hai tuần mà",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Còn hai tuần mà, sao hôm nay đã cuống?",
+      "narration_tts": "Còn hai tuần mà, sao hôm nay đã cuống?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: người que nhìn lịch còn nhiều ô trống mà mồ hôi bay, chữ hook lớn vùng trên: CÒN HAI TUẦN MÀ?."
+    },
+    {
+      "beat": 2,
+      "section": "Tuần đầu thong thả",
+      "start_sec": 3.3,
+      "end_sec": 11.1,
+      "t_start": 3.3,
+      "t_end": 11.1,
+      "duration_sec": 7.8,
+      "narration_display": "Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính.",
+      "narration_tts": "Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: người que thong thả tưới cây cạnh bàn, màn hình chỉ có thư mục gọn gàng, chưa có nội dung."
+    },
+    {
+      "beat": 3,
+      "section": "Việc giãn ra",
+      "start_sec": 11.1,
+      "end_sec": 23.0,
+      "t_start": 11.1,
+      "t_end": 23.0,
+      "duration_sec": 11.9,
+      "narration_display": "Người ta hay gọi đó là định luật Parkinson: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng.",
+      "narration_tts": "Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: một tờ giấy công việc người que phình dần lấp kín khung lịch hai tuần."
+    },
+    {
+      "beat": 4,
+      "section": "Đêm cuối tăng tốc",
+      "start_sec": 23.0,
+      "end_sec": 30.4,
+      "t_start": 23.0,
+      "t_end": 30.4,
+      "duration_sec": 7.4,
+      "narration_display": "Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc.",
+      "narration_tts": "Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: phòng tối, người que gõ phím siêu tốc, giấy bay, đồng hồ quay nhanh."
+    },
+    {
+      "beat": 5,
+      "section": "Chia nhỏ từ đầu",
+      "start_sec": 30.4,
+      "end_sec": 36.3,
+      "t_start": 30.4,
+      "t_end": 36.3,
+      "duration_sec": 5.9,
+      "narration_display": "Chia việc thành mốc nhỏ ngay từ đầu, deadline xa sẽ bớt đáng sợ hơn nhiều.",
+      "narration_tts": "Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: người que cắt tờ giấy lớn thành các mảnh nhỏ, tick từng mảnh trên lịch."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 36.3,
+      "end_sec": 40.0,
+      "t_start": 36.3,
+      "t_end": 40.0,
+      "duration_sec": 3.7,
+      "narration_display": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+      "narration_tts": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: màn hình chia đôi người que làm sớm thong thả và người que nhảy qua vũng nước deadline, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Deadline còn xa",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Còn hai tuần mà, sao hôm nay đã cuống?",
+      "cta_text": "Làm ngay từ đầu, hay nước đến chân mới nhảy?"
+    }
+  ],
+  "full_script": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Parkinson: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, deadline xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+  "full_script_tts": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+  "cta_cue": {
+    "position": "Beat cuối (36.3-40.0s)",
+    "cta_cue_display": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+    "cta_cue_tts": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+    "note": "Kết bằng câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Còn hai tuần mà, sao hôm nay đã cuống?",
+  "written_by": "writer",
+  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511",
+  "style": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10504",
+  "disclaimer": "Định luật Parkinson được nêu như quan sát hài từ bài viết châm biếm năm 1955, không phải định luật khoa học và không kèm số liệu.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
+    "Người que hài công sở dọc 9:16, 25-45s, một ý, hook lời+hình 2-3s đầu, kết câu hỏi hai lựa chọn, phụ đề dọc ≤28 ký tự/dòng",
+    "Không slideshow tĩnh, không 3D Flow, không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

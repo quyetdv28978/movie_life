@@ -631,7 +631,7 @@ def audit_m20_scene_contracts(plan_path: Path, plan: dict) -> dict:
         # M-20 v3.24 HARD GATE 2: Forbid copying >50% of stock English demo HTML verbatim
         if slug:
             for demo_rel in (f"styles/{slug}/demo/index.html", f"docs/demos/{slug}/index.html"):
-                demo_fp = (REPO_ROOT / demo_rel) if "REPO_ROOT" in globals() else (Path(__file__).resolve().parent / demo_rel)
+                demo_fp = EXPLAINER_ROOT / demo_rel
                 if demo_fp.is_file():
                     demo_lines = {ln.strip() for ln in demo_fp.read_text(encoding="utf-8", errors="ignore").splitlines() if len(ln.strip()) >= 12}
                     cur_lines = {ln.strip() for ln in txt.splitlines() if len(ln.strip()) >= 12}

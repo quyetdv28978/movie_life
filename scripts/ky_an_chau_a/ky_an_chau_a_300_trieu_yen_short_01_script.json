@@ -1,0 +1,238 @@
+{
+  "title": "300 triệu yên biến mất trong một buổi sáng?",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 01",
+  "ep_id": "ky_an_chau_a_300_trieu_yen_short_01",
+  "format": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 40.7,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 110,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "official_parliament_record",
+      "publisher": "Quốc hội Nhật (kho NDL)",
+      "title": "Biên bản Thượng viện, Ủy ban Pháp vụ số 14, 24/06/1975 — phát biểu 39 và 43 của Morinaga, Cảnh sát Nhật",
+      "url": "https://kokkai.ndl.go.jp/txt/107515206X01419750624",
+      "note": "Link gốc ngoại lệ M-07 #8249: ban chuyên án Fuchu, 197 thành viên cao điểm, 160.164 lượt điều tra viên tới 23/06/1975, lõi khoảng 30 người, vật chứng, khoảng 110.000 đối tượng điều tra (gồm người chưa rõ nghi phạm), 32 người tham khảo/nhân chứng, 1 điều tra cưỡng chế, vân tay đối chiếu toàn quốc chưa tìm được nghi phạm."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.asahi.com/special/sengo/visual/page40.html",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Jiji",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.jiji.com/jc/d4?p=mkj929&d=d4_yy",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Taipei Times / AFP",
+      "title": "Japan's 300 million yen robbery mystery",
+      "url": "https://www.taipeitimes.com/News/world/archives/2012/12/10/2003549816",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "VnExpress",
+      "title": "Bí ẩn vụ cướp 50 năm chưa tìm ra thủ phạm ở Nhật",
+      "url": "https://vnexpress.net/bi-an-vu-cuop-50-nam-chua-tim-ra-thu-pham-o-nhat-3869602.html",
+      "note": "Mốc thư đe dọa đánh bom 6/12/1968 ghi theo nguồn này; chi tiết thư ngoài dossier không dùng."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026), tập dài liên quan https://youtu.be/iQ2hlyVJNWo",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung rút từ tập dài đã qua research, không kết luận thủ phạm."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official_parliament_record",
+      "publisher": "Quốc hội Nhật (kho NDL)",
+      "title": "Biên bản Thượng viện, Ủy ban Pháp vụ số 14, 24/06/1975 — phát biểu 39 và 43 của Morinaga, Cảnh sát Nhật",
+      "url": "https://kokkai.ndl.go.jp/txt/107515206X01419750624",
+      "note": "Link gốc ngoại lệ M-07 #8249: ban chuyên án Fuchu, 197 thành viên cao điểm, 160.164 lượt điều tra viên tới 23/06/1975, lõi khoảng 30 người, vật chứng, khoảng 110.000 đối tượng điều tra (gồm người chưa rõ nghi phạm), 32 người tham khảo/nhân chứng, 1 điều tra cưỡng chế, vân tay đối chiếu toàn quốc chưa tìm được nghi phạm."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.asahi.com/special/sengo/visual/page40.html",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Jiji",
+      "title": "Tư liệu vụ 300 triệu yên",
+      "url": "https://www.jiji.com/jc/d4?p=mkj929&d=d4_yy",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Taipei Times / AFP",
+      "title": "Japan's 300 million yen robbery mystery",
+      "url": "https://www.taipeitimes.com/News/world/archives/2012/12/10/2003549816",
+      "note": "Nguồn báo độc lập trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "VnExpress",
+      "title": "Bí ẩn vụ cướp 50 năm chưa tìm ra thủ phạm ở Nhật",
+      "url": "https://vnexpress.net/bi-an-vu-cuop-50-nam-chua-tim-ra-thu-pham-o-nhat-3869602.html",
+      "note": "Mốc thư đe dọa đánh bom 6/12/1968 ghi theo nguồn này; chi tiết thư ngoài dossier không dùng."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026), tập dài liên quan https://youtu.be/iQ2hlyVJNWo",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung rút từ tập dài đã qua research, không kết luận thủ phạm."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Fuchu",
+      "original": "Fuchu",
+      "tts": "Phu-chu"
+    },
+    {
+      "name": "Toshiba",
+      "original": "Toshiba",
+      "tts": "Tô-si-ba"
+    }
+  ],
+  "narration_tts": "Ba trăm triệu yên biến mất trong một buổi sáng? Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn xe chở tiền thưởng. Người kia cảnh báo xe có thể gắn thuốc nổ, chui xuống gầm. Khói và lửa pháo sáng bùng lên. Bốn nhân viên chạy ra xa. Người lạ lái thẳng chiếc xe chở tiền đi mất, ngay trước giờ phát thưởng. Số tiền chính xác là hơn hai trăm chín mươi bốn triệu yên. Đến nay vụ án vẫn chưa phá, thủ phạm chưa từng bị bắt. Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tiền biến mất sáng sớm",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "300 triệu yên biến mất trong một buổi sáng?",
+      "narration_tts": "Ba trăm triệu yên biến mất trong một buổi sáng?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: xe chở tiền dừng trên đường vắng gần nhà máy, sương sớm, chữ hook lớn vùng trên: BA TRĂM TRIỆU YÊN BIẾN MẤT?."
+    },
+    {
+      "beat": 2,
+      "section": "Cảnh sát giả chặn xe",
+      "start_sec": 3.3,
+      "end_sec": 12.6,
+      "t_start": 3.3,
+      "t_end": 12.6,
+      "duration_sec": 9.3,
+      "narration_display": "Sáng 10 tháng 12 năm 1968, gần nhà máy Toshiba ở Fuchu, một người giả danh cảnh sát mô tô chặn xe chở tiền thưởng.",
+      "narration_tts": "Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn xe chở tiền thưởng.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: người mặc đồng phục cảnh sát mô tô giơ tay chặn xe, máy quay trượt dọc thân xe."
+    },
+    {
+      "beat": 3,
+      "section": "Pháo sáng dưới gầm",
+      "start_sec": 12.6,
+      "end_sec": 20.0,
+      "t_start": 12.6,
+      "t_end": 20.0,
+      "duration_sec": 7.4,
+      "narration_display": "Người kia cảnh báo xe có thể gắn thuốc nổ, chui xuống gầm. Khói và lửa pháo sáng bùng lên.",
+      "narration_tts": "Người kia cảnh báo xe có thể gắn thuốc nổ, chui xuống gầm. Khói và lửa pháo sáng bùng lên.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: gầm xe tối, tia pháo sáng lóe, bốn nhân viên lùi ra xa, không cảnh nổ lớn."
+    },
+    {
+      "beat": 4,
+      "section": "Xe rời hiện trường",
+      "start_sec": 20.0,
+      "end_sec": 27.8,
+      "t_start": 20.0,
+      "t_end": 27.8,
+      "duration_sec": 7.8,
+      "narration_display": "Bốn nhân viên chạy ra xa. Người lạ lái thẳng chiếc xe chở tiền đi mất, ngay trước giờ phát thưởng.",
+      "narration_tts": "Bốn nhân viên chạy ra xa. Người lạ lái thẳng chiếc xe chở tiền đi mất, ngay trước giờ phát thưởng.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: xe tăng tốc rời khung hình, tờ tiền thưởng mẫu bay trong gió, đường phố trống lại."
+    },
+    {
+      "beat": 5,
+      "section": "Con số chính xác",
+      "start_sec": 27.8,
+      "end_sec": 35.9,
+      "t_start": 27.8,
+      "t_end": 35.9,
+      "duration_sec": 8.1,
+      "narration_display": "Số tiền chính xác là hơn 294 triệu yên. Đến nay vụ án vẫn chưa phá, thủ phạm chưa từng bị bắt.",
+      "narration_tts": "Số tiền chính xác là hơn hai trăm chín mươi bốn triệu yên. Đến nay vụ án vẫn chưa phá, thủ phạm chưa từng bị bắt.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: hồ sơ vụ án mở trên bàn, dấu hỏi lớn trên ảnh hiện trường, đèn bàn hắt bóng."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 35.9,
+      "end_sec": 40.7,
+      "t_start": 35.9,
+      "t_end": 40.7,
+      "duration_sec": 4.8,
+      "narration_display": "Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+      "narration_tts": "Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai lối rẽ trên bản đồ thành phố sáng tối đối nhau, chữ câu hỏi hai lựa chọn hiện rõ vùng an toàn."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "300 triệu yên biến mất trong một buổi sáng?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "300 triệu yên biến mất trong một buổi sáng?",
+      "cta_text": "Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?"
+    }
+  ],
+  "full_script": "300 triệu yên biến mất trong một buổi sáng? Sáng 10 tháng 12 năm 1968, gần nhà máy Toshiba ở Fuchu, một người giả danh cảnh sát mô tô chặn xe chở tiền thưởng. Người kia cảnh báo xe có thể gắn thuốc nổ, chui xuống gầm. Khói và lửa pháo sáng bùng lên. Bốn nhân viên chạy ra xa. Người lạ lái thẳng chiếc xe chở tiền đi mất, ngay trước giờ phát thưởng. Số tiền chính xác là hơn 294 triệu yên. Đến nay vụ án vẫn chưa phá, thủ phạm chưa từng bị bắt. Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+  "full_script_tts": "Ba trăm triệu yên biến mất trong một buổi sáng? Sáng mười tháng mười hai năm một nghìn chín trăm sáu mươi tám, gần nhà máy Tô-si-ba ở Phu-chu, một người giả danh cảnh sát mô tô chặn xe chở tiền thưởng. Người kia cảnh báo xe có thể gắn thuốc nổ, chui xuống gầm. Khói và lửa pháo sáng bùng lên. Bốn nhân viên chạy ra xa. Người lạ lái thẳng chiếc xe chở tiền đi mất, ngay trước giờ phát thưởng. Số tiền chính xác là hơn hai trăm chín mươi bốn triệu yên. Đến nay vụ án vẫn chưa phá, thủ phạm chưa từng bị bắt. Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+  "cta_cue": {
+    "position": "Beat cuối (35.9-40.7s)",
+    "cta_cue_display": "Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+    "cta_cue_tts": "Kẻ cướp là người trong cuộc, hay người ngoài quá hiểu quy trình?",
+    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
+  },
+  "hook_title": "300 triệu yên biến mất trong một buổi sáng?",
+  "written_by": "writer",
+  "ref": "Scout #10502 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10502",
+  "disclaimer": "Vụ án chưa phá, không khẳng định danh tính thủ phạm; không nhắc tên kênh khác trong kịch bản.",
+  "compliance_notes": [
+    "M-11 VieNeu Thanh Bình",
+    "M-12/M-21/M-22: Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Dossier/book: dossier tập dài ky_an_chau_a_300_trieu_yen đã qua research (nguồn chính thức Quốc hội Nhật + báo độc lập)",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources từ dossier/tập dài đã duyệt + brief scout",
+    "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+  }
+}

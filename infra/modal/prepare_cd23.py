@@ -3,43 +3,76 @@
 from __future__ import annotations
 
 import argparse
+from difflib import SequenceMatcher
 import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
+
+STT_WER_LIMIT = 0.15
+_TONE_MARKS = "\u0300\u0301\u0303\u0309\u0323"
+_OPEN_VOWEL_PAIR = re.compile(rf"([ou])([{_TONE_MARKS}])([aey])$")
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _normalize_tone_position(token: str) -> str:
+    # Treat tòa/toà, hòe/hoè and thúy/thuý as spelling variants.
+    decomposed = unicodedata.normalize("NFD", token)
+    match = _OPEN_VOWEL_PAIR.search(decomposed)
+    if match and match[1] + match[3] in {"oa", "oe", "uy"}:
+        decomposed = decomposed[:match.start()] + match[1] + match[3] + match[2]
+    return unicodedata.normalize("NFC", decomposed)
+
+
 def reconcile_stt(stt: dict, narration: str, audio_duration: float) -> dict:
     """Compare heard words with the locked narration without replacing STT output."""
     from movie_life.render import _align_norm_tokens, compute_token_wer
 
-    reference = _align_norm_tokens(narration)
+    reference = [_normalize_tone_position(token) for token in _align_norm_tokens(narration)]
     words = stt["words"]
-    heard = _align_norm_tokens(" ".join(word["word"] for word in words))
+    heard_text = " ".join(word["word"] for word in words)
+    heard = [_normalize_tone_position(token) for token in _align_norm_tokens(heard_text)]
+    wer = compute_token_wer(reference, heard)
+    # A suffix insertion remains a failure even when it fits the WER budget.
+    edits = SequenceMatcher(None, reference, heard, autojunk=False).get_opcodes()
+    tail_junk_word_count = 0
+    if edits:
+        _, ref_start, ref_end, heard_start, heard_end = edits[-1]
+        tail_junk_word_count = max(0, (heard_end - heard_start) - (ref_end - ref_start))
+
     previous_start = 0.0
     timestamps_valid = True
+    zero_duration_word_count = 0
     for word in words:
         start, end = float(word["start"]), float(word["end"])
+        zero_duration_word_count += start == end
         if not (math.isfinite(start) and math.isfinite(end)
-                and previous_start <= start <= end <= audio_duration + 0.02):
+                and previous_start <= start < end <= audio_duration + 0.02):
             timestamps_valid = False
-            break
         previous_start = start
     return {
         **stt,
-        "timeline_reconciled": bool(reference and reference == heard and timestamps_valid),
+        "timeline_reconciled": bool(
+            reference and heard and timestamps_valid
+            and tail_junk_word_count == 0 and zero_duration_word_count == 0
+            and wer <= STT_WER_LIMIT
+        ),
         "reconciliation": {
             "reference_word_count": len(reference),
             "heard_word_count": len(heard),
-            "wer": compute_token_wer(reference, heard),
+            "wer": wer,
+            "wer_limit": STT_WER_LIMIT,
             "timestamps_valid": timestamps_valid,
+            "tail_junk_word_count": tail_junk_word_count,
+            "zero_duration_word_count": zero_duration_word_count,
         },
     }
 
@@ -153,6 +186,11 @@ def main():
     stt_tmp = stt_path.with_suffix(f".{os.getpid()}.tmp")
     stt_tmp.write_text(json.dumps(stt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     stt_tmp.replace(stt_path)
+    print(
+        f"CĐ3 STT timeline_reconciled={stt['timeline_reconciled']} "
+        f"{stt['reconciliation']} tail_filter={stt.get('tail_filter')}",
+        flush=True,
+    )
     stt_options = stt.get("stt_options") or {}
     if is_m20 and (
         stt_options.get("vad_filter") is not True

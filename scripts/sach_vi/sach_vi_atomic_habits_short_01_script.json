@@ -1,0 +1,193 @@
+{
+  "title": "Tốt hơn 1% mỗi ngày: Lãi kép của thói quen nhỏ",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short 01",
+  "ep_id": "sach_vi_atomic_habits_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 39.9,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 108,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "research (Hub)",
+      "title": "book_brief:sach_vi_atomic_habits",
+      "note": "Sách còn bản quyền, chỉ diễn đạt lại luận điểm từ brief, không chép đoạn văn/câu trích. Brief ghi rõ 1% là minh họa cộng dồn, không hứa kết quả."
+    },
+    {
+      "type": "reference",
+      "publisher": "UC Berkeley Law Library",
+      "title": "Atomic Habits (mục lục)",
+      "url": "https://lawcat.berkeley.edu/record/1216718",
+      "note": "Nguồn mục lục theo book_brief."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026), tập dài liên quan https://youtu.be/dzrc9uwCnp0",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "research (Hub)",
+      "title": "book_brief:sach_vi_atomic_habits",
+      "note": "Sách còn bản quyền, chỉ diễn đạt lại luận điểm từ brief, không chép đoạn văn/câu trích. Brief ghi rõ 1% là minh họa cộng dồn, không hứa kết quả."
+    },
+    {
+      "type": "reference",
+      "publisher": "UC Berkeley Law Library",
+      "title": "Atomic Habits (mục lục)",
+      "url": "https://lawcat.berkeley.edu/record/1216718",
+      "note": "Nguồn mục lục theo book_brief."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026), tập dài liên quan https://youtu.be/dzrc9uwCnp0",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Atomic Habits",
+      "original": "Atomic Habits",
+      "tts": "A-tô-mic Ha-bít"
+    },
+    {
+      "name": "James Clear",
+      "original": "James Clear",
+      "tts": "Giêm-xơ Cli-ơ"
+    }
+  ],
+  "narration_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Một phần trăm nhỏ",
+      "start_sec": 0.0,
+      "end_sec": 3.7,
+      "t_start": 0.0,
+      "t_end": 3.7,
+      "duration_sec": 3.7,
+      "narration_display": "1% nghe rất nhỏ, sao một năm lại khác hẳn?",
+      "narration_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 1: nhân vật cel nhìn một ô vuông nhỏ xíu trên lịch, chữ hook lớn vùng trên: MỘT PHẦN TRĂM MỖI NGÀY?."
+    },
+    {
+      "beat": 2,
+      "section": "Ý của cuốn sách",
+      "start_sec": 3.7,
+      "end_sec": 10.7,
+      "t_start": 3.7,
+      "t_end": 10.7,
+      "duration_sec": 7.0,
+      "narration_display": "Trong Atomic Habits, James Clear nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn.",
+      "narration_tts": "Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 2: nhân vật đặt từng viên gạch nhỏ mỗi ngày, bức tường thấp dần cao lên theo chuyển động cel."
+    },
+    {
+      "beat": 3,
+      "section": "Minh họa toán học",
+      "start_sec": 10.7,
+      "end_sec": 21.4,
+      "t_start": 10.7,
+      "t_end": 21.4,
+      "duration_sec": 10.7,
+      "narration_display": "Nếu mỗi ngày tốt hơn 1%, sau 365 ngày phép nhân cho kết quả khoảng 37,8 lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa.",
+      "narration_tts": "Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 3: đường cong cel leo dần trên nền giấy, nhãn minh họa toán học hiện rõ, không hứa kết quả."
+    },
+    {
+      "beat": 4,
+      "section": "Bắt đầu hai phút",
+      "start_sec": 21.4,
+      "end_sec": 29.5,
+      "t_start": 21.4,
+      "t_end": 29.5,
+      "duration_sec": 8.1,
+      "narration_display": "Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày.",
+      "narration_tts": "Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 4: nhân vật mở sách đọc hai trang, đồng hồ cát nhỏ chạy, rồi đánh dấu lịch."
+    },
+    {
+      "beat": 5,
+      "section": "Bản sắc trước mục tiêu",
+      "start_sec": 29.5,
+      "end_sec": 35.8,
+      "t_start": 29.5,
+      "t_end": 35.8,
+      "duration_sec": 6.3,
+      "narration_display": "Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số.",
+      "narration_tts": "Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 5: nhân vật soi gương, hình phản chiếu đứng thẳng tự tin hơn, ánh sáng ấm dần."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 35.8,
+      "end_sec": 39.9,
+      "t_start": 35.8,
+      "t_end": 39.9,
+      "duration_sec": 4.1,
+      "narration_display": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
+      "narration_tts": "Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 6: hai khung cel cạnh nhau, giường ngủ và bàn học, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Tốt hơn 1% mỗi ngày: Lãi kép của thói quen nhỏ",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "1% nghe rất nhỏ, sao một năm lại khác hẳn?",
+      "cta_text": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?"
+    }
+  ],
+  "full_script": "1% nghe rất nhỏ, sao một năm lại khác hẳn? Trong Atomic Habits, James Clear nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn 1%, sau 365 ngày phép nhân cho kết quả khoảng 37,8 lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
+  "full_script_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
+  "cta_cue": {
+    "position": "Beat cuối (35.8-39.9s)",
+    "cta_cue_display": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
+    "cta_cue_tts": "Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
+    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
+  },
+  "hook_title": "1% nghe rất nhỏ, sao một năm lại khác hẳn?",
+  "written_by": "writer",
+  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "scout",
+  "brief_task_id": "10501",
+  "disclaimer": "Con số 1% là minh họa toán học cho hiệu ứng cộng dồn, không phải lời hứa kết quả.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12/M-21 dự kiến: cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts nếu có",
+    "gate6_sources": "sources + fact_check_sources đầy đủ, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
+    "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+  }
+}

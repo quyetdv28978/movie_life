@@ -188,6 +188,10 @@ def _ort_provider_report(tts: Any, engine: str) -> dict[str, Any]:
             f"(session_providers={session_providers}, available={available}); "
             "refusing to report GPU while running on CPU"
         )
+    if engine == "zerotts" and not all(
+        providers and providers[0] == "CUDAExecutionProvider" for providers in session_providers
+    ):
+        raise RuntimeError(f"{engine}: every ONNX session must prefer CUDA (session_providers={session_providers})")
     return report
 
 
@@ -197,7 +201,9 @@ def _ort_provider_report(tts: Any, engine: str) -> dict[str, Any]:
     volumes={CACHE_MOUNT: hf_volume},
     timeout=600,
     retries=0,
-    scaledown_window=60,
+    # A prior VieNeu/PyTorch call can leave its cuDNN loaded in the process,
+    # preventing ORT from loading the matching system cuDNN for ZeroTTS (#10901).
+    single_use_containers=True,
 )
 def synthesize_chunks(
     provider: str,

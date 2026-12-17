@@ -3,7 +3,6 @@ import hashlib
 import importlib.util
 import json
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -25,9 +24,40 @@ def probe(path):
     return json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path))
 
 
+def scan_frame_flicker(plan):
+    """Audit all adjacent frames within each shot, including one-frame dropouts."""
+    results = []
+    frame_size = 64*36*3
+    for index, segment in enumerate(plan["segments"]):
+        checkpoint = OUT/"_seg_ckpt"/f"seg_{index:02d}.mp4"
+        proc = subprocess.run([
+            "ffmpeg", "-nostdin", "-v", "error", "-threads", "2", "-i", checkpoint,
+            "-map", "0:v:0", "-an", "-filter_threads", "1", "-vf", "scale=64:36",
+            "-pix_fmt", "rgb24", "-threads:v", "1", "-f", "rawvideo", "-",
+        ], capture_output=True, check=True)
+        pixels = memoryview(proc.stdout)
+        means = [sum(pixels[i:i+frame_size])/frame_size for i in range(0,len(pixels),frame_size)]
+        n = segment["endFrame"]-segment["startFrame"]
+        if len(means) != n:
+            raise ValueError(f"{segment['id']}: decoded {len(means)} frames, expected {n}")
+        delta = [b-a for a,b in zip(means,means[1:])]
+        unstable = [{"frame":i+1, "time_in_shot_sec":round((i+1)/plan["fps"],3),
+                     "rgb_amp":round((abs(a)+abs(b))*.5,3)}
+                    for i,(a,b) in enumerate(zip(delta,delta[1:]))
+                    if a*b < 0 and min(abs(a),abs(b)) > 4.5]
+        results.append({"id":segment["id"], "frames":n, "unstable_frames":unstable})
+        print(f"Frame scan {segment['id']}: {n} frames, {len(unstable)} alternating jumps",flush=True)
+    worst = max((u["rgb_amp"] for row in results for u in row["unstable_frames"]), default=0.0)
+    return {"passed":worst==0.0, "worst_ab_rgb_amp":worst,
+            "frames_checked":sum(r["frames"] for r in results), "segments":results}
+
+
 def main():
     plan = json.loads((EP/"template_plan.json").read_text())
     report = json.loads((OUT/"modal_render_report.json").read_text())
+    rejected = OUT/"rejected_modal_plan_sha256"
+    if rejected.exists() and report["plan_sha256"] in rejected.read_text().splitlines():
+        raise ValueError("First Modal master held after visual detection of a dropout in beat12")
     clean = OUT/"m20_unburned.mp4"
     locked_ass = EP/plan["captionsAss"]
     expected_ass = plan["cd2Cd3Summary"]["assSha256"]
@@ -41,6 +71,11 @@ def main():
         raise ValueError("Modal source audit failed")
     if len(re.findall(r"\[2/2 RENDER\]", report["mix_log"])) != len(plan["segments"]):
         raise ValueError("Missing per-beat runReadcheck evidence")
+    scan = scan_frame_flicker(plan)
+    (OUT/"frame_flicker_audit.json").write_text(json.dumps(scan,ensure_ascii=False,indent=2)+"\n")
+    if not scan["passed"]:
+        failed = [row for row in scan["segments"] if row["unstable_frames"]]
+        raise ValueError(f"Per-frame anti-flicker check failed: {failed}")
     fps = plan["fps"]
     total_frames = round(plan["totalDurationSec"]*fps)
     clean_probe = probe(clean)
@@ -98,6 +133,7 @@ def main():
         "readcheck": {"aspect":"16:9", "segments_passed":len(plan["segments"]), "issues":0},
         "full_video_flicker_audit": {"passed":True,"worst_ab_rgb_amp":peak_flicker,
             "windows_checked":sum(row["windows_checked"] for row in all_flicker)},
+        "adjacent_frame_scan": scan,
         "format_probe": output_probe, "release_state": "HOLD Public",
     })
     temp_report = OUT/"render_report.json.tmp"

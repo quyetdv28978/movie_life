@@ -61,9 +61,7 @@ def make_scene(source, scene_type, original_title, shot):
     script = source[:source.index("</script>", source.index("script type=\"module\""))]
     script = script.replace('<html lang="en">', '<html lang="vi">')
     script = re.sub(r"<title>[^<]+</title>", f"<title>{shot['title']}</title>", script, count=1)
-    script = script.replace(original_title, shot["title"]).replace(
-        'const stage = new ExplainerStage({', 'const stage = new ExplainerStage({', 1
-    )
+    script = script.replace(original_title, shot["title"])
     # Retain the original drawing functions and set production data before they initialize.
     marker = 'import { ExplainerStage } from "/core/runtime/stage.js";'
     script = script.replace(marker, marker + "\nconst SHOT = " + json.dumps(shot, ensure_ascii=False) + ";")
@@ -72,6 +70,10 @@ def make_scene(source, scene_type, original_title, shot):
     if scene_type == "room":
         script = script.replace('stencil("B"', 'stencil(" "')
     elif scene_type == "board":
+        script = script.replace(
+            "  renderer.render(screen, ortho);",
+            "  renderer.render(screen, ortho);\n  if (st.captureMode) renderer.getContext().finish();",
+        )
         script = script.replace('const serif = \'Georgia, "Times New Roman", serif\';', 'const serif = \'"DejaVu Serif", serif\';')
         start = script.index("const ledgers =")
         end = script.index("const primary =", start)

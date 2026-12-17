@@ -168,6 +168,8 @@ frameShot((t,p,st)=>{
   if(world.canvas.width!==st.W || world.canvas.height!==st.H) renderer.setSize(st.W,st.H,false);
   backdrop(st,8,0);
   renderer.render(scene,camera);
+  // Finish ANGLE/EGL drawing before copying this frame into the 2D compositor.
+  if (st.captureMode) renderer.getContext().finish();
   st.ctx.drawImage(world.canvas,0,0,st.W,st.H);
   finish(st,8);
   const footer={"phê đỗ":"Quyển thi được phê đỗ","đánh hỏng":"Quyển thi bị đánh hỏng",

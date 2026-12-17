@@ -2,6 +2,7 @@ import ast
 import json
 from pathlib import Path
 import re
+import shutil
 from typing import Any
 
 import pytest
@@ -47,6 +48,28 @@ def test_run_modal_mix_has_v324_pacing_and_demo_copy_gates() -> None:
     assert "M-20 v3.24 HARD GATE 2" in src
     assert "crude rewrite forbidden by M-20" not in src
     assert re.search(r"overlap\s*>\s*0\.50", src)
+
+
+def test_render_core_uses_explainer_stage_viewport_without_changing_upstream(tmp_path) -> None:
+    runner = REPO / "infra/modal/run_modal_mix.py"
+    tree = ast.parse(runner.read_text(encoding="utf-8"))
+    helper = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
+                  and node.name == "prepare_render_core")
+    module = Path("runtime/physical-world.js")
+    namespace = {"Path": Path, "shutil": shutil, "PHYSICAL_WORLD_MODULE": module}
+    exec(compile(ast.Module(body=[helper], type_ignores=[]), str(runner), "exec"), namespace)
+
+    source = tmp_path / "upstream"
+    original = source / module
+    original.parent.mkdir(parents=True)
+    lookup = "const W = st.w || st.width || 1920;\nconst H = st.h || st.height || 1080;\n"
+    original.write_text(lookup * 2, encoding="utf-8")
+
+    staged = namespace["prepare_render_core"](source, tmp_path / "render")
+    result = (staged / module).read_text(encoding="utf-8")
+    assert result.count("st.w || st.width || st.W || 1920") == 2
+    assert result.count("st.h || st.height || st.H || 1080") == 2
+    assert original.read_text(encoding="utf-8") == lookup * 2
 
 
 def test_reconcile_stt_rejects_tail_missing_and_out_of_bounds_words(reconcile) -> None:

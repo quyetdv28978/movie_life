@@ -65,6 +65,21 @@ SEGMENT_TIMEOUT_SEC = 600
 SEGMENT_RESERVE_MULT = 4.5
 SEGMENT_RESERVE_BASE_SEC = 90.0
 PARALLEL_SEGMENT_THRESHOLD_SEC = 60.0
+PHYSICAL_WORLD_MODULE = "runtime/physical-world.js"
+
+
+def prepare_render_core(source: Path, destination: Path) -> Path:
+    """Adapt the upstream physical-world runtime without mutating the shared checkout."""
+    shutil.copytree(source, destination)
+    module = destination / PHYSICAL_WORLD_MODULE
+    text = module.read_text(encoding="utf-8")
+    for legacy, stage_dimension in (
+        ("st.w || st.width || 1920", "st.w || st.width || st.W || 1920"),
+        ("st.h || st.height || 1080", "st.h || st.height || st.H || 1080"),
+    ):
+        text = text.replace(legacy, stage_dimension)
+    module.write_text(text, encoding="utf-8")
+    return destination
 
 BASE_IMAGE = (
     modal.Image.from_registry("nvidia/opengl:1.2-glvnd-runtime-ubuntu22.04", add_python="3.11")
@@ -91,11 +106,13 @@ BASE_IMAGE = (
 )
 
 if modal.is_local():
+    _render_core_temp = tempfile.TemporaryDirectory(prefix="movie-life-render-core-")
+    RENDER_CORE = prepare_render_core(EXPLAINER_ROOT / "core", Path(_render_core_temp.name) / "core")
     BASE_IMAGE = (
         BASE_IMAGE
         .add_local_file(EXPLAINER_ROOT / "package.json", "/explainer/package.json")
         .add_local_file(EXPLAINER_ROOT / "mix_segments.mjs", "/explainer/mix_segments.mjs")
-        .add_local_dir(EXPLAINER_ROOT / "core", "/explainer/core")
+        .add_local_dir(RENDER_CORE, "/explainer/core")
         .add_local_dir(EXPLAINER_ROOT / "node_modules", "/explainer/node_modules")
     )
 
@@ -1408,6 +1425,7 @@ def main() -> None:
         plan_path, plan, include_master_wav=not use_parallel
     )
 
+    physical_world = (RENDER_CORE / PHYSICAL_WORLD_MODULE).read_bytes()
     queued_at = utc_now()
     wall_t0 = time.monotonic()
     out_mp4_target = (plan_path.parent / plan.get("outMp4", "out/mixed_master.mp4")).resolve()
@@ -1516,7 +1534,8 @@ def main() -> None:
             }
             input_sha = compute_segment_input_sha256(
                 idx, seg, segments, aspect, fps, capture_poster,
-                plan_path.name, project_files, seg_extra,
+                plan_path.name, project_files,
+                {**seg_extra, f"core/{PHYSICAL_WORLD_MODULE}": physical_world},
             )
             cached = (
                 None
@@ -1892,6 +1911,7 @@ def main() -> None:
         "duration_sec": total_dur,
         "render_mode": result.get("render_mode"),
         "plan_sha256": plan_sha256,
+        "physical_world_sha256": hashlib.sha256(physical_world).hexdigest(),
         "templates_mixed": [
             s.get("templateSlug") or f"cpp-3d-style-{(s.get('cpp3d') or {}).get('style', 'hook')}"
             for s in plan["segments"]

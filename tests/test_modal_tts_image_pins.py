@@ -51,7 +51,7 @@ class TestModalTtsImagePins(unittest.TestCase):
         # (CUDA 12.x any minor + cuDNN 9). Bump both together or neither.
         src = APP.read_text(encoding="utf-8")
         self.assertIn("nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04", src)
-        self.assertIn("onnxruntime-gpu==1.20.1", src)
+        self.assertIn("onnxruntime-gpu==1.20.2", src)
         self.assertNotIn("onnxruntime-gpu==1.32.0", src)
 
     def test_no_hardcoded_cuda_device_claim(self) -> None:
@@ -74,7 +74,7 @@ class TestOrtProviderReport(unittest.TestCase):
 
     def _install_fake_ort(self, available: list[str]) -> None:
         fake = types.ModuleType("onnxruntime")
-        fake.__version__ = "1.20.1"  # type: ignore[attr-defined]
+        fake.__version__ = "1.20.2"  # type: ignore[attr-defined]
         fake.get_available_providers = lambda: list(available)  # type: ignore[attr-defined]
         sys.modules["onnxruntime"] = fake
 
@@ -85,7 +85,7 @@ class TestOrtProviderReport(unittest.TestCase):
         )
         report = self.helpers["_ort_provider_report"](tts, "zerotts")
         self.assertEqual(report["actual_provider"], "CUDAExecutionProvider")
-        self.assertEqual(report["onnxruntime_version"], "1.20.1")
+        self.assertEqual(report["onnxruntime_version"], "1.20.2")
         self.assertIn("CUDAExecutionProvider", report["available_providers"])
 
     def test_cpu_fallback_fails_loud(self) -> None:

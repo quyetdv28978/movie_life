@@ -1,0 +1,174 @@
+{
+  "title": "Não trả lời trước khi bạn kịp nghĩ",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short 01",
+  "ep_id": "sach_vi_tu_duy_nhanh_cham_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 39.6,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 107,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout/research (Hub)",
+      "title": "book_brief:sach_vi_tu_duy_nhanh_cham_01",
+      "note": "Sách còn bản quyền (Thinking, Fast and Slow, Daniel Kahneman, 2011); chỉ diễn đạt lại từ brief, không trích văn. Brief: Hệ 1/Hệ 2 là ẩn dụ, không phải hai vùng não; cảm giác chắc chắn không phải bằng chứng."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout; không trình bày priming như sự thật đã chứng minh."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout/research (Hub)",
+      "title": "book_brief:sach_vi_tu_duy_nhanh_cham_01",
+      "note": "Sách còn bản quyền (Thinking, Fast and Slow, Daniel Kahneman, 2011); chỉ diễn đạt lại từ brief, không trích văn. Brief: Hệ 1/Hệ 2 là ẩn dụ, không phải hai vùng não; cảm giác chắc chắn không phải bằng chứng."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout; không trình bày priming như sự thật đã chứng minh."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Kahneman",
+      "original": "Kahneman",
+      "tts": "Ca-nơ-man"
+    }
+  ],
+  "narration_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Trả lời trước nghĩ",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Não bạn trả lời trước khi bạn kịp nghĩ?",
+      "narration_tts": "Não bạn trả lời trước khi bạn kịp nghĩ?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 1: nhân vật cel giật mình khi bong bóng câu trả lời bật ra trước, chữ hook lớn vùng trên: TRẢ LỜI TRƯỚC KHI NGHĨ?."
+    },
+    {
+      "beat": 2,
+      "section": "Hai chế độ tư duy",
+      "start_sec": 3.3,
+      "end_sec": 14.4,
+      "t_start": 3.3,
+      "t_end": 14.4,
+      "duration_sec": 11.1,
+      "narration_display": "Kahneman gọi đó là hai chế độ tư duy: Hệ 1 nhanh và tự động, Hệ 2 chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não.",
+      "narration_tts": "Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 2: hai nhân vật cel nhỏ, một chạy nhanh, một đi chậm cầm kính lúp, cùng bước trên một đường."
+    },
+    {
+      "beat": 3,
+      "section": "Nhanh để sống sót",
+      "start_sec": 14.4,
+      "end_sec": 21.4,
+      "t_start": 14.4,
+      "t_end": 21.4,
+      "duration_sec": 7.0,
+      "narration_display": "Hệ 1 giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu.",
+      "narration_tts": "Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 3: nhân vật né vật rơi trong tích tắc, chuyển động cel nhanh rồi chậm lại."
+    },
+    {
+      "beat": 4,
+      "section": "Dễ nhảy kết luận",
+      "start_sec": 21.4,
+      "end_sec": 28.1,
+      "t_start": 21.4,
+      "t_end": 28.1,
+      "duration_sec": 6.7,
+      "narration_display": "Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng.",
+      "narration_tts": "Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 4: nhân vật chỉ tay kết luận vội, tấm biển phía sau lật ra hình ảnh khác hẳn."
+    },
+    {
+      "beat": 5,
+      "section": "Chậm lại một bước",
+      "start_sec": 28.1,
+      "end_sec": 35.9,
+      "t_start": 28.1,
+      "t_end": 35.9,
+      "duration_sec": 7.8,
+      "narration_display": "Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác?",
+      "narration_tts": "Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 5: nhân vật dừng trước ngã ba, mở sổ kiểm tra, kính lúp soi từng dấu hiệu."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 35.9,
+      "end_sec": 39.6,
+      "t_start": 35.9,
+      "t_end": 39.6,
+      "duration_sec": 3.7,
+      "narration_display": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+      "narration_tts": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 6: hai lối đi cel, một lối chạy thẳng, một lối có biển dừng kiểm tra, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Não trả lời trước khi bạn kịp nghĩ",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Não bạn trả lời trước khi bạn kịp nghĩ?",
+      "cta_text": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?"
+    }
+  ],
+  "full_script": "Não bạn trả lời trước khi bạn kịp nghĩ? Kahneman gọi đó là hai chế độ tư duy: Hệ 1 nhanh và tự động, Hệ 2 chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ 1 giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+  "full_script_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+  "cta_cue": {
+    "position": "Beat cuối (35.9-39.6s)",
+    "cta_cue_display": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+    "cta_cue_tts": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
+  },
+  "hook_title": "Não bạn trả lời trước khi bạn kịp nghĩ?",
+  "written_by": "writer",
+  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "scout",
+  "brief_task_id": "10501",
+  "disclaimer": "Hệ 1 và Hệ 2 là ẩn dụ về hai chế độ tư duy, không phải hai vùng não riêng.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12/M-21 dự kiến: cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts nếu có",
+    "gate6_sources": "sources + fact_check_sources đầy đủ, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
+    "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+  }
+}

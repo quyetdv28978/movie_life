@@ -1,0 +1,181 @@
+{
+  "title": "Thêm lựa chọn, sao bạn lại không mua gì?",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short 01",
+  "ep_id": "sach_vi_nghich_ly_lua_chon_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 36.9,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 100,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "Journal of Personality and Social Psychology (Iyengar & Lepper, 2000)",
+      "title": "When Choice is Demotivating",
+      "url": "https://www.klimareporter.de/images/dokumente/2022/04/Iyengar__Lepper_2000.pdf",
+      "note": "Thí nghiệm mứt: bàn 24 vị có 60% người qua dừng lại, 3% số người dừng mua; bàn 6 vị có 40% dừng, 30% số người dừng mua. Cùng nguồn tập sach_vi_nghich_ly_lua_chon_mut đã ĐẠT."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "Journal of Personality and Social Psychology (Iyengar & Lepper, 2000)",
+      "title": "When Choice is Demotivating",
+      "url": "https://www.klimareporter.de/images/dokumente/2022/04/Iyengar__Lepper_2000.pdf",
+      "note": "Thí nghiệm mứt: bàn 24 vị có 60% người qua dừng lại, 3% số người dừng mua; bàn 6 vị có 40% dừng, 30% số người dừng mua. Cùng nguồn tập sach_vi_nghich_ly_lua_chon_mut đã ĐẠT."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10501 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Iyengar",
+      "original": "Iyengar",
+      "tts": "Ai-en-ga"
+    },
+    {
+      "name": "Lepper",
+      "original": "Lepper",
+      "tts": "Lép-pờ"
+    }
+  ],
+  "narration_tts": "Thêm lựa chọn, sao bạn lại không mua gì? Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị. Bàn hai mươi bốn vị hút người dừng lại nhiều hơn. Nhưng trong số người dừng, chỉ ba phần trăm mua. Bàn sáu vị, tới ba mươi phần trăm mua. Lựa chọn nhiều làm ta sợ chọn sai, so sánh mãi không xong, rồi trì hoãn luôn quyết định. Cách gỡ không phải bỏ hết lựa chọn, mà thu hẹp còn vài phương án tốt rồi mới quyết. Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Không mua gì",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Thêm lựa chọn, sao bạn lại không mua gì?",
+      "narration_tts": "Thêm lựa chọn, sao bạn lại không mua gì?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 1: nhân vật cel đứng trước kệ hàng khổng lồ, giỏ trống, chữ hook lớn vùng trên: THÊM LỰA CHỌN, KHÔNG MUA GÌ?."
+    },
+    {
+      "beat": 2,
+      "section": "Hai bàn mứt",
+      "start_sec": 3.3,
+      "end_sec": 10.3,
+      "t_start": 3.3,
+      "t_end": 10.3,
+      "duration_sec": 7.0,
+      "narration_display": "Năm 2000, Iyengar và Lepper đặt hai bàn nếm mứt: một bàn 24 vị, một bàn chỉ 6 vị.",
+      "narration_tts": "Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 2: hai bàn mứt cel hai phía, một bên chồng cao nhiều lọ, một bên gọn sáu lọ, nhân vật đi qua lại."
+    },
+    {
+      "beat": 3,
+      "section": "Dừng nhiều mua ít",
+      "start_sec": 10.3,
+      "end_sec": 18.8,
+      "t_start": 10.3,
+      "t_end": 18.8,
+      "duration_sec": 8.5,
+      "narration_display": "Bàn 24 vị hút người dừng lại nhiều hơn. Nhưng trong số người dừng, chỉ 3% mua. Bàn 6 vị, tới 30% mua.",
+      "narration_tts": "Bàn hai mươi bốn vị hút người dừng lại nhiều hơn. Nhưng trong số người dừng, chỉ ba phần trăm mua. Bàn sáu vị, tới ba mươi phần trăm mua.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 3: đám đông cel tụ quanh bàn nhiều lọ rồi tản đi tay không, phía bàn ít lọ người xách túi rời đi."
+    },
+    {
+      "beat": 4,
+      "section": "Sợ chọn sai",
+      "start_sec": 18.8,
+      "end_sec": 25.8,
+      "t_start": 18.8,
+      "t_end": 25.8,
+      "duration_sec": 7.0,
+      "narration_display": "Lựa chọn nhiều làm ta sợ chọn sai, so sánh mãi không xong, rồi trì hoãn luôn quyết định.",
+      "narration_tts": "Lựa chọn nhiều làm ta sợ chọn sai, so sánh mãi không xong, rồi trì hoãn luôn quyết định.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 4: nhân vật cầm hai lọ mứt, đầu quay qua lại, đồng hồ trên tường chạy nhanh."
+    },
+    {
+      "beat": 5,
+      "section": "Thu hẹp lựa chọn",
+      "start_sec": 25.8,
+      "end_sec": 32.8,
+      "t_start": 25.8,
+      "t_end": 32.8,
+      "duration_sec": 7.0,
+      "narration_display": "Cách gỡ không phải bỏ hết lựa chọn, mà thu hẹp còn vài phương án tốt rồi mới quyết.",
+      "narration_tts": "Cách gỡ không phải bỏ hết lựa chọn, mà thu hẹp còn vài phương án tốt rồi mới quyết.",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 5: kệ hàng thu gọn thành ba lọ sáng rõ, nhân vật mỉm cười bỏ một lọ vào giỏ."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 32.8,
+      "end_sec": 36.9,
+      "t_start": 32.8,
+      "t_end": 36.9,
+      "duration_sec": 4.1,
+      "narration_display": "Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+      "narration_tts": "Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 6: hai cánh cửa cel, một cửa ít biển chỉ dẫn, một cửa đầy biển, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Thêm lựa chọn, sao bạn lại không mua gì?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Thêm lựa chọn, sao bạn lại không mua gì?",
+      "cta_text": "Ít lựa chọn dễ sống hơn, hay ít tự do hơn?"
+    }
+  ],
+  "full_script": "Thêm lựa chọn, sao bạn lại không mua gì? Năm 2000, Iyengar và Lepper đặt hai bàn nếm mứt: một bàn 24 vị, một bàn chỉ 6 vị. Bàn 24 vị hút người dừng lại nhiều hơn. Nhưng trong số người dừng, chỉ 3% mua. Bàn 6 vị, tới 30% mua. Lựa chọn nhiều làm ta sợ chọn sai, so sánh mãi không xong, rồi trì hoãn luôn quyết định. Cách gỡ không phải bỏ hết lựa chọn, mà thu hẹp còn vài phương án tốt rồi mới quyết. Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+  "full_script_tts": "Thêm lựa chọn, sao bạn lại không mua gì? Năm hai nghìn, Ai-en-ga và Lép-pờ đặt hai bàn nếm mứt: một bàn hai mươi bốn vị, một bàn chỉ sáu vị. Bàn hai mươi bốn vị hút người dừng lại nhiều hơn. Nhưng trong số người dừng, chỉ ba phần trăm mua. Bàn sáu vị, tới ba mươi phần trăm mua. Lựa chọn nhiều làm ta sợ chọn sai, so sánh mãi không xong, rồi trì hoãn luôn quyết định. Cách gỡ không phải bỏ hết lựa chọn, mà thu hẹp còn vài phương án tốt rồi mới quyết. Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+  "cta_cue": {
+    "position": "Beat cuối (32.8-36.9s)",
+    "cta_cue_display": "Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+    "cta_cue_tts": "Ít lựa chọn dễ sống hơn, hay ít tự do hơn?",
+    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
+  },
+  "hook_title": "Thêm lựa chọn, sao bạn lại không mua gì?",
+  "written_by": "writer",
+  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "scout",
+  "brief_task_id": "10501",
+  "disclaimer": "Một thí nghiệm trong một bối cảnh bán lẻ; không khẳng định mọi lựa chọn nhiều đều xấu.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12/M-21 dự kiến: cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
+    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts nếu có",
+    "gate6_sources": "sources + fact_check_sources đầy đủ, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
+    "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+  }
+}

@@ -38,6 +38,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "a2707387aef2c124d636f3117221cd126a467f55aebe2d448b24d694dc30ef40",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -73,6 +74,7 @@
       "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
       "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
       "sourceLines": 1103,
+      "adaptedSceneSha256": "0e0abde6d4175e76ef3680437ec67579b4e6b76fb9d15c81f0648a936026115c",
       "preservedSourceLines": 1098,
       "minPreservedLines": 938,
       "beatMap": [
@@ -108,6 +110,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "ce65054ec115bdf3d491f1818e2447f325b50a503dc4ff1add31b5942fab536e",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -143,6 +146,7 @@
       "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
       "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
       "sourceLines": 1103,
+      "adaptedSceneSha256": "8e8c6eb6c996e273cc8b9de903216459dcbe125d83b1c90d91131d17361c2e33",
       "preservedSourceLines": 1098,
       "minPreservedLines": 938,
       "beatMap": [
@@ -178,6 +182,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "46462d8ed5ea8e81d5d20416efd8bcdb35e1c4edf4a7f532743c1092063537c2",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -213,6 +218,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "811859980e683859feb82bc837f14c8a9802e0663280c7b5d582171a4a483992",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -248,6 +254,7 @@
       "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
       "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
       "sourceLines": 1103,
+      "adaptedSceneSha256": "f20e3dc5bb8020486066f7e858729cb1459ebe38f5dd3988dca911e3100263ed",
       "preservedSourceLines": 1098,
       "minPreservedLines": 938,
       "beatMap": [
@@ -283,6 +290,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "a924c69da1902d40d8df558f6db538cde4daef89423f817ec65e7b1c82fb1f5e",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -318,6 +326,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "b815ea08af80828ce6ee480bae28453b8335432cc8ce9ee657be35e5e4be8dfa",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -353,6 +362,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "398f5d403ce0a254928f705b87b5d6106e5350e2c063932200e5fff318e2be9a",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -388,6 +398,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "72355d325c29b85c1fb99312cd999cb7d6de24b3f29e3e0e9dd61db1c248edb7",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -423,6 +434,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "c5a2510e9eab9fd508964b496ae5e8c7bc85868dc92224b4f91e57194f0c9d96",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -458,6 +470,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "b11f01108a052407a129832be33536dd5f611860d0a6784309b6b726d6f18fa8",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -493,6 +506,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "4a6f46b5b9471bc521b67a265cb5181eac107bcb30eac8a4d82a5cbb85cc0c7b",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -528,6 +542,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "0a646da7d0636bd8c707acba750e71882c85d3bb9352caaf115d1e9caf78f948",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -563,6 +578,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "0e5e8ac2b0e5344031699b25cded6d9343c87e1b4de0db4b9bbbbb353d9913e2",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -598,6 +614,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "4b38e2a402661f73c2164e757339204e03fcc35073fd2d63b860714dd12d120f",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -633,6 +650,7 @@
       "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
       "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
       "sourceLines": 1103,
+      "adaptedSceneSha256": "5ddde1b69f6fc0a3b63667d8a78798ed21c5d10a2bf3458cd361875a804a0199",
       "preservedSourceLines": 1098,
       "minPreservedLines": 938,
       "beatMap": [
@@ -668,6 +686,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "cca2e90fbe8c4f75afe01b2dfb75358874489d62283f0fe236bd90f61de5999a",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -703,6 +722,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "a8b027cee7639b3a612ff2b608c7fa82acb94982f24e48d206546fb0f6ed65d0",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -738,6 +758,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "693dfc490d454868a33bd942688829cf38cb49b35324ea02e4fd0c3fe5883c72",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -773,6 +794,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "a627f92a78f47763ecfdd50e71f17a4f240459c679cf8365aa112500f6a8d846",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -808,6 +830,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "30be36da21a628147ad7c44c156ed7a76bfbb21d6b4583b54d475a07e37b325f",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -843,6 +866,7 @@
       "templateSource": "styles/mindset-minimal-ink/demo/index.html",
       "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
       "sourceLines": 718,
+      "adaptedSceneSha256": "cd07e436ae08bb2122e6296f5fe3fe015dde4030ba31d4a8981dc9d601784fc5",
       "preservedSourceLines": 712,
       "minPreservedLines": 611,
       "beatMap": [
@@ -878,6 +902,7 @@
       "templateSource": "styles/mindset-minimal-ink/demo/index.html",
       "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
       "sourceLines": 718,
+      "adaptedSceneSha256": "2e58233a4005c1e825159f6215274a6ceaa6b11e910e71f06e01d0509cc4ef0a",
       "preservedSourceLines": 712,
       "minPreservedLines": 611,
       "beatMap": [
@@ -913,6 +938,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "b3c0ebc32eac1985a855d8ffd6abf15a3d9d435255222f3656b7b358cb3a05da",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -948,6 +974,7 @@
       "templateSource": "styles/mindset-minimal-ink/demo/index.html",
       "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
       "sourceLines": 718,
+      "adaptedSceneSha256": "d2b29dc73ed770f3023ae07b7d5fa81665f9132132a10648dee03a7e2b5d7680",
       "preservedSourceLines": 712,
       "minPreservedLines": 611,
       "beatMap": [
@@ -983,6 +1010,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "b4681896e6721b755645ce1b6a132ce46d9f71bfa804065072e05d1d3b694a8f",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -1018,6 +1046,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "162face4de1cd6a5c187565253b850b5a00a2f018a54fdca429742e5cf217039",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -1053,6 +1082,7 @@
       "templateSource": "styles/mindset-minimal-ink/demo/index.html",
       "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
       "sourceLines": 718,
+      "adaptedSceneSha256": "afc78649d45cdd9943e3f83e30fa818bfa1011cf5d9fd1d2bc913f5ed1d61bcb",
       "preservedSourceLines": 712,
       "minPreservedLines": 611,
       "beatMap": [
@@ -1088,6 +1118,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "3afbe9627e07e20ce78f08f60ff981bcafe90b8dac5ca2430e4959163b60368c",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -1123,6 +1154,7 @@
       "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
       "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
       "sourceLines": 1103,
+      "adaptedSceneSha256": "d549ee350b078e1d2581d9ce40232265c2a489f200896a7f51956aaca712d186",
       "preservedSourceLines": 1098,
       "minPreservedLines": 938,
       "beatMap": [
@@ -1158,6 +1190,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "794efadf39157b1b72e2cb6e1c31b4128ff5880ba0c78029cfeb68375bd54da8",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -1193,6 +1226,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "5c6885e01607e2766c4d594b66abec560aa92aba93cd9f8a85a7d5a7f0bdc9cd",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -1228,6 +1262,7 @@
       "templateSource": "styles/fern-3d-crime-room/demo/index.html",
       "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
       "sourceLines": 1204,
+      "adaptedSceneSha256": "bf48b20bf8d33cbc37945c711a4350efd812f02db0e42ce1b8d721164de05ade",
       "preservedSourceLines": 1198,
       "minPreservedLines": 1024,
       "beatMap": [
@@ -1263,6 +1298,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "0570f1f8f3189b8eb7092d80a86d8bf65aa744bba83e15d0c787d89b153b65fb",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -1298,6 +1334,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "93749d877b4e2f9df641508f24d6b928d691ac8ad636b8398cbef00a18b80351",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -1333,6 +1370,7 @@
       "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
       "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
       "sourceLines": 791,
+      "adaptedSceneSha256": "337060d225594e318f6da7a8220f50e4e86bf8ca0818dacd4a75800db4f88707",
       "preservedSourceLines": 786,
       "minPreservedLines": 673,
       "beatMap": [
@@ -1368,6 +1406,7 @@
       "templateSource": "styles/magnates-corkboard/demo/index.html",
       "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
       "sourceLines": 1205,
+      "adaptedSceneSha256": "24d07422ea8979eff435b8d8d91fda6b6341f4da083508cc5a28caca3947fe0a",
       "preservedSourceLines": 1190,
       "minPreservedLines": 1025,
       "beatMap": [
@@ -1403,6 +1442,7 @@
       "templateSource": "styles/mindset-minimal-ink/demo/index.html",
       "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
       "sourceLines": 718,
+      "adaptedSceneSha256": "4ac44747bc72468d38b509ed42e4850f7e796e9f70197c353d57c7d493f211a3",
       "preservedSourceLines": 712,
       "minPreservedLines": 611,
       "beatMap": [

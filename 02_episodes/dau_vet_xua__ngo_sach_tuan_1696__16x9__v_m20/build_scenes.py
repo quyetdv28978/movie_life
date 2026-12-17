@@ -157,6 +157,7 @@ def main():
             "timelineStartSec": start/FPS, "timelineEndSec": end/FPS,
             "startFrame": start, "endFrame": end, "templateSource": source_rel,
             "templateSha256": digest(source_path.read_bytes()), "sourceLines": len(original_lines),
+            "adaptedSceneSha256": digest(html.encode("utf-8")),
             "preservedSourceLines": kept, "minPreservedLines": minimum,
             "beatMap": [{"beat": i+1, "globalStartSec": start/FPS, "globalEndSec": end/FPS}],
             "vietnameseDataMapping": {**shot, "visual": visual, "forbiddenSourceLiterals": [demo_title]},

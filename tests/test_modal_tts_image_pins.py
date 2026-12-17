@@ -100,6 +100,17 @@ class TestOrtProviderReport(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.helpers["_ort_provider_report"](tts, "korva-tts")
 
+    def test_zerotts_rejects_one_cpu_only_session(self) -> None:
+        self._install_fake_ort(["CUDAExecutionProvider", "CPUExecutionProvider"])
+        tts = types.SimpleNamespace(
+            sessions=[
+                _FakeSession(["CUDAExecutionProvider", "CPUExecutionProvider"]),
+                _FakeSession(["CPUExecutionProvider"]),
+            ]
+        )
+        with self.assertRaisesRegex(RuntimeError, "every ONNX session must prefer CUDA"):
+            self.helpers["_ort_provider_report"](tts, "zerotts")
+
     def test_korva_active_provider_attribute(self) -> None:
         self._install_fake_ort(["CUDAExecutionProvider", "CPUExecutionProvider"])
         tts = types.SimpleNamespace(

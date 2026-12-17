@@ -371,6 +371,32 @@ def synthesize_chunks(
     return result
 
 
+def _filter_stt_words(
+    words: list[dict[str, Any]], audio_duration: float,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    tail_start = len(words)
+    while tail_start and words[tail_start - 1]["start"] >= audio_duration:
+        tail_start -= 1
+
+    # Inspect the original timestamps before discarding zero-duration words.
+    # A run of four words inside 120 ms at the tail can include a fake word
+    # with positive duration after several words on the same timestamp.
+    for i in range(tail_start - 4, -1, -1):
+        start = words[i]["start"]
+        if start < audio_duration - 0.5 or i + 4 < tail_start:
+            break
+        if max(word["end"] for word in words[i:i + 4]) - start <= 0.12:
+            tail_start = i
+
+    kept = [word for word in words[:tail_start] if not word["end"] <= word["start"]]
+    return kept, {
+        "removed_tail_word_count": len(words) - tail_start,
+        "removed_nonpositive_duration_word_count": sum(
+            word["end"] <= word["start"] for word in words
+        ),
+    }
+
+
 @app.function(
     image=gpu_image,
     gpu="T4",
@@ -408,6 +434,9 @@ def transcribe_phowhisper(
                 "error",
                 "-i",
                 str(wav_path),
+                "-af",
+                "areverse,silenceremove=start_periods=1:start_duration=0.02:"
+                "start_threshold=-42dB:start_silence=0.03,areverse",
                 "-ac",
                 "1",
                 "-ar",
@@ -425,22 +454,23 @@ def transcribe_phowhisper(
             compute_type="float16",
             download_root=f"{CACHE_MOUNT}/hf",
         )
+        stt_options = {
+            "vad_filter": True,
+            "condition_on_previous_text": False,
+            "no_speech_threshold": 0.6,
+        }
         segments, info = model.transcribe(
             audio_np,
             language=language,
             beam_size=beam_size,
             word_timestamps=True,
-            vad_filter=True,
             vad_parameters={"min_silence_duration_ms": 350, "threshold": 0.45},
-            condition_on_previous_text=False,
-            no_speech_threshold=0.6,
+            **stt_options,
         )
         words: list[dict[str, Any]] = []
-        seg_texts: list[str] = []
         for seg in segments:
             if float(getattr(seg, "no_speech_prob", 0.0) or 0.0) > 0.65:
                 continue
-            seg_texts.append(seg.text.strip())
             for w in getattr(seg, "words", None) or []:
                 token = (w.word or "").strip()
                 if token:
@@ -452,9 +482,9 @@ def transcribe_phowhisper(
                         }
                     )
 
+    words, tail_filter = _filter_stt_words(words, len(audio_np) / 16000)
     elapsed = round(time.monotonic() - t0, 2)
     audio_dur = round(float(getattr(info, "duration", 0.0)), 3)
-    transcript = " ".join(t for t in seg_texts if t).strip()
     hf_volume.commit()
 
     return {
@@ -464,11 +494,14 @@ def transcribe_phowhisper(
         "model_id": model_id,
         "compute_type": "float16",
         "timeline_reconciled": False,
+        "stt_options": stt_options,
+        "tail_silence_trimmed": True,
+        "tail_filter": tail_filter,
         "status": "ok",
         "audio_duration_sec": audio_dur,
         "elapsed_sec": elapsed,
         "rtf": round(elapsed / audio_dur, 3) if audio_dur > 0 else None,
         "word_count": len(words),
-        "transcript": transcript,
+        "transcript": " ".join(word["word"] for word in words),
         "words": words,
     }

@@ -58,11 +58,12 @@ gpu_image = (
         # must not upgrade tokenizers back to 1.0.0.
         # onnxruntime-gpu pin (#10547): PyPI ORT >=1.27 is built for CUDA 13
         # (1.32.0 needs libcublasLt.so.13) and 1.21-1.26 need CUDA >=12.8, so
-        # neither loads on this CUDA 12.4.1 image. 1.20.1 is the last line
+        # neither loads on this CUDA 12.4.1 image. 1.20.2 is the last line
+        # (the earlier patch pin did not exist on PyPI, #10650)
         # built for CUDA 12.x (any minor) + cuDNN 9, matching this image and
         # keeping VieNeu (PyTorch) / PhoWhisper (CTranslate2, CUDA 12) as-is.
         # Do not bump ORT without also bumping the base image CUDA.
-        "pip install --no-cache-dir onnxruntime-gpu==1.20.1 transformers safetensors 'tokenizers>=0.20,<0.22'",
+        "pip install --no-cache-dir onnxruntime-gpu==1.20.2 transformers safetensors 'tokenizers>=0.20,<0.22'",
     )
     .env(
         {

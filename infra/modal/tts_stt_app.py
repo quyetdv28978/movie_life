@@ -430,10 +430,16 @@ def transcribe_phowhisper(
             language=language,
             beam_size=beam_size,
             word_timestamps=True,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 350, "threshold": 0.45},
+            condition_on_previous_text=False,
+            no_speech_threshold=0.6,
         )
         words: list[dict[str, Any]] = []
         seg_texts: list[str] = []
         for seg in segments:
+            if float(getattr(seg, "no_speech_prob", 0.0) or 0.0) > 0.65:
+                continue
             seg_texts.append(seg.text.strip())
             for w in getattr(seg, "words", None) or []:
                 token = (w.word or "").strip()

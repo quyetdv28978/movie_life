@@ -1,0 +1,192 @@
+{
+  "title": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+  "series": "Địa Kinh Tế",
+  "episode": "Short 01",
+  "ep_id": "dia_kinh_te_chip_short_01",
+  "format": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 40.4,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 109,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "EE Times",
+      "title": "The Silicon Hegemon",
+      "url": "https://www.eetimes.com/the-silicon-hegemon/",
+      "note": "Bài ngành 16/12/2026: đầu 2026 Đài Loan sản xuất khoảng 92% chip logic tiên tiến nhất thế giới (5 nanomet trở xuống), TSMC ở trung tâm. Kịch bản không chốt con số này trong lời kể vì định nghĩa tiên tiến khác nhau giữa nguồn."
+    },
+    {
+      "type": "reference",
+      "publisher": "TSN Media",
+      "title": "Taiwan Held 69% of Advanced Chip Capacity",
+      "url": "https://tsnmedia.org/taiwan-advanced-chips-explainer/",
+      "note": "Đối chiếu caveat: báo cáo SIA/BCG tháng 5/2024 cho Đài Loan 69% công suất logic dưới 10 nanomet năm 2022; phần trăm lệch mạnh theo định nghĩa node/công suất/doanh thu, nên lời kể viết định tính."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh. Bản đồ sơ đồ, tránh biên giới tranh chấp."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "EE Times",
+      "title": "The Silicon Hegemon",
+      "url": "https://www.eetimes.com/the-silicon-hegemon/",
+      "note": "Bài ngành 16/12/2026: đầu 2026 Đài Loan sản xuất khoảng 92% chip logic tiên tiến nhất thế giới (5 nanomet trở xuống), TSMC ở trung tâm. Kịch bản không chốt con số này trong lời kể vì định nghĩa tiên tiến khác nhau giữa nguồn."
+    },
+    {
+      "type": "reference",
+      "publisher": "TSN Media",
+      "title": "Taiwan Held 69% of Advanced Chip Capacity",
+      "url": "https://tsnmedia.org/taiwan-advanced-chips-explainer/",
+      "note": "Đối chiếu caveat: báo cáo SIA/BCG tháng 5/2024 cho Đài Loan 69% công suất logic dưới 10 nanomet năm 2022; phần trăm lệch mạnh theo định nghĩa node/công suất/doanh thu, nên lời kể viết định tính."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh. Bản đồ sơ đồ, tránh biên giới tranh chấp."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "TSMC",
+      "original": "TSMC",
+      "tts": "ti-ét-em-xi"
+    }
+  ],
+  "narration_tts": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn? Đài Loan làm phần lớn chip logic tiên tiến nhất thế giới, loại chip trong điện thoại và máy chủ trí tuệ nhân tạo. Ở trung tâm là ti-ét-em-xi, hãng gia công chip cho nhiều thương hiệu lớn thay vì bán điện thoại của riêng mình. Tập trung một nơi giúp giỏi và rẻ hơn, nhưng một gián đoạn ở đó có thể lan ra toàn cầu. Vì vậy nhiều nước đang mời nhà máy chip về gần mình hơn, dù xây và vận hành rất tốn kém. Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Đảo giữ nhịp điện thoại",
+      "start_sec": 0.0,
+      "end_sec": 3.7,
+      "t_start": 0.0,
+      "t_end": 3.7,
+      "duration_sec": 3.7,
+      "narration_display": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+      "narration_tts": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: bản đồ sơ đồ dọc một hòn đảo phát sáng nối tia sáng tới chiếc điện thoại lớn, chữ hook lớn vùng trên, không vẽ biên giới tranh chấp."
+    },
+    {
+      "beat": 2,
+      "section": "Phần lớn chip tiên tiến",
+      "start_sec": 3.7,
+      "end_sec": 12.6,
+      "t_start": 3.7,
+      "t_end": 12.6,
+      "duration_sec": 8.9,
+      "narration_display": "Đài Loan làm phần lớn chip logic tiên tiến nhất thế giới, loại chip trong điện thoại và máy chủ trí tuệ nhân tạo.",
+      "narration_tts": "Đài Loan làm phần lớn chip logic tiên tiến nhất thế giới, loại chip trong điện thoại và máy chủ trí tuệ nhân tạo.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: sơ đồ nhà máy chip trên đảo, wafer tròn sáng chạy trên băng chuyền, tia nối tới điện thoại và máy chủ."
+    },
+    {
+      "beat": 3,
+      "section": "Một công ty trung tâm",
+      "start_sec": 12.6,
+      "end_sec": 20.7,
+      "t_start": 12.6,
+      "t_end": 20.7,
+      "duration_sec": 8.1,
+      "narration_display": "Ở trung tâm là TSMC, hãng gia công chip cho nhiều thương hiệu lớn thay vì bán điện thoại của riêng mình.",
+      "narration_tts": "Ở trung tâm là ti-ét-em-xi, hãng gia công chip cho nhiều thương hiệu lớn thay vì bán điện thoại của riêng mình.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: sơ đồ mạng lưới động: một nhà máy trung tâm nhận bản thiết kế từ nhiều logo trừu tượng, trả ra con chip hoàn chỉnh."
+    },
+    {
+      "beat": 4,
+      "section": "Tập trung là rủi ro",
+      "start_sec": 20.7,
+      "end_sec": 28.5,
+      "t_start": 20.7,
+      "t_end": 28.5,
+      "duration_sec": 7.8,
+      "narration_display": "Tập trung một nơi giúp giỏi và rẻ hơn, nhưng một gián đoạn ở đó có thể lan ra toàn cầu.",
+      "narration_tts": "Tập trung một nơi giúp giỏi và rẻ hơn, nhưng một gián đoạn ở đó có thể lan ra toàn cầu.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: bản đồ sơ đồ tia sáng từ đảo chớp tắt, điện thoại và máy chủ khắp nơi hiện dấu hỏi chờ chip."
+    },
+    {
+      "beat": 5,
+      "section": "Đang chia nhà máy ra",
+      "start_sec": 28.5,
+      "end_sec": 36.3,
+      "t_start": 28.5,
+      "t_end": 36.3,
+      "duration_sec": 7.8,
+      "narration_display": "Vì vậy nhiều nước đang mời nhà máy chip về gần mình hơn, dù xây và vận hành rất tốn kém.",
+      "narration_tts": "Vì vậy nhiều nước đang mời nhà máy chip về gần mình hơn, dù xây và vận hành rất tốn kém.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: bản đồ sơ đồ thế giới đơn giản, các nhà máy chip nhỏ bật sáng ở nhiều khu vực, đường nối mới vẽ dần."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 36.3,
+      "end_sec": 40.4,
+      "t_start": 36.3,
+      "t_end": 40.4,
+      "duration_sec": 4.1,
+      "narration_display": "Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+      "narration_tts": "Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: sơ đồ tách hai nhánh: một nhà máy trong nước và mạng lưới nhà máy nhiều nơi, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+      "cta_text": "Tự sản xuất trong nước, hay chia nhà máy khắp nơi?"
+    }
+  ],
+  "full_script": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn? Đài Loan làm phần lớn chip logic tiên tiến nhất thế giới, loại chip trong điện thoại và máy chủ trí tuệ nhân tạo. Ở trung tâm là TSMC, hãng gia công chip cho nhiều thương hiệu lớn thay vì bán điện thoại của riêng mình. Tập trung một nơi giúp giỏi và rẻ hơn, nhưng một gián đoạn ở đó có thể lan ra toàn cầu. Vì vậy nhiều nước đang mời nhà máy chip về gần mình hơn, dù xây và vận hành rất tốn kém. Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+  "full_script_tts": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn? Đài Loan làm phần lớn chip logic tiên tiến nhất thế giới, loại chip trong điện thoại và máy chủ trí tuệ nhân tạo. Ở trung tâm là ti-ét-em-xi, hãng gia công chip cho nhiều thương hiệu lớn thay vì bán điện thoại của riêng mình. Tập trung một nơi giúp giỏi và rẻ hơn, nhưng một gián đoạn ở đó có thể lan ra toàn cầu. Vì vậy nhiều nước đang mời nhà máy chip về gần mình hơn, dù xây và vận hành rất tốn kém. Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+  "cta_cue": {
+    "position": "Beat cuối (36.3-40.4s)",
+    "cta_cue_display": "Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+    "cta_cue_tts": "Tự sản xuất trong nước, hay chia nhà máy khắp nơi?",
+    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Một hòn đảo giữ nhịp chiếc điện thoại của bạn?",
+  "written_by": "writer",
+  "ref": "Scout #10505 (17/12/2026) Brief Shorts Địa Kinh Tế, đính chính #10511",
+  "style": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10505",
+  "disclaimer": "Chưa xác minh số hiện hành, research chốt: tỷ lệ phần trăm chip tiên tiến lệch theo định nghĩa nguồn nên lời kể chỉ nói phần lớn, không chốt một con số.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS quangminh (đính chính #10511, không dùng Ngọc Linh)",
+    "Format: Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook lời+hình 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Bản đồ sơ đồ, tránh biên giới tranh chấp",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Chưa xác minh số hiện hành, research chốt: tỷ lệ phần trăm chip tiên tiến lệch theo định nghĩa nguồn nên lời kể chỉ nói phần lớn, không chốt một con số."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources kèm URL thật; số chưa chắc viết định tính, ghi rõ chưa xác minh",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không graphic, không khẳng định giá chắc chắn tăng",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

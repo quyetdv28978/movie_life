@@ -1,0 +1,183 @@
+{
+  "title": "Một eo biển hẹp giữ giá xăng của bạn?",
+  "series": "Địa Kinh Tế",
+  "episode": "Short 01",
+  "ep_id": "dia_kinh_te_malacca_short_01",
+  "format": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 39.1,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 106,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "U.S. Energy Information Administration (EIA)",
+      "title": "2024 World Oil Transit Chokepoints",
+      "url": "https://permanent.fdlp.gov/gpo240000/2024_wotc.pdf",
+      "note": "Cập nhật 25/6/2024: Malacca nối Ấn Độ Dương với Thái Bình Dương, tuyến biển ngắn nhất giữa nhà cung cấp Trung Đông và thị trường Đông/Đông Nam Á; ước tính 23,7 triệu thùng dầu mỗi ngày năm 2023, điểm nghẽn dầu lớn nhất thế giới theo lưu lượng. Số ghi kèm năm 2023, không phải số hiện hành."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn của scout; giọng ZeroTTS quangminh theo rules_movie_life v3.21 M-21/M-22, không dùng Ngọc Linh."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "U.S. Energy Information Administration (EIA)",
+      "title": "2024 World Oil Transit Chokepoints",
+      "url": "https://permanent.fdlp.gov/gpo240000/2024_wotc.pdf",
+      "note": "Cập nhật 25/6/2024: Malacca nối Ấn Độ Dương với Thái Bình Dương, tuyến biển ngắn nhất giữa nhà cung cấp Trung Đông và thị trường Đông/Đông Nam Á; ước tính 23,7 triệu thùng dầu mỗi ngày năm 2023, điểm nghẽn dầu lớn nhất thế giới theo lưu lượng. Số ghi kèm năm 2023, không phải số hiện hành."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn của scout; giọng ZeroTTS quangminh theo rules_movie_life v3.21 M-21/M-22, không dùng Ngọc Linh."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Malacca",
+      "original": "Malacca",
+      "tts": "Ma-lắc-ca"
+    },
+    {
+      "name": "EIA",
+      "original": "EIA",
+      "tts": "i-ai-ây"
+    }
+  ],
+  "narration_tts": "Một eo biển hẹp giữ giá xăng của bạn? Ma-lắc-ca nối Ấn Độ Dương với Thái Bình Dương, là tuyến biển ngắn nhất từ Trung Đông tới Đông và Đông Nam Á. I-ai-ây ước tính năm hai nghìn hai mươi ba có khoảng hai mươi ba phẩy bảy triệu thùng dầu qua đây mỗi ngày, lớn nhất trong các điểm nghẽn dầu. Nếu eo biển tắc, tàu phải vòng qua eo khác xa hơn, tốn thêm thời gian và nhiên liệu. Chi phí vận chuyển tăng có thể lan tới giá nhiên liệu và hàng hóa, nhưng mức nào còn tùy thị trường. Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Eo biển giữ giá xăng",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Một eo biển hẹp giữ giá xăng của bạn?",
+      "narration_tts": "Một eo biển hẹp giữ giá xăng của bạn?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: bản đồ sơ đồ dọc zoom nhanh vào eo biển Malacca giữa hai mảng đất liền không nhãn biên giới, tàu dầu chấm sáng xếp hàng qua khe hẹp, chữ hook lớn vùng trên."
+    },
+    {
+      "beat": 2,
+      "section": "Tuyến ngắn nhất Á châu",
+      "start_sec": 3.3,
+      "end_sec": 11.8,
+      "t_start": 3.3,
+      "t_end": 11.8,
+      "duration_sec": 8.5,
+      "narration_display": "Malacca nối Ấn Độ Dương với Thái Bình Dương, là tuyến biển ngắn nhất từ Trung Đông tới Đông và Đông Nam Á.",
+      "narration_tts": "Ma-lắc-ca nối Ấn Độ Dương với Thái Bình Dương, là tuyến biển ngắn nhất từ Trung Đông tới Đông và Đông Nam Á.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: bản đồ sơ đồ động: đường cong sáng chạy từ Trung Đông qua Malacca tới Đông Á, các cảng đích bật sáng lần lượt."
+    },
+    {
+      "beat": 3,
+      "section": "Lưu lượng dầu rất lớn",
+      "start_sec": 11.8,
+      "end_sec": 19.9,
+      "t_start": 11.8,
+      "t_end": 19.9,
+      "duration_sec": 8.1,
+      "narration_display": "EIA ước tính năm 2023 có khoảng 23,7 triệu thùng dầu qua đây mỗi ngày, lớn nhất trong các điểm nghẽn dầu.",
+      "narration_tts": "I-ai-ây ước tính năm hai nghìn hai mươi ba có khoảng hai mươi ba phẩy bảy triệu thùng dầu qua đây mỗi ngày, lớn nhất trong các điểm nghẽn dầu.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: sơ đồ cột động so sánh các điểm nghẽn, cột Malacca vươn cao nhất, nhãn nguồn EIA và năm hiện rõ vùng an toàn."
+    },
+    {
+      "beat": 4,
+      "section": "Tắc là phải vòng xa",
+      "start_sec": 19.9,
+      "end_sec": 26.9,
+      "t_start": 19.9,
+      "t_end": 26.9,
+      "duration_sec": 7.0,
+      "narration_display": "Nếu eo biển tắc, tàu phải vòng qua eo khác xa hơn, tốn thêm thời gian và nhiên liệu.",
+      "narration_tts": "Nếu eo biển tắc, tàu phải vòng qua eo khác xa hơn, tốn thêm thời gian và nhiên liệu.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: dòng tàu trên bản đồ sơ đồ đổi hướng vòng xuống phía nam, đồng hồ và giọt nhiên liệu chạy tăng dần."
+    },
+    {
+      "beat": 5,
+      "section": "Chi phí có thể lan ra",
+      "start_sec": 26.9,
+      "end_sec": 35.0,
+      "t_start": 26.9,
+      "t_end": 35.0,
+      "duration_sec": 8.1,
+      "narration_display": "Chi phí vận chuyển tăng có thể lan tới giá nhiên liệu và hàng hóa, nhưng mức nào còn tùy thị trường.",
+      "narration_tts": "Chi phí vận chuyển tăng có thể lan tới giá nhiên liệu và hàng hóa, nhưng mức nào còn tùy thị trường.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: sơ đồ chuỗi lan truyền động: tàu dầu, kho cảng, xe bồn, cột xăng, dấu hỏi lớn trên nhãn giá."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 35.0,
+      "end_sec": 39.1,
+      "t_start": 35.0,
+      "t_end": 39.1,
+      "duration_sec": 4.1,
+      "narration_display": "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+      "narration_tts": "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: bản đồ sơ đồ tách hai nhánh: tuyến vòng xa và đường kênh giả định nét đứt, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Một eo biển hẹp giữ giá xăng của bạn?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Một eo biển hẹp giữ giá xăng của bạn?",
+      "cta_text": "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?"
+    }
+  ],
+  "full_script": "Một eo biển hẹp giữ giá xăng của bạn? Malacca nối Ấn Độ Dương với Thái Bình Dương, là tuyến biển ngắn nhất từ Trung Đông tới Đông và Đông Nam Á. EIA ước tính năm 2023 có khoảng 23,7 triệu thùng dầu qua đây mỗi ngày, lớn nhất trong các điểm nghẽn dầu. Nếu eo biển tắc, tàu phải vòng qua eo khác xa hơn, tốn thêm thời gian và nhiên liệu. Chi phí vận chuyển tăng có thể lan tới giá nhiên liệu và hàng hóa, nhưng mức nào còn tùy thị trường. Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+  "full_script_tts": "Một eo biển hẹp giữ giá xăng của bạn? Ma-lắc-ca nối Ấn Độ Dương với Thái Bình Dương, là tuyến biển ngắn nhất từ Trung Đông tới Đông và Đông Nam Á. I-ai-ây ước tính năm hai nghìn hai mươi ba có khoảng hai mươi ba phẩy bảy triệu thùng dầu qua đây mỗi ngày, lớn nhất trong các điểm nghẽn dầu. Nếu eo biển tắc, tàu phải vòng qua eo khác xa hơn, tốn thêm thời gian và nhiên liệu. Chi phí vận chuyển tăng có thể lan tới giá nhiên liệu và hàng hóa, nhưng mức nào còn tùy thị trường. Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+  "cta_cue": {
+    "position": "Beat cuối (35.0-39.1s)",
+    "cta_cue_display": "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+    "cta_cue_tts": "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Một eo biển hẹp giữ giá xăng của bạn?",
+  "written_by": "writer",
+  "ref": "Scout #10505 (17/12/2026) Brief Shorts Địa Kinh Tế, đính chính #10511",
+  "style": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10505",
+  "disclaimer": "Số lưu lượng là ước tính EIA năm 2023; tác động giá xăng chỉ nêu khả năng (có thể), không khẳng định chắc chắn.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS quangminh (đính chính #10511, không dùng Ngọc Linh)",
+    "Format: Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook lời+hình 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Bản đồ sơ đồ, tránh biên giới tranh chấp",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Số lưu lượng là ước tính EIA năm 2023; tác động giá xăng chỉ nêu khả năng (có thể), không khẳng định chắc chắn."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources kèm URL thật; số chưa chắc viết định tính, ghi rõ chưa xác minh",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không graphic, không khẳng định giá chắc chắn tăng",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

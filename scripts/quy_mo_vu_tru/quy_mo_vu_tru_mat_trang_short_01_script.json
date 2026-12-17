@@ -1,0 +1,204 @@
+{
+  "title": "Nếu Mặt Trăng biến mất: Đêm đầu tiên ra sao?",
+  "series": "Quy Mô Vũ Trụ",
+  "episode": "Short 01",
+  "ep_id": "quy_mo_vu_tru_mat_trang_short_01",
+  "format": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 41.4,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 112,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "Tides",
+      "url": "https://science.nasa.gov/moon/tides",
+      "note": "Mặt Trăng là ảnh hưởng lớn nhất lên thủy triều; Mặt Trời có lực tạo triều nhỏ hơn một nửa của Mặt Trăng. Vì vậy thủy triều giảm mạnh chứ không mất hẳn."
+    },
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "10 Things: What We Learn About Earth By Studying the Moon",
+      "url": "https://science.nasa.gov/solar-system/moon/10-things-what-we-learn-about-earth-by-studying-the-moon/",
+      "note": "Mặt Trăng giữ độ nghiêng trục Trái Đất ổn định; không có nó Trái Đất dao động mạnh hơn, ảnh hưởng khí hậu dài hạn."
+    },
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "Top Moon Questions",
+      "url": "https://science.nasa.gov/moon/top-moon-questions",
+      "note": "Không có Mặt Trăng, Trái Đất dao động trục nhiều hơn và thủy triều đại dương thay đổi lớn."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10506 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn của scout; nói thận trọng thủy triều và trục dài hạn."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "Tides",
+      "url": "https://science.nasa.gov/moon/tides",
+      "note": "Mặt Trăng là ảnh hưởng lớn nhất lên thủy triều; Mặt Trời có lực tạo triều nhỏ hơn một nửa của Mặt Trăng. Vì vậy thủy triều giảm mạnh chứ không mất hẳn."
+    },
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "10 Things: What We Learn About Earth By Studying the Moon",
+      "url": "https://science.nasa.gov/solar-system/moon/10-things-what-we-learn-about-earth-by-studying-the-moon/",
+      "note": "Mặt Trăng giữ độ nghiêng trục Trái Đất ổn định; không có nó Trái Đất dao động mạnh hơn, ảnh hưởng khí hậu dài hạn."
+    },
+    {
+      "type": "reference",
+      "publisher": "NASA Science",
+      "title": "Top Moon Questions",
+      "url": "https://science.nasa.gov/moon/top-moon-questions",
+      "note": "Không có Mặt Trăng, Trái Đất dao động trục nhiều hơn và thủy triều đại dương thay đổi lớn."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10506 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn của scout; nói thận trọng thủy triều và trục dài hạn."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "NASA",
+      "original": "NASA",
+      "tts": "Na-sa"
+    }
+  ],
+  "narration_tts": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao? Đêm đầu tiên sẽ tối hơn hẳn vì không còn ánh trăng phản chiếu. Nhưng Trái Đất không lập tức lật trục hay mất hết thủy triều. Mặt Trăng là lực chính gây thủy triều, nên thủy triều sẽ yếu đi rõ rệt ở nhiều bờ biển. Nhưng Mặt Trời vẫn gây thủy triều, với lực tạo triều nhỏ hơn một nửa của Mặt Trăng, nên biển vẫn lên xuống. Chuyện trục Trái Đất dao động mạnh và mùa màng xáo trộn là rủi ro dài hạn, không phải biến cố ngay đêm đầu. Thủy triều mất trước, hay mùa màng loạn trước?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Đêm đầu tiên",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao?",
+      "narration_tts": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao?",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: khung dọc: Mặt Trăng tròn trên biển đêm mờ dần rồi biến mất, sóng vẫn chuyển động, chữ hook lớn vùng trên: MẤT MẶT TRĂNG?."
+    },
+    {
+      "beat": 2,
+      "section": "Tối hơn hẳn",
+      "start_sec": 3.3,
+      "end_sec": 13.3,
+      "t_start": 3.3,
+      "t_end": 13.3,
+      "duration_sec": 10.0,
+      "narration_display": "Đêm đầu tiên sẽ tối hơn hẳn vì không còn ánh trăng phản chiếu. Nhưng Trái Đất không lập tức lật trục hay mất hết thủy triều.",
+      "narration_tts": "Đêm đầu tiên sẽ tối hơn hẳn vì không còn ánh trăng phản chiếu. Nhưng Trái Đất không lập tức lật trục hay mất hết thủy triều.",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: bầu trời đêm tối dần, sao hiện rõ hơn, đường chân trời biển vẫn có sóng vỗ nhịp chậm."
+    },
+    {
+      "beat": 3,
+      "section": "Thủy triều yếu đi",
+      "start_sec": 13.3,
+      "end_sec": 20.7,
+      "t_start": 13.3,
+      "t_end": 20.7,
+      "duration_sec": 7.4,
+      "narration_display": "Mặt Trăng là lực chính gây thủy triều, nên thủy triều sẽ yếu đi rõ rệt ở nhiều bờ biển.",
+      "narration_tts": "Mặt Trăng là lực chính gây thủy triều, nên thủy triều sẽ yếu đi rõ rệt ở nhiều bờ biển.",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: sơ đồ 2D Trái Đất với hai bướu nước lớn thu nhỏ dần khi Mặt Trăng biến mất, bờ biển lộ bãi cát rộng hơn."
+    },
+    {
+      "beat": 4,
+      "section": "Mặt Trời vẫn kéo",
+      "start_sec": 20.7,
+      "end_sec": 29.2,
+      "t_start": 20.7,
+      "t_end": 29.2,
+      "duration_sec": 8.5,
+      "narration_display": "Nhưng Mặt Trời vẫn gây thủy triều, với lực tạo triều nhỏ hơn một nửa của Mặt Trăng, nên biển vẫn lên xuống.",
+      "narration_tts": "Nhưng Mặt Trời vẫn gây thủy triều, với lực tạo triều nhỏ hơn một nửa của Mặt Trăng, nên biển vẫn lên xuống.",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: Mặt Trời xa phía trái kéo một bướu nước nhỏ hơn trên Trái Đất, sóng nhỏ vẫn lên xuống theo nhịp."
+    },
+    {
+      "beat": 5,
+      "section": "Trục là dài hạn",
+      "start_sec": 29.2,
+      "end_sec": 38.1,
+      "t_start": 29.2,
+      "t_end": 38.1,
+      "duration_sec": 8.9,
+      "narration_display": "Chuyện trục Trái Đất dao động mạnh và mùa màng xáo trộn là rủi ro dài hạn, không phải biến cố ngay đêm đầu.",
+      "narration_tts": "Chuyện trục Trái Đất dao động mạnh và mùa màng xáo trộn là rủi ro dài hạn, không phải biến cố ngay đêm đầu.",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: trục Trái Đất nghiêng ổn định rồi dao động chậm qua nhiều vòng quay tăng tốc thời gian, lịch mùa lật nhanh ở góc khung."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 38.1,
+      "end_sec": 41.4,
+      "t_start": 38.1,
+      "t_end": 41.4,
+      "duration_sec": 3.3,
+      "narration_display": "Thủy triều mất trước, hay mùa màng loạn trước?",
+      "narration_tts": "Thủy triều mất trước, hay mùa màng loạn trước?",
+      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai khung dọc chia đôi: sóng biển nhỏ một bên, cánh đồng bốn mùa đổi màu một bên, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Nếu Mặt Trăng biến mất: Đêm đầu tiên ra sao?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao?",
+      "cta_text": "Thủy triều mất trước, hay mùa màng loạn trước?"
+    }
+  ],
+  "full_script": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao? Đêm đầu tiên sẽ tối hơn hẳn vì không còn ánh trăng phản chiếu. Nhưng Trái Đất không lập tức lật trục hay mất hết thủy triều. Mặt Trăng là lực chính gây thủy triều, nên thủy triều sẽ yếu đi rõ rệt ở nhiều bờ biển. Nhưng Mặt Trời vẫn gây thủy triều, với lực tạo triều nhỏ hơn một nửa của Mặt Trăng, nên biển vẫn lên xuống. Chuyện trục Trái Đất dao động mạnh và mùa màng xáo trộn là rủi ro dài hạn, không phải biến cố ngay đêm đầu. Thủy triều mất trước, hay mùa màng loạn trước?",
+  "full_script_tts": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao? Đêm đầu tiên sẽ tối hơn hẳn vì không còn ánh trăng phản chiếu. Nhưng Trái Đất không lập tức lật trục hay mất hết thủy triều. Mặt Trăng là lực chính gây thủy triều, nên thủy triều sẽ yếu đi rõ rệt ở nhiều bờ biển. Nhưng Mặt Trời vẫn gây thủy triều, với lực tạo triều nhỏ hơn một nửa của Mặt Trăng, nên biển vẫn lên xuống. Chuyện trục Trái Đất dao động mạnh và mùa màng xáo trộn là rủi ro dài hạn, không phải biến cố ngay đêm đầu. Thủy triều mất trước, hay mùa màng loạn trước?",
+  "cta_cue": {
+    "position": "Beat cuối (38.1-41.4s)",
+    "cta_cue_display": "Thủy triều mất trước, hay mùa màng loạn trước?",
+    "cta_cue_tts": "Thủy triều mất trước, hay mùa màng loạn trước?",
+    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Mất Mặt Trăng, đêm đầu tiên sẽ ra sao?",
+  "written_by": "writer",
+  "ref": "Scout #10506 (17/12/2026), đính chính #10511, rules_movie_life v3.21 M-21/M-22",
+  "style": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10506",
+  "disclaimer": "Tình huống giả định; tác động trục và khí hậu là dài hạn, không xảy ra ngay đêm đầu.",
+  "compliance_notes": [
+    "M-21/M-22 ZeroTTS giahuy (đính chính #10511)",
+    "So sánh quy mô vũ trụ động dọc 9:16, 25-45 giây, một ý, hook 2-3 giây đầu, kết hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Không slideshow tĩnh, không 3D Flow; C++ 3D hook chỉ nếu AGY chốt sau, visual_prompt ghi motion 2D",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "NASA có phiên âm Na-sa",
+    "gate6_sources": "nguồn NASA URL thật đã kiểm, số làm tròn ghi khoảng",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm/graphic",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

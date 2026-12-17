@@ -1,0 +1,202 @@
+{
+  "title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
+  "series": "Địa Kinh Tế",
+  "episode": "Short 01",
+  "ep_id": "dia_kinh_te_panama_short_01",
+  "format": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 36.6,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 99,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "primary_via_industry",
+      "publisher": "Panama Canal Authority (ACP) qua Safety4Sea",
+      "title": "Panama Canal to reduce Neopanamax draft following record-low rainfall",
+      "url": "https://safety4sea.com/panama-canal-to-reduce-neopanamax-draft-following-record-low-rainfall/",
+      "note": "Đăng 4/12/2026, dẫn Advisory to Shipping A-44-2026 của ACP ngày 2/12/2026: tháng 11/2026 khô nhất trong hồ sơ thủy văn; từ 27/12/2026 mớn nước tối đa Neopanamax giảm 50 xuống 49 feet; lượt qua kênh hiện 34 mỗi ngày. Research đối chiếu nguyên văn ACP khi duyệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Argus Media",
+      "title": "Panama Canal to cut max draft on El Nino effects",
+      "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2912701-panama-canal-to-cut-max-draft-on-el-nino-effects",
+      "note": "Đối chiếu độc lập cùng thông báo ACP: hồ Gatun xuống thấp, giảm mớn nước từ 27/12, lượt qua kênh giữ 34 mỗi ngày."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary_via_industry",
+      "publisher": "Panama Canal Authority (ACP) qua Safety4Sea",
+      "title": "Panama Canal to reduce Neopanamax draft following record-low rainfall",
+      "url": "https://safety4sea.com/panama-canal-to-reduce-neopanamax-draft-following-record-low-rainfall/",
+      "note": "Đăng 4/12/2026, dẫn Advisory to Shipping A-44-2026 của ACP ngày 2/12/2026: tháng 11/2026 khô nhất trong hồ sơ thủy văn; từ 27/12/2026 mớn nước tối đa Neopanamax giảm 50 xuống 49 feet; lượt qua kênh hiện 34 mỗi ngày. Research đối chiếu nguyên văn ACP khi duyệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Argus Media",
+      "title": "Panama Canal to cut max draft on El Nino effects",
+      "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2912701-panama-canal-to-cut-max-draft-on-el-nino-effects",
+      "note": "Đối chiếu độc lập cùng thông báo ACP: hồ Gatun xuống thấp, giảm mớn nước từ 27/12, lượt qua kênh giữ 34 mỗi ngày."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
+      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Panama",
+      "original": "Panama",
+      "tts": "Pa-na-ma"
+    },
+    {
+      "name": "Gatun",
+      "original": "Gatun",
+      "tts": "Ga-tun"
+    },
+    {
+      "name": "Neopanamax",
+      "original": "Neopanamax",
+      "tts": "Nê-ô-pa-na-mắc"
+    }
+  ],
+  "narration_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thiếu mưa tàu xếp hàng",
+      "start_sec": 0.0,
+      "end_sec": 3.3,
+      "t_start": 0.0,
+      "t_end": 3.3,
+      "duration_sec": 3.3,
+      "narration_display": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
+      "narration_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: bản đồ sơ đồ dọc kênh đào cắt ngang eo đất, mây mưa tan dần, tàu xếp hàng hai đầu kênh, chữ hook lớn vùng trên."
+    },
+    {
+      "beat": 2,
+      "section": "Kênh chạy bằng nước ngọt",
+      "start_sec": 3.3,
+      "end_sec": 10.7,
+      "t_start": 3.3,
+      "t_end": 10.7,
+      "duration_sec": 7.4,
+      "narration_display": "Kênh đào Panama không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Gatun để nâng và hạ tàu.",
+      "narration_tts": "Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: sơ đồ cắt dọc động: tàu vào âu, nước hồ chảy vào nâng tàu lên mặt hồ rồi hạ xuống phía biển bên kia."
+    },
+    {
+      "beat": 3,
+      "section": "Tháng khô kỷ lục",
+      "start_sec": 10.7,
+      "end_sec": 18.5,
+      "t_start": 10.7,
+      "t_end": 18.5,
+      "duration_sec": 7.8,
+      "narration_display": "Cơ quan kênh đào cho biết tháng 11 năm 2026 là tháng khô nhất trong hồ sơ thủy văn của họ.",
+      "narration_tts": "Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: sơ đồ hồ Gatun cạn dần theo vạch mực nước, biểu tượng mưa gạch chéo, nhãn tháng hiện rõ."
+    },
+    {
+      "beat": 4,
+      "section": "Giảm mớn nước tàu lớn",
+      "start_sec": 18.5,
+      "end_sec": 26.3,
+      "t_start": 18.5,
+      "t_end": 26.3,
+      "duration_sec": 7.8,
+      "narration_display": "Từ cuối tháng 12, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn.",
+      "narration_tts": "Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: sơ đồ tàu container bớt hàng trên boong, vạch mớn nước hạ xuống, tàu lướt chậm qua âu."
+    },
+    {
+      "beat": 5,
+      "section": "Ba mươi bốn lượt ngày",
+      "start_sec": 26.3,
+      "end_sec": 33.3,
+      "t_start": 26.3,
+      "t_end": 33.3,
+      "duration_sec": 7.0,
+      "narration_display": "Hiện kênh giữ khoảng 34 lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
+      "narration_tts": "Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: bản đồ sơ đồ hai đầu kênh, bộ đếm lượt tàu chạy, hàng tàu chờ nhích từng chiếc vào âu."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 33.3,
+      "end_sec": 36.6,
+      "t_start": 33.3,
+      "t_end": 36.6,
+      "duration_sec": 3.3,
+      "narration_display": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+      "narration_tts": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: bản đồ sơ đồ tách hai nhánh: kênh đào có cổng giới hạn và tuyến biển vòng xa, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
+      "cta_text": "Giới hạn tàu qua kênh, hay tìm tuyến khác?"
+    }
+  ],
+  "full_script": "Thiếu mưa ở Panama làm tàu biển xếp hàng? Kênh đào Panama không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Gatun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng 11 năm 2026 là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng 12, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng 34 lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+  "full_script_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+  "cta_cue": {
+    "position": "Beat cuối (33.3-36.6s)",
+    "cta_cue_display": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+    "cta_cue_tts": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
+  "written_by": "writer",
+  "ref": "Scout #10505 (17/12/2026) Brief Shorts Địa Kinh Tế, đính chính #10511",
+  "style": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10505",
+  "disclaimer": "Số liệu theo thông báo ACP đầu tháng 12/2026 qua nguồn ngành; tình hình mực nước thay đổi theo mùa mưa, research chốt số mới nhất trước khi đăng.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS quangminh (đính chính #10511, không dùng Ngọc Linh)",
+    "Format: Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook lời+hình 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Bản đồ sơ đồ, tránh biên giới tranh chấp",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Số liệu theo thông báo ACP đầu tháng 12/2026 qua nguồn ngành; tình hình mực nước thay đổi theo mùa mưa, research chốt số mới nhất trước khi đăng."
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources kèm URL thật; số chưa chắc viết định tính, ghi rõ chưa xác minh",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không graphic, không khẳng định giá chắc chắn tăng",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

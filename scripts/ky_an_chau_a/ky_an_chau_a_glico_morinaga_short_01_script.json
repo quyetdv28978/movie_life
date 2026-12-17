@@ -1,0 +1,224 @@
+{
+  "title": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 01",
+  "ep_id": "ky_an_chau_a_glico_morinaga_short_01",
+  "format": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 37.0,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 100,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung không vượt dossier tập dài đã duyệt."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung không vượt dossier tập dài đã duyệt."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Glico",
+      "original": "Glico",
+      "tts": "Gờ-li-cô"
+    },
+    {
+      "name": "Morinaga",
+      "original": "Morinaga",
+      "tts": "Mô-ri-na-ga"
+    }
+  ],
+  "narration_tts": "Kẻ tống tiền viết thư thách thức cả cảnh sát? Năm một nghìn chín trăm tám mươi bốn, chủ tịch hãng kẹo Gờ-li-cô bị đưa khỏi nhà. Kẻ bắt cóc đòi tiền chuộc rất lớn. Nhưng tiền chuộc không được trả, cũng không có ai đến lấy. Vụ việc đổi hướng hoàn toàn. Thay vào đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn, ký tên Quái nhân hai mươi mốt khuôn mặt. Kẹo bị đặt chất độc gây hoang mang cả nước. May mắn không ai chết, nhưng cũng không ai bị bắt. Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thư thách thức cảnh sát",
+      "start_sec": 0.0,
+      "end_sec": 3.7,
+      "t_start": 0.0,
+      "t_end": 3.7,
+      "duration_sec": 3.7,
+      "narration_display": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+      "narration_tts": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: phong bì thư rơi xuống bàn tòa soạn, dấu mực đỏ, chữ hook lớn vùng trên: THƯ THÁCH THỨC CẢNH SÁT?."
+    },
+    {
+      "beat": 2,
+      "section": "Đêm bắt cóc chủ tịch",
+      "start_sec": 3.7,
+      "end_sec": 10.7,
+      "t_start": 3.7,
+      "t_end": 10.7,
+      "duration_sec": 7.0,
+      "narration_display": "Năm 1984, chủ tịch hãng kẹo Glico bị đưa khỏi nhà. Kẻ bắt cóc đòi tiền chuộc rất lớn.",
+      "narration_tts": "Năm một nghìn chín trăm tám mươi bốn, chủ tịch hãng kẹo Gờ-li-cô bị đưa khỏi nhà. Kẻ bắt cóc đòi tiền chuộc rất lớn.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: căn nhà yên tĩnh ban đêm, cửa mở hé, đèn hành lang chớp nhẹ, không cảnh bạo lực cận."
+    },
+    {
+      "beat": 3,
+      "section": "Không ai đến lấy",
+      "start_sec": 10.7,
+      "end_sec": 17.4,
+      "t_start": 10.7,
+      "t_end": 17.4,
+      "duration_sec": 6.7,
+      "narration_display": "Nhưng tiền chuộc không được trả, cũng không có ai đến lấy. Vụ việc đổi hướng hoàn toàn.",
+      "narration_tts": "Nhưng tiền chuộc không được trả, cũng không có ai đến lấy. Vụ việc đổi hướng hoàn toàn.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: túi tiền đặt giữa bãi trống, máy quay quay vòng, không một bóng người tiến lại."
+    },
+    {
+      "beat": 4,
+      "section": "Hơn trăm lá thư",
+      "start_sec": 17.4,
+      "end_sec": 25.9,
+      "t_start": 17.4,
+      "t_end": 25.9,
+      "duration_sec": 8.5,
+      "narration_display": "Thay vào đó, hơn 140 lá thư thách thức gửi tới cảnh sát và tòa soạn, ký tên Quái nhân 21 khuôn mặt.",
+      "narration_tts": "Thay vào đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn, ký tên Quái nhân hai mươi mốt khuôn mặt.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: chồng thư cao dần trên bàn điều tra, từng phong bì đóng dấu ngày tháng."
+    },
+    {
+      "beat": 5,
+      "section": "Không ai bị bắt",
+      "start_sec": 25.9,
+      "end_sec": 33.7,
+      "t_start": 25.9,
+      "t_end": 33.7,
+      "duration_sec": 7.8,
+      "narration_display": "Kẹo bị đặt chất độc gây hoang mang cả nước. May mắn không ai chết, nhưng cũng không ai bị bắt.",
+      "narration_tts": "Kẹo bị đặt chất độc gây hoang mang cả nước. May mắn không ai chết, nhưng cũng không ai bị bắt.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: kệ hàng siêu thị trống dần, biển thu hồi sản phẩm, người dân đứng nhìn từ xa."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 33.7,
+      "end_sec": 37.0,
+      "t_start": 33.7,
+      "t_end": 37.0,
+      "duration_sec": 3.3,
+      "narration_display": "Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+      "narration_tts": "Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: sân khấu tối với một phong bì dưới ánh đèn duy nhất, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+      "cta_text": "Hắn muốn tiền, hay muốn cả nước nhìn mình?"
+    }
+  ],
+  "full_script": "Kẻ tống tiền viết thư thách thức cả cảnh sát? Năm 1984, chủ tịch hãng kẹo Glico bị đưa khỏi nhà. Kẻ bắt cóc đòi tiền chuộc rất lớn. Nhưng tiền chuộc không được trả, cũng không có ai đến lấy. Vụ việc đổi hướng hoàn toàn. Thay vào đó, hơn 140 lá thư thách thức gửi tới cảnh sát và tòa soạn, ký tên Quái nhân 21 khuôn mặt. Kẹo bị đặt chất độc gây hoang mang cả nước. May mắn không ai chết, nhưng cũng không ai bị bắt. Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+  "full_script_tts": "Kẻ tống tiền viết thư thách thức cả cảnh sát? Năm một nghìn chín trăm tám mươi bốn, chủ tịch hãng kẹo Gờ-li-cô bị đưa khỏi nhà. Kẻ bắt cóc đòi tiền chuộc rất lớn. Nhưng tiền chuộc không được trả, cũng không có ai đến lấy. Vụ việc đổi hướng hoàn toàn. Thay vào đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn, ký tên Quái nhân hai mươi mốt khuôn mặt. Kẹo bị đặt chất độc gây hoang mang cả nước. May mắn không ai chết, nhưng cũng không ai bị bắt. Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+  "cta_cue": {
+    "position": "Beat cuối (33.7-37.0s)",
+    "cta_cue_display": "Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+    "cta_cue_tts": "Hắn muốn tiền, hay muốn cả nước nhìn mình?",
+    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
+  },
+  "hook_title": "Kẻ tống tiền viết thư thách thức cả cảnh sát?",
+  "written_by": "writer",
+  "ref": "Scout #10502 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10502",
+  "disclaimer": "Không khẳng định danh tính hay động cơ của nhóm ký tên Quái nhân 21 khuôn mặt; không mô tả cách chế chất độc.",
+  "compliance_notes": [
+    "M-11 VieNeu Thanh Bình",
+    "M-12/M-21/M-22: Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Dossier/book: dossier tập dài ky_an_chau_a_glico_morinaga_21_khuon_mat đã qua research (NPA + báo độc lập)",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources từ dossier/tập dài đã duyệt + brief scout",
+    "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+  }
+}

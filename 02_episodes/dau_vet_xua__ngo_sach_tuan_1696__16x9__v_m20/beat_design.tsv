@@ -1,0 +1,40 @@
+01	room	Quyển thi bị can thiệp	trường thi	phê đỗ	Quyển thi và bút son trên bàn chấm, vệt son xuất hiện ở cao trào.
+02	map	Hai vụ việc cách nhau hơn ba thế kỷ	Tuyên Quang	Thanh Hóa	Nối hai địa danh, hiện mốc 2026 và 1696 như phép liên hệ của bài báo.
+03	room	Khoa thi Hương · Bính Tý 1696	trường thi	toàn cảnh	Lướt qua các gian lều có vách phên, thấp thoáng phủ chúa ở viễn cảnh.
+04	map	Tam Sơn · Đông Ngàn	Tam Sơn	Thăng Long	Định vị quê Ngô Sách Tuân tại vùng Bắc Ninh ngày nay.
+05	board	Ngô Sách Tuân đỗ tiến sĩ	năm 1676	Hữu thị lang Bộ Lại	Hồ sơ học vị 1676 nối sang thẻ chức vụ Bộ Lại.
+06	board	Từ Bộ Lại đến Đô ngự sử	năm 1694	Đô ngự sử	Hồ sơ được chuyển giữa hai cột chức vụ, ghi rõ giáng chức.
+07	map	Thạch Khê · Đông Sơn	Thạch Khê	Thanh Hóa	Từ xứ Thanh đi vào điểm quê Lê Hy, hiển thị mốc đỗ 1664.
+08	dossier	Bản kỷ tục biên · Quyển 19	sử biên niên	1663–1675	Mở tập sử đóng gáy dây, hiện dải năm phần Lê Hy biên soạn.
+09	dossier	Lê Hy hoàn thành lời tựa	bút mực	Tháng 11 · 1697	Bút và nghiên trên tờ tựa, vệt mực hiện dần dưới máy quay.
+10	board	Lời tố thiếu bằng chứng	Lê Thuyên	Tô Hinh	Đường chỉ nối hai hồ sơ bổ nhiệm, dừng ở thẻ lời tố chưa đủ chứng cứ.
+11	room	Cuộc gặp trước khi đi Thanh Hóa	phủ chúa	cửa phủ	Máy quay luồn qua cửa gỗ vào bàn tiếp khách trong phủ.
+12	room	Dấu riêng trên quyển thi	trường thi	giấy đóng quyển	Dùng hai quyển giấy dó khác mép gấp và dải phách rời để minh họa đầu mối.
+13	board	Một lời nhận gửi gắm	Ngô Sách Tuân	Động cơ chưa rõ	Nối thẻ người gửi và người nhận, giấy về động cơ giữ trạng thái bỏ ngỏ.
+14	room	Rọc phách để giấu tên	trường thi	rọc phách	Dải phách trượt rời khỏi quyển trước khi bài đến bàn chấm.
+15	room	Bài đã bị đánh hỏng	trường thi	đánh hỏng	Chiếu rõ quyển bị loại giữa hai chồng giấy, bút dừng lại.
+16	room	Bài hỏng được phê đỗ	trường thi	phê đỗ	Quyển chuyển về chồng phê đỗ, bút son hạ xuống trên chính quyển đó.
+17	board	Ngô Hải biết việc sửa bài	Ngô Hải	Không tố giác	Sơ đồ đưa thẻ phát hiện đến dấu niêm, tượng trưng việc giấu kín.
+18	map	Phan Tự Cường dâng tâu	Thanh Hóa	Thăng Long	Tuyến công văn từ xứ Thanh về phủ chúa, ghi tên người dâng tâu.
+19	room	Triều đình họp bàn	phủ chúa	tấu trình	Đặt tờ tâu ở giữa bàn đại sảnh; dần lộ ba hồ sơ trách nhiệm.
+20	dossier	Án giảo đối với Ngô Sách Tuân	án thư	Ngô Sách Tuân	Giở án thư có tên Ngô Sách Tuân, ánh sáng chỉ rọi văn bản.
+21	board	Ngô Hải bị bãi chức	Ngô Hải	Giám khảo và phúc khảo	Tách thẻ bãi chức và các thẻ bị phạt thành hai nhóm.
+22	board	Phan Tự Cường được thăng chức	Phan Tự Cường	Thiêm đô ngự sử	Mở thẻ kết quả phong chức cạnh phong tấu của người phát giác.
+23	board	Cha con Lê Hy không bị xét tội	Lê Hy	Con trai Lê Hy	Hai thẻ nằm ngoài nhóm án phạt, giữ nguyên đường chỉ liên hệ.
+24	ink	Quốc sử quán đặt lại bàn cân	Lê Hy	Ngô Sách Tuân	Bàn cân nghiêng dần, mỗi đĩa đặt một quyển, ghi tên từng người.
+25	ink	Cùng tội, khác cách xử	Ngô Sách Tuân	Cha con Lê Hy	Bàn cân tách kết quả án giảo và không bị xét tội theo lời sử thần.
+26	dossier	Còn gọi là phép nước làm sao?	lời phê	Quốc sử quán	Dòng lời phê nhấn bằng mực son; ánh sáng hạ trên mép sách.
+27	ink	Sử không ghi vì sao	Người chịu án	Người thoát tội	Cân nghiêng và hiện khoảng trống giữa hai kết cục, biểu thị câu hỏi lịch sử.
+28	dossier	Người chép sử bước vào sử	bút mực	Lê Hy	Quyển sử ở dưới và thẻ Lê Hy trượt vào giữa trang.
+29	dossier	Lời phê từ đời sau	lời phê	Quốc sử quán	Hai lớp giấy: phần chép việc và lời bình đến sau.
+30	ink	Từ người tố cáo đến người phạm lỗi	Tố cáo trước đó	Sửa bài năm 1696	Hai trang cùng tên Ngô Sách Tuân, trang gập để lộ hành động đối nghịch.
+31	room	Sau khoa thi Hương	trường thi	tan trường	Gian lều trống, lướt qua chồng bài và chiếu vắng sau kỳ thi.
+32	map	Tam Sơn và Thạch Khê	Tam Sơn	Thạch Khê	Đặt quê hai người cùng khung, đường nối minh họa mối liên hệ trong vụ án.
+33	dossier	Cương mục · Quyển 34 · Tờ 39	sử biên niên	Cương mục	Mở đúng thẻ dẫn nguồn, dưới ánh nghiêng thấy từng mép giấy.
+34	board	Ba chi tiết đối chiếu	Thanh Niên	Znews	Đường chỉ từ hai bài báo về thẻ tố cáo, án giảo và lời phê của Cương mục.
+35	room	Thi Hương và đường vào quan trường	trường thi	toàn cảnh	Từ dãy lều chấm tới thẻ tên đặt ở gian chính.
+36	board	Hồ sơ kế tiếp · Lê Văn Thịnh	Lê Văn Thịnh	Thi cử và phép nước	Hai hồ sơ riêng nằm cạnh; hồ sơ mới chỉ hiện chủ đề CĐ0 nêu.
+37	dossier	Phép nước và người cầm quyền	lời phê	Phép nước	Quyển thi, tờ án và tờ lời phê hội tụ dưới một vệt đèn.
+38	dossier	Hồ sơ khép lại	sử biên niên	Câu hỏi còn lại	Kéo máy ra từ trang mở và để tắt dần đèn, giữ dòng cuối.
+39	board	Hai cuộc đời, hai kết cục	Ngô Sách Tuân · 1697	Lê Hy · 1702	Đặt mốc mất đã khóa cạnh nhau, dải năm trượt chậm qua bảng.
+40	ink	Đêm xưa khép lại	Phép nước	Câu hỏi còn mở	Một trang giấy gấp lại dưới ánh đèn và dừng nhẹ ở cuối lời kể.

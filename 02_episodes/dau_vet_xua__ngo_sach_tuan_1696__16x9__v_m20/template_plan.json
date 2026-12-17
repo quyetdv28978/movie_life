@@ -1,0 +1,1429 @@
+{
+  "ep_id": "ngo_sach_tuan_1696",
+  "task_id": 10417,
+  "channel": "Dấu Vết Xưa",
+  "aspect": "16:9",
+  "fps": 30,
+  "totalDurationSec": 612.4,
+  "scriptSha256": "a419ac8c043b286b6235f89c72ad51c50f7805dd1bbb5196339b24149b6ba969",
+  "audioVoice": "KorvaTTS · huu_dat",
+  "masterAudioWav": "audio/huu_dat_master.wav",
+  "captionsAss": "audio/ngo_sach_tuan_1696.ass",
+  "outMp4": "out/m20_unburned.mp4",
+  "outPoster": "out/modal_poster.webp",
+  "introSec": 0,
+  "outroSec": 0,
+  "localCuesDrawn": false,
+  "subtitleConstraints": {
+    "maxCps": 21,
+    "maxCharsPerLine": 44,
+    "maxLines": 2
+  },
+  "cd2Cd3Summary": {
+    "assSha256": "ee85640e1908066c2fe4eb1ecc1fcdb1ba2ef51ef5158851ab11ca8909a1f187",
+    "cues": 171,
+    "maxCps": 18.391
+  },
+  "segments": [
+    {
+      "id": "beat01",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat01/index.html",
+      "duration": 15.066666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 0.0,
+      "timelineEndSec": 15.066666666666666,
+      "startFrame": 0,
+      "endFrame": 452,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 1,
+          "globalStartSec": 0.0,
+          "globalEndSec": 15.066666666666666
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 1,
+        "title": "Quyển thi bị can thiệp",
+        "left": "trường thi",
+        "right": "phê đỗ",
+        "duration": 15.066666666666666,
+        "mode": "book",
+        "visual": "Quyển thi và bút son trên bàn chấm, vệt son xuất hiện ở cao trào.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat02",
+      "templateSlug": "ancient-civ-mapboard",
+      "html": "scenes/beat02/index.html",
+      "duration": 14.966666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 15.066666666666666,
+      "timelineEndSec": 30.033333333333335,
+      "startFrame": 452,
+      "endFrame": 901,
+      "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
+      "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
+      "sourceLines": 1103,
+      "preservedSourceLines": 1098,
+      "minPreservedLines": 938,
+      "beatMap": [
+        {
+          "beat": 2,
+          "globalStartSec": 15.066666666666666,
+          "globalEndSec": 30.033333333333335
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 2,
+        "title": "Hai vụ việc cách nhau hơn ba thế kỷ",
+        "left": "Tuyên Quang",
+        "right": "Thanh Hóa",
+        "duration": 14.966666666666667,
+        "mode": "book",
+        "visual": "Nối hai địa danh, hiện mốc 2026 và 1696 như phép liên hệ của bài báo.",
+        "forbiddenSourceLiterals": [
+          "Who Were the Philistines?"
+        ]
+      }
+    },
+    {
+      "id": "beat03",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat03/index.html",
+      "duration": 15.966666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 30.033333333333335,
+      "timelineEndSec": 46.0,
+      "startFrame": 901,
+      "endFrame": 1380,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 3,
+          "globalStartSec": 30.033333333333335,
+          "globalEndSec": 46.0
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 3,
+        "title": "Khoa thi Hương · Bính Tý 1696",
+        "left": "trường thi",
+        "right": "toàn cảnh",
+        "duration": 15.966666666666667,
+        "mode": "book",
+        "visual": "Lướt qua các gian lều có vách phên, thấp thoáng phủ chúa ở viễn cảnh.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat04",
+      "templateSlug": "ancient-civ-mapboard",
+      "html": "scenes/beat04/index.html",
+      "duration": 16.266666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 46.0,
+      "timelineEndSec": 62.266666666666666,
+      "startFrame": 1380,
+      "endFrame": 1868,
+      "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
+      "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
+      "sourceLines": 1103,
+      "preservedSourceLines": 1098,
+      "minPreservedLines": 938,
+      "beatMap": [
+        {
+          "beat": 4,
+          "globalStartSec": 46.0,
+          "globalEndSec": 62.266666666666666
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 4,
+        "title": "Tam Sơn · Đông Ngàn",
+        "left": "Tam Sơn",
+        "right": "Thăng Long",
+        "duration": 16.266666666666666,
+        "mode": "book",
+        "visual": "Định vị quê Ngô Sách Tuân tại vùng Bắc Ninh ngày nay.",
+        "forbiddenSourceLiterals": [
+          "Who Were the Philistines?"
+        ]
+      }
+    },
+    {
+      "id": "beat05",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat05/index.html",
+      "duration": 13.0,
+      "aspect": "16:9",
+      "timelineStartSec": 62.266666666666666,
+      "timelineEndSec": 75.26666666666667,
+      "startFrame": 1868,
+      "endFrame": 2258,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 5,
+          "globalStartSec": 62.266666666666666,
+          "globalEndSec": 75.26666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 5,
+        "title": "Ngô Sách Tuân đỗ tiến sĩ",
+        "left": "năm 1676",
+        "right": "Hữu thị lang Bộ Lại",
+        "duration": 13.0,
+        "mode": "book",
+        "visual": "Hồ sơ học vị 1676 nối sang thẻ chức vụ Bộ Lại.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat06",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat06/index.html",
+      "duration": 13.766666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 75.26666666666667,
+      "timelineEndSec": 89.03333333333333,
+      "startFrame": 2258,
+      "endFrame": 2671,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 6,
+          "globalStartSec": 75.26666666666667,
+          "globalEndSec": 89.03333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 6,
+        "title": "Từ Bộ Lại đến Đô ngự sử",
+        "left": "năm 1694",
+        "right": "Đô ngự sử",
+        "duration": 13.766666666666667,
+        "mode": "book",
+        "visual": "Hồ sơ được chuyển giữa hai cột chức vụ, ghi rõ giáng chức.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat07",
+      "templateSlug": "ancient-civ-mapboard",
+      "html": "scenes/beat07/index.html",
+      "duration": 18.233333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 89.03333333333333,
+      "timelineEndSec": 107.26666666666667,
+      "startFrame": 2671,
+      "endFrame": 3218,
+      "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
+      "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
+      "sourceLines": 1103,
+      "preservedSourceLines": 1098,
+      "minPreservedLines": 938,
+      "beatMap": [
+        {
+          "beat": 7,
+          "globalStartSec": 89.03333333333333,
+          "globalEndSec": 107.26666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 7,
+        "title": "Thạch Khê · Đông Sơn",
+        "left": "Thạch Khê",
+        "right": "Thanh Hóa",
+        "duration": 18.233333333333334,
+        "mode": "book",
+        "visual": "Từ xứ Thanh đi vào điểm quê Lê Hy, hiển thị mốc đỗ 1664.",
+        "forbiddenSourceLiterals": [
+          "Who Were the Philistines?"
+        ]
+      }
+    },
+    {
+      "id": "beat08",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat08/index.html",
+      "duration": 15.6,
+      "aspect": "16:9",
+      "timelineStartSec": 107.26666666666667,
+      "timelineEndSec": 122.86666666666666,
+      "startFrame": 3218,
+      "endFrame": 3686,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 8,
+          "globalStartSec": 107.26666666666667,
+          "globalEndSec": 122.86666666666666
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 8,
+        "title": "Bản kỷ tục biên · Quyển 19",
+        "left": "sử biên niên",
+        "right": "1663–1675",
+        "duration": 15.6,
+        "mode": "book",
+        "visual": "Mở tập sử đóng gáy dây, hiện dải năm phần Lê Hy biên soạn.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat09",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat09/index.html",
+      "duration": 15.6,
+      "aspect": "16:9",
+      "timelineStartSec": 122.86666666666666,
+      "timelineEndSec": 138.46666666666667,
+      "startFrame": 3686,
+      "endFrame": 4154,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 9,
+          "globalStartSec": 122.86666666666666,
+          "globalEndSec": 138.46666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 9,
+        "title": "Lê Hy hoàn thành lời tựa",
+        "left": "bút mực",
+        "right": "Tháng 11 · 1697",
+        "duration": 15.6,
+        "mode": "book",
+        "visual": "Bút và nghiên trên tờ tựa, vệt mực hiện dần dưới máy quay.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat10",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat10/index.html",
+      "duration": 15.166666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 138.46666666666667,
+      "timelineEndSec": 153.63333333333333,
+      "startFrame": 4154,
+      "endFrame": 4609,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 10,
+          "globalStartSec": 138.46666666666667,
+          "globalEndSec": 153.63333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 10,
+        "title": "Lời tố thiếu bằng chứng",
+        "left": "Lê Thuyên",
+        "right": "Tô Hinh",
+        "duration": 15.166666666666666,
+        "mode": "book",
+        "visual": "Đường chỉ nối hai hồ sơ bổ nhiệm, dừng ở thẻ lời tố chưa đủ chứng cứ.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat11",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat11/index.html",
+      "duration": 15.0,
+      "aspect": "16:9",
+      "timelineStartSec": 153.63333333333333,
+      "timelineEndSec": 168.63333333333333,
+      "startFrame": 4609,
+      "endFrame": 5059,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 11,
+          "globalStartSec": 153.63333333333333,
+          "globalEndSec": 168.63333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 11,
+        "title": "Cuộc gặp trước khi đi Thanh Hóa",
+        "left": "phủ chúa",
+        "right": "cửa phủ",
+        "duration": 15.0,
+        "mode": "book",
+        "visual": "Máy quay luồn qua cửa gỗ vào bàn tiếp khách trong phủ.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat12",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat12/index.html",
+      "duration": 15.5,
+      "aspect": "16:9",
+      "timelineStartSec": 168.63333333333333,
+      "timelineEndSec": 184.13333333333333,
+      "startFrame": 5059,
+      "endFrame": 5524,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 12,
+          "globalStartSec": 168.63333333333333,
+          "globalEndSec": 184.13333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 12,
+        "title": "Dấu riêng trên quyển thi",
+        "left": "trường thi",
+        "right": "giấy đóng quyển",
+        "duration": 15.5,
+        "mode": "book",
+        "visual": "Dùng hai quyển giấy dó khác mép gấp và dải phách rời để minh họa đầu mối.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat13",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat13/index.html",
+      "duration": 15.266666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 184.13333333333333,
+      "timelineEndSec": 199.4,
+      "startFrame": 5524,
+      "endFrame": 5982,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 13,
+          "globalStartSec": 184.13333333333333,
+          "globalEndSec": 199.4
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 13,
+        "title": "Một lời nhận gửi gắm",
+        "left": "Ngô Sách Tuân",
+        "right": "Động cơ chưa rõ",
+        "duration": 15.266666666666667,
+        "mode": "book",
+        "visual": "Nối thẻ người gửi và người nhận, giấy về động cơ giữ trạng thái bỏ ngỏ.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat14",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat14/index.html",
+      "duration": 15.733333333333333,
+      "aspect": "16:9",
+      "timelineStartSec": 199.4,
+      "timelineEndSec": 215.13333333333333,
+      "startFrame": 5982,
+      "endFrame": 6454,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 14,
+          "globalStartSec": 199.4,
+          "globalEndSec": 215.13333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 14,
+        "title": "Rọc phách để giấu tên",
+        "left": "trường thi",
+        "right": "rọc phách",
+        "duration": 15.733333333333333,
+        "mode": "book",
+        "visual": "Dải phách trượt rời khỏi quyển trước khi bài đến bàn chấm.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat15",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat15/index.html",
+      "duration": 14.333333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 215.13333333333333,
+      "timelineEndSec": 229.46666666666667,
+      "startFrame": 6454,
+      "endFrame": 6884,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 15,
+          "globalStartSec": 215.13333333333333,
+          "globalEndSec": 229.46666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 15,
+        "title": "Bài đã bị đánh hỏng",
+        "left": "trường thi",
+        "right": "đánh hỏng",
+        "duration": 14.333333333333334,
+        "mode": "book",
+        "visual": "Chiếu rõ quyển bị loại giữa hai chồng giấy, bút dừng lại.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat16",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat16/index.html",
+      "duration": 17.0,
+      "aspect": "16:9",
+      "timelineStartSec": 229.46666666666667,
+      "timelineEndSec": 246.46666666666667,
+      "startFrame": 6884,
+      "endFrame": 7394,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 16,
+          "globalStartSec": 229.46666666666667,
+          "globalEndSec": 246.46666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 16,
+        "title": "Bài hỏng được phê đỗ",
+        "left": "trường thi",
+        "right": "phê đỗ",
+        "duration": 17.0,
+        "mode": "book",
+        "visual": "Quyển chuyển về chồng phê đỗ, bút son hạ xuống trên chính quyển đó.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat17",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat17/index.html",
+      "duration": 15.333333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 246.46666666666667,
+      "timelineEndSec": 261.8,
+      "startFrame": 7394,
+      "endFrame": 7854,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 17,
+          "globalStartSec": 246.46666666666667,
+          "globalEndSec": 261.8
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 17,
+        "title": "Ngô Hải biết việc sửa bài",
+        "left": "Ngô Hải",
+        "right": "Không tố giác",
+        "duration": 15.333333333333334,
+        "mode": "book",
+        "visual": "Sơ đồ đưa thẻ phát hiện đến dấu niêm, tượng trưng việc giấu kín.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat18",
+      "templateSlug": "ancient-civ-mapboard",
+      "html": "scenes/beat18/index.html",
+      "duration": 15.3,
+      "aspect": "16:9",
+      "timelineStartSec": 261.8,
+      "timelineEndSec": 277.1,
+      "startFrame": 7854,
+      "endFrame": 8313,
+      "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
+      "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
+      "sourceLines": 1103,
+      "preservedSourceLines": 1098,
+      "minPreservedLines": 938,
+      "beatMap": [
+        {
+          "beat": 18,
+          "globalStartSec": 261.8,
+          "globalEndSec": 277.1
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 18,
+        "title": "Phan Tự Cường dâng tâu",
+        "left": "Thanh Hóa",
+        "right": "Thăng Long",
+        "duration": 15.3,
+        "mode": "book",
+        "visual": "Tuyến công văn từ xứ Thanh về phủ chúa, ghi tên người dâng tâu.",
+        "forbiddenSourceLiterals": [
+          "Who Were the Philistines?"
+        ]
+      }
+    },
+    {
+      "id": "beat19",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat19/index.html",
+      "duration": 15.366666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 277.1,
+      "timelineEndSec": 292.46666666666664,
+      "startFrame": 8313,
+      "endFrame": 8774,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 19,
+          "globalStartSec": 277.1,
+          "globalEndSec": 292.46666666666664
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 19,
+        "title": "Triều đình họp bàn",
+        "left": "phủ chúa",
+        "right": "tấu trình",
+        "duration": 15.366666666666667,
+        "mode": "book",
+        "visual": "Đặt tờ tâu ở giữa bàn đại sảnh; dần lộ ba hồ sơ trách nhiệm.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat20",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat20/index.html",
+      "duration": 15.066666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 292.46666666666664,
+      "timelineEndSec": 307.53333333333336,
+      "startFrame": 8774,
+      "endFrame": 9226,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 20,
+          "globalStartSec": 292.46666666666664,
+          "globalEndSec": 307.53333333333336
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 20,
+        "title": "Án giảo đối với Ngô Sách Tuân",
+        "left": "án thư",
+        "right": "Ngô Sách Tuân",
+        "duration": 15.066666666666666,
+        "mode": "book",
+        "visual": "Giở án thư có tên Ngô Sách Tuân, ánh sáng chỉ rọi văn bản.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat21",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat21/index.html",
+      "duration": 15.233333333333333,
+      "aspect": "16:9",
+      "timelineStartSec": 307.53333333333336,
+      "timelineEndSec": 322.76666666666665,
+      "startFrame": 9226,
+      "endFrame": 9683,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 21,
+          "globalStartSec": 307.53333333333336,
+          "globalEndSec": 322.76666666666665
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 21,
+        "title": "Ngô Hải bị bãi chức",
+        "left": "Ngô Hải",
+        "right": "Giám khảo và phúc khảo",
+        "duration": 15.233333333333333,
+        "mode": "book",
+        "visual": "Tách thẻ bãi chức và các thẻ bị phạt thành hai nhóm.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat22",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat22/index.html",
+      "duration": 14.766666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 322.76666666666665,
+      "timelineEndSec": 337.53333333333336,
+      "startFrame": 9683,
+      "endFrame": 10126,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 22,
+          "globalStartSec": 322.76666666666665,
+          "globalEndSec": 337.53333333333336
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 22,
+        "title": "Phan Tự Cường được thăng chức",
+        "left": "Phan Tự Cường",
+        "right": "Thiêm đô ngự sử",
+        "duration": 14.766666666666667,
+        "mode": "book",
+        "visual": "Mở thẻ kết quả phong chức cạnh phong tấu của người phát giác.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat23",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat23/index.html",
+      "duration": 15.266666666666667,
+      "aspect": "16:9",
+      "timelineStartSec": 337.53333333333336,
+      "timelineEndSec": 352.8,
+      "startFrame": 10126,
+      "endFrame": 10584,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 23,
+          "globalStartSec": 337.53333333333336,
+          "globalEndSec": 352.8
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 23,
+        "title": "Cha con Lê Hy không bị xét tội",
+        "left": "Lê Hy",
+        "right": "Con trai Lê Hy",
+        "duration": 15.266666666666667,
+        "mode": "book",
+        "visual": "Hai thẻ nằm ngoài nhóm án phạt, giữ nguyên đường chỉ liên hệ.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat24",
+      "templateSlug": "mindset-minimal-ink",
+      "html": "scenes/beat24/index.html",
+      "duration": 15.233333333333333,
+      "aspect": "16:9",
+      "timelineStartSec": 352.8,
+      "timelineEndSec": 368.03333333333336,
+      "startFrame": 10584,
+      "endFrame": 11041,
+      "templateSource": "styles/mindset-minimal-ink/demo/index.html",
+      "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
+      "sourceLines": 718,
+      "preservedSourceLines": 712,
+      "minPreservedLines": 611,
+      "beatMap": [
+        {
+          "beat": 24,
+          "globalStartSec": 352.8,
+          "globalEndSec": 368.03333333333336
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 24,
+        "title": "Quốc sử quán đặt lại bàn cân",
+        "left": "Lê Hy",
+        "right": "Ngô Sách Tuân",
+        "duration": 15.233333333333333,
+        "mode": "balance",
+        "visual": "Bàn cân nghiêng dần, mỗi đĩa đặt một quyển, ghi tên từng người.",
+        "forbiddenSourceLiterals": [
+          "The Noise Subtraction Principle"
+        ]
+      }
+    },
+    {
+      "id": "beat25",
+      "templateSlug": "mindset-minimal-ink",
+      "html": "scenes/beat25/index.html",
+      "duration": 14.833333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 368.03333333333336,
+      "timelineEndSec": 382.8666666666667,
+      "startFrame": 11041,
+      "endFrame": 11486,
+      "templateSource": "styles/mindset-minimal-ink/demo/index.html",
+      "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
+      "sourceLines": 718,
+      "preservedSourceLines": 712,
+      "minPreservedLines": 611,
+      "beatMap": [
+        {
+          "beat": 25,
+          "globalStartSec": 368.03333333333336,
+          "globalEndSec": 382.8666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 25,
+        "title": "Cùng tội, khác cách xử",
+        "left": "Ngô Sách Tuân",
+        "right": "Cha con Lê Hy",
+        "duration": 14.833333333333334,
+        "mode": "balance",
+        "visual": "Bàn cân tách kết quả án giảo và không bị xét tội theo lời sử thần.",
+        "forbiddenSourceLiterals": [
+          "The Noise Subtraction Principle"
+        ]
+      }
+    },
+    {
+      "id": "beat26",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat26/index.html",
+      "duration": 15.1,
+      "aspect": "16:9",
+      "timelineStartSec": 382.8666666666667,
+      "timelineEndSec": 397.96666666666664,
+      "startFrame": 11486,
+      "endFrame": 11939,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 26,
+          "globalStartSec": 382.8666666666667,
+          "globalEndSec": 397.96666666666664
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 26,
+        "title": "Còn gọi là phép nước làm sao?",
+        "left": "lời phê",
+        "right": "Quốc sử quán",
+        "duration": 15.1,
+        "mode": "balance",
+        "visual": "Dòng lời phê nhấn bằng mực son; ánh sáng hạ trên mép sách.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat27",
+      "templateSlug": "mindset-minimal-ink",
+      "html": "scenes/beat27/index.html",
+      "duration": 15.566666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 397.96666666666664,
+      "timelineEndSec": 413.53333333333336,
+      "startFrame": 11939,
+      "endFrame": 12406,
+      "templateSource": "styles/mindset-minimal-ink/demo/index.html",
+      "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
+      "sourceLines": 718,
+      "preservedSourceLines": 712,
+      "minPreservedLines": 611,
+      "beatMap": [
+        {
+          "beat": 27,
+          "globalStartSec": 397.96666666666664,
+          "globalEndSec": 413.53333333333336
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 27,
+        "title": "Sử không ghi vì sao",
+        "left": "Người chịu án",
+        "right": "Người thoát tội",
+        "duration": 15.566666666666666,
+        "mode": "balance",
+        "visual": "Cân nghiêng và hiện khoảng trống giữa hai kết cục, biểu thị câu hỏi lịch sử.",
+        "forbiddenSourceLiterals": [
+          "The Noise Subtraction Principle"
+        ]
+      }
+    },
+    {
+      "id": "beat28",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat28/index.html",
+      "duration": 15.433333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 413.53333333333336,
+      "timelineEndSec": 428.96666666666664,
+      "startFrame": 12406,
+      "endFrame": 12869,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 28,
+          "globalStartSec": 413.53333333333336,
+          "globalEndSec": 428.96666666666664
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 28,
+        "title": "Người chép sử bước vào sử",
+        "left": "bút mực",
+        "right": "Lê Hy",
+        "duration": 15.433333333333334,
+        "mode": "book",
+        "visual": "Quyển sử ở dưới và thẻ Lê Hy trượt vào giữa trang.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat29",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat29/index.html",
+      "duration": 14.3,
+      "aspect": "16:9",
+      "timelineStartSec": 428.96666666666664,
+      "timelineEndSec": 443.26666666666665,
+      "startFrame": 12869,
+      "endFrame": 13298,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 29,
+          "globalStartSec": 428.96666666666664,
+          "globalEndSec": 443.26666666666665
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 29,
+        "title": "Lời phê từ đời sau",
+        "left": "lời phê",
+        "right": "Quốc sử quán",
+        "duration": 14.3,
+        "mode": "book",
+        "visual": "Hai lớp giấy: phần chép việc và lời bình đến sau.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat30",
+      "templateSlug": "mindset-minimal-ink",
+      "html": "scenes/beat30/index.html",
+      "duration": 16.333333333333332,
+      "aspect": "16:9",
+      "timelineStartSec": 443.26666666666665,
+      "timelineEndSec": 459.6,
+      "startFrame": 13298,
+      "endFrame": 13788,
+      "templateSource": "styles/mindset-minimal-ink/demo/index.html",
+      "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
+      "sourceLines": 718,
+      "preservedSourceLines": 712,
+      "minPreservedLines": 611,
+      "beatMap": [
+        {
+          "beat": 30,
+          "globalStartSec": 443.26666666666665,
+          "globalEndSec": 459.6
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 30,
+        "title": "Từ người tố cáo đến người phạm lỗi",
+        "left": "Tố cáo trước đó",
+        "right": "Sửa bài năm 1696",
+        "duration": 16.333333333333332,
+        "mode": "book",
+        "visual": "Hai trang cùng tên Ngô Sách Tuân, trang gập để lộ hành động đối nghịch.",
+        "forbiddenSourceLiterals": [
+          "The Noise Subtraction Principle"
+        ]
+      }
+    },
+    {
+      "id": "beat31",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat31/index.html",
+      "duration": 15.733333333333333,
+      "aspect": "16:9",
+      "timelineStartSec": 459.6,
+      "timelineEndSec": 475.3333333333333,
+      "startFrame": 13788,
+      "endFrame": 14260,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 31,
+          "globalStartSec": 459.6,
+          "globalEndSec": 475.3333333333333
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 31,
+        "title": "Sau khoa thi Hương",
+        "left": "trường thi",
+        "right": "tan trường",
+        "duration": 15.733333333333333,
+        "mode": "book",
+        "visual": "Gian lều trống, lướt qua chồng bài và chiếu vắng sau kỳ thi.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat32",
+      "templateSlug": "ancient-civ-mapboard",
+      "html": "scenes/beat32/index.html",
+      "duration": 15.7,
+      "aspect": "16:9",
+      "timelineStartSec": 475.3333333333333,
+      "timelineEndSec": 491.03333333333336,
+      "startFrame": 14260,
+      "endFrame": 14731,
+      "templateSource": "styles/ancient-civ-mapboard/demo/index.html",
+      "templateSha256": "cbe1ee92fa2a3213a45dea40e5481363b473a14e952091a908c74e14de6011a6",
+      "sourceLines": 1103,
+      "preservedSourceLines": 1098,
+      "minPreservedLines": 938,
+      "beatMap": [
+        {
+          "beat": 32,
+          "globalStartSec": 475.3333333333333,
+          "globalEndSec": 491.03333333333336
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 32,
+        "title": "Tam Sơn và Thạch Khê",
+        "left": "Tam Sơn",
+        "right": "Thạch Khê",
+        "duration": 15.7,
+        "mode": "book",
+        "visual": "Đặt quê hai người cùng khung, đường nối minh họa mối liên hệ trong vụ án.",
+        "forbiddenSourceLiterals": [
+          "Who Were the Philistines?"
+        ]
+      }
+    },
+    {
+      "id": "beat33",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat33/index.html",
+      "duration": 15.9,
+      "aspect": "16:9",
+      "timelineStartSec": 491.03333333333336,
+      "timelineEndSec": 506.93333333333334,
+      "startFrame": 14731,
+      "endFrame": 15208,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 33,
+          "globalStartSec": 491.03333333333336,
+          "globalEndSec": 506.93333333333334
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 33,
+        "title": "Cương mục · Quyển 34 · Tờ 39",
+        "left": "sử biên niên",
+        "right": "Cương mục",
+        "duration": 15.9,
+        "mode": "book",
+        "visual": "Mở đúng thẻ dẫn nguồn, dưới ánh nghiêng thấy từng mép giấy.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat34",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat34/index.html",
+      "duration": 15.333333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 506.93333333333334,
+      "timelineEndSec": 522.2666666666667,
+      "startFrame": 15208,
+      "endFrame": 15668,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 34,
+          "globalStartSec": 506.93333333333334,
+          "globalEndSec": 522.2666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 34,
+        "title": "Ba chi tiết đối chiếu",
+        "left": "Thanh Niên",
+        "right": "Znews",
+        "duration": 15.333333333333334,
+        "mode": "book",
+        "visual": "Đường chỉ từ hai bài báo về thẻ tố cáo, án giảo và lời phê của Cương mục.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat35",
+      "templateSlug": "fern-3d-crime-room",
+      "html": "scenes/beat35/index.html",
+      "duration": 15.3,
+      "aspect": "16:9",
+      "timelineStartSec": 522.2666666666667,
+      "timelineEndSec": 537.5666666666667,
+      "startFrame": 15668,
+      "endFrame": 16127,
+      "templateSource": "styles/fern-3d-crime-room/demo/index.html",
+      "templateSha256": "a5ce0ed86e1bcafca128acaf3f52a2afb6de562c335260947e5383d8e4b9e387",
+      "sourceLines": 1204,
+      "preservedSourceLines": 1198,
+      "minPreservedLines": 1024,
+      "beatMap": [
+        {
+          "beat": 35,
+          "globalStartSec": 522.2666666666667,
+          "globalEndSec": 537.5666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 35,
+        "title": "Thi Hương và đường vào quan trường",
+        "left": "trường thi",
+        "right": "toàn cảnh",
+        "duration": 15.3,
+        "mode": "book",
+        "visual": "Từ dãy lều chấm tới thẻ tên đặt ở gian chính.",
+        "forbiddenSourceLiterals": [
+          "Seven Seconds in Room B (Director's Cut)"
+        ]
+      }
+    },
+    {
+      "id": "beat36",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat36/index.html",
+      "duration": 14.833333333333334,
+      "aspect": "16:9",
+      "timelineStartSec": 537.5666666666667,
+      "timelineEndSec": 552.4,
+      "startFrame": 16127,
+      "endFrame": 16572,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 36,
+          "globalStartSec": 537.5666666666667,
+          "globalEndSec": 552.4
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 36,
+        "title": "Hồ sơ kế tiếp · Lê Văn Thịnh",
+        "left": "Lê Văn Thịnh",
+        "right": "Thi cử và phép nước",
+        "duration": 14.833333333333334,
+        "mode": "book",
+        "visual": "Hai hồ sơ riêng nằm cạnh; hồ sơ mới chỉ hiện chủ đề CĐ0 nêu.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat37",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat37/index.html",
+      "duration": 16.066666666666666,
+      "aspect": "16:9",
+      "timelineStartSec": 552.4,
+      "timelineEndSec": 568.4666666666667,
+      "startFrame": 16572,
+      "endFrame": 17054,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 37,
+          "globalStartSec": 552.4,
+          "globalEndSec": 568.4666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 37,
+        "title": "Phép nước và người cầm quyền",
+        "left": "lời phê",
+        "right": "Phép nước",
+        "duration": 16.066666666666666,
+        "mode": "book",
+        "visual": "Quyển thi, tờ án và tờ lời phê hội tụ dưới một vệt đèn.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat38",
+      "templateSlug": "lemmino-noir-dossier",
+      "html": "scenes/beat38/index.html",
+      "duration": 14.4,
+      "aspect": "16:9",
+      "timelineStartSec": 568.4666666666667,
+      "timelineEndSec": 582.8666666666667,
+      "startFrame": 17054,
+      "endFrame": 17486,
+      "templateSource": "styles/lemmino-noir-dossier/demo/index.html",
+      "templateSha256": "20780ac134defadf69486ace2b1cb65ef277f10225e581dab01c9858422e2b9b",
+      "sourceLines": 791,
+      "preservedSourceLines": 786,
+      "minPreservedLines": 673,
+      "beatMap": [
+        {
+          "beat": 38,
+          "globalStartSec": 568.4666666666667,
+          "globalEndSec": 582.8666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 38,
+        "title": "Hồ sơ khép lại",
+        "left": "sử biên niên",
+        "right": "Câu hỏi còn lại",
+        "duration": 14.4,
+        "mode": "book",
+        "visual": "Kéo máy ra từ trang mở và để tắt dần đèn, giữ dòng cuối.",
+        "forbiddenSourceLiterals": [
+          "The Landing at George Yard"
+        ]
+      }
+    },
+    {
+      "id": "beat39",
+      "templateSlug": "magnates-corkboard",
+      "html": "scenes/beat39/index.html",
+      "duration": 15.4,
+      "aspect": "16:9",
+      "timelineStartSec": 582.8666666666667,
+      "timelineEndSec": 598.2666666666667,
+      "startFrame": 17486,
+      "endFrame": 17948,
+      "templateSource": "styles/magnates-corkboard/demo/index.html",
+      "templateSha256": "0ffd22c43d8dc21a27387b6ec41f6b2557a02a8b6f8596e1635109f4814993d0",
+      "sourceLines": 1205,
+      "preservedSourceLines": 1190,
+      "minPreservedLines": 1025,
+      "beatMap": [
+        {
+          "beat": 39,
+          "globalStartSec": 582.8666666666667,
+          "globalEndSec": 598.2666666666667
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 39,
+        "title": "Hai cuộc đời, hai kết cục",
+        "left": "Ngô Sách Tuân · 1697",
+        "right": "Lê Hy · 1702",
+        "duration": 15.4,
+        "mode": "book",
+        "visual": "Đặt mốc mất đã khóa cạnh nhau, dải năm trượt chậm qua bảng.",
+        "forbiddenSourceLiterals": [
+          "Inside the $3.42 Billion Midnight Ledger Trail"
+        ]
+      }
+    },
+    {
+      "id": "beat40",
+      "templateSlug": "mindset-minimal-ink",
+      "html": "scenes/beat40/index.html",
+      "duration": 14.133333333333333,
+      "aspect": "16:9",
+      "timelineStartSec": 598.2666666666667,
+      "timelineEndSec": 612.4,
+      "startFrame": 17948,
+      "endFrame": 18372,
+      "templateSource": "styles/mindset-minimal-ink/demo/index.html",
+      "templateSha256": "2d4e39441f6325720e7a23352fa2a2b83a01415d05ee877418c007d5de4b8ae2",
+      "sourceLines": 718,
+      "preservedSourceLines": 712,
+      "minPreservedLines": 611,
+      "beatMap": [
+        {
+          "beat": 40,
+          "globalStartSec": 598.2666666666667,
+          "globalEndSec": 612.4
+        }
+      ],
+      "vietnameseDataMapping": {
+        "beat": 40,
+        "title": "Đêm xưa khép lại",
+        "left": "Phép nước",
+        "right": "Câu hỏi còn mở",
+        "duration": 14.133333333333333,
+        "mode": "book",
+        "visual": "Một trang giấy gấp lại dưới ánh đèn và dừng nhẹ ở cuối lời kể.",
+        "forbiddenSourceLiterals": [
+          "The Noise Subtraction Principle"
+        ]
+      }
+    }
+  ]
+}

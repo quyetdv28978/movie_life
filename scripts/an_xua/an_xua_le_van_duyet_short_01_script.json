@@ -1,0 +1,203 @@
+{
+  "title": "Ngôi mộ bị xử tội: Lê Văn Duyệt năm 1835",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short 01",
+  "ep_id": "an_xua_le_van_duyet_short_01",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 42.2,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 114,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "title": "Đại Nam thực lục chính biên đệ nhị kỷ, quyển 162 (năm Minh Mạng 16, 1835)",
+      "note": "Nguồn nghị án Lê Văn Duyệt theo tập dài an_xua_tap6_le_van_duyet đã qua research."
+    },
+    {
+      "type": "reference",
+      "publisher": "Bảo tàng Lịch sử",
+      "title": "Những ngôi mộ cổ dòng họ Lê Văn Duyệt - Kỳ 1: Bi kịch Lê Văn Duyệt",
+      "url": "https://baotanglichsu.vn/vi/Articles/3091/9092/nhung-ngoi-mo-co-dong-ho-le-van-duyet-ky-1-bi-kich-le-van-duyet.html",
+      "note": "San bằng mộ, xiềng mộ, bia kết tội năm 1835; Thiệu Trị 1841 và Tự Đức 1848 giải oan, phục hồi."
+    },
+    {
+      "type": "reference",
+      "title": "Lê Văn Duyệt (đối chiếu mốc xét lại án)",
+      "url": "https://vi.wikipedia.org/wiki/L%C3%AA_V%C4%83n_Duy%E1%BB%87t",
+      "note": "1841 thân thuộc được giảm tha; 1848-1849 Tự Đức rửa tội cũ, cho sửa mộ; 1868 truy phục chức hàm. Kịch bản theo mốc thận trọng này."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10500 (17/12/2026), tập dài liên quan https://www.youtube.com/watch?v=PZ3BlToDhns",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout; '30 năm rửa án' của brief không dùng vì mốc rửa án chính là 1848-1849."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "title": "Đại Nam thực lục chính biên đệ nhị kỷ, quyển 162 (năm Minh Mạng 16, 1835)",
+      "note": "Nguồn nghị án Lê Văn Duyệt theo tập dài an_xua_tap6_le_van_duyet đã qua research."
+    },
+    {
+      "type": "reference",
+      "publisher": "Bảo tàng Lịch sử",
+      "title": "Những ngôi mộ cổ dòng họ Lê Văn Duyệt - Kỳ 1: Bi kịch Lê Văn Duyệt",
+      "url": "https://baotanglichsu.vn/vi/Articles/3091/9092/nhung-ngoi-mo-co-dong-ho-le-van-duyet-ky-1-bi-kich-le-van-duyet.html",
+      "note": "San bằng mộ, xiềng mộ, bia kết tội năm 1835; Thiệu Trị 1841 và Tự Đức 1848 giải oan, phục hồi."
+    },
+    {
+      "type": "reference",
+      "title": "Lê Văn Duyệt (đối chiếu mốc xét lại án)",
+      "url": "https://vi.wikipedia.org/wiki/L%C3%AA_V%C4%83n_Duy%E1%BB%87t",
+      "note": "1841 thân thuộc được giảm tha; 1848-1849 Tự Đức rửa tội cũ, cho sửa mộ; 1868 truy phục chức hàm. Kịch bản theo mốc thận trọng này."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10500 (17/12/2026), tập dài liên quan https://www.youtube.com/watch?v=PZ3BlToDhns",
+      "note": "Giữ hook/góc/kết hai lựa chọn của scout; '30 năm rửa án' của brief không dùng vì mốc rửa án chính là 1848-1849."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lê Văn Duyệt",
+      "original": "Lê Văn Duyệt",
+      "tts": "Lê Văn Duyệt"
+    },
+    {
+      "name": "Phiên An",
+      "original": "Phiên An",
+      "tts": "Phiên An"
+    }
+  ],
+  "narration_tts": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội? Lê Văn Duyệt, khai quốc công thần, hai lần Tổng trấn Gia Định, mất năm một nghìn tám trăm ba mươi hai. Con nuôi Lê Văn Khôi nổi dậy chiếm thành Phiên An. Năm một nghìn tám trăm ba mươi lăm, cuộc nổi dậy bị dập tắt. Triều Minh Mạng truy xét người đã khuất: san bằng mộ, xiềng mộ, dựng bia kết tội trên nền mộ. Từ triều Thiệu Trị, thân thuộc được giảm tha. Năm một nghìn tám trăm bốn mươi tám đến một nghìn tám trăm bốn mươi chín, Tự Đức rửa tội cũ, cho sửa mộ, nối thờ tự. Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mộ bị xử tội",
+      "start_sec": 0.0,
+      "end_sec": 4.1,
+      "t_start": 0.0,
+      "t_end": 4.1,
+      "duration_sec": 4.1,
+      "narration_display": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội?",
+      "narration_tts": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: ngôi mộ cổ trong sương sớm, xích sắt quấn quanh bia đá, chữ hook lớn vùng trên: MỘ BỊ XỬ TỘI?."
+    },
+    {
+      "beat": 2,
+      "section": "Công thần qua đời",
+      "start_sec": 4.1,
+      "end_sec": 10.0,
+      "t_start": 4.1,
+      "t_end": 10.0,
+      "duration_sec": 5.9,
+      "narration_display": "Lê Văn Duyệt, khai quốc công thần, hai lần Tổng trấn Gia Định, mất năm 1832.",
+      "narration_tts": "Lê Văn Duyệt, khai quốc công thần, hai lần Tổng trấn Gia Định, mất năm một nghìn tám trăm ba mươi hai.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: thành Gia Định xưa nhìn từ sông, cờ lệnh trên cổng thành, máy quay bay lướt."
+    },
+    {
+      "beat": 3,
+      "section": "Biến loạn con nuôi",
+      "start_sec": 10.0,
+      "end_sec": 17.0,
+      "t_start": 10.0,
+      "t_end": 17.0,
+      "duration_sec": 7.0,
+      "narration_display": "Con nuôi Lê Văn Khôi nổi dậy chiếm thành Phiên An. Năm 1835, cuộc nổi dậy bị dập tắt.",
+      "narration_tts": "Con nuôi Lê Văn Khôi nổi dậy chiếm thành Phiên An. Năm một nghìn tám trăm ba mươi lăm, cuộc nổi dậy bị dập tắt.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: cổng thành Phiên An khói lửa xa xa, không cảnh giao tranh cận, cờ hiệu hạ xuống."
+    },
+    {
+      "beat": 4,
+      "section": "San mộ dựng bia",
+      "start_sec": 17.0,
+      "end_sec": 24.4,
+      "t_start": 17.0,
+      "t_end": 24.4,
+      "duration_sec": 7.4,
+      "narration_display": "Triều Minh Mạng truy xét người đã khuất: san bằng mộ, xiềng mộ, dựng bia kết tội trên nền mộ.",
+      "narration_tts": "Triều Minh Mạng truy xét người đã khuất: san bằng mộ, xiềng mộ, dựng bia kết tội trên nền mộ.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: nền đất phẳng, bia đá dựng giữa, xích sắt khép lại, quan quân đứng lặng vòng ngoài."
+    },
+    {
+      "beat": 5,
+      "section": "Rửa án về sau",
+      "start_sec": 24.4,
+      "end_sec": 33.3,
+      "t_start": 24.4,
+      "t_end": 33.3,
+      "duration_sec": 8.9,
+      "narration_display": "Từ triều Thiệu Trị, thân thuộc được giảm tha. Năm 1848 đến 1849, Tự Đức rửa tội cũ, cho sửa mộ, nối thờ tự.",
+      "narration_tts": "Từ triều Thiệu Trị, thân thuộc được giảm tha. Năm một nghìn tám trăm bốn mươi tám đến một nghìn tám trăm bốn mươi chín, Tự Đức rửa tội cũ, cho sửa mộ, nối thờ tự.",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: bia kết tội được gỡ xuống, mộ được đắp lại, nắng sớm chiếu qua hàng cây lăng."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 33.3,
+      "end_sec": 42.2,
+      "t_start": 33.3,
+      "t_end": 42.2,
+      "duration_sec": 8.9,
+      "narration_display": "Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+      "narration_tts": "Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: lăng mộ ngày nay, khói nhang bay, người dân thắp nhang từ xa, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Ngôi mộ bị xử tội: Lê Văn Duyệt năm 1835",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội?",
+      "cta_text": "Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?"
+    }
+  ],
+  "full_script": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội? Lê Văn Duyệt, khai quốc công thần, hai lần Tổng trấn Gia Định, mất năm 1832. Con nuôi Lê Văn Khôi nổi dậy chiếm thành Phiên An. Năm 1835, cuộc nổi dậy bị dập tắt. Triều Minh Mạng truy xét người đã khuất: san bằng mộ, xiềng mộ, dựng bia kết tội trên nền mộ. Từ triều Thiệu Trị, thân thuộc được giảm tha. Năm 1848 đến 1849, Tự Đức rửa tội cũ, cho sửa mộ, nối thờ tự. Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+  "full_script_tts": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội? Lê Văn Duyệt, khai quốc công thần, hai lần Tổng trấn Gia Định, mất năm một nghìn tám trăm ba mươi hai. Con nuôi Lê Văn Khôi nổi dậy chiếm thành Phiên An. Năm một nghìn tám trăm ba mươi lăm, cuộc nổi dậy bị dập tắt. Triều Minh Mạng truy xét người đã khuất: san bằng mộ, xiềng mộ, dựng bia kết tội trên nền mộ. Từ triều Thiệu Trị, thân thuộc được giảm tha. Năm một nghìn tám trăm bốn mươi tám đến một nghìn tám trăm bốn mươi chín, Tự Đức rửa tội cũ, cho sửa mộ, nối thờ tự. Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+  "cta_cue": {
+    "position": "Beat cuối (33.3-42.2s)",
+    "cta_cue_display": "Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+    "cta_cue_tts": "Hôm nay Lăng Ông Bà Chiểu vẫn đông người thắp nhang. Đánh vào mộ là trừng phạt người chết, hay cảnh cáo người sống?",
+    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
+  },
+  "hook_title": "Người đã mất, ngôi mộ vẫn bị đem ra xử tội?",
+  "written_by": "writer",
+  "ref": "Scout #10500 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "scout",
+  "brief_task_id": "10500",
+  "disclaimer": "Kể theo chính sử triều Nguyễn và nguồn đối chiếu; không mô tả graphic các án danh.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat",
+    "M-12/M-21 dự kiến: Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts nếu có",
+    "gate6_sources": "sources + fact_check_sources đầy đủ, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
+    "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+  }
+}

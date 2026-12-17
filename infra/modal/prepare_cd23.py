@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the locked WAV and ASS for a Vietnamese 16:9 huu_dat episode."""
+"""Prepare the locked WAV and ASS for a Vietnamese huu_dat episode."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("sha256")
+    parser.add_argument("--aspect", choices=("16:9", "9:16"), default="16:9")
     args = parser.parse_args()
 
     script_path = args.script.resolve(strict=True)
@@ -28,12 +29,24 @@ def main():
     raw_script = script_path.read_bytes()
     if hashlib.sha256(raw_script).hexdigest() != args.sha256:
         parser.error("CĐ0 SHA-256 mismatch")
-    plan = json.loads((work / "template_plan.json").read_text())
-    if plan["cd0Sha256"] != args.sha256 or plan["aspect"] != "16:9":
-        parser.error("M-20 plan must match the CĐ0 SHA and 16:9 format")
+    plan_path = work / "template_plan.json"
+    if args.aspect == "16:9" or plan_path.exists():
+        plan = json.loads(plan_path.read_text())
+        if plan["cd0Sha256"] != args.sha256 or plan["aspect"] != args.aspect:
+            parser.error(f"M-20 plan must match the CĐ0 SHA and {args.aspect} format")
+        if plan["voiceM11"] != {"provider": "korva-tts", "voice": "huu_dat"}:
+            parser.error("M-20 plan must use KorvaTTS huu_dat")
+        master = work / plan["masterAudioWav"]
+        ass = work / plan["captionsAss"]
+        tts_path = work / plan["ttsReportJson"]
+    else:
+        master = work / f"{ep_id}_huu_dat.wav"
+        ass = work / f"{ep_id}.ass"
+        tts_path = work / "tts_report.json"
 
-    if plan["voiceM11"] != {"provider": "korva-tts", "voice": "huu_dat"}:
-        parser.error("M-20 plan must use KorvaTTS huu_dat")
+    play_res, max_chars = ((1080, 1920), 28) if args.aspect == "9:16" else ((1920, 1080), 44)
+    resolution = f"{play_res[0]}x{play_res[1]}"
+    safe_zone = "multiplatform" if args.aspect == "9:16" else "standard"
 
     sys.path[:0] = [str(root / "src"), str(work.parent / "_shared_cd34_cache")]
     from cd2_loudnorm_gate import normalize_cd2_wav
@@ -49,13 +62,12 @@ def main():
 
     script = json.loads(raw_script)
     narration = "\n".join(beat["narration_tts"] for beat in script["beats"])
-    narration_path = work / "narration_tts.txt"
-    narration_path.write_text(narration + "\n", encoding="utf-8")
-    master, ass, tts_path = (work / plan[key] for key in ("masterAudioWav", "captionsAss", "ttsReportJson"))
     for path in (master, ass, tts_path):
         if not path.resolve().is_relative_to(work):
             parser.error("M-20 audio and caption paths must stay in the episode directory")
         path.parent.mkdir(parents=True, exist_ok=True)
+    narration_path = work / "narration_tts.txt"
+    narration_path.write_text(narration + "\n", encoding="utf-8")
     raw_wav = master.with_name("raw_episode.wav")
     stt_path = master.with_name("phowhisper_stt.json")
     modal = [sys.executable, str(root / "infra/modal/run_modal_audio.py"), "--no-fallback-cpu"]
@@ -82,9 +94,9 @@ def main():
     if words and wer <= 0.35:
         methods.insert(0, ("phowhisper_medium", align_captions_with_stt, words))
     for method, align, anchors in methods:
-        cues, spans = align(script, anchors, max_chars_per_line=44, max_lines=2, audio_dur=duration)
-        write_ass_subtitles(cues, candidate, play_res=(1920, 1080), auto_split=False)
-        layout = validate_ass_layout(candidate, expected_resolution="1920x1080")
+        cues, spans = align(script, anchors, max_chars_per_line=max_chars, max_lines=2, audio_dur=duration)
+        write_ass_subtitles(cues, candidate, play_res=play_res, auto_split=False, safe_zone=safe_zone)
+        layout = validate_ass_layout(candidate, expected_resolution=resolution)
         sync = validate_ass_audio_sync(candidate, tts_report=tts, script_spec=script, audio_dur=duration)
         print(f"{method}: WER={wer:.3f}, layout={len(layout)}, sync={sync['status']}", flush=True)
         if not layout and sync["status"] == "pass":

@@ -1,0 +1,164 @@
+{
+  "title": "Lương về rồi ví rỗng",
+  "series": "Que Văn Phòng",
+  "episode": "Short 01",
+  "ep_id": "que_van_phong_luong_ve_short_01",
+  "format": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 34.6,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 93,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS tiendat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Que Văn Phòng",
+      "original": "Que Văn Phòng",
+      "tts": "Que Văn Phòng"
+    }
+  ],
+  "narration_tts": "Lương vừa về, sao ví đã rỗng? Sáng nhận lương, người que tự thưởng trà sữa, đặt thêm món ngon, rồi bấm mua món đã ngắm cả tháng. Chưa kịp vui lâu, tiền nhà, tiền điện, tiền mạng và khoản trả góp đã xếp hàng chờ sẵn. Ví không tự rỗng. Nó chỉ trả cho mọi quyết định ta đã hứa từ trước ngày lương về. Thử cất một phần nhỏ ngay khi lương về, trước khi ví bắt đầu cuộc diễu hành. Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Lương về ví rỗng",
+      "start_sec": 0.0,
+      "end_sec": 2.8,
+      "t_start": 0.0,
+      "t_end": 2.8,
+      "duration_sec": 2.8,
+      "narration_display": "Lương vừa về, sao ví đã rỗng?",
+      "narration_tts": "Lương vừa về, sao ví đã rỗng?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: người que mở ví rỗng trước điện thoại báo lương về, chữ hook lớn vùng trên: LƯƠNG VỀ, VÍ RỖNG?."
+    },
+    {
+      "beat": 2,
+      "section": "Niềm vui ngắn",
+      "start_sec": 2.8,
+      "end_sec": 10.6,
+      "t_start": 2.8,
+      "t_end": 10.6,
+      "duration_sec": 7.8,
+      "narration_display": "Sáng nhận lương, người que tự thưởng trà sữa, đặt thêm món ngon, rồi bấm mua món đã ngắm cả tháng.",
+      "narration_tts": "Sáng nhận lương, người que tự thưởng trà sữa, đặt thêm món ngon, rồi bấm mua món đã ngắm cả tháng.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: người que tung hứng cốc trà sữa, hộp đồ ăn và túi mua sắm, mặt cười tươi."
+    },
+    {
+      "beat": 3,
+      "section": "Hóa đơn xếp hàng",
+      "start_sec": 10.6,
+      "end_sec": 17.6,
+      "t_start": 10.6,
+      "t_end": 17.6,
+      "duration_sec": 7.0,
+      "narration_display": "Chưa kịp vui lâu, tiền nhà, tiền điện, tiền mạng và khoản trả góp đã xếp hàng chờ sẵn.",
+      "narration_tts": "Chưa kịp vui lâu, tiền nhà, tiền điện, tiền mạng và khoản trả góp đã xếp hàng chờ sẵn.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: dãy hóa đơn người que cầm bảng xếp hàng trước ví, ví lùi dần vào góc."
+    },
+    {
+      "beat": 4,
+      "section": "Ví không có lỗi",
+      "start_sec": 17.6,
+      "end_sec": 24.6,
+      "t_start": 17.6,
+      "t_end": 24.6,
+      "duration_sec": 7.0,
+      "narration_display": "Ví không tự rỗng. Nó chỉ trả cho mọi quyết định ta đã hứa từ trước ngày lương về.",
+      "narration_tts": "Ví không tự rỗng. Nó chỉ trả cho mọi quyết định ta đã hứa từ trước ngày lương về.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: ví người que giơ hai tay bất lực, phía sau là lịch chi tiêu đầy dấu tích."
+    },
+    {
+      "beat": 5,
+      "section": "Cất trước một phần",
+      "start_sec": 24.6,
+      "end_sec": 30.9,
+      "t_start": 24.6,
+      "t_end": 30.9,
+      "duration_sec": 6.3,
+      "narration_display": "Thử cất một phần nhỏ ngay khi lương về, trước khi ví bắt đầu cuộc diễu hành.",
+      "narration_tts": "Thử cất một phần nhỏ ngay khi lương về, trước khi ví bắt đầu cuộc diễu hành.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: người que bỏ một phong bì nhỏ vào hộp tiết kiệm rồi mới mở ví, hộp mỉm cười."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 30.9,
+      "end_sec": 34.6,
+      "t_start": 30.9,
+      "t_end": 34.6,
+      "duration_sec": 3.7,
+      "narration_display": "Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+      "narration_tts": "Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: màn hình chia đôi hộp tiết kiệm và túi mua sắm, người que đứng giữa, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Lương về rồi ví rỗng",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Lương vừa về, sao ví đã rỗng?",
+      "cta_text": "Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?"
+    }
+  ],
+  "full_script": "Lương vừa về, sao ví đã rỗng? Sáng nhận lương, người que tự thưởng trà sữa, đặt thêm món ngon, rồi bấm mua món đã ngắm cả tháng. Chưa kịp vui lâu, tiền nhà, tiền điện, tiền mạng và khoản trả góp đã xếp hàng chờ sẵn. Ví không tự rỗng. Nó chỉ trả cho mọi quyết định ta đã hứa từ trước ngày lương về. Thử cất một phần nhỏ ngay khi lương về, trước khi ví bắt đầu cuộc diễu hành. Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+  "full_script_tts": "Lương vừa về, sao ví đã rỗng? Sáng nhận lương, người que tự thưởng trà sữa, đặt thêm món ngon, rồi bấm mua món đã ngắm cả tháng. Chưa kịp vui lâu, tiền nhà, tiền điện, tiền mạng và khoản trả góp đã xếp hàng chờ sẵn. Ví không tự rỗng. Nó chỉ trả cho mọi quyết định ta đã hứa từ trước ngày lương về. Thử cất một phần nhỏ ngay khi lương về, trước khi ví bắt đầu cuộc diễu hành. Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+  "cta_cue": {
+    "position": "Beat cuối (30.9-34.6s)",
+    "cta_cue_display": "Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+    "cta_cue_tts": "Tiết kiệm trước khi tiêu, hay tiêu rồi mới tính?",
+    "note": "Kết bằng câu hỏi hai lựa chọn; không đọc cứng tên kênh."
+  },
+  "hook_title": "Lương vừa về, sao ví đã rỗng?",
+  "written_by": "writer",
+  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511",
+  "style": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10504",
+  "disclaimer": "Tình huống hài công sở hư cấu, không phải tư vấn tài chính cá nhân và không có số liệu thống kê.",
+  "compliance_notes": [
+    "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
+    "Người que hài công sở dọc 9:16, 25-45s, một ý, hook lời+hình 2-3s đầu, kết câu hỏi hai lựa chọn, phụ đề dọc ≤28 ký tự/dòng",
+    "Không slideshow tĩnh, không 3D Flow, không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources, không bịa số liệu/URL",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+  }
+}

@@ -56,7 +56,13 @@ gpu_image = (
         "pip uninstall -y onnxruntime || true",
         # Keep the tokenizers pin here too: this later pip install (transformers)
         # must not upgrade tokenizers back to 1.0.0.
-        "pip install --no-cache-dir onnxruntime-gpu==1.32.0 transformers safetensors 'tokenizers>=0.20,<0.22'",
+        # onnxruntime-gpu pin (#10547): PyPI ORT >=1.27 is built for CUDA 13
+        # (1.32.0 needs libcublasLt.so.13) and 1.21-1.26 need CUDA >=12.8, so
+        # neither loads on this CUDA 12.4.1 image. 1.20.1 is the last line
+        # built for CUDA 12.x (any minor) + cuDNN 9, matching this image and
+        # keeping VieNeu (PyTorch) / PhoWhisper (CTranslate2, CUDA 12) as-is.
+        # Do not bump ORT without also bumping the base image CUDA.
+        "pip install --no-cache-dir onnxruntime-gpu==1.20.1 transformers safetensors 'tokenizers>=0.20,<0.22'",
     )
     .env(
         {
@@ -123,6 +129,67 @@ def _pcm_to_wav_bytes(pcm: bytes, sample_rate: int) -> bytes:
     return buf.getvalue()
 
 
+def _collect_session_providers(obj: Any, _depth: int = 0, _seen: set[int] | None = None) -> list[list[str]]:
+    """Best-effort: providers of every ORT session reachable from a TTS object."""
+    if _seen is None:
+        _seen = set()
+    if _depth > 4 or id(obj) in _seen:
+        return []
+    _seen.add(id(obj))
+    get_providers = getattr(obj, "get_providers", None)
+    if callable(get_providers):
+        try:
+            return [[str(p) for p in get_providers()]]
+        except Exception:
+            return []
+    found: list[list[str]] = []
+    if isinstance(obj, dict):
+        children: Any = obj.values()
+    elif isinstance(obj, (list, tuple, set)):
+        children = obj
+    else:
+        children = vars(obj).values() if hasattr(obj, "__dict__") else []
+    for child in children:
+        found.extend(_collect_session_providers(child, _depth + 1, _seen))
+    return found
+
+
+def _ort_provider_report(tts: Any, engine: str) -> dict[str, Any]:
+    """Report the provider ORT actually loaded; fail loud instead of silent CPU.
+
+    A CUDA request that quietly falls back to CPU must never be reported as
+    GPU (#10547): raise when CUDA is unavailable or no session runs on it.
+    """
+    import onnxruntime as ort
+
+    available = [str(p) for p in ort.get_available_providers()]
+    session_providers = _collect_session_providers(tts)
+    # KorvaTTS exposes the resolved provider directly instead of raw sessions.
+    active = getattr(getattr(tts, "sessions", None), "active_provider", None)
+    if active and not session_providers:
+        session_providers = [[str(active)]]
+    report: dict[str, Any] = {
+        "onnxruntime_version": str(getattr(ort, "__version__", "unknown")),
+        "available_providers": available,
+        "session_providers": session_providers,
+        "actual_provider": session_providers[0][0] if session_providers and session_providers[0] else None,
+    }
+    print(f"[tts_stt_app] {engine} ORT provider report: {report}", flush=True)
+    if "CUDAExecutionProvider" not in available:
+        raise RuntimeError(
+            f"{engine}: CUDAExecutionProvider not available in onnxruntime "
+            f"{report['onnxruntime_version']} (available={available}); "
+            "refusing silent CPU fallback on a GPU worker"
+        )
+    if not any("CUDAExecutionProvider" in providers for providers in session_providers):
+        raise RuntimeError(
+            f"{engine}: no ONNX session is running on CUDAExecutionProvider "
+            f"(session_providers={session_providers}, available={available}); "
+            "refusing to report GPU while running on CPU"
+        )
+    return report
+
+
 @app.function(
     image=gpu_image,
     gpu="T4",
@@ -149,6 +216,7 @@ def synthesize_chunks(
     chunk_stats: list[dict[str, Any]] = []
     sample_rate = 0
     device_used = "cuda"
+    ort_report: dict[str, Any] | None = None
 
     with tempfile.TemporaryDirectory(prefix="modal_tts_") as td:
         tmp_dir = Path(td)
@@ -163,7 +231,8 @@ def synthesize_chunks(
             t_load = time.monotonic()
             tts = TTS(device="gpu")
             load_sec = round(time.monotonic() - t_load, 2)
-            device_used = str(getattr(tts.sessions, "active_provider", "CUDAExecutionProvider"))
+            ort_report = _ort_provider_report(tts, "korva-tts")
+            device_used = str(ort_report["actual_provider"])
 
             for idx, ch in enumerate(chunks, start=1):
                 t0 = time.monotonic()
@@ -235,7 +304,8 @@ def synthesize_chunks(
                 providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
             )
             load_sec = round(time.monotonic() - t_load, 2)
-            device_used = "CUDAExecutionProvider"
+            ort_report = _ort_provider_report(tts, "zerotts")
+            device_used = str(ort_report["actual_provider"])
 
             for idx, ch in enumerate(chunks, start=1):
                 t0 = time.monotonic()
@@ -278,6 +348,7 @@ def synthesize_chunks(
             "voice": voice_clean,
             "runner": "modal-t4-gpu",
             "device": str(device_used),
+            "ort": ort_report,
             "sample_rate": sample_rate,
             "pause_ms": pause_ms,
             "num_chunks": len(chunks),

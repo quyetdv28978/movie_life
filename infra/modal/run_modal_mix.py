@@ -624,10 +624,17 @@ def audit_m20_scene_contracts(plan_path: Path, plan: dict) -> dict:
         min_lines = int(seg.get("minPreservedLines") or 0)
         # M-20 v3.24 HARD GATE 1: Forbid 24s-to-beat time compression (const __scale = 24 / dur)
         seg_dur = float(seg.get("duration") or 0.0)
-        if re.search(r"\b(?:__scale|timeScale|tScale)\s*=\s*24(?:\.0)?\s*/", txt) and seg_dur < 16.0:
-            violations.append(
-                f"{sid} ({slug}): M-20 v3.24 forbids compressing 24s demo timeline into {seg_dur:.2f}s beat (1:1 pacing required)"
-            )
+        if re.search(r"\b__scale\b|\b(?:timeScale|tScale)\s*=\s*24(?:\.0+)?\s*/", txt):
+            violations.append(f"{sid} ({slug}): M-20 forbids demo timeline scaling (1:1 pacing required)")
+        durations = {"render duration": seg_dur}
+        if "timelineStartSec" in seg and "timelineEndSec" in seg:
+            durations["planned beat window"] = float(seg["timelineEndSec"]) - float(seg["timelineStartSec"])
+        declared_duration = re.search(r"\bconst\s+DUR\s*=\s*(\d+(?:\.\d+)?)\s*;", txt)
+        if declared_duration:
+            durations["scene DUR"] = float(declared_duration[1])
+        if not all(math.isfinite(value) and value > 0 and abs(value - seg_dur) <= 0.001
+                   for value in durations.values()):
+            violations.append(f"{sid} ({slug}): M-20 requires equal scene and beat durations: {durations}")
         # M-20 v3.24 HARD GATE 2: Forbid copying >50% of stock English demo HTML verbatim
         if slug:
             for demo_rel in (f"styles/{slug}/demo/index.html", f"docs/demos/{slug}/index.html"):

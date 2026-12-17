@@ -408,6 +408,9 @@ def transcribe_phowhisper(
                 "error",
                 "-i",
                 str(wav_path),
+                "-af",
+                "areverse,silenceremove=start_periods=1:start_duration=0.02:"
+                "start_threshold=-42dB:start_silence=0.08,areverse",
                 "-ac",
                 "1",
                 "-ar",
@@ -425,15 +428,18 @@ def transcribe_phowhisper(
             compute_type="float16",
             download_root=f"{CACHE_MOUNT}/hf",
         )
+        stt_options = {
+            "vad_filter": True,
+            "condition_on_previous_text": False,
+            "no_speech_threshold": 0.6,
+        }
         segments, info = model.transcribe(
             audio_np,
             language=language,
             beam_size=beam_size,
             word_timestamps=True,
-            vad_filter=True,
             vad_parameters={"min_silence_duration_ms": 350, "threshold": 0.45},
-            condition_on_previous_text=False,
-            no_speech_threshold=0.6,
+            **stt_options,
         )
         words: list[dict[str, Any]] = []
         seg_texts: list[str] = []
@@ -464,6 +470,8 @@ def transcribe_phowhisper(
         "model_id": model_id,
         "compute_type": "float16",
         "timeline_reconciled": False,
+        "stt_options": stt_options,
+        "tail_silence_trimmed": True,
         "status": "ok",
         "audio_duration_sec": audio_dur,
         "elapsed_sec": elapsed,

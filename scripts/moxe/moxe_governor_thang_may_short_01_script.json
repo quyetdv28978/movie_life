@@ -1,0 +1,191 @@
+{
+  "title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 01",
+  "ep_id": "moxe_governor_thang_may_short_01",
+  "format": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 34.9,
+  "duration_target_s": 40,
+  "target_word_count": 110,
+  "actual_word_count": 94,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Shliftech",
+      "title": "What is a speed governor: definition, types and elevator applications",
+      "url": "https://www.shliftech.com/news/industry-exhibition/what-is-a-speed-governor-definition-types-and-elevator-applications.html",
+      "note": "Cơ chế governor theo brief scout."
+    },
+    {
+      "type": "patent",
+      "publisher": "EPO / Otis",
+      "title": "EP3299328",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180328/patents/EP3299328NWA1/document.pdf",
+      "note": "Bằng sáng chế đối chiếu."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/ZM7867sdKgw",
+      "note": "Giữ hook/góc/kết hai lựa chọn."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Shliftech",
+      "title": "What is a speed governor: definition, types and elevator applications",
+      "url": "https://www.shliftech.com/news/industry-exhibition/what-is-a-speed-governor-definition-types-and-elevator-applications.html",
+      "note": "Cơ chế governor theo brief scout."
+    },
+    {
+      "type": "patent",
+      "publisher": "EPO / Otis",
+      "title": "EP3299328",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180328/patents/EP3299328NWA1/document.pdf",
+      "note": "Bằng sáng chế đối chiếu."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10503 (17/12/2026), related https://youtu.be/ZM7867sdKgw",
+      "note": "Giữ hook/góc/kết hai lựa chọn."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "governor",
+      "original": "governor",
+      "tts": "gô-vơ-nờ"
+    }
+  ],
+  "narration_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Cabin rơi tự do",
+      "start_sec": 0.0,
+      "end_sec": 4.1,
+      "t_start": 0.0,
+      "t_end": 4.1,
+      "duration_sec": 4.1,
+      "narration_display": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+      "narration_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: whiteboard cabin thang máy lao xuống giếng thang, chữ hook lớn vùng trên: THỨ GÌ TỰ KHÓA CABIN?."
+    },
+    {
+      "beat": 2,
+      "section": "Cáp governor riêng",
+      "start_sec": 4.1,
+      "end_sec": 9.7,
+      "t_start": 4.1,
+      "t_end": 9.7,
+      "duration_sec": 5.6,
+      "narration_display": "Cabin nối với một cáp governor riêng. Cabin chạy, cáp kéo puli governor quay theo.",
+      "narration_tts": "Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: exploded teardown: cabin, cáp governor và puli tách lớp, mũi tên chuyển động chạy dọc cáp."
+    },
+    {
+      "beat": 3,
+      "section": "Tạ ly tâm văng ra",
+      "start_sec": 9.7,
+      "end_sec": 16.7,
+      "t_start": 9.7,
+      "t_end": 16.7,
+      "duration_sec": 7.0,
+      "narration_display": "Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo.",
+      "narration_tts": "Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: cận cảnh governor quay nhanh, hai quả tạ văng ra chạm vòng kích hoạt."
+    },
+    {
+      "beat": 4,
+      "section": "Khóa cáp kéo phanh",
+      "start_sec": 16.7,
+      "end_sec": 23.4,
+      "t_start": 16.7,
+      "t_end": 23.4,
+      "duration_sec": 6.7,
+      "narration_display": "Vẫn lao tới ngưỡng cơ khí, governor khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn.",
+      "narration_tts": "Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: nêm phanh hai bên cabin kẹp vào ray, tia lửa nhỏ, cabin chậm dần rồi dừng."
+    },
+    {
+      "beat": 5,
+      "section": "Không cần điện",
+      "start_sec": 23.4,
+      "end_sec": 30.8,
+      "t_start": 23.4,
+      "t_end": 30.8,
+      "duration_sec": 7.4,
+      "narration_display": "Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
+      "narration_tts": "Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: biểu tượng mất điện tắt đèn giếng thang, cơ cấu governor vẫn sáng rõ chuyển động."
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi cuối",
+      "start_sec": 30.8,
+      "end_sec": 34.9,
+      "t_start": 30.8,
+      "t_end": 34.9,
+      "duration_sec": 4.1,
+      "narration_display": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+      "narration_tts": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai khung whiteboard: cáp thép và phanh kẹp ray, chữ câu hỏi hai lựa chọn hiện rõ."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+      "start_beat": 1,
+      "end_beat": 6,
+      "hook_title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+      "cta_text": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?"
+    }
+  ],
+  "full_script": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp governor riêng. Cabin chạy, cáp kéo puli governor quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, governor khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+  "full_script_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+  "cta_cue": {
+    "position": "Beat cuối (30.8-34.9s)",
+    "cta_cue_display": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+    "cta_cue_tts": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
+  },
+  "hook_title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
+  "written_by": "writer",
+  "ref": "Scout #10503 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "style": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "brief_from": "scout",
+  "brief_task_id": "10503",
+  "disclaimer": "Ngưỡng vượt tốc tùy thiết kế và tiêu chuẩn; con số trong kịch bản ghi khoảng, research chốt theo mẫu cụ thể.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng",
+    "M-12/M-21/M-22: Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "Dossier/book: không áp dụng",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số/năm viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "tên riêng nước ngoài có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources từ dossier/tập dài đã duyệt + brief scout",
+    "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+  }
+}

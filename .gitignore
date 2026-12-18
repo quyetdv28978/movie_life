@@ -14,3 +14,6 @@ models/
 02_episodes/
 99_scratch/
 gate1_report.json
+
+# Local Kenney CC0 3D binary assets (hosted on OVH disk)
+assets/glb_cc0/

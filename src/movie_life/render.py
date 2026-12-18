@@ -1487,12 +1487,29 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
     a held/duplicated frame, so they never match the V shape and still count.
     The raw adjacent-jump count is kept for reporting continuity; the jitter
     decision uses the effective (non-exempt) count.
+
+    One isolated beat-cut hard cut inside the window must not disable that
+    exemption for the whole window: measured windows (#12622) each held
+    exactly one cut frame at MAD 71.7-77.9 (5.3-8.2x the median, p98 at most
+    1.93x the median), which alone broke the ``mx < 2.5 * med`` condition and
+    left 4-5 real turning points unexempted. So at most ONE frame may be
+    excluded from the max used for ``smooth_oscillation``, and only when it
+    is unambiguously a scene cut rather than a jitter spike: it reaches at
+    least 4x the median (a modest 2.5-4x spike still disables the
+    exemption), the second-largest frame and both neighbours stay below
+    2.5x the median (isolated, not a cluster; a second extreme frame of any
+    size keeps the gate closed), and the remaining frames still satisfy
+    every pre-existing condition (p90/median, remaining max, exact-dup).
+    The cut frame itself is never exempted: it still counts as one
+    effective jump, as does a seek-boundary jump at index 1. The 5%
+    effective-jump threshold is unchanged.
     """
     sm = sorted(mads)
     n = len(sm)
     med = sm[n // 2]
     p90 = sm[int(0.90 * (n - 1))]
     p95 = sm[int(0.95 * (n - 1))]
+    p98 = sm[int(0.98 * (n - 1))]
     mx = sm[-1]
     exact_dup = sum(1 for m in mads if m == 0.0)
     exact_dup_ratio = round(exact_dup / n, 4)
@@ -1504,11 +1521,25 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
     jump_3x_effective_ratio = 0.0
     jump_3x_exempt_count = 0
     p90_p50_ratio = round(p90 / max(med, 0.05), 2) if not is_static else 1.0
+    hard_cut_excluded_count = 0
+    mx_for_smooth = mx
+    if med > 0 and n >= 3 and mx >= 4.0 * med:
+        cut_idx = mads.index(mx)
+        neighbours = [
+            mads[cut_idx - 1] if cut_idx > 0 else None,
+            mads[cut_idx + 1] if cut_idx + 1 < n else None,
+        ]
+        second_max = sm[-2]
+        if second_max < 2.5 * med and all(
+            v is None or v < 2.5 * med for v in neighbours
+        ):
+            hard_cut_excluded_count = 1
+            mx_for_smooth = second_max
     smooth_oscillation = (
         not is_static
         and med > 0
         and p90_p50_ratio <= 2.0
-        and mx < 2.5 * med
+        and mx_for_smooth < 2.5 * med
         and exact_dup_ratio < 0.05
     )
     jitter = False
@@ -1551,7 +1582,10 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
         "median_mad": round(med, 3),
         "p90_mad": round(p90, 3),
         "p95_mad": round(p95, 3),
+        "p98_mad": round(p98, 3),
         "max_mad": round(mx, 3),
+        "hard_cut_excluded_count": hard_cut_excluded_count,
+        "max_mad_excluding_hard_cut": round(mx_for_smooth, 3),
         "p90_p50_ratio": p90_p50_ratio,
         "exact_dup_frames": exact_dup,
         "exact_dup_ratio": exact_dup_ratio,

@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "moxe_governor_thang_may_short_01",
   "format": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-  "duration_sec": 34.9,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 94,
-  "beats_count": 6,
+  "duration_sec": 30.8,
+  "duration_target_s": 31,
+  "target_word_count": 83,
+  "actual_word_count": 83,
+  "beats_count": 5,
   "tts_voice": "VieNeu Hải Đăng",
   "language": "vi",
   "tts_rules": [
@@ -64,7 +64,7 @@
       "tts": "gô-vơ-nờ"
     }
   ],
-  "narration_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
+  "narration_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
   "beats": [
     {
       "beat": 1,
@@ -130,41 +130,13 @@
       "narration_tts": "Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
       "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
       "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: biểu tượng mất điện tắt đèn giếng thang, cơ cấu governor vẫn sáng rõ chuyển động."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 30.8,
-      "end_sec": 34.9,
-      "t_start": 30.8,
-      "t_end": 34.9,
-      "duration_sec": 4.1,
-      "narration_display": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-      "narration_tts": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-      "visual": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai khung whiteboard: cáp thép và phanh kẹp ray, chữ câu hỏi hai lựa chọn hiện rõ."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
-      "cta_text": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?"
-    }
-  ],
-  "full_script": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp governor riêng. Cabin chạy, cáp kéo puli governor quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, governor khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-  "full_script_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh. Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-  "cta_cue": {
-    "position": "Beat cuối (30.8-34.9s)",
-    "cta_cue_display": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-    "cta_cue_tts": "Bạn tin cáp thép hơn, hay tin phanh an toàn hơn?",
-    "note": "Kết câu hỏi hai lựa chọn theo M-22; không đọc cứng tên kênh; gắn Related Video tập dài khi có."
-  },
+  "full_script": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp governor riêng. Cabin chạy, cáp kéo puli governor quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, governor khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
+  "full_script_tts": "Thang máy rơi tự do, thứ gì tự khóa cabin lại? Cabin nối với một cáp gô-vơ-nờ riêng. Cabin chạy, cáp kéo puli gô-vơ-nờ quay theo. Vượt tốc, hai quả tạ ly tâm văng ra. Công tắc điện tác động trước, cắt điện máy kéo. Vẫn lao tới ngưỡng cơ khí, gô-vơ-nờ khóa cáp, kéo bộ phanh an toàn kẹp chặt ray dẫn. Nấc kẹp ray là cơ khí thuần. Mất điện, nó vẫn làm việc, vì tốc độ tự nó ra lệnh.",
   "hook_title": "Thang máy rơi tự do, thứ gì tự khóa cabin lại?",
   "written_by": "writer",
-  "ref": "Scout #10503 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "ref": "Scout #10503 (17/12/2026) Brief Shorts mẻ A, trả lời #10491; remake #11628 v3.26",
   "style": "Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
   "brief_from": "scout",
   "brief_task_id": "10503",
@@ -172,9 +144,9 @@
   "compliance_notes": [
     "M-11 VieNeu Hải Đăng",
     "M-12/M-21/M-22: Whiteboard / code-motion / exploded teardown dọc 9:16 1080x1920, tách lớp chuyển động từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-    "25-45 giây, một ý, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
     "Dossier/book: không áp dụng",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -186,6 +158,7 @@
     "gate7_ky_an": "Kỳ Án: chỉ viết từ dossier tập dài đã qua research, không kết luận vượt dossier, không nhắc tên Dấu Vết Xưa; Mổ Xẻ: không áp dụng",
     "gate8_book": "không áp dụng",
     "gate9_sensitive": "không mô tả graphic, không hướng dẫn phạm tội/phá khóa",
-    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes, check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

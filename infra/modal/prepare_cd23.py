@@ -103,6 +103,7 @@ def main():
     provider, voice = {
         "que_van_phong": ("zerotts", "tiendat"),
         "ky_an_chau_a": ("vieneu-v3-turbo", "Thanh Bình"),
+        "moxe": ("vieneu-v3-turbo", "Hải Đăng"),
     }.get(channel, ("korva-tts", "huu_dat"))
     if pilot and (args.aspect != "9:16" or not is_m20):
         parser.error("Que Văn Phòng requires a 9:16 M-20 plan")

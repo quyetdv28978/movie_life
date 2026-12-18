@@ -22,6 +22,7 @@ from pathlib import Path
 
 KAGGLE_BIN = os.environ.get("KAGGLE_BIN", "/opt/data/.venvs/cinematic-venv/bin/kaggle")
 DEFAULT_TOKEN_FILE = Path("/opt/data/.kaggle/access_token")
+DEFAULT_USERNAME_FILE = Path("/opt/data/.kaggle/username")
 
 
 def _load_env() -> dict[str, str]:
@@ -51,8 +52,10 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path, default=None, help="Download kernel outputs here when complete")
     args = ap.parse_args()
 
+    if not args.username and DEFAULT_USERNAME_FILE.is_file():
+        args.username = DEFAULT_USERNAME_FILE.read_text(encoding="utf-8").strip()
     if not args.username:
-        raise SystemExit("Pass --username <kaggle_username> or set KAGGLE_USERNAME")
+        raise SystemExit("Pass --username <kaggle_username>, set KAGGLE_USERNAME, or create /opt/data/.kaggle/username")
     if not args.script.is_file():
         raise SystemExit(f"Script not found: {args.script}")
 

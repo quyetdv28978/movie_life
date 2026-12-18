@@ -1428,6 +1428,22 @@ def main() -> None:
     parser.add_argument("--allow-flicker-warn", action="store_true", help="Record flicker warning instead of raising")
     parser.add_argument("--no-segment-cache", action="store_true", help="Ignore existing _seg_ckpt checkpoints")
     parser.add_argument("--attempt", type=int, help="Explicit attempt number for reservation idempotency key")
+    parser.add_argument(
+        "--backend",
+        choices=["auto", "modal", "lightning", "kaggle"],
+        default=os.environ.get("M20_GPU_BACKEND", "auto"),
+        help="GPU backend: auto (Modal -> Lightning AI -> Kaggle T4), modal, lightning, or kaggle",
+    )
+    parser.add_argument(
+        "--fallback-order",
+        default=os.environ.get("M20_GPU_FALLBACK_ORDER", "lightning,kaggle"),
+        help="Comma-separated fallback order when Modal hits cap/exhaustion (default: lightning,kaggle)",
+    )
+    parser.add_argument(
+        "--no-gpu-fallback",
+        action="store_true",
+        help="Disable automatic Modal -> Lightning AI -> Kaggle fallback on BudgetError/quota exhaustion",
+    )
     args = parser.parse_args()
 
     ledger_path = Path(
@@ -1494,6 +1510,7 @@ def main() -> None:
     )
     use_parallel = (
         args.parallel_segments
+        or args.backend in ("lightning", "kaggle")
         or (not args.serial_single and total_dur > PARALLEL_SEGMENT_THRESHOLD_SEC and len(segments) >= 2)
     )
     subtitle_source = None
@@ -1543,6 +1560,8 @@ def main() -> None:
     segment_budget_rows: list[dict] = []
     budget_warnings: list[str] = []
     reused_checkpoint_segments: list[str] = []
+    active_gpu_backend = "modal"
+    fallback_events: list[dict] = []
 
     if use_parallel:
         aspect = plan.get("aspect", "16:9")
@@ -1706,43 +1725,35 @@ def main() -> None:
         )
 
         if to_launch:
-            specs = [
-                {
-                    "seg_key": item["seg_id"],
-                    "action": item["action"],
-                    "idempotency_key": item["idempotency_key"],
-                    "reserve_sec": item["reserve_sec"],
-                }
-                for item in to_launch
-            ]
-            with coordinator.hold_calls_lock():
-                reservations = coordinator.reserve_batch(specs)
-                print(
-                    f"[M-18 MODAL T4 PARALLEL] Atomically reserved {len(to_launch)}/{len(segments)} container(s) "
-                    f"({total_reserved_sec}s GPU = ${total_reserved_usd:.4f}; {len(reused_checkpoint_segments)} cached) "
-                    f"for {ep_id} ({total_dur:.2f}s, {aspect}, plan_sha={plan_sha256[:12]})...",
-                    flush=True,
+            modal_dir = str(MOVIE_LIFE_ROOT / "infra/modal")
+            if modal_dir not in sys.path:
+                sys.path.insert(0, modal_dir)
+            import gpu_fallback as gpu_fb
+
+            def _run_fallback_chain(chain: list[str], reason: str) -> list[dict]:
+                nonlocal active_gpu_backend, total_reserved_sec, total_reserved_usd
+                provider, fb_raw, evs = gpu_fb.render_segments_with_fallback(
+                    ep_id=ep_id,
+                    to_launch=to_launch,
+                    project_files=project_files,
+                    explainer_extra_files=explainer_extra_files,
+                    prepare_render_core_fn=prepare_render_core,
+                    chain=chain,
+                    trigger_reason=reason,
                 )
-
-                def render_one(item: dict) -> dict:
+                active_gpu_backend = provider
+                fallback_events.extend(evs)
+                total_reserved_sec = 0
+                total_reserved_usd = 0.0
+                wrapped: list[dict] = []
+                for row in fb_raw:
+                    item = row["item"]
                     seg_id = item["seg_id"]
-                    res_hold = reservations[seg_id]
-                    try:
-                        sr = remote_render_segment.remote(*item["call_args"])
-                    except BaseException as exc:
-                        _update_segment_attempt_state(
-                            ckpt_dir, seg_id, next_attempt=item["attempt"] + 1, settled=False, lock=attempt_lock
-                        )
-                        return {
-                            "item": item,
-                            "error": f"Modal remote exception on {seg_id}: {exc}",
-                            "settlement": None,
-                        }
-
-                    ckpt_mp4: Path | None = None
-                    ckpt_poster: Path | None = None
-                    save_err: str | None = None
-                    if "error" not in sr and sr.get("mp4_bytes"):
+                    sr = row.get("sr") or {}
+                    err_msg = row.get("error")
+                    ckpt_mp4 = None
+                    ckpt_poster = None
+                    if not err_msg and sr.get("mp4_bytes"):
                         try:
                             ckpt_mp4, ckpt_poster = _save_segment_checkpoint(
                                 ckpt_dir,
@@ -1752,45 +1763,128 @@ def main() -> None:
                                 input_sha256=item["input_sha256"],
                                 capture_poster=item["capture_poster"],
                                 attempt=item["attempt"],
-                                idempotency_key=item["idempotency_key"],
-                                reserve_sec=item["reserve_sec"],
+                                idempotency_key=f"{item['idempotency_key']}:{provider}",
+                                reserve_sec=0,
                             )
+                            _update_segment_attempt_state(ckpt_dir, seg_id, settled=True, lock=attempt_lock)
                         except Exception as exc:
-                            save_err = str(exc)
-
-                    settlement = None
-                    if sr.get("elapsed") is not None:
-                        settlement = coordinator.settle_one(res_hold, sr["elapsed"])
-
-                    err_msg = sr.get("error") or save_err
-                    if err_msg:
-                        _update_segment_attempt_state(
-                            ckpt_dir, seg_id, next_attempt=item["attempt"] + 1, settled=False, lock=attempt_lock
-                        )
-                    else:
-                        _update_segment_attempt_state(ckpt_dir, seg_id, settled=True, lock=attempt_lock)
-
-                    print(
-                        f"[M-20 RESULT] {seg_id} attempt={item['attempt']} reserve={item['reserve_sec']}s "
-                        f"gpu_sec={float(sr.get('elapsed') or 0.0):.2f}s "
-                        f"charge=${(settlement['charge_usd'] if settlement else 0.0):.4f} "
-                        f"renderer={sr.get('renderer')} err={err_msg or ''}",
-                        flush=True,
-                    )
-                    return {
+                            err_msg = str(exc)
+                    wrapped.append({
                         "item": item,
                         "sr": sr,
                         "ckpt_mp4": ckpt_mp4,
                         "ckpt_poster": ckpt_poster,
-                        "settlement": settlement,
+                        "settlement": {
+                            "charge_usd": 0.0,
+                            "elapsed_gpu_sec": float(sr.get("elapsed") or 0.0),
+                            "month_spent_usd": 0.0,
+                            "warnings": [],
+                            "overrun": False,
+                        },
                         "error": err_msg,
-                    }
+                    })
+                return wrapped
 
-                with modal.enable_output(), app.run():
-                    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(to_launch))) as pool:
-                        futures = [pool.submit(render_one, item) for item in to_launch]
-                        outcomes = [f.result() for f in futures]
-                    modal_app_id = app.app_id
+            if args.backend in ("lightning", "kaggle"):
+                outcomes = _run_fallback_chain([args.backend], f"explicit --backend {args.backend}")
+            else:
+                specs = [
+                    {
+                        "seg_key": item["seg_id"],
+                        "action": item["action"],
+                        "idempotency_key": item["idempotency_key"],
+                        "reserve_sec": item["reserve_sec"],
+                    }
+                    for item in to_launch
+                ]
+                try:
+                    with coordinator.hold_calls_lock():
+                        reservations = coordinator.reserve_batch(specs)
+                        print(
+                            f"[M-18 MODAL T4 PARALLEL] Atomically reserved {len(to_launch)}/{len(segments)} container(s) "
+                            f"({total_reserved_sec}s GPU = ${total_reserved_usd:.4f}; {len(reused_checkpoint_segments)} cached) "
+                            f"for {ep_id} ({total_dur:.2f}s, {aspect}, plan_sha={plan_sha256[:12]})...",
+                            flush=True,
+                        )
+
+                        def render_one(item: dict) -> dict:
+                            seg_id = item["seg_id"]
+                            res_hold = reservations[seg_id]
+                            try:
+                                sr = remote_render_segment.remote(*item["call_args"])
+                            except BaseException as exc:
+                                _update_segment_attempt_state(
+                                    ckpt_dir, seg_id, next_attempt=item["attempt"] + 1, settled=False, lock=attempt_lock
+                                )
+                                return {
+                                    "item": item,
+                                    "error": f"Modal remote exception on {seg_id}: {exc}",
+                                    "settlement": None,
+                                }
+
+                            ckpt_mp4: Path | None = None
+                            ckpt_poster: Path | None = None
+                            save_err: str | None = None
+                            if "error" not in sr and sr.get("mp4_bytes"):
+                                try:
+                                    ckpt_mp4, ckpt_poster = _save_segment_checkpoint(
+                                        ckpt_dir,
+                                        item["idx"],
+                                        seg_id,
+                                        sr,
+                                        input_sha256=item["input_sha256"],
+                                        capture_poster=item["capture_poster"],
+                                        attempt=item["attempt"],
+                                        idempotency_key=item["idempotency_key"],
+                                        reserve_sec=item["reserve_sec"],
+                                    )
+                                except Exception as exc:
+                                    save_err = str(exc)
+
+                            settlement = None
+                            if sr.get("elapsed") is not None:
+                                settlement = coordinator.settle_one(res_hold, sr["elapsed"])
+
+                            err_msg = sr.get("error") or save_err
+                            if err_msg:
+                                _update_segment_attempt_state(
+                                    ckpt_dir, seg_id, next_attempt=item["attempt"] + 1, settled=False, lock=attempt_lock
+                                )
+                            else:
+                                _update_segment_attempt_state(ckpt_dir, seg_id, settled=True, lock=attempt_lock)
+
+                            print(
+                                f"[M-20 RESULT] {seg_id} attempt={item['attempt']} reserve={item['reserve_sec']}s "
+                                f"gpu_sec={float(sr.get('elapsed') or 0.0):.2f}s "
+                                f"charge=${(settlement['charge_usd'] if settlement else 0.0):.4f} "
+                                f"renderer={sr.get('renderer')} err={err_msg or ''}",
+                                flush=True,
+                            )
+                            return {
+                                "item": item,
+                                "sr": sr,
+                                "ckpt_mp4": ckpt_mp4,
+                                "ckpt_poster": ckpt_poster,
+                                "settlement": settlement,
+                                "error": err_msg,
+                            }
+
+                        with modal.enable_output(), app.run():
+                            with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(to_launch))) as pool:
+                                futures = [pool.submit(render_one, item) for item in to_launch]
+                                outcomes = [f.result() for f in futures]
+                            modal_app_id = app.app_id
+                except BaseException as exc:
+                    if (
+                        args.backend == "auto"
+                        and not args.no_gpu_fallback
+                        and gpu_fb.is_modal_fallback_trigger(exc, guard.BudgetError)
+                    ):
+                        reason = f"{type(exc).__name__}: {exc}"
+                        print(f"[M-18 GPU FALLBACK] Modal unavailable ({reason}); switching to {args.fallback_order}...", flush=True)
+                        outcomes = _run_fallback_chain(gpu_fb.parse_fallback_order(args.fallback_order), reason)
+                    else:
+                        raise
 
             failures: list[str] = []
             month_usd = 0.0
@@ -1843,7 +1937,10 @@ def main() -> None:
                     + "\n".join(failures)
                 )
             if month_usd == 0.0:
-                month_usd = coordinator.read_month_spent_usd()
+                try:
+                    month_usd = coordinator.read_month_spent_usd()
+                except Exception:
+                    month_usd = 0.0
         else:
             print(
                 f"[M-18 MODAL T4 PARALLEL] Reusing all {len(segments)} verified segment checkpoints from {ckpt_dir} "
@@ -1934,7 +2031,11 @@ def main() -> None:
             "app_id": modal_app_id,
             "elapsed": total_gpu_sec,
             "mix_log": "\n".join(sr.get("log", "").strip() for sr in seg_results),
-            "render_mode": f"modal_t4_parallel_{len(seg_results)}_containers",
+            "render_mode": (
+                f"modal_t4_parallel_{len(seg_results)}_containers"
+                if active_gpu_backend == "modal"
+                else f"{active_gpu_backend}_t4_fallback_{len(seg_results)}_segments"
+            ),
         }
     else:
         attempt = int(args.attempt) if args.attempt is not None else 1
@@ -1955,14 +2056,37 @@ def main() -> None:
                 res["app_id"] = app.app_id
                 return res
 
+        modal_dir = str(MOVIE_LIFE_ROOT / "infra/modal")
+        if modal_dir not in sys.path:
+            sys.path.insert(0, modal_dir)
+        import gpu_fallback as gpu_fb
+
+        try:
+            with coordinator.hold_calls_lock():
+                reservations = coordinator.reserve_batch([spec])
+                print(
+                    f"[M-18 MODAL T4] Submitting {ep_id} ({plan.get('aspect')}, reserve={reserve_sec}s, "
+                    f"plan_sha={plan_sha256[:12]}) via guarded ModalBudget...",
+                    flush=True,
+                )
+                result = submit_render()
+        except BaseException as exc:
+            if args.backend == "auto" and not args.no_gpu_fallback and gpu_fb.is_modal_fallback_trigger(exc, guard.BudgetError):
+                print(f"[M-18 GPU FALLBACK] Serial Modal unavailable ({exc}); rerouting to {args.fallback_order}...", flush=True)
+                re_cmd = [
+                    sys.executable, str(Path(__file__).resolve()), str(plan_path),
+                    "--parallel-segments",
+                    "--backend", gpu_fb.parse_fallback_order(args.fallback_order)[0],
+                    "--fallback-order", args.fallback_order,
+                ]
+                if args.allow_flicker_warn:
+                    re_cmd.append("--allow-flicker-warn")
+                if args.no_segment_cache:
+                    re_cmd.append("--no-segment-cache")
+                subprocess.run(re_cmd, check=True)
+                return
+            raise
         with coordinator.hold_calls_lock():
-            reservations = coordinator.reserve_batch([spec])
-            print(
-                f"[M-18 MODAL T4] Submitting {ep_id} ({plan.get('aspect')}, reserve={reserve_sec}s, "
-                f"plan_sha={plan_sha256[:12]}) via guarded ModalBudget...",
-                flush=True,
-            )
-            result = submit_render()
             if "error" not in result and result.get("files"):
                 mp4_payload = result["files"][result["mp4_name"]]
                 tmp_mp4 = out_mp4_target.with_suffix(".mp4.part")
@@ -2030,6 +2154,8 @@ def main() -> None:
         "fps": plan.get("fps", 30),
         "duration_sec": total_dur,
         "render_mode": result.get("render_mode"),
+        "gpu_backend": active_gpu_backend,
+        "fallback_events": fallback_events,
         "plan_sha256": plan_sha256,
         "physical_world_sha256": hashlib.sha256(physical_world).hexdigest(),
         "templates_mixed": [

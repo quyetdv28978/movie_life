@@ -11,13 +11,17 @@ import sys
 import tempfile
 import unicodedata
 
-# The documented direct script invocation also works without an installed package.
-if __name__ == "__main__":
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
+_SRC_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "src")
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
+from movie_life.render import viral_sub_four_word_allowance
 from movie_life.text_norm import VI_COMPOUND_WORDS
 
 _MIN_CUE_SEC = 0.76
+_CHECKER_MIN_CUE_SEC = 0.75
+_FOUR_WORD_MAX_CHARS = 22
+_FOUR_WORD_PENALTY = 200000
 _MAX_CPS = 21.0
 _MAX_SHIFT_CS = 75
 _SENTENCE_ENDS = ".!?…"
@@ -45,9 +49,9 @@ def fmt_ts(sec: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def _min_cue_cs(text: str) -> int:
+def _min_cue_cs(text: str, min_cue_sec: float = _MIN_CUE_SEC) -> int:
     """Minimum centiseconds to pass the reading-speed check after ASS rounding."""
-    required = max(_MIN_CUE_SEC, len(text) / _MAX_CPS)
+    required = max(min_cue_sec, len(text) / _MAX_CPS)
     if len(text) >= 18:
         clean = re.sub(r"\s+", "", text)
         cjk_count = len(_CJK_CHAR_RE.findall(clean))
@@ -82,6 +86,102 @@ def _source_word_anchors(src_text: str) -> tuple[list[str], list[int], list[int]
     return words, starts, ends, source_boundaries
 
 
+def _fit_cues_with_budget(
+    words: list[str],
+    starts: list[int],
+    ends: list[int],
+    source_boundaries: set[int],
+    max_words: int,
+    max_chars: int,
+    min_cue_sec: float,
+    max_four_word_cues: int = 0,
+    four_word_max_chars: int = _FOUR_WORD_MAX_CHARS,
+) -> list[tuple[int, int, str]] | None:
+    clean = [word.strip(".,;:!?…—–()[]“”\"").lower() for word in words]
+    # At each word boundary and 4-word count, keep the lowest-cost schedule per end time.
+    # A state records (cost, first word, prior k4, prior end, cue start) for backtracking.
+    states: list[list[dict[int, tuple[int, int, int, int, int]]]] = [
+        [{} for _ in range(max_four_word_cues + 1)] for _ in range(len(words) + 1)
+    ]
+    states[0][0][starts[0]] = (0, 0, 0, 0, 0)
+    for first in range(len(words)):
+        anchors = [starts[0]] if first == 0 else _candidate_times(starts[first], starts[0], ends[-1])
+        for k4 in range(max_four_word_cues + 1):
+            prior = states[first][k4]
+            if not prior:
+                continue
+            prior_ends = iter(sorted(prior.items()))
+            next_prior = next(prior_ends, None)
+            best_prior = None
+            start_options = []
+            for start in anchors:
+                while next_prior is not None and next_prior[0] <= start:
+                    prior_end, state = next_prior
+                    option = (state[0], -prior_end)
+                    if best_prior is None or option < best_prior:
+                        best_prior = option
+                    next_prior = next(prior_ends, None)
+                if best_prior is not None:
+                    cost, neg_prior_end = best_prior
+                    start_options.append((start, cost + (start - starts[first]) ** 2, -neg_prior_end))
+            for stop in range(first + 2, min(first + max_words, len(words)) + 1):
+                is_four = (stop - first == 4)
+                next_k4 = k4 + (1 if is_four else 0)
+                if next_k4 > max_four_word_cues:
+                    continue
+                internal_words = words[first:stop - 1]
+                if any(word.rstrip('”")').endswith(tuple(_SENTENCE_ENDS)) for word in internal_words):
+                    continue
+                text = " ".join(words[first:stop])
+                cue_char_limit = min(max_chars, four_word_max_chars) if is_four else max_chars
+                if len(text) > cue_char_limit:
+                    continue
+                boundary_cost = 5000 * sum(word[-1] in _CLAUSE_ENDS for word in internal_words)
+                if is_four:
+                    boundary_cost += _FOUR_WORD_PENALTY
+                if stop < len(words) and words[stop - 1][-1] not in _SENTENCE_ENDS + _CLAUSE_ENDS:
+                    tail = clean[stop - 1]
+                    if tail == "một":
+                        continue
+                    pair = f"{tail} {clean[stop]}"
+                    boundary_cost += 0 if stop in source_boundaries else 100
+                    boundary_cost += 1500 if tail in _DANGLING_WORDS else 0
+                    boundary_cost += 150000 if pair in _COMPOUNDS else 0
+
+                needed = _min_cue_cs(text, min_cue_sec=min_cue_sec)
+                stop_options = _candidate_times(ends[stop - 1], starts[0], ends[-1])
+                if stop == len(words):
+                    stop_options = [ends[-1]]
+                start_cursor = 0
+                best_start = None
+                for end in stop_options:
+                    while start_cursor < len(start_options) and start_options[start_cursor][0] + needed <= end:
+                        start, cost, prior_end = start_options[start_cursor]
+                        option = (cost, start, prior_end)
+                        if best_start is None or option < best_start:
+                            best_start = option
+                        start_cursor += 1
+                    if best_start is None:
+                        continue
+                    start_cost, start, prior_end = best_start
+                    cost = start_cost + (end - ends[stop - 1]) ** 2 + boundary_cost
+                    previous = states[stop][next_k4].get(end)
+                    if previous is None or cost < previous[0]:
+                        states[stop][next_k4][end] = (cost, first, k4, prior_end, start)
+
+    for chosen_k4 in range(max_four_word_cues + 1):
+        if ends[-1] not in states[len(words)][chosen_k4]:
+            continue
+        cues = []
+        stop, cur_k4, end = len(words), chosen_k4, ends[-1]
+        while stop:
+            _, first, prior_k4, prior_end, start = states[stop][cur_k4][end]
+            cues.append((start, end, " ".join(words[first:stop])))
+            stop, cur_k4, end = first, prior_k4, prior_end
+        return cues[::-1]
+    return None
+
+
 def _fit_cues(src_text: str, max_words: int, max_chars: int) -> list[tuple[int, int, str]]:
     words, starts, ends, source_boundaries = _source_word_anchors(src_text)
     if not words:
@@ -89,77 +189,29 @@ def _fit_cues(src_text: str, max_words: int, max_chars: int) -> list[tuple[int, 
     if max_words not in (2, 3) or not 1 <= max_chars <= 28:
         raise ValueError("Viral subtitles require 2–3 words and at most 28 characters per cue")
 
-    clean = [word.strip(".,;:!?…—–()[]“”\"").lower() for word in words]
-    # At each word boundary, keep the lowest-cost schedule for every reachable end time.
-    # A state records (cost, first word, prior end, cue start) for backtracking.
-    states = [{starts[0]: (0, 0, 0, 0)}] + [{} for _ in words]
-    for first, prior in enumerate(states[:-1]):
-        if not prior:
-            continue
-        prior_ends = iter(sorted(prior.items()))
-        next_prior = next(prior_ends, None)
-        best_prior = None
-        anchors = _candidate_times(starts[first], starts[0], ends[-1])
-        if first == 0:
-            anchors = [starts[0]]
-        start_options = []
-        for start in anchors:
-            while next_prior is not None and next_prior[0] <= start:
-                prior_end, state = next_prior
-                option = (state[0], -prior_end)
-                if best_prior is None or option < best_prior:
-                    best_prior = option
-                next_prior = next(prior_ends, None)
-            if best_prior is not None:
-                cost, neg_prior_end = best_prior
-                start_options.append((start, cost + (start - starts[first]) ** 2, -neg_prior_end))
-        for stop in range(first + 2, min(first + max_words, len(words)) + 1):
-            internal_words = words[first:stop - 1]
-            if any(word.rstrip('”")').endswith(tuple(_SENTENCE_ENDS)) for word in internal_words):
-                continue
-            text = " ".join(words[first:stop])
-            if len(text) > max_chars:
-                continue
-            boundary_cost = 5000 * sum(word[-1] in _CLAUSE_ENDS for word in internal_words)
-            if stop < len(words) and words[stop - 1][-1] not in _SENTENCE_ENDS + _CLAUSE_ENDS:
-                tail = clean[stop - 1]
-                if tail == "một":
-                    continue
-                pair = f"{tail} {clean[stop]}"
-                boundary_cost += 0 if stop in source_boundaries else 100
-                boundary_cost += 1500 if tail in _DANGLING_WORDS else 0
-                boundary_cost += 150000 if pair in _COMPOUNDS else 0
+    cues = _fit_cues_with_budget(
+        words, starts, ends, source_boundaries,
+        max_words=max_words, max_chars=max_chars, min_cue_sec=_MIN_CUE_SEC, max_four_word_cues=0,
+    )
+    if cues is not None:
+        return cues
 
-            needed = _min_cue_cs(text)
-            stop_options = _candidate_times(ends[stop - 1], starts[0], ends[-1])
-            if stop == len(words):
-                stop_options = [ends[-1]]
-            start_cursor = 0
-            best_start = None
-            for end in stop_options:
-                while start_cursor < len(start_options) and start_options[start_cursor][0] + needed <= end:
-                    start, cost, prior_end = start_options[start_cursor]
-                    option = (cost, start, prior_end)
-                    if best_start is None or option < best_start:
-                        best_start = option
-                    start_cursor += 1
-                if best_start is None:
-                    continue
-                start_cost, start, prior_end = best_start
-                cost = start_cost + (end - ends[stop - 1]) ** 2 + boundary_cost
-                previous = states[stop].get(end)
-                if previous is None or cost < previous[0]:
-                    states[stop][end] = (cost, first, prior_end, start)
+    if max_words == 3:
+        allowance = viral_sub_four_word_allowance(
+            words, (ends[-1] - starts[0]) / 100.0, min_sec=_CHECKER_MIN_CUE_SEC
+        )
+        cues = _fit_cues_with_budget(
+            words, starts, ends, source_boundaries,
+            max_words=4 if allowance > 0 else 3,
+            max_chars=max_chars,
+            min_cue_sec=_CHECKER_MIN_CUE_SEC,
+            max_four_word_cues=allowance,
+            four_word_max_chars=min(max_chars, _FOUR_WORD_MAX_CHARS),
+        )
+        if cues is not None:
+            return cues
 
-    stop, end = len(words), ends[-1]
-    if end not in states[stop]:
-        raise ValueError("No 2–3-word cue schedule fits the CĐ3 timing and reading limits")
-    cues = []
-    while stop:
-        _, first, prior_end, start = states[stop][end]
-        cues.append((start, end, " ".join(words[first:stop])))
-        stop, end = first, prior_end
-    return cues[::-1]
+    raise ValueError("No 2–3-word cue schedule fits the CĐ3 timing and reading limits")
 
 
 def _candidate_times(anchor: int, earliest: int, latest: int) -> range:

@@ -15,6 +15,7 @@ from movie_life.render import (
     check_ass_safe_zone,
     self_review_render,
     validate_ass_audio_sync,
+    viral_sub_four_word_allowance,
 )
 
 
@@ -199,6 +200,172 @@ class TestViral2wAss(unittest.TestCase):
             )
             self.assertEqual(rev_bad["status"], "fail")
             self.assertTrue(any("orphan cue" in e for e in rev_bad["errors"]))
+
+    def test_normal_episode_forbids_four_word_cue_in_generator_and_self_review(self) -> None:
+        if not shutil.which("ffmpeg"):
+            self.skipTest("requires ffmpeg")
+        mod = _load_make_viral_2w_ass()
+        converted = mod.convert_ass(SAMPLE_CD3_ASS)
+        cues = [line.split(",", 9) for line in converted.splitlines() if line.startswith("Dialogue:")]
+        self.assertTrue(all(2 <= len(cue[-1].split()) <= 3 for cue in cues))
+        words = [w for cue in cues for w in cue[-1].split()]
+        self.assertEqual(viral_sub_four_word_allowance(words, span_sec=6.07), 0)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_path = Path(td)
+            mp4 = tmp_path / "clip.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-nostdin",
+                    "-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=30:duration=6.2",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=6.2",
+                    "-c:v", "libx264", "-threads", "1", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", str(mp4),
+                ],
+                check=True,
+            )
+            bad_4w = tmp_path / "normal_with_4w.ass"
+            # Inject an explicit 4-word cue in place of the first cue.
+            first_line = next(line for line in converted.splitlines() if line.startswith("Dialogue:"))
+            parts = first_line.split(",", 9)
+            parts[9] = "Sáng, lương về ngay"
+            bad_4w.write_text(converted.replace(first_line, ",".join(parts)), encoding="utf-8")
+
+            rev = self_review_render(
+                mp4,
+                expected_resolution="1080x1920",
+                ass_path=bad_4w,
+                check_motion=False,
+                fail_on_error=False,
+            )
+            self.assertEqual(rev["status"], "fail")
+            self.assertTrue(any("ViralSub requires 2–3 words" in e for e in rev["errors"]), rev["errors"])
+
+    def test_dense_episode_uses_minimum_four_word_cues_and_passes_self_review(self) -> None:
+        if not shutil.which("ffmpeg"):
+            self.skipTest("requires ffmpeg")
+        mod = _load_make_viral_2w_ass()
+        dense_source = "\n".join((
+            "Dialogue: 0,0:00:00.00,0:00:01.13,Default,,0,0,0,,Sáng nay lương về.",
+            "Dialogue: 0,0:00:01.13,0:00:03.80,Default,,0,0,0,,Nhân vật nhìn số dư, cười\\Ntoe, ví phồng căng.",
+            "Dialogue: 0,0:00:03.80,0:00:05.66,Default,,0,0,0,,Buổi trưa là trà sữa, món\\Nngon,",
+            "Dialogue: 0,0:00:05.66,0:00:07.52,Default,,0,0,0,,rồi đôi giày đã ngắm cả\\Ntháng.",
+            "Dialogue: 0,0:00:07.52,0:00:08.98,Default,,0,0,0,,Ví xẹp dần sau từng món.",
+            "Dialogue: 0,0:00:08.98,0:00:11.41,Default,,0,0,0,,Buổi chiều, hóa đơn tiền\\Nnhà, tiền điện,",
+            "Dialogue: 0,0:00:11.41,0:00:14.40,Default,,0,0,0,,tiền mạng lần lượt gõ cửa,\\Ngiơ xấp giấy chờ trả.",
+            "Dialogue: 0,0:00:14.40,0:00:15.94,Default,,0,0,0,,Lương không tự biến mất.",
+            "Dialogue: 0,0:00:15.94,0:00:17.64,Default,,0,0,0,,Nó chỉ trả cho những khoản\\Nđã",
+            "Dialogue: 0,0:00:17.64,0:00:19.20,Default,,0,0,0,,hứa từ trước ngày lương về.",
+            "Dialogue: 0,0:00:19.20,0:00:20.53,Default,,0,0,0,,Tháng sau, lương vừa về,",
+            "Dialogue: 0,0:00:20.53,0:00:23.26,Default,,0,0,0,,nhân vật cất ngay một phần\\Nvào phong bì để dành,",
+            "Dialogue: 0,0:00:23.26,0:00:24.30,Default,,0,0,0,,rồi mới mở ví tiêu.",
+            "Dialogue: 0,0:00:24.30,0:00:27.18,Default,,0,0,0,,Cất trước một phần, ví mới\\Nsống nổi tới cuối tháng.",
+        ))
+        tts_report = {
+            "lang": "vi",
+            "chunks": [
+                {
+                    "index": 1,
+                    "text": (
+                        "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng. "
+                        "Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. "
+                        "Ví xẹp dần sau từng món. Buổi chiều, hóa đơn tiền nhà, tiền điện, "
+                        "tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả."
+                    ),
+                    "audio_sec": 14.32,
+                    "pause_ms": 220,
+                },
+                {
+                    "index": 2,
+                    "text": (
+                        "Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về. "
+                        "Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, "
+                        "rồi mới mở ví tiêu. Cất trước một phần, ví mới sống nổi tới cuối tháng."
+                    ),
+                    "audio_sec": 12.64,
+                    "pause_ms": 220,
+                },
+            ],
+        }
+        converted = mod.convert_ass(dense_source)
+        cues = [line.split(",", 9) for line in converted.splitlines() if line.startswith("Dialogue:")]
+        all_words = [w for cue in cues for w in cue[-1].split()]
+        self.assertEqual(len(all_words), 103)
+        self.assertEqual(viral_sub_four_word_allowance(all_words, span_sec=27.18), 2)
+        four_word_cues = [cue[-1] for cue in cues if len(cue[-1].split()) == 4]
+        self.assertEqual(len(four_word_cues), 2, four_word_cues)
+        self.assertTrue(all(len(text) <= 22 for text in four_word_cues), four_word_cues)
+        self.assertTrue(all(2 <= len(cue[-1].split()) <= 4 for cue in cues))
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_path = Path(td)
+            mp4 = tmp_path / "dense.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-nostdin",
+                    "-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=30:duration=27.2",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=27.2",
+                    "-c:v", "libx264", "-threads", "1", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", str(mp4),
+                ],
+                check=True,
+            )
+            ass_path = tmp_path / "dense_viral.ass"
+            ass_path.write_text(converted, encoding="utf-8")
+            rev = self_review_render(
+                mp4,
+                expected_resolution="1080x1920",
+                ass_path=ass_path,
+                tts_report=tts_report,
+                check_motion=False,
+                fail_on_error=False,
+            )
+            self.assertEqual(rev["status"], "pass", rev["errors"])
+            self.assertEqual(rev["errors"], [])
+            self.assertEqual(rev["subtitle_check"]["reading_speed_check"]["flashed_count"], 0)
+            self.assertEqual(rev["sync_check"]["status"], "pass")
+
+            # Reject excess (>2) 4-word cues
+            excess_ass = tmp_path / "excess_4w.ass"
+            lines = converted.splitlines()
+            first_3w_idx = next(
+                i for i, ln in enumerate(lines)
+                if ln.startswith("Dialogue:") and len(ln.split(",", 9)[9].split()) == 3
+            )
+            parts = lines[first_3w_idx].split(",", 9)
+            parts[9] = parts[9] + " thêm"
+            lines[first_3w_idx] = ",".join(parts)
+            excess_ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            rev_excess = self_review_render(
+                mp4,
+                expected_resolution="1080x1920",
+                ass_path=excess_ass,
+                check_motion=False,
+                fail_on_error=False,
+            )
+            self.assertEqual(rev_excess["status"], "fail")
+            self.assertTrue(any("4-word cues > minimum allowed" in e for e in rev_excess["errors"]), rev_excess["errors"])
+
+            # Reject >22-char 4-word cue
+            long_ass = tmp_path / "long_4w.ass"
+            lines2 = converted.splitlines()
+            first_4w_idx = next(
+                i for i, ln in enumerate(lines2)
+                if ln.startswith("Dialogue:") and len(ln.split(",", 9)[9].split()) == 4
+            )
+            parts2 = lines2[first_4w_idx].split(",", 9)
+            parts2[9] = "Chuyển khoản lương tháng"
+            lines2[first_4w_idx] = ",".join(parts2)
+            long_ass.write_text("\n".join(lines2) + "\n", encoding="utf-8")
+            rev_long = self_review_render(
+                mp4,
+                expected_resolution="1080x1920",
+                ass_path=long_ass,
+                check_motion=False,
+                fail_on_error=False,
+            )
+            self.assertEqual(rev_long["status"], "fail")
+            self.assertTrue(any("4-word exception cue exceeds 22 chars" in e for e in rev_long["errors"]), rev_long["errors"])
 
 
 if __name__ == "__main__":

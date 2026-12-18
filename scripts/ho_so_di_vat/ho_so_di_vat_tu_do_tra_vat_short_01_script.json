@@ -1,0 +1,162 @@
+{
+  "title": "Tủ đồ trả lại vật bị mất",
+  "series": "Hồ Sơ Dị Vật",
+  "episode": "Short 01",
+  "ep_id": "ho_so_di_vat_tu_do_tra_vat_short_01",
+  "format": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "duration_sec": 42.6,
+  "duration_target_s": 43,
+  "target_word_count": 115,
+  "actual_word_count": 115,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Scout #12255 (18/12/2026) Hồ Sơ Dị Vật mẻ đầu 3 Shorts lore tự dựng, chốt TechLead #12249",
+      "note": "Lore tự dựng 100% theo brief: không IP Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu. Mọi sự kiện trong kịch bản là hư cấu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026 (scout #12269, TechLead #12274)",
+      "note": "Một kênh một giọng; tts_voice ghi ZeroTTS giahuy. HOLD Public, Quyết duyệt từng tập trước khi Public."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Scout #12255 (18/12/2026) Hồ Sơ Dị Vật mẻ đầu 3 Shorts lore tự dựng, chốt TechLead #12249",
+      "note": "Lore tự dựng 100% theo brief: không IP Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu. Mọi sự kiện trong kịch bản là hư cấu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026 (scout #12269, TechLead #12274)",
+      "note": "Một kênh một giọng; tts_voice ghi ZeroTTS giahuy. HOLD Public, Quyết duyệt từng tập trước khi Public."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "tủ đồ",
+      "original": "tủ đồ",
+      "tts": "tủ đồ"
+    }
+  ],
+  "narration_tts": "Tủ đồ trả lại chiếc ô bị mất tuần trước. Cùng lúc, khăn trên cổ người nhận biến mất. Tấm thẻ trên cánh tủ ghi rõ: bỏ một vật của mình, nhận lại đồ đã mất, tủ giữ vĩnh viễn. Anh ta bỏ vào chìa khóa dự phòng. Ngăn tủ mở ra, chiếc ví mất ở ga nằm bên trong. Lần hai là đồng xu rẻ tiền. Tủ trả tấm ảnh gia đình, xu còn nguyên, nhẫn cưới biến mất. Tủ không nhận vật thay thế. Nó tự chọn thứ người nhận tiếc nhất đang mang theo. Ba ổ khóa chốt cánh tủ. Đồ mất tìm lại được, nhưng cái giá không ai tự chọn.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Ô về, khăn biến mất",
+      "narration_display": "Tủ đồ trả lại chiếc ô bị mất tuần trước. Cùng lúc, khăn trên cổ người nhận biến mất.",
+      "narration_tts": "Tủ đồ trả lại chiếc ô bị mất tuần trước. Cùng lúc, khăn trên cổ người nhận biến mất.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 1: ngăn tủ kim loại mở ra, chiếc ô ướt nằm bên trong; silhouette người nhận vừa cầm ô thì chiếc khăn trên cổ mờ dần rồi biến mất, nhãn lớn: TRẢ MỘT, LẤY MỘT.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 1: ngăn tủ kim loại mở ra, chiếc ô ướt nằm bên trong; silhouette người nhận vừa cầm ô thì chiếc khăn trên cổ mờ dần rồi biến mất, nhãn lớn: TRẢ MỘT, LẤY MỘT.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 7.0,
+      "t_end": 7.0,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 2,
+      "section": "Quy luật trao đổi",
+      "narration_display": "Tấm thẻ trên cánh tủ ghi rõ: bỏ một vật của mình, nhận lại đồ đã mất, tủ giữ vĩnh viễn.",
+      "narration_tts": "Tấm thẻ trên cánh tủ ghi rõ: bỏ một vật của mình, nhận lại đồ đã mất, tủ giữ vĩnh viễn.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 2: cánh tủ phóng lớn với tấm thẻ quy luật gắn trên mặt thép, hai mũi tên trao đổi chạy ngược chiều nhau giữa vật bỏ vào và vật được trả, nhãn lớn: ĐỔI VẬT LẤY VẬT.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 2: cánh tủ phóng lớn với tấm thẻ quy luật gắn trên mặt thép, hai mũi tên trao đổi chạy ngược chiều nhau giữa vật bỏ vào và vật được trả, nhãn lớn: ĐỔI VẬT LẤY VẬT.",
+      "start_sec": 7.0,
+      "t_start": 7.0,
+      "end_sec": 14.8,
+      "t_end": 14.8,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 3,
+      "section": "Chìa khóa đổi chiếc ví",
+      "narration_display": "Anh ta bỏ vào chìa khóa dự phòng. Ngăn tủ mở ra, chiếc ví mất ở ga nằm bên trong.",
+      "narration_tts": "Anh ta bỏ vào chìa khóa dự phòng. Ngăn tủ mở ra, chiếc ví mất ở ga nằm bên trong.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 3: silhouette đặt chìa khóa dự phòng vào ngăn tủ, cánh tủ đóng rồi mở lại, chìa khóa đã biến mất, chiếc ví cũ nằm ngay ngắn trên lớp giấy hồ sơ, dấu tích xanh đóng xuống.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 3: silhouette đặt chìa khóa dự phòng vào ngăn tủ, cánh tủ đóng rồi mở lại, chìa khóa đã biến mất, chiếc ví cũ nằm ngay ngắn trên lớp giấy hồ sơ, dấu tích xanh đóng xuống.",
+      "start_sec": 14.8,
+      "t_start": 14.8,
+      "end_sec": 22.2,
+      "t_end": 22.2,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 4,
+      "section": "Đồng xu bị từ chối",
+      "narration_display": "Lần hai là đồng xu rẻ tiền. Tủ trả tấm ảnh gia đình, xu còn nguyên, nhẫn cưới biến mất.",
+      "narration_tts": "Lần hai là đồng xu rẻ tiền. Tủ trả tấm ảnh gia đình, xu còn nguyên, nhẫn cưới biến mất.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 4: đồng xu nằm nguyên trong ngăn tủ cạnh tấm ảnh gia đình vừa được trả, cận cảnh bàn tay silhouette với ngón tay trống trơn, vệt sáng mờ ở vị trí chiếc nhẫn vừa biến mất, nhãn lớn: TỦ TỰ CHỌN GIÁ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 4: đồng xu nằm nguyên trong ngăn tủ cạnh tấm ảnh gia đình vừa được trả, cận cảnh bàn tay silhouette với ngón tay trống trơn, vệt sáng mờ ở vị trí chiếc nhẫn vừa biến mất, nhãn lớn: TỦ TỰ CHỌN GIÁ.",
+      "start_sec": 22.2,
+      "t_start": 22.2,
+      "end_sec": 29.6,
+      "t_end": 29.6,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 5,
+      "section": "Tủ tự chọn giá",
+      "narration_display": "Tủ không nhận vật thay thế. Nó tự chọn thứ người nhận tiếc nhất đang mang theo.",
+      "narration_tts": "Tủ không nhận vật thay thế. Nó tự chọn thứ người nhận tiếc nhất đang mang theo.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 5: thẻ kết luận hồ sơ trượt vào giữa khung, các vật rẻ tiền bị gạch chéo, vòng tròn đỏ khoanh lấy chiếc nhẫn và chiếc khăn trong ảnh chứng cứ, nhãn lớn: KHÔNG NHẬN VẬT THAY THẾ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 5: thẻ kết luận hồ sơ trượt vào giữa khung, các vật rẻ tiền bị gạch chéo, vòng tròn đỏ khoanh lấy chiếc nhẫn và chiếc khăn trong ảnh chứng cứ, nhãn lớn: KHÔNG NHẬN VẬT THAY THẾ.",
+      "start_sec": 29.6,
+      "t_start": 29.6,
+      "end_sec": 35.9,
+      "t_end": 35.9,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 6,
+      "section": "Ba ổ khóa",
+      "narration_display": "Ba ổ khóa chốt cánh tủ. Đồ mất tìm lại được, nhưng cái giá không ai tự chọn.",
+      "narration_tts": "Ba ổ khóa chốt cánh tủ. Đồ mất tìm lại được, nhưng cái giá không ai tự chọn.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 6: ba ổ khóa lần lượt bấm chốt trên cánh tủ thép, con dấu đỏ đóng xuống chữ CẤM MỞ, ngăn tủ tối dần sau lớp giấy hồ sơ đúng từ cuối.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 6: ba ổ khóa lần lượt bấm chốt trên cánh tủ thép, con dấu đỏ đóng xuống chữ CẤM MỞ, ngăn tủ tối dần sau lớp giấy hồ sơ đúng từ cuối.",
+      "start_sec": 35.9,
+      "t_start": 35.9,
+      "end_sec": 42.6,
+      "t_end": 42.6,
+      "duration_sec": 6.7
+    }
+  ],
+  "full_script": "Tủ đồ trả lại chiếc ô bị mất tuần trước. Cùng lúc, khăn trên cổ người nhận biến mất. Tấm thẻ trên cánh tủ ghi rõ: bỏ một vật của mình, nhận lại đồ đã mất, tủ giữ vĩnh viễn. Anh ta bỏ vào chìa khóa dự phòng. Ngăn tủ mở ra, chiếc ví mất ở ga nằm bên trong. Lần hai là đồng xu rẻ tiền. Tủ trả tấm ảnh gia đình, xu còn nguyên, nhẫn cưới biến mất. Tủ không nhận vật thay thế. Nó tự chọn thứ người nhận tiếc nhất đang mang theo. Ba ổ khóa chốt cánh tủ. Đồ mất tìm lại được, nhưng cái giá không ai tự chọn.",
+  "full_script_tts": "Tủ đồ trả lại chiếc ô bị mất tuần trước. Cùng lúc, khăn trên cổ người nhận biến mất. Tấm thẻ trên cánh tủ ghi rõ: bỏ một vật của mình, nhận lại đồ đã mất, tủ giữ vĩnh viễn. Anh ta bỏ vào chìa khóa dự phòng. Ngăn tủ mở ra, chiếc ví mất ở ga nằm bên trong. Lần hai là đồng xu rẻ tiền. Tủ trả tấm ảnh gia đình, xu còn nguyên, nhẫn cưới biến mất. Tủ không nhận vật thay thế. Nó tự chọn thứ người nhận tiếc nhất đang mang theo. Ba ổ khóa chốt cánh tủ. Đồ mất tìm lại được, nhưng cái giá không ai tự chọn.",
+  "hook_title": "Tủ trả lại đồ đã mất, rồi tự lấy một thứ khác.",
+  "written_by": "writer",
+  "ref": "Scout #12255 (18/12/2026), chốt TechLead #12249; giọng ZeroTTS giahuy chốt 15:26 18/12/2026 (#12269/#12274)",
+  "style": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "brief_from": "scout",
+  "brief_task_id": "12255",
+  "disclaimer": "Lore hư cấu tự dựng 100% cho kênh Hồ Sơ Dị Vật; mọi dị vật, quy luật và sự cố trong tập đều là sáng tác, không phải sự kiện có thật, không dùng SCP hay IP của kênh mẫu.",
+  "compliance_notes": [
+    "Lore tự dựng 100% theo #12249/#12255: không Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu",
+    "Giọng ZeroTTS giahuy theo chốt của Quyết 15:26 18/12/2026 (#12269/#12274), một kênh một giọng",
+    "M-22 v3.26: Short 18-45 giây, hook lời+hình 2-3 giây đầu, Mute-Test, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây, bỏ cta_cue/shorts_candidates",
+    "Không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng, chưa render khi chưa có lệnh"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "thuật ngữ có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources là brief #12255/#12249 và chốt giọng; nội dung hư cấu tự dựng, không số liệu thật",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "lore hư cấu nhẹ, không graphic/nhạy cảm, không IP/SCP",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả cơ chế/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
+  }
+}

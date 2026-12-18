@@ -1,0 +1,162 @@
+{
+  "title": "Thẻ trực đổi tên lúc nửa đêm",
+  "series": "Hồ Sơ Dị Vật",
+  "episode": "Short 01",
+  "ep_id": "ho_so_di_vat_the_truc_doi_ten_short_01",
+  "format": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "duration_sec": 41.0,
+  "duration_target_s": 41,
+  "target_word_count": 111,
+  "actual_word_count": 111,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Scout #12255 (18/12/2026) Hồ Sơ Dị Vật mẻ đầu 3 Shorts lore tự dựng, chốt TechLead #12249",
+      "note": "Lore tự dựng 100% theo brief: không IP Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu. Mọi sự kiện trong kịch bản là hư cấu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026 (scout #12269, TechLead #12274)",
+      "note": "Một kênh một giọng; tts_voice ghi ZeroTTS giahuy. HOLD Public, Quyết duyệt từng tập trước khi Public."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Scout #12255 (18/12/2026) Hồ Sơ Dị Vật mẻ đầu 3 Shorts lore tự dựng, chốt TechLead #12249",
+      "note": "Lore tự dựng 100% theo brief: không IP Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu. Mọi sự kiện trong kịch bản là hư cấu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026 (scout #12269, TechLead #12274)",
+      "note": "Một kênh một giọng; tts_voice ghi ZeroTTS giahuy. HOLD Public, Quyết duyệt từng tập trước khi Public."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "thẻ trực",
+      "original": "thẻ trực",
+      "tts": "thẻ trực"
+    }
+  ],
+  "narration_tts": "Nửa đêm, thẻ trực trên ngực bảo vệ tự đổi tên, thành tên người chưa từng vào tòa nhà. Quy luật rất ngắn. Thẻ luôn hiện tên người qua cửa đầu tiên trước khi trời sáng. Đêm đầu, thẻ hiện tên chị lao công. Đúng lúc đồng hồ điểm, chị đẩy cửa bước vào. Đêm sau là một cái tên lạ. Bảo vệ khóa cửa, tắt đèn, nhưng máy chấm công vẫn ghi một lượt vào. Camera chỉ thấy sảnh trống. Dấu chân ướt dừng ngay trước bàn trực, rồi biến mất. Từ đó, thẻ nằm trong hộp kính. Tên hiện sau nửa đêm không còn người đeo để nhận thay.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thẻ tự đổi tên",
+      "narration_display": "Nửa đêm, thẻ trực trên ngực bảo vệ tự đổi tên, thành tên người chưa từng vào tòa nhà.",
+      "narration_tts": "Nửa đêm, thẻ trực trên ngực bảo vệ tự đổi tên, thành tên người chưa từng vào tòa nhà.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 1: cận cảnh thẻ trực trên ngực silhouette bảo vệ, đồng hồ treo tường chạm đúng nửa đêm, các chữ cái trên thẻ trượt đổi thành một cái tên khác, nhãn lớn: THẺ TỰ ĐỔI TÊN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 1: cận cảnh thẻ trực trên ngực silhouette bảo vệ, đồng hồ treo tường chạm đúng nửa đêm, các chữ cái trên thẻ trượt đổi thành một cái tên khác, nhãn lớn: THẺ TỰ ĐỔI TÊN.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 7.0,
+      "t_end": 7.0,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 2,
+      "section": "Tên người qua cửa",
+      "narration_display": "Quy luật rất ngắn. Thẻ luôn hiện tên người qua cửa đầu tiên trước khi trời sáng.",
+      "narration_tts": "Quy luật rất ngắn. Thẻ luôn hiện tên người qua cửa đầu tiên trước khi trời sáng.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 2: thẻ hồ sơ trượt vào, dòng quy luật hiện theo từng lớp giấy, phía sau là silhouette cánh cửa sảnh và vệt sáng bình minh ở mép khung, nhãn lớn: TÊN NGƯỜI QUA CỬA ĐẦU TIÊN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 2: thẻ hồ sơ trượt vào, dòng quy luật hiện theo từng lớp giấy, phía sau là silhouette cánh cửa sảnh và vệt sáng bình minh ở mép khung, nhãn lớn: TÊN NGƯỜI QUA CỬA ĐẦU TIÊN.",
+      "start_sec": 7.0,
+      "t_start": 7.0,
+      "end_sec": 13.3,
+      "t_end": 13.3,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 3,
+      "section": "Đêm đầu ứng nghiệm",
+      "narration_display": "Đêm đầu, thẻ hiện tên chị lao công. Đúng lúc đồng hồ điểm, chị đẩy cửa bước vào.",
+      "narration_tts": "Đêm đầu, thẻ hiện tên chị lao công. Đúng lúc đồng hồ điểm, chị đẩy cửa bước vào.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 3: thẻ trực hiện tên mới, đồng hồ điểm giờ, silhouette chị lao công đẩy cửa sảnh bước vào với xô và cây lau, dấu tích xanh đóng lên thẻ hồ sơ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 3: thẻ trực hiện tên mới, đồng hồ điểm giờ, silhouette chị lao công đẩy cửa sảnh bước vào với xô và cây lau, dấu tích xanh đóng lên thẻ hồ sơ.",
+      "start_sec": 13.3,
+      "t_start": 13.3,
+      "end_sec": 20.0,
+      "t_end": 20.0,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 4,
+      "section": "Cái tên lạ",
+      "narration_display": "Đêm sau là một cái tên lạ. Bảo vệ khóa cửa, tắt đèn, nhưng máy chấm công vẫn ghi một lượt vào.",
+      "narration_tts": "Đêm sau là một cái tên lạ. Bảo vệ khóa cửa, tắt đèn, nhưng máy chấm công vẫn ghi một lượt vào.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 4: thẻ trực đổi sang tên lạ bị làm mờ, silhouette bảo vệ khóa chặt cửa và tắt đèn sảnh, máy chấm công vẫn tự sáng đèn xanh ghi một lượt vào, nhãn lớn: KHÓA CỬA VẪN CÓ LƯỢT VÀO.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 4: thẻ trực đổi sang tên lạ bị làm mờ, silhouette bảo vệ khóa chặt cửa và tắt đèn sảnh, máy chấm công vẫn tự sáng đèn xanh ghi một lượt vào, nhãn lớn: KHÓA CỬA VẪN CÓ LƯỢT VÀO.",
+      "start_sec": 20.0,
+      "t_start": 20.0,
+      "end_sec": 28.1,
+      "t_end": 28.1,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 5,
+      "section": "Sảnh trống, dấu chân ướt",
+      "narration_display": "Camera chỉ thấy sảnh trống. Dấu chân ướt dừng ngay trước bàn trực, rồi biến mất.",
+      "narration_tts": "Camera chỉ thấy sảnh trống. Dấu chân ướt dừng ngay trước bàn trực, rồi biến mất.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 5: khung hình camera giám sát quét qua sảnh trống, từng dấu chân ướt hiện dần trên nền gạch tiến về bàn trực rồi dừng hẳn, không có bóng người nào đi kèm.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 5: khung hình camera giám sát quét qua sảnh trống, từng dấu chân ướt hiện dần trên nền gạch tiến về bàn trực rồi dừng hẳn, không có bóng người nào đi kèm.",
+      "start_sec": 28.1,
+      "t_start": 28.1,
+      "end_sec": 34.0,
+      "t_end": 34.0,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 6,
+      "section": "Thẻ trong hộp kính",
+      "narration_display": "Từ đó, thẻ nằm trong hộp kính. Tên hiện sau nửa đêm không còn người đeo để nhận thay.",
+      "narration_tts": "Từ đó, thẻ nằm trong hộp kính. Tên hiện sau nửa đêm không còn người đeo để nhận thay.",
+      "visual": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 6: thẻ trực nằm trong hộp kính khóa trên bàn hồ sơ, chữ trên thẻ vẫn tự trượt đổi lúc nửa đêm nhưng không còn silhouette nào đeo nó, con dấu đỏ đóng xuống chữ KHÔNG NGƯỜI ĐEO.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bàn hồ sơ tối màu, giấy chứng cứ, ảnh silhouette tương phản cao, nhãn chữ lớn vùng trên cho Mute-Test, các lớp giấy/ảnh/đạo cụ trượt và phóng thật theo nhịp kể, đổi bố cục rõ ở mỗi beat. Cảnh beat 6: thẻ trực nằm trong hộp kính khóa trên bàn hồ sơ, chữ trên thẻ vẫn tự trượt đổi lúc nửa đêm nhưng không còn silhouette nào đeo nó, con dấu đỏ đóng xuống chữ KHÔNG NGƯỜI ĐEO.",
+      "start_sec": 34.0,
+      "t_start": 34.0,
+      "end_sec": 41.0,
+      "t_end": 41.0,
+      "duration_sec": 7.0
+    }
+  ],
+  "full_script": "Nửa đêm, thẻ trực trên ngực bảo vệ tự đổi tên, thành tên người chưa từng vào tòa nhà. Quy luật rất ngắn. Thẻ luôn hiện tên người qua cửa đầu tiên trước khi trời sáng. Đêm đầu, thẻ hiện tên chị lao công. Đúng lúc đồng hồ điểm, chị đẩy cửa bước vào. Đêm sau là một cái tên lạ. Bảo vệ khóa cửa, tắt đèn, nhưng máy chấm công vẫn ghi một lượt vào. Camera chỉ thấy sảnh trống. Dấu chân ướt dừng ngay trước bàn trực, rồi biến mất. Từ đó, thẻ nằm trong hộp kính. Tên hiện sau nửa đêm không còn người đeo để nhận thay.",
+  "full_script_tts": "Nửa đêm, thẻ trực trên ngực bảo vệ tự đổi tên, thành tên người chưa từng vào tòa nhà. Quy luật rất ngắn. Thẻ luôn hiện tên người qua cửa đầu tiên trước khi trời sáng. Đêm đầu, thẻ hiện tên chị lao công. Đúng lúc đồng hồ điểm, chị đẩy cửa bước vào. Đêm sau là một cái tên lạ. Bảo vệ khóa cửa, tắt đèn, nhưng máy chấm công vẫn ghi một lượt vào. Camera chỉ thấy sảnh trống. Dấu chân ướt dừng ngay trước bàn trực, rồi biến mất. Từ đó, thẻ nằm trong hộp kính. Tên hiện sau nửa đêm không còn người đeo để nhận thay.",
+  "hook_title": "Nửa đêm, thẻ trực tự đổi sang tên người lạ.",
+  "written_by": "writer",
+  "ref": "Scout #12255 (18/12/2026), chốt TechLead #12249; giọng ZeroTTS giahuy chốt 15:26 18/12/2026 (#12269/#12274)",
+  "style": "Short dọc 9:16 1080x1920, lemmino-noir-dossier/bàn hồ sơ M-13 + tranh/silhouette, chuyển động lớp thật, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "brief_from": "scout",
+  "brief_task_id": "12255",
+  "disclaimer": "Lore hư cấu tự dựng 100% cho kênh Hồ Sơ Dị Vật; mọi dị vật, quy luật và sự cố trong tập đều là sáng tác, không phải sự kiện có thật, không dùng SCP hay IP của kênh mẫu.",
+  "compliance_notes": [
+    "Lore tự dựng 100% theo #12249/#12255: không Warhammer 40K/All Tomorrows, không chép kênh mẫu, không SCP/PD ở mẻ đầu",
+    "Giọng ZeroTTS giahuy theo chốt của Quyết 15:26 18/12/2026 (#12269/#12274), một kênh một giọng",
+    "M-22 v3.26: Short 18-45 giây, hook lời+hình 2-3 giây đầu, Mute-Test, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây, bỏ cta_cue/shorts_candidates",
+    "Không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng, chưa render khi chưa có lệnh"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
+    "gate3_no_midword_period": "kiểm tay + heuristic checker",
+    "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
+    "gate5_glossary_tts": "thuật ngữ có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources là brief #12255/#12249 và chốt giọng; nội dung hư cấu tự dựng, không số liệu thật",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "lore hư cấu nhẹ, không graphic/nhạy cảm, không IP/SCP",
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả cơ chế/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
+  }
+}

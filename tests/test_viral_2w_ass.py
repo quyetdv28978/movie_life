@@ -84,6 +84,27 @@ class TestViral2wAss(unittest.TestCase):
             self.assertEqual(sync["chunks_checked"], 1)
             self.assertLessEqual(sync["max_abs_delta_sec"], 1.0)
 
+    def test_redistributes_dense_sentence_without_four_word_fallback(self) -> None:
+        mod = _load_make_viral_2w_ass()
+        source = "\n".join((
+            "Dialogue: 0,0:00:24.76,0:00:28.04,Default,,0,0,0,,Hạn xa không đáng sợ, đáng",
+            "Dialogue: 0,0:00:28.04,0:00:29.00,Default,,0,0,0,,sợ là dồn hết vào một đêm.",
+        ))
+        with tempfile.TemporaryDirectory() as td:
+            ass_path = Path(td) / "captions.ass"
+            result = mod.convert_ass(source)
+            ass_path.write_text(result, encoding="utf-8")
+            cues = [line.split(",", 9) for line in result.splitlines() if line.startswith("Dialogue:")]
+            self.assertEqual(cues[0][1], "0:00:24.76")
+            self.assertEqual(cues[-1][2], "0:00:29.00")
+            self.assertTrue(all(2 <= len(cue[-1].split()) <= 3 for cue in cues))
+            self.assertTrue(all(not cue[-1].endswith(" một") for cue in cues))
+            self.assertEqual(check_ass_reading_speed(ass_path)["flashed_count"], 0)
+            self.assertEqual(
+                " ".join(cue[-1] for cue in cues),
+                "Hạn xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
+            )
+
     def test_plan_json_updates_relative_captions_path(self) -> None:
         mod = _load_make_viral_2w_ass()
         with tempfile.TemporaryDirectory() as td:
@@ -148,6 +169,21 @@ class TestViral2wAss(unittest.TestCase):
             self.assertEqual(rev_ok["status"], "pass", rev_ok["errors"])
             self.assertEqual(rev_ok["subtitle_check"]["reading_speed_check"]["flashed_count"], 0)
             self.assertEqual(rev_ok["sync_check"]["status"], "pass")
+
+            short_viral = tmp_path / "short_viral.ass"
+            first_cue = next(line for line in viral_ass.read_text().splitlines() if line.startswith("Dialogue:"))
+            short_viral.write_text(viral_ass.read_text().replace(
+                first_cue, "Dialogue: 0,0:00:00.00,0:00:00.20,ViralSub,,0,0,0,,Sáng lương",
+            ), encoding="utf-8")
+            rev_short = self_review_render(
+                mp4,
+                expected_resolution="1080x1920",
+                ass_path=short_viral,
+                check_motion=False,
+                fail_on_error=False,
+            )
+            self.assertEqual(rev_short["status"], "fail")
+            self.assertTrue(any("fast-flashing" in error for error in rev_short["errors"]))
 
             bad_default = tmp_path / "bad_default.ass"
             bad_default.write_text(

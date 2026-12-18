@@ -1977,7 +1977,7 @@ def validate_ass_audio_sync(
     max_drift_sec: float = 1.0,
     audio_dur: float | None = None,
 ) -> dict[str, Any]:
-    """Compare ASS Default cue timestamps against real TTS chunk ends or STT word anchors.
+    """Compare ASS narration cue timestamps against real TTS chunk ends or STT word anchors.
 
     Returns a structured dict; ``status == "fail"`` if any chunk drifts by ``|Δ| > max_drift_sec``.
     """
@@ -2497,8 +2497,15 @@ def self_review_render(
 
                 plain = " ".join(ln for ln in sub_lines if ln).strip()
                 if st == "ViralSub":
-                    if _count_tokens(plain) < 1:
-                        bad_lines.append({"cue": idx, "reason": "empty ViralSub cue", "text": plain})
+                    words = re.sub(r"\{[^}]*\}", "", plain).split()
+                    if not 2 <= len(words) <= 3:
+                        bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
+                    elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
+                        bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
+                    elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
+                        _strip_edge_punct(words[-1]).lower() == "một"
+                    ):
+                        bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
                 elif st != "HookBold":
                     tok_count = _count_tokens(plain)
                     clean_len = len(_strip_punct_for_len(plain))
@@ -2545,8 +2552,10 @@ def self_review_render(
             for sz_w in safe_zone_check.get("warnings", []):
                 warnings.append(sz_w)
             reading_speed_check = check_ass_reading_speed(ass_path)
-            for rs_w in reading_speed_check.get("warnings", []):
-                warnings.append(rs_w)
+            if reading_speed_check["flashed_count"] and any(d["style"] == "ViralSub" for d in dialogues):
+                errors.extend(reading_speed_check["warnings"])
+            else:
+                warnings.extend(reading_speed_check["warnings"])
             if bad_lines:
                 errors.append(f"ASS cues failed quality/layout checks: {bad_lines[:5]}")
             sync_check = validate_ass_audio_sync(

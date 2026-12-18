@@ -2003,7 +2003,7 @@ def validate_ass_audio_sync(
     cue_toks: list[str] = []
     tok_to_cue_pos: list[tuple[int, int, int]] = []  # (cue_list_idx, pos_in_cue, cue_tok_len)
     for idx, d in enumerate(dialogues, start=1):
-        if d["style"] != "Default":
+        if d["style"] not in ("Default", "ViralSub"):
             continue
         plain = " ".join(ln.strip() for ln in d["text"].split(r"\N") if ln.strip()).strip()
         if not plain:
@@ -2033,7 +2033,7 @@ def validate_ass_audio_sync(
             "chunks_checked": 0,
             "max_abs_delta_sec": None,
             "chunks": [],
-            "violations": [{"reason": "0 Default cues in ASS"}],
+            "violations": [{"reason": "0 Default/ViralSub cues in ASS"}],
         }
 
     def _sub_time_at_token(tok_idx: int) -> tuple[float, int]:
@@ -2496,7 +2496,10 @@ def self_review_render(
                         bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
 
                 plain = " ".join(ln for ln in sub_lines if ln).strip()
-                if st != "HookBold":
+                if st == "ViralSub":
+                    if _count_tokens(plain) < 1:
+                        bad_lines.append({"cue": idx, "reason": "empty ViralSub cue", "text": plain})
+                elif st != "HookBold":
                     tok_count = _count_tokens(plain)
                     clean_len = len(_strip_punct_for_len(plain))
                     if tok_count <= 1:

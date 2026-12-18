@@ -235,7 +235,7 @@ export async function createGlbStreetWorld() {
 
   function addFloatingSign(title, sub, bgHex, fgHex, x, y, z) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeSignTexture(title, sub, bgHex, fgHex), transparent: true }));
-    sp.scale.set(4.5, 1.55, 1);
+    sp.scale.set(3.4, 1.18, 1);
     sp.position.set(x, y, z);
     scene.add(sp);
     return sp;
@@ -244,25 +244,25 @@ export async function createGlbStreetWorld() {
   // === PLACE REAL SCULPTED KENNEY 3D CITY ROW (ZERO raw BoxGeometry buildings!) ===
   // 1. VĂN PHÒNG (x = -12)
   placeGlb("office.glb", -12, -5.2, 10.5, 0);
-  addFloatingSign("VĂN PHÒNG", "NGÀY LƯƠNG VỀ", "#1E3A8A", "#FFFFFF", -12, 7.6, -1.6);
+  addFloatingSign("VĂN PHÒNG", "NGÀY LƯƠNG VỀ", "#1E3A8A", "#FFFFFF", -12, 5.05, -1.6);
 
   // 2. TRÀ SỮA (x = -2.2) + Parasol café seating
   placeGlb("shop_boba.glb", -2.2, -5.0, 6.2, 0);
   placeGlb("parasol.glb", -4.2, -1.4, 2.2, 0.3);
-  addFloatingSign("TRÀ SỮA", "-65.000đ", "#FB7185", "#FFFFFF", -2.2, 6.9, -1.8);
+  addFloatingSign("TRÀ SỮA", "-65.000đ", "#FB7185", "#FFFFFF", -2.2, 4.95, -1.8);
 
   // 3. MÓN NGON (x = 5.5)
   placeGlb("shop_food.glb", 5.5, -5.0, 6.0, 0);
   placeGlb("parasol.glb", 7.4, -1.3, 2.2, -0.4);
-  addFloatingSign("MÓN NGON", "-180.000đ", "#F59E0B", "#162A45", 5.5, 6.7, -1.8);
+  addFloatingSign("MÓN NGON", "-180.000đ", "#F59E0B", "#162A45", 5.5, 4.95, -1.8);
 
   // 4. GIÀY MỚI (x = 13.2)
   placeGlb("shop_shoe.glb", 13.2, -5.0, 6.5, 0);
-  addFloatingSign("GIÀY MỚI", "-1.900.000đ", "#9333EA", "#FFFFFF", 13.2, 7.2, -1.8);
+  addFloatingSign("GIÀY MỚI", "-1.900.000đ", "#9333EA", "#FFFFFF", 13.2, 5.00, -1.8);
 
   // 5. PHÒNG TRỌ (x = 23.0) — Cozy sculpted suburban house!
   placeGlb("home.glb", 23.0, -5.0, 6.4, 0);
-  addFloatingSign("PHÒNG TRỌ", "HÓA ĐƠN CHỜ SẴN", "#DC2626", "#FFFFFF", 23.0, 7.2, -1.8);
+  addFloatingSign("PHÒNG TRỌ", "HÓA ĐƠN CHỜ SẴN", "#DC2626", "#FFFFFF", 23.0, 5.05, -1.8);
 
   // Background skyline & neighborhood depth for rich Blender-city atmosphere!
   placeGlb("bg_tower1.glb", -20, -11.5, 12.0, 0);
@@ -287,8 +287,8 @@ export async function createGlbStreetWorld() {
   // Golden floating savings envelope visible near office in Beat 5–6
   const envTex = makeSignTexture("ĐỂ DÀNH", "20% LƯƠNG", "#FACC15", "#162A45");
   const envSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: envTex, transparent: true }));
-  envSprite.scale.set(2.4, 0.95, 1);
-  envSprite.position.set(-10.2, 3.4, 0.6);
+  envSprite.scale.set(2.2, 0.85, 1);
+  envSprite.position.set(-11.35, 3.65, 0.2);
   scene.add(envSprite);
 
   // === HERO 2D ROUND-HEAD PUPPET ===
@@ -357,7 +357,7 @@ export async function createGlbStreetWorld() {
     let i = 0;
     while (i < KEYFRAMES.length - 2 && gt > KEYFRAMES[i + 1].t) i++;
     const a = KEYFRAMES[i], b = KEYFRAMES[i + 1];
-    const u = smootherstep(0, 1, clamp((gt - a.t) / Math.max(0.01, b.t - a.t), 0, 1));
+    const u = smoothstep(0, 1, clamp((gt - a.t) / Math.max(0.01, b.t - a.t), 0, 1));
     return {
       cx: lerp(a.cx, b.cx, u), cy: lerp(a.cy, b.cy, u), cz: lerp(a.cz, b.cz, u),
       lx: lerp(a.lx, b.lx, u), ly: lerp(a.ly, b.ly, u), lz: lerp(a.lz, b.lz, u),
@@ -391,41 +391,44 @@ export async function createGlbStreetWorld() {
     car2.position.x = 38 - ((gt * 3.2) % 68);
     car3.position.x = -12 + (((gt + 7) * 3.0) % 68);
 
-    const bounce = Math.abs(Math.sin(gt * 7.5)) * 0.28;
+    const bounce = (0.5 - 0.5 * Math.cos(gt * 4.5)) * 0.22;
     if (gt < 4.1) {
       heroMat.map = moodTex.happy;
-      hero.position.set(-12.2, 1.7 + bounce * 0.6, 0.8);
+      hero.position.set(-12.2, 1.7 + bounce * 0.65, 0.8);
     } else if (gt < 9.3) {
       heroMat.map = moodTex.walk;
-      hero.position.set(lerp(-10.0, 14.0, smootherstep(4.1, 9.2, gt)), 1.7 + bounce, 1.3);
+      const walkScale = lerp(0.65, 1.0, smoothstep(4.1, 4.7, gt));
+      hero.position.set(lerp(-12.2, 14.0, smootherstep(4.1, 9.2, gt)), 1.7 + bounce * walkScale, 1.3);
     } else if (gt < 14.7) {
       heroMat.map = moodTex.shock;
-      hero.position.set(lerp(20.0, 18.2, smootherstep(9.5, 14.4, gt)), 1.7 + Math.abs(Math.sin(gt * 14)) * 0.14, 1.2);
+      hero.position.set(lerp(20.0, 18.2, smootherstep(9.5, 14.4, gt)), 1.7 + (0.5 - 0.5 * Math.cos(gt * 8.0)) * 0.10, 1.2);
     } else if (gt < 18.8) {
       heroMat.map = moodTex.think;
       hero.position.set(18.2, 1.7, 1.2);
     } else if (gt < 24.6) {
       heroMat.map = moodTex.save;
-      hero.position.set(-12.2, 1.7 + bounce * 0.4, 0.8);
+      hero.position.set(-12.1, 1.7 + bounce * 0.55, 0.8);
     } else {
       heroMat.map = moodTex.proud;
-      hero.position.set(-12.0, 1.7 + bounce * 0.7, 0.8);
+      hero.position.set(-12.1, 1.7 + bounce * 0.55, 0.8);
     }
 
     billSprites.forEach((b, idx) => {
-      const step = gt >= 9.3 && gt <= 15.0 ? Math.abs(Math.sin(gt * 8 + idx * 1.4)) * 0.35 : 0;
+      const step = gt >= 9.3 && gt <= 15.0 ? (0.5 - 0.5 * Math.cos(gt * 5.0 + idx * 1.4)) * 0.26 : 0;
       const advance = gt >= 9.3 ? smootherstep(9.3, 13.8, gt) * 1.3 : 0;
       b.sp.position.set(b.bx - advance, 1.68 + step, b.bz);
     });
 
     envSprite.visible = gt >= 19.2;
-    envSprite.position.set(-10.2, 3.3 + Math.sin(gt * 4) * 0.2, 0.6);
+    envSprite.position.set(-11.35, 3.65 + Math.sin(gt * 3.2) * 0.12, 0.2);
 
     const arcAlpha = gt >= 14.9 && gt <= 19.0 ? smootherstep(14.9, 15.8, gt) * (1 - smootherstep(18.2, 19.0, gt)) : 0;
     arcs.forEach(a => { a.material.opacity = arcAlpha * 0.92; a.visible = arcAlpha > 0.02; });
 
     const c = sampleCamera(gt);
-    camera.position.set(c.cx, c.cy, c.cz);
+    const glideX = Math.sin(gt * 1.35) * 0.22;
+    const glideY = Math.cos(gt * 1.15) * 0.06;
+    camera.position.set(c.cx + glideX, c.cy + glideY, c.cz);
     camera.lookAt(c.lx, c.ly, c.lz);
 
     effect.render(scene, camera);

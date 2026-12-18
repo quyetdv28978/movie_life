@@ -1,0 +1,30 @@
+[Script Info]
+Title: movie_life Subtitles
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,120,120,520,1
+Style: HookBold,DejaVu Sans,64,&H0018C5F5,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,5,120,120,400,1
+Style: CTA,DejaVu Sans,58,&H00FFFFFF,&H0000FFFF,&H00000000,&HCC000000,-1,0,0,0,100,100,0,0,3,3,1,2,120,120,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.39,Default,,0,0,0,,Thầy của vua bị kết tội vì\Nmột con hổ?
+Dialogue: 0,0:00:02.39,0:00:05.24,Default,,0,0,0,,Lê Văn Thịnh đỗ đầu khoa thi\NNho học đầu tiên,
+Dialogue: 0,0:00:05.24,0:00:06.26,Default,,0,0,0,,làm tới Thái sư.
+Dialogue: 0,0:00:06.26,0:00:09.79,Default,,0,0,0,,Sử ký toàn thư chép: năm\N1096,
+Dialogue: 0,0:00:09.79,0:00:12.60,Default,,0,0,0,,vua xem đánh cá ở hồ Dâm\NĐàm, mây mù nổi,
+Dialogue: 0,0:00:12.60,0:00:13.67,Default,,0,0,0,,thuyền lạ áp sát.
+Dialogue: 0,0:00:13.67,0:00:15.99,Default,,0,0,0,,Mù tan, trong thuyền là một\Ncon hổ.
+Dialogue: 0,0:00:15.99,0:00:18.18,Default,,0,0,0,,Mục Thận quăng lưới trùm lên\Nhổ,
+Dialogue: 0,0:00:18.18,0:00:20.62,Default,,0,0,0,,hóa ra là Thái sư Lê Văn\NThịnh.
+Dialogue: 0,0:00:20.62,0:00:23.95,Default,,0,0,0,,Sách nói ông học phép lạ từ\Ngia nô Đại Lý để mưu phản.
+Dialogue: 0,0:00:23.95,0:00:26.40,Default,,0,0,0,,Nhưng Đại Việt sử lược, bộ\Nsử sớm hơn,
+Dialogue: 0,0:00:26.40,0:00:29.45,Default,,0,0,0,,không nhắc hóa hổ, chỉ có\Nkhói sương và hung khí.
+Dialogue: 0,0:00:29.45,0:00:31.70,Default,,0,0,0,,Nguyên nhân thật vẫn tranh\Nluận.
+Dialogue: 0,0:00:31.70,0:00:34.34,Default,,0,0,0,,Vua tha chết, đày ông lên\NThao Giang.

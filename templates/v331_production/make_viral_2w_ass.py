@@ -1,10 +1,34 @@
 #!/usr/bin/env python3
 """Split CĐ3 .ass subtitles into viral 2-3 word outlined cues (M-20 v3.29) and optionally update template_plan SHA."""
-import argparse, hashlib, json, math, os, pathlib, re, tempfile
+import argparse
+import hashlib
+import json
+import math
+import os
+import pathlib
+import re
+import sys
+import tempfile
+import unicodedata
 
-_MIN_CUE_SEC = 0.78
-_MAX_CPS = 20.5
+# The documented direct script invocation also works without an installed package.
+if __name__ == "__main__":
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
+
+from movie_life.text_norm import VI_COMPOUND_WORDS
+
+_MIN_CUE_SEC = 0.76
+_MAX_CPS = 21.0
 _MAX_SHIFT_CS = 75
+_SENTENCE_ENDS = ".!?…"
+_CLAUSE_ENDS = ",;:—–"
+_COMPOUNDS = frozenset(word.lower() for word in VI_COMPOUND_WORDS) | {
+    "báo cáo", "buổi sáng", "cà phê", "cả nhóm", "đồng hồ", "duy nhất",
+    "quyết định", "tên file", "thư mục", "ý tưởng",
+}
+_DANGLING_WORDS = frozenset(
+    "bằng cả cho của khi là mà nếu những qua rồi sau thì trong trên và vì với".split()
+)
 _CJK_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]")
 
 
@@ -21,161 +45,125 @@ def fmt_ts(sec: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def split_chunks_balanced(words: list[str], max_words: int = 3, max_chars: int = 22) -> list[str]:
-    """Split words into balanced 2-3 word cues without leaving 1-word orphans when avoidable."""
-    n = len(words)
-    if n == 0:
-        return []
-    if n <= max_words and len(" ".join(words)) <= max_chars:
-        return [" ".join(words)]
-    inf = 10**9
-    dp: list[tuple[float, int]] = [(inf, -1)] * (n + 1)
-    dp[0] = (0.0, -1)
-    for i in range(1, n + 1):
-        for k in range(1, min(max_words, i) + 1):
-            piece = " ".join(words[i - k : i])
-            if k > 1 and len(piece) > max_chars:
-                continue
-            cost = 100.0 if k == 1 else (1.0 if k == 3 else 2.2)
-            if i < n and words[i - 1][-1] in ",.;:!?…":
-                cost -= 0.15
-            cand = dp[i - k][0] + cost
-            if cand < dp[i][0]:
-                dp[i] = (cand, i - k)
-    chunks: list[str] = []
-    cur = n
-    while cur > 0:
-        prev = dp[cur][1]
-        if prev < 0:
-            prev = cur - 1
-        chunks.append(" ".join(words[prev:cur]))
-        cur = prev
-    chunks.reverse()
-    return chunks
-
-
-def _min_cue_cs(plain: str) -> int:
-    """Minimum centiseconds so check_ass_reading_speed reports 0 fast-flashing cues."""
-    req = max(_MIN_CUE_SEC, len(plain) / _MAX_CPS + 0.02)
-    if len(plain) >= 18:
-        clean = re.sub(r"\s+", "", plain)
+def _min_cue_cs(text: str) -> int:
+    """Minimum centiseconds to pass the reading-speed check after ASS rounding."""
+    required = max(_MIN_CUE_SEC, len(text) / _MAX_CPS)
+    if len(text) >= 18:
+        clean = re.sub(r"\s+", "", text)
         cjk_count = len(_CJK_CHAR_RE.findall(clean))
-        other_count = max(0, len(clean) - cjk_count)
-        formula_sec = max(0.75, cjk_count / 4.5 + other_count / 15.0 + 0.45)
-        req = max(req, formula_sec + 0.03)
-    return math.ceil(req * 100 - 1e-9)
+        latin_count = len(clean) - cjk_count
+        required = max(required, cjk_count / 4.5 + latin_count / 15.0 + 0.45)
+    return math.ceil(required * 100 - 1e-9)
 
 
-def _enforce_min_cue_durations(
-    cues: list[dict], max_shift_cs: int = _MAX_SHIFT_CS
-) -> list[dict]:
-    """Redistribute cue durations within +/- max_shift_cs so no cue flashes too fast."""
-    if not cues:
-        return []
-    orig = [(c["start_cs"], c["end_cs"]) for c in cues]
-    times = [[c["start_cs"], c["end_cs"]] for c in cues]
-    needed = [_min_cue_cs(c["text"]) for c in cues]
-
-    # Pass 1: expand into adjacent inter-cue gaps without overlapping neighbors
-    for i in range(len(times)):
-        miss = max(0, needed[i] - (times[i][1] - times[i][0]))
-        if miss <= 0:
+def _source_word_anchors(src_text: str) -> tuple[list[str], list[int], list[int], set[int]]:
+    words, starts, ends = [], [], []
+    source_boundaries = set()
+    for line in src_text.splitlines():
+        if not line.startswith("Dialogue:"):
             continue
-        lower = times[i - 1][1] if i > 0 else 0
-        upper = times[i + 1][0] if i + 1 < len(times) else times[i][1]
-        early = min(max_shift_cs - (orig[i][0] - times[i][0]), miss, max(0, times[i][0] - lower))
-        if early > 0:
-            times[i][0] -= early
-        miss = max(0, needed[i] - (times[i][1] - times[i][0]))
-        late = min(max_shift_cs - (times[i][1] - orig[i][1]), miss, max(0, upper - times[i][1]))
-        if late > 0:
-            times[i][1] += late
-
-    # Pass 2: borrow surplus duration from neighboring longer cues via bounded ripple shifts
-    order = sorted(range(len(times)), key=lambda i: (times[i][1] - times[i][0]) - needed[i])
-    for i in order:
-        need = needed[i] - (times[i][1] - times[i][0])
-        if need <= 0:
+        parts = line.split(",", 9)
+        if len(parts) < 10:
             continue
-        for j in range(i - 1, -1, -1):
-            if need <= 0:
-                break
-            surp_j = (times[j][1] - times[j][0]) - needed[j]
-            gap_after_j = times[j + 1][0] - times[j][1]
-            avail = max(0, surp_j) + max(0, gap_after_j)
-            if avail <= 0:
-                continue
-            room = avail
-            for k in range(j + 1, i + 1):
-                room = min(room, times[k][0] - (orig[k][0] - max_shift_cs))
-                if k > j + 1:
-                    room = min(room, times[k - 1][1] - (orig[k - 1][1] - max_shift_cs))
-                elif gap_after_j == 0:
-                    room = min(room, times[j][1] - (orig[j][1] - max_shift_cs))
-            take = min(need, room)
-            if take > 0:
-                times[i][0] -= take
-                for k in range(i - 1, j, -1):
-                    times[k][0] -= take
-                    times[k][1] -= take
-                if gap_after_j < take:
-                    times[j][1] -= take - gap_after_j
-                need -= take
-        for j in range(i + 1, len(times)):
-            if need <= 0:
-                break
-            surp_j = (times[j][1] - times[j][0]) - needed[j]
-            gap_before_j = times[j][0] - times[j - 1][1]
-            avail = max(0, surp_j) + max(0, gap_before_j)
-            if avail <= 0:
-                continue
-            room = avail
-            for k in range(i, j):
-                room = min(room, (orig[k][1] + max_shift_cs) - times[k][1])
-                if k + 1 < j:
-                    room = min(room, (orig[k + 1][0] + max_shift_cs) - times[k + 1][0])
-                elif gap_before_j == 0:
-                    room = min(room, (orig[j][0] + max_shift_cs) - times[j][0])
-            take = min(need, room)
-            if take > 0:
-                times[i][1] += take
-                for k in range(i + 1, j):
-                    times[k][0] += take
-                    times[k][1] += take
-                if gap_before_j < take:
-                    times[j][0] += take - gap_before_j
-                need -= take
+        start, end = (round(parse_ts(parts[i].strip()) * 100) for i in (1, 2))
+        text = re.sub(r"\{[^}]*\}", "", parts[9])
+        tokens = unicodedata.normalize("NFC", re.sub(r"\\[Nnh]", " ", text)).split()
+        if end <= start or not tokens:
+            continue
+        duration = end - start
+        total_chars = sum(map(len, tokens))
+        consumed = 0
+        for word in tokens:
+            words.append(word)
+            starts.append(start + round(duration * consumed / total_chars))
+            consumed += len(word)
+            ends.append(start + round(duration * consumed / total_chars))
+        source_boundaries.add(len(words))
+    return words, starts, ends, source_boundaries
 
-    out = [
-        {"start_cs": s, "end_cs": e, "text": c["text"]}
-        for c, (s, e) in zip(cues, times)
-    ]
 
-    # Fallback pass: if a cue still falls below minimum duration, merge with shorter adjacent cue
-    idx = 0
-    while idx < len(out):
-        dur_cs = out[idx]["end_cs"] - out[idx]["start_cs"]
-        if dur_cs < _min_cue_cs(out[idx]["text"]):
-            best_pair = None
-            for first in (idx - 1, idx):
-                if not 0 <= first < len(out) - 1:
+def _fit_cues(src_text: str, max_words: int, max_chars: int) -> list[tuple[int, int, str]]:
+    words, starts, ends, source_boundaries = _source_word_anchors(src_text)
+    if not words:
+        raise ValueError("No valid CĐ3 subtitle cues")
+    if max_words not in (2, 3) or not 1 <= max_chars <= 28:
+        raise ValueError("Viral subtitles require 2–3 words and at most 28 characters per cue")
+
+    clean = [word.strip(".,;:!?…—–()[]“”\"").lower() for word in words]
+    # At each word boundary, keep the lowest-cost schedule for every reachable end time.
+    # A state records (cost, first word, prior end, cue start) for backtracking.
+    states = [{starts[0]: (0, 0, 0, 0)}] + [{} for _ in words]
+    for first, prior in enumerate(states[:-1]):
+        if not prior:
+            continue
+        prior_ends = iter(sorted(prior.items()))
+        next_prior = next(prior_ends, None)
+        best_prior = None
+        anchors = _candidate_times(starts[first], starts[0], ends[-1])
+        if first == 0:
+            anchors = [starts[0]]
+        start_options = []
+        for start in anchors:
+            while next_prior is not None and next_prior[0] <= start:
+                prior_end, state = next_prior
+                option = (state[0], -prior_end)
+                if best_prior is None or option < best_prior:
+                    best_prior = option
+                next_prior = next(prior_ends, None)
+            if best_prior is not None:
+                cost, neg_prior_end = best_prior
+                start_options.append((start, cost + (start - starts[first]) ** 2, -neg_prior_end))
+        for stop in range(first + 2, min(first + max_words, len(words)) + 1):
+            internal_words = words[first:stop - 1]
+            if any(word.rstrip('”")').endswith(tuple(_SENTENCE_ENDS)) for word in internal_words):
+                continue
+            text = " ".join(words[first:stop])
+            if len(text) > max_chars:
+                continue
+            boundary_cost = 5000 * sum(word[-1] in _CLAUSE_ENDS for word in internal_words)
+            if stop < len(words) and words[stop - 1][-1] not in _SENTENCE_ENDS + _CLAUSE_ENDS:
+                tail = clean[stop - 1]
+                if tail == "một":
                     continue
-                left, right = out[first], out[first + 1]
-                merged_txt = f"{left['text']} {right['text']}"
-                if len(merged_txt.split()) <= 4 and len(merged_txt) <= 26:
-                    best_pair = (
-                        len(merged_txt.split()),
-                        first,
-                        {"start_cs": left["start_cs"], "end_cs": right["end_cs"], "text": merged_txt},
-                    )
-                    break
-            if best_pair is not None:
-                _, first, merged = best_pair
-                out[first : first + 2] = [merged]
-                idx = max(0, first)
-                continue
-        idx += 1
-    return out
+                pair = f"{tail} {clean[stop]}"
+                boundary_cost += 0 if stop in source_boundaries else 100
+                boundary_cost += 1500 if tail in _DANGLING_WORDS else 0
+                boundary_cost += 150000 if pair in _COMPOUNDS else 0
+
+            needed = _min_cue_cs(text)
+            stop_options = _candidate_times(ends[stop - 1], starts[0], ends[-1])
+            if stop == len(words):
+                stop_options = [ends[-1]]
+            start_cursor = 0
+            best_start = None
+            for end in stop_options:
+                while start_cursor < len(start_options) and start_options[start_cursor][0] + needed <= end:
+                    start, cost, prior_end = start_options[start_cursor]
+                    option = (cost, start, prior_end)
+                    if best_start is None or option < best_start:
+                        best_start = option
+                    start_cursor += 1
+                if best_start is None:
+                    continue
+                start_cost, start, prior_end = best_start
+                cost = start_cost + (end - ends[stop - 1]) ** 2 + boundary_cost
+                previous = states[stop].get(end)
+                if previous is None or cost < previous[0]:
+                    states[stop][end] = (cost, first, prior_end, start)
+
+    stop, end = len(words), ends[-1]
+    if end not in states[stop]:
+        raise ValueError("No 2–3-word cue schedule fits the CĐ3 timing and reading limits")
+    cues = []
+    while stop:
+        _, first, prior_end, start = states[stop][end]
+        cues.append((start, end, " ".join(words[first:stop])))
+        stop, end = first, prior_end
+    return cues[::-1]
+
+
+def _candidate_times(anchor: int, earliest: int, latest: int) -> range:
+    return range(max(earliest, anchor - _MAX_SHIFT_CS), min(latest, anchor + _MAX_SHIFT_CS) + 1)
 
 
 def convert_ass(
@@ -203,37 +191,9 @@ def convert_ass(
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
-    raw_cues = []
-    for line in src_text.splitlines():
-        if not line.startswith("Dialogue:"):
-            continue
-        parts = line.split(",", 9)
-        if len(parts) < 10:
-            continue
-        t0, t1 = parse_ts(parts[1].strip()), parse_ts(parts[2].strip())
-        if t1 <= t0:
-            continue
-        clean = re.sub(r"\{[^}]*\}", "", parts[9]).replace("\\N", " ").strip()
-        words = [w for w in clean.split() if w]
-        if not words:
-            continue
-        chunks = split_chunks_balanced(words, max_words=max_words, max_chars=max_chars)
-        total_len = sum(max(1, len(c)) for c in chunks)
-        cur_t = t0
-        for idx, ch in enumerate(chunks):
-            dur = (t1 - t0) * (max(1, len(ch)) / total_len)
-            nxt_t = t1 if idx == len(chunks) - 1 else min(t1, cur_t + dur)
-            raw_cues.append({
-                "start_cs": round(cur_t * 100),
-                "end_cs": round(nxt_t * 100),
-                "text": ch,
-            })
-            cur_t = nxt_t
-
-    adjusted = _enforce_min_cue_durations(raw_cues)
     events = [
-        f"Dialogue: 0,{fmt_ts(c['start_cs'] / 100.0)},{fmt_ts(c['end_cs'] / 100.0)},{style_name},,0,0,0,,{c['text']}"
-        for c in adjusted
+        f"Dialogue: 0,{fmt_ts(start / 100)},{fmt_ts(end / 100)},{style_name},,0,0,0,,{text}"
+        for start, end, text in _fit_cues(src_text, max_words, max_chars)
     ]
     return header + "\n".join(events) + "\n"
 

@@ -1,13 +1,13 @@
 {
-  "title": "Deadline còn xa",
+  "title": "Hai tuần thong thả, một đêm bốc khói",
   "series": "Que Văn Phòng",
   "episode": "Short 01",
   "ep_id": "que_van_phong_deadline_short_01",
-  "format": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-  "duration_sec": 40.0,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 108,
+  "format": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "duration_sec": 41.1,
+  "duration_target_s": 41,
+  "target_word_count": 111,
+  "actual_word_count": 111,
   "beats_count": 6,
   "tts_voice": "ZeroTTS tiendat",
   "language": "vi",
@@ -47,126 +47,106 @@
   ],
   "proper_names_for_pronunciation_glossary": [
     {
-      "name": "Parkinson",
-      "original": "Parkinson",
-      "tts": "Pa-kin-sơn"
-    },
-    {
       "name": "deadline",
       "original": "deadline",
       "tts": "đét-lai"
     }
   ],
-  "narration_tts": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
+  "narration_tts": "Việc được giao hạn hai tuần. Nhân vật khoanh ngày cuối trên lịch, rồi thong thả pha cà phê. Tuần đầu chỉ sắp thư mục, đổi tên file cho thật đẹp, rồi đóng máy đi về. Lịch lật vèo vèo. Sáng ngày cuối, trang giấy vẫn trắng. Nhân vật nhìn đồng hồ, uống cà phê thứ ba, gõ phím bốc khói. Đêm đó mọi ý tưởng đến cùng lúc, nhưng mắt díu lại, lỗi sai đầy trang giấy. Lần sau, nhân vật chia việc thành ba mốc nhỏ ngay ngày đầu, xong mốc một mới pha cà phê. Đét-lai xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
   "beats": [
     {
       "beat": 1,
-      "section": "Còn hai tuần mà",
+      "section": "Hạn còn hai tuần",
+      "narration_display": "Việc được giao hạn hai tuần. Nhân vật khoanh ngày cuối trên lịch, rồi thong thả pha cà phê.",
+      "narration_tts": "Việc được giao hạn hai tuần. Nhân vật khoanh ngày cuối trên lịch, rồi thong thả pha cà phê.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 1: nhân vật chính cà vạt đỏ treo tờ lịch hai tuần lên tường, khoanh tròn đỏ ngày cuối, đặt xấp giấy công việc xuống bàn rồi thong thả pha cà phê, chữ hook lớn vùng trên: HẠN HAI TUẦN, DỒN MỘT ĐÊM.",
       "start_sec": 0.0,
-      "end_sec": 3.3,
       "t_start": 0.0,
-      "t_end": 3.3,
-      "duration_sec": 3.3,
-      "narration_display": "Còn hai tuần mà, sao hôm nay đã cuống?",
-      "narration_tts": "Còn hai tuần mà, sao hôm nay đã cuống?",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: người que nhìn lịch còn nhiều ô trống mà mồ hôi bay, chữ hook lớn vùng trên: CÒN HAI TUẦN MÀ?."
+      "end_sec": 7.0,
+      "t_end": 7.0,
+      "duration_sec": 7.0
     },
     {
       "beat": 2,
       "section": "Tuần đầu thong thả",
-      "start_sec": 3.3,
-      "end_sec": 11.1,
-      "t_start": 3.3,
-      "t_end": 11.1,
-      "duration_sec": 7.8,
-      "narration_display": "Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính.",
-      "narration_tts": "Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: người que thong thả tưới cây cạnh bàn, màn hình chỉ có thư mục gọn gàng, chưa có nội dung."
+      "narration_display": "Tuần đầu chỉ sắp thư mục, đổi tên file cho thật đẹp, rồi đóng máy đi về. Lịch lật vèo vèo.",
+      "narration_tts": "Tuần đầu chỉ sắp thư mục, đổi tên file cho thật đẹp, rồi đóng máy đi về. Lịch lật vèo vèo.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 2: màn hình máy tính chỉ có thư mục gọn gàng và tên file đẹp, trang giấy công việc vẫn trắng, nhân vật chính cà vạt đỏ đóng máy đứng dậy ra về trong khi các trang lịch bay lật vèo vèo qua khung hình.",
+      "start_sec": 7.0,
+      "t_start": 7.0,
+      "end_sec": 14.8,
+      "t_end": 14.8,
+      "duration_sec": 7.8
     },
     {
       "beat": 3,
-      "section": "Việc giãn ra",
-      "start_sec": 11.1,
-      "end_sec": 23.0,
-      "t_start": 11.1,
-      "t_end": 23.0,
-      "duration_sec": 11.9,
-      "narration_display": "Người ta hay gọi đó là định luật Parkinson: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng.",
-      "narration_tts": "Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: một tờ giấy công việc người que phình dần lấp kín khung lịch hai tuần."
+      "section": "Sáng ngày cuối",
+      "narration_display": "Sáng ngày cuối, trang giấy vẫn trắng. Nhân vật nhìn đồng hồ, uống cà phê thứ ba, gõ phím bốc khói.",
+      "narration_tts": "Sáng ngày cuối, trang giấy vẫn trắng. Nhân vật nhìn đồng hồ, uống cà phê thứ ba, gõ phím bốc khói.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 3: tờ lịch chỉ còn ô ngày cuối khoanh đỏ, trang giấy trắng tinh trên bàn, nhân vật chính cà vạt đỏ mắt thâm quầng nhìn đồng hồ, ba cốc cà phê rỗng xếp hàng, bàn phím bốc khói khi gõ.",
+      "start_sec": 14.8,
+      "t_start": 14.8,
+      "end_sec": 22.6,
+      "t_end": 22.6,
+      "duration_sec": 7.8
     },
     {
       "beat": 4,
-      "section": "Đêm cuối tăng tốc",
-      "start_sec": 23.0,
-      "end_sec": 30.4,
-      "t_start": 23.0,
-      "t_end": 30.4,
-      "duration_sec": 7.4,
-      "narration_display": "Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc.",
-      "narration_tts": "Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: phòng tối, người que gõ phím siêu tốc, giấy bay, đồng hồ quay nhanh."
+      "section": "Đêm cuối hỗn loạn",
+      "narration_display": "Đêm đó mọi ý tưởng đến cùng lúc, nhưng mắt díu lại, lỗi sai đầy trang giấy.",
+      "narration_tts": "Đêm đó mọi ý tưởng đến cùng lúc, nhưng mắt díu lại, lỗi sai đầy trang giấy.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 4: phòng tối chỉ còn đèn bàn, bóng đèn ý tưởng bật sáng liên tục trên đầu nhân vật chính cà vạt đỏ đang gật gù, trang giấy đầy dấu gạch đỏ sửa lỗi, đồng hồ chỉ gần nửa đêm.",
+      "start_sec": 22.6,
+      "t_start": 22.6,
+      "end_sec": 28.9,
+      "t_end": 28.9,
+      "duration_sec": 6.3
     },
     {
       "beat": 5,
-      "section": "Chia nhỏ từ đầu",
-      "start_sec": 30.4,
+      "section": "Chia ba mốc nhỏ",
+      "narration_display": "Lần sau, nhân vật chia việc thành ba mốc nhỏ ngay ngày đầu, xong mốc một mới pha cà phê.",
+      "narration_tts": "Lần sau, nhân vật chia việc thành ba mốc nhỏ ngay ngày đầu, xong mốc một mới pha cà phê.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 5: tờ lịch mới có ba ô mốc nhỏ, nhân vật chính cà vạt đỏ đánh dấu tích mốc một trên lịch và trang giấy đã viết được một phần ba, rồi mới cầm cốc cà phê, mặt nhẹ nhõm.",
+      "start_sec": 28.9,
+      "t_start": 28.9,
       "end_sec": 36.3,
-      "t_start": 30.4,
       "t_end": 36.3,
-      "duration_sec": 5.9,
-      "narration_display": "Chia việc thành mốc nhỏ ngay từ đầu, deadline xa sẽ bớt đáng sợ hơn nhiều.",
-      "narration_tts": "Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: người que cắt tờ giấy lớn thành các mảnh nhỏ, tick từng mảnh trên lịch."
+      "duration_sec": 7.4
     },
     {
       "beat": 6,
-      "section": "Câu hỏi cuối",
+      "section": "Không dồn một đêm",
+      "narration_display": "Deadline xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
+      "narration_tts": "Đét-lai xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
+      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 6: ba ô mốc trên lịch đều đã tích đủ, nhân vật chính cà vạt đỏ tắt máy ra về khi trời còn sáng, bàn làm việc gọn gàng, không còn cốc cà phê rỗng xếp hàng.",
       "start_sec": 36.3,
-      "end_sec": 40.0,
       "t_start": 36.3,
-      "t_end": 40.0,
-      "duration_sec": 3.7,
-      "narration_display": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-      "narration_tts": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: màn hình chia đôi người que làm sớm thong thả và người que nhảy qua vũng nước deadline, chữ câu hỏi hai lựa chọn hiện rõ."
+      "end_sec": 41.1,
+      "t_end": 41.1,
+      "duration_sec": 4.8
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Deadline còn xa",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Còn hai tuần mà, sao hôm nay đã cuống?",
-      "cta_text": "Làm ngay từ đầu, hay nước đến chân mới nhảy?"
-    }
-  ],
-  "full_script": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Parkinson: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, deadline xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-  "full_script_tts": "Còn hai tuần mà, sao hôm nay đã cuống? Tuần đầu, người que pha cà phê, sắp xếp thư mục, đổi tên file cho thật đẹp, rồi... để mai tính. Người ta hay gọi đó là định luật Pa-kin-sơn: việc có xu hướng giãn ra lấp đầy thời gian ta dành cho nó. Nghe như quan sát hài hơn là luật cứng. Tới đêm cuối, cà phê đổi ca, bàn phím bốc khói, và mọi ý tưởng bỗng đến cùng một lúc. Chia việc thành mốc nhỏ ngay từ đầu, đét-lai xa sẽ bớt đáng sợ hơn nhiều. Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-  "cta_cue": {
-    "position": "Beat cuối (36.3-40.0s)",
-    "cta_cue_display": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-    "cta_cue_tts": "Làm ngay từ đầu, hay nước đến chân mới nhảy?",
-    "note": "Kết bằng câu hỏi hai lựa chọn; không đọc cứng tên kênh."
-  },
-  "hook_title": "Còn hai tuần mà, sao hôm nay đã cuống?",
+  "full_script": "Việc được giao hạn hai tuần. Nhân vật khoanh ngày cuối trên lịch, rồi thong thả pha cà phê. Tuần đầu chỉ sắp thư mục, đổi tên file cho thật đẹp, rồi đóng máy đi về. Lịch lật vèo vèo. Sáng ngày cuối, trang giấy vẫn trắng. Nhân vật nhìn đồng hồ, uống cà phê thứ ba, gõ phím bốc khói. Đêm đó mọi ý tưởng đến cùng lúc, nhưng mắt díu lại, lỗi sai đầy trang giấy. Lần sau, nhân vật chia việc thành ba mốc nhỏ ngay ngày đầu, xong mốc một mới pha cà phê. Deadline xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
+  "full_script_tts": "Việc được giao hạn hai tuần. Nhân vật khoanh ngày cuối trên lịch, rồi thong thả pha cà phê. Tuần đầu chỉ sắp thư mục, đổi tên file cho thật đẹp, rồi đóng máy đi về. Lịch lật vèo vèo. Sáng ngày cuối, trang giấy vẫn trắng. Nhân vật nhìn đồng hồ, uống cà phê thứ ba, gõ phím bốc khói. Đêm đó mọi ý tưởng đến cùng lúc, nhưng mắt díu lại, lỗi sai đầy trang giấy. Lần sau, nhân vật chia việc thành ba mốc nhỏ ngay ngày đầu, xong mốc một mới pha cà phê. Đét-lai xa không đáng sợ, đáng sợ là dồn hết vào một đêm.",
+  "hook_title": "Hạn hai tuần, việc dồn vào một đêm.",
   "written_by": "writer",
-  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511",
-  "style": "Người que hài công sở dọc 9:16 1080x1920, nhân vật người que nét đơn chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
+  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511; remake #11628 v3.26",
+  "style": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
   "brief_from": "scout",
   "brief_task_id": "10504",
   "disclaimer": "Định luật Parkinson được nêu như quan sát hài từ bài viết châm biếm năm 1955, không phải định luật khoa học và không kèm số liệu.",
   "compliance_notes": [
     "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
-    "Người que hài công sở dọc 9:16, 25-45s, một ý, hook lời+hình 2-3s đầu, kết câu hỏi hai lựa chọn, phụ đề dọc ≤28 ký tự/dòng",
     "Không slideshow tĩnh, không 3D Flow, không intro/outro",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -178,6 +158,7 @@
     "gate7_ky_an": "không áp dụng",
     "gate8_book": "không áp dụng",
     "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
-    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

@@ -583,6 +583,38 @@ def _normalize_m21_segment_bytes(
         return out_seg.read_bytes(), poster_bytes
 
 
+_THREE_USAGE_RE = re.compile(
+    r"import\s+\*\s+as\s+THREE|import\s+\{[^}]*\}\s+from\s+['\"]three['\"]|\bnew\s+THREE\.|createPhysicalWorld|three-helpers|/core/runtime/cinema\.js"
+)
+_THREE_SCENE_BODY_RE = re.compile(
+    r"\bnew\s+THREE\.(?:Mesh|Group|Points|Line|LineSegments|ShaderMaterial|InstancedMesh|WebGLRenderer|Scene|PerspectiveCamera|OrthographicCamera)\b|createPhysicalWorld|createCinema|/core/runtime/(?:cinema|physical-world|three-helpers)\.js"
+)
+_STAGE_BG_RE = re.compile(
+    r"new\s+ExplainerStage\s*\(\s*\{.{0,600}?\bbg\s*:\s*['\"](#[0-9a-fA-F]{3,6})['\"]",
+    re.S,
+)
+
+
+def _hex_luminance(hex_color: str) -> float | None:
+    if not isinstance(hex_color, str):
+        return None
+    raw = hex_color.strip().lstrip("#")
+    if len(raw) == 3:
+        raw = "".join(ch * 2 for ch in raw)
+    if len(raw) != 6:
+        return None
+    try:
+        r, g, b = int(raw[0:2], 16), int(raw[2:4], 16), int(raw[4:6], 16)
+    except ValueError:
+        return None
+    return 0.299 * r + 0.587 * g + 0.114 * b
+
+
+def _extract_stage_bg(html_text: str) -> str | None:
+    match = _STAGE_BG_RE.search(html_text)
+    return match.group(1) if match else None
+
+
 def audit_m20_scene_contracts(plan_path: Path, plan: dict) -> dict:
     """Static pre-render gate enforcing M-20 production locks before spending Modal T4 GPU credits:
     1. Engine anti-flicker core patch intact (`__evPreservePatched` + `requestAnimationFrame`).
@@ -669,6 +701,43 @@ def audit_m20_scene_contracts(plan_path: Path, plan: dict) -> dict:
                             )
                     break
 
+        # M-20 v3.25 HARD GATE 3: Enforce template style fidelity (prevent 3D->flat-2D & palette downgrades)
+        demo_uses_three: bool | None = None
+        scene_uses_three = bool(_THREE_USAGE_RE.search(txt) and _THREE_SCENE_BODY_RE.search(txt))
+        pal0: str | None = None
+        stage_bg = _extract_stage_bg(txt)
+        if slug:
+            style_demo_fp = EXPLAINER_ROOT / f"styles/{slug}/demo/index.html"
+            if style_demo_fp.is_file():
+                style_demo_txt = style_demo_fp.read_text(encoding="utf-8", errors="ignore")
+                demo_uses_three = bool(_THREE_USAGE_RE.search(style_demo_txt))
+                if demo_uses_three and not scene_uses_three:
+                    violations.append(
+                        f"{sid} ({slug}): M-20 v3.25 forbids downgrading 3D Three.js template '{slug}' to flat 2D Canvas; "
+                        f"render with Three.js + template lighting/materials (see styles/{slug}/STYLE.md)"
+                    )
+            style_json_fp = EXPLAINER_ROOT / f"styles/{slug}/style.json"
+            if style_json_fp.is_file():
+                try:
+                    style_meta = json.loads(style_json_fp.read_text(encoding="utf-8", errors="ignore"))
+                except json.JSONDecodeError:
+                    style_meta = {}
+                palette = style_meta.get("palette") or []
+                pal0 = palette[0] if palette and isinstance(palette[0], str) else None
+                pal_lum = _hex_luminance(pal0) if pal0 else None
+                bg_lum = _hex_luminance(stage_bg) if stage_bg else None
+                if pal_lum is not None and bg_lum is not None:
+                    if pal_lum < 90 and bg_lum > 180:
+                        violations.append(
+                            f"{sid} ({slug}): M-20 v3.25 style palette mismatch — dark template '{slug}' ({pal0}) "
+                            f"cannot use light background ({stage_bg}); follow styles/{slug}/style.json"
+                        )
+                    elif pal_lum > 210 and bg_lum < 50:
+                        violations.append(
+                            f"{sid} ({slug}): M-20 v3.25 style palette mismatch — light template '{slug}' ({pal0}) "
+                            f"cannot use dark background ({stage_bg}); follow styles/{slug}/style.json"
+                        )
+
         # Check explicit PerspectiveCamera(fov, aspect, near, far) numeric ratios
         max_ratio = 0.0
         for m in re.finditer(
@@ -707,6 +776,10 @@ def audit_m20_scene_contracts(plan_path: Path, plan: dict) -> dict:
             "line_count": line_count,
             "min_preserved_lines": min_lines,
             "max_camera_far_near_ratio": round(max_ratio, 1),
+            "template_requires_three": demo_uses_three,
+            "scene_uses_three": scene_uses_three,
+            "template_bg_hex": pal0,
+            "scene_bg_hex": stage_bg,
         })
 
     max_cpp3d_sec = 6.05 if norm_aspect == "9:16" else 12.1

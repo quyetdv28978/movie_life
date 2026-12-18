@@ -299,7 +299,7 @@ def test_run_modal_mix_unifies_v324_audit_and_locked_ass_burn(tmp_path, monkeypa
     # Case B: Clean 1:1 HTML passes v3.24 audit AND burns locked ASS once after concat
     for idx, dur in ((1, "2.766667"), (2, "3.2")):
         (ep_dir / "scenes" / f"beat0{idx}" / "index.html").write_text(
-            f"<html><script>\nconst DUR = {dur};\n// clean 1:1 scene\n</script></html>\n",
+            f'<html><script type="module">\nimport * as THREE from "three";\nconst DUR = {dur};\nconst m = new THREE.Mesh();\n// clean 1:1 3D scene\n</script></html>\n',
             encoding="utf-8",
         )
 
@@ -374,3 +374,136 @@ def test_run_modal_mix_unifies_v324_audit_and_locked_ass_burn(tmp_path, monkeypa
     assert report["scene_contract_audit"]["passed"] is True
     assert report["subtitle_source"]["sha256"] == ass_sha
     assert report["subtitle_source"]["mode"] == "single_global_ass_burn_after_concat"
+
+
+def _make_stub_explainer_root(tmp_path: Path) -> Path:
+    eroot = tmp_path / "explainer-video"
+    (eroot / "core/runtime").mkdir(parents=True)
+    (eroot / "core/render").mkdir(parents=True)
+    (eroot / "core/runtime/stage.js").write_text(
+        "const __evPreservePatched = true; const gl = { preserveDrawingBuffer: true };\n",
+        encoding="utf-8",
+    )
+    (eroot / "core/render/render-video.mjs").write_text(
+        "const __evPreservePatched = true; requestAnimationFrame(() => {});\n",
+        encoding="utf-8",
+    )
+    # 3D dark dossier template
+    lem = eroot / "styles/lemmino-noir-dossier"
+    (lem / "demo").mkdir(parents=True)
+    (lem / "style.json").write_text(
+        json.dumps({"id": "lemmino-noir-dossier", "palette": ["#101010", "#EAE9E5", "#D83D43"]}),
+        encoding="utf-8",
+    )
+    (lem / "demo/index.html").write_text(
+        '<!doctype html><script type="module">\n'
+        'import * as THREE from "three";\n'
+        'const st = new ExplainerStage({ id: "lemmino-noir-dossier", bg: "#101010", duration: 24 });\n'
+        'const building = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial());\n'
+        'const secretVaultLine = "The Landing at George Yard 1888";\n'
+        '</script>\n',
+        encoding="utf-8",
+    )
+    # 2D white doodle template
+    doodle = eroot / "styles/casually-minimal-doodle"
+    (doodle / "demo").mkdir(parents=True)
+    (doodle / "style.json").write_text(
+        json.dumps({"id": "casually-minimal-doodle", "palette": ["#FFFFFF", "#000000", "#79C9FF"]}),
+        encoding="utf-8",
+    )
+    (doodle / "demo/index.html").write_text(
+        '<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>\n'
+        '<script type="module">\n'
+        'const st = new ExplainerStage({ id: "casually-minimal-doodle", bg: "#FFFFFF", duration: 24 });\n'
+        'const c = st.ctx; c.fillRect(0, 0, 100, 100);\n'
+        '</script>\n',
+        encoding="utf-8",
+    )
+    return eroot
+
+
+def test_v325_blocks_3d_template_downgraded_to_flat_2d_and_light_bg(tmp_path, monkeypatch) -> None:
+    mix = _load_run_modal_mix_stubbed(monkeypatch)
+    eroot = _make_stub_explainer_root(tmp_path)
+    monkeypatch.setattr(mix, "EXPLAINER_ROOT", eroot)
+
+    ep_dir = tmp_path / "ep_bad"
+    (ep_dir / "scenes/beat01").mkdir(parents=True)
+    (ep_dir / "scenes/beat01/index.html").write_text(
+        '<!doctype html><script type="module">\n'
+        'import { ExplainerStage } from "/core/runtime/stage.js";\n'
+        'const DUR = 4.5;\n'
+        'const stage = new ExplainerStage({ id: "ep_bad", duration: DUR, bg: "#fbf6e9" });\n'
+        'const c = stage.ctx; c.arc(100, 100, 40, 0, Math.PI * 2);\n'
+        '</script>\n',
+        encoding="utf-8",
+    )
+    plan = {
+        "ep_id": "ep_bad",
+        "aspect": "9:16",
+        "segments": [
+            {
+                "id": "beat01",
+                "templateSlug": "lemmino-noir-dossier",
+                "html": "scenes/beat01/index.html",
+                "duration": 4.5,
+            }
+        ],
+    }
+    plan_path = ep_dir / "template_plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    with pytest.raises(RuntimeError) as exc:
+        mix.audit_m20_scene_contracts(plan_path, plan)
+    msg = str(exc.value)
+    assert "M-20 v3.25 forbids downgrading 3D Three.js template" in msg
+    assert "M-20 v3.25 style palette mismatch" in msg
+
+
+def test_v325_allows_bespoke_3d_scene_matching_template_and_2d_doodle_template(tmp_path, monkeypatch) -> None:
+    mix = _load_run_modal_mix_stubbed(monkeypatch)
+    eroot = _make_stub_explainer_root(tmp_path)
+    monkeypatch.setattr(mix, "EXPLAINER_ROOT", eroot)
+
+    ep_dir = tmp_path / "ep_ok"
+    (ep_dir / "scenes/beat01").mkdir(parents=True)
+    (ep_dir / "scenes/beat02").mkdir(parents=True)
+    (ep_dir / "scenes/beat01/index.html").write_text(
+        '<!doctype html><script type="module">\n'
+        'import * as THREE from "three";\n'
+        'import { ExplainerStage } from "/core/runtime/stage.js";\n'
+        'const DUR = 5.0;\n'
+        'const stage = new ExplainerStage({ id: "ep_ok", duration: DUR, bg: "#101010" });\n'
+        'const tomb = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 3), new THREE.MeshStandardMaterial({ color: "#D83D43" }));\n'
+        'const caption = "Lang mo Le Van Duyet 1835";\n'
+        '</script>\n',
+        encoding="utf-8",
+    )
+    (ep_dir / "scenes/beat02/index.html").write_text(
+        '<!doctype html><script type="module">\n'
+        'import { ExplainerStage } from "/core/runtime/stage.js";\n'
+        'const DUR = 3.0;\n'
+        'const stage = new ExplainerStage({ id: "ep_ok", duration: DUR, bg: "#FFFFFF" });\n'
+        'const sprite = "que_van_phong_sprite";\n'
+        '</script>\n',
+        encoding="utf-8",
+    )
+    plan = {
+        "ep_id": "ep_ok",
+        "aspect": "9:16",
+        "segments": [
+            {"id": "beat01", "templateSlug": "lemmino-noir-dossier", "html": "scenes/beat01/index.html", "duration": 5.0},
+            {"id": "beat02", "templateSlug": "casually-minimal-doodle", "html": "scenes/beat02/index.html", "duration": 3.0},
+        ],
+    }
+    plan_path = ep_dir / "template_plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    audit = mix.audit_m20_scene_contracts(plan_path, plan)
+    assert audit["passed"] is True
+    assert audit["segments"][0]["template_requires_three"] is True
+    assert audit["segments"][0]["scene_uses_three"] is True
+    assert audit["segments"][0]["template_bg_hex"] == "#101010"
+    assert audit["segments"][0]["scene_bg_hex"] == "#101010"
+    assert audit["segments"][1]["template_requires_three"] is False
+    assert audit["segments"][1]["scene_uses_three"] is False

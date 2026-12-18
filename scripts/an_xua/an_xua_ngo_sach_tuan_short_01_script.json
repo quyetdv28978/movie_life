@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "an_xua_ngo_sach_tuan_short_01",
   "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
-  "duration_sec": 43.7,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 118,
-  "beats_count": 6,
+  "duration_sec": 38.4,
+  "duration_target_s": 38,
+  "target_word_count": 101,
+  "actual_word_count": 101,
+  "beats_count": 5,
   "tts_voice": "KorvaTTS huu_dat",
   "language": "vi",
   "tts_rules": [
@@ -79,7 +79,7 @@
       "tts": "Lê Hy"
     }
   ],
-  "narration_tts": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm một nghìn sáu trăm chín mươi sáu, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng. Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
+  "narration_tts": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm một nghìn sáu trăm chín mươi sáu, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng.",
   "beats": [
     {
       "beat": 1,
@@ -111,10 +111,10 @@
       "beat": 3,
       "section": "Phê lại lấy đỗ",
       "start_sec": 14.1,
-      "end_sec": 20.8,
+      "end_sec": 21.8,
       "t_start": 14.1,
-      "t_end": 20.8,
-      "duration_sec": 6.7,
+      "t_end": 21.8,
+      "duration_sec": 7.7,
       "narration_display": "Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ.",
       "narration_tts": "Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ.",
       "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
@@ -123,10 +123,10 @@
     {
       "beat": 4,
       "section": "Bị phát giác",
-      "start_sec": 20.8,
-      "end_sec": 27.8,
-      "t_start": 20.8,
-      "t_end": 27.8,
+      "start_sec": 21.8,
+      "end_sec": 28.8,
+      "t_start": 21.8,
+      "t_end": 28.8,
       "duration_sec": 7.0,
       "narration_display": "Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức.",
       "narration_tts": "Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức.",
@@ -136,50 +136,22 @@
     {
       "beat": 5,
       "section": "Án nặng một phía",
-      "start_sec": 27.8,
-      "end_sec": 37.4,
-      "t_start": 27.8,
-      "t_end": 37.4,
+      "start_sec": 28.8,
+      "end_sec": 38.4,
+      "t_start": 28.8,
+      "t_end": 38.4,
       "duration_sec": 9.6,
       "narration_display": "Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng.",
       "narration_tts": "Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng.",
       "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
       "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: cổng trường thi khép lại trong sương sớm, quyển thi rơi xuống bậc đá, không cảnh hành hình."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 37.4,
-      "end_sec": 43.7,
-      "t_start": 37.4,
-      "t_end": 43.7,
-      "duration_sec": 6.3,
-      "narration_display": "Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-      "narration_tts": "Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-      "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: hai cánh cổng trường thi mở hai hướng sáng tối, chữ câu hỏi hai lựa chọn hiện rõ vùng an toàn."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Bài thi trượt thành bài đỗ: Vụ Ngô Sách Tuân năm 1696",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Bài thi trượt, sao bỗng thành bài đỗ?",
-      "cta_text": "Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?"
-    }
-  ],
-  "full_script": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm 1696, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng. Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-  "full_script_tts": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm một nghìn sáu trăm chín mươi sáu, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng. Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-  "cta_cue": {
-    "position": "Beat cuối (37.4-43.7s)",
-    "cta_cue_display": "Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-    "cta_cue_tts": "Theo bạn, phạt nặng người chấm thi, hay hủy cả kỳ thi mới giữ được phép nước?",
-    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
-  },
+  "full_script": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm 1696, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng.",
+  "full_script_tts": "Bài thi đã trượt, sao bỗng thành bài đỗ, và cả phép nước rung chuyển? Năm một nghìn sáu trăm chín mươi sáu, phó chủ khảo Ngô Sách Tuân được tể tướng Lê Hy gửi gắm con, kèm mô tả hình dáng quyển thi. Bài con Lê Hy không trúng cách. Ngô Sách Tuân vẫn bảo khảo quan phê lại lấy đỗ. Phan Tự Cường phát giác và tâu lên. Chủ khảo Ngô Hải biết mà giấu, sau bị bãi chức. Ngô Sách Tuân bị khép án tử. Nhưng Lê Hy, người gửi gắm, lại không bị xét hỏi. Sử thần chê phép nước chưa công bằng.",
   "hook_title": "Bài thi trượt, sao bỗng thành bài đỗ?",
   "written_by": "writer",
-  "ref": "Scout #10500 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "ref": "Scout #10500 (17/12/2026) Brief Shorts mẻ A, trả lời #10491; remake #11628 v3.26",
   "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
   "brief_from": "scout",
   "brief_task_id": "10500",
@@ -187,8 +159,8 @@
   "compliance_notes": [
     "M-11 KorvaTTS huu_dat",
     "M-12/M-21 dự kiến: Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -200,6 +172,7 @@
     "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
     "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
     "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
-    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

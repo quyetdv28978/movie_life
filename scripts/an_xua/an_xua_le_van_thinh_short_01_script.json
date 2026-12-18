@@ -4,10 +4,10 @@
   "episode": "Short 01",
   "ep_id": "an_xua_le_van_thinh_short_01",
   "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
-  "duration_sec": 49.9,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 135,
+  "duration_sec": 42.8,
+  "duration_target_s": 43,
+  "target_word_count": 118,
+  "actual_word_count": 118,
   "beats_count": 6,
   "tts_voice": "KorvaTTS huu_dat",
   "language": "vi",
@@ -75,7 +75,7 @@
       "tts": "Mục Thận"
     }
   ],
-  "narration_tts": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư, từng hầu vua Lý Nhân Tông học. Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
+  "narration_tts": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư. Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang.",
   "beats": [
     {
       "beat": 1,
@@ -94,22 +94,22 @@
       "beat": 2,
       "section": "Thái sư khai khoa",
       "start_sec": 3.7,
-      "end_sec": 11.8,
+      "end_sec": 8.7,
       "t_start": 3.7,
-      "t_end": 11.8,
-      "duration_sec": 8.1,
-      "narration_display": "Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư, từng hầu vua Lý Nhân Tông học.",
-      "narration_tts": "Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư, từng hầu vua Lý Nhân Tông học.",
+      "t_end": 8.7,
+      "duration_sec": 5.0,
+      "narration_display": "Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư.",
+      "narration_tts": "Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư.",
       "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
       "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: sân triều thời Lý, quan Thái sư áo mũ chỉnh tề bước lên bậc điện, máy quay nâng dần."
     },
     {
       "beat": 3,
       "section": "Hổ trong thuyền",
-      "start_sec": 11.8,
-      "end_sec": 22.9,
-      "t_start": 11.8,
-      "t_end": 22.9,
+      "start_sec": 8.7,
+      "end_sec": 19.8,
+      "t_start": 8.7,
+      "t_end": 19.8,
       "duration_sec": 11.1,
       "narration_display": "Sử ký toàn thư chép: năm 1096, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ.",
       "narration_tts": "Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ.",
@@ -119,10 +119,10 @@
     {
       "beat": 4,
       "section": "Lưới quăng xuống",
-      "start_sec": 22.9,
-      "end_sec": 33.6,
-      "t_start": 22.9,
-      "t_end": 33.6,
+      "start_sec": 19.8,
+      "end_sec": 30.5,
+      "t_start": 19.8,
+      "t_end": 30.5,
       "duration_sec": 10.7,
       "narration_display": "Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản.",
       "narration_tts": "Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản.",
@@ -132,10 +132,10 @@
     {
       "beat": 5,
       "section": "Hai bộ sử khác nhau",
-      "start_sec": 33.6,
-      "end_sec": 43.2,
-      "t_start": 33.6,
-      "t_end": 43.2,
+      "start_sec": 30.5,
+      "end_sec": 40.1,
+      "t_start": 30.5,
+      "t_end": 40.1,
       "duration_sec": 9.6,
       "narration_display": "Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận.",
       "narration_tts": "Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận.",
@@ -145,37 +145,22 @@
     {
       "beat": 6,
       "section": "Đày đi Thao Giang",
-      "start_sec": 43.2,
-      "end_sec": 49.9,
-      "t_start": 43.2,
-      "t_end": 49.9,
-      "duration_sec": 6.7,
-      "narration_display": "Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
-      "narration_tts": "Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
+      "start_sec": 40.1,
+      "end_sec": 42.8,
+      "t_start": 40.1,
+      "t_end": 42.8,
+      "duration_sec": 2.7,
+      "narration_display": "Vua tha chết, đày ông lên Thao Giang.",
+      "narration_tts": "Vua tha chết, đày ông lên Thao Giang.",
       "visual": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: con đường núi mờ sương, bóng quan già đi xa dần, chữ câu hỏi hai lựa chọn hiện rõ."
+      "visual_prompt": "Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: con đường núi mờ sương, bóng quan già áo mũ chỉnh tề đi xa dần về phía Thao Giang, cổng thành phía sau khép lại."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Thái sư hóa hổ: Vụ án hồ Dâm Đàm năm 1096",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Thầy của vua bị kết tội vì một con hổ?",
-      "cta_text": "Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?"
-    }
-  ],
-  "full_script": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư, từng hầu vua Lý Nhân Tông học. Sử ký toàn thư chép: năm 1096, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
-  "full_script_tts": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư, từng hầu vua Lý Nhân Tông học. Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
-  "cta_cue": {
-    "position": "Beat cuối (43.2-49.9s)",
-    "cta_cue_display": "Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
-    "cta_cue_tts": "Vua tha chết, đày ông lên Thao Giang. Bạn tin hóa hổ, hay tin một vụ hạ bệ?",
-    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
-  },
+  "full_script": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư. Sử ký toàn thư chép: năm 1096, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang.",
+  "full_script_tts": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư. Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ. Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận. Vua tha chết, đày ông lên Thao Giang.",
   "hook_title": "Thầy của vua bị kết tội vì một con hổ?",
   "written_by": "writer",
-  "ref": "Scout #10500 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "ref": "Scout #10500 (17/12/2026) Brief Shorts mẻ A, trả lời #10491; remake #11628 v3.26",
   "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.18 M-12, dài và Short; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
   "brief_from": "scout",
   "brief_task_id": "10500",
@@ -183,8 +168,8 @@
   "compliance_notes": [
     "M-11 KorvaTTS huu_dat",
     "M-12/M-21 dự kiến: Cinematic Film dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -196,6 +181,7 @@
     "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
     "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
     "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
-    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

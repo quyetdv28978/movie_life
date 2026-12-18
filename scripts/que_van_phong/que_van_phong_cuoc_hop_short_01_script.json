@@ -1,13 +1,13 @@
 {
-  "title": "Họp 45 phút, chốt một câu",
+  "title": "Cuộc họp lẽ ra là một tin nhắn",
   "series": "Que Văn Phòng",
   "episode": "Short 01",
   "ep_id": "que_van_phong_cuoc_hop_short_01",
   "format": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-  "duration_sec": 33.3,
-  "duration_target_s": 33,
-  "target_word_count": 88,
-  "actual_word_count": 88,
+  "duration_sec": 35.3,
+  "duration_target_s": 35,
+  "target_word_count": 93,
+  "actual_word_count": 93,
   "beats_count": 5,
   "tts_voice": "ZeroTTS tiendat",
   "language": "vi",
@@ -21,14 +21,14 @@
     {
       "type": "brief",
       "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
-      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511. Nội dung hài công sở hư cấu, không số liệu thống kê. Bản sửa #12177: một ý duy nhất — việc chỉ cần thông báo thì nhắn tin, chỉ họp khi cần quyết định."
     }
   ],
   "fact_check_sources": [
     {
       "type": "brief",
       "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
-      "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
+      "note": "Giọng ZeroTTS tiendat theo đính chính #10511. Nội dung hài công sở hư cấu, không số liệu thống kê. Bản sửa #12177: một ý duy nhất — việc chỉ cần thông báo thì nhắn tin, chỉ họp khi cần quyết định."
     }
   ],
   "proper_names_for_pronunciation_glossary": [
@@ -38,79 +38,79 @@
       "tts": "Que Văn Phòng"
     }
   ],
-  "narration_tts": "Sếp gọi cả phòng họp bốn mươi lăm phút, chỉ để chốt một câu duy nhất. Câu đó là: mai gửi bản cuối trước giờ trưa. Cả phòng gật đầu, không ai hỏi thêm. Vậy mà trước đó là hỏi thăm thời tiết, nhắc lại họp hôm qua, rồi đi tìm ai giữ bản mới nhất. Họp xong, nhân vật về bàn, gửi đúng câu chốt vào nhóm chat. Mọi người thả tim, việc xong. Câu nào nhắn được thì nhắn. Phòng họp để dành cho việc phải bàn thật.",
+  "narration_tts": "Cuộc họp này chỉ đáng một tin nhắn. Chín giờ sáng, sếp gọi cả nhóm vào họp. Nội dung duy nhất: mai gửi bản cuối trước giờ trưa. Không ai tranh luận. Không ai cần quyết định gì thêm. Cả nhóm chỉ nghe lại việc đã rõ từ hôm qua. Kết quả: báo cáo đang làm dở bị bỏ đó, cả nhóm mất trọn buổi sáng cho một câu nhắn được trong mười giây. Việc chỉ cần thông báo thì nhắn tin. Chỉ họp khi thật sự cần bàn và chốt quyết định.",
   "beats": [
     {
       "beat": 1,
-      "section": "Họp bốn lăm phút",
-      "narration_display": "Sếp gọi cả phòng họp 45 phút, chỉ để chốt một câu duy nhất.",
-      "narration_tts": "Sếp gọi cả phòng họp bốn mươi lăm phút, chỉ để chốt một câu duy nhất.",
+      "section": "Họp hay tin nhắn",
+      "narration_display": "Cuộc họp này chỉ đáng một tin nhắn.",
+      "narration_tts": "Cuộc họp này chỉ đáng một tin nhắn.",
       "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 1: phòng họp nhỏ, đồng hồ treo tường kim phút quay nhanh tới mốc 45 phút, sếp người que đứng đầu bàn giơ một ngón tay, nhân vật chính cà vạt đỏ ngồi ôm sổ ghi chép, chữ hook lớn vùng trên: HỌP 45 PHÚT, CHỐT MỘT CÂU.",
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 1 (3 giây đầu, thông điệp hiện ngay): màn hình chia đôi rõ ràng, bên trái là điện thoại hiện một bong bóng tin nhắn duy nhất, bên phải là phòng họp đông người ngồi quanh bàn dài; nhân vật chính cà vạt đỏ đứng giữa, chỉ tay vào điện thoại; chữ lớn vùng trên: CUỘC HỌP NÀY CHỈ ĐÁNG MỘT TIN NHẮN.",
       "start_sec": 0.0,
       "t_start": 0.0,
-      "end_sec": 5.9,
-      "t_end": 5.9,
-      "duration_sec": 5.9
+      "end_sec": 3.0,
+      "t_end": 3.0,
+      "duration_sec": 3.0
     },
     {
       "beat": 2,
-      "section": "Một câu trên bảng",
-      "narration_display": "Câu đó là: mai gửi bản cuối trước giờ trưa. Cả phòng gật đầu, không ai hỏi thêm.",
-      "narration_tts": "Câu đó là: mai gửi bản cuối trước giờ trưa. Cả phòng gật đầu, không ai hỏi thêm.",
+      "section": "Một câu thông báo",
+      "narration_display": "9 giờ sáng, sếp gọi cả nhóm vào họp. Nội dung duy nhất: mai gửi bản cuối trước giờ trưa.",
+      "narration_tts": "Chín giờ sáng, sếp gọi cả nhóm vào họp. Nội dung duy nhất: mai gửi bản cuối trước giờ trưa.",
       "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 2: bảng trắng lớn chỉ ghi đúng một dòng chữ: MAI GỬI BẢN CUỐI TRƯỚC GIỜ TRƯA, phần bảng còn lại trống trơn, mọi người que cùng gật đầu, nhân vật chính cà vạt đỏ khoanh tròn dòng chữ đó.",
-      "start_sec": 5.9,
-      "t_start": 5.9,
-      "end_sec": 12.6,
-      "t_end": 12.6,
-      "duration_sec": 6.7
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 2: đồng hồ treo tường chỉ đúng 9 giờ, sếp người que vẫy cả nhóm vào phòng họp; bảng trắng chỉ ghi một dòng duy nhất: MAI GỬI BẢN CUỐI TRƯỚC GIỜ TRƯA; nhân vật chính cà vạt đỏ ngồi xuống, nhìn dòng chữ rồi nhìn đồng hồ.",
+      "start_sec": 3.0,
+      "t_start": 3.0,
+      "end_sec": 10.6,
+      "t_end": 10.6,
+      "duration_sec": 7.6
     },
     {
       "beat": 3,
-      "section": "Bốn mươi phút vòng vo",
-      "narration_display": "Vậy mà trước đó là hỏi thăm thời tiết, nhắc lại họp hôm qua, rồi đi tìm ai giữ bản mới nhất.",
-      "narration_tts": "Vậy mà trước đó là hỏi thăm thời tiết, nhắc lại họp hôm qua, rồi đi tìm ai giữ bản mới nhất.",
+      "section": "Không cần bàn gì",
+      "narration_display": "Không ai tranh luận. Không ai cần quyết định gì thêm. Cả nhóm chỉ nghe lại việc đã rõ từ hôm qua.",
+      "narration_tts": "Không ai tranh luận. Không ai cần quyết định gì thêm. Cả nhóm chỉ nghe lại việc đã rõ từ hôm qua.",
       "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 3: ba khung hình nối tiếp trong cùng cảnh: sếp chỉ ra cửa sổ nắng mưa, tờ lịch hôm qua lật lại, cả phòng lục tìm chồng thư mục; nhân vật chính cà vạt đỏ ngáp, đồng hồ trên tường chạy dần hết 45 phút.",
-      "start_sec": 12.6,
-      "t_start": 12.6,
-      "end_sec": 20.7,
-      "t_end": 20.7,
-      "duration_sec": 8.1
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 3: cả nhóm người que gật đầu đồng loạt, bong bóng thoại trên đầu mọi người trống trơn; tờ lịch hôm qua có dấu tích xanh bên cạnh dòng chữ cùng nội dung; nhân vật chính cà vạt đỏ chống cằm chờ, không ai giơ tay phát biểu.",
+      "start_sec": 10.6,
+      "t_start": 10.6,
+      "end_sec": 19.0,
+      "t_end": 19.0,
+      "duration_sec": 8.4
     },
     {
       "beat": 4,
-      "section": "Nhắn tin là xong",
-      "narration_display": "Họp xong, nhân vật về bàn, gửi đúng câu chốt vào nhóm chat. Mọi người thả tim, việc xong.",
-      "narration_tts": "Họp xong, nhân vật về bàn, gửi đúng câu chốt vào nhóm chat. Mọi người thả tim, việc xong.",
+      "section": "Mất trọn buổi sáng",
+      "narration_display": "Kết quả: báo cáo đang làm dở bị bỏ đó, cả nhóm mất trọn buổi sáng cho một câu nhắn được trong 10 giây.",
+      "narration_tts": "Kết quả: báo cáo đang làm dở bị bỏ đó, cả nhóm mất trọn buổi sáng cho một câu nhắn được trong mười giây.",
       "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 4: nhân vật chính cà vạt đỏ ngồi lại bàn làm việc, bấm điện thoại gửi bong bóng tin nhắn ghi MAI GỬI BẢN CUỐI TRƯỚC GIỜ TRƯA, ba trái tim nhỏ bay lên từ điện thoại, nhân vật giơ ngón cái.",
-      "start_sec": 20.7,
-      "t_start": 20.7,
-      "end_sec": 27.7,
-      "t_end": 27.7,
-      "duration_sec": 7.0
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 4 (hệ quả rõ): bàn làm việc của nhân vật chính cà vạt đỏ trống người, bản báo cáo viết dở nằm nguyên, con trỏ nhấp nháy; kim đồng hồ quay nhanh từ 9 giờ tới giờ trưa; cắt sang điện thoại hiện bong bóng tin nhắn một dòng được gửi trong chớp mắt.",
+      "start_sec": 19.0,
+      "t_start": 19.0,
+      "end_sec": 28.1,
+      "t_end": 28.1,
+      "duration_sec": 9.1
     },
     {
       "beat": 5,
-      "section": "Để dành phòng họp",
-      "narration_display": "Câu nào nhắn được thì nhắn. Phòng họp để dành cho việc phải bàn thật.",
-      "narration_tts": "Câu nào nhắn được thì nhắn. Phòng họp để dành cho việc phải bàn thật.",
+      "section": "Thông báo thì nhắn tin",
+      "narration_display": "Việc chỉ cần thông báo thì nhắn tin. Chỉ họp khi thật sự cần bàn và chốt quyết định.",
+      "narration_tts": "Việc chỉ cần thông báo thì nhắn tin. Chỉ họp khi thật sự cần bàn và chốt quyết định.",
       "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 5: nhân vật chính cà vạt đỏ cầm điện thoại bước qua cánh cửa phòng họp đang đóng, phía sau cửa là bàn họp trống và bảng trắng một dòng chữ, nhân vật mỉm cười đi thẳng về bàn làm việc.",
-      "start_sec": 27.7,
-      "t_start": 27.7,
-      "end_sec": 33.3,
-      "t_end": 33.3,
-      "duration_sec": 5.6
+      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 5 (kết dứt khoát): nhân vật chính cà vạt đỏ bấm gửi tin nhắn rồi đi thẳng qua cánh cửa phòng họp đang đóng, về bàn làm việc tiếp tục báo cáo; chữ chốt lớn vùng trên hiện hai dòng: THÔNG BÁO THÌ NHẮN TIN / HỌP KHI CẦN QUYẾT ĐỊNH; nhân vật giơ ngón cái, cắt hình ngay sau từ cuối.",
+      "start_sec": 28.1,
+      "t_start": 28.1,
+      "end_sec": 35.3,
+      "t_end": 35.3,
+      "duration_sec": 7.2
     }
   ],
-  "full_script": "Sếp gọi cả phòng họp 45 phút, chỉ để chốt một câu duy nhất. Câu đó là: mai gửi bản cuối trước giờ trưa. Cả phòng gật đầu, không ai hỏi thêm. Vậy mà trước đó là hỏi thăm thời tiết, nhắc lại họp hôm qua, rồi đi tìm ai giữ bản mới nhất. Họp xong, nhân vật về bàn, gửi đúng câu chốt vào nhóm chat. Mọi người thả tim, việc xong. Câu nào nhắn được thì nhắn. Phòng họp để dành cho việc phải bàn thật.",
-  "full_script_tts": "Sếp gọi cả phòng họp bốn mươi lăm phút, chỉ để chốt một câu duy nhất. Câu đó là: mai gửi bản cuối trước giờ trưa. Cả phòng gật đầu, không ai hỏi thêm. Vậy mà trước đó là hỏi thăm thời tiết, nhắc lại họp hôm qua, rồi đi tìm ai giữ bản mới nhất. Họp xong, nhân vật về bàn, gửi đúng câu chốt vào nhóm chat. Mọi người thả tim, việc xong. Câu nào nhắn được thì nhắn. Phòng họp để dành cho việc phải bàn thật.",
-  "hook_title": "Họp 45 phút chỉ để chốt một câu.",
+  "full_script": "Cuộc họp này chỉ đáng một tin nhắn. 9 giờ sáng, sếp gọi cả nhóm vào họp. Nội dung duy nhất: mai gửi bản cuối trước giờ trưa. Không ai tranh luận. Không ai cần quyết định gì thêm. Cả nhóm chỉ nghe lại việc đã rõ từ hôm qua. Kết quả: báo cáo đang làm dở bị bỏ đó, cả nhóm mất trọn buổi sáng cho một câu nhắn được trong 10 giây. Việc chỉ cần thông báo thì nhắn tin. Chỉ họp khi thật sự cần bàn và chốt quyết định.",
+  "full_script_tts": "Cuộc họp này chỉ đáng một tin nhắn. Chín giờ sáng, sếp gọi cả nhóm vào họp. Nội dung duy nhất: mai gửi bản cuối trước giờ trưa. Không ai tranh luận. Không ai cần quyết định gì thêm. Cả nhóm chỉ nghe lại việc đã rõ từ hôm qua. Kết quả: báo cáo đang làm dở bị bỏ đó, cả nhóm mất trọn buổi sáng cho một câu nhắn được trong mười giây. Việc chỉ cần thông báo thì nhắn tin. Chỉ họp khi thật sự cần bàn và chốt quyết định.",
+  "hook_title": "Cuộc họp này chỉ đáng một tin nhắn.",
   "written_by": "writer",
-  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511; remake #11628 v3.26",
+  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511; remake #11628 v3.26; sửa CĐ0 theo [FIX] TechLead #12177 (18/12/2026): thông điệp rõ ngay 3 giây đầu",
   "style": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
   "brief_from": "scout",
   "brief_task_id": "10504",
@@ -119,7 +119,8 @@
     "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
     "Không slideshow tĩnh, không 3D Flow, không intro/outro",
     "HOLD Public, Quyết duyệt từng tập; không tự đăng",
-    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối",
+    "Sửa theo [FIX] #12177: thông điệp rõ ngay 3 giây đầu (câu đầu + chữ hook), một ý duy nhất, tình huống cụ thể 9 giờ sáng, hệ quả rõ (báo cáo dở dang, mất buổi sáng), kết dứt khoát, không câu hỏi cuối; bản cũ dừng trình duyệt, HOLD Public giữ nguyên"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -132,6 +133,7 @@
     "gate8_book": "không áp dụng",
     "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
     "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report",
-    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates",
+    "fix_12177": "beat 1 là câu thông điệp trọn vẹn trong 3 giây đầu; Mute-Test: chia đôi điện thoại/phòng họp, bảng một dòng, lịch hôm qua dấu tích, đồng hồ quay tới trưa, chữ chốt hai dòng"
   }
 }

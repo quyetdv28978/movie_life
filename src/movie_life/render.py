@@ -1811,6 +1811,59 @@ def extend_caption_reading_time(
             for cue, (start, end) in zip(adjusted, times)]
 
 
+_VIRAL_SUB_FOUR_WORD_MAX_CHARS = 22
+
+
+def viral_sub_four_word_allowance(
+    words: list[str],
+    span_sec: float,
+    min_sec: float = 0.75,
+) -> int:
+    """Return the minimum 4-word ViralSub cues needed when 2–3-word cues cannot fit span_sec."""
+    if not words or span_sec <= 0:
+        return 0
+    sentence_lengths: list[int] = []
+    cur_len = 0
+    for word in words:
+        cur_len += 1
+        if word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)):
+            sentence_lengths.append(cur_len)
+            cur_len = 0
+    if cur_len:
+        sentence_lengths.append(cur_len)
+
+    min_cues_2_3 = sum(1 if n <= 3 else math.ceil(n / 3) for n in sentence_lengths)
+    if min_cues_2_3 * min_sec <= span_sec + 1e-9:
+        return 0
+
+    max_cues = math.floor((span_sec + 1e-9) / min_sec)
+    deficit = min_cues_2_3 - max_cues
+    if deficit <= 0:
+        return 0
+
+    dp: dict[int, int] = {0: 0}
+    for n in sentence_lengths:
+        c3 = 1 if n <= 3 else math.ceil(n / 3)
+        per_sentence: dict[int, int] = {}
+        for k4 in range(0, n // 4 + 1):
+            rem = n - 4 * k4
+            if rem == 1:
+                continue
+            c_with_k4 = k4 + (0 if rem == 0 else math.ceil(rem / 3))
+            saved = c3 - c_with_k4
+            if saved >= 0 and (saved not in per_sentence or k4 < per_sentence[saved]):
+                per_sentence[saved] = k4
+        next_dp: dict[int, int] = {}
+        for total_saved, total_k4 in dp.items():
+            for s_saved, s_k4 in per_sentence.items():
+                ns = total_saved + s_saved
+                nk = total_k4 + s_k4
+                if ns not in next_dp or nk < next_dp[ns]:
+                    next_dp[ns] = nk
+        dp = next_dp
+    return min((k4 for saved, k4 in dp.items() if saved >= deficit), default=0)
+
+
 def check_ass_reading_speed(
     ass_path: Path,
     max_cps: float = 21.0,
@@ -2557,6 +2610,21 @@ def self_review_render(
             prev_default_plain: str | None = None
             wrap_check_limit = max(10, char_limit - 2)
             max_line_chars = 0
+            viral_dialogues = [d for d in dialogues if d["style"] == "ViralSub"]
+            viral_four_word_allowance = 0
+            if viral_dialogues:
+                viral_words = [
+                    w
+                    for vd in viral_dialogues
+                    for w in re.sub(
+                        r"\{[^}]*\}",
+                        "",
+                        " ".join(unicodedata.normalize("NFC", ln.strip()) for ln in vd["text"].split(r"\N") if ln.strip()),
+                    ).split()
+                ]
+                viral_span_sec = max(d["end_sec"] for d in viral_dialogues) - min(d["start_sec"] for d in viral_dialogues)
+                viral_four_word_allowance = viral_sub_four_word_allowance(viral_words, viral_span_sec, min_sec=0.75)
+            viral_four_word_cues: list[tuple[int, str]] = []
             for idx, d in enumerate(dialogues, start=1):
                 st = d["style"]
                 if st in prev_end_by_style and d["start_sec"] < prev_end_by_style[st] - 0.05:
@@ -2578,7 +2646,26 @@ def self_review_render(
                 plain = " ".join(ln for ln in sub_lines if ln).strip()
                 if st == "ViralSub":
                     words = re.sub(r"\{[^}]*\}", "", plain).split()
-                    if not 2 <= len(words) <= 3:
+                    if len(words) == 4:
+                        if viral_four_word_allowance == 0:
+                            bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
+                        else:
+                            viral_four_word_cues.append((idx, plain))
+                            if len(plain) > _VIRAL_SUB_FOUR_WORD_MAX_CHARS:
+                                bad_lines.append(
+                                    {
+                                        "cue": idx,
+                                        "reason": f"ViralSub 4-word exception cue exceeds {_VIRAL_SUB_FOUR_WORD_MAX_CHARS} chars",
+                                        "text": plain,
+                                    }
+                                )
+                            elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
+                                bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
+                            elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
+                                _strip_edge_punct(words[-1]).lower() == "một"
+                            ):
+                                bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
+                    elif not 2 <= len(words) <= 3:
                         bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
                     elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
                         bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
@@ -2626,6 +2713,15 @@ def self_review_render(
                                     }
                                 )
                     prev_default_plain = plain
+            if viral_four_word_allowance > 0 and len(viral_four_word_cues) > viral_four_word_allowance:
+                extra_idx, extra_plain = viral_four_word_cues[viral_four_word_allowance]
+                bad_lines.append(
+                    {
+                        "cue": extra_idx,
+                        "reason": f"ViralSub uses {len(viral_four_word_cues)} 4-word cues > minimum allowed {viral_four_word_allowance}",
+                        "text": extra_plain,
+                    }
+                )
             safe_zone_check = check_ass_safe_zone(ass_path, expected_resolution=expected_resolution)
             if safe_zone_check.get("violations"):
                 bad_lines.extend(safe_zone_check["violations"])

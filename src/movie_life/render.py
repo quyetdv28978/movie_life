@@ -1473,6 +1473,100 @@ def _compute_window_frame_mads(
     return mads
 
 
+def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
+    """Classify one sampled window from its frame-to-frame MAD series.
+
+    A smooth sinusoidal bounce (e.g. a character bobbing with period ~0.84s)
+    drives MAD toward zero at each turning point, so the frame right after the
+    dip can be >=3x the dip frame even though the motion is continuous. Those
+    jumps are exempted only when the whole window looks like smooth
+    oscillation (low p90/median, bounded max, almost no exact-dup frames) AND
+    the jump itself is V-shaped: MAD was descending into the dip and keeps
+    rising after the jump frame, which is still below p90 (ramping up, not a
+    peak). Real stair-stepping jumps land on a peak and drop straight back to
+    a held/duplicated frame, so they never match the V shape and still count.
+    The raw adjacent-jump count is kept for reporting continuity; the jitter
+    decision uses the effective (non-exempt) count.
+    """
+    sm = sorted(mads)
+    n = len(sm)
+    med = sm[n // 2]
+    p90 = sm[int(0.90 * (n - 1))]
+    p95 = sm[int(0.95 * (n - 1))]
+    mx = sm[-1]
+    exact_dup = sum(1 for m in mads if m == 0.0)
+    exact_dup_ratio = round(exact_dup / n, 4)
+
+    is_static = p90 < 0.05
+    jump_3x_count = 0
+    jump_3x_ratio = 0.0
+    jump_3x_effective_count = 0
+    jump_3x_effective_ratio = 0.0
+    jump_3x_exempt_count = 0
+    p90_p50_ratio = round(p90 / max(med, 0.05), 2) if not is_static else 1.0
+    smooth_oscillation = (
+        not is_static
+        and med > 0
+        and p90_p50_ratio <= 2.0
+        and mx < 2.5 * med
+        and exact_dup_ratio < 0.05
+    )
+    jitter = False
+    reasons: list[str] = []
+
+    if not is_static:
+        for i in range(1, len(mads)):
+            if mads[i] < 2.0 or mads[i] < 3.0 * max(mads[i - 1], 0.1):
+                continue
+            jump_3x_count += 1
+            turning_point = (
+                smooth_oscillation
+                and i >= 2
+                and i + 1 < len(mads)
+                and mads[i - 2] > mads[i - 1]
+                and mads[i + 1] > mads[i]
+                and mads[i] < p90
+            )
+            if turning_point:
+                jump_3x_exempt_count += 1
+            else:
+                jump_3x_effective_count += 1
+        jump_3x_ratio = round(jump_3x_count / max(1, len(mads) - 1), 4)
+        jump_3x_effective_ratio = round(jump_3x_effective_count / max(1, len(mads) - 1), 4)
+        if jump_3x_effective_count >= 5 and jump_3x_effective_ratio >= 0.05:
+            jitter = True
+            reasons.append(
+                f"periodic >=3x MAD jumps ({jump_3x_effective_count}/{len(mads)-1} = {jump_3x_effective_ratio:.1%})"
+            )
+        if p90 >= 1.0 and (med >= 0.15 or jump_3x_effective_count >= 3) and exact_dup >= 3 and exact_dup_ratio >= 0.05:
+            jitter = True
+            reasons.append(f"stuck exact-dup frames during motion ({exact_dup}/{n} = {exact_dup_ratio:.1%})")
+        if med >= 0.3 and p90 >= 3.0 and p90_p50_ratio >= 4.0 and jump_3x_effective_count >= 4:
+            jitter = True
+            reasons.append(f"high p90/median MAD ratio ({p90_p50_ratio}x)")
+
+    return {
+        "start_sec": start_s,
+        "frames_analyzed": n + 1,
+        "median_mad": round(med, 3),
+        "p90_mad": round(p90, 3),
+        "p95_mad": round(p95, 3),
+        "max_mad": round(mx, 3),
+        "p90_p50_ratio": p90_p50_ratio,
+        "exact_dup_frames": exact_dup,
+        "exact_dup_ratio": exact_dup_ratio,
+        "jump_3x_count": jump_3x_count,
+        "jump_3x_ratio": jump_3x_ratio,
+        "jump_3x_effective_count": jump_3x_effective_count,
+        "jump_3x_effective_ratio": jump_3x_effective_ratio,
+        "jump_3x_exempt_count": jump_3x_exempt_count,
+        "smooth_oscillation": smooth_oscillation,
+        "static": is_static,
+        "jitter_detected": jitter,
+        "reasons": reasons,
+    }
+
+
 def check_motion_smoothness(
     mp4_path: Path,
     duration_sec: float | None = None,
@@ -1512,57 +1606,9 @@ def check_motion_smoothness(
         mads = _compute_window_frame_mads(mp4_path, start_s, win_len, cw, ch)
         if len(mads) < 10:
             continue
-        sm = sorted(mads)
-        n = len(sm)
-        med = sm[n // 2]
-        p90 = sm[int(0.90 * (n - 1))]
-        p95 = sm[int(0.95 * (n - 1))]
-        mx = sm[-1]
-        exact_dup = sum(1 for m in mads if m == 0.0)
-        exact_dup_ratio = round(exact_dup / n, 4)
-
-        is_static = p90 < 0.05
-        jump_3x_count = 0
-        jump_3x_ratio = 0.0
-        p90_p50_ratio = round(p90 / max(med, 0.05), 2) if not is_static else 1.0
-        jitter = False
-        reasons: list[str] = []
-
-        if not is_static:
-            jump_3x_count = sum(
-                1
-                for i in range(1, len(mads))
-                if mads[i] >= 2.0 and mads[i] >= 3.0 * max(mads[i - 1], 0.1)
-            )
-            jump_3x_ratio = round(jump_3x_count / max(1, len(mads) - 1), 4)
-            if jump_3x_count >= 5 and jump_3x_ratio >= 0.05:
-                jitter = True
-                reasons.append(f"periodic >=3x MAD jumps ({jump_3x_count}/{len(mads)-1} = {jump_3x_ratio:.1%})")
-            if p90 >= 1.0 and (med >= 0.15 or jump_3x_count >= 3) and exact_dup >= 3 and exact_dup_ratio >= 0.05:
-                jitter = True
-                reasons.append(f"stuck exact-dup frames during motion ({exact_dup}/{n} = {exact_dup_ratio:.1%})")
-            if med >= 0.3 and p90 >= 3.0 and p90_p50_ratio >= 4.0 and jump_3x_count >= 4:
-                jitter = True
-                reasons.append(f"high p90/median MAD ratio ({p90_p50_ratio}x)")
-
-        win_info = {
-            "start_sec": start_s,
-            "frames_analyzed": n + 1,
-            "median_mad": round(med, 3),
-            "p90_mad": round(p90, 3),
-            "p95_mad": round(p95, 3),
-            "max_mad": round(mx, 3),
-            "p90_p50_ratio": p90_p50_ratio,
-            "exact_dup_frames": exact_dup,
-            "exact_dup_ratio": exact_dup_ratio,
-            "jump_3x_count": jump_3x_count,
-            "jump_3x_ratio": jump_3x_ratio,
-            "static": is_static,
-            "jitter_detected": jitter,
-            "reasons": reasons,
-        }
+        win_info = _analyze_motion_window(mads, start_s)
         windows.append(win_info)
-        if jitter:
+        if win_info["jitter_detected"]:
             jitter_windows.append(win_info)
 
     static_windows_count = sum(1 for w in windows if w["static"] or w["median_mad"] < 0.08)

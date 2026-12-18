@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "sach_vi_tu_duy_nhanh_cham_short_01",
   "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
-  "duration_sec": 39.6,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 107,
-  "beats_count": 6,
+  "duration_sec": 35.4,
+  "duration_target_s": 35,
+  "target_word_count": 97,
+  "actual_word_count": 97,
+  "beats_count": 5,
   "tts_voice": "KorvaTTS huu_dat",
   "language": "vi",
   "tts_rules": [
@@ -48,7 +48,7 @@
       "tts": "Ca-nơ-man"
     }
   ],
-  "narration_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
+  "narration_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng bằng số liệu và một cách giải thích khác.",
   "beats": [
     {
       "beat": 1,
@@ -106,49 +106,21 @@
       "beat": 5,
       "section": "Chậm lại một bước",
       "start_sec": 28.1,
-      "end_sec": 35.9,
+      "end_sec": 35.4,
       "t_start": 28.1,
-      "t_end": 35.9,
-      "duration_sec": 7.8,
-      "narration_display": "Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác?",
-      "narration_tts": "Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác?",
+      "t_end": 35.4,
+      "duration_sec": 7.3,
+      "narration_display": "Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng bằng số liệu và một cách giải thích khác.",
+      "narration_tts": "Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng bằng số liệu và một cách giải thích khác.",
       "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
       "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 5: nhân vật dừng trước ngã ba, mở sổ kiểm tra, kính lúp soi từng dấu hiệu."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 35.9,
-      "end_sec": 39.6,
-      "t_start": 35.9,
-      "t_end": 39.6,
-      "duration_sec": 3.7,
-      "narration_display": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-      "narration_tts": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
-      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 6: hai lối đi cel, một lối chạy thẳng, một lối có biển dừng kiểm tra, chữ câu hỏi hai lựa chọn hiện rõ."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Não trả lời trước khi bạn kịp nghĩ",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Não bạn trả lời trước khi bạn kịp nghĩ?",
-      "cta_text": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?"
-    }
-  ],
-  "full_script": "Não bạn trả lời trước khi bạn kịp nghĩ? Kahneman gọi đó là hai chế độ tư duy: Hệ 1 nhanh và tự động, Hệ 2 chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ 1 giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-  "full_script_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng: số liệu đâu, còn cách giải thích nào khác? Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-  "cta_cue": {
-    "position": "Beat cuối (35.9-39.6s)",
-    "cta_cue_display": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-    "cta_cue_tts": "Tin phản xạ đầu tiên, hay dừng lại kiểm chứng?",
-    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
-  },
+  "full_script": "Não bạn trả lời trước khi bạn kịp nghĩ? Kahneman gọi đó là hai chế độ tư duy: Hệ 1 nhanh và tự động, Hệ 2 chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ 1 giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ 2 một bước kiểm chứng bằng số liệu và một cách giải thích khác.",
+  "full_script_tts": "Não bạn trả lời trước khi bạn kịp nghĩ? Ca-nơ-man gọi đó là hai chế độ tư duy: Hệ một nhanh và tự động, Hệ hai chậm và tốn sức. Đây là ẩn dụ, không phải hai vùng não. Hệ một giúp ta phản ứng tức thì và đọc tình huống quen thuộc mà không cần nghĩ lâu. Nhưng nó cũng dễ nhảy tới kết luận, và cảm giác chắc chắn không phải là bằng chứng. Trước quyết định lớn, hãy cho Hệ hai một bước kiểm chứng bằng số liệu và một cách giải thích khác.",
   "hook_title": "Não bạn trả lời trước khi bạn kịp nghĩ?",
   "written_by": "writer",
-  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491; remake #11628 v3.26",
   "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
   "brief_from": "scout",
   "brief_task_id": "10501",
@@ -156,8 +128,8 @@
   "compliance_notes": [
     "M-11 KorvaTTS huu_dat",
     "M-12/M-21 dự kiến: cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
-    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -169,6 +141,7 @@
     "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
     "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
     "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
-    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

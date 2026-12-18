@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "sach_vi_atomic_habits_short_01",
   "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
-  "duration_sec": 39.9,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 108,
-  "beats_count": 6,
+  "duration_sec": 36.2,
+  "duration_target_s": 36,
+  "target_word_count": 98,
+  "actual_word_count": 98,
+  "beats_count": 5,
   "tts_voice": "KorvaTTS huu_dat",
   "language": "vi",
   "tts_rules": [
@@ -67,7 +67,7 @@
       "tts": "Giêm-xơ Cli-ơ"
     }
   ],
-  "narration_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
+  "narration_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và bắt đầu từ con người mình muốn trở thành, thay vì chỉ đuổi theo một con số.",
   "beats": [
     {
       "beat": 1,
@@ -125,49 +125,21 @@
       "beat": 5,
       "section": "Bản sắc trước mục tiêu",
       "start_sec": 29.5,
-      "end_sec": 35.8,
+      "end_sec": 36.2,
       "t_start": 29.5,
-      "t_end": 35.8,
-      "duration_sec": 6.3,
-      "narration_display": "Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số.",
-      "narration_tts": "Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số.",
+      "t_end": 36.2,
+      "duration_sec": 6.7,
+      "narration_display": "Và bắt đầu từ con người mình muốn trở thành, thay vì chỉ đuổi theo một con số.",
+      "narration_tts": "Và bắt đầu từ con người mình muốn trở thành, thay vì chỉ đuổi theo một con số.",
       "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
       "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 5: nhân vật soi gương, hình phản chiếu đứng thẳng tự tin hơn, ánh sáng ấm dần."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 35.8,
-      "end_sec": 39.9,
-      "t_start": 35.8,
-      "t_end": 39.9,
-      "duration_sec": 4.1,
-      "narration_display": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
-      "narration_tts": "Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
-      "visual": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
-      "visual_prompt": "cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách. Cảnh beat 6: hai khung cel cạnh nhau, giường ngủ và bàn học, chữ câu hỏi hai lựa chọn hiện rõ."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Tốt hơn 1% mỗi ngày: Lãi kép của thói quen nhỏ",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "1% nghe rất nhỏ, sao một năm lại khác hẳn?",
-      "cta_text": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?"
-    }
-  ],
-  "full_script": "1% nghe rất nhỏ, sao một năm lại khác hẳn? Trong Atomic Habits, James Clear nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn 1%, sau 365 ngày phép nhân cho kết quả khoảng 37,8 lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
-  "full_script_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và hỏi mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số. Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
-  "cta_cue": {
-    "position": "Beat cuối (35.8-39.9s)",
-    "cta_cue_display": "Bạn chọn cải thiện 1% việc gì trước: ngủ hay học?",
-    "cta_cue_tts": "Bạn chọn cải thiện một phần trăm việc gì trước: ngủ hay học?",
-    "note": "Kết bằng câu hỏi hai lựa chọn theo brief M-21 dự kiến; không đọc cứng tên kênh."
-  },
+  "full_script": "1% nghe rất nhỏ, sao một năm lại khác hẳn? Trong Atomic Habits, James Clear nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn 1%, sau 365 ngày phép nhân cho kết quả khoảng 37,8 lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và bắt đầu từ con người mình muốn trở thành, thay vì chỉ đuổi theo một con số.",
+  "full_script_tts": "Một phần trăm nghe rất nhỏ, sao một năm lại khác hẳn? Trong A-tô-mic Ha-bít, Giêm-xơ Cli-ơ nói thói quen nhỏ, lặp đủ lâu, sẽ cộng dồn thành khác biệt lớn. Nếu mỗi ngày tốt hơn một phần trăm, sau ba trăm sáu mươi lăm ngày phép nhân cho kết quả khoảng ba mươi bảy phẩy tám lần. Nhưng đó chỉ là minh họa toán học, không phải lời hứa. Điểm thật dùng được là bắt đầu thật nhỏ: phiên bản hai phút của việc bạn muốn làm, lặp lại mỗi ngày. Và bắt đầu từ con người mình muốn trở thành, thay vì chỉ đuổi theo một con số.",
   "hook_title": "1% nghe rất nhỏ, sao một năm lại khác hẳn?",
   "written_by": "writer",
-  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491",
+  "ref": "Scout #10501 (17/12/2026) Brief Shorts mẻ A, trả lời #10491; remake #11628 v3.26",
   "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.18 M-12 mục 6 / #6170; Whiteboard Vẽ Tay chỉ cho tập dài, cấm nét nguệch ngoạc R51, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
   "brief_from": "scout",
   "brief_task_id": "10501",
@@ -175,8 +147,8 @@
   "compliance_notes": [
     "M-11 KorvaTTS huu_dat",
     "M-12/M-21 dự kiến: cel 2D full-motion dọc 9:16 1080x1920, nhân vật chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không chép tranh sách",
-    "25-45 giây, một ý duy nhất, hook 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng"
+    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
+    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
   ],
   "qa_check": {
     "gate1_json_required_fields": "tự kiểm bằng check_script.py",
@@ -188,6 +160,7 @@
     "gate7_ky_an": "không áp dụng (không phải lane Kỳ Án Châu Á)",
     "gate8_book": "Một Ý Đổi Đời: sách còn bản quyền chỉ dùng book_brief; Dấu Vết Xưa: không áp dụng",
     "gate9_sensitive": "không mô tả graphic, án danh nêu ở mức khái quát",
-    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report"
+    "gate10_sha256": "SHA-256 raw bytes, không strip newline cuối, in bằng check_script.py --report",
+    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
   }
 }

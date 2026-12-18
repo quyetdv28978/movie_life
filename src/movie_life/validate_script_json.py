@@ -18,14 +18,16 @@ Checks (all stdlib only):
      ``full_script_tts`` / ``word_count_tts`` when declared; sum of beat
      display words matches ``full_script`` / ``word_count_script``;
      ``word_count_with_cta`` matches display words + CTA words.
-  7. Top-level ``cta_cue`` (dict, or ``cta_cue_display`` /
-     ``cta_cue_tts`` fields) is present with both display and TTS text.
+  7. A supplied ``cta_cue`` (dict, or ``cta_cue_display`` / ``cta_cue_tts``
+     fields) has both display and TTS text. A Short may omit the CTA.
+     Its final beat and CTA must be free of questions (M-22 v3.25).
   8. ``tts_rules`` (when present) is a well-formed dict/list with no
      empty values; a no-raw-digits rule is enforced on ``narration_tts``.
   9. Optional ``shorts_candidates`` (when present): list of objects
      ``{start_beat, end_beat, hook_title, cta_text}`` with valid 1..N
-     beat bounds (1-based, ``start_beat <= end_beat``) and non-empty
-     hook/CTA text; warns if design duration is outside 30–75s (#2457).
+     beat bounds (1-based, ``start_beat <= end_beat``), non-empty hook text
+     and optional CTA text without questions. Warns if design duration is
+     outside 30–75s (#2457).
   10. SHA-256 of the script file is recorded in the report so research,
       AGY and techlead can sync on the same canonical script hash.
 
@@ -60,13 +62,23 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-VALIDATOR_VERSION = "1.1.0"
+VALIDATOR_VERSION = "1.2.0"
 
 #: Tolerance (seconds) for timing-continuity comparisons, to absorb
 #: float round-tripping in JSON (e.g. 14.399999 vs 14.4).
 EPS = 1e-3
 
 _DIGITS_RE = re.compile(r"\d")
+_SHORT_ID_RE = re.compile(r"(?<![a-z0-9])shorts?(?![a-z0-9])", re.IGNORECASE)
+_SHORT_FORMAT_RE = re.compile(
+    r"^shorts?\b|\b(?:9\s*:\s*16|1080\s*[x×]\s*1920)\b", re.IGNORECASE,
+)
+_ENDING_QUESTION_RE = re.compile(
+    r"[?？]|(?:^|[.!\n]\s*)(?:còn )?bạn "
+    r"(?:nghĩ (?:sao|thế nào)|(?:sẽ )?(?:chọn|làm) (?:gì|(?:bên )?nào))\b"
+    r"|\b(?:cho (?:chúng tôi|mình|tôi) biết|chia sẻ) (?:ý kiến|lựa chọn) của bạn\b",
+    re.IGNORECASE,
+)
 
 # Top-level keys that may declare the design total duration (seconds).
 _DURATION_KEYS = (
@@ -146,6 +158,12 @@ def _close(a: float, b: float) -> bool:
     return abs(a - b) <= EPS
 
 
+def _check_short_ending(fields: dict, label: str, errors: list[str]) -> None:
+    for field_name, value in fields.items():
+        if isinstance(value, str) and _ENDING_QUESTION_RE.search(value):
+            errors.append(f"{label}{field_name}: M-22 v3.25 cấm câu hỏi ở cuối Short")
+
+
 def validate_script_json(
     data=None,
     *,
@@ -214,6 +232,12 @@ def validate_script_json(
 
     n_beats = len(beats)
     stats["beats"] = n_beats
+    # Identify Shorts from their metadata. Short-duration landscape samples
+    # also use Gate 1 and keep their existing CTA behavior.
+    is_short = bool(_SHORT_FORMAT_RE.search(str(data.get("format", "")).lstrip())) or any(
+        _SHORT_ID_RE.search(str(data.get(key, "")))
+        for key in ("ep_id", "episode_id", "episode")
+    )
 
     # --- 2. beats_count -------------------------------------------------
     declared_count = None
@@ -340,12 +364,31 @@ def validate_script_json(
         else:
             cta_tts_text = top_tts
             cta_tts_words = count_words(top_tts)
-    if cta_cue is None and top_display is None and top_tts is None:
-        # A CTA is part of the canonical schema (57-60s cue); flag it as
-        # a warning rather than a hard error so older scripts without a
-        # separate CTA cue can still pass Gate 1.
+    if not is_short and cta_cue is None and top_display is None and top_tts is None:
         warnings.append("Không có cta_cue / cta_cue_display + cta_cue_tts")
     stats["cta_present"] = cta_display_text is not None
+
+    if is_short:
+        last_beat = beats[-1]
+        _check_short_ending(
+            {key: last_beat.get(key) for key in ("narration_display", "narration_tts")},
+            f"beat {n_beats}.", errors,
+        )
+        if str(last_beat.get("section", "")).strip().casefold() == "câu hỏi cuối":
+            errors.append(f"beat {n_beats}.section: M-22 v3.25 cấm beat Câu hỏi cuối")
+        _check_short_ending(
+            {key: data.get(key) for key in (
+                "cta", "cta_text", "cta_tts", "cta_cue_display", "cta_cue_tts",
+            )},
+            "", errors,
+        )
+        if isinstance(cta_cue, dict):
+            _check_short_ending(
+                {key: cta_cue.get(key) for key in (
+                    "narration_display", "narration_tts", "cta_cue_display", "cta_cue_tts",
+                )},
+                "cta_cue.", errors,
+            )
 
     if total_duration is None:
         total_duration = last_end
@@ -602,7 +645,7 @@ def validate_script_json(
             )
         else:
             stats["shorts_candidates_count"] = len(shorts_candidates)
-            if not shorts_candidates:
+            if not shorts_candidates and not is_short:
                 warnings.append(
                     "shorts_candidates rỗng (khuyến nghị 2 đoạn 45–60s kéo về tập dài)"
                 )
@@ -642,8 +685,9 @@ def validate_script_json(
                 if not isinstance(hook, str) or not hook.strip():
                     errors.append(f"{label}.hook_title thiếu hoặc rỗng")
                 cta = cand.get("cta_text")
-                if not isinstance(cta, str) or not cta.strip():
-                    errors.append(f"{label}.cta_text thiếu hoặc rỗng")
+                if cta is not None and not isinstance(cta, str):
+                    errors.append(f"{label}.cta_text phải là chuỗi nếu có")
+                _check_short_ending({"cta_text": cta}, f"{label}.", errors)
 
     return ValidationReport(
         valid=not errors,

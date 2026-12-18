@@ -49,6 +49,16 @@ def _beat(i, start, end, display, tts):
     }
 
 
+def _five_beat_short():
+    beats = [
+        _beat(i, (i - 1) * 4, i * 4, "Chi phí vận chuyển tăng.", "Chi phí vận chuyển tăng.")
+        for i in range(1, 6)
+    ]
+    beats[0]["narration_display"] = "Vì sao chi phí tăng?"
+    beats[0]["narration_tts"] = "Vì sao chi phí tăng?"
+    return {"ep_id": "dia_kinh_te_test_short_01", "beats_count": 5, "duration_sec": 20, "beats": beats}
+
+
 def _eleceed_style_script(n_beats=3, beat_secs=12):
     """Valid eleceed-style script: ids 1..N, beats_count, total duration,
     top-level cta_cue_display/cta_cue_tts, tts_rules."""
@@ -335,6 +345,58 @@ class TestValidateScriptJson(unittest.TestCase):
             validate_script_file(path, expect_beats=50, expect_duration=720).valid
         )
 
+    def test_short_five_beats_without_cta(self):
+        data = _five_beat_short()
+        report = validate_script_json(data, expect_beats=5, expect_duration=20)
+        self.assertTrue(report.valid, report.errors)
+        self.assertFalse(report.stats["cta_present"])
+        self.assertEqual(report.warnings, [])
+
+        data["shorts_candidates"] = []
+        report = validate_script_json(data)
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.warnings, [])
+
+    def test_short_sixth_beat_with_question_fails(self):
+        data = _five_beat_short()
+        data.update(beats_count=6, duration_sec=24)
+        data["beats"].append(_beat(
+            6, 20, 24, "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn?",
+            "Đi đường vòng đắt hơn, hay đào kênh mới rẻ hơn.",
+        ))
+        report = validate_script_json(data, expect_beats=6, expect_duration=24)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("beat 6.narration_display: M-22" in e for e in report.errors))
+
+    def test_short_cta_questions_fail_in_supported_fields(self):
+        question = "Bạn nghĩ sao."
+        for fields, error_field in (
+            ({"cta": question}, "cta:"),
+            ({"cta_text": question}, "cta_text:"),
+            ({"cta_tts": question}, "cta_tts:"),
+            ({"cta_cue_display": "Xem tập dài.", "cta_cue_tts": question}, "cta_cue_tts:"),
+            ({"cta_cue": {"cta_cue_display": question, "cta_cue_tts": "Xem tập dài."}},
+             "cta_cue.cta_cue_display:"),
+        ):
+            with self.subTest(field=error_field):
+                data = _five_beat_short()
+                data.update(fields)
+                report = validate_script_json(data)
+                self.assertTrue(any(f"{error_field} M-22" in e for e in report.errors), report.errors)
+
+    def test_short_and_regular_script_allow_non_question_cta(self):
+        short = _five_beat_short()
+        regular = _eleceed_style_script(n_beats=50)
+        for data in (short, regular):
+            with self.subTest(ep_id=data.get("ep_id", data.get("episode_id"))):
+                text = "Xem tập dài ở liên kết ghim."
+                data.update(cta=text, cta_tts=text, cta_cue_display=text, cta_cue_tts=text)
+                if "word_count_with_cta" in data:
+                    data["word_count_with_cta"] = data["word_count_script"] + count_words(text)
+                report = validate_script_json(data)
+                self.assertTrue(report.valid, report.errors)
+                self.assertTrue(report.stats["cta_present"])
+
     def test_shorts_candidates_valid_and_optional(self):
         data = _eleceed_style_script()
         # Optional: absent still passes
@@ -360,6 +422,21 @@ class TestValidateScriptJson(unittest.TestCase):
         self.assertEqual(report.stats["shorts_candidates_count"], 2)
         self.assertTrue(any("24.0s" in w for w in report.warnings), report.warnings)
 
+    def test_candidate_cta_is_optional_but_cannot_ask_a_question(self):
+        data = _eleceed_style_script(n_beats=50)
+        candidate = {"start_beat": 1, "end_beat": 3, "hook_title": "Vì sao chi phí tăng?"}
+        data["shorts_candidates"] = [candidate]
+        self.assertTrue(validate_script_json(data).valid)
+        for text in (None, "", "  "):
+            candidate["cta_text"] = text
+            report = validate_script_json(data)
+            self.assertTrue(report.valid, report.errors)
+        candidate["cta_text"] = "Bạn chọn đường vòng hay đường tắt？"
+        report = validate_script_json(data)
+        self.assertIn(
+            "shorts_candidates[1].cta_text: M-22 v3.25 cấm câu hỏi ở cuối Short", report.errors,
+        )
+
     def test_shorts_candidates_invalid_cases(self):
         data = _eleceed_style_script()
         data["shorts_candidates"] = "not-a-list"
@@ -384,7 +461,7 @@ class TestValidateScriptJson(unittest.TestCase):
                 "start_beat": 1,
                 "end_beat": 99,
                 "hook_title": "",
-                "cta_text": "",
+                "cta_text": 123,
             }
         ]
         rep = validate_script_json(data)
@@ -425,6 +502,25 @@ class TestValidateScriptCli(unittest.TestCase):
             self.assertTrue(report["valid"])
             self.assertEqual(report["sha256"], sha256_file(script))
             self.assertEqual(report["stats"]["beats"], 3)
+
+    def test_cli_five_beat_short_checks_sha_of_raw_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            script = self._write(td, "short.json", json.dumps(_five_beat_short()) + "\n")
+            report_path = Path(td) / "gate1_report.json"
+            raw = script.read_bytes()
+            sha256 = hashlib.sha256(raw).hexdigest()
+            args = [str(script), "--report", str(report_path), "--expect-beats", "5",
+                    "--expect-duration", "20", "--expect-sha256", sha256]
+            self.assertEqual(main(args), 0)
+            report = json.loads(report_path.read_text())
+            self.assertEqual(report["version"], "1.2.0")
+            self.assertEqual(report["sha256"], sha256)
+
+            script.write_bytes(raw[:-1])
+            self.assertEqual(main(args), 1)
+            report = json.loads(report_path.read_text())
+            self.assertEqual(report["sha256"], hashlib.sha256(raw[:-1]).hexdigest())
+            self.assertTrue(any("SHA-256 không khớp" in e for e in report["errors"]))
 
     def test_cli_fail_exit_code_nonzero(self):
         with tempfile.TemporaryDirectory() as td:

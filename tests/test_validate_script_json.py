@@ -72,8 +72,8 @@ def _eleceed_style_script(n_beats=3, beat_secs=12):
         beats.append(_beat(i, (i - 1) * beat_secs, i * beat_secs, display, tts))
         words_display.append(display)
         words_tts.append(tts)
-    cta_display = "Bạn thích nhân vật nào nhất? Bình luận bên dưới nhé."
-    cta_tts = "Bạn thích nhân vật nào nhất? Bình luận bên dưới nhé."
+    cta_display = "Xem thêm câu chuyện của nhân vật trong tập tiếp theo."
+    cta_tts = cta_display
     total = n_beats * beat_secs + 3
     return {
         "episode_id": "eleceed_12m_test",
@@ -367,6 +367,24 @@ class TestValidateScriptJson(unittest.TestCase):
         report = validate_script_json(data, expect_beats=6, expect_duration=24)
         self.assertFalse(report.valid)
         self.assertTrue(any("beat 6.narration_display: M-22" in e for e in report.errors))
+
+    def test_declared_duration_identifies_short_without_metadata(self):
+        for duration, is_short in ((20, True), (60, True), (61, False)):
+            for field in ("narration_display", "narration_tts"):
+                with self.subTest(duration=duration, field=field):
+                    data = {
+                        "ep_id": "test_01",
+                        "total_duration_sec": duration,
+                        "beats": [_beat(1, 0, duration, "Chi phí tăng.", "Chi phí tăng.")],
+                    }
+                    report = validate_script_json(data)
+                    self.assertTrue(report.valid, report.errors)
+
+                    data["beats"][-1][field] = "Bạn chọn bên nào?"
+                    report = validate_script_json(data)
+                    self.assertEqual(report.valid, not is_short, report.errors)
+                    if is_short:
+                        self.assertTrue(any(f"beat 1.{field}: M-22" in e for e in report.errors))
 
     def test_short_cta_questions_fail_in_supported_fields(self):
         question = "Bạn nghĩ sao."

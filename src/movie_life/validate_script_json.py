@@ -19,7 +19,8 @@ Checks (all stdlib only):
      display words matches ``full_script`` / ``word_count_script``;
      ``word_count_with_cta`` matches display words + CTA words.
   7. A supplied ``cta_cue`` (dict, or ``cta_cue_display`` / ``cta_cue_tts``
-     fields) has both display and TTS text. A Short may omit the CTA.
+     fields) has both display and TTS text. A Short (identified by format,
+     episode ID, or ``total_duration_sec <= 60``) may omit the CTA.
      Its final beat and CTA must be free of questions (M-22 v3.25).
   8. ``tts_rules`` (when present) is a well-formed dict/list with no
      empty values; a no-raw-digits rule is enforced on ``narration_tts``.
@@ -232,11 +233,14 @@ def validate_script_json(
 
     n_beats = len(beats)
     stats["beats"] = n_beats
-    # Identify Shorts from their metadata. Short-duration landscape samples
-    # also use Gate 1 and keep their existing CTA behavior.
-    is_short = bool(_SHORT_FORMAT_RE.search(str(data.get("format", "")).lstrip())) or any(
-        _SHORT_ID_RE.search(str(data.get(key, "")))
-        for key in ("ep_id", "episode_id", "episode")
+    duration_sec = data.get("total_duration_sec")
+    is_short = (
+        (type(duration_sec) in (int, float) and duration_sec <= 60)
+        or bool(_SHORT_FORMAT_RE.search(str(data.get("format", "")).lstrip()))
+        or any(
+            _SHORT_ID_RE.search(str(data.get(key, "")))
+            for key in ("ep_id", "episode_id", "episode")
+        )
     )
 
     # --- 2. beats_count -------------------------------------------------

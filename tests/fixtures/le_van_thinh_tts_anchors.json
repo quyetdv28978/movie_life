@@ -1,0 +1,21 @@
+{
+  "pause_ms": 220,
+  "audio_duration_sec": 34.377,
+  "chunks": [
+    {
+      "index": 1,
+      "text": "Thầy của vua bị kết tội vì một con hổ? Lê Văn Thịnh đỗ đầu khoa thi Nho học đầu tiên, làm tới Thái sư. Sử ký toàn thư chép: năm một nghìn không trăm chín mươi sáu, vua xem đánh cá ở hồ Dâm Đàm, mây mù nổi, thuyền lạ áp sát. Mù tan, trong thuyền là một con hổ.",
+      "audio_sec": 15.909
+    },
+    {
+      "index": 2,
+      "text": "Mục Thận quăng lưới trùm lên hổ, hóa ra là Thái sư Lê Văn Thịnh. Sách nói ông học phép lạ từ gia nô Đại Lý để mưu phản. Nhưng Đại Việt sử lược, bộ sử sớm hơn, không nhắc hóa hổ, chỉ có khói sương và hung khí. Nguyên nhân thật vẫn tranh luận.",
+      "audio_sec": 15.229
+    },
+    {
+      "index": 3,
+      "text": "Vua tha chết, đày ông lên Thao Giang.",
+      "audio_sec": 2.799
+    }
+  ]
+}

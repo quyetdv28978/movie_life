@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "dia_kinh_te_panama_short_01",
   "format": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-  "duration_sec": 36.6,
-  "duration_target_s": 40,
-  "target_word_count": 110,
-  "actual_word_count": 99,
-  "beats_count": 6,
+  "duration_sec": 21.266667,
+  "duration_target_s": 21.266667,
+  "target_word_count": 98,
+  "actual_word_count": 98,
+  "beats_count": 5,
   "tts_voice": "ZeroTTS quangminh",
   "language": "vi",
   "tts_rules": [
@@ -33,7 +33,7 @@
     {
       "type": "brief",
       "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
-      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh."
+      "note": "Đính chính giọng ZeroTTS quangminh, tham chiếu lịch sử."
     }
   ],
   "fact_check_sources": [
@@ -54,7 +54,7 @@
     {
       "type": "brief",
       "title": "Scout #10505 (17/12/2026), đính chính giọng #10511",
-      "note": "Giữ hook/kết hai lựa chọn; giọng ZeroTTS quangminh, không dùng Ngọc Linh."
+      "note": "Đính chính giọng ZeroTTS quangminh, tham chiếu lịch sử."
     }
   ],
   "proper_names_for_pronunciation_glossary": [
@@ -74,16 +74,16 @@
       "tts": "Nê-ô-pa-na-mắc"
     }
   ],
-  "narration_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
+  "narration_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
   "beats": [
     {
       "beat": 1,
       "section": "Thiếu mưa tàu xếp hàng",
       "start_sec": 0.0,
-      "end_sec": 3.3,
+      "end_sec": 2.266667,
       "t_start": 0.0,
-      "t_end": 3.3,
-      "duration_sec": 3.3,
+      "t_end": 2.266667,
+      "duration_sec": 2.266667,
       "narration_display": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
       "narration_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng?",
       "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
@@ -92,11 +92,11 @@
     {
       "beat": 2,
       "section": "Kênh chạy bằng nước ngọt",
-      "start_sec": 3.3,
-      "end_sec": 10.7,
-      "t_start": 3.3,
-      "t_end": 10.7,
-      "duration_sec": 7.4,
+      "start_sec": 2.266667,
+      "end_sec": 6.966667,
+      "t_start": 2.266667,
+      "t_end": 6.966667,
+      "duration_sec": 4.7,
       "narration_display": "Kênh đào Panama không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Gatun để nâng và hạ tàu.",
       "narration_tts": "Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu.",
       "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
@@ -105,11 +105,11 @@
     {
       "beat": 3,
       "section": "Tháng khô kỷ lục",
-      "start_sec": 10.7,
-      "end_sec": 18.5,
-      "t_start": 10.7,
-      "t_end": 18.5,
-      "duration_sec": 7.8,
+      "start_sec": 6.966667,
+      "end_sec": 11.9,
+      "t_start": 6.966667,
+      "t_end": 11.9,
+      "duration_sec": 4.933333,
       "narration_display": "Cơ quan kênh đào cho biết tháng 11 năm 2026 là tháng khô nhất trong hồ sơ thủy văn của họ.",
       "narration_tts": "Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ.",
       "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
@@ -118,11 +118,11 @@
     {
       "beat": 4,
       "section": "Giảm mớn nước tàu lớn",
-      "start_sec": 18.5,
-      "end_sec": 26.3,
-      "t_start": 18.5,
-      "t_end": 26.3,
-      "duration_sec": 7.8,
+      "start_sec": 11.9,
+      "end_sec": 16.833333,
+      "t_start": 11.9,
+      "t_end": 16.833333,
+      "duration_sec": 4.933333,
       "narration_display": "Từ cuối tháng 12, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn.",
       "narration_tts": "Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn.",
       "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
@@ -131,47 +131,19 @@
     {
       "beat": 5,
       "section": "Ba mươi bốn lượt ngày",
-      "start_sec": 26.3,
-      "end_sec": 33.3,
-      "t_start": 26.3,
-      "t_end": 33.3,
-      "duration_sec": 7.0,
+      "start_sec": 16.833333,
+      "end_sec": 21.266667,
+      "t_start": 16.833333,
+      "t_end": 21.266667,
+      "duration_sec": 4.433333,
       "narration_display": "Hiện kênh giữ khoảng 34 lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
       "narration_tts": "Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
       "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
       "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: bản đồ sơ đồ hai đầu kênh, bộ đếm lượt tàu chạy, hàng tàu chờ nhích từng chiếc vào âu."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 33.3,
-      "end_sec": 36.6,
-      "t_start": 33.3,
-      "t_end": 36.6,
-      "duration_sec": 3.3,
-      "narration_display": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-      "narration_tts": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-      "visual": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: bản đồ sơ đồ tách hai nhánh: kênh đào có cổng giới hạn và tuyến biển vòng xa, chữ câu hỏi hai lựa chọn hiện rõ."
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
-      "cta_text": "Giới hạn tàu qua kênh, hay tìm tuyến khác?"
-    }
-  ],
-  "full_script": "Thiếu mưa ở Panama làm tàu biển xếp hàng? Kênh đào Panama không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Gatun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng 11 năm 2026 là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng 12, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng 34 lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-  "full_script_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn. Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-  "cta_cue": {
-    "position": "Beat cuối (33.3-36.6s)",
-    "cta_cue_display": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-    "cta_cue_tts": "Giới hạn tàu qua kênh, hay tìm tuyến khác?",
-    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
-  },
+  "full_script": "Thiếu mưa ở Panama làm tàu biển xếp hàng? Kênh đào Panama không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Gatun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng 11 năm 2026 là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng 12, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng 34 lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
+  "full_script_tts": "Thiếu mưa ở Pa-na-ma làm tàu biển xếp hàng? Kênh đào Pa-na-ma không chỉ cần biển: âu tàu dùng nước ngọt từ hồ Ga-tun để nâng và hạ tàu. Cơ quan kênh đào cho biết tháng mười một năm hai nghìn hai mươi sáu là tháng khô nhất trong hồ sơ thủy văn của họ. Từ cuối tháng mười hai, tàu lớn nhất phải giảm mớn nước, nghĩa là chở nhẹ hơn để qua kênh an toàn. Hiện kênh giữ khoảng ba mươi bốn lượt tàu mỗi ngày; tàu không đặt chỗ trước có thể chờ lâu hơn.",
   "hook_title": "Thiếu mưa ở Panama làm tàu biển xếp hàng?",
   "written_by": "writer",
   "ref": "Scout #10505 (17/12/2026) Brief Shorts Địa Kinh Tế, đính chính #10511",
@@ -180,9 +152,9 @@
   "brief_task_id": "10505",
   "disclaimer": "Số liệu theo thông báo ACP đầu tháng 12/2026 qua nguồn ngành; tình hình mực nước thay đổi theo mùa mưa, research chốt số mới nhất trước khi đăng.",
   "compliance_notes": [
+    "M-22 v3.26: năm beat, kết ở nhận định về tàu chưa đặt chỗ.",
     "M-21/M-22 rules_movie_life v3.21: ZeroTTS quangminh (đính chính #10511, không dùng Ngọc Linh)",
     "Format: Bản đồ/sơ đồ địa kinh tế động dọc 9:16 1080x1920, đổi cảnh rõ từng beat, chuyển động liên tục, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-    "25-45 giây, một ý, hook lời+hình 2-3 giây đầu, kết câu hỏi hai lựa chọn, phụ đề dọc tối đa 28 ký tự mỗi dòng",
     "Bản đồ sơ đồ, tránh biên giới tranh chấp",
     "HOLD Public, Quyết duyệt từng tập; không tự đăng",
     "Số liệu theo thông báo ACP đầu tháng 12/2026 qua nguồn ngành; tình hình mực nước thay đổi theo mùa mưa, research chốt số mới nhất trước khi đăng."

@@ -1,8 +1,15 @@
 import ast
+from contextlib import nullcontext
+import hashlib
+import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -177,3 +184,193 @@ def test_reconcile_stt_wer_and_tail_are_independent_gates(reconcile):
     assert not zero_duration["timeline_reconciled"]
     assert zero_duration["reconciliation"]["wer"] == 0
     assert zero_duration["reconciliation"]["zero_duration_word_count"] == 1
+
+
+def _load_run_modal_mix_stubbed(monkeypatch):
+    class _DummyImage:
+        def __getattr__(self, _name):
+            return lambda *a, **kw: self
+
+    class _DummyApp:
+        app_id = "ap-offline-test"
+
+        def function(self, *a, **kw):
+            def deco(fn):
+                fn.remote = fn
+                fn.options = kw
+                return fn
+            return deco
+
+        def run(self):
+            return nullcontext()
+
+    dummy_modal = SimpleNamespace(
+        __version__="test-stub",
+        Image=SimpleNamespace(from_registry=lambda *a, **kw: _DummyImage()),
+        App=lambda *_a, **_kw: _DummyApp(),
+        is_local=lambda: False,
+        enable_output=nullcontext,
+    )
+    monkeypatch.setitem(sys.modules, "modal", dummy_modal)
+    runner_path = REPO / "infra/modal/run_modal_mix.py"
+    spec = importlib.util.spec_from_file_location("run_modal_mix_unified_test", runner_path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_run_modal_mix_unifies_v324_audit_and_locked_ass_burn(tmp_path, monkeypatch) -> None:
+    mix = _load_run_modal_mix_stubbed(monkeypatch)
+    monkeypatch.setenv("MODAL_TTS_ENABLED", "1")
+    monkeypatch.delenv("MODAL_MONTHLY_CAP_USD", raising=False)
+
+    modal_dir = str(REPO / "infra/modal")
+    monkeypatch.syspath_prepend(modal_dir)
+    import modal_budget as guard
+
+    ledger_path = tmp_path / "ledger.json"
+    guard.ModalBudget(ledger_path).reconcile("1.00", "agy-verified", "unit test", "AGY")
+    monkeypatch.setenv("MODAL_USAGE_LEDGER", str(ledger_path))
+
+    ep_dir = tmp_path / "ep_unified"
+    audio_dir = ep_dir / "audio"
+    audio_dir.mkdir(parents=True)
+    (audio_dir / "master.wav").write_bytes(b"RIFFfakewav")
+    (audio_dir / "captions.json").write_text('{"stale": true}\n', encoding="utf-8")
+
+    ass_path = audio_dir / "locked.ass"
+    ass_path.write_text(
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        "Dialogue: 0,0:00:00.20,0:00:02.40,Default,,0,0,0,,Buồng thang lao xuống\\Nray dẫn.\n"
+        "Dialogue: 0,0:00:02.90,0:00:05.60,Default,,0,0,0,,Cáp kéo puli quay theo.\n",
+        encoding="utf-8",
+    )
+    ass_sha = hashlib.sha256(ass_path.read_bytes()).hexdigest()
+
+    for idx, dur in ((1, "2.766667"), (2, "3.2")):
+        sdir = ep_dir / "scenes" / f"beat0{idx}"
+        sdir.mkdir(parents=True)
+        (sdir / "index.html").write_text(
+            f"<html><script>\nconst DUR = {dur};\nconst __scale = 24 / DUR;\n</script></html>\n",
+            encoding="utf-8",
+        )
+
+    plan = {
+        "ep_id": "ep_unified",
+        "channel": "Mổ Xẻ Thiết Bị",
+        "aspect": "9:16",
+        "fps": 30,
+        "totalDurationSec": 5.966667,
+        "masterAudioWav": "audio/master.wav",
+        "captionsAss": "audio/locked.ass",
+        "outMp4": "out/ep_unified.mp4",
+        "cd2Cd3Summary": {"assSha256": ass_sha},
+        "segments": [
+            {
+                "id": "beat01",
+                "templateSlug": "engineering-force-diagram",
+                "html": "scenes/beat01/index.html",
+                "timelineStartSec": 0.0,
+                "timelineEndSec": 2.766667,
+                "duration": 2.766667,
+            },
+            {
+                "id": "beat02",
+                "templateSlug": "engineering-force-diagram",
+                "html": "scenes/beat02/index.html",
+                "timelineStartSec": 2.766667,
+                "timelineEndSec": 5.966667,
+                "duration": 3.2,
+            },
+        ],
+    }
+    plan_path = ep_dir / "template_plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    monkeypatch.setattr(mix.shutil, "disk_usage", lambda _p: SimpleNamespace(free=50_000_000_000))
+    monkeypatch.setattr(sys, "argv", ["run_modal_mix.py", str(plan_path)])
+
+    # Case A: M-20 v3.24 audit must still block forbidden timeline scaling even on a locked ASS plan
+    with pytest.raises(RuntimeError, match="M-20 forbids demo timeline scaling"):
+        mix.main()
+
+    # Case B: Clean 1:1 HTML passes v3.24 audit AND burns locked ASS once after concat
+    for idx, dur in ((1, "2.766667"), (2, "3.2")):
+        (ep_dir / "scenes" / f"beat0{idx}" / "index.html").write_text(
+            f"<html><script>\nconst DUR = {dur};\n// clean 1:1 scene\n</script></html>\n",
+            encoding="utf-8",
+        )
+
+    remote_calls = []
+
+    def fake_remote(idx, seg, aspect, fps, capture_poster, pfiles, _efiles):
+        remote_calls.append({
+            "idx": idx,
+            "id": seg["id"],
+            "duration": seg["duration"],
+            "project_keys": set(pfiles.keys()),
+        })
+        mp4_b = f"seg-{seg['id']}".encode()
+        return {
+            "seg_index": idx,
+            "seg_id": seg["id"],
+            "mp4_bytes": mp4_b,
+            "mp4_sha256": hashlib.sha256(mp4_b).hexdigest(),
+            "poster_bytes": None,
+            "poster_sha256": None,
+            "renderer": "ANGLE (NVIDIA Tesla T4)",
+            "webgl": {"renderer": "ANGLE (NVIDIA Tesla T4)"},
+            "versions": {"gpu_name": "Tesla T4"},
+            "log": f"ok {seg['id']}",
+            "elapsed": 12.0,
+        }
+
+    burn_calls = []
+    monkeypatch.syspath_prepend(str(REPO / "src"))
+    import movie_life.m20_captions as m20_captions
+
+    def fake_burn(concat, audio, ass, output, *, ass_sha256, fps, duration):
+        burn_calls.append({
+            "concat": concat,
+            "audio": audio,
+            "ass": ass,
+            "output": output,
+            "ass_sha256": ass_sha256,
+            "fps": fps,
+            "duration": duration,
+        })
+        output.write_bytes(b"burned-mp4-bytes")
+
+    def fake_subproc(cmd, **_kw):
+        if cmd[0] == "ffmpeg" and "-af" in cmd and "ebur128=peak=true" in cmd:
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="I: -14.0 LUFS\nPeak: -1.2 dBFS\n")
+        if cmd[0] == "ffmpeg":
+            Path(cmd[-1]).write_bytes(b"concat-silent-bytes")
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(mix.remote_render_segment, "remote", fake_remote)
+    monkeypatch.setattr(mix, "audit_ab_flicker", lambda *_a, **_kw: {"passed": True, "worst_ab_rgb_amp": 0.1})
+    monkeypatch.setattr(mix.subprocess, "run", fake_subproc)
+    monkeypatch.setattr(m20_captions, "burn_locked_ass", fake_burn)
+
+    mix.main()
+
+    assert len(remote_calls) == 2
+    by_id = {c["id"]: c for c in remote_calls}
+    assert by_id["beat01"]["duration"] == pytest.approx(83 / 30)
+    assert by_id["beat02"]["duration"] == pytest.approx(96 / 30)
+    for call in remote_calls:
+        assert "audio/locked.ass" not in call["project_keys"]
+        assert "audio/captions.json" not in call["project_keys"]
+
+    assert len(burn_calls) == 1
+    assert burn_calls[0]["ass_sha256"] == ass_sha
+    assert burn_calls[0]["fps"] == 30
+    assert burn_calls[0]["duration"] == pytest.approx(5.966667)
+
+    report = json.loads((ep_dir / "out/render_report.json").read_text(encoding="utf-8"))
+    assert report["scene_contract_audit"]["passed"] is True
+    assert report["subtitle_source"]["sha256"] == ass_sha
+    assert report["subtitle_source"]["mode"] == "single_global_ass_burn_after_concat"

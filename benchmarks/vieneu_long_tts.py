@@ -38,6 +38,10 @@ APPROVED_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
     "bong_da_vi": ("zerotts", "tiendat"),
     "moxe": ("vieneu-v3-turbo", "Hải Đăng"),
     "wowfacts": ("vieneu-v3-turbo", "Hải Đăng"),
+    "que_van_phong": ("zerotts", "tiendat"),
+    "dia_kinh_te": ("zerotts", "quangminh"),
+    "quy_mo_vu_tru": ("zerotts", "giahuy"),
+    "ho_so_di_vat": ("zerotts", "giahuy"),
 }
 
 VIENEU_V3_TURBO_BACKBONE_REPO = "pnnbao-ump/VieNeu-TTS-v3-Turbo"

@@ -102,6 +102,9 @@ def main():
     is_m20 = plan_path.is_file()
     provider, voice = {
         "que_van_phong": ("zerotts", "tiendat"),
+        "dia_kinh_te": ("zerotts", "quangminh"),
+        "quy_mo_vu_tru": ("zerotts", "giahuy"),
+        "ho_so_di_vat": ("zerotts", "giahuy"),
         "ky_an_chau_a": ("vieneu-v3-turbo", "Thanh Bình"),
         "moxe": ("vieneu-v3-turbo", "Hải Đăng"),
     }.get(channel, ("korva-tts", "huu_dat"))

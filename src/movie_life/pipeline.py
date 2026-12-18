@@ -28,6 +28,10 @@ LANE_PREFIXES = {
     "the_origin_plate": ("the_origin_plate_", "food_en_"),
     "the_nameless_dead": ("the_nameless_dead_", "nameless_dead_", "pilot_en", "heist_en"),
     "wowfacts": ("wowfacts_", "flow2_whatif_"),
+    "que_van_phong": ("que_van_phong_",),
+    "dia_kinh_te": ("dia_kinh_te_",),
+    "quy_mo_vu_tru": ("quy_mo_vu_tru_",),
+    "ho_so_di_vat": ("ho_so_di_vat_",),
 }
 # Accepted M-11 engine and voice declarations. Kokoro's English preset is not lane-locked.
 LANE_VOICES = {
@@ -39,6 +43,10 @@ LANE_VOICES = {
     "the_origin_plate": r"kokoro(?:-82m)?(?: [a-z]{2}_[a-z0-9_]+)?",
     "the_nameless_dead": r"kokoro(?:-82m)?(?: [a-z]{2}_[a-z0-9_]+)?",
     "wowfacts": r"vieneu(?:[- ]tts)?(?: v3 turbo)? hải đăng",
+    "que_van_phong": r"zerotts (?:tiendat|tiến đạt)",
+    "dia_kinh_te": r"zerotts (?:quangminh|quang minh)",
+    "quy_mo_vu_tru": r"zerotts (?:giahuy|gia huy)",
+    "ho_so_di_vat": r"zerotts (?:giahuy|gia huy)",
 }
 MOTION_ASSETS = {
     "motion_clip": ("clip", {".mp4", ".webm", ".mov"}),

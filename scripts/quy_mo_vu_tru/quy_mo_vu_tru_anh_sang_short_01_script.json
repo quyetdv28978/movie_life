@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "quy_mo_vu_tru_anh_sang_short_01",
   "format": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-  "duration_sec": 40.4,
-  "duration_target_s": 40,
+  "duration_sec": 28.7,
+  "duration_target_s": 28.7,
   "target_word_count": 110,
-  "actual_word_count": 109,
-  "beats_count": 6,
+  "actual_word_count": 98,
+  "beats_count": 5,
   "tts_voice": "ZeroTTS giahuy",
   "language": "vi",
   "tts_rules": [
@@ -78,104 +78,76 @@
       "tts": "Na-sa"
     }
   ],
-  "narration_tts": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng một trăm năm mươi triệu ki-lô-mét. Ánh sáng cần khoảng tám phút hai mươi giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước. Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
+  "narration_tts": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng một trăm năm mươi triệu ki-lô-mét. Ánh sáng cần khoảng tám phút hai mươi giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước.",
   "beats": [
     {
       "beat": 1,
       "section": "Mặt Trời tắt",
       "start_sec": 0.0,
-      "end_sec": 3.3,
+      "end_sec": 2.266667,
       "t_start": 0.0,
-      "t_end": 3.3,
-      "duration_sec": 3.3,
+      "t_end": 2.266667,
+      "duration_sec": 2.266667,
       "narration_display": "Mặt Trời tắt, bao lâu sau bạn mới biết?",
       "narration_tts": "Mặt Trời tắt, bao lâu sau bạn mới biết?",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: khung dọc: Mặt Trời phía trên tắt phụt thành đĩa tối, nhưng tia sáng đã phát vẫn chạy xuống Trái Đất nhỏ phía dưới, chữ hook lớn: BAO LÂU SAU MỚI BIẾT?."
+      "visual_prompt": "Tia sáng cũ vẫn tới"
     },
     {
       "beat": 2,
       "section": "Ánh sáng có độ trễ",
-      "start_sec": 3.3,
-      "end_sec": 10.0,
-      "t_start": 3.3,
-      "t_end": 10.0,
-      "duration_sec": 6.7,
+      "start_sec": 2.266667,
+      "end_sec": 7.366667,
+      "t_start": 2.266667,
+      "t_end": 7.366667,
+      "duration_sec": 5.1,
       "narration_display": "Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết.",
       "narration_tts": "Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: một hạt sáng vàng rời Mặt Trời, để lại vệt sáng dài chuyển động qua nền sao tối."
+      "visual_prompt": "Ánh sáng qua không gian"
     },
     {
       "beat": 3,
       "section": "Tám phút hai mươi",
-      "start_sec": 10.0,
-      "end_sec": 18.5,
-      "t_start": 10.0,
-      "t_end": 18.5,
-      "duration_sec": 8.5,
+      "start_sec": 7.366667,
+      "end_sec": 15.066667,
+      "t_start": 7.366667,
+      "t_end": 15.066667,
+      "duration_sec": 7.7,
       "narration_display": "Từ Mặt Trời tới Trái Đất khoảng 150 triệu ki-lô-mét. Ánh sáng cần khoảng 8 phút 20 giây để đi hết quãng đó.",
       "narration_tts": "Từ Mặt Trời tới Trái Đất khoảng một trăm năm mươi triệu ki-lô-mét. Ánh sáng cần khoảng tám phút hai mươi giây để đi hết quãng đó.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: sơ đồ quy mô dọc: Mặt Trời trên, Trái Đất dưới, hạt sáng chạy dọc đường kẻ, đồng hồ đếm tăng dần tới nhãn khoảng tám phút hai mươi giây."
+      "visual_prompt": "150 triệu km trong 8 phút 20 giây"
     },
     {
       "beat": 4,
       "section": "Trời vẫn sáng",
-      "start_sec": 18.5,
-      "end_sec": 28.9,
-      "t_start": 18.5,
-      "t_end": 28.9,
-      "duration_sec": 10.4,
+      "start_sec": 15.066667,
+      "end_sec": 23.366667,
+      "t_start": 15.066667,
+      "t_end": 23.366667,
+      "duration_sec": 8.3,
       "narration_display": "Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước.",
       "narration_tts": "Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: đĩa Mặt Trời đã tối ở xa nhưng bầu trời Trái Đất vẫn xanh sáng, tia sáng cũ tiếp tục tới rồi mới tắt dần."
+      "visual_prompt": "Mặt Trời tối, trời vẫn xanh"
     },
     {
       "beat": 5,
       "section": "Nhìn vào quá khứ",
-      "start_sec": 28.9,
-      "end_sec": 36.3,
-      "t_start": 28.9,
-      "t_end": 36.3,
-      "duration_sec": 7.4,
+      "start_sec": 23.366667,
+      "end_sec": 28.7,
+      "t_start": 23.366667,
+      "t_end": 28.7,
+      "duration_sec": 5.333333,
       "narration_display": "Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước.",
       "narration_tts": "Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: mắt người nhìn lên, đường tia sáng quay ngược thời gian về Mặt Trời của vài phút trước, nhãn quá khứ hiện cạnh đĩa sáng."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 36.3,
-      "end_sec": 40.4,
-      "t_start": 36.3,
-      "t_end": 40.4,
-      "duration_sec": 4.1,
-      "narration_display": "Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-      "narration_tts": "Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: Mặt Trời chia hai nửa sáng tối, đồng hồ cát ở giữa, chữ câu hỏi hai lựa chọn hiện rõ vùng an toàn."
+      "visual_prompt": "Nhìn về quá khứ"
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Ánh sáng Mặt Trời đến muộn khoảng 8 phút",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Mặt Trời tắt, bao lâu sau bạn mới biết?",
-      "cta_text": "Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?"
-    }
-  ],
-  "full_script": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng 150 triệu ki-lô-mét. Ánh sáng cần khoảng 8 phút 20 giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước. Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-  "full_script_tts": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng một trăm năm mươi triệu ki-lô-mét. Ánh sáng cần khoảng tám phút hai mươi giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước. Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-  "cta_cue": {
-    "position": "Beat cuối (36.3-40.4s)",
-    "cta_cue_display": "Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-    "cta_cue_tts": "Nhìn Mặt Trời là nhìn hiện tại, hay nhìn quá khứ?",
-    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
-  },
+  "full_script": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng 150 triệu ki-lô-mét. Ánh sáng cần khoảng 8 phút 20 giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước.",
+  "full_script_tts": "Mặt Trời tắt, bao lâu sau bạn mới biết? Đây là giả định. Ánh sáng không đến tức thì, dù nó là thứ nhanh nhất ta biết. Từ Mặt Trời tới Trái Đất khoảng một trăm năm mươi triệu ki-lô-mét. Ánh sáng cần khoảng tám phút hai mươi giây để đi hết quãng đó. Nên nếu Mặt Trời tắt ngay lúc này, bầu trời vẫn sáng thêm khoảng tám phút nữa. Bạn vẫn đang nhìn ánh sáng đã rời đi từ trước. Mỗi lần ngước nhìn Mặt Trời, bạn không thấy nó ở hiện tại, mà thấy nó như vài phút trước.",
   "hook_title": "Mặt Trời tắt, bao lâu sau bạn mới biết?",
   "written_by": "writer",
   "ref": "Scout #10506 (17/12/2026), đính chính #10511, rules_movie_life v3.21 M-21/M-22",

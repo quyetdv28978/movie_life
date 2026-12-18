@@ -4,11 +4,11 @@
   "episode": "Short 01",
   "ep_id": "quy_mo_vu_tru_trai_dat_mat_troi_short_01",
   "format": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-  "duration_sec": 38.9,
-  "duration_target_s": 40,
+  "duration_sec": 28.566667,
+  "duration_target_s": 28.566667,
   "target_word_count": 110,
-  "actual_word_count": 105,
-  "beats_count": 6,
+  "actual_word_count": 97,
+  "beats_count": 5,
   "tts_voice": "ZeroTTS giahuy",
   "language": "vi",
   "tts_rules": [
@@ -64,104 +64,76 @@
       "tts": "Na-sa"
     }
   ],
-  "narration_tts": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng một trăm lẻ chín Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, Na-sa nói cần khoảng một phẩy ba triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu. Bạn đoán một triệu, hay ít hơn nhiều?",
+  "narration_tts": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng một trăm lẻ chín Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, Na-sa nói cần khoảng một phẩy ba triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu.",
   "beats": [
     {
       "beat": 1,
       "section": "Nhét đầy Mặt Trời",
       "start_sec": 0.0,
-      "end_sec": 3.3,
+      "end_sec": 2.3,
       "t_start": 0.0,
-      "t_end": 3.3,
-      "duration_sec": 3.3,
+      "t_end": 2.3,
+      "duration_sec": 2.3,
       "narration_display": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời?",
       "narration_tts": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời?",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 1: khung dọc: Mặt Trời vàng khổng lồ chiếm gần hết màn hình, một Trái Đất xanh nhỏ lao vào từ góc dưới rồi thu nhỏ dần, chữ hook lớn vùng trên: NHÉT BAO NHIÊU TRÁI ĐẤT?."
+      "visual_prompt": "Mặt Trời và Trái Đất"
     },
     {
       "beat": 2,
       "section": "Rộng gấp trăm lần",
-      "start_sec": 3.3,
-      "end_sec": 11.1,
-      "t_start": 3.3,
-      "t_end": 11.1,
-      "duration_sec": 7.8,
+      "start_sec": 2.3,
+      "end_sec": 8.566667,
+      "t_start": 2.3,
+      "t_end": 8.566667,
+      "duration_sec": 6.266667,
       "narration_display": "Xếp ngang qua mặt Mặt Trời cần khoảng 109 Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng.",
       "narration_tts": "Xếp ngang qua mặt Mặt Trời cần khoảng một trăm lẻ chín Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 2: hàng Trái Đất xanh nhỏ chạy nối đuôi ngang qua đĩa Mặt Trời, máy quay 2D kéo xa dần để thấy hàng dài vẫn chưa hết đĩa."
+      "visual_prompt": "109 Trái Đất xếp ngang"
     },
     {
       "beat": 3,
       "section": "Một phẩy ba triệu",
-      "start_sec": 11.1,
-      "end_sec": 17.0,
-      "t_start": 11.1,
-      "t_end": 17.0,
-      "duration_sec": 5.9,
+      "start_sec": 8.566667,
+      "end_sec": 13.8,
+      "t_start": 8.566667,
+      "t_end": 13.8,
+      "duration_sec": 5.233333,
       "narration_display": "Theo thể tích, NASA nói cần khoảng 1,3 triệu Trái Đất mới lấp đầy Mặt Trời.",
       "narration_tts": "Theo thể tích, Na-sa nói cần khoảng một phẩy ba triệu Trái Đất mới lấp đầy Mặt Trời.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 3: cắt lát Mặt Trời dạng sơ đồ 2D, hàng nghìn chấm xanh lấp dần từ tâm ra ngoài, bộ đếm quy mô tăng nhanh rồi dừng ở nhãn khoảng một phẩy ba triệu."
+      "visual_prompt": "Lát cắt thể tích"
     },
     {
       "beat": 4,
       "section": "Cầu thật còn khe",
-      "start_sec": 17.0,
-      "end_sec": 28.9,
-      "t_start": 17.0,
-      "t_end": 28.9,
-      "duration_sec": 11.9,
+      "start_sec": 13.8,
+      "end_sec": 22.966667,
+      "t_start": 13.8,
+      "t_end": 22.966667,
+      "duration_sec": 9.166667,
       "narration_display": "Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn.",
       "narration_tts": "Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 4: phóng to một góc xếp cầu: các quả cầu xanh chạm nhau, khe tối giữa chúng phát sáng để lộ khoảng trống, rồi máy quay kéo ra."
+      "visual_prompt": "Khe giữa các quả cầu"
     },
     {
       "beat": 5,
       "section": "Lập phương nhân lên",
-      "start_sec": 28.9,
-      "end_sec": 35.9,
-      "t_start": 28.9,
-      "t_end": 35.9,
-      "duration_sec": 7.0,
+      "start_sec": 22.966667,
+      "end_sec": 28.566667,
+      "t_start": 22.966667,
+      "t_end": 28.566667,
+      "duration_sec": 5.6,
       "narration_display": "Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu.",
       "narration_tts": "Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu.",
       "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 5: một khối lập phương 2D lớn dần theo ba chiều mũi tên, mỗi chiều nhân thêm lớp Trái Đất nhỏ, hình phình nhanh chiếm khung dọc."
-    },
-    {
-      "beat": 6,
-      "section": "Câu hỏi cuối",
-      "start_sec": 35.9,
-      "end_sec": 38.9,
-      "t_start": 35.9,
-      "t_end": 38.9,
-      "duration_sec": 3.0,
-      "narration_display": "Bạn đoán một triệu, hay ít hơn nhiều?",
-      "narration_tts": "Bạn đoán một triệu, hay ít hơn nhiều?",
-      "visual": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro",
-      "visual_prompt": "So sánh quy mô vũ trụ động dọc 9:16 1080x1920, motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh beat 6: Mặt Trời thu nhỏ một phía, đám Trái Đất nhỏ xoáy phía còn lại, chữ câu hỏi hai lựa chọn hiện rõ vùng an toàn."
+      "visual_prompt": "Thể tích tăng lập phương"
     }
   ],
-  "shorts_candidates": [
-    {
-      "title": "Nhét Trái Đất vào Mặt Trời: Cần bao nhiêu quả?",
-      "start_beat": 1,
-      "end_beat": 6,
-      "hook_title": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời?",
-      "cta_text": "Bạn đoán một triệu, hay ít hơn nhiều?"
-    }
-  ],
-  "full_script": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng 109 Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, NASA nói cần khoảng 1,3 triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu. Bạn đoán một triệu, hay ít hơn nhiều?",
-  "full_script_tts": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng một trăm lẻ chín Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, Na-sa nói cần khoảng một phẩy ba triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu. Bạn đoán một triệu, hay ít hơn nhiều?",
-  "cta_cue": {
-    "position": "Beat cuối (35.9-38.9s)",
-    "cta_cue_display": "Bạn đoán một triệu, hay ít hơn nhiều?",
-    "cta_cue_tts": "Bạn đoán một triệu, hay ít hơn nhiều?",
-    "note": "Kết câu hỏi hai lựa chọn; không đọc cứng tên kênh."
-  },
+  "full_script": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng 109 Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, NASA nói cần khoảng 1,3 triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu.",
+  "full_script_tts": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời? Xếp ngang qua mặt Mặt Trời cần khoảng một trăm lẻ chín Trái Đất. Nghe đã lớn, nhưng đó mới chỉ là chiều rộng. Theo thể tích, Na-sa nói cần khoảng một phẩy ba triệu Trái Đất mới lấp đầy Mặt Trời. Đó là phép so thể tích, như đổ đầy không chừa khe. Xếp nguyên từng quả cầu thật sẽ còn khoảng trống giữa chúng, nên số quả xếp được sẽ ít hơn. Vì thể tích tăng theo lập phương, chiều rộng gấp khoảng trăm lần đã thành con số hàng triệu.",
   "hook_title": "Nhét bao nhiêu Trái Đất mới đầy Mặt Trời?",
   "written_by": "writer",
   "ref": "Scout #10506 (17/12/2026), đính chính #10511, rules_movie_life v3.21 M-21/M-22",

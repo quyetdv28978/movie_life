@@ -23,6 +23,7 @@ from movie_life.render import (
     probe_media_duration,
     self_review_render,
     validate_ass_audio_sync,
+    validate_ass_layout,
     write_ass_subtitles,
 )
 
@@ -170,8 +171,14 @@ def render(args: argparse.Namespace) -> None:
     original_ass = args.output / "before_readcheck.ass"
     write_ass_subtitles(cues, original_ass, play_res=(1920, 1080), auto_split=False)
     aligned_cues = cues
-    cues = extend_caption_reading_time(cues)
-    write_ass_subtitles(cues, ass, play_res=(1920, 1080), auto_split=False)
+    if args.locked_ass is None:
+        cues = extend_caption_reading_time(cues)
+        write_ass_subtitles(cues, ass, play_res=(1920, 1080), auto_split=False)
+    else:
+        ass_bytes = args.locked_ass.read_bytes()
+        if hashlib.sha256(ass_bytes).hexdigest() != args.locked_ass_sha:
+            raise ValueError("Locked ASS SHA-256 mismatch")
+        ass.write_bytes(ass_bytes)
     sync = validate_ass_audio_sync(ass, tts_report=tts, stt_words=stt, script_spec=script, audio_dur=audio_duration)
     if sync["status"] != "pass":
         raise ValueError(f"Subtitle gate failed: {sync['violations']}")
@@ -181,14 +188,25 @@ def render(args: argparse.Namespace) -> None:
             "before": check_ass_reading_speed(original_ass, pad_sec=pad, max_reported_cues=None),
             "after": check_ass_reading_speed(ass, pad_sec=pad, max_reported_cues=None),
         }
-    if any("over_max_cps" in cue["reasons"] for cue in readchecks["0.45"]["after"]["flashed_cues"]):
+    reading = readchecks["0.45"]["after"]
+    _write_json(args.output / "subtitles_report.json", {
+        "ass_sha256": _sha256(ass), "sync": sync, "readcheck": readchecks,
+    })
+    if args.locked_ass is not None:
+        if reading["total_cues"] != args.locked_ass_cues or reading["flashed_count"]:
+            raise ValueError(
+                f"Locked ASS needs 0/{args.locked_ass_cues} flashed cues at 0.45 s. "
+                f"Found {reading['flashed_count']}/{reading['total_cues']}"
+            )
+        if violations := validate_ass_layout(ass, expected_resolution="1920x1080"):
+            raise ValueError(f"Locked ASS layout gate failed: {violations}")
+    elif any("over_max_cps" in cue["reasons"] for cue in reading["flashed_cues"]):
         raise ValueError("Subtitle reading speed exceeds 21 CPS")
-    if any(len(cue["text"].splitlines()) > 2 or any(len(line) > 42 for line in cue["text"].splitlines())
-           for cue in cues):
+    elif any(len(cue["text"].splitlines()) > 2 or any(len(line) > 42 for line in cue["text"].splitlines())
+             for cue in cues):
         raise ValueError("Subtitle exceeds 42 characters per line or two lines per cue")
-    _write_json(args.output / "subtitles_report.json", {"sync": sync, "readcheck": readchecks})
     print(f"Subtitle sync max delta {sync['max_abs_delta_sec']} s. "
-          f"Readcheck: {readchecks['0.35']['after']['flashed_count']} / {len(cues)}", flush=True)
+          f"Readcheck (0.45 s): {reading['flashed_count']} / {reading['total_cues']}", flush=True)
 
     dependencies = [args.script, args.manifest, args.tts_report, ass, Path(__file__),
                     Path(__file__).parents[1] / "motion_templates.py"]
@@ -285,7 +303,16 @@ def main() -> None:
     parser.add_argument("--script-sha", required=True)
     parser.add_argument("--audio-sha", required=True)
     parser.add_argument("--stt-words", type=Path)
-    render(parser.parse_args())
+    parser.add_argument("--locked-ass", type=Path)
+    parser.add_argument("--locked-ass-sha")
+    parser.add_argument("--locked-ass-cues", type=int)
+    args = parser.parse_args()
+    if args.locked_ass is not None:
+        if not re.fullmatch(r"[0-9a-f]{64}", args.locked_ass_sha or "") or not (args.locked_ass_cues or 0) > 0:
+            parser.error("--locked-ass requires --locked-ass-sha and a positive --locked-ass-cues")
+    elif args.locked_ass_sha is not None or args.locked_ass_cues is not None:
+        parser.error("--locked-ass-sha and --locked-ass-cues require --locked-ass")
+    render(args)
 
 
 if __name__ == "__main__":

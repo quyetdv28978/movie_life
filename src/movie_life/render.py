@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import time
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -1474,7 +1475,178 @@ def _compute_window_frame_mads(
     return mads
 
 
-def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
+_TRANSITION_DURATION_KINDS = {"crossfade", "dissolve", "xfade"}
+
+
+def _parse_boundary_transition(
+    raw_transition: Any,
+    fallback_duration: Any = None,
+) -> tuple[str, float]:
+    kind = "hard_cut"
+    dur = 0.0
+    if isinstance(raw_transition, dict):
+        raw_kind = raw_transition.get("type") or raw_transition.get("kind") or ""
+        kind = str(raw_kind).strip().lower() or "hard_cut"
+        raw_dur = (
+            raw_transition.get("duration_sec")
+            if raw_transition.get("duration_sec") is not None
+            else raw_transition.get("duration")
+        )
+        if raw_dur is None:
+            raw_dur = fallback_duration
+        if raw_dur is not None:
+            try:
+                dur = float(raw_dur)
+            except (TypeError, ValueError):
+                dur = 0.0
+    else:
+        if raw_transition is not None:
+            kind = str(raw_transition).strip().lower() or "hard_cut"
+        if fallback_duration is not None:
+            try:
+                dur = float(fallback_duration)
+            except (TypeError, ValueError):
+                dur = 0.0
+
+    if kind in _TRANSITION_DURATION_KINDS and dur > 0.0:
+        return kind, float(dur)
+    return "hard_cut", 0.0
+
+
+def normalize_beat_boundaries(
+    beat_boundaries: Sequence[float | int | dict[str, Any]] | None = None,
+    template_plan: dict[str, Any] | Path | str | None = None,
+) -> list[dict[str, Any]]:
+    """Normalize explicit beat/scene boundaries and optional declared transitions.
+
+    Never infers boundaries from MAD spikes. Only boundaries explicitly provided
+    via ``beat_boundaries`` or ``template_plan`` are returned, sorted and
+    deduplicated within ``1e-6`` seconds. Only declared ``crossfade``/``dissolve``/
+    ``xfade`` transitions with positive duration retain a non-zero duration.
+    """
+    entries: list[dict[str, Any]] = []
+
+    def _add(time_val: Any, transition: Any = None, duration_val: Any = None) -> None:
+        if time_val is None:
+            return
+        try:
+            t = float(time_val)
+        except (TypeError, ValueError):
+            return
+        if not math.isfinite(t) or t <= 0.0:
+            return
+        kind, trans_dur = _parse_boundary_transition(transition, duration_val)
+        entries.append(
+            {
+                "time_sec": round(t, 6),
+                "transition": kind,
+                "transition_duration_sec": round(trans_dur, 6),
+            }
+        )
+
+    def _ingest_list(items: Sequence[Any]) -> None:
+        for item in items:
+            if isinstance(item, (int, float)) and not isinstance(item, bool):
+                _add(item)
+            elif isinstance(item, dict):
+                t_val = None
+                for k in ("time_sec", "time", "t", "start_sec", "timelineStartSec"):
+                    if item.get(k) is not None:
+                        t_val = item[k]
+                        break
+                raw_trans = item.get("transition") or item.get("type") or item.get("kind")
+                raw_dur = None
+                for k in (
+                    "transition_duration_sec",
+                    "transitionDurationSec",
+                    "duration_sec",
+                    "duration",
+                    "xfadeDurationSec",
+                    "crossfade_sec",
+                ):
+                    if item.get(k) is not None:
+                        raw_dur = item[k]
+                        break
+                _add(t_val, raw_trans, raw_dur)
+
+    if template_plan is not None:
+        plan_obj: dict[str, Any]
+        if isinstance(template_plan, (Path, str)):
+            plan_obj = json.loads(Path(template_plan).read_text(encoding="utf-8"))
+        else:
+            plan_obj = dict(template_plan)
+
+        segments = plan_obj.get("segments")
+        if isinstance(segments, list):
+            cum_t = 0.0
+            for idx, seg in enumerate(segments):
+                if not isinstance(seg, dict):
+                    continue
+                t_val = None
+                for k in ("timelineStartSec", "start_sec", "startSec"):
+                    if seg.get(k) is not None:
+                        t_val = seg[k]
+                        break
+                if t_val is None:
+                    t_val = cum_t
+                try:
+                    t_float = float(t_val)
+                except (TypeError, ValueError):
+                    t_float = cum_t
+                raw_trans = (
+                    seg.get("transition")
+                    or seg.get("transitionType")
+                    or seg.get("transition_type")
+                )
+                raw_dur = None
+                for k in (
+                    "transitionDurationSec",
+                    "transition_duration_sec",
+                    "xfadeDurationSec",
+                    "crossfade_sec",
+                ):
+                    if seg.get(k) is not None:
+                        raw_dur = seg[k]
+                        break
+                if not (idx == 0 and t_float <= 0.0):
+                    _add(t_float, raw_trans, raw_dur)
+                seg_dur = seg.get("duration")
+                if seg_dur is None:
+                    seg_dur = seg.get("durationSec") or seg.get("duration_sec")
+                try:
+                    cum_t = t_float + float(seg_dur) if seg_dur is not None else t_float
+                except (TypeError, ValueError):
+                    cum_t = t_float
+
+        for top_key in ("beat_boundaries", "boundaries"):
+            top_val = plan_obj.get(top_key)
+            if isinstance(top_val, list):
+                _ingest_list(top_val)
+
+    if beat_boundaries is not None:
+        _ingest_list(beat_boundaries)
+
+    if not entries:
+        return []
+
+    entries.sort(key=lambda e: (e["time_sec"], -e["transition_duration_sec"]))
+    deduped: list[dict[str, Any]] = []
+    for entry in entries:
+        if deduped and abs(entry["time_sec"] - deduped[-1]["time_sec"]) <= 1e-6:
+            if entry["transition_duration_sec"] > deduped[-1]["transition_duration_sec"]:
+                deduped[-1] = entry
+        else:
+            deduped.append(entry)
+    return deduped
+
+
+def _analyze_motion_window(
+    mads: list[float],
+    start_s: float,
+    *,
+    fps: float = 30.0,
+    beat_boundaries: Sequence[float | int | dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """Classify one sampled window from its frame-to-frame MAD series.
 
     A smooth sinusoidal bounce (e.g. a character bobbing with period ~0.84s)
@@ -1489,21 +1661,17 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
     The raw adjacent-jump count is kept for reporting continuity; the jitter
     decision uses the effective (non-exempt) count.
 
-    One isolated beat-cut hard cut inside the window must not disable that
-    exemption for the whole window: measured windows (#12622) each held
-    exactly one cut frame at MAD 71.7-77.9 (5.3-8.2x the median, p98 at most
-    1.93x the median), which alone broke the ``mx < 2.5 * med`` condition and
-    left 4-5 real turning points unexempted. So at most ONE frame may be
-    excluded from the max used for ``smooth_oscillation``, and only when it
-    is unambiguously a scene cut rather than a jitter spike: it reaches at
-    least 4x the median (a modest 2.5-4x spike still disables the
-    exemption), the second-largest frame and both neighbours stay below
-    2.5x the median (isolated, not a cluster; a second extreme frame of any
-    size keeps the gate closed), and the remaining frames still satisfy
-    every pre-existing condition (p90/median, remaining max, exact-dup).
-    The cut frame itself is never exempted: it still counts as one
-    effective jump, as does a seek-boundary jump at index 1. The 5%
-    effective-jump threshold is unchanged.
+    When ``beat_boundaries`` is explicitly provided (even empty ``[]``), only
+    declared beat/scene boundaries may exempt jumps (never inferred from MAD
+    spikes):
+    - Hard cut: at most ONE ``>=3x`` jump per boundary whose frame midpoint
+      falls within ``±1 frame`` around the boundary timestamp.
+    - Declared crossfade/dissolve/xfade with positive duration: ``>=3x`` jumps
+      falling within ``[boundary - 0.5*frame_dur, boundary + duration + 0.5*frame_dur]``
+      (exact width ``duration + 1 frame``).
+
+    When ``beat_boundaries`` is ``None``, the legacy #12627 single isolated
+    cut-frame heuristic is preserved for backward compatibility.
     """
     sm = sorted(mads)
     n = len(sm)
@@ -1515,16 +1683,70 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
     exact_dup = sum(1 for m in mads if m == 0.0)
     exact_dup_ratio = round(exact_dup / n, 4)
 
+    eff_fps = float(fps) if (fps and fps > 0) else 30.0
+    frame_dur = 1.0 / eff_fps
+    eps = 1e-6
+    norm_boundaries = (
+        normalize_beat_boundaries(beat_boundaries=beat_boundaries)
+        if beat_boundaries is not None
+        else None
+    )
+
     is_static = p90 < 0.05
+    jump_indices: list[int] = []
+    if not is_static:
+        jump_indices = [
+            i
+            for i in range(1, len(mads))
+            if mads[i] >= 2.0 and mads[i] >= 3.0 * max(mads[i - 1], 0.1)
+        ]
+
+    known_exempt: dict[int, tuple[str, float]] = {}
+    if norm_boundaries is not None and not is_static:
+        for b_spec in norm_boundaries:
+            b = b_spec["time_sec"]
+            trans = b_spec["transition"]
+            trans_dur = b_spec["transition_duration_sec"]
+            if trans_dur > 0.0:
+                lo = b - 0.5 * frame_dur - eps
+                hi = b + trans_dur + 0.5 * frame_dur + eps
+                for i in jump_indices:
+                    t_mid = start_s + (i + 0.5) * frame_dur
+                    if lo <= t_mid <= hi:
+                        known_exempt.setdefault(i, (f"known_{trans}", b))
+            else:
+                candidates = [
+                    i
+                    for i in jump_indices
+                    if i not in known_exempt
+                    and abs((start_s + (i + 0.5) * frame_dur) - b) <= frame_dur + eps
+                ]
+                if candidates:
+                    best = min(
+                        candidates,
+                        key=lambda idx: (
+                            abs((start_s + (idx + 0.5) * frame_dur) - b),
+                            -mads[idx],
+                        ),
+                    )
+                    known_exempt[best] = ("known_hard_cut", b)
+
     jump_3x_count = 0
     jump_3x_ratio = 0.0
     jump_3x_effective_count = 0
     jump_3x_effective_ratio = 0.0
     jump_3x_exempt_count = 0
+    boundary_jump_exempt_count = 0
+    jump_3x_details: list[dict[str, Any]] = []
     p90_p50_ratio = round(p90 / max(med, 0.05), 2) if not is_static else 1.0
     hard_cut_excluded_count = 0
     mx_for_smooth = mx
-    if med > 0 and n >= 3 and mx >= 4.0 * med:
+    if norm_boundaries is not None:
+        hard_cut_excluded_count = len(known_exempt)
+        if known_exempt:
+            remaining = [mads[k] for k in range(n) if k not in known_exempt]
+            mx_for_smooth = max(remaining) if len(remaining) >= 3 else mx
+    elif med > 0 and n >= 3 and mx >= 4.0 * med:
         cut_idx = mads.index(mx)
         neighbours = [
             mads[cut_idx - 1] if cut_idx > 0 else None,
@@ -1547,10 +1769,22 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
     reasons: list[str] = []
 
     if not is_static:
-        for i in range(1, len(mads)):
-            if mads[i] < 2.0 or mads[i] < 3.0 * max(mads[i - 1], 0.1):
-                continue
+        for i in jump_indices:
             jump_3x_count += 1
+            t_i = start_s + i * frame_dur
+            t_end = t_i + frame_dur
+            t_mid = t_i + 0.5 * frame_dur
+            nearest_b: float | None = None
+            dist_sec: float | None = None
+            abs_dist_frames: float | None = None
+            if norm_boundaries:
+                nearest_b = min(
+                    (b["time_sec"] for b in norm_boundaries),
+                    key=lambda b: abs(t_mid - b),
+                )
+                dist_sec = t_mid - nearest_b
+                abs_dist_frames = abs(dist_sec) / frame_dur
+
             turning_point = (
                 smooth_oscillation
                 and i >= 2
@@ -1559,10 +1793,36 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
                 and mads[i + 1] > mads[i]
                 and mads[i] < p90
             )
-            if turning_point:
+            if i in known_exempt:
+                exempt = True
+                exempt_reason: str | None = known_exempt[i][0]
+                jump_3x_exempt_count += 1
+                boundary_jump_exempt_count += 1
+            elif turning_point:
+                exempt = True
+                exempt_reason = "smooth_turning_point"
                 jump_3x_exempt_count += 1
             else:
+                exempt = False
+                exempt_reason = None
                 jump_3x_effective_count += 1
+
+            jump_3x_details.append(
+                {
+                    "frame_index": i,
+                    "start_sec": round(t_i, 4),
+                    "end_sec": round(t_end, 4),
+                    "mid_sec": round(t_mid, 4),
+                    "prev_mad": round(mads[i - 1], 4),
+                    "mad": round(mads[i], 4),
+                    "ratio_vs_prev": round(mads[i] / max(mads[i - 1], 0.1), 2),
+                    "exempt": exempt,
+                    "exempt_reason": exempt_reason,
+                    "nearest_boundary_sec": round(nearest_b, 4) if nearest_b is not None else None,
+                    "distance_to_nearest_boundary_sec": round(dist_sec, 4) if dist_sec is not None else None,
+                    "abs_distance_frames": round(abs_dist_frames, 2) if abs_dist_frames is not None else None,
+                }
+            )
         jump_3x_ratio = round(jump_3x_count / max(1, len(mads) - 1), 4)
         jump_3x_effective_ratio = round(jump_3x_effective_count / max(1, len(mads) - 1), 4)
         if jump_3x_effective_count >= 5 and jump_3x_effective_ratio >= 0.05:
@@ -1579,6 +1839,7 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
 
     return {
         "start_sec": start_s,
+        "fps": round(eff_fps, 3),
         "frames_analyzed": n + 1,
         "median_mad": round(med, 3),
         "p90_mad": round(p90, 3),
@@ -1586,6 +1847,12 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
         "p98_mad": round(p98, 3),
         "max_mad": round(mx, 3),
         "hard_cut_excluded_count": hard_cut_excluded_count,
+        "boundary_jump_exempt_count": boundary_jump_exempt_count,
+        "known_boundaries_in_window": [
+            round(b["time_sec"], 4)
+            for b in (norm_boundaries or [])
+            if start_s - frame_dur <= b["time_sec"] <= start_s + n * frame_dur + frame_dur
+        ],
         "max_mad_excluding_hard_cut": round(mx_for_smooth, 3),
         "p90_p50_ratio": p90_p50_ratio,
         "exact_dup_frames": exact_dup,
@@ -1595,6 +1862,7 @@ def _analyze_motion_window(mads: list[float], start_s: float) -> dict[str, Any]:
         "jump_3x_effective_count": jump_3x_effective_count,
         "jump_3x_effective_ratio": jump_3x_effective_ratio,
         "jump_3x_exempt_count": jump_3x_exempt_count,
+        "jump_3x_details": jump_3x_details,
         "smooth_oscillation": smooth_oscillation,
         "static": is_static,
         "jitter_detected": jitter,
@@ -1609,11 +1877,29 @@ def check_motion_smoothness(
     height: int | None = None,
     window_sec: float = 4.0,
     crop_size: int = 256,
+    fps: float | None = None,
+    beat_boundaries: Sequence[float | int | dict[str, Any]] | None = None,
+    template_plan: dict[str, Any] | Path | str | None = None,
 ) -> dict[str, Any]:
     """Sample start/mid/late windows and detect zoompan stair-stepping jitter via frame-to-frame MAD."""
     dur = duration_sec if duration_sec is not None else probe_media_duration(mp4_path)
     if dur is None or dur < 0.8:
         return {"checked": False, "status": "skipped", "reason": "duration_too_short", "windows": []}
+
+    has_boundaries = beat_boundaries is not None or template_plan is not None
+    if fps and fps > 0:
+        eff_fps = float(fps)
+    elif has_boundaries:
+        probed_fps = probe_media_streams(mp4_path).get("fps")
+        eff_fps = float(probed_fps) if (probed_fps and float(probed_fps) > 0) else 30.0
+    else:
+        eff_fps = 30.0
+
+    norm_boundaries = (
+        normalize_beat_boundaries(beat_boundaries=beat_boundaries, template_plan=template_plan)
+        if has_boundaries
+        else None
+    )
 
     cw = min(width or crop_size, crop_size)
     ch = min(height or crop_size, crop_size)
@@ -1641,7 +1927,12 @@ def check_motion_smoothness(
         mads = _compute_window_frame_mads(mp4_path, start_s, win_len, cw, ch)
         if len(mads) < 10:
             continue
-        win_info = _analyze_motion_window(mads, start_s)
+        win_info = _analyze_motion_window(
+            mads,
+            start_s,
+            fps=eff_fps,
+            beat_boundaries=norm_boundaries,
+        )
         windows.append(win_info)
         if win_info["jitter_detected"]:
             jitter_windows.append(win_info)
@@ -1666,6 +1957,9 @@ def check_motion_smoothness(
         "checked": True,
         "status": status,
         "crop": f"{cw}x{ch}",
+        "fps": round(eff_fps, 3),
+        "beat_boundaries_count": len(norm_boundaries) if norm_boundaries is not None else 0,
+        "beat_boundaries": norm_boundaries or [],
         "windows": windows,
         "jitter_windows_count": len(jitter_windows),
         "static_windows_count": static_windows_count,
@@ -2553,6 +2847,8 @@ def self_review_render(
     narration_duration_sec: float | None = None,
     fail_on_slideshow_risk: bool = False,
     expected_video_frames: int | None = None,
+    beat_boundaries: Sequence[float | int | dict[str, Any]] | None = None,
+    template_plan: dict[str, Any] | Path | str | None = None,
 ) -> dict[str, Any]:
     """Post-render self-review gate: ffprobe + audio volume + ASS layout/sync checks + review frames."""
     errors: list[str] = []
@@ -2830,6 +3126,9 @@ def self_review_render(
             duration_sec=dur,
             width=v.get("width"),
             height=v.get("height"),
+            fps=probe.get("fps"),
+            beat_boundaries=beat_boundaries,
+            template_plan=template_plan,
         )
         if motion_check.get("status") == "fail":
             bad_wins = [w for w in motion_check.get("windows", []) if w.get("jitter_detected")]
@@ -3749,6 +4048,7 @@ def main() -> None:
     p_rev.add_argument("--script-json", type=Path, default=None)
     p_rev.add_argument("--intro-offset-sec", type=float, default=0.0)
     p_rev.add_argument("--max-sync-drift-sec", type=float, default=1.0)
+    p_rev.add_argument("--template-plan", type=Path, default=None)
 
     args = parser.parse_args()
     if args.cmd == "b2":
@@ -3786,6 +4086,7 @@ def main() -> None:
             script_spec=args.script_json,
             intro_offset_sec=args.intro_offset_sec,
             max_sync_drift_sec=args.max_sync_drift_sec,
+            template_plan=args.template_plan,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         if res["status"] != "pass":

@@ -24,13 +24,19 @@ from __future__ import annotations
 
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from movie_life.render import _analyze_motion_window  # noqa: E402
+from movie_life.render import (  # noqa: E402
+    _analyze_motion_window,
+    normalize_beat_boundaries,
+    self_review_render,
+)
 
 
 def _sin_bounce_mads() -> list[float]:
@@ -290,6 +296,208 @@ class MotionSmoothnessWindowTest(unittest.TestCase):
         win = _analyze_motion_window([0.8, 2.6, 2.6, 2.6] * 30, 0.0)
         self.assertTrue(win["jitter_detected"], win)
         self.assertEqual(win["jump_3x_exempt_count"], 0, win)
+
+
+class KnownBeatBoundaryExemptionTest(unittest.TestCase):
+    def _steady(self, n: int = 119, base: float = 5.0) -> list[float]:
+        return [base] * n
+
+    def test_hard_cut_at_boundary_exempts_exactly_one_jump(self) -> None:
+        # (a) Boundary b=1.0s at 30fps: frame 29 spans [0.9667, 1.0000), mid=0.9833 (-0.5f)
+        #     and frame 30 spans [1.0000, 1.0333), mid=1.0167 (+0.5f).
+        for cut_idx in (29, 30):
+            with self.subTest(cut_idx=cut_idx):
+                mads = self._steady()
+                mads[cut_idx] = 45.0
+                win = _analyze_motion_window(mads, 0.0, fps=30.0, beat_boundaries=[1.0])
+                self.assertEqual(win["jump_3x_count"], 1, win)
+                self.assertEqual(win["jump_3x_exempt_count"], 1, win)
+                self.assertEqual(win["boundary_jump_exempt_count"], 1, win)
+                self.assertEqual(win["hard_cut_excluded_count"], 1, win)
+                self.assertEqual(win["jump_3x_effective_count"], 0, win)
+                self.assertEqual(win["jump_3x_details"][0]["exempt_reason"], "known_hard_cut")
+                self.assertFalse(win["jitter_detected"], win)
+
+        # Two >=3x jumps within ±1 frame of the SAME boundary: at most 1 exempted.
+        two_near = self._steady()
+        two_near[29] = 30.0  # ratio 6x vs 5.0
+        two_near[30] = 120.0  # ratio 4x vs 30.0
+        win2 = _analyze_motion_window(two_near, 0.0, fps=30.0, beat_boundaries=[1.0])
+        self.assertEqual(win2["jump_3x_count"], 2, win2)
+        self.assertEqual(win2["jump_3x_exempt_count"], 1, win2)
+        self.assertEqual(win2["boundary_jump_exempt_count"], 1, win2)
+        self.assertEqual(win2["hard_cut_excluded_count"], 1, win2)
+        self.assertEqual(win2["jump_3x_effective_count"], 1, win2)
+        reasons = sorted(str(d["exempt_reason"]) for d in win2["jump_3x_details"])
+        self.assertEqual(reasons, ["None", "known_hard_cut"])
+
+    def test_spike_shifted_beyond_one_frame_still_counts(self) -> None:
+        # (b) Boundary b=1.0s (30/30): i=28 (-1.5f), i=31 (+1.5f), i=32 (+2.5f) are >1 frame away.
+        for spike_idx in (28, 31, 32):
+            with self.subTest(spike_idx=spike_idx):
+                mads = self._steady()
+                mads[spike_idx] = 50.0
+                win = _analyze_motion_window(mads, 0.0, fps=30.0, beat_boundaries=[1.0])
+                self.assertEqual(win["jump_3x_count"], 1, win)
+                self.assertEqual(win["jump_3x_exempt_count"], 0, win)
+                self.assertEqual(win["boundary_jump_exempt_count"], 0, win)
+                self.assertEqual(win["hard_cut_excluded_count"], 0, win)
+                self.assertEqual(win["jump_3x_effective_count"], 1, win)
+                self.assertIsNotNone(win["jump_3x_details"][0]["distance_to_nearest_boundary_sec"])
+
+        # Half-frame boundary b=30.5/30 (1.016667s): i=29 (-1.0f) and i=31 (+1.0f) qualify;
+        # i=28 (-2.0f) and i=32 (+2.0f) do NOT.
+        b_half = 30.5 / 30.0
+        for spike_idx, expected_exempt in ((28, 0), (29, 1), (31, 1), (32, 0)):
+            with self.subTest(b_half=b_half, spike_idx=spike_idx):
+                mads = self._steady()
+                mads[spike_idx] = 50.0
+                win = _analyze_motion_window(mads, 0.0, fps=30.0, beat_boundaries=[b_half])
+                self.assertEqual(win["boundary_jump_exempt_count"], expected_exempt, win)
+                self.assertEqual(win["jump_3x_effective_count"], 1 - expected_exempt, win)
+
+        # Empty beat_boundaries=[] must NOT infer a boundary from an isolated spike.
+        mads_empty = self._steady()
+        mads_empty[60] = 80.0
+        win_empty = _analyze_motion_window(mads_empty, 0.0, fps=30.0, beat_boundaries=[])
+        self.assertEqual(win_empty["hard_cut_excluded_count"], 0, win_empty)
+        self.assertEqual(win_empty["jump_3x_exempt_count"], 0, win_empty)
+        self.assertEqual(win_empty["jump_3x_effective_count"], 1, win_empty)
+
+    def test_flicker_abab_outside_boundary_still_fails(self) -> None:
+        # (c) A-B-A-B flicker with one declared boundary still fails with at most 1 jump exempted.
+        win = _analyze_motion_window([0.1, 5.0] * 60, 0.0, fps=30.0, beat_boundaries=[1.0])
+        self.assertTrue(win["jitter_detected"], win)
+        self.assertLessEqual(win["jump_3x_exempt_count"], 1, win)
+        self.assertGreaterEqual(win["jump_3x_effective_ratio"], 0.05, win)
+
+    def test_declared_crossfade_exempts_duration_plus_one_frame_only(self) -> None:
+        # Declared crossfade at b=1.0s with duration=0.2s (30fps):
+        # allowed midpoint range is [1.0 - 0.5/30, 1.2 + 0.5/30] = [0.9833, 1.2167].
+        # i=29 mid=0.9833 (IN), i=32 mid=1.0833 (IN), i=35 mid=1.1833 (IN), i=36 mid=1.2167 (IN);
+        # i=28 mid=0.9500 (OUT), i=38 mid=1.2833 (OUT).
+        mads = self._steady()
+        for idx in (28, 30, 33, 35, 38):
+            mads[idx] = 25.0
+        boundary = [{"time_sec": 1.0, "transition": "crossfade", "transition_duration_sec": 0.2}]
+        win = _analyze_motion_window(mads, 0.0, fps=30.0, beat_boundaries=boundary)
+        by_idx = {d["frame_index"]: d for d in win["jump_3x_details"]}
+        self.assertEqual(set(by_idx.keys()), {28, 30, 33, 35, 38})
+        for idx in (30, 33, 35):
+            self.assertTrue(by_idx[idx]["exempt"], by_idx[idx])
+            self.assertEqual(by_idx[idx]["exempt_reason"], "known_crossfade")
+        for idx in (28, 38):
+            self.assertFalse(by_idx[idx]["exempt"], by_idx[idx])
+            self.assertIsNone(by_idx[idx]["exempt_reason"])
+        self.assertEqual(win["boundary_jump_exempt_count"], 3, win)
+        self.assertEqual(win["jump_3x_effective_count"], 2, win)
+
+    def test_normalize_beat_boundaries_from_template_plan(self) -> None:
+        plan = {
+            "segments": [
+                {"id": "b1", "timelineStartSec": 0.0, "duration": 3.0},
+                {"id": "b2", "timelineStartSec": 3.0, "duration": 2.5},
+                {
+                    "id": "b3",
+                    "timelineStartSec": 5.5,
+                    "duration": 2.0,
+                    "transition": {"type": "dissolve", "duration_sec": 0.4},
+                },
+                {
+                    "id": "b4",
+                    "timelineStartSec": 7.5,
+                    "duration": 2.0,
+                    "transition": "cut",
+                    "transitionDurationSec": 0.5,
+                },
+                {
+                    "id": "b5",
+                    "timelineStartSec": 9.5,
+                    "duration": 2.0,
+                    "transitionType": "crossfade",
+                    "transitionDurationSec": 0.25,
+                },
+            ]
+        }
+        got = normalize_beat_boundaries(template_plan=plan)
+        self.assertEqual(
+            got,
+            [
+                {"time_sec": 3.0, "transition": "hard_cut", "transition_duration_sec": 0.0},
+                {"time_sec": 5.5, "transition": "dissolve", "transition_duration_sec": 0.4},
+                {"time_sec": 7.5, "transition": "hard_cut", "transition_duration_sec": 0.0},
+                {"time_sec": 9.5, "transition": "crossfade", "transition_duration_sec": 0.25},
+            ],
+        )
+
+    def test_video_track_duration_quantization_under_one_frame_warns_not_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            dummy_mp4 = Path(td) / "dummy.mp4"
+            dummy_mp4.write_bytes(b"0" * 2048)
+
+            def _run(nb_frames: str, track_dur: str, exp_frames: int, exp_dur: float) -> dict[str, object]:
+                probe = {
+                    "duration_sec": exp_dur,
+                    "bytes": 2048,
+                    "fps": 30,
+                    "video": {
+                        "codec_name": "h264",
+                        "codec_type": "video",
+                        "width": 1080,
+                        "height": 1920,
+                        "fps": 30,
+                        "duration": track_dur,
+                        "nb_frames": nb_frames,
+                    },
+                    "audio": {
+                        "codec_name": "aac",
+                        "codec_type": "audio",
+                        "sample_rate": "48000",
+                        "channels": 1,
+                        "duration": f"{exp_dur:.6f}",
+                    },
+                }
+                with (
+                    mock.patch("movie_life.render.probe_media_streams", return_value=probe),
+                    mock.patch(
+                        "movie_life.render._probe_audio_volume",
+                        return_value={"mean_volume_db": -14.0, "max_volume_db": -1.5},
+                    ),
+                    mock.patch(
+                        "movie_life.render.assess_waveform_silence",
+                        return_value={"checked": True, "max_silent_gap_sec": 0.0},
+                    ),
+                    mock.patch(
+                        "movie_life.render.check_motion_smoothness",
+                        return_value={"checked": True, "status": "pass", "windows": [], "slideshow_risk": "low"},
+                    ),
+                ):
+                    return self_review_render(
+                        dummy_mp4,
+                        expected_resolution="1080x1920",
+                        expected_duration_sec=exp_dur,
+                        expected_video_frames=exp_frames,
+                        fail_on_error=False,
+                    )
+
+            # <1 frame quantization: 647 / 30 = 21.566667 vs 21.58 (diff 0.0133s < 0.0333s) -> PASS with warning
+            ok = _run("647", "21.566667", 647, 21.58)
+            self.assertEqual(ok["status"], "pass", ok)
+            self.assertEqual(ok["errors"], [], ok)
+            self.assertTrue(
+                any("quantization (<1 frame)" in w for w in ok["warnings"]),
+                ok["warnings"],
+            )
+
+            # >=1 frame mismatch -> FAIL
+            bad_dur = _run("647", "21.500000", 647, 21.58)
+            self.assertEqual(bad_dur["status"], "fail", bad_dur)
+            self.assertTrue(any("Video track duration:" in e for e in bad_dur["errors"]), bad_dur["errors"])
+
+            # Wrong frame count -> FAIL
+            bad_cnt = _run("646", "21.533333", 647, 21.58)
+            self.assertEqual(bad_cnt["status"], "fail", bad_cnt)
+            self.assertTrue(any("Video track frame count:" in e for e in bad_cnt["errors"]), bad_cnt["errors"])
 
 
 if __name__ == "__main__":

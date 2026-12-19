@@ -29,7 +29,7 @@ function makeSignTexture(title, sub, bgHex, fgHex = "#FFFFFF") {
 }
 
 function makePuppetTexture(opts) {
-  const { mood = "happy", tieColor = "#3677F6", prop = "none", shirtColor = "#FFFFFF" } = opts;
+  const { mood = "happy", tieColor = "#F40000", prop = "none", shirtColor = "#FFFFFF" } = opts;
   const cv = document.createElement("canvas");
   cv.width = 512; cv.height = 512;
   const g = cv.getContext("2d");

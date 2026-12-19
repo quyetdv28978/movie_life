@@ -256,8 +256,8 @@ class TestMVP(unittest.TestCase):
                 capture_output=True,
             )
             captions = [
-                {"start_sec": 0.0, "end_sec": 4.0, "text": "Câu chuyện bắt đầu từ đây", "style": "Default"},
-                {"start_sec": 4.0, "end_sec": 8.0, "text": "Bí mật dần lộ diện rõ ràng", "style": "Default"},
+                {"start_sec": 0.0, "end_sec": 4.0, "text": "Câu chuyện bắt đầu từ đây.", "style": "Default"},
+                {"start_sec": 4.0, "end_sec": 8.0, "text": "Bí mật dần lộ diện rõ ràng.", "style": "Default"},
             ]
             highlights = [
                 {"start_sec": 0.0, "end_sec": 8.0, "hook_title": "MỞ ĐẦU\\NGÂY SỐC",
@@ -294,7 +294,7 @@ class TestMVP(unittest.TestCase):
                 self.assertTrue(all(b > a for a, b in zip(starts, starts[1:])))
                 plain_texts.add(re.sub(r"\{[^}]*\}", "", str(cue["text"])))
             self.assertEqual(
-                plain_texts, {"Câu chuyện bắt đầu từ đây", "Bí mật dần lộ diện rõ ràng"}
+                plain_texts, {"Câu chuyện bắt đầu từ đây.", r"Bí mật dần lộ diện rõ\Nràng."}
             )
             cta_1 = [c for c in cues_1 if c["style"] == "CTA"]
             self.assertEqual(len(cta_1), 1)
@@ -905,6 +905,98 @@ class TestMVP(unittest.TestCase):
                     fail_on_error=True,
                 )
             self.assertIn("ASS audio sync check FAILED", str(ctx.exception))
+
+    def test_singapore_r13587_clause_grouping_and_fail_fast_layout(self) -> None:
+        """#13661: validate_ass_layout catches r13587 broken cues; fixed chunking passes cleanly."""
+        from movie_life.render import _count_tokens, validate_ass_layout
+
+        header = (
+            "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
+            "[V4+ Styles]\n"
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+            "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+            "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            "Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,120,120,520,1\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        )
+        broken_cues = [
+            ("0:00:02.46", "0:00:03.02", "Vì đảo quốc"),
+            ("0:00:03.02", "0:00:03.68", "này nằm ngay"),
+            ("0:00:03.68", "0:00:04.16", "cửa ngõ eo"),
+            ("0:00:04.16", "0:00:04.93", "biển Malacca,"),
+            ("0:00:04.93", "0:00:05.60", "tuyến hàng hải"),
+            ("0:00:05.60", "0:00:06.32", "nối Ấn Độ Dương"),
+            ("0:00:06.32", "0:00:06.95", "với Thái Bình"),
+            ("0:00:06.95", "0:00:07.24", "Dương."),
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            bad_ass = td_path / "r13587_broken.ass"
+            bad_lines = [
+                f"Dialogue: 0,{s},{e},Default,,0,0,0,,{txt}"
+                for s, e, txt in broken_cues
+            ]
+            bad_ass.write_text(header + "\n".join(bad_lines) + "\n", encoding="utf-8")
+            bad_violations = validate_ass_layout(bad_ass, expected_resolution="1080x1920")
+            reasons = [v["reason"] for v in bad_violations]
+            self.assertIn("mid-sentence cut without clause boundary", reasons)
+            self.assertIn("orphan cue (1 token)", reasons)
+
+            beats = [
+                (0.0, 2.46, "Không dầu mỏ, không đất rộng, sao Singapore giàu?"),
+                (2.46, 7.24, "Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương."),
+                (7.24, 12.38, "Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó."),
+                (12.38, 17.57, "Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại."),
+                (17.57, 22.20, "Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên."),
+                (22.20, 26.12, "Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin."),
+            ]
+            cues = split_captions(
+                [{"start_sec": s, "end_sec": e, "text": t} for s, e, t in beats],
+                max_chars_per_line=28,
+                max_lines=2,
+            )
+            good_ass = td_path / "singapore_fixed.ass"
+            write_ass_subtitles(
+                cues,
+                good_ass,
+                play_res=(1080, 1920),
+                auto_split=False,
+                safe_zone="multiplatform",
+            )
+            self.assertEqual(validate_ass_layout(good_ass, expected_resolution="1080x1920"), [])
+
+            protected_compounds = (
+                "cửa ngõ", "eo biển", "ấn độ dương", "thái bình dương",
+                "kho bãi", "đúng giờ", "đào tạo", "nước ngọt",
+                "quy hoạch", "mét vuông", "chất xám", "tài nguyên",
+                "niềm tin", "vị trí",
+            )
+            for c in cues:
+                plain = c["text"].replace("\n", " ")
+                self.assertGreater(_count_tokens(plain), 1, f"1-token orphan cue: {c}")
+                self.assertFalse(plain.lower().rstrip(".,;:!?").endswith(" buộc"), f"Dangling 'buộc': {c}")
+                lines = [ln.strip().lower() for ln in c["text"].split("\n")]
+                for idx in range(len(lines) - 1):
+                    boundary = f"{lines[idx].split()[-1].strip('.,;:!?')} {lines[idx + 1].split()[0].strip('.,;:!?')}"
+                    self.assertNotIn(boundary, protected_compounds, f"Split compound across line: {c}")
+            for i in range(len(cues) - 1):
+                left = cues[i]["text"].replace("\n", " ").strip().lower()
+                right = cues[i + 1]["text"].replace("\n", " ").strip().lower()
+                boundary = f"{left.split()[-1].strip('.,;:!?')} {right.split()[0].strip('.,;:!?')}"
+                self.assertNotIn(boundary, protected_compounds, f"Split compound across cue: {left} | {right}")
+
+            # Tight-width no-orphan check on Beat 2 and Beat 4 at 19x1
+            tight_cues = split_captions(
+                [
+                    {"start_sec": 2.46, "end_sec": 7.24, "text": beats[1][2]},
+                    {"start_sec": 12.38, "end_sec": 17.57, "text": beats[3][2]},
+                ],
+                max_chars_per_line=19,
+                max_lines=1,
+            )
+            for c in tight_cues:
+                self.assertGreater(_count_tokens(c["text"]), 1, f"1-token orphan at 19x1: {c}")
+                self.assertNotIn(c["text"].strip(), ("Dương.", "được,", "đào"), f"Known orphan returned: {c}")
 
 
 if __name__ == "__main__":

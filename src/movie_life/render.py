@@ -133,7 +133,7 @@ _DANGLING_END_WORDS: frozenset[str] = frozenset(
         "của", "và", "nhưng", "rồi", "bằng", "với", "cho", "về", "đến", "tới",
         "qua", "vào", "trong", "trên", "dưới", "một", "những", "các", "là",
         "thì", "mà", "nếu", "khi", "vì", "nên", "cũng", "vẫn", "để", "như",
-        "hay", "hoặc", "liệu", "giả", "làm",
+        "hay", "hoặc", "liệu", "giả", "làm", "buộc",
     }
 )
 _SENTENCE_END_CHARS = ".!?…"
@@ -234,14 +234,18 @@ def _split_long_clause(text: str, max_chars_per_line: int, max_lines: int) -> li
     best_conj: tuple[float, int] | None = None
     best_clean: tuple[float, int] | None = None
     best_bal: tuple[float, int] | None = None
+    best_two_tok: tuple[float, int] | None = None
     for idx in range(1, len(units)):
         left = " ".join(units[:idx])
         right = " ".join(units[idx:])
+        dist = abs(len(left) - total_len / 2.0)
+        if _count_tokens(left) >= 2 and _count_tokens(right) >= 2:
+            if best_two_tok is None or dist < best_two_tok[0]:
+                best_two_tok = (dist, idx)
         if _is_orphan_cue(left) or _is_orphan_cue(right):
             continue
         first_right = _strip_edge_punct(units[idx].split()[0]).lower()
         last_left = _strip_edge_punct(units[idx - 1].split()[-1]).lower()
-        dist = abs(len(left) - total_len / 2.0)
         if first_right in _CLAUSE_STARTERS:
             if best_conj is None or dist < best_conj[0]:
                 best_conj = (dist, idx)
@@ -261,11 +265,22 @@ def _split_long_clause(text: str, max_chars_per_line: int, max_lines: int) -> li
         chosen = best_conj[1]
     elif best_clean is not None:
         chosen = best_clean[1]
+    elif best_bal is not None:
+        chosen = best_bal[1]
     else:
-        chosen = best_bal[1] if best_bal is not None else None
+        chosen = best_two_tok[1] if best_two_tok is not None else None
     if chosen is None:
         lines = _wrap_words_nfc(text, max_chars_per_line)
-        return [" ".join(lines[i : i + max_lines]) for i in range(0, len(lines), max_lines)]
+        chunks = [" ".join(lines[i : i + max_lines]) for i in range(0, len(lines), max_lines)]
+        merged: list[str] = []
+        for idx, ch in enumerate(chunks):
+            if _count_tokens(ch) <= 1 and merged:
+                merged[-1] = f"{merged[-1]} {ch}"
+            elif _count_tokens(ch) <= 1 and idx + 1 < len(chunks):
+                chunks[idx + 1] = f"{ch} {chunks[idx + 1]}"
+            else:
+                merged.append(ch)
+        return merged
 
     left = " ".join(units[:chosen])
     right = " ".join(units[chosen:])
@@ -2362,34 +2377,151 @@ def check_ass_safe_zone(
     }
 
 
+def check_ass_cues_quality(
+    dialogues: list[dict[str, Any]],
+    *,
+    expected_resolution: str = "1920x1080",
+    max_chars_per_line: int | None = None,
+    max_lines: int = 2,
+) -> tuple[list[dict[str, Any]], int]:
+    """Run exact ASS cue layout and quality checks shared by CĐ3 fail-fast and self_review_render."""
+    exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
+    char_limit = max_chars_per_line if max_chars_per_line is not None else (28 if exp_w < exp_h else 44)
+    bad_lines: list[dict[str, Any]] = []
+    prev_default_plain: str | None = None
+    wrap_check_limit = max(10, char_limit - 2)
+    max_line_chars = 0
+    viral_dialogues = [d for d in dialogues if d["style"] == "ViralSub"]
+    viral_four_word_allowance = 0
+    if viral_dialogues:
+        viral_words = [
+            w
+            for vd in viral_dialogues
+            for w in re.sub(
+                r"\{[^}]*\}",
+                "",
+                " ".join(unicodedata.normalize("NFC", ln.strip()) for ln in vd["text"].split(r"\N") if ln.strip()),
+            ).split()
+        ]
+        viral_span_sec = max(d["end_sec"] for d in viral_dialogues) - min(d["start_sec"] for d in viral_dialogues)
+        viral_four_word_allowance = viral_sub_four_word_allowance(viral_words, viral_span_sec, min_sec=0.75)
+    viral_four_word_cues: list[tuple[int, str]] = []
+    for idx, d in enumerate(dialogues, start=1):
+        st = d["style"]
+        if r"\\N" in d["text"]:
+            bad_lines.append({"cue": idx, "reason": r"escaped double-backslash \\N in cue", "text": d["text"]})
+        sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
+        if len(sub_lines) > max_lines:
+            bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
+        for ln in sub_lines:
+            if len(ln) > max_line_chars:
+                max_line_chars = len(ln)
+            if len(ln) > char_limit:
+                bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+
+        plain = " ".join(ln for ln in sub_lines if ln).strip()
+        if st == "ViralSub":
+            words = re.sub(r"\{[^}]*\}", "", plain).split()
+            if len(words) == 4:
+                if viral_four_word_allowance == 0:
+                    bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
+                else:
+                    viral_four_word_cues.append((idx, plain))
+                    if len(plain) > _VIRAL_SUB_FOUR_WORD_MAX_CHARS:
+                        bad_lines.append(
+                            {
+                                "cue": idx,
+                                "reason": f"ViralSub 4-word exception cue exceeds {_VIRAL_SUB_FOUR_WORD_MAX_CHARS} chars",
+                                "text": plain,
+                            }
+                        )
+                    elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
+                        bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
+                    elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
+                        _strip_edge_punct(words[-1]).lower() == "một"
+                    ):
+                        bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
+            elif not 2 <= len(words) <= 3:
+                bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
+            elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
+                bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
+            elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
+                _strip_edge_punct(words[-1]).lower() == "một"
+            ):
+                bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
+        elif st != "HookBold":
+            tok_count = _count_tokens(plain)
+            clean_len = len(_strip_punct_for_len(plain))
+            if tok_count <= 1:
+                bad_lines.append({"cue": idx, "reason": f"orphan cue ({tok_count} token)", "text": plain})
+            elif clean_len < _MIN_CUE_CHARS:
+                bad_lines.append(
+                    {"cue": idx, "reason": f"short cue ({clean_len} chars < {_MIN_CUE_CHARS})", "text": plain}
+                )
+            if prev_default_plain is not None and plain:
+                prev_ends_clean = prev_default_plain[-1] in (_SENTENCE_END_CHARS + _CLAUSE_END_CHARS)
+                prev_words = prev_default_plain.split()
+                cur_words = plain.split()
+                last_w = _strip_edge_punct(prev_words[-1]).lower() if prev_words else ""
+                first_w = _strip_edge_punct(cur_words[0]).lower() if cur_words else ""
+                if not prev_ends_clean and first_w not in _CLAUSE_STARTERS:
+                    mid_reason: str | None = None
+                    if f"{last_w} {first_w}" in _COMPOUND_SET:
+                        mid_reason = f"split compound word '{last_w} {first_w}'"
+                    elif last_w in _DANGLING_END_WORDS:
+                        mid_reason = f"mid-sentence cut after dangling word '{last_w}'"
+                    elif re.search(r"[.!?…]\s+\S", prev_default_plain):
+                        mid_reason = "mid-sentence cut ignoring sentence boundary in previous cue"
+                    else:
+                        # Check if previous cue had a usable clause boundary (>=10 chars prefix)
+                        cl_parts = re.split(r"(?<=[,;:—–])\s+", prev_default_plain)
+                        if len(cl_parts) > 1 and not _is_orphan_cue(cl_parts[0]):
+                            mid_reason = "mid-sentence cut ignoring clause boundary in previous cue"
+                        elif len(_wrap_words_nfc(f"{prev_default_plain} {plain}", wrap_check_limit)) <= max_lines:
+                            mid_reason = "mid-sentence cut without clause boundary"
+                    if mid_reason:
+                        bad_lines.append(
+                            {
+                                "cue": idx,
+                                "reason": mid_reason,
+                                "prev": prev_default_plain,
+                                "text": plain,
+                            }
+                        )
+            prev_default_plain = plain
+    if viral_four_word_allowance > 0 and len(viral_four_word_cues) > viral_four_word_allowance:
+        extra_idx, extra_plain = viral_four_word_cues[viral_four_word_allowance]
+        bad_lines.append(
+            {
+                "cue": extra_idx,
+                "reason": f"ViralSub uses {len(viral_four_word_cues)} 4-word cues > minimum allowed {viral_four_word_allowance}",
+                "text": extra_plain,
+            }
+        )
+    return bad_lines, max_line_chars
+
+
 def validate_ass_layout(
     ass_path: Path,
     expected_resolution: str = "1920x1080",
     max_lines: int = 2,
 ) -> list[dict[str, Any]]:
-    """Fail-fast ASS layout check (CĐ3): lines per cue and chars per line.
+    """Fail-fast ASS layout and cue-quality check (CĐ3).
 
-    Same limits as the subtitle gate in self_review_render (44 chars/line
-    landscape, 28 vertical, at most max_lines lines per cue). Returns a list
-    of violations (empty = pass); raises FileNotFoundError if the file is
-    missing. Call this right after write_ass_subtitles so a bad .ass fails
-    in seconds instead of after the ~70-minute visual-bed render (#2071).
+    Runs the exact same cue quality/layout checks as self_review_render (44 chars/line
+    landscape, 28 vertical, at most max_lines lines per cue, orphan/compound/clause-boundary
+    and ViralSub guards) plus safe-zone validation. Returns a list of violations (empty = pass);
+    raises FileNotFoundError if the file is missing. Call this right after write_ass_subtitles
+    so a bad .ass fails in seconds instead of after rendering (#2071, #13661).
     """
     if not ass_path.exists():
         raise FileNotFoundError(f"ASS subtitle file missing: {ass_path}")
     _wrap_style, dialogues, _play_res = _parse_ass_dialogues(ass_path)
-    exp_w, exp_h = (int(x) for x in expected_resolution.split("x"))
-    char_limit = 28 if exp_w < exp_h else 44
-    violations: list[dict[str, Any]] = []
-    for idx, d in enumerate(dialogues, start=1):
-        if r"\\N" in d["text"]:
-            violations.append({"cue": idx, "reason": r"escaped double-backslash \\N in cue", "text": d["text"]})
-        sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
-        if len(sub_lines) > max_lines:
-            violations.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
-        for ln in sub_lines:
-            if len(ln) > char_limit:
-                violations.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
+    violations, _max_line_chars = check_ass_cues_quality(
+        dialogues,
+        expected_resolution=expected_resolution,
+        max_lines=max_lines,
+    )
     sz = check_ass_safe_zone(ass_path, expected_resolution=expected_resolution)
     if sz.get("violations"):
         violations.extend(sz["violations"])
@@ -2922,24 +3054,6 @@ def self_review_render(
             if not dialogues:
                 errors.append("ASS file has 0 Dialogue events")
             prev_end_by_style: dict[str, float] = {}
-            prev_default_plain: str | None = None
-            wrap_check_limit = max(10, char_limit - 2)
-            max_line_chars = 0
-            viral_dialogues = [d for d in dialogues if d["style"] == "ViralSub"]
-            viral_four_word_allowance = 0
-            if viral_dialogues:
-                viral_words = [
-                    w
-                    for vd in viral_dialogues
-                    for w in re.sub(
-                        r"\{[^}]*\}",
-                        "",
-                        " ".join(unicodedata.normalize("NFC", ln.strip()) for ln in vd["text"].split(r"\N") if ln.strip()),
-                    ).split()
-                ]
-                viral_span_sec = max(d["end_sec"] for d in viral_dialogues) - min(d["start_sec"] for d in viral_dialogues)
-                viral_four_word_allowance = viral_sub_four_word_allowance(viral_words, viral_span_sec, min_sec=0.75)
-            viral_four_word_cues: list[tuple[int, str]] = []
             for idx, d in enumerate(dialogues, start=1):
                 st = d["style"]
                 if st in prev_end_by_style and d["start_sec"] < prev_end_by_style[st] - 0.05:
@@ -2947,96 +3061,12 @@ def self_review_render(
                         f"ASS cue overlap ({st}) at cue {idx}: {d['start_sec']}s < prev end {prev_end_by_style[st]}s"
                     )
                 prev_end_by_style[st] = max(prev_end_by_style.get(st, 0.0), d["end_sec"])
-                if r"\\N" in d["text"]:
-                    bad_lines.append({"cue": idx, "reason": r"escaped double-backslash \\N in cue", "text": d["text"]})
-                sub_lines = [unicodedata.normalize("NFC", ln.strip()) for ln in d["text"].split(r"\N")]
-                if len(sub_lines) > max_lines:
-                    bad_lines.append({"cue": idx, "reason": f"{len(sub_lines)} lines > {max_lines}", "text": d["text"]})
-                for ln in sub_lines:
-                    if len(ln) > max_line_chars:
-                        max_line_chars = len(ln)
-                    if len(ln) > char_limit:
-                        bad_lines.append({"cue": idx, "reason": f"{len(ln)} chars > {char_limit}", "line": ln})
-
-                plain = " ".join(ln for ln in sub_lines if ln).strip()
-                if st == "ViralSub":
-                    words = re.sub(r"\{[^}]*\}", "", plain).split()
-                    if len(words) == 4:
-                        if viral_four_word_allowance == 0:
-                            bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
-                        else:
-                            viral_four_word_cues.append((idx, plain))
-                            if len(plain) > _VIRAL_SUB_FOUR_WORD_MAX_CHARS:
-                                bad_lines.append(
-                                    {
-                                        "cue": idx,
-                                        "reason": f"ViralSub 4-word exception cue exceeds {_VIRAL_SUB_FOUR_WORD_MAX_CHARS} chars",
-                                        "text": plain,
-                                    }
-                                )
-                            elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
-                                bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
-                            elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
-                                _strip_edge_punct(words[-1]).lower() == "một"
-                            ):
-                                bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
-                    elif not 2 <= len(words) <= 3:
-                        bad_lines.append({"cue": idx, "reason": "ViralSub requires 2–3 words", "text": plain})
-                    elif any(word.rstrip('”")').endswith(tuple(_SENTENCE_END_CHARS)) for word in words[:-1]):
-                        bad_lines.append({"cue": idx, "reason": "ViralSub crosses a sentence boundary", "text": plain})
-                    elif words[-1][-1] not in _SENTENCE_END_CHARS + _CLAUSE_END_CHARS and (
-                        _strip_edge_punct(words[-1]).lower() == "một"
-                    ):
-                        bad_lines.append({"cue": idx, "reason": "ViralSub ends with dangling 'một'", "text": plain})
-                elif st != "HookBold":
-                    tok_count = _count_tokens(plain)
-                    clean_len = len(_strip_punct_for_len(plain))
-                    if tok_count <= 1:
-                        bad_lines.append({"cue": idx, "reason": f"orphan cue ({tok_count} token)", "text": plain})
-                    elif clean_len < _MIN_CUE_CHARS:
-                        bad_lines.append(
-                            {"cue": idx, "reason": f"short cue ({clean_len} chars < {_MIN_CUE_CHARS})", "text": plain}
-                        )
-                    if prev_default_plain is not None and plain:
-                        prev_ends_clean = prev_default_plain[-1] in (_SENTENCE_END_CHARS + _CLAUSE_END_CHARS)
-                        prev_words = prev_default_plain.split()
-                        cur_words = plain.split()
-                        last_w = _strip_edge_punct(prev_words[-1]).lower() if prev_words else ""
-                        first_w = _strip_edge_punct(cur_words[0]).lower() if cur_words else ""
-                        if not prev_ends_clean and first_w not in _CLAUSE_STARTERS:
-                            mid_reason: str | None = None
-                            if f"{last_w} {first_w}" in _COMPOUND_SET:
-                                mid_reason = f"split compound word '{last_w} {first_w}'"
-                            elif last_w in _DANGLING_END_WORDS:
-                                mid_reason = f"mid-sentence cut after dangling word '{last_w}'"
-                            elif re.search(r"[.!?…]\s+\S", prev_default_plain):
-                                mid_reason = "mid-sentence cut ignoring sentence boundary in previous cue"
-                            else:
-                                # Check if previous cue had a usable clause boundary (>=10 chars prefix)
-                                cl_parts = re.split(r"(?<=[,;:—–])\s+", prev_default_plain)
-                                if len(cl_parts) > 1 and not _is_orphan_cue(cl_parts[0]):
-                                    mid_reason = "mid-sentence cut ignoring clause boundary in previous cue"
-                                elif len(_wrap_words_nfc(f"{prev_default_plain} {plain}", wrap_check_limit)) <= max_lines:
-                                    mid_reason = "mid-sentence cut without clause boundary"
-                            if mid_reason:
-                                bad_lines.append(
-                                    {
-                                        "cue": idx,
-                                        "reason": mid_reason,
-                                        "prev": prev_default_plain,
-                                        "text": plain,
-                                    }
-                                )
-                    prev_default_plain = plain
-            if viral_four_word_allowance > 0 and len(viral_four_word_cues) > viral_four_word_allowance:
-                extra_idx, extra_plain = viral_four_word_cues[viral_four_word_allowance]
-                bad_lines.append(
-                    {
-                        "cue": extra_idx,
-                        "reason": f"ViralSub uses {len(viral_four_word_cues)} 4-word cues > minimum allowed {viral_four_word_allowance}",
-                        "text": extra_plain,
-                    }
-                )
+            bad_lines, max_line_chars = check_ass_cues_quality(
+                dialogues,
+                expected_resolution=expected_resolution,
+                max_chars_per_line=max_chars_per_line,
+                max_lines=max_lines,
+            )
             safe_zone_check = check_ass_safe_zone(ass_path, expected_resolution=expected_resolution)
             if safe_zone_check.get("violations"):
                 bad_lines.extend(safe_zone_check["violations"])

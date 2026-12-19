@@ -1,0 +1,190 @@
+{
+  "title": "Tòa thành đá này xây chỉ trong 3 tháng?",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short Thành nhà Hồ 01",
+  "ep_id": "dau_vet_xua_thanh_nha_ho_short_01",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 35.9,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 97,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "UNESCO World Heritage Centre",
+      "title": "Citadel of the Ho Dynasty",
+      "url": "https://whc.unesco.org/en/list/1358",
+      "note": "Thành nhà Hồ xây năm 1397, thành nội bằng khối đá vôi lớn, kinh đô 1398-1407, di sản thế giới; tường đá và bốn cổng còn bảo tồn tốt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Thanh Hóa Tourism",
+      "title": "Thành Nhà Hồ Thanh Hóa - Di sản văn hóa thế giới hơn 600 năm tuổi",
+      "url": "https://thanhhoa.travel/thanh-nha-ho-thanh-hoa.html",
+      "note": "Xây từ tháng Giêng đến tháng Ba năm 1397, hoàn thành trong 3 tháng; khối đá vôi xanh ghép khít không cần vữa. Kịch bản không chốt khối lượng đá vì số lệch giữa nguồn."
+    },
+    {
+      "type": "reference",
+      "publisher": "Dấu Mốc",
+      "title": "Thành nhà Hồ: thành đá di sản UNESCO ở Thanh Hoá",
+      "url": "https://daumoc.com/viet-nam/di-san-unesco/thanh-nha-ho",
+      "note": "Phân biệt: ba tháng là thời gian dựng thành đá chính, cung điện/La thành/đàn Nam Giao hoàn thiện dần về sau; research kiểm mốc này trước khi duyệt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13097 (19/12/2026) brief gap Short mẻ 2/4",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "UNESCO World Heritage Centre",
+      "title": "Citadel of the Ho Dynasty",
+      "url": "https://whc.unesco.org/en/list/1358",
+      "note": "Thành nhà Hồ xây năm 1397, thành nội bằng khối đá vôi lớn, kinh đô 1398-1407, di sản thế giới; tường đá và bốn cổng còn bảo tồn tốt."
+    },
+    {
+      "type": "reference",
+      "publisher": "Thanh Hóa Tourism",
+      "title": "Thành Nhà Hồ Thanh Hóa - Di sản văn hóa thế giới hơn 600 năm tuổi",
+      "url": "https://thanhhoa.travel/thanh-nha-ho-thanh-hoa.html",
+      "note": "Xây từ tháng Giêng đến tháng Ba năm 1397, hoàn thành trong 3 tháng; khối đá vôi xanh ghép khít không cần vữa. Kịch bản không chốt khối lượng đá vì số lệch giữa nguồn."
+    },
+    {
+      "type": "reference",
+      "publisher": "Dấu Mốc",
+      "title": "Thành nhà Hồ: thành đá di sản UNESCO ở Thanh Hoá",
+      "url": "https://daumoc.com/viet-nam/di-san-unesco/thanh-nha-ho",
+      "note": "Phân biệt: ba tháng là thời gian dựng thành đá chính, cung điện/La thành/đàn Nam Giao hoàn thiện dần về sau; research kiểm mốc này trước khi duyệt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13097 (19/12/2026) brief gap Short mẻ 2/4",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "UNESCO",
+      "original": "UNESCO",
+      "tts": "u-nét-cô"
+    }
+  ],
+  "narration_tts": "Tòa thành đá này xây chỉ trong ba tháng? Sử liệu chép Thành nhà Hồ được dựng từ tháng Giêng đến tháng Ba năm một nghìn ba trăm chín mươi bảy. Những khối đá vôi lớn được ghép khít vào nhau, không dùng vữa kết dính. Cần phân biệt: ba tháng là khung thành đá chính, các hạng mục khác còn hoàn thiện về sau. Hơn sáu thế kỷ sau, bốn cổng đá và tường thành vẫn đứng giữa đồng Thanh Hóa. Ba tháng dựng thành, sáu thế kỷ sau người ta vẫn hỏi bằng cách nào.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thành đá ba tháng",
+      "narration_display": "Tòa thành đá này xây chỉ trong 3 tháng?",
+      "narration_tts": "Tòa thành đá này xây chỉ trong ba tháng?",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Cinematic Film: cổng đá Thành nhà Hồ hiện giữa đồng, lịch ba tháng lật nhanh trên nền tường đá; nhãn lớn: XÂY CHỈ TRONG 3 THÁNG.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Cinematic Film: cổng đá Thành nhà Hồ hiện giữa đồng, lịch ba tháng lật nhanh trên nền tường đá; nhãn lớn: XÂY CHỈ TRONG 3 THÁNG.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.3,
+      "t_end": 3.3,
+      "duration_sec": 3.3
+    },
+    {
+      "beat": 2,
+      "section": "Sử liệu chép năm xưa",
+      "narration_display": "Sử liệu chép Thành nhà Hồ được dựng từ tháng Giêng đến tháng Ba năm 1397.",
+      "narration_tts": "Sử liệu chép Thành nhà Hồ được dựng từ tháng Giêng đến tháng Ba năm một nghìn ba trăm chín mươi bảy.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Trang sử liệu mở ra, dòng chữ tháng Giêng đến tháng Ba năm 1397 được khoanh sáng, nền là công trường dựng thành đá; nhãn: SỬ LIỆU CHÉP NĂM 1397.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Trang sử liệu mở ra, dòng chữ tháng Giêng đến tháng Ba năm 1397 được khoanh sáng, nền là công trường dựng thành đá; nhãn: SỬ LIỆU CHÉP NĂM 1397.",
+      "start_sec": 3.3,
+      "t_start": 3.3,
+      "end_sec": 11.4,
+      "t_end": 11.4,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 3,
+      "section": "Đá ghép không vữa",
+      "narration_display": "Những khối đá vôi lớn được ghép khít vào nhau, không dùng vữa kết dính.",
+      "narration_tts": "Những khối đá vôi lớn được ghép khít vào nhau, không dùng vữa kết dính.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Cận cảnh khối đá vôi lớn hạ xuống khớp khít vào tường, khe ghép không một vệt vữa; nhãn: GHÉP KHÍT, KHÔNG VỮA.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Cận cảnh khối đá vôi lớn hạ xuống khớp khít vào tường, khe ghép không một vệt vữa; nhãn: GHÉP KHÍT, KHÔNG VỮA.",
+      "start_sec": 11.4,
+      "t_start": 11.4,
+      "end_sec": 17.0,
+      "t_end": 17.0,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 4,
+      "section": "Ba tháng khung chính",
+      "narration_display": "Cần phân biệt: ba tháng là khung thành đá chính, các hạng mục khác còn hoàn thiện về sau.",
+      "narration_tts": "Cần phân biệt: ba tháng là khung thành đá chính, các hạng mục khác còn hoàn thiện về sau.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Khung thành đá chính sáng lên trước, các hạng mục phụ hiện dần mờ phía sau theo dòng thời gian; nhãn: BA THÁNG LÀ KHUNG CHÍNH.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Khung thành đá chính sáng lên trước, các hạng mục phụ hiện dần mờ phía sau theo dòng thời gian; nhãn: BA THÁNG LÀ KHUNG CHÍNH.",
+      "start_sec": 17.0,
+      "t_start": 17.0,
+      "end_sec": 24.0,
+      "t_end": 24.0,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 5,
+      "section": "Sáu thế kỷ vẫn đứng",
+      "narration_display": "Hơn sáu thế kỷ sau, bốn cổng đá và tường thành vẫn đứng giữa đồng Thanh Hóa.",
+      "narration_tts": "Hơn sáu thế kỷ sau, bốn cổng đá và tường thành vẫn đứng giữa đồng Thanh Hóa.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Camera bay qua bốn cổng đá và tường thành còn đứng giữa đồng Thanh Hóa ngày nay, ánh sáng hiện tại.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Camera bay qua bốn cổng đá và tường thành còn đứng giữa đồng Thanh Hóa ngày nay, ánh sáng hiện tại.",
+      "start_sec": 24.0,
+      "t_start": 24.0,
+      "end_sec": 30.3,
+      "t_end": 30.3,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 6,
+      "section": "Câu hỏi vẫn còn",
+      "narration_display": "Ba tháng dựng thành, sáu thế kỷ sau người ta vẫn hỏi bằng cách nào.",
+      "narration_tts": "Ba tháng dựng thành, sáu thế kỷ sau người ta vẫn hỏi bằng cách nào.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Tường đá ghép khít lấp đầy khung hình, dòng chữ chốt hiện lớn: BA THÁNG DỰNG THÀNH. Giữ khung cuối dứt khoát, không câu hỏi cuối.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Tường đá ghép khít lấp đầy khung hình, dòng chữ chốt hiện lớn: BA THÁNG DỰNG THÀNH. Giữ khung cuối dứt khoát, không câu hỏi cuối.",
+      "start_sec": 30.3,
+      "t_start": 30.3,
+      "end_sec": 35.9,
+      "t_end": 35.9,
+      "duration_sec": 5.6
+    }
+  ],
+  "full_script": "Tòa thành đá này xây chỉ trong 3 tháng? Sử liệu chép Thành nhà Hồ được dựng từ tháng Giêng đến tháng Ba năm 1397. Những khối đá vôi lớn được ghép khít vào nhau, không dùng vữa kết dính. Cần phân biệt: ba tháng là khung thành đá chính, các hạng mục khác còn hoàn thiện về sau. Hơn sáu thế kỷ sau, bốn cổng đá và tường thành vẫn đứng giữa đồng Thanh Hóa. Ba tháng dựng thành, sáu thế kỷ sau người ta vẫn hỏi bằng cách nào.",
+  "full_script_tts": "Tòa thành đá này xây chỉ trong ba tháng? Sử liệu chép Thành nhà Hồ được dựng từ tháng Giêng đến tháng Ba năm một nghìn ba trăm chín mươi bảy. Những khối đá vôi lớn được ghép khít vào nhau, không dùng vữa kết dính. Cần phân biệt: ba tháng là khung thành đá chính, các hạng mục khác còn hoàn thiện về sau. Hơn sáu thế kỷ sau, bốn cổng đá và tường thành vẫn đứng giữa đồng Thanh Hóa. Ba tháng dựng thành, sáu thế kỷ sau người ta vẫn hỏi bằng cách nào.",
+  "hook_title": "Tòa thành đá này xây chỉ trong 3 tháng?",
+  "written_by": "writer",
+  "ref": "Scout #13097 slot mục tiêu 21/12 17:30; rules_movie_life M-22 v3.34",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "13097",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Slot là mục tiêu, không hứa lấp nếu chưa qua đủ cổng.",
+  "compliance_notes": [
+    "Mốc ba tháng ghi 'sử liệu chép' và phân biệt khung thành đá chính với các hạng mục hoàn thiện sau, không khẳng định toàn bộ kinh đô xong trong ba tháng.",
+    "Không chốt khối lượng/kích thước khối đá vì số lệch giữa nguồn; research chốt nếu muốn thêm số.",
+    "M-22 v3.34: Short 18-45s, hook 2-3s đầu, một ý chính, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án/sách; phân tầng sử liệu chép và phần hoàn thiện sau; không từ nhạy cảm",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

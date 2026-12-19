@@ -1,0 +1,181 @@
+{
+  "title": "Hành tinh này thả vào nước sẽ nổi",
+  "series": "Quy Mô Vũ Trụ",
+  "episode": "Short Sao Thổ nổi 01",
+  "ep_id": "quy_mo_vu_tru_sao_tho_noi_short_01",
+  "format": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 38.5,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 104,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "note": "NASA: Sao Thổ là hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước, có thể nổi trong một bồn tắm nếu bồn đủ lớn; lõi đặc kim loại/đá bao bởi hydro lỏng; không có bề mặt thật."
+    },
+    {
+      "type": "reference",
+      "publisher": "BBC Sky at Night Magazine",
+      "title": "Saturn, the enormous gas giant, could float on water",
+      "url": "https://www.skyatnightmagazine.com/space-science/saturn-could-float-on-water",
+      "note": "Mật độ trung bình Sao Thổ khoảng 0,687 g/cm3 so với nước 1 g/cm3; chủ yếu hydro và heli. Kịch bản giữ 'khoảng', research kiểm số."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13097 (19/12/2026) brief gap Short mẻ 2/4",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "note": "NASA: Sao Thổ là hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước, có thể nổi trong một bồn tắm nếu bồn đủ lớn; lõi đặc kim loại/đá bao bởi hydro lỏng; không có bề mặt thật."
+    },
+    {
+      "type": "reference",
+      "publisher": "BBC Sky at Night Magazine",
+      "title": "Saturn, the enormous gas giant, could float on water",
+      "url": "https://www.skyatnightmagazine.com/space-science/saturn-could-float-on-water",
+      "note": "Mật độ trung bình Sao Thổ khoảng 0,687 g/cm3 so với nước 1 g/cm3; chủ yếu hydro và heli. Kịch bản giữ 'khoảng', research kiểm số."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13097 (19/12/2026) brief gap Short mẻ 2/4",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "hydro",
+      "original": "hydrogen",
+      "tts": "hi-đrô"
+    },
+    {
+      "name": "heli",
+      "original": "helium",
+      "tts": "hê-li"
+    }
+  ],
+  "narration_tts": "Hành tinh này thả vào nước sẽ nổi. Đó là Sao Thổ, hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước. Mật độ của nó chỉ khoảng không phẩy sáu tám bảy gam trên xăng ti mét khối, còn nước khoảng một gam. Vì Sao Thổ chủ yếu là hydro và heli trải trên một thể tích khổng lồ, dù lõi của nó rất đặc. Tất nhiên, không có bồn nước nào đủ lớn, và Sao Thổ cũng không có bề mặt rắn để nổi như một quả bóng. Khổng lồ không có nghĩa là nặng đặc.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thả vào nước sẽ nổi",
+      "narration_display": "Hành tinh này thả vào nước sẽ nổi.",
+      "narration_tts": "Hành tinh này thả vào nước sẽ nổi.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Sao Thổ có vành đai hạ xuống mặt nước trong một bồn tưởng tượng khổng lồ và nổi lên như quả bóng; nhãn lớn: THẢ VÀO NƯỚC SẼ NỔI.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Sao Thổ có vành đai hạ xuống mặt nước trong một bồn tưởng tượng khổng lồ và nổi lên như quả bóng; nhãn lớn: THẢ VÀO NƯỚC SẼ NỔI.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.0,
+      "t_end": 3.0,
+      "duration_sec": 3.0
+    },
+    {
+      "beat": 2,
+      "section": "Duy nhất thấp hơn nước",
+      "narration_display": "Đó là Sao Thổ, hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước.",
+      "narration_tts": "Đó là Sao Thổ, hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Dãy hành tinh hệ Mặt Trời xếp hàng, chỉ Sao Thổ được khoanh sáng và nổi trên vạch nước, các hành tinh khác chìm dưới vạch.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Dãy hành tinh hệ Mặt Trời xếp hàng, chỉ Sao Thổ được khoanh sáng và nổi trên vạch nước, các hành tinh khác chìm dưới vạch.",
+      "start_sec": 3.0,
+      "t_start": 3.0,
+      "end_sec": 10.4,
+      "t_end": 10.4,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 3,
+      "section": "Mật độ khoảng không phẩy sáu",
+      "narration_display": "Mật độ của nó chỉ khoảng 0,687 gam trên xăng ti mét khối, còn nước khoảng 1 gam.",
+      "narration_tts": "Mật độ của nó chỉ khoảng không phẩy sáu tám bảy gam trên xăng ti mét khối, còn nước khoảng một gam.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Hai cột mật độ đối đầu: Sao Thổ khoảng 0,687 thấp hơn cột nước khoảng 1; nhãn số hiện lớn, không thêm số khác.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Hai cột mật độ đối đầu: Sao Thổ khoảng 0,687 thấp hơn cột nước khoảng 1; nhãn số hiện lớn, không thêm số khác.",
+      "start_sec": 10.4,
+      "t_start": 10.4,
+      "end_sec": 18.5,
+      "t_end": 18.5,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 4,
+      "section": "Hydro heli thể tích lớn",
+      "narration_display": "Vì Sao Thổ chủ yếu là hydro và heli trải trên một thể tích khổng lồ, dù lõi của nó rất đặc.",
+      "narration_tts": "Vì Sao Thổ chủ yếu là hydro và heli trải trên một thể tích khổng lồ, dù lõi của nó rất đặc.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Cắt lớp Sao Thổ: lõi nhỏ đặc ở giữa, lớp hydro và heli dày bao quanh chiếm gần hết thể tích; nhãn: HYDRO + HELI TRÊN THỂ TÍCH KHỔNG LỒ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Cắt lớp Sao Thổ: lõi nhỏ đặc ở giữa, lớp hydro và heli dày bao quanh chiếm gần hết thể tích; nhãn: HYDRO + HELI TRÊN THỂ TÍCH KHỔNG LỒ.",
+      "start_sec": 18.5,
+      "t_start": 18.5,
+      "end_sec": 26.6,
+      "t_end": 26.6,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 5,
+      "section": "Chỉ là tưởng tượng",
+      "narration_display": "Tất nhiên, không có bồn nước nào đủ lớn, và Sao Thổ cũng không có bề mặt rắn để nổi như một quả bóng.",
+      "narration_tts": "Tất nhiên, không có bồn nước nào đủ lớn, và Sao Thổ cũng không có bề mặt rắn để nổi như một quả bóng.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Bồn nước tưởng tượng nứt vỡ vì quá nhỏ so với Sao Thổ, bề mặt hành tinh tan thành lớp khí xoáy; nhãn: CHỈ LÀ THÍ NGHIỆM TƯỞNG TƯỢNG.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Bồn nước tưởng tượng nứt vỡ vì quá nhỏ so với Sao Thổ, bề mặt hành tinh tan thành lớp khí xoáy; nhãn: CHỈ LÀ THÍ NGHIỆM TƯỞNG TƯỢNG.",
+      "start_sec": 26.6,
+      "t_start": 26.6,
+      "end_sec": 35.5,
+      "t_end": 35.5,
+      "duration_sec": 8.9
+    },
+    {
+      "beat": 6,
+      "section": "Khổng lồ không nặng đặc",
+      "narration_display": "Khổng lồ không có nghĩa là nặng đặc.",
+      "narration_tts": "Khổng lồ không có nghĩa là nặng đặc.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Sao Thổ khổng lồ đặt cạnh một khối đá nhỏ đặc chìm xuống nước, Sao Thổ vẫn nổi; dòng chữ chốt: KHỔNG LỒ KHÔNG CÓ NGHĨA LÀ NẶNG ĐẶC. Giữ khung cuối dứt khoát.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Sao Thổ khổng lồ đặt cạnh một khối đá nhỏ đặc chìm xuống nước, Sao Thổ vẫn nổi; dòng chữ chốt: KHỔNG LỒ KHÔNG CÓ NGHĨA LÀ NẶNG ĐẶC. Giữ khung cuối dứt khoát.",
+      "start_sec": 35.5,
+      "t_start": 35.5,
+      "end_sec": 38.5,
+      "t_end": 38.5,
+      "duration_sec": 3.0
+    }
+  ],
+  "full_script": "Hành tinh này thả vào nước sẽ nổi. Đó là Sao Thổ, hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước. Mật độ của nó chỉ khoảng 0,687 gam trên xăng ti mét khối, còn nước khoảng 1 gam. Vì Sao Thổ chủ yếu là hydro và heli trải trên một thể tích khổng lồ, dù lõi của nó rất đặc. Tất nhiên, không có bồn nước nào đủ lớn, và Sao Thổ cũng không có bề mặt rắn để nổi như một quả bóng. Khổng lồ không có nghĩa là nặng đặc.",
+  "full_script_tts": "Hành tinh này thả vào nước sẽ nổi. Đó là Sao Thổ, hành tinh duy nhất trong hệ Mặt Trời có mật độ trung bình thấp hơn nước. Mật độ của nó chỉ khoảng không phẩy sáu tám bảy gam trên xăng ti mét khối, còn nước khoảng một gam. Vì Sao Thổ chủ yếu là hydro và heli trải trên một thể tích khổng lồ, dù lõi của nó rất đặc. Tất nhiên, không có bồn nước nào đủ lớn, và Sao Thổ cũng không có bề mặt rắn để nổi như một quả bóng. Khổng lồ không có nghĩa là nặng đặc.",
+  "hook_title": "Hành tinh này thả vào nước sẽ nổi.",
+  "written_by": "writer",
+  "ref": "Scout #13097 slot mục tiêu 20/12 17:30; rules_movie_life M-22 v3.34",
+  "style": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, vùng an toàn tránh đáy, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "13097",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Slot là mục tiêu, không hứa lấp nếu chưa qua đủ cổng.",
+  "compliance_notes": [
+    "Hình ảnh thả vào nước là thí nghiệm tưởng tượng về mật độ trung bình, lời kể nói rõ không có bồn đủ lớn và không có bề mặt rắn.",
+    "Mật độ 0,687 g/cm3 giữ chữ 'khoảng', research kiểm lại.",
+    "M-22 v3.34: Short 18-45s, hook 2-3s đầu, một ý chính, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án/sách; không từ nhạy cảm; ghi rõ thí nghiệm tưởng tượng",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

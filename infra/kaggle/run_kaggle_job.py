@@ -88,6 +88,11 @@ def main() -> int:
         print(push.stdout.strip())
         combined = (push.stdout + "\n" + push.stderr).lower()
         if push.returncode != 0 or "kernel push error" in combined or "error:" in combined:
+            script_bytes = (stage / code_file).stat().st_size if (stage / code_file).is_file() else -1
+            print(
+                f"[kaggle_push_diag] kernel_id={kernel_id} title={title!r} script_bytes={script_bytes}",
+                file=sys.stderr,
+            )
             if push.stderr.strip():
                 print(push.stderr.strip(), file=sys.stderr)
             return push.returncode or 1

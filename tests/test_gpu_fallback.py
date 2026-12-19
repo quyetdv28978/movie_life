@@ -394,6 +394,177 @@ class TestGpuFallback(unittest.TestCase):
                 chk = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True, check=False)
                 self.assertEqual(chk.returncode, 0, f"node --check failed on {name}: {chk.stderr}")
 
+    def test_kaggle_inline_limit_rejects_large_bundle(self):
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td)
+            # Incompressible random bytes above INLINE_KAGGLE_PAYLOAD_BYTES
+            (stage / "big.bin").write_bytes(os.urandom(gf.INLINE_KAGGLE_PAYLOAD_BYTES + 65536))
+            with self.assertRaises(RuntimeError) as ctx:
+                gf.build_kaggle_bundle_script(stage)
+            self.assertIn("inline", str(ctx.exception).lower())
+            self.assertIn("SaveKernel", str(ctx.exception))
+
+    def test_kaggle_url_bootstrap_verifies_sha_and_fails_closed(self):
+        import http.server
+        import io as _io
+        import tarfile as _tarfile
+        import threading
+
+        buf = _io.BytesIO()
+        worker_code = b"import sys; print('bootstrap_worker_ok'); sys.exit(0)\n"
+        with _tarfile.open(fileobj=buf, mode="w:gz") as tf:
+            ti = _tarfile.TarInfo("run_batch_segments.py")
+            ti.size = len(worker_code)
+            tf.addfile(ti, _io.BytesIO(worker_code))
+        tar_bytes = buf.getvalue()
+        tar_sha = hashlib.sha256(tar_bytes).hexdigest()
+
+        seen_ua = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen_ua.append(self.headers.get("User-Agent"))
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(tar_bytes)))
+                self.end_headers()
+                self.wfile.write(tar_bytes)
+
+            def log_message(self, format, *args):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        port = srv.server_address[1]
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            url = f"http://127.0.0.1:{port}/m20_bundle.tar.gz"
+            ok_script = gf.build_kaggle_url_bootstrap_script(url, tar_sha, len(tar_bytes))
+            self.assertLess(len(ok_script.encode("utf-8")), 10 * 1024)
+            compile(ok_script, "kaggle_url_bootstrap.py", "exec")
+
+            with tempfile.TemporaryDirectory() as td:
+                def _sandbox(src: str, name: str) -> str:
+                    base = Path(td) / name
+                    return (
+                        src.replace('Path("/kaggle/working")', f'Path({str(base / "out")!r})')
+                        .replace('Path("/tmp/m20_kaggle_work")', f'Path({str(base / "work")!r})')
+                        .replace('Path("/tmp/m20_bundle.tar.gz")', f'Path({str(base / "bundle.tar.gz")!r})')
+                    )
+
+                sp = Path(td) / "ok.py"
+                sp.write_text(_sandbox(ok_script, "ok"), encoding="utf-8")
+                proc = subprocess.run([sys.executable, str(sp)], capture_output=True, text=True, check=False)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertIn("bootstrap_worker_ok", proc.stdout)
+                self.assertEqual(seen_ua[0], gf.KAGGLE_FETCH_USER_AGENT)
+
+                # SHA-256 mismatch must fail closed with rc=3 and batch_result.json ok=False
+                bad_sha_script = gf.build_kaggle_url_bootstrap_script(url, "0" * 64, len(tar_bytes))
+                bp = Path(td) / "bad_sha.py"
+                bp.write_text(_sandbox(bad_sha_script, "sha"), encoding="utf-8")
+                proc_sha = subprocess.run([sys.executable, str(bp)], capture_output=True, text=True, check=False)
+                self.assertEqual(proc_sha.returncode, 3)
+                br_sha = json.loads((Path(td) / "sha" / "out" / "batch_result.json").read_text(encoding="utf-8"))
+                self.assertFalse(br_sha["ok"])
+                self.assertIn("SHA-256 mismatch", br_sha["error"])
+
+                # Size mismatch must fail closed with rc=3 and batch_result.json ok=False
+                bad_sz_script = gf.build_kaggle_url_bootstrap_script(url, tar_sha, len(tar_bytes) + 1)
+                bs = Path(td) / "bad_sz.py"
+                bs.write_text(_sandbox(bad_sz_script, "sz"), encoding="utf-8")
+                proc_sz = subprocess.run([sys.executable, str(bs)], capture_output=True, text=True, check=False)
+                self.assertEqual(proc_sz.returncode, 3)
+                br_sz = json.loads((Path(td) / "sz" / "out" / "batch_result.json").read_text(encoding="utf-8"))
+                self.assertFalse(br_sz["ok"])
+                self.assertIn("size mismatch", br_sz["error"])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_render_segments_on_kaggle_offloads_large_and_cleans_up(self):
+        fake_mp4 = b"fake-mp4-large-kaggle"
+        fake_sha = hashlib.sha256(fake_mp4).hexdigest()
+        big_blob = os.urandom(gf.INLINE_KAGGLE_PAYLOAD_BYTES + 65536)
+        to_launch = [{"idx": 0, "seg_id": "beat01", "call_args": (0, {"id": "beat01", "html": "a.html", "duration": 4.0}, "9:16", 30, False, {}, {})}]
+
+        for should_fail in (False, True):
+            seen = {"published": 0, "cleaned": [], "script_len": None}
+
+            def fake_prepare(_s, d):
+                d.mkdir(parents=True, exist_ok=True)
+                return d
+
+            def fake_publish(raw_tar, _td):
+                seen["published"] += 1
+                return ("https://agents.meldtray.com/previews/deadbeef01234567/m20_bundle.tar.gz", hashlib.sha256(raw_tar).hexdigest(), "deadbeef01234567")
+
+            def fake_cleanup(token):
+                seen["cleaned"].append(token)
+
+            def fake_run(cmd, **_kw):
+                sp = Path(cmd[cmd.index("--script") + 1])
+                seen["script_len"] = sp.stat().st_size
+                if should_fail:
+                    return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="simulated failure")
+                out_dir = Path(cmd[cmd.index("--out-dir") + 1])
+                out_dir.mkdir(parents=True, exist_ok=True)
+                (out_dir / "beat01.mp4").write_bytes(fake_mp4)
+                (out_dir / "batch_result.json").write_text(json.dumps({
+                    "segments": [{"seg_index": 0, "seg_id": "beat01", "mp4_file": "beat01.mp4",
+                                  "mp4_sha256": fake_sha, "elapsed": 1.0, "renderer": "Tesla T4"}],
+                }), encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr="")
+
+            with tempfile.TemporaryDirectory() as td:
+                ks = Path(td) / "run_kaggle_job.py"
+                ks.write_text("# stub\n", encoding="utf-8")
+                with mock.patch.object(gf, "KAGGLE_SCRIPT", ks), \
+                        mock.patch.dict(os.environ, {"KAGGLE_API_TOKEN": "dry-run-token"}), \
+                        mock.patch.object(gf, "_publish_kaggle_bundle", side_effect=fake_publish), \
+                        mock.patch.object(gf, "_cleanup_published_bundle", side_effect=fake_cleanup), \
+                        mock.patch.object(gf.subprocess, "run", side_effect=fake_run):
+                    if should_fail:
+                        with self.assertRaises(RuntimeError):
+                            gf.render_segments_on_kaggle("ep_big", to_launch, {"a.bin": big_blob}, {}, fake_prepare)
+                    else:
+                        outcomes = gf.render_segments_on_kaggle("ep_big", to_launch, {"a.bin": big_blob}, {}, fake_prepare)
+                        self.assertEqual(outcomes[0]["sr"]["mp4_sha256"], fake_sha)
+            self.assertEqual(seen["published"], 1)
+            self.assertLess(seen["script_len"], 10 * 1024)
+            self.assertEqual(seen["cleaned"], ["deadbeef01234567"])
+
+    def test_render_segments_on_kaggle_small_bundle_stays_inline(self):
+        fake_mp4 = b"fake-mp4-small"
+        fake_sha = hashlib.sha256(fake_mp4).hexdigest()
+        to_launch = [{"idx": 0, "seg_id": "beat01", "call_args": (0, {"id": "beat01", "html": "a.html", "duration": 4.0}, "9:16", 30, False, {}, {})}]
+        seen = {"script_text": ""}
+
+        def fake_prepare(_s, d):
+            d.mkdir(parents=True, exist_ok=True)
+            return d
+
+        def fake_run(cmd, **_kw):
+            seen["script_text"] = Path(cmd[cmd.index("--script") + 1]).read_text(encoding="utf-8")
+            out_dir = Path(cmd[cmd.index("--out-dir") + 1])
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "beat01.mp4").write_bytes(fake_mp4)
+            (out_dir / "batch_result.json").write_text(json.dumps({
+                "segments": [{"seg_index": 0, "seg_id": "beat01", "mp4_file": "beat01.mp4",
+                              "mp4_sha256": fake_sha, "elapsed": 1.0, "renderer": "Tesla T4"}],
+            }), encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr="")
+
+        with tempfile.TemporaryDirectory() as td:
+            ks = Path(td) / "run_kaggle_job.py"
+            ks.write_text("# stub\n", encoding="utf-8")
+            with mock.patch.object(gf, "KAGGLE_SCRIPT", ks), \
+                    mock.patch.dict(os.environ, {"KAGGLE_API_TOKEN": "dry-run-token"}), \
+                    mock.patch.object(gf, "_publish_kaggle_bundle", side_effect=AssertionError("must not publish small bundle")), \
+                    mock.patch.object(gf.subprocess, "run", side_effect=fake_run):
+                outcomes = gf.render_segments_on_kaggle("ep_small", to_launch, {"a.html": b"<html></html>"}, {}, fake_prepare)
+        self.assertIn("PAYLOAD_B64", seen["script_text"])
+        self.assertEqual(outcomes[0]["sr"]["mp4_sha256"], fake_sha)
+
 
 if __name__ == "__main__":
     unittest.main()

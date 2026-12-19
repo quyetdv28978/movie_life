@@ -1,0 +1,186 @@
+{
+  "title": "Một con tàu nằm ngang, thương mại đứng hình",
+  "series": "Địa Kinh Tế",
+  "episode": "Short Ever Given 01",
+  "ep_id": "dia_kinh_te_ever_given_short_01",
+  "format": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 38.0,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 103,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Kuehne+Nagel / Lloyd's List",
+      "title": "Erratic actions of Suez Canal pilots cited as major factor in Ever Given grounding",
+      "url": "https://mykn.kuehne-nagel.com/news/article/erratic-actions-of-suez-canal-pilots-cited-as-14-Jul-2023",
+      "note": "Tóm tắt báo cáo điều tra Cơ quan Hàng hải Panama: Ever Given mắc cạn 23/3/2021 ở đoạn kênh một chiều, kênh đóng sáu ngày, hơn 400 tàu bị dồn lại. Kịch bản chỉ nói 'hàng trăm tàu' vì số tàu chờ lệch giữa nguồn, không dùng số thiệt hại."
+    },
+    {
+      "type": "reference",
+      "publisher": "MarineLink",
+      "title": "Ever Given: The Captain Has Command Of The Ship At All Times",
+      "url": "https://www.marinelink.com/news/ever-given-captain-command-ship-times-506596",
+      "note": "Đối chiếu: kênh Suez bị chặn sáu ngày từ 23 đến 29/3/2021, tàu nằm chắn ngang với mũi và đuôi mắc vào hai bờ kênh."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Kuehne+Nagel / Lloyd's List",
+      "title": "Erratic actions of Suez Canal pilots cited as major factor in Ever Given grounding",
+      "url": "https://mykn.kuehne-nagel.com/news/article/erratic-actions-of-suez-canal-pilots-cited-as-14-Jul-2023",
+      "note": "Tóm tắt báo cáo điều tra Cơ quan Hàng hải Panama: Ever Given mắc cạn 23/3/2021 ở đoạn kênh một chiều, kênh đóng sáu ngày, hơn 400 tàu bị dồn lại. Kịch bản chỉ nói 'hàng trăm tàu' vì số tàu chờ lệch giữa nguồn, không dùng số thiệt hại."
+    },
+    {
+      "type": "reference",
+      "publisher": "MarineLink",
+      "title": "Ever Given: The Captain Has Command Of The Ship At All Times",
+      "url": "https://www.marinelink.com/news/ever-given-captain-command-ship-times-506596",
+      "note": "Đối chiếu: kênh Suez bị chặn sáu ngày từ 23 đến 29/3/2021, tàu nằm chắn ngang với mũi và đuôi mắc vào hai bờ kênh."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Ever Given",
+      "original": "Ever Given",
+      "tts": "e-vờ ghi-vần"
+    },
+    {
+      "name": "Suez",
+      "original": "Suez",
+      "tts": "Xu-ê"
+    },
+    {
+      "name": "container",
+      "original": "container",
+      "tts": "công-ten-nơ"
+    }
+  ],
+  "narration_tts": "Một con tàu nằm ngang, thương mại đứng hình. Tháng ba năm hai nghìn không trăm hai mươi mốt, tàu container Ever Given mắc cạn và nằm chắn ngang kênh đào Suez. Kênh bị đóng sáu ngày, hàng trăm con tàu phải chờ ở hai đầu kênh. Chỉ một đoạn kênh hẹp, một con tàu khổng lồ, cũng đủ biến sự cố cục bộ thành tắc nghẽn toàn cầu. Hàng hóa chậm lại không phải vì thiếu tàu, mà vì mọi con tàu đều phải đi qua cùng một cổ chai. Kinh tế toàn cầu đôi khi chỉ hẹp bằng một con kênh.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tàu nằm ngang kênh",
+      "narration_display": "Một con tàu nằm ngang, thương mại đứng hình.",
+      "narration_tts": "Một con tàu nằm ngang, thương mại đứng hình.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bản đồ sơ đồ kênh đào nhìn từ trên cao: một tàu container khổng lồ nằm chắn ngang toàn bộ kênh, dòng tàu hai phía dừng lại; nhãn lớn: MỘT CON TÀU NẰM NGANG.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bản đồ sơ đồ kênh đào nhìn từ trên cao: một tàu container khổng lồ nằm chắn ngang toàn bộ kênh, dòng tàu hai phía dừng lại; nhãn lớn: MỘT CON TÀU NẰM NGANG.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.3,
+      "t_end": 3.3,
+      "duration_sec": 3.3
+    },
+    {
+      "beat": 2,
+      "section": "Mắc cạn ở Suez",
+      "narration_display": "Tháng 3 năm 2021, tàu container Ever Given mắc cạn và nằm chắn ngang kênh đào Suez.",
+      "narration_tts": "Tháng ba năm hai nghìn không trăm hai mươi mốt, tàu container Ever Given mắc cạn và nằm chắn ngang kênh đào Suez.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Bản đồ sơ đồ thu vào đoạn kênh hẹp phía nam, tàu Ever Given xoay ngang mũi chạm bờ này đuôi chạm bờ kia; nhãn: EVER GIVEN MẮC CẠN Ở SUEZ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Bản đồ sơ đồ thu vào đoạn kênh hẹp phía nam, tàu Ever Given xoay ngang mũi chạm bờ này đuôi chạm bờ kia; nhãn: EVER GIVEN MẮC CẠN Ở SUEZ.",
+      "start_sec": 3.3,
+      "t_start": 3.3,
+      "end_sec": 11.8,
+      "t_end": 11.8,
+      "duration_sec": 8.5
+    },
+    {
+      "beat": 3,
+      "section": "Kênh đóng sáu ngày",
+      "narration_display": "Kênh bị đóng sáu ngày, hàng trăm con tàu phải chờ ở hai đầu kênh.",
+      "narration_tts": "Kênh bị đóng sáu ngày, hàng trăm con tàu phải chờ ở hai đầu kênh.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Lịch sáu ngày lật nhanh trên nền hàng tàu xếp dài hai đầu kênh, đồng hồ chờ quay; nhãn: KÊNH ĐÓNG SÁU NGÀY. Không ghi số tàu cụ thể.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Lịch sáu ngày lật nhanh trên nền hàng tàu xếp dài hai đầu kênh, đồng hồ chờ quay; nhãn: KÊNH ĐÓNG SÁU NGÀY. Không ghi số tàu cụ thể.",
+      "start_sec": 11.8,
+      "t_start": 11.8,
+      "end_sec": 17.4,
+      "t_end": 17.4,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 4,
+      "section": "Sự cố thành tắc nghẽn",
+      "narration_display": "Chỉ một đoạn kênh hẹp, một con tàu khổng lồ, cũng đủ biến sự cố cục bộ thành tắc nghẽn toàn cầu.",
+      "narration_tts": "Chỉ một đoạn kênh hẹp, một con tàu khổng lồ, cũng đủ biến sự cố cục bộ thành tắc nghẽn toàn cầu.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Camera lùi từ đoạn kênh hẹp ra bản đồ tuyến hàng hải nối châu Á với châu Âu, các tuyến đều dồn về điểm nghẽn duy nhất.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Camera lùi từ đoạn kênh hẹp ra bản đồ tuyến hàng hải nối châu Á với châu Âu, các tuyến đều dồn về điểm nghẽn duy nhất.",
+      "start_sec": 17.4,
+      "t_start": 17.4,
+      "end_sec": 25.5,
+      "t_end": 25.5,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 5,
+      "section": "Cùng một cổ chai",
+      "narration_display": "Hàng hóa chậm lại không phải vì thiếu tàu, mà vì mọi con tàu đều phải đi qua cùng một cổ chai.",
+      "narration_tts": "Hàng hóa chậm lại không phải vì thiếu tàu, mà vì mọi con tàu đều phải đi qua cùng một cổ chai.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Nhiều tàu chở hàng dồn vào cổ chai hình phễu duy nhất, hàng hóa xếp hàng chờ qua; nhãn: CÙNG MỘT CỔ CHAI.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Nhiều tàu chở hàng dồn vào cổ chai hình phễu duy nhất, hàng hóa xếp hàng chờ qua; nhãn: CÙNG MỘT CỔ CHAI.",
+      "start_sec": 25.5,
+      "t_start": 25.5,
+      "end_sec": 33.6,
+      "t_end": 33.6,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 6,
+      "section": "Hẹp bằng một kênh",
+      "narration_display": "Kinh tế toàn cầu đôi khi chỉ hẹp bằng một con kênh.",
+      "narration_tts": "Kinh tế toàn cầu đôi khi chỉ hẹp bằng một con kênh.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Quả địa cầu thu nhỏ dần thành một đoạn kênh hẹp duy nhất còn sáng; dòng chữ chốt: KINH TẾ TOÀN CẦU HẸP BẰNG MỘT CON KÊNH. Giữ khung cuối dứt khoát.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Quả địa cầu thu nhỏ dần thành một đoạn kênh hẹp duy nhất còn sáng; dòng chữ chốt: KINH TẾ TOÀN CẦU HẸP BẰNG MỘT CON KÊNH. Giữ khung cuối dứt khoát.",
+      "start_sec": 33.6,
+      "t_start": 33.6,
+      "end_sec": 38.0,
+      "t_end": 38.0,
+      "duration_sec": 4.4
+    }
+  ],
+  "full_script": "Một con tàu nằm ngang, thương mại đứng hình. Tháng 3 năm 2021, tàu container Ever Given mắc cạn và nằm chắn ngang kênh đào Suez. Kênh bị đóng sáu ngày, hàng trăm con tàu phải chờ ở hai đầu kênh. Chỉ một đoạn kênh hẹp, một con tàu khổng lồ, cũng đủ biến sự cố cục bộ thành tắc nghẽn toàn cầu. Hàng hóa chậm lại không phải vì thiếu tàu, mà vì mọi con tàu đều phải đi qua cùng một cổ chai. Kinh tế toàn cầu đôi khi chỉ hẹp bằng một con kênh.",
+  "full_script_tts": "Một con tàu nằm ngang, thương mại đứng hình. Tháng ba năm hai nghìn không trăm hai mươi mốt, tàu container Ever Given mắc cạn và nằm chắn ngang kênh đào Suez. Kênh bị đóng sáu ngày, hàng trăm con tàu phải chờ ở hai đầu kênh. Chỉ một đoạn kênh hẹp, một con tàu khổng lồ, cũng đủ biến sự cố cục bộ thành tắc nghẽn toàn cầu. Hàng hóa chậm lại không phải vì thiếu tàu, mà vì mọi con tàu đều phải đi qua cùng một cổ chai. Kinh tế toàn cầu đôi khi chỉ hẹp bằng một con kênh.",
+  "hook_title": "Một con tàu nằm ngang, thương mại đứng hình.",
+  "written_by": "writer",
+  "ref": "Scout #13096 slot mục tiêu 20/12 17:30; rules_movie_life M-22 v3.34",
+  "style": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "13096",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Slot là mục tiêu, không hứa lấp nếu chưa qua đủ cổng.",
+  "compliance_notes": [
+    "Không dùng số thiệt hại kinh tế vì báo chí ước tính lệch nhau; chỉ dùng mốc đóng kênh sáu ngày đã đối chiếu hai nguồn.",
+    "Số tàu chờ lệch giữa nguồn (gần 400 / hơn 400) nên lời kể chỉ nói 'hàng trăm', research chốt nếu muốn thêm số.",
+    "M-22 v3.34: Short 18-45s, hook 2-3s đầu, một ý chính, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án/sách; không số thiệt hại chưa đối chiếu; bản đồ sơ đồ không biên giới tranh chấp",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

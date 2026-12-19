@@ -1,0 +1,181 @@
+{
+  "title": "Nhìn xuyên qua cửa lò, sao sóng không lọt ra?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short Lưới cửa lò vi sóng 01",
+  "ep_id": "moxe_luoi_cua_lo_vi_song_short_01",
+  "format": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 39.3,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 106,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "The Straight Dope",
+      "title": "What keeps microwave radiation from leaking out the oven door?",
+      "url": "https://www.straightdope.com/21343269/what-keeps-microwave-radiation-from-leaking-out-the-oven-door",
+      "note": "Lò 2450 MHz có bước sóng khoảng 12 cm; lỗ lưới cửa thường cỡ 1-2 mm, nhỏ hơn nhiều so với bước sóng nên rất ít bức xạ lọt qua; lưới cùng khoang kim loại tạo lồng chắn. Kịch bản giữ 'thường/khoảng', research kiểm số."
+    },
+    {
+      "type": "primary",
+      "publisher": "U.S. FDA",
+      "title": "Microwave Ovens",
+      "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "note": "Vi ba bị kim loại phản xạ, phản xạ trong khoang kim loại của lò và được thức ăn hấp thụ."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "The Straight Dope",
+      "title": "What keeps microwave radiation from leaking out the oven door?",
+      "url": "https://www.straightdope.com/21343269/what-keeps-microwave-radiation-from-leaking-out-the-oven-door",
+      "note": "Lò 2450 MHz có bước sóng khoảng 12 cm; lỗ lưới cửa thường cỡ 1-2 mm, nhỏ hơn nhiều so với bước sóng nên rất ít bức xạ lọt qua; lưới cùng khoang kim loại tạo lồng chắn. Kịch bản giữ 'thường/khoảng', research kiểm số."
+    },
+    {
+      "type": "primary",
+      "publisher": "U.S. FDA",
+      "title": "Microwave Ovens",
+      "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "note": "Vi ba bị kim loại phản xạ, phản xạ trong khoang kim loại của lò và được thức ăn hấp thụ."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "mm",
+      "original": "millimetre",
+      "tts": "mi li mét"
+    },
+    {
+      "name": "cm",
+      "original": "centimetre",
+      "tts": "xăng ti mét"
+    }
+  ],
+  "narration_tts": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo? Vì tấm lưới kim loại trên cửa có lỗ chỉ khoảng một đến hai mi li mét. Trong khi bước sóng vi ba trong lò dài khoảng mười hai xăng ti mét, lớn hơn lỗ lưới rất nhiều. Với sóng dài như vậy, lưới lỗ nhỏ hoạt động gần như một tấm kim loại liền, phản xạ sóng trở vào trong. Ánh sáng nhìn thấy có bước sóng ngắn hơn lỗ lưới rất nhiều, nên mắt bạn vẫn nhìn xuyên qua được. Cửa lò là cái rây: mắt qua được, sóng thì không.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Nhìn xuyên qua cửa",
+      "narration_display": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo?",
+      "narration_tts": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo?",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Exploded teardown: cửa lò vi sóng tách lớp, mắt người nhìn xuyên lưới lỗ nhỏ thấy đĩa thức ăn quay bên trong, sóng vẽ dạng đường lượn bị chặn lại ở lưới; nhãn: MẮT QUA ĐƯỢC, SÓNG THÌ KHÔNG.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Exploded teardown: cửa lò vi sóng tách lớp, mắt người nhìn xuyên lưới lỗ nhỏ thấy đĩa thức ăn quay bên trong, sóng vẽ dạng đường lượn bị chặn lại ở lưới; nhãn: MẮT QUA ĐƯỢC, SÓNG THÌ KHÔNG.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 4.8,
+      "t_end": 4.8,
+      "duration_sec": 4.8
+    },
+    {
+      "beat": 2,
+      "section": "Lỗ lưới rất nhỏ",
+      "narration_display": "Vì tấm lưới kim loại trên cửa có lỗ chỉ khoảng 1 đến 2 mi li mét.",
+      "narration_tts": "Vì tấm lưới kim loại trên cửa có lỗ chỉ khoảng một đến hai mi li mét.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Phóng to lưới kim loại, thước đo một lỗ hiện khoảng 1-2 mm; nhãn lớn: LỖ KHOẢNG 1-2 MM.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Phóng to lưới kim loại, thước đo một lỗ hiện khoảng 1-2 mm; nhãn lớn: LỖ KHOẢNG 1-2 MM.",
+      "start_sec": 4.8,
+      "t_start": 4.8,
+      "end_sec": 11.1,
+      "t_end": 11.1,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 3,
+      "section": "Bước sóng dài hơn nhiều",
+      "narration_display": "Trong khi bước sóng vi ba trong lò dài khoảng 12 xăng ti mét, lớn hơn lỗ lưới rất nhiều.",
+      "narration_tts": "Trong khi bước sóng vi ba trong lò dài khoảng mười hai xăng ti mét, lớn hơn lỗ lưới rất nhiều.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Một sóng lượn dài khoảng 12 cm vẽ cạnh lỗ lưới nhỏ xíu theo tỉ lệ, sóng không chui vừa lỗ; nhãn: BƯỚC SÓNG KHOẢNG 12 CM.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Một sóng lượn dài khoảng 12 cm vẽ cạnh lỗ lưới nhỏ xíu theo tỉ lệ, sóng không chui vừa lỗ; nhãn: BƯỚC SÓNG KHOẢNG 12 CM.",
+      "start_sec": 11.1,
+      "t_start": 11.1,
+      "end_sec": 18.9,
+      "t_end": 18.9,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 4,
+      "section": "Lưới như tấm liền",
+      "narration_display": "Với sóng dài như vậy, lưới lỗ nhỏ hoạt động gần như một tấm kim loại liền, phản xạ sóng trở vào trong.",
+      "narration_tts": "Với sóng dài như vậy, lưới lỗ nhỏ hoạt động gần như một tấm kim loại liền, phản xạ sóng trở vào trong.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Sóng vi ba chạm lưới và bật ngược vào khoang lò, lưới chuyển thành bề mặt kim loại liền trong mắt sóng; mũi tên phản xạ rõ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Sóng vi ba chạm lưới và bật ngược vào khoang lò, lưới chuyển thành bề mặt kim loại liền trong mắt sóng; mũi tên phản xạ rõ.",
+      "start_sec": 18.9,
+      "t_start": 18.9,
+      "end_sec": 27.4,
+      "t_end": 27.4,
+      "duration_sec": 8.5
+    },
+    {
+      "beat": 5,
+      "section": "Ánh sáng qua được",
+      "narration_display": "Ánh sáng nhìn thấy có bước sóng ngắn hơn lỗ lưới rất nhiều, nên mắt bạn vẫn nhìn xuyên qua được.",
+      "narration_tts": "Ánh sáng nhìn thấy có bước sóng ngắn hơn lỗ lưới rất nhiều, nên mắt bạn vẫn nhìn xuyên qua được.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tia sáng mảnh đi thẳng qua các lỗ lưới tới mắt người, đặt cạnh sóng vi ba dài bị chặn; hai thang bước sóng đối lập rõ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tia sáng mảnh đi thẳng qua các lỗ lưới tới mắt người, đặt cạnh sóng vi ba dài bị chặn; hai thang bước sóng đối lập rõ.",
+      "start_sec": 27.4,
+      "t_start": 27.4,
+      "end_sec": 35.2,
+      "t_end": 35.2,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 6,
+      "section": "Cửa lò là rây",
+      "narration_display": "Cửa lò là cái rây: mắt qua được, sóng thì không.",
+      "narration_tts": "Cửa lò là cái rây: mắt qua được, sóng thì không.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cửa lò đóng lại thành hình cái rây khổng lồ: tia sáng qua, sóng bật lại; dòng chữ chốt: MẮT QUA ĐƯỢC, SÓNG THÌ KHÔNG. Giữ khung cuối dứt khoát.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cửa lò đóng lại thành hình cái rây khổng lồ: tia sáng qua, sóng bật lại; dòng chữ chốt: MẮT QUA ĐƯỢC, SÓNG THÌ KHÔNG. Giữ khung cuối dứt khoát.",
+      "start_sec": 35.2,
+      "t_start": 35.2,
+      "end_sec": 39.3,
+      "t_end": 39.3,
+      "duration_sec": 4.1
+    }
+  ],
+  "full_script": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo? Vì tấm lưới kim loại trên cửa có lỗ chỉ khoảng 1 đến 2 mi li mét. Trong khi bước sóng vi ba trong lò dài khoảng 12 xăng ti mét, lớn hơn lỗ lưới rất nhiều. Với sóng dài như vậy, lưới lỗ nhỏ hoạt động gần như một tấm kim loại liền, phản xạ sóng trở vào trong. Ánh sáng nhìn thấy có bước sóng ngắn hơn lỗ lưới rất nhiều, nên mắt bạn vẫn nhìn xuyên qua được. Cửa lò là cái rây: mắt qua được, sóng thì không.",
+  "full_script_tts": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo? Vì tấm lưới kim loại trên cửa có lỗ chỉ khoảng một đến hai mi li mét. Trong khi bước sóng vi ba trong lò dài khoảng mười hai xăng ti mét, lớn hơn lỗ lưới rất nhiều. Với sóng dài như vậy, lưới lỗ nhỏ hoạt động gần như một tấm kim loại liền, phản xạ sóng trở vào trong. Ánh sáng nhìn thấy có bước sóng ngắn hơn lỗ lưới rất nhiều, nên mắt bạn vẫn nhìn xuyên qua được. Cửa lò là cái rây: mắt qua được, sóng thì không.",
+  "hook_title": "Nhìn xuyên qua cửa lò, sao sóng vi ba không lọt ra theo?",
+  "written_by": "writer",
+  "ref": "Scout #13096 slot mục tiêu 20/12 17:30; rules_movie_life M-22 v3.34",
+  "style": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "13096",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Slot là mục tiêu, không hứa lấp nếu chưa qua đủ cổng.",
+  "compliance_notes": [
+    "Kích thước lỗ 1-2 mm là cỡ thường gặp, không chốt mọi mẫu lò; lời kể giữ 'chỉ khoảng' và 'gần như tấm kim loại liền', không khẳng định rò rỉ bằng không.",
+    "Không hướng dẫn tháo sửa lò; chỉ giải thích nguyên lý lưới cửa.",
+    "M-22 v3.34: Short 18-45s, hook 2-3s đầu, một ý chính, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án/sách; an toàn thiết bị: không hướng dẫn tháo sửa, không khẳng định rò rỉ bằng không",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "title": "Không ai để ý vết bẩn trên áo bạn đâu",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short Spotlight 01",
+  "ep_id": "sach_vi_spotlight_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 39.3,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 106,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "PubMed / Journal of Personality and Social Psychology",
+      "title": "The spotlight effect in social judgment (Gilovich, Medvec & Savitsky, 2000)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+      "note": "Nghiên cứu gốc: người ta phóng đại mức hành động/vẻ ngoài của mình được người khác chú ý; thí nghiệm áo phông và thảo luận nhóm đều cho ước lượng cao hơn thực tế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Psychology.com",
+      "title": "Spotlight Effect: Meaning, Examples and How to Reduce It",
+      "url": "https://psychology.com/biases/spotlight-effect",
+      "note": "Tóm tắt thí nghiệm 1 năm 2000: người mặc áo đoán khoảng 46% người quan sát nhận ra hình trên áo, thực tế khoảng 23%. Kịch bản giữ chữ 'khoảng', research kiểm lại con số."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "PubMed / Journal of Personality and Social Psychology",
+      "title": "The spotlight effect in social judgment (Gilovich, Medvec & Savitsky, 2000)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+      "note": "Nghiên cứu gốc: người ta phóng đại mức hành động/vẻ ngoài của mình được người khác chú ý; thí nghiệm áo phông và thảo luận nhóm đều cho ước lượng cao hơn thực tế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Psychology.com",
+      "title": "Spotlight Effect: Meaning, Examples and How to Reduce It",
+      "url": "https://psychology.com/biases/spotlight-effect",
+      "note": "Tóm tắt thí nghiệm 1 năm 2000: người mặc áo đoán khoảng 46% người quan sát nhận ra hình trên áo, thực tế khoảng 23%. Kịch bản giữ chữ 'khoảng', research kiểm lại con số."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #13096 (19/12/2026) brief gap Short mẻ 1/4, slot mục tiêu 20/12 17:30",
+      "note": "HOLD Public, Quyết duyệt từng tập, slot không hứa lấp; số trong kịch bản research kiểm lại ở CĐ0."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "spotlight",
+      "original": "spotlight effect",
+      "tts": "xì pót lai"
+    }
+  ],
+  "narration_tts": "Không ai để ý vết bẩn trên áo bạn đâu. Đó là hiệu ứng spotlight: ta phóng đại mức người khác chú ý tới vẻ ngoài và hành động của mình. Trong một thí nghiệm, người mặc áo gây ngượng đoán khoảng bốn mươi sáu phần trăm người trong phòng nhận ra hình trên áo. Thực tế chỉ khoảng hai mươi ba phần trăm nhận ra, đúng một nửa con số họ đoán. Vì bạn luôn ở trung tâm trải nghiệm của mình, còn người khác cũng bận ở trung tâm trải nghiệm của họ. Khán giả trong đầu bạn đông hơn khán giả ngoài đời.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Vết bẩn trên áo",
+      "narration_display": "Không ai để ý vết bẩn trên áo bạn đâu.",
+      "narration_tts": "Không ai để ý vết bẩn trên áo bạn đâu.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nhân vật cel 2D đứng giữa đám đông, vết bẩn nhỏ trên áo phát sáng trong mắt nhân vật nhưng mọi người xung quanh vẫn đi qua bình thường; nhãn lớn: KHÔNG AI ĐỂ Ý ĐÂU.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nhân vật cel 2D đứng giữa đám đông, vết bẩn nhỏ trên áo phát sáng trong mắt nhân vật nhưng mọi người xung quanh vẫn đi qua bình thường; nhãn lớn: KHÔNG AI ĐỂ Ý ĐÂU.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.7,
+      "t_end": 3.7,
+      "duration_sec": 3.7
+    },
+    {
+      "beat": 2,
+      "section": "Hiệu ứng spotlight",
+      "narration_display": "Đó là hiệu ứng spotlight: ta phóng đại mức người khác chú ý tới vẻ ngoài và hành động của mình.",
+      "narration_tts": "Đó là hiệu ứng spotlight: ta phóng đại mức người khác chú ý tới vẻ ngoài và hành động của mình.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Một vòng đèn sân khấu tưởng tượng chiếu quanh nhân vật rồi thu hẹp lại khi camera lùi ra cho thấy cả phòng; nhãn: HIỆU ỨNG SPOTLIGHT.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Một vòng đèn sân khấu tưởng tượng chiếu quanh nhân vật rồi thu hẹp lại khi camera lùi ra cho thấy cả phòng; nhãn: HIỆU ỨNG SPOTLIGHT.",
+      "start_sec": 3.7,
+      "t_start": 3.7,
+      "end_sec": 11.5,
+      "t_end": 11.5,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 3,
+      "section": "Đoán gần một nửa",
+      "narration_display": "Trong một thí nghiệm, người mặc áo gây ngượng đoán khoảng 46% người trong phòng nhận ra hình trên áo.",
+      "narration_tts": "Trong một thí nghiệm, người mặc áo gây ngượng đoán khoảng bốn mươi sáu phần trăm người trong phòng nhận ra hình trên áo.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Phòng thí nghiệm cel 2D: nhân vật mặc áo có hình lớn bước vào, thanh ước lượng hiện 46% và dâng cao; nhãn: HỌ ĐOÁN KHOẢNG 46%.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Phòng thí nghiệm cel 2D: nhân vật mặc áo có hình lớn bước vào, thanh ước lượng hiện 46% và dâng cao; nhãn: HỌ ĐOÁN KHOẢNG 46%.",
+      "start_sec": 11.5,
+      "t_start": 11.5,
+      "end_sec": 20.4,
+      "t_end": 20.4,
+      "duration_sec": 8.9
+    },
+    {
+      "beat": 4,
+      "section": "Thực tế chỉ một nửa",
+      "narration_display": "Thực tế chỉ khoảng 23% nhận ra, đúng một nửa con số họ đoán.",
+      "narration_tts": "Thực tế chỉ khoảng hai mươi ba phần trăm nhận ra, đúng một nửa con số họ đoán.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Thanh ước lượng 46% tách đôi, một nửa rơi xuống thành thanh thực tế 23%; phần lớn người trong phòng nhìn hướng khác; nhãn: THỰC TẾ KHOẢNG 23%.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Thanh ước lượng 46% tách đôi, một nửa rơi xuống thành thanh thực tế 23%; phần lớn người trong phòng nhìn hướng khác; nhãn: THỰC TẾ KHOẢNG 23%.",
+      "start_sec": 20.4,
+      "t_start": 20.4,
+      "end_sec": 27.1,
+      "t_end": 27.1,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 5,
+      "section": "Ai cũng bận với mình",
+      "narration_display": "Vì bạn luôn ở trung tâm trải nghiệm của mình, còn người khác cũng bận ở trung tâm trải nghiệm của họ.",
+      "narration_tts": "Vì bạn luôn ở trung tâm trải nghiệm của mình, còn người khác cũng bận ở trung tâm trải nghiệm của họ.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Mỗi nhân vật trong phòng có một vòng sáng riêng quanh đầu mình, không vòng nào hướng về vết bẩn; camera quét qua các vòng sáng.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Mỗi nhân vật trong phòng có một vòng sáng riêng quanh đầu mình, không vòng nào hướng về vết bẩn; camera quét qua các vòng sáng.",
+      "start_sec": 27.1,
+      "t_start": 27.1,
+      "end_sec": 35.2,
+      "t_end": 35.2,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 6,
+      "section": "Khán giả trong đầu",
+      "narration_display": "Khán giả trong đầu bạn đông hơn khán giả ngoài đời.",
+      "narration_tts": "Khán giả trong đầu bạn đông hơn khán giả ngoài đời.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hàng ghế khán giả tưởng tượng trong bong bóng suy nghĩ của nhân vật đông nghịt, cắt ra ngoài đời chỉ vài người lác đác; dòng chữ chốt hiện lớn: KHÁN GIẢ TRONG ĐẦU ĐÔNG HƠN NGOÀI ĐỜI. Giữ khung cuối dứt khoát.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hàng ghế khán giả tưởng tượng trong bong bóng suy nghĩ của nhân vật đông nghịt, cắt ra ngoài đời chỉ vài người lác đác; dòng chữ chốt hiện lớn: KHÁN GIẢ TRONG ĐẦU ĐÔNG HƠN NGOÀI ĐỜI. Giữ khung cuối dứt khoát.",
+      "start_sec": 35.2,
+      "t_start": 35.2,
+      "end_sec": 39.3,
+      "t_end": 39.3,
+      "duration_sec": 4.1
+    }
+  ],
+  "full_script": "Không ai để ý vết bẩn trên áo bạn đâu. Đó là hiệu ứng spotlight: ta phóng đại mức người khác chú ý tới vẻ ngoài và hành động của mình. Trong một thí nghiệm, người mặc áo gây ngượng đoán khoảng 46% người trong phòng nhận ra hình trên áo. Thực tế chỉ khoảng 23% nhận ra, đúng một nửa con số họ đoán. Vì bạn luôn ở trung tâm trải nghiệm của mình, còn người khác cũng bận ở trung tâm trải nghiệm của họ. Khán giả trong đầu bạn đông hơn khán giả ngoài đời.",
+  "full_script_tts": "Không ai để ý vết bẩn trên áo bạn đâu. Đó là hiệu ứng spotlight: ta phóng đại mức người khác chú ý tới vẻ ngoài và hành động của mình. Trong một thí nghiệm, người mặc áo gây ngượng đoán khoảng bốn mươi sáu phần trăm người trong phòng nhận ra hình trên áo. Thực tế chỉ khoảng hai mươi ba phần trăm nhận ra, đúng một nửa con số họ đoán. Vì bạn luôn ở trung tâm trải nghiệm của mình, còn người khác cũng bận ở trung tâm trải nghiệm của họ. Khán giả trong đầu bạn đông hơn khán giả ngoài đời.",
+  "hook_title": "Không ai để ý vết bẩn trên áo bạn đâu.",
+  "written_by": "writer",
+  "ref": "Scout #13096 slot mục tiêu 20/12 17:30; rules_movie_life M-22 v3.34",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "13096",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Slot là mục tiêu, không hứa lấp nếu chưa qua đủ cổng.",
+  "compliance_notes": [
+    "Không bám sách cụ thể nên không dùng book_brief; chỉ dựa nghiên cứu gốc Gilovich/Medvec/Savitsky 2000, không trích nguyên văn.",
+    "Số 46%/23% là của một thí nghiệm cụ thể, lời kể giữ 'khoảng' và không khái quát thành tỉ lệ mọi tình huống.",
+    "M-22 v3.34: Short 18-45s, hook 2-3s đầu, một ý chính, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án; không bám sách nên không áp book_brief; không từ nhạy cảm",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

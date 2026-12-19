@@ -1,0 +1,140 @@
+{
+  "title": "Nút Reply All",
+  "series": "Que Văn Phòng",
+  "episode": "Short 01",
+  "ep_id": "que_van_phong_reply_all_short_01",
+  "format": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "duration_sec": 37.4,
+  "duration_target_s": 37,
+  "target_word_count": 101,
+  "actual_word_count": 101,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS tiendat",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098 + chuẩn v3.33 Que Văn Phòng",
+      "note": "Hài công sở hư cấu ngôi Tôi, cấm chữ Nhân vật/Người này trong narration_tts, không số liệu thống kê, không sao chép nhân vật/kịch bản mẫu."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098 + chuẩn v3.33 Que Văn Phòng",
+      "note": "Hài công sở hư cấu ngôi Tôi, cấm chữ Nhân vật/Người này trong narration_tts, không số liệu thống kê, không sao chép nhân vật/kịch bản mẫu."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Reply All",
+      "original": "Reply All",
+      "tts": "Ri-plai Ôn"
+    }
+  ],
+  "narration_tts": "Một nút bấm, cả công ty đọc thư của tôi. Tôi chỉ định than với đứa bạn cùng bàn: họp này chán quá, sếp nói vòng vo như mê cung. Rồi tôi bấm Reply All. Thư bay tới toàn thể công ty, kèm luôn cả sếp trong danh sách nhận. Ba phút sau, cả phòng đọc thư của tôi chăm chú hơn bất kỳ báo cáo nào tôi từng nộp. Sếp trả lời cũng bằng Reply All: cảm ơn góp ý, mai họp tiếp để rút kinh nghiệm. Reply All: nơi một câu than biến thành thông báo toàn công ty.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Một nút bấm",
+      "narration_display": "Một nút bấm, cả công ty đọc thư của tôi.",
+      "narration_tts": "Một nút bấm, cả công ty đọc thư của tôi.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Màn hình email phóng lớn, con trỏ Đầu Tròn cà vạt đỏ bấm nút REPLY ALL phát sáng đỏ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Màn hình email phóng lớn, con trỏ Đầu Tròn cà vạt đỏ bấm nút REPLY ALL phát sáng đỏ.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.7,
+      "t_end": 3.7,
+      "duration_sec": 3.7
+    },
+    {
+      "beat": 2,
+      "section": "Than nhầm địa chỉ",
+      "narration_display": "Tôi chỉ định than với đứa bạn cùng bàn: họp này chán quá, sếp nói vòng vo như mê cung.",
+      "narration_tts": "Tôi chỉ định than với đứa bạn cùng bàn: họp này chán quá, sếp nói vòng vo như mê cung.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Đầu Tròn gõ thư, bong bóng than thở hiện trên đầu, bạn cùng bàn ở bàn bên cạnh gật gù.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Đầu Tròn gõ thư, bong bóng than thở hiện trên đầu, bạn cùng bàn ở bàn bên cạnh gật gù.",
+      "start_sec": 3.7,
+      "t_start": 3.7,
+      "end_sec": 11.1,
+      "t_end": 11.1,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 3,
+      "section": "Gửi cho toàn thể",
+      "narration_display": "Rồi tôi bấm Reply All. Thư bay tới toàn thể công ty, kèm luôn cả sếp trong danh sách nhận.",
+      "narration_tts": "Rồi tôi bấm Reply All. Thư bay tới toàn thể công ty, kèm luôn cả sếp trong danh sách nhận.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Hàng trăm phong bì bay khắp văn phòng Làn B v331_glb, một phong bì đáp thẳng lên bàn sếp.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Hàng trăm phong bì bay khắp văn phòng Làn B v331_glb, một phong bì đáp thẳng lên bàn sếp.",
+      "start_sec": 11.1,
+      "t_start": 11.1,
+      "end_sec": 18.5,
+      "t_end": 18.5,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 4,
+      "section": "Cả phòng đọc thư",
+      "narration_display": "Ba phút sau, cả phòng đọc thư của tôi chăm chú hơn bất kỳ báo cáo nào tôi từng nộp.",
+      "narration_tts": "Ba phút sau, cả phòng đọc thư của tôi chăm chú hơn bất kỳ báo cáo nào tôi từng nộp.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Dãy bàn làm việc, mọi màn hình cùng hiện một lá thư, đầu người quay về phía tôi.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Dãy bàn làm việc, mọi màn hình cùng hiện một lá thư, đầu người quay về phía tôi.",
+      "start_sec": 18.5,
+      "t_start": 18.5,
+      "end_sec": 25.9,
+      "t_end": 25.9,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 5,
+      "section": "Sếp trả lời chung",
+      "narration_display": "Sếp trả lời cũng bằng Reply All: cảm ơn góp ý, mai họp tiếp để rút kinh nghiệm.",
+      "narration_tts": "Sếp trả lời cũng bằng Reply All: cảm ơn góp ý, mai họp tiếp để rút kinh nghiệm.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Bong bóng thư của sếp phóng lớn che nửa màn hình, Đầu Tròn đứng chết lặng, cà vạt đỏ rũ xuống.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Bong bóng thư của sếp phóng lớn che nửa màn hình, Đầu Tròn đứng chết lặng, cà vạt đỏ rũ xuống.",
+      "start_sec": 25.9,
+      "t_start": 25.9,
+      "end_sec": 32.6,
+      "t_end": 32.6,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 6,
+      "section": "Thông báo toàn công ty",
+      "narration_display": "Reply All: nơi một câu than biến thành thông báo toàn công ty.",
+      "narration_tts": "Reply All: nơi một câu than biến thành thông báo toàn công ty.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Loa phát thanh công ty phát lá thư, Đầu Tròn đội mũ giấy che mặt; nhãn chốt REPLY ALL.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Loa phát thanh công ty phát lá thư, Đầu Tròn đội mũ giấy che mặt; nhãn chốt REPLY ALL.",
+      "start_sec": 32.6,
+      "t_start": 32.6,
+      "end_sec": 37.4,
+      "t_end": 37.4,
+      "duration_sec": 4.8
+    }
+  ],
+  "full_script": "Một nút bấm, cả công ty đọc thư của tôi. Tôi chỉ định than với đứa bạn cùng bàn: họp này chán quá, sếp nói vòng vo như mê cung. Rồi tôi bấm Reply All. Thư bay tới toàn thể công ty, kèm luôn cả sếp trong danh sách nhận. Ba phút sau, cả phòng đọc thư của tôi chăm chú hơn bất kỳ báo cáo nào tôi từng nộp. Sếp trả lời cũng bằng Reply All: cảm ơn góp ý, mai họp tiếp để rút kinh nghiệm. Reply All: nơi một câu than biến thành thông báo toàn công ty.",
+  "full_script_tts": "Một nút bấm, cả công ty đọc thư của tôi. Tôi chỉ định than với đứa bạn cùng bàn: họp này chán quá, sếp nói vòng vo như mê cung. Rồi tôi bấm Reply All. Thư bay tới toàn thể công ty, kèm luôn cả sếp trong danh sách nhận. Ba phút sau, cả phòng đọc thư của tôi chăm chú hơn bất kỳ báo cáo nào tôi từng nộp. Sếp trả lời cũng bằng Reply All: cảm ơn góp ý, mai họp tiếp để rút kinh nghiệm. Reply All: nơi một câu than biến thành thông báo toàn công ty.",
+  "hook_title": "Một nút bấm, cả công ty đọc thư của tôi.",
+  "written_by": "writer",
+  "ref": "brief #13368",
+  "style": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13368,
+  "disclaimer": "Hài công sở hư cấu. HOLD Public.",
+  "compliance_notes": "Ngôi Tôi, một tạo hình Đầu Tròn cà vạt đỏ đồng nhất, Mute-Test; cấm Nhân vật/Người này trong narration_tts — đã rà.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  }
+}

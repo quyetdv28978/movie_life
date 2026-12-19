@@ -2883,9 +2883,11 @@ def self_review_render(
                 if not _within_video_frame(track_duration, expected_duration_sec, rate):
                     errors.append(f"Video track duration: got {track_duration}s, expected {expected_duration_sec}s")
                 elif float(track_duration) != expected_duration_sec:
+                    delta = abs(Fraction(str(track_duration)) - Fraction(str(expected_duration_sec)))
+                    offset = "=1" if delta * Fraction(str(rate)) == 1 else "<1"
                     warnings.append(
-                        f"Video track {track_duration}s vs plan {expected_duration_sec}s: "
-                        f"continuous plan rounded to whole frames (tolerance <= 1 frame at {rate} fps)."
+                        f"Video track duration quantization ({offset} frame): got {track_duration}s "
+                        f"at {rate} fps, expected {expected_duration_sec}s"
                     )
 
     if not a:

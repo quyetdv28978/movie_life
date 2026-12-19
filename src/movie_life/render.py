@@ -6,6 +6,7 @@ import argparse
 import difflib
 import json
 import math
+from fractions import Fraction
 import os
 import re
 import subprocess
@@ -2522,6 +2523,16 @@ def assess_waveform_silence(
     }
 
 
+def _within_video_frame(duration: object, expected: float, rate: object) -> bool:
+    """A continuous audio plan can end between two decoded video frames."""
+    try:
+        fps = Fraction(str(rate))
+        delta = abs(Fraction(str(duration)) - Fraction(str(expected)))
+    except (ValueError, ZeroDivisionError):
+        return False
+    return fps > 0 and delta * fps <= 1
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -2572,8 +2583,14 @@ def self_review_render(
                 errors.append(f"Video track frame count: got {v.get('nb_frames')}, expected {expected_video_frames}")
             if expected_duration_sec is not None:
                 track_duration = v.get("duration")
-                if track_duration in (None, "N/A") or abs(float(track_duration) - expected_duration_sec) > 0.001:
+                rate = v.get("r_frame_rate") or v.get("fps")
+                if not _within_video_frame(track_duration, expected_duration_sec, rate):
                     errors.append(f"Video track duration: got {track_duration}s, expected {expected_duration_sec}s")
+                elif float(track_duration) != expected_duration_sec:
+                    warnings.append(
+                        f"Video track {track_duration}s vs plan {expected_duration_sec}s: "
+                        f"continuous plan rounded to whole frames (tolerance <= 1 frame at {rate} fps)."
+                    )
 
     if not a:
         errors.append("Missing audio stream")

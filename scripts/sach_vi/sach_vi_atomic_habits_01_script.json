@@ -1,0 +1,580 @@
+{
+  "title": "Tốt hơn 1% mỗi ngày: phép tính đúng, lời hứa thì không",
+  "series": "Một Ý Đổi Đời",
+  "episode": 1,
+  "ep_id": "sach_vi_atomic_habits_01",
+  "format": "Dài 16:9 1920x1080, Whiteboard Vẽ Tay (chỉ video dài, cấm nét nguệch ngoạc R51), sơ đồ luận điểm hiện dần theo beat, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 550.0,
+  "duration_target_s": 560,
+  "target_word_count": 1400,
+  "actual_word_count": 1375,
+  "beats_count": 30,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "Atomic Habits đọc A-tô-míc Ha-bít, James Clear đọc Giêm Cli-ơ, Dave Brailsford đọc Đêv Brên-x-phợt, Lally đọc La-li",
+    "không đọc cứng tên kênh trong narration_tts",
+    "1,01^365 là minh họa toán học, không phải dự báo"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "title": "book_brief:sach_vi_atomic_habits_01 (research cấp #12936)",
+      "note": "Nguồn duy nhất về nội dung sách; sách còn bản quyền, không sách lậu, không trích dài. Mục lục 20 chương, 4 luật, kiểm chứng 1%/ngày, Lally 2010, kế hoạch nếu-thì và các cấm ghi trong brief."
+    },
+    {
+      "type": "official_extract",
+      "publisher": "Penguin Books NZ",
+      "title": "Atomic Habits official extract",
+      "url": "https://www.penguin.co.nz/books/atomic-habits-9781847941831/extracts/2605-atomic-habits",
+      "note": "Trích đoạn chính thức theo book_brief."
+    },
+    {
+      "type": "official",
+      "publisher": "James Clear",
+      "title": "Marginal Gains / Atomic Habits summary",
+      "url": "https://jamesclear.com/marginal-gains?hl=en-US",
+      "note": "Trang chính thức tác giả theo book_brief; tóm tắt https://jamesclear.com/atomic-habits-summary"
+    },
+    {
+      "type": "official",
+      "publisher": "British Cycling",
+      "title": "The Brailsford years",
+      "url": "https://www.britishcycling.org.uk/article/gbr20140411-British-Cycling---The-Brailsford-years-0",
+      "note": "1% ở nhiều khía cạnh, không phải 1%/ngày; không gán 37 lần cho British Cycling."
+    },
+    {
+      "type": "research",
+      "publisher": "European Journal of Social Psychology",
+      "title": "Lally et al. (2010) How are habits formed",
+      "url": "https://doi.org/10.1002/ejsp.674",
+      "note": "96 người, trung vị 66 ngày, khoảng 18-254 ngày, giới hạn mẫu nhỏ/tự báo cáo/ngoại suy; cấm 21 ngày và cấm 66 ngày cho mọi người."
+    },
+    {
+      "type": "research",
+      "publisher": "Advances in Experimental Social Psychology",
+      "title": "Gollwitzer & Sheeran (2006) Implementation intentions",
+      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1",
+      "note": "Kế hoạch nếu-thì có bằng chứng hỗ trợ; hiệu ứng nhỏ hơn sau hiệu chỉnh theo brief, không bảo đảm từng người."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12912 + research #12936",
+      "note": "Tập 2/3 dài, Whiteboard Vẽ Tay, KorvaTTS huu_dat, góc kiểm chứng 1%/ngày, tránh tựa hứa hẹn đổi đời."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "title": "book_brief:sach_vi_atomic_habits_01 (research cấp #12936)",
+      "note": "Nguồn duy nhất về nội dung sách; sách còn bản quyền, không sách lậu, không trích dài. Mục lục 20 chương, 4 luật, kiểm chứng 1%/ngày, Lally 2010, kế hoạch nếu-thì và các cấm ghi trong brief."
+    },
+    {
+      "type": "official_extract",
+      "publisher": "Penguin Books NZ",
+      "title": "Atomic Habits official extract",
+      "url": "https://www.penguin.co.nz/books/atomic-habits-9781847941831/extracts/2605-atomic-habits",
+      "note": "Trích đoạn chính thức theo book_brief."
+    },
+    {
+      "type": "official",
+      "publisher": "James Clear",
+      "title": "Marginal Gains / Atomic Habits summary",
+      "url": "https://jamesclear.com/marginal-gains?hl=en-US",
+      "note": "Trang chính thức tác giả theo book_brief; tóm tắt https://jamesclear.com/atomic-habits-summary"
+    },
+    {
+      "type": "official",
+      "publisher": "British Cycling",
+      "title": "The Brailsford years",
+      "url": "https://www.britishcycling.org.uk/article/gbr20140411-British-Cycling---The-Brailsford-years-0",
+      "note": "1% ở nhiều khía cạnh, không phải 1%/ngày; không gán 37 lần cho British Cycling."
+    },
+    {
+      "type": "research",
+      "publisher": "European Journal of Social Psychology",
+      "title": "Lally et al. (2010) How are habits formed",
+      "url": "https://doi.org/10.1002/ejsp.674",
+      "note": "96 người, trung vị 66 ngày, khoảng 18-254 ngày, giới hạn mẫu nhỏ/tự báo cáo/ngoại suy; cấm 21 ngày và cấm 66 ngày cho mọi người."
+    },
+    {
+      "type": "research",
+      "publisher": "Advances in Experimental Social Psychology",
+      "title": "Gollwitzer & Sheeran (2006) Implementation intentions",
+      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1",
+      "note": "Kế hoạch nếu-thì có bằng chứng hỗ trợ; hiệu ứng nhỏ hơn sau hiệu chỉnh theo brief, không bảo đảm từng người."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12912 + research #12936",
+      "note": "Tập 2/3 dài, Whiteboard Vẽ Tay, KorvaTTS huu_dat, góc kiểm chứng 1%/ngày, tránh tựa hứa hẹn đổi đời."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Atomic Habits",
+      "original": "Atomic Habits",
+      "tts": "A-tô-míc Ha-bít"
+    },
+    {
+      "name": "James Clear",
+      "original": "James Clear",
+      "tts": "Giêm Cli-ơ"
+    },
+    {
+      "name": "Dave Brailsford",
+      "original": "Dave Brailsford",
+      "tts": "Đêv Brên-x-phợt"
+    },
+    {
+      "name": "Lally",
+      "original": "Lally",
+      "tts": "La-li"
+    }
+  ],
+  "narration_tts": "Nếu mỗi ngày bạn tốt hơn một phần trăm, sau một năm bạn sẽ giỏi gấp khoảng ba mươi bảy lần. Câu ấy nghe như một lời hứa, nhưng trước hết nó chỉ là một phép tính, và phép tính thì cần được hỏi cho rõ. Một phần trăm của cái gì, đo bằng thước nào, và ai đo mỗi ngày? Nếu không trả lời được ba câu đó, con số chỉ là khẩu hiệu đẹp. Tập này kiểm chứng luận điểm nổi tiếng trong A-tô-míc Ha-bít bằng chính các giới hạn của nó. Phép tính thì đúng: một phẩy không một lũy thừa ba trăm sáu mươi lăm xấp xỉ ba mươi bảy phẩy bảy tám. Ngược lại, kém đi một phần trăm mỗi ngày cho kết quả gần không phẩy không ba. Đó là toán lãi kép, không phải số đo trên con người. Giêm Cli-ơ dùng phép tính ấy như ẩn dụ cho sức mạnh của việc lặp lại điều nhỏ, không phải dự báo rằng sau một năm ai cũng giỏi gấp ba mươi bảy lần. Nhầm ẩn dụ thành lời hứa là lỗi đầu tiên cần tránh. Câu chuyện một phần trăm còn trộn hai thứ khác nhau: cải thiện nhỏ ở nhiều khía cạnh trong thể thao, và phép nhân đều mỗi ngày trong sách. Tách được hai thứ ấy, luận điểm trở nên khiêm tốn hơn nhưng cũng thật hơn. Câu chuyện mở đầu sách kể về đội xe đạp Anh dưới thời Đêv Brên-x-phợt, với ý tưởng cải thiện từng yếu tố nhỏ quanh việc đạp xe. Khi nhiều cải thiện nhỏ cộng lại, tổng thể có thể tiến một bước đáng kể. Điểm cần giữ đúng là ở đó, một phần trăm nằm ở nhiều khía cạnh khác nhau, không phải tốt lên một phần trăm mỗi ngày suốt một năm. Vì vậy không thể gán công thức ba mươi bảy lần cho đội xe đạp ấy. Cũng không thể nói cải thiện nhỏ là nguyên nhân duy nhất của huy chương. Tài trợ, tuyển chọn vận động viên, huấn luyện và thiết bị đều nằm trong bức tranh. Câu chuyện thành công là minh họa chọn lọc, không phải thí nghiệm có nhóm đối chứng. Người thật không nhân đều vô hạn. Kỹ năng thường tiến nhanh lúc đầu rồi chậm dần, chạm vùng chững lại, có ngày xấu, chấn thương và giới hạn sinh học. Đường cong học tập cong xuống, không vọt lên mãi như lãi kép. Muốn nói cải thiện, phải có chỉ số đo được: số trang đọc, phút tập, lỗi giảm, hay thời gian hoàn thành. Không có chỉ số, một phần trăm mỗi ngày chỉ là cảm giác, mà cảm giác thì rất dễ tự lừa mình. Vậy thói quen mới cần bao lâu để thành tự động? Câu trả lời phổ biến hai mươi mốt ngày không có chỗ đứng vững. Nghiên cứu của La-li và cộng sự cho một bức tranh chậm hơn và khác nhau nhiều giữa từng người. Trong nghiên cứu năm hai nghìn mười, chín mươi sáu tình nguyện viên lặp lại một hành vi đơn giản cùng bối cảnh hằng ngày. Thời gian mô hình hóa để đạt gần mức tự động tối đa của chính họ có trung vị sáu mươi sáu ngày. Nhưng khoảng dao động mới là phần quan trọng: từ mười tám đến hai trăm năm mươi bốn ngày tùy người và hành vi. Sáu mươi sáu ngày là trung vị của một mẫu cụ thể, không phải luật chung cho mọi người. Nghiên cứu ấy cũng có giới hạn: mẫu nhỏ, người tham gia tự báo cáo, hành vi đơn giản, và phần dài hơn thời gian theo dõi là ngoại suy mô hình. Nó đủ để bác bỏ con số thần kỳ, nhưng không đủ để hứa hẹn lịch trình cá nhân. Bỏ con số ba mươi bảy lần sang một bên, phần dùng được của sách nằm ở chỗ khác: thiết kế môi trường và hệ thống lặp lại, thay vì chỉ dựa vào động lực. Đó là phần đáng kiểm chứng tiếp, thay vì vứt bỏ cả cuốn sách. Sách mô tả vòng thói quen gồm tín hiệu, ham muốn, phản hồi và phần thưởng. Muốn hành vi lặp lại, bốn luật tương ứng là làm cho nó rõ ràng, hấp dẫn, dễ làm và thỏa mãn; phá thói quen xấu thì đảo ngược. Rõ ràng nghĩa là tín hiệu xuất hiện đúng lúc, đúng chỗ, thay vì trông chờ trí nhớ. Hấp dẫn nghĩa là gắn hành vi với điều bạn vốn muốn làm, để việc bắt đầu bớt phải thương lượng với chính mình mỗi ngày. Dễ làm nghĩa là giảm ma sát: chuẩn bị sẵn, rút ngắn bước đầu, để hành vi vừa sức trong ngày tệ nhất. Thỏa mãn nghĩa là có dấu hiệu hoàn thành ngay, vì phần thưởng xa vời thường thua sự trì hoãn gần. Luận điểm môi trường mạnh hơn động lực có lý ở chỗ nó đổi bài toán: thay vì cố gắng hơn mỗi ngày, bạn sắp xếp để lựa chọn tốt xuất hiện trước mắt và lựa chọn xấu khó chạm tới hơn. Sách cũng khuyên bắt đầu từ bản sắc: mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số kết quả. Mỗi lần lặp lại là một lá phiếu nhỏ cho con người ấy, dù lá phiếu không bảo đảm kết quả cuối. Một công cụ có bằng chứng hỗ trợ là kế hoạch nếu thì: nếu tình huống này xảy ra, thì tôi làm hành vi kia. Nó biến ý định mơ hồ thành phản ứng đã quyết trước, gắn với một tín hiệu cụ thể. Phân tích gộp kinh điển cho thấy kế hoạch nếu thì hỗ trợ đạt mục tiêu, nhưng phân tích mới hơn sau hiệu chỉnh cho hiệu ứng nhỏ hơn và biến thiên lớn. Nói đúng là có bằng chứng hỗ trợ, không bảo đảm cho từng người. Quy tắc hai phút trong sách là rút hành vi xuống phiên bản bắt đầu rất nhỏ, để bước đầu gần như không cần đàm phán. Giá trị của nó nằm ở việc xuất hiện đều, không nằm ở hai phút thần kỳ nào cả. Theo dõi chuỗi ngày làm được có thể tạo phần thưởng tức thì, nhưng chuỗi đứt không có nghĩa là mọi thứ sụp đổ. Hệ thống tốt phải có cách quay lại sau ngày hỏng, thay vì biến một lần lỡ thành lý do bỏ hẳn. Tập trung vào hệ thống cũng không xóa được rào cản thật như tiền bạc, thời gian, sức khỏe hay môi trường sống. Đọc sách thói quen mà bỏ qua hoàn cảnh rất dễ biến lời khuyên thành lời trách móc người đang thiếu điều kiện. Cũng cần nhớ đây là sách tổng hợp phổ thông, không phải nghiên cứu gốc. Nó gom ý tưởng từ nhiều nguồn thành khung dễ dùng; sức mạnh nằm ở tính thực hành, còn mỗi luận điểm vẫn phải chịu kiểm chứng riêng. Vậy dùng con số một phần trăm thế nào cho đúng? Hãy dùng nó như lời nhắc về hướng đi và tần suất lặp lại, kèm một chỉ số đo được và kỳ vọng có vùng chững, thay vì một lời hứa nhân ba mươi bảy lần. Một thử nghiệm nhỏ bạn có thể tự làm: chọn một hành vi, gắn với một tín hiệu cố định, ghi lại mỗi ngày trong vài tuần, rồi nhìn dữ liệu của chính mình. Dữ liệu ấy khiêm tốn, nhưng nó là của bạn. Kết luận kiểm chứng là: phép tính đúng, ẩn dụ có ích, lời hứa thì không có cơ sở. Điều đáng giữ không phải con số ba mươi bảy, mà là môi trường, tín hiệu rõ, bước đầu dễ và khả năng quay lại sau ngày hỏng. Tốt hơn một chút, lặp lại đủ lâu, đo được và sửa được, đã là một chiến lược nghiêm túc. Nó không cần phép màu ba mươi bảy lần để đáng làm, và chính sự không cần phép màu ấy mới làm nó đáng tin.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Con số ba mươi bảy lần",
+      "start_sec": 0.0,
+      "duration_sec": 18.4,
+      "end_sec": 18.4,
+      "t_start": 0.0,
+      "t_end": 18.4,
+      "narration_display": "Nếu mỗi ngày bạn tốt hơn một phần trăm, sau một năm bạn sẽ giỏi gấp khoảng ba mươi bảy lần. Câu ấy nghe như một lời hứa, nhưng trước hết nó chỉ là một phép tính, và phép tính thì cần được hỏi cho rõ.",
+      "narration_tts": "Nếu mỗi ngày bạn tốt hơn một phần trăm, sau một năm bạn sẽ giỏi gấp khoảng ba mươi bảy lần. Câu ấy nghe như một lời hứa, nhưng trước hết nó chỉ là một phép tính, và phép tính thì cần được hỏi cho rõ.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard vẽ tay 16:9: đồ thị cong vọt lên nhãn '37 lần?', dấu hỏi lớn, nhân vật que đứng nhìn. Đổi cảnh mở đầu."
+    },
+    {
+      "beat": 2,
+      "section": "Con số ba mươi bảy lần",
+      "start_sec": 18.4,
+      "duration_sec": 19.2,
+      "end_sec": 37.6,
+      "t_start": 18.4,
+      "t_end": 37.6,
+      "narration_display": "Một phần trăm của cái gì, đo bằng thước nào, và ai đo mỗi ngày? Nếu không trả lời được ba câu đó, con số chỉ là khẩu hiệu đẹp. Tập này kiểm chứng luận điểm nổi tiếng trong Atomic Habits bằng chính các giới hạn của nó.",
+      "narration_tts": "Một phần trăm của cái gì, đo bằng thước nào, và ai đo mỗi ngày? Nếu không trả lời được ba câu đó, con số chỉ là khẩu hiệu đẹp. Tập này kiểm chứng luận điểm nổi tiếng trong A-tô-míc Ha-bít bằng chính các giới hạn của nó.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Ba câu hỏi hiện lần lượt trên bảng: '1% của cái gì?' 'Đo bằng gì?' 'Ai đo?'; bìa sách vẽ tay ở góc. Đổi cảnh câu hỏi kiểm chứng."
+    },
+    {
+      "beat": 3,
+      "section": "Con số ba mươi bảy lần",
+      "start_sec": 37.6,
+      "duration_sec": 20.8,
+      "end_sec": 58.4,
+      "t_start": 37.6,
+      "t_end": 58.4,
+      "narration_display": "Phép tính thì đúng: một phẩy không một lũy thừa ba trăm sáu mươi lăm xấp xỉ ba mươi bảy phẩy bảy tám. Ngược lại, kém đi một phần trăm mỗi ngày cho kết quả gần không phẩy không ba. Đó là toán lãi kép, không phải số đo trên con người.",
+      "narration_tts": "Phép tính thì đúng: một phẩy không một lũy thừa ba trăm sáu mươi lăm xấp xỉ ba mươi bảy phẩy bảy tám. Ngược lại, kém đi một phần trăm mỗi ngày cho kết quả gần không phẩy không ba. Đó là toán lãi kép, không phải số đo trên con người.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bảng tính hai đường cong: '1,01^365 ≈ 37,78' đi lên, '0,99^365 ≈ 0,03' đi xuống, nhãn 'MINH HỌA TOÁN HỌC'. Đổi cảnh phép tính."
+    },
+    {
+      "beat": 4,
+      "section": "Con số ba mươi bảy lần",
+      "start_sec": 58.4,
+      "duration_sec": 18.4,
+      "end_sec": 76.8,
+      "t_start": 58.4,
+      "t_end": 76.8,
+      "narration_display": "James Clear dùng phép tính ấy như ẩn dụ cho sức mạnh của việc lặp lại điều nhỏ, không phải dự báo rằng sau một năm ai cũng giỏi gấp ba mươi bảy lần. Nhầm ẩn dụ thành lời hứa là lỗi đầu tiên cần tránh.",
+      "narration_tts": "Giêm Cli-ơ dùng phép tính ấy như ẩn dụ cho sức mạnh của việc lặp lại điều nhỏ, không phải dự báo rằng sau một năm ai cũng giỏi gấp ba mươi bảy lần. Nhầm ẩn dụ thành lời hứa là lỗi đầu tiên cần tránh.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Thẻ 'ẨN DỤ' đóng dấu lên đồ thị, thẻ 'DỰ BÁO' bị gạch chéo. Đổi cảnh phân biệt ẩn dụ."
+    },
+    {
+      "beat": 5,
+      "section": "Tách hai ý một phần trăm",
+      "start_sec": 76.8,
+      "duration_sec": 18.0,
+      "end_sec": 94.8,
+      "t_start": 76.8,
+      "t_end": 94.8,
+      "narration_display": "Câu chuyện một phần trăm còn trộn hai thứ khác nhau: cải thiện nhỏ ở nhiều khía cạnh trong thể thao, và phép nhân đều mỗi ngày trong sách. Tách được hai thứ ấy, luận điểm trở nên khiêm tốn hơn nhưng cũng thật hơn.",
+      "narration_tts": "Câu chuyện một phần trăm còn trộn hai thứ khác nhau: cải thiện nhỏ ở nhiều khía cạnh trong thể thao, và phép nhân đều mỗi ngày trong sách. Tách được hai thứ ấy, luận điểm trở nên khiêm tốn hơn nhưng cũng thật hơn.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Hai thẻ tách ra hai phía bảng: '1% NHIỀU KHÍA CẠNH' và '1% MỖI NGÀY', mũi tên không nối chúng. Đổi cảnh tách khái niệm."
+    },
+    {
+      "beat": 6,
+      "section": "Tách hai ý một phần trăm",
+      "start_sec": 94.8,
+      "duration_sec": 17.6,
+      "end_sec": 112.4,
+      "t_start": 94.8,
+      "t_end": 112.4,
+      "narration_display": "Câu chuyện mở đầu sách kể về đội xe đạp Anh dưới thời Dave Brailsford, với ý tưởng cải thiện từng yếu tố nhỏ quanh việc đạp xe. Khi nhiều cải thiện nhỏ cộng lại, tổng thể có thể tiến một bước đáng kể.",
+      "narration_tts": "Câu chuyện mở đầu sách kể về đội xe đạp Anh dưới thời Đêv Brên-x-phợt, với ý tưởng cải thiện từng yếu tố nhỏ quanh việc đạp xe. Khi nhiều cải thiện nhỏ cộng lại, tổng thể có thể tiến một bước đáng kể.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Whiteboard: xe đạp đua, các vòng tròn nhỏ quanh yên, lốp, dinh dưỡng, giấc ngủ, nhãn 'CẢI THIỆN NHỎ'. Đổi cảnh câu chuyện xe đạp."
+    },
+    {
+      "beat": 7,
+      "section": "Tách hai ý một phần trăm",
+      "start_sec": 112.4,
+      "duration_sec": 18.0,
+      "end_sec": 130.4,
+      "t_start": 112.4,
+      "t_end": 130.4,
+      "narration_display": "Điểm cần giữ đúng là ở đó, một phần trăm nằm ở nhiều khía cạnh khác nhau, không phải tốt lên một phần trăm mỗi ngày suốt một năm. Vì vậy không thể gán công thức ba mươi bảy lần cho đội xe đạp ấy.",
+      "narration_tts": "Điểm cần giữ đúng là ở đó, một phần trăm nằm ở nhiều khía cạnh khác nhau, không phải tốt lên một phần trăm mỗi ngày suốt một năm. Vì vậy không thể gán công thức ba mươi bảy lần cho đội xe đạp ấy.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Lưới nhiều ô khía cạnh mỗi ô '+1%', lịch 365 ngày bị gạch chéo bên cạnh. Đổi cảnh đính chính nguồn gốc."
+    },
+    {
+      "beat": 8,
+      "section": "Tách hai ý một phần trăm",
+      "start_sec": 130.4,
+      "duration_sec": 19.6,
+      "end_sec": 150.0,
+      "t_start": 130.4,
+      "t_end": 150.0,
+      "narration_display": "Cũng không thể nói cải thiện nhỏ là nguyên nhân duy nhất của huy chương. Tài trợ, tuyển chọn vận động viên, huấn luyện và thiết bị đều nằm trong bức tranh. Câu chuyện thành công là minh họa chọn lọc, không phải thí nghiệm có nhóm đối chứng.",
+      "narration_tts": "Cũng không thể nói cải thiện nhỏ là nguyên nhân duy nhất của huy chương. Tài trợ, tuyển chọn vận động viên, huấn luyện và thiết bị đều nằm trong bức tranh. Câu chuyện thành công là minh họa chọn lọc, không phải thí nghiệm có nhóm đối chứng.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cán cân nhiều yếu tố: cải thiện nhỏ, tài trợ, tuyển chọn, huấn luyện, thiết bị; nhãn 'KHÔNG PHẢI NGUYÊN NHÂN DUY NHẤT'. Đổi cảnh phản biện."
+    },
+    {
+      "beat": 9,
+      "section": "Giới hạn của người thật",
+      "start_sec": 150.0,
+      "duration_sec": 17.6,
+      "end_sec": 167.6,
+      "t_start": 150.0,
+      "t_end": 167.6,
+      "narration_display": "Người thật không nhân đều vô hạn. Kỹ năng thường tiến nhanh lúc đầu rồi chậm dần, chạm vùng chững lại, có ngày xấu, chấn thương và giới hạn sinh học. Đường cong học tập cong xuống, không vọt lên mãi như lãi kép.",
+      "narration_tts": "Người thật không nhân đều vô hạn. Kỹ năng thường tiến nhanh lúc đầu rồi chậm dần, chạm vùng chững lại, có ngày xấu, chấn thương và giới hạn sinh học. Đường cong học tập cong xuống, không vọt lên mãi như lãi kép.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Đường cong học tập tăng nhanh rồi phẳng dần, điểm 'VÙNG CHỮNG' khoanh, đối lập đường lãi kép mờ phía sau. Đổi cảnh giới hạn con người."
+    },
+    {
+      "beat": 10,
+      "section": "Giới hạn của người thật",
+      "start_sec": 167.6,
+      "duration_sec": 17.6,
+      "end_sec": 185.2,
+      "t_start": 167.6,
+      "t_end": 185.2,
+      "narration_display": "Muốn nói cải thiện, phải có chỉ số đo được: số trang đọc, phút tập, lỗi giảm, hay thời gian hoàn thành. Không có chỉ số, một phần trăm mỗi ngày chỉ là cảm giác, mà cảm giác thì rất dễ tự lừa mình.",
+      "narration_tts": "Muốn nói cải thiện, phải có chỉ số đo được: số trang đọc, phút tập, lỗi giảm, hay thời gian hoàn thành. Không có chỉ số, một phần trăm mỗi ngày chỉ là cảm giác, mà cảm giác thì rất dễ tự lừa mình.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bảng chỉ số đo được: trang đọc, phút tập, số lỗi; cột cảm giác bị dấu hỏi. Đổi cảnh đo lường."
+    },
+    {
+      "beat": 11,
+      "section": "Thói quen cần bao lâu",
+      "start_sec": 185.2,
+      "duration_sec": 18.0,
+      "end_sec": 203.2,
+      "t_start": 185.2,
+      "t_end": 203.2,
+      "narration_display": "Vậy thói quen mới cần bao lâu để thành tự động? Câu trả lời phổ biến hai mươi mốt ngày không có chỗ đứng vững. Nghiên cứu của Lally và cộng sự cho một bức tranh chậm hơn và khác nhau nhiều giữa từng người.",
+      "narration_tts": "Vậy thói quen mới cần bao lâu để thành tự động? Câu trả lời phổ biến hai mươi mốt ngày không có chỗ đứng vững. Nghiên cứu của La-li và cộng sự cho một bức tranh chậm hơn và khác nhau nhiều giữa từng người.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Lịch 21 ngày bị gạch, chuyển sang trục thời gian dài hơn với nhiều chấm người khác nhau. Đổi cảnh đối chứng nghiên cứu."
+    },
+    {
+      "beat": 12,
+      "section": "Thói quen cần bao lâu",
+      "start_sec": 203.2,
+      "duration_sec": 19.2,
+      "end_sec": 222.4,
+      "t_start": 203.2,
+      "t_end": 222.4,
+      "narration_display": "Trong nghiên cứu năm hai nghìn mười, chín mươi sáu tình nguyện viên lặp lại một hành vi đơn giản cùng bối cảnh hằng ngày. Thời gian mô hình hóa để đạt gần mức tự động tối đa của chính họ có trung vị sáu mươi sáu ngày.",
+      "narration_tts": "Trong nghiên cứu năm hai nghìn mười, chín mươi sáu tình nguyện viên lặp lại một hành vi đơn giản cùng bối cảnh hằng ngày. Thời gian mô hình hóa để đạt gần mức tự động tối đa của chính họ có trung vị sáu mươi sáu ngày.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Sơ đồ 96 chấm người, trục ngày, vạch trung vị '66 ngày' nổi bật, nhãn 'Lally 2010'. Đổi cảnh số liệu nghiên cứu."
+    },
+    {
+      "beat": 13,
+      "section": "Thói quen cần bao lâu",
+      "start_sec": 222.4,
+      "duration_sec": 17.2,
+      "end_sec": 239.6,
+      "t_start": 222.4,
+      "t_end": 239.6,
+      "narration_display": "Nhưng khoảng dao động mới là phần quan trọng: từ mười tám đến hai trăm năm mươi bốn ngày tùy người và hành vi. Sáu mươi sáu ngày là trung vị của một mẫu cụ thể, không phải luật chung cho mọi người.",
+      "narration_tts": "Nhưng khoảng dao động mới là phần quan trọng: từ mười tám đến hai trăm năm mươi bốn ngày tùy người và hành vi. Sáu mươi sáu ngày là trung vị của một mẫu cụ thể, không phải luật chung cho mọi người.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Dải khoảng '18–254 ngày' kéo dài trên bảng, vạch 66 ở giữa, nhãn 'KHÔNG PHẢI LUẬT CHUNG'. Đổi cảnh khoảng dao động."
+    },
+    {
+      "beat": 14,
+      "section": "Thói quen cần bao lâu",
+      "start_sec": 239.6,
+      "duration_sec": 20.4,
+      "end_sec": 260.0,
+      "t_start": 239.6,
+      "t_end": 260.0,
+      "narration_display": "Nghiên cứu ấy cũng có giới hạn: mẫu nhỏ, người tham gia tự báo cáo, hành vi đơn giản, và phần dài hơn thời gian theo dõi là ngoại suy mô hình. Nó đủ để bác bỏ con số thần kỳ, nhưng không đủ để hứa hẹn lịch trình cá nhân.",
+      "narration_tts": "Nghiên cứu ấy cũng có giới hạn: mẫu nhỏ, người tham gia tự báo cáo, hành vi đơn giản, và phần dài hơn thời gian theo dõi là ngoại suy mô hình. Nó đủ để bác bỏ con số thần kỳ, nhưng không đủ để hứa hẹn lịch trình cá nhân.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Thẻ giới hạn: 'mẫu nhỏ', 'tự báo cáo', 'hành vi đơn giản', 'ngoại suy mô hình'. Đổi cảnh giới hạn bằng chứng."
+    },
+    {
+      "beat": 15,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 260.0,
+      "duration_sec": 19.6,
+      "end_sec": 279.6,
+      "t_start": 260.0,
+      "t_end": 279.6,
+      "narration_display": "Bỏ con số ba mươi bảy lần sang một bên, phần dùng được của sách nằm ở chỗ khác: thiết kế môi trường và hệ thống lặp lại, thay vì chỉ dựa vào động lực. Đó là phần đáng kiểm chứng tiếp, thay vì vứt bỏ cả cuốn sách.",
+      "narration_tts": "Bỏ con số ba mươi bảy lần sang một bên, phần dùng được của sách nằm ở chỗ khác: thiết kế môi trường và hệ thống lặp lại, thay vì chỉ dựa vào động lực. Đó là phần đáng kiểm chứng tiếp, thay vì vứt bỏ cả cuốn sách.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Đồ thị 37 lần thu nhỏ sang góc, thẻ 'MÔI TRƯỜNG + HỆ THỐNG' hiện giữa bảng. Đổi cảnh phần dùng được."
+    },
+    {
+      "beat": 16,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 279.6,
+      "duration_sec": 18.0,
+      "end_sec": 297.6,
+      "t_start": 279.6,
+      "t_end": 297.6,
+      "narration_display": "Sách mô tả vòng thói quen gồm tín hiệu, ham muốn, phản hồi và phần thưởng. Muốn hành vi lặp lại, bốn luật tương ứng là làm cho nó rõ ràng, hấp dẫn, dễ làm và thỏa mãn; phá thói quen xấu thì đảo ngược.",
+      "narration_tts": "Sách mô tả vòng thói quen gồm tín hiệu, ham muốn, phản hồi và phần thưởng. Muốn hành vi lặp lại, bốn luật tương ứng là làm cho nó rõ ràng, hấp dẫn, dễ làm và thỏa mãn; phá thói quen xấu thì đảo ngược.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Vòng tròn bốn bước vẽ tay: tín hiệu, ham muốn, phản hồi, phần thưởng; bốn luật hiện quanh vòng. Đổi cảnh vòng thói quen."
+    },
+    {
+      "beat": 17,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 297.6,
+      "duration_sec": 17.6,
+      "end_sec": 315.2,
+      "t_start": 297.6,
+      "t_end": 315.2,
+      "narration_display": "Rõ ràng nghĩa là tín hiệu xuất hiện đúng lúc, đúng chỗ, thay vì trông chờ trí nhớ. Hấp dẫn nghĩa là gắn hành vi với điều bạn vốn muốn làm, để việc bắt đầu bớt phải thương lượng với chính mình mỗi ngày.",
+      "narration_tts": "Rõ ràng nghĩa là tín hiệu xuất hiện đúng lúc, đúng chỗ, thay vì trông chờ trí nhớ. Hấp dẫn nghĩa là gắn hành vi với điều bạn vốn muốn làm, để việc bắt đầu bớt phải thương lượng với chính mình mỗi ngày.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Chuông tín hiệu và lịch nhắc bên trái, phần thưởng hấp dẫn bên phải, nhân vật bắt đầu dễ dàng. Đổi cảnh hai luật đầu."
+    },
+    {
+      "beat": 18,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 315.2,
+      "duration_sec": 17.6,
+      "end_sec": 332.8,
+      "t_start": 315.2,
+      "t_end": 332.8,
+      "narration_display": "Dễ làm nghĩa là giảm ma sát: chuẩn bị sẵn, rút ngắn bước đầu, để hành vi vừa sức trong ngày tệ nhất. Thỏa mãn nghĩa là có dấu hiệu hoàn thành ngay, vì phần thưởng xa vời thường thua sự trì hoãn gần.",
+      "narration_tts": "Dễ làm nghĩa là giảm ma sát: chuẩn bị sẵn, rút ngắn bước đầu, để hành vi vừa sức trong ngày tệ nhất. Thỏa mãn nghĩa là có dấu hiệu hoàn thành ngay, vì phần thưởng xa vời thường thua sự trì hoãn gần.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Đường dốc ma sát hạ thấp, dấu tích hoàn thành sáng lên ngay sau hành vi. Đổi cảnh hai luật sau."
+    },
+    {
+      "beat": 19,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 332.8,
+      "duration_sec": 16.8,
+      "end_sec": 349.6,
+      "t_start": 332.8,
+      "t_end": 349.6,
+      "narration_display": "Luận điểm môi trường mạnh hơn động lực có lý ở chỗ nó đổi bài toán: thay vì cố gắng hơn mỗi ngày, bạn sắp xếp để lựa chọn tốt xuất hiện trước mắt và lựa chọn xấu khó chạm tới hơn.",
+      "narration_tts": "Luận điểm môi trường mạnh hơn động lực có lý ở chỗ nó đổi bài toán: thay vì cố gắng hơn mỗi ngày, bạn sắp xếp để lựa chọn tốt xuất hiện trước mắt và lựa chọn xấu khó chạm tới hơn.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bàn làm việc sắp xếp lại: sách và giày chạy phía trước, điện thoại cất xa; nhãn 'MÔI TRƯỜNG'. Đổi cảnh thiết kế môi trường."
+    },
+    {
+      "beat": 20,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 349.6,
+      "duration_sec": 18.8,
+      "end_sec": 368.4,
+      "t_start": 349.6,
+      "t_end": 368.4,
+      "narration_display": "Sách cũng khuyên bắt đầu từ bản sắc: mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số kết quả. Mỗi lần lặp lại là một lá phiếu nhỏ cho con người ấy, dù lá phiếu không bảo đảm kết quả cuối.",
+      "narration_tts": "Sách cũng khuyên bắt đầu từ bản sắc: mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số kết quả. Mỗi lần lặp lại là một lá phiếu nhỏ cho con người ấy, dù lá phiếu không bảo đảm kết quả cuối.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Hòm phiếu nhỏ, mỗi dấu tích là một lá phiếu, thẻ 'NGƯỜI THẾ NÀO?' trên bảng. Đổi cảnh bản sắc."
+    },
+    {
+      "beat": 21,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 368.4,
+      "duration_sec": 17.6,
+      "end_sec": 386.0,
+      "t_start": 368.4,
+      "t_end": 386.0,
+      "narration_display": "Một công cụ có bằng chứng hỗ trợ là kế hoạch nếu thì: nếu tình huống này xảy ra, thì tôi làm hành vi kia. Nó biến ý định mơ hồ thành phản ứng đã quyết trước, gắn với một tín hiệu cụ thể.",
+      "narration_tts": "Một công cụ có bằng chứng hỗ trợ là kế hoạch nếu thì: nếu tình huống này xảy ra, thì tôi làm hành vi kia. Nó biến ý định mơ hồ thành phản ứng đã quyết trước, gắn với một tín hiệu cụ thể.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Sơ đồ nếu-thì: 'NẾU ăn sáng xong → THÌ đọc 2 trang', mũi tên rõ. Đổi cảnh kế hoạch triển khai."
+    },
+    {
+      "beat": 22,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 386.0,
+      "duration_sec": 18.8,
+      "end_sec": 404.8,
+      "t_start": 386.0,
+      "t_end": 404.8,
+      "narration_display": "Phân tích gộp kinh điển cho thấy kế hoạch nếu thì hỗ trợ đạt mục tiêu, nhưng phân tích mới hơn sau hiệu chỉnh cho hiệu ứng nhỏ hơn và biến thiên lớn. Nói đúng là có bằng chứng hỗ trợ, không bảo đảm cho từng người.",
+      "narration_tts": "Phân tích gộp kinh điển cho thấy kế hoạch nếu thì hỗ trợ đạt mục tiêu, nhưng phân tích mới hơn sau hiệu chỉnh cho hiệu ứng nhỏ hơn và biến thiên lớn. Nói đúng là có bằng chứng hỗ trợ, không bảo đảm cho từng người.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Hai cột hiệu ứng: phân tích gốc cao, sau hiệu chỉnh thấp hơn, nhãn 'CÓ HỖ TRỢ, KHÔNG BẢO ĐẢM'. Đổi cảnh đối chứng hiệu ứng."
+    },
+    {
+      "beat": 23,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 404.8,
+      "duration_sec": 18.0,
+      "end_sec": 422.8,
+      "t_start": 404.8,
+      "t_end": 422.8,
+      "narration_display": "Quy tắc hai phút trong sách là rút hành vi xuống phiên bản bắt đầu rất nhỏ, để bước đầu gần như không cần đàm phán. Giá trị của nó nằm ở việc xuất hiện đều, không nằm ở hai phút thần kỳ nào cả.",
+      "narration_tts": "Quy tắc hai phút trong sách là rút hành vi xuống phiên bản bắt đầu rất nhỏ, để bước đầu gần như không cần đàm phán. Giá trị của nó nằm ở việc xuất hiện đều, không nằm ở hai phút thần kỳ nào cả.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Đồng hồ hai phút, hành vi thu nhỏ thành mở sách, xỏ giày; chuỗi dấu tích dài dần. Đổi cảnh quy tắc hai phút."
+    },
+    {
+      "beat": 24,
+      "section": "Bốn luật và môi trường",
+      "start_sec": 422.8,
+      "duration_sec": 18.4,
+      "end_sec": 441.2,
+      "t_start": 422.8,
+      "t_end": 441.2,
+      "narration_display": "Theo dõi chuỗi ngày làm được có thể tạo phần thưởng tức thì, nhưng chuỗi đứt không có nghĩa là mọi thứ sụp đổ. Hệ thống tốt phải có cách quay lại sau ngày hỏng, thay vì biến một lần lỡ thành lý do bỏ hẳn.",
+      "narration_tts": "Theo dõi chuỗi ngày làm được có thể tạo phần thưởng tức thì, nhưng chuỗi đứt không có nghĩa là mọi thứ sụp đổ. Hệ thống tốt phải có cách quay lại sau ngày hỏng, thay vì biến một lần lỡ thành lý do bỏ hẳn.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Chuỗi dấu tích đứt một ô rồi tiếp tục, mũi tên quay lại, nhãn 'ĐỨT CHUỖI KHÔNG PHẢI HẾT'. Đổi cảnh duy trì."
+    },
+    {
+      "beat": 25,
+      "section": "Rào cản và kết luận",
+      "start_sec": 441.2,
+      "duration_sec": 18.4,
+      "end_sec": 459.6,
+      "t_start": 441.2,
+      "t_end": 459.6,
+      "narration_display": "Tập trung vào hệ thống cũng không xóa được rào cản thật như tiền bạc, thời gian, sức khỏe hay môi trường sống. Đọc sách thói quen mà bỏ qua hoàn cảnh rất dễ biến lời khuyên thành lời trách móc người đang thiếu điều kiện.",
+      "narration_tts": "Tập trung vào hệ thống cũng không xóa được rào cản thật như tiền bạc, thời gian, sức khỏe hay môi trường sống. Đọc sách thói quen mà bỏ qua hoàn cảnh rất dễ biến lời khuyên thành lời trách móc người đang thiếu điều kiện.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Nhân vật trước các rào cản ghi tiền, thời gian, sức khỏe, môi trường; thẻ hệ thống không xóa chúng. Đổi cảnh rào cản thật."
+    },
+    {
+      "beat": 26,
+      "section": "Rào cản và kết luận",
+      "start_sec": 459.6,
+      "duration_sec": 17.2,
+      "end_sec": 476.8,
+      "t_start": 459.6,
+      "t_end": 476.8,
+      "narration_display": "Cũng cần nhớ đây là sách tổng hợp phổ thông, không phải nghiên cứu gốc. Nó gom ý tưởng từ nhiều nguồn thành khung dễ dùng; sức mạnh nằm ở tính thực hành, còn mỗi luận điểm vẫn phải chịu kiểm chứng riêng.",
+      "narration_tts": "Cũng cần nhớ đây là sách tổng hợp phổ thông, không phải nghiên cứu gốc. Nó gom ý tưởng từ nhiều nguồn thành khung dễ dùng; sức mạnh nằm ở tính thực hành, còn mỗi luận điểm vẫn phải chịu kiểm chứng riêng.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Cuốn sách ở giữa, nhiều mũi tên nguồn nghiên cứu đổ vào, nhãn 'TỔNG HỢP PHỔ THÔNG'. Đổi cảnh vị thế cuốn sách."
+    },
+    {
+      "beat": 27,
+      "section": "Rào cản và kết luận",
+      "start_sec": 476.8,
+      "duration_sec": 18.8,
+      "end_sec": 495.6,
+      "t_start": 476.8,
+      "t_end": 495.6,
+      "narration_display": "Vậy dùng con số một phần trăm thế nào cho đúng? Hãy dùng nó như lời nhắc về hướng đi và tần suất lặp lại, kèm một chỉ số đo được và kỳ vọng có vùng chững, thay vì một lời hứa nhân ba mươi bảy lần.",
+      "narration_tts": "Vậy dùng con số một phần trăm thế nào cho đúng? Hãy dùng nó như lời nhắc về hướng đi và tần suất lặp lại, kèm một chỉ số đo được và kỳ vọng có vùng chững, thay vì một lời hứa nhân ba mươi bảy lần.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "La bàn hướng đi, lịch lặp lại, thước đo, vùng chững trên đường cong; nhãn 'HƯỚNG + TẦN SUẤT'. Đổi cảnh cách dùng đúng."
+    },
+    {
+      "beat": 28,
+      "section": "Rào cản và kết luận",
+      "start_sec": 495.6,
+      "duration_sec": 17.6,
+      "end_sec": 513.2,
+      "t_start": 495.6,
+      "t_end": 513.2,
+      "narration_display": "Một thử nghiệm nhỏ bạn có thể tự làm: chọn một hành vi, gắn với một tín hiệu cố định, ghi lại mỗi ngày trong vài tuần, rồi nhìn dữ liệu của chính mình. Dữ liệu ấy khiêm tốn, nhưng nó là của bạn.",
+      "narration_tts": "Một thử nghiệm nhỏ bạn có thể tự làm: chọn một hành vi, gắn với một tín hiệu cố định, ghi lại mỗi ngày trong vài tuần, rồi nhìn dữ liệu của chính mình. Dữ liệu ấy khiêm tốn, nhưng nó là của bạn.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bảng ghi chép vài tuần, tín hiệu cố định, dấu tích mỗi ngày, biểu đồ cá nhân. Đổi cảnh thử nghiệm nhỏ."
+    },
+    {
+      "beat": 29,
+      "section": "Rào cản và kết luận",
+      "start_sec": 513.2,
+      "duration_sec": 18.8,
+      "end_sec": 532.0,
+      "t_start": 513.2,
+      "t_end": 532.0,
+      "narration_display": "Kết luận kiểm chứng là: phép tính đúng, ẩn dụ có ích, lời hứa thì không có cơ sở. Điều đáng giữ không phải con số ba mươi bảy, mà là môi trường, tín hiệu rõ, bước đầu dễ và khả năng quay lại sau ngày hỏng.",
+      "narration_tts": "Kết luận kiểm chứng là: phép tính đúng, ẩn dụ có ích, lời hứa thì không có cơ sở. Điều đáng giữ không phải con số ba mươi bảy, mà là môi trường, tín hiệu rõ, bước đầu dễ và khả năng quay lại sau ngày hỏng.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Bốn thẻ kết luận: môi trường, tín hiệu rõ, bước đầu dễ, quay lại; số 37 mờ phía sau. Đổi cảnh kết luận."
+    },
+    {
+      "beat": 30,
+      "section": "Rào cản và kết luận",
+      "start_sec": 532.0,
+      "duration_sec": 18.0,
+      "end_sec": 550.0,
+      "t_start": 532.0,
+      "t_end": 550.0,
+      "narration_display": "Tốt hơn một chút, lặp lại đủ lâu, đo được và sửa được, đã là một chiến lược nghiêm túc. Nó không cần phép màu ba mươi bảy lần để đáng làm, và chính sự không cần phép màu ấy mới làm nó đáng tin.",
+      "narration_tts": "Tốt hơn một chút, lặp lại đủ lâu, đo được và sửa được, đã là một chiến lược nghiêm túc. Nó không cần phép màu ba mươi bảy lần để đáng làm, và chính sự không cần phép màu ấy mới làm nó đáng tin.",
+      "visual": "Một Ý Đổi Đời dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm hiện dần theo beat, nét vẽ sạch cấm nguệch ngoạc R51, đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+      "visual_prompt": "Đường đi dài với các bước nhỏ đều, đích phía xa, nhãn chốt 'HƯỚNG ĐI HƠN CON SỐ'; CTA nhẹ ở góc. Đổi cảnh kết dứt khoát."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "37 lần là ẩn dụ",
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "1% mỗi ngày không phải lời hứa 37 lần",
+      "cta_text": "Theo dõi để xem ý tiếp theo."
+    },
+    {
+      "title": "66 ngày không phải luật",
+      "start_beat": 11,
+      "end_beat": 13,
+      "hook_title": "Thói quen không có con số thần kỳ",
+      "cta_text": "Theo dõi để xem ý tiếp theo."
+    }
+  ],
+  "full_script": "Nếu mỗi ngày bạn tốt hơn một phần trăm, sau một năm bạn sẽ giỏi gấp khoảng ba mươi bảy lần. Câu ấy nghe như một lời hứa, nhưng trước hết nó chỉ là một phép tính, và phép tính thì cần được hỏi cho rõ. Một phần trăm của cái gì, đo bằng thước nào, và ai đo mỗi ngày? Nếu không trả lời được ba câu đó, con số chỉ là khẩu hiệu đẹp. Tập này kiểm chứng luận điểm nổi tiếng trong Atomic Habits bằng chính các giới hạn của nó. Phép tính thì đúng: một phẩy không một lũy thừa ba trăm sáu mươi lăm xấp xỉ ba mươi bảy phẩy bảy tám. Ngược lại, kém đi một phần trăm mỗi ngày cho kết quả gần không phẩy không ba. Đó là toán lãi kép, không phải số đo trên con người. James Clear dùng phép tính ấy như ẩn dụ cho sức mạnh của việc lặp lại điều nhỏ, không phải dự báo rằng sau một năm ai cũng giỏi gấp ba mươi bảy lần. Nhầm ẩn dụ thành lời hứa là lỗi đầu tiên cần tránh. Câu chuyện một phần trăm còn trộn hai thứ khác nhau: cải thiện nhỏ ở nhiều khía cạnh trong thể thao, và phép nhân đều mỗi ngày trong sách. Tách được hai thứ ấy, luận điểm trở nên khiêm tốn hơn nhưng cũng thật hơn. Câu chuyện mở đầu sách kể về đội xe đạp Anh dưới thời Dave Brailsford, với ý tưởng cải thiện từng yếu tố nhỏ quanh việc đạp xe. Khi nhiều cải thiện nhỏ cộng lại, tổng thể có thể tiến một bước đáng kể. Điểm cần giữ đúng là ở đó, một phần trăm nằm ở nhiều khía cạnh khác nhau, không phải tốt lên một phần trăm mỗi ngày suốt một năm. Vì vậy không thể gán công thức ba mươi bảy lần cho đội xe đạp ấy. Cũng không thể nói cải thiện nhỏ là nguyên nhân duy nhất của huy chương. Tài trợ, tuyển chọn vận động viên, huấn luyện và thiết bị đều nằm trong bức tranh. Câu chuyện thành công là minh họa chọn lọc, không phải thí nghiệm có nhóm đối chứng. Người thật không nhân đều vô hạn. Kỹ năng thường tiến nhanh lúc đầu rồi chậm dần, chạm vùng chững lại, có ngày xấu, chấn thương và giới hạn sinh học. Đường cong học tập cong xuống, không vọt lên mãi như lãi kép. Muốn nói cải thiện, phải có chỉ số đo được: số trang đọc, phút tập, lỗi giảm, hay thời gian hoàn thành. Không có chỉ số, một phần trăm mỗi ngày chỉ là cảm giác, mà cảm giác thì rất dễ tự lừa mình. Vậy thói quen mới cần bao lâu để thành tự động? Câu trả lời phổ biến hai mươi mốt ngày không có chỗ đứng vững. Nghiên cứu của Lally và cộng sự cho một bức tranh chậm hơn và khác nhau nhiều giữa từng người. Trong nghiên cứu năm hai nghìn mười, chín mươi sáu tình nguyện viên lặp lại một hành vi đơn giản cùng bối cảnh hằng ngày. Thời gian mô hình hóa để đạt gần mức tự động tối đa của chính họ có trung vị sáu mươi sáu ngày. Nhưng khoảng dao động mới là phần quan trọng: từ mười tám đến hai trăm năm mươi bốn ngày tùy người và hành vi. Sáu mươi sáu ngày là trung vị của một mẫu cụ thể, không phải luật chung cho mọi người. Nghiên cứu ấy cũng có giới hạn: mẫu nhỏ, người tham gia tự báo cáo, hành vi đơn giản, và phần dài hơn thời gian theo dõi là ngoại suy mô hình. Nó đủ để bác bỏ con số thần kỳ, nhưng không đủ để hứa hẹn lịch trình cá nhân. Bỏ con số ba mươi bảy lần sang một bên, phần dùng được của sách nằm ở chỗ khác: thiết kế môi trường và hệ thống lặp lại, thay vì chỉ dựa vào động lực. Đó là phần đáng kiểm chứng tiếp, thay vì vứt bỏ cả cuốn sách. Sách mô tả vòng thói quen gồm tín hiệu, ham muốn, phản hồi và phần thưởng. Muốn hành vi lặp lại, bốn luật tương ứng là làm cho nó rõ ràng, hấp dẫn, dễ làm và thỏa mãn; phá thói quen xấu thì đảo ngược. Rõ ràng nghĩa là tín hiệu xuất hiện đúng lúc, đúng chỗ, thay vì trông chờ trí nhớ. Hấp dẫn nghĩa là gắn hành vi với điều bạn vốn muốn làm, để việc bắt đầu bớt phải thương lượng với chính mình mỗi ngày. Dễ làm nghĩa là giảm ma sát: chuẩn bị sẵn, rút ngắn bước đầu, để hành vi vừa sức trong ngày tệ nhất. Thỏa mãn nghĩa là có dấu hiệu hoàn thành ngay, vì phần thưởng xa vời thường thua sự trì hoãn gần. Luận điểm môi trường mạnh hơn động lực có lý ở chỗ nó đổi bài toán: thay vì cố gắng hơn mỗi ngày, bạn sắp xếp để lựa chọn tốt xuất hiện trước mắt và lựa chọn xấu khó chạm tới hơn. Sách cũng khuyên bắt đầu từ bản sắc: mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số kết quả. Mỗi lần lặp lại là một lá phiếu nhỏ cho con người ấy, dù lá phiếu không bảo đảm kết quả cuối. Một công cụ có bằng chứng hỗ trợ là kế hoạch nếu thì: nếu tình huống này xảy ra, thì tôi làm hành vi kia. Nó biến ý định mơ hồ thành phản ứng đã quyết trước, gắn với một tín hiệu cụ thể. Phân tích gộp kinh điển cho thấy kế hoạch nếu thì hỗ trợ đạt mục tiêu, nhưng phân tích mới hơn sau hiệu chỉnh cho hiệu ứng nhỏ hơn và biến thiên lớn. Nói đúng là có bằng chứng hỗ trợ, không bảo đảm cho từng người. Quy tắc hai phút trong sách là rút hành vi xuống phiên bản bắt đầu rất nhỏ, để bước đầu gần như không cần đàm phán. Giá trị của nó nằm ở việc xuất hiện đều, không nằm ở hai phút thần kỳ nào cả. Theo dõi chuỗi ngày làm được có thể tạo phần thưởng tức thì, nhưng chuỗi đứt không có nghĩa là mọi thứ sụp đổ. Hệ thống tốt phải có cách quay lại sau ngày hỏng, thay vì biến một lần lỡ thành lý do bỏ hẳn. Tập trung vào hệ thống cũng không xóa được rào cản thật như tiền bạc, thời gian, sức khỏe hay môi trường sống. Đọc sách thói quen mà bỏ qua hoàn cảnh rất dễ biến lời khuyên thành lời trách móc người đang thiếu điều kiện. Cũng cần nhớ đây là sách tổng hợp phổ thông, không phải nghiên cứu gốc. Nó gom ý tưởng từ nhiều nguồn thành khung dễ dùng; sức mạnh nằm ở tính thực hành, còn mỗi luận điểm vẫn phải chịu kiểm chứng riêng. Vậy dùng con số một phần trăm thế nào cho đúng? Hãy dùng nó như lời nhắc về hướng đi và tần suất lặp lại, kèm một chỉ số đo được và kỳ vọng có vùng chững, thay vì một lời hứa nhân ba mươi bảy lần. Một thử nghiệm nhỏ bạn có thể tự làm: chọn một hành vi, gắn với một tín hiệu cố định, ghi lại mỗi ngày trong vài tuần, rồi nhìn dữ liệu của chính mình. Dữ liệu ấy khiêm tốn, nhưng nó là của bạn. Kết luận kiểm chứng là: phép tính đúng, ẩn dụ có ích, lời hứa thì không có cơ sở. Điều đáng giữ không phải con số ba mươi bảy, mà là môi trường, tín hiệu rõ, bước đầu dễ và khả năng quay lại sau ngày hỏng. Tốt hơn một chút, lặp lại đủ lâu, đo được và sửa được, đã là một chiến lược nghiêm túc. Nó không cần phép màu ba mươi bảy lần để đáng làm, và chính sự không cần phép màu ấy mới làm nó đáng tin.",
+  "full_script_tts": "Nếu mỗi ngày bạn tốt hơn một phần trăm, sau một năm bạn sẽ giỏi gấp khoảng ba mươi bảy lần. Câu ấy nghe như một lời hứa, nhưng trước hết nó chỉ là một phép tính, và phép tính thì cần được hỏi cho rõ. Một phần trăm của cái gì, đo bằng thước nào, và ai đo mỗi ngày? Nếu không trả lời được ba câu đó, con số chỉ là khẩu hiệu đẹp. Tập này kiểm chứng luận điểm nổi tiếng trong A-tô-míc Ha-bít bằng chính các giới hạn của nó. Phép tính thì đúng: một phẩy không một lũy thừa ba trăm sáu mươi lăm xấp xỉ ba mươi bảy phẩy bảy tám. Ngược lại, kém đi một phần trăm mỗi ngày cho kết quả gần không phẩy không ba. Đó là toán lãi kép, không phải số đo trên con người. Giêm Cli-ơ dùng phép tính ấy như ẩn dụ cho sức mạnh của việc lặp lại điều nhỏ, không phải dự báo rằng sau một năm ai cũng giỏi gấp ba mươi bảy lần. Nhầm ẩn dụ thành lời hứa là lỗi đầu tiên cần tránh. Câu chuyện một phần trăm còn trộn hai thứ khác nhau: cải thiện nhỏ ở nhiều khía cạnh trong thể thao, và phép nhân đều mỗi ngày trong sách. Tách được hai thứ ấy, luận điểm trở nên khiêm tốn hơn nhưng cũng thật hơn. Câu chuyện mở đầu sách kể về đội xe đạp Anh dưới thời Đêv Brên-x-phợt, với ý tưởng cải thiện từng yếu tố nhỏ quanh việc đạp xe. Khi nhiều cải thiện nhỏ cộng lại, tổng thể có thể tiến một bước đáng kể. Điểm cần giữ đúng là ở đó, một phần trăm nằm ở nhiều khía cạnh khác nhau, không phải tốt lên một phần trăm mỗi ngày suốt một năm. Vì vậy không thể gán công thức ba mươi bảy lần cho đội xe đạp ấy. Cũng không thể nói cải thiện nhỏ là nguyên nhân duy nhất của huy chương. Tài trợ, tuyển chọn vận động viên, huấn luyện và thiết bị đều nằm trong bức tranh. Câu chuyện thành công là minh họa chọn lọc, không phải thí nghiệm có nhóm đối chứng. Người thật không nhân đều vô hạn. Kỹ năng thường tiến nhanh lúc đầu rồi chậm dần, chạm vùng chững lại, có ngày xấu, chấn thương và giới hạn sinh học. Đường cong học tập cong xuống, không vọt lên mãi như lãi kép. Muốn nói cải thiện, phải có chỉ số đo được: số trang đọc, phút tập, lỗi giảm, hay thời gian hoàn thành. Không có chỉ số, một phần trăm mỗi ngày chỉ là cảm giác, mà cảm giác thì rất dễ tự lừa mình. Vậy thói quen mới cần bao lâu để thành tự động? Câu trả lời phổ biến hai mươi mốt ngày không có chỗ đứng vững. Nghiên cứu của La-li và cộng sự cho một bức tranh chậm hơn và khác nhau nhiều giữa từng người. Trong nghiên cứu năm hai nghìn mười, chín mươi sáu tình nguyện viên lặp lại một hành vi đơn giản cùng bối cảnh hằng ngày. Thời gian mô hình hóa để đạt gần mức tự động tối đa của chính họ có trung vị sáu mươi sáu ngày. Nhưng khoảng dao động mới là phần quan trọng: từ mười tám đến hai trăm năm mươi bốn ngày tùy người và hành vi. Sáu mươi sáu ngày là trung vị của một mẫu cụ thể, không phải luật chung cho mọi người. Nghiên cứu ấy cũng có giới hạn: mẫu nhỏ, người tham gia tự báo cáo, hành vi đơn giản, và phần dài hơn thời gian theo dõi là ngoại suy mô hình. Nó đủ để bác bỏ con số thần kỳ, nhưng không đủ để hứa hẹn lịch trình cá nhân. Bỏ con số ba mươi bảy lần sang một bên, phần dùng được của sách nằm ở chỗ khác: thiết kế môi trường và hệ thống lặp lại, thay vì chỉ dựa vào động lực. Đó là phần đáng kiểm chứng tiếp, thay vì vứt bỏ cả cuốn sách. Sách mô tả vòng thói quen gồm tín hiệu, ham muốn, phản hồi và phần thưởng. Muốn hành vi lặp lại, bốn luật tương ứng là làm cho nó rõ ràng, hấp dẫn, dễ làm và thỏa mãn; phá thói quen xấu thì đảo ngược. Rõ ràng nghĩa là tín hiệu xuất hiện đúng lúc, đúng chỗ, thay vì trông chờ trí nhớ. Hấp dẫn nghĩa là gắn hành vi với điều bạn vốn muốn làm, để việc bắt đầu bớt phải thương lượng với chính mình mỗi ngày. Dễ làm nghĩa là giảm ma sát: chuẩn bị sẵn, rút ngắn bước đầu, để hành vi vừa sức trong ngày tệ nhất. Thỏa mãn nghĩa là có dấu hiệu hoàn thành ngay, vì phần thưởng xa vời thường thua sự trì hoãn gần. Luận điểm môi trường mạnh hơn động lực có lý ở chỗ nó đổi bài toán: thay vì cố gắng hơn mỗi ngày, bạn sắp xếp để lựa chọn tốt xuất hiện trước mắt và lựa chọn xấu khó chạm tới hơn. Sách cũng khuyên bắt đầu từ bản sắc: mình muốn trở thành người thế nào, thay vì chỉ đuổi theo một con số kết quả. Mỗi lần lặp lại là một lá phiếu nhỏ cho con người ấy, dù lá phiếu không bảo đảm kết quả cuối. Một công cụ có bằng chứng hỗ trợ là kế hoạch nếu thì: nếu tình huống này xảy ra, thì tôi làm hành vi kia. Nó biến ý định mơ hồ thành phản ứng đã quyết trước, gắn với một tín hiệu cụ thể. Phân tích gộp kinh điển cho thấy kế hoạch nếu thì hỗ trợ đạt mục tiêu, nhưng phân tích mới hơn sau hiệu chỉnh cho hiệu ứng nhỏ hơn và biến thiên lớn. Nói đúng là có bằng chứng hỗ trợ, không bảo đảm cho từng người. Quy tắc hai phút trong sách là rút hành vi xuống phiên bản bắt đầu rất nhỏ, để bước đầu gần như không cần đàm phán. Giá trị của nó nằm ở việc xuất hiện đều, không nằm ở hai phút thần kỳ nào cả. Theo dõi chuỗi ngày làm được có thể tạo phần thưởng tức thì, nhưng chuỗi đứt không có nghĩa là mọi thứ sụp đổ. Hệ thống tốt phải có cách quay lại sau ngày hỏng, thay vì biến một lần lỡ thành lý do bỏ hẳn. Tập trung vào hệ thống cũng không xóa được rào cản thật như tiền bạc, thời gian, sức khỏe hay môi trường sống. Đọc sách thói quen mà bỏ qua hoàn cảnh rất dễ biến lời khuyên thành lời trách móc người đang thiếu điều kiện. Cũng cần nhớ đây là sách tổng hợp phổ thông, không phải nghiên cứu gốc. Nó gom ý tưởng từ nhiều nguồn thành khung dễ dùng; sức mạnh nằm ở tính thực hành, còn mỗi luận điểm vẫn phải chịu kiểm chứng riêng. Vậy dùng con số một phần trăm thế nào cho đúng? Hãy dùng nó như lời nhắc về hướng đi và tần suất lặp lại, kèm một chỉ số đo được và kỳ vọng có vùng chững, thay vì một lời hứa nhân ba mươi bảy lần. Một thử nghiệm nhỏ bạn có thể tự làm: chọn một hành vi, gắn với một tín hiệu cố định, ghi lại mỗi ngày trong vài tuần, rồi nhìn dữ liệu của chính mình. Dữ liệu ấy khiêm tốn, nhưng nó là của bạn. Kết luận kiểm chứng là: phép tính đúng, ẩn dụ có ích, lời hứa thì không có cơ sở. Điều đáng giữ không phải con số ba mươi bảy, mà là môi trường, tín hiệu rõ, bước đầu dễ và khả năng quay lại sau ngày hỏng. Tốt hơn một chút, lặp lại đủ lâu, đo được và sửa được, đã là một chiến lược nghiêm túc. Nó không cần phép màu ba mươi bảy lần để đáng làm, và chính sự không cần phép màu ấy mới làm nó đáng tin.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem ý tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem ý tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh."
+  },
+  "hook_title": "1% mỗi ngày: phép tính đúng, lời hứa thì không",
+  "written_by": "writer",
+  "ref": "Hub #12912 scout tập 2/3 + #12936 research cấp book_brief:sach_vi_atomic_habits_01",
+  "style": "Dài 16:9 Whiteboard Vẽ Tay, sơ đồ luận điểm/đồ thị hiện dần theo beat, nhãn tiếng Việt khớp lời kể, Mute-Test; cấm slideshow tĩnh, cấm nhân vật/style 3D Flow, không intro/outro",
+  "style_analysis": "Sáu chương: con số 37 lần, tách marginal gains, giới hạn người thật, Lally 18-254 ngày, bốn luật/môi trường/nếu-thì, rào cản và kết luận kiểm chứng. Whiteboard hợp đồ thị và sơ đồ luận điểm.",
+  "brief_from": "scout/research",
+  "brief_task_id": 12936,
+  "disclaimer": "Sách còn bản quyền: chỉ diễn giải từ book_brief:sach_vi_atomic_habits_01, không trích dài, không sách lậu. 1,01^365≈37,78 là minh họa toán học, không phải dự báo; không gán cho British Cycling; cấm 21 ngày/66 ngày cho mọi người. Không phải lời khuyên y tế/tài chính cá nhân.",
+  "compliance_notes": [
+    "M-11 KorvaTTS huu_dat theo ngoại lệ Một Ý Đổi Đời",
+    "Whiteboard Vẽ Tay chỉ tập dài, cấm nét nguệch ngoạc R51",
+    "Không intro/outro, HOLD Public: research ĐẠT -> editor CĐ1 + AGY -> qc_video -> Chờ duyệt, Quyết duyệt từng tập",
+    "Thumbnail/tựa không hứa giỏi gấp 37 lần"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô",
+    "gate3_no_midword_period": "kiểm tay",
+    "gate4_sections_chapters": "6 chương (beat 1-4, 5-8, 9-10, 11-14, 15-24, 25-30), section 5-6 từ, mốc chương 0 / 76,8 / 150,0 / 185,2 / 260,0 / 441,2 giây, cách nhau 35,2-181,2 giây (>=25 giây)",
+    "gate5_glossary_tts": "Atomic Habits, James Clear, Dave Brailsford, Lally có tts",
+    "gate6_sources": "book_brief + nguồn chính thức/DOI trong brief",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "chỉ book_brief:sach_vi_atomic_habits_01, sách còn bản quyền",
+    "gate9_sensitive": "không hứa kết quả, không lời khuyên y tế/tài chính",
+    "gate10_sha256": "raw bytes qua check_script.py --report"
+  }
+}

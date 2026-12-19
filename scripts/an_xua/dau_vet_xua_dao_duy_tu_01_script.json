@@ -1,0 +1,601 @@
+{
+  "title": "Bị chặn đường thi, dựng lũy 34 km: Đào Duy Từ thật và giai thoại",
+  "series": "Dấu Vết Xưa",
+  "episode": "Tập dài",
+  "ep_id": "dau_vet_xua_dao_duy_tu_01",
+  "format": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "duration_sec": 569.8,
+  "duration_target_s": 570,
+  "target_word_count": 1339,
+  "actual_word_count": 1339,
+  "beats_count": 24,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "không đọc cứng tên kênh trong narration_tts",
+    "không intro/outro",
+    "CTA trung lập cuối tập"
+  ],
+  "sources": [
+    {
+      "type": "dossier",
+      "title": "dossier:dau_vet_xua_dao_duy_tu_01 (research lập/duyệt 19/12/2026)",
+      "note": "Nguồn phân tầng chính sử/mâu thuẫn/giai thoại; cấm góc báo thù, cấm bịa đối thoại, giai thoại ghi nhãn trong narration."
+    },
+    {
+      "type": "primary",
+      "publisher": "Bảo tàng Lịch sử Quốc gia",
+      "title": "Mến dòng sông Gianh biết danh Lũy Thầy",
+      "url": "https://baotanglichsu.vn/vi/Articles/3096/12338/men-dong-song-gianh-biet-danh-luythay.html",
+      "note": "Hệ lũy gần 34 km gồm lũy Trường Sa 1634 do Nguyễn Hữu Dật; tôn xưng tổ hát bội, vở Sơn Hậu."
+    },
+    {
+      "type": "reference",
+      "publisher": "Báo Quảng Bình",
+      "title": "Nhạc phụ và tế tử...",
+      "url": "https://www.baoquangbinh.vn/dat-va-nguoi-quang-binh/202501/nhac-phu-va-te-tu-nhung-tien-cu-lich-su-o-xu-dang-trong-2224034/",
+      "note": "Trích Đại Nam thực lục tiền biên; Quốc sử quán dùng tư liệu Nam triều công nghiệp diễn chí."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tuổi Trẻ / Người Lao Động",
+      "title": "Đào Duy Từ - người dựng lũy Thầy",
+      "url": "https://tuoitre.vn/nld/nguoi-viet-yeu-su-viet/nhung-nguoi-giu-dat-dao-duy-tu-nguoi-dung-luy-thay-20230204203839845.htm",
+      "note": "Đối chiếu phổ thông trong dossier."
+    },
+    {
+      "type": "reference",
+      "publisher": "Nguyễn Văn Sâm",
+      "title": "Văn học Nam Hà — Đào Duy Từ",
+      "url": "https://www.namkyluctinh.org/tuyen-tap/nguyen-van-sam/tuyen-tap/van-hoc-nam-ha/namha-daoduytu.pdf",
+      "note": "Đối chiếu Liệt truyện vs Thực lục về năm vào Nam."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tạp chí Nghiên cứu và Phát triển",
+      "title": "Chú thích tiểu sử Đào Duy Từ",
+      "url": "https://vjol.info.vn/ncpt-hue/article/download/36681/31724/",
+      "note": "Ngày mất, tác phẩm."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "dossier",
+      "title": "dossier:dau_vet_xua_dao_duy_tu_01 (research lập/duyệt 19/12/2026)",
+      "note": "Nguồn phân tầng chính sử/mâu thuẫn/giai thoại; cấm góc báo thù, cấm bịa đối thoại, giai thoại ghi nhãn trong narration."
+    },
+    {
+      "type": "primary",
+      "publisher": "Bảo tàng Lịch sử Quốc gia",
+      "title": "Mến dòng sông Gianh biết danh Lũy Thầy",
+      "url": "https://baotanglichsu.vn/vi/Articles/3096/12338/men-dong-song-gianh-biet-danh-luythay.html",
+      "note": "Hệ lũy gần 34 km gồm lũy Trường Sa 1634 do Nguyễn Hữu Dật; tôn xưng tổ hát bội, vở Sơn Hậu."
+    },
+    {
+      "type": "reference",
+      "publisher": "Báo Quảng Bình",
+      "title": "Nhạc phụ và tế tử...",
+      "url": "https://www.baoquangbinh.vn/dat-va-nguoi-quang-binh/202501/nhac-phu-va-te-tu-nhung-tien-cu-lich-su-o-xu-dang-trong-2224034/",
+      "note": "Trích Đại Nam thực lục tiền biên; Quốc sử quán dùng tư liệu Nam triều công nghiệp diễn chí."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tuổi Trẻ / Người Lao Động",
+      "title": "Đào Duy Từ - người dựng lũy Thầy",
+      "url": "https://tuoitre.vn/nld/nguoi-viet-yeu-su-viet/nhung-nguoi-giu-dat-dao-duy-tu-nguoi-dung-luy-thay-20230204203839845.htm",
+      "note": "Đối chiếu phổ thông trong dossier."
+    },
+    {
+      "type": "reference",
+      "publisher": "Nguyễn Văn Sâm",
+      "title": "Văn học Nam Hà — Đào Duy Từ",
+      "url": "https://www.namkyluctinh.org/tuyen-tap/nguyen-van-sam/tuyen-tap/van-hoc-nam-ha/namha-daoduytu.pdf",
+      "note": "Đối chiếu Liệt truyện vs Thực lục về năm vào Nam."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tạp chí Nghiên cứu và Phát triển",
+      "title": "Chú thích tiểu sử Đào Duy Từ",
+      "url": "https://vjol.info.vn/ncpt-hue/article/download/36681/31724/",
+      "note": "Ngày mất, tác phẩm."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Đào Duy Từ",
+      "original": "Đào Duy Từ",
+      "tts": "Đào Duy Từ"
+    },
+    {
+      "name": "Đào Tá Hán",
+      "original": "Đào Tá Hán",
+      "tts": "Đào Tá Hán"
+    },
+    {
+      "name": "Hoa Trai",
+      "original": "Hoa Trai",
+      "tts": "Hoa Trai"
+    },
+    {
+      "name": "Ngọc Sơn",
+      "original": "Ngọc Sơn",
+      "tts": "Ngọc Sơn"
+    },
+    {
+      "name": "Tĩnh Gia",
+      "original": "Tĩnh Gia",
+      "tts": "Tĩnh Gia"
+    },
+    {
+      "name": "Hoài Nhân",
+      "original": "Hoài Nhân",
+      "tts": "Hoài Nhân"
+    },
+    {
+      "name": "Tùng Châu",
+      "original": "Tùng Châu",
+      "tts": "Tùng Châu"
+    },
+    {
+      "name": "Trần Đức Hòa",
+      "original": "Trần Đức Hòa",
+      "tts": "Trần Đức Hòa"
+    },
+    {
+      "name": "Nguyễn Phúc Nguyên",
+      "original": "Nguyễn Phúc Nguyên",
+      "tts": "Nguyễn Phúc Nguyên"
+    },
+    {
+      "name": "Ngọa Long cương",
+      "original": "Ngọa Long cương",
+      "tts": "Ngọa Long cương"
+    },
+    {
+      "name": "Gia Cát Lượng",
+      "original": "Gia Cát Lượng",
+      "tts": "Gia Cát Lượng"
+    },
+    {
+      "name": "Lộc Khê",
+      "original": "Lộc Khê",
+      "tts": "Lộc Khê"
+    },
+    {
+      "name": "Nhật Lệ",
+      "original": "Nhật Lệ",
+      "tts": "Nhật Lệ"
+    },
+    {
+      "name": "Trường Dục",
+      "original": "Trường Dục",
+      "tts": "Trường Dục"
+    },
+    {
+      "name": "Đầu Mâu",
+      "original": "Đầu Mâu",
+      "tts": "Đầu Mâu"
+    },
+    {
+      "name": "Trấn Ninh",
+      "original": "Trấn Ninh",
+      "tts": "Trấn Ninh"
+    },
+    {
+      "name": "Lũy Thầy",
+      "original": "Lũy Thầy",
+      "tts": "Lũy Thầy"
+    },
+    {
+      "name": "Trường Sa",
+      "original": "Trường Sa",
+      "tts": "Trường Sa"
+    },
+    {
+      "name": "Nguyễn Hữu Dật",
+      "original": "Nguyễn Hữu Dật",
+      "tts": "Nguyễn Hữu Dật"
+    },
+    {
+      "name": "Nam Bố Chính",
+      "original": "Nam Bố Chính",
+      "tts": "Nam Bố Chính"
+    },
+    {
+      "name": "Nguyễn Hữu Tiến",
+      "original": "Nguyễn Hữu Tiến",
+      "tts": "Nguyễn Hữu Tiến"
+    },
+    {
+      "name": "Hổ trướng khu cơ",
+      "original": "Hổ trướng khu cơ",
+      "tts": "Hổ trướng khu cơ"
+    },
+    {
+      "name": "Tư Dung vãn",
+      "original": "Tư Dung vãn",
+      "tts": "Tư Dung vãn"
+    },
+    {
+      "name": "Sơn Hậu",
+      "original": "Sơn Hậu",
+      "tts": "Sơn Hậu"
+    },
+    {
+      "name": "Đại Nam thực lục tiền biên",
+      "original": "Đại Nam thực lục tiền biên",
+      "tts": "Đại Nam thực lục tiền biên"
+    },
+    {
+      "name": "Đại Nam liệt truyện tiền biên",
+      "original": "Đại Nam liệt truyện tiền biên",
+      "tts": "Đại Nam liệt truyện tiền biên"
+    },
+    {
+      "name": "Nam triều công nghiệp diễn chí",
+      "original": "Nam triều công nghiệp diễn chí",
+      "tts": "Nam triều công nghiệp diễn chí"
+    },
+    {
+      "name": "Thái Miếu",
+      "original": "Thái Miếu",
+      "tts": "Thái Miếu"
+    }
+  ],
+  "narration_tts": "Một người bị chặn đường khoa cử vì xuất thân xướng ca, rồi chỉ làm quan tám năm, nhưng để lại một hệ lũy gần ba mươi bốn km và một dấu ấn không mờ trong lịch sử Đàng Trong. Đó là Đào Duy Từ, và câu hỏi của tập này là: điều gì thật, điều gì chỉ là giai thoại? Đào Duy Từ sinh năm một nghìn năm trăm bảy mươi hai, quê xã Hoa Trai, huyện Ngọc Sơn, phủ Tĩnh Gia, Thanh Hóa. Cha ông, Đào Tá Hán, làm quản giáp trong đội nhạc xướng ca triều Lê. Xuất thân ấy, theo lệ đương thời, là rào cản thật trên đường thi cử của ông. Thời Lê có quy định con nhà phường chèo không được dự thi. Với một người học rộng như Đào Duy Từ, cánh cửa khoa cử đóng lại không phải vì tài năng, mà vì dòng dõi nghề nghiệp của cha. Chi tiết kỳ thi của ông còn mâu thuẫn giữa các nguồn. Nhiều nguồn kể năm một nghìn năm trăm chín mươi ba ông đổi họ theo mẹ, đỗ Á nguyên rồi bị phát hiện và tước danh. Nguồn khác nói ông bị gạch tên không cho vào thi. Vì vậy tập này chỉ chốt điều chắc hơn: khoảng đầu thập niên một nghìn năm trăm chín mươi, đường khoa cử của ông bị chặn vì xuất thân xướng ca. Theo sử nhà Nguyễn, ông bất đắc chí vì bị chặn đường khoa cử, nghe chúa Nguyễn trọng hiền sĩ nên vào Đàng Trong. Tập này không kể động cơ ấy như một cuộc báo thù, vì nguồn không cho phép suy diễn xa đến thế. Năm vào Nam cũng lệch giữa các nguồn. Đại Nam thực lục tiền biên ghi mùa đông năm một nghìn sáu trăm hai mươi lăm. Một số bài phổ thông ghi một nghìn sáu trăm hai mươi bảy, dễ lẫn với năm ông được phong chức. Cách kể an toàn là: ông vào Đàng Trong giữa thập niên một nghìn sáu trăm hai mươi, và được trọng dụng năm một nghìn sáu trăm hai mươi bảy. Theo sử nhà Nguyễn, ông ở Hoài Nhân thuộc Bình Định ngày nay, chăn trâu cho phú hộ ở Tùng Châu, rồi dạy học cho nhà Khám lý Trần Đức Hòa. Từ một người chăn trâu thuê, ông bước vào vòng tiến cử của Đàng Trong. Giai thoại kể rằng khi chăn trâu, ông từng ứng đối sắc sảo trước đám quan Nho, phân biệt Nho quân tử và Nho tiểu nhân. Đây là giai thoại, không phải biên bản đương thời, nên tập này kể nó như truyền thống tiểu sử, không dựng thành đối thoại nguyên văn. Bước ngoặt đến qua bài Ngọa Long cương ngâm, còn gọi Ngọa Long cương vãn, trong đó ông ví mình với Gia Cát Lượng chờ minh chúa. Trần Đức Hòa gả con gái cho ông và tiến cử ông lên chúa Sãi Nguyễn Phúc Nguyên. Năm một nghìn sáu trăm hai mươi bảy, chúa phong ông làm Nha úy Nội tán, tước Lộc Khê hầu, trông coi quân cơ trong ngoài và tham lý quốc chính. Có nguồn chép tước là Lộc Khuê hầu; tập này dùng một cách viết là Lộc Khê và không khẳng định cách viết còn lại sai. Giai thoại trong tiểu sử phổ thông kể chúa mặc áo trắng đứng cửa nách để thử, ông không vào, chúa thay triều phục mở cửa lớn đón. Câu chuyện đẹp, nhưng vẫn là giai thoại, và nó cho thấy cách hậu thế nhớ về phẩm cách của ông hơn là một sự kiện đã xác thực. Ông làm quan khoảng từ năm một nghìn sáu trăm hai mươi bảy đến năm một nghìn sáu trăm ba mươi bốn, thường được gọi là tám năm. Ngắn so với một đời người, nhưng đủ để tên ông gắn với quân cơ, lũy phòng thủ và nhiều kế sách của chính quyền Đàng Trong. Sau trận Nhật Lệ năm một nghìn sáu trăm hai mươi bảy giữa quân Lê Trịnh và quân Nguyễn, ông hiến kế đắp lũy phòng thủ ở vùng Quảng Bình. Địa thế sông núi nơi đây biến một dải đất hẹp thành tuyến chặn tự nhiên. Mùa xuân năm một nghìn sáu trăm ba mươi, lũy Trường Dục được đắp. Năm một nghìn sáu trăm ba mươi mốt, ông cùng Nguyễn Hữu Dật khảo sát và xây thêm lũy Đầu Mâu, Nhật Lệ, còn gọi là Trấn Ninh. Đây là công trình của nhiều người, không phải của một mình ông. Hệ thống lũy liên hoàn vùng Quảng Bình về sau được gọi chung là Lũy Thầy, hay lũy Đào Duy Từ, dài gần ba mươi bốn km theo Bảo tàng Lịch sử Quốc gia. Con số ấy gồm cả lũy Trường Sa đắp năm một nghìn sáu trăm ba mươi bốn do Nguyễn Hữu Dật tổ chức, nên không thể gán toàn bộ cho một mình Đào Duy Từ. Theo sử nhà Nguyễn, tháng chín năm một nghìn sáu trăm ba mươi quân Nguyễn theo đề nghị của ông đánh chiếm châu Nam Bố Chính. Năm một nghìn sáu trăm ba mươi mốt ông tiến cử con rể Nguyễn Hữu Tiến lên chúa Nguyễn. Ông được ghi nhận có nhiều kế sách chính trị và quân sự, nhưng không phải mọi cải cách Đàng Trong đều do một mình ông. Truyền thống ghi chép sử Nguyễn và giai thoại chính trị còn kể chuyện mâm đồng hai đáy giấu sắc phong. Tập này chỉ nhắc nó như một câu chuyện được truyền lại kèm nhãn nguồn, không bịa đối đáp nguyên văn như ghi âm lịch sử. Đào Duy Từ còn để lại Hổ trướng khu cơ về binh pháp, Ngọa Long cương vãn và Tư Dung vãn, thơ Nôm lục bát. Một người bị chặn đường khoa cử lại viết cả binh pháp lẫn thơ, và đó là một phần khiến hậu thế nhớ ông lâu đến vậy. Ông được hậu thế tôn là một vị tổ của nghệ thuật tuồng, hát bội Đàng Trong, truyền dạy hát bội và khởi thảo vở Sơn Hậu, theo Bảo tàng Lịch sử Quốc gia. Đây là tôn xưng của truyền thống văn hóa hậu thế, kể ở mức ấy là vừa. Cũng cần nhớ: chính sử nhà Nguyễn như Đại Nam thực lục tiền biên và Đại Nam liệt truyện tiền biên là sử triều Nguyễn biên soạn về sau, có lập trường tôn vinh họ Nguyễn, một phần tư liệu lấy từ Nam triều công nghiệp diễn chí năm một nghìn bảy trăm mười chín, một tiểu thuyết lịch sử chương hồi. Vì thế tập này luôn nói theo sử nhà Nguyễn khi dựa vào đó. Họ và tên mẹ ông, nguồn ghi khác nhau, nên tập này không chốt. Chuyện Nguyễn Hoàng âm thầm giúp tiền bạc khi ông còn ở Đàng Ngoài chỉ có ở bài phổ thông thứ cấp, xếp vào giai thoại. Những khoảng trống ấy không làm nhân vật nhỏ đi; chúng chỉ nhắc ta đọc sử cho cẩn thận. Ông mất năm một nghìn sáu trăm ba mươi bốn. Nhà Nguyễn về sau truy phong ông, thờ ở Thái Miếu; dân Quảng Bình lập đền thờ. Tám năm làm quan khép lại, nhưng tuyến lũy và truyền thống hát bội vẫn ở lại lâu hơn một đời người. Điều chắc nhất về Đào Duy Từ không nằm ở một câu đối giai thoại. Nó nằm ở nghịch lý này: một người bị hệ thống khoa cử loại ra vì xuất thân, lại trở thành người giúp dựng hệ thống phòng thủ cho một chính quyền mới. Đọc Đào Duy Từ là đọc cả hai lớp: chính sử có lập trường, và giai thoại có sức sống riêng. Phân biệt được hai lớp ấy, ta vẫn thấy một nhân vật lớn, mà không cần biến truyền thuyết thành sự thật.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mở đầu: thật hay giai thoại",
+      "narration_display": "Một người bị chặn đường khoa cử vì xuất thân xướng ca, rồi chỉ làm quan 8 năm, nhưng để lại một hệ lũy gần 34 km và một dấu ấn không mờ trong lịch sử Đàng Trong. Đó là Đào Duy Từ, và câu hỏi của tập này là: điều gì thật, điều gì chỉ là giai thoại?",
+      "narration_tts": "Một người bị chặn đường khoa cử vì xuất thân xướng ca, rồi chỉ làm quan tám năm, nhưng để lại một hệ lũy gần ba mươi bốn km và một dấu ấn không mờ trong lịch sử Đàng Trong. Đó là Đào Duy Từ, và câu hỏi của tập này là: điều gì thật, điều gì chỉ là giai thoại?",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 1: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bóng người áo dài đứng trước cổng trường thi đóng kín, chuyển cảnh lũy đất dài ven sông lúc hoàng hôn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 1: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bóng người áo dài đứng trước cổng trường thi đóng kín, chuyển cảnh lũy đất dài ven sông lúc hoàng hôn.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 26.0,
+      "t_end": 26.0,
+      "duration_sec": 26.0
+    },
+    {
+      "beat": 2,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Đào Duy Từ sinh năm 1572, quê xã Hoa Trai, huyện Ngọc Sơn, phủ Tĩnh Gia, Thanh Hóa. Cha ông, Đào Tá Hán, làm quản giáp trong đội nhạc xướng ca triều Lê. Xuất thân ấy, theo lệ đương thời, là rào cản thật trên đường thi cử của ông.",
+      "narration_tts": "Đào Duy Từ sinh năm một nghìn năm trăm bảy mươi hai, quê xã Hoa Trai, huyện Ngọc Sơn, phủ Tĩnh Gia, Thanh Hóa. Cha ông, Đào Tá Hán, làm quản giáp trong đội nhạc xướng ca triều Lê. Xuất thân ấy, theo lệ đương thời, là rào cản thật trên đường thi cử của ông.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 2: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ Thanh Hóa xưa thu về làng quê, đội nhạc cung đình mờ phía sau, đứa trẻ đứng ngoài cổng trường thi.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 2: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ Thanh Hóa xưa thu về làng quê, đội nhạc cung đình mờ phía sau, đứa trẻ đứng ngoài cổng trường thi.",
+      "start_sec": 26.0,
+      "t_start": 26.0,
+      "end_sec": 49.8,
+      "t_end": 49.8,
+      "duration_sec": 23.8
+    },
+    {
+      "beat": 3,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Thời Lê có quy định con nhà phường chèo không được dự thi. Với một người học rộng như Đào Duy Từ, cánh cửa khoa cử đóng lại không phải vì tài năng, mà vì dòng dõi nghề nghiệp của cha.",
+      "narration_tts": "Thời Lê có quy định con nhà phường chèo không được dự thi. Với một người học rộng như Đào Duy Từ, cánh cửa khoa cử đóng lại không phải vì tài năng, mà vì dòng dõi nghề nghiệp của cha.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 3: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cuốn lệ cũ mở ra, dòng chữ về con phường chèo được khoanh sáng, bút lông đặt xuống.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 3: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cuốn lệ cũ mở ra, dòng chữ về con phường chèo được khoanh sáng, bút lông đặt xuống.",
+      "start_sec": 49.8,
+      "t_start": 49.8,
+      "end_sec": 67.2,
+      "t_end": 67.2,
+      "duration_sec": 17.4
+    },
+    {
+      "beat": 4,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Chi tiết kỳ thi của ông còn mâu thuẫn giữa các nguồn. Nhiều nguồn kể năm 1593 ông đổi họ theo mẹ, đỗ Á nguyên rồi bị phát hiện và tước danh. Nguồn khác nói ông bị gạch tên không cho vào thi. Vì vậy tập này chỉ chốt điều chắc hơn: khoảng đầu thập niên một nghìn năm trăm chín mươi, đường khoa cử của ông bị chặn vì xuất thân xướng ca.",
+      "narration_tts": "Chi tiết kỳ thi của ông còn mâu thuẫn giữa các nguồn. Nhiều nguồn kể năm một nghìn năm trăm chín mươi ba ông đổi họ theo mẹ, đỗ Á nguyên rồi bị phát hiện và tước danh. Nguồn khác nói ông bị gạch tên không cho vào thi. Vì vậy tập này chỉ chốt điều chắc hơn: khoảng đầu thập niên một nghìn năm trăm chín mươi, đường khoa cử của ông bị chặn vì xuất thân xướng ca.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 4: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hai trang sử đặt cạnh nhau với hai cách chép khác nhau, dấu hỏi hiện giữa, không trang nào bị gạch bỏ.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 4: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hai trang sử đặt cạnh nhau với hai cách chép khác nhau, dấu hỏi hiện giữa, không trang nào bị gạch bỏ.",
+      "start_sec": 67.2,
+      "t_start": 67.2,
+      "end_sec": 101.2,
+      "t_end": 101.2,
+      "duration_sec": 34.0
+    },
+    {
+      "beat": 5,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Theo sử nhà Nguyễn, ông bất đắc chí vì bị chặn đường khoa cử, nghe chúa Nguyễn trọng hiền sĩ nên vào Đàng Trong. Tập này không kể động cơ ấy như một cuộc báo thù, vì nguồn không cho phép suy diễn xa đến thế.",
+      "narration_tts": "Theo sử nhà Nguyễn, ông bất đắc chí vì bị chặn đường khoa cử, nghe chúa Nguyễn trọng hiền sĩ nên vào Đàng Trong. Tập này không kể động cơ ấy như một cuộc báo thù, vì nguồn không cho phép suy diễn xa đến thế.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 5: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Người lữ khách đi dọc đường thiên lý vào Nam, hành trang gọn, không cờ quạt, không đoàn tùy tùng.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 5: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Người lữ khách đi dọc đường thiên lý vào Nam, hành trang gọn, không cờ quạt, không đoàn tùy tùng.",
+      "start_sec": 101.2,
+      "t_start": 101.2,
+      "end_sec": 120.8,
+      "t_end": 120.8,
+      "duration_sec": 19.6
+    },
+    {
+      "beat": 6,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Năm vào Nam cũng lệch giữa các nguồn. Đại Nam thực lục tiền biên ghi mùa đông năm 1625. Một số bài phổ thông ghi 1627, dễ lẫn với năm ông được phong chức. Cách kể an toàn là: ông vào Đàng Trong giữa thập niên một nghìn sáu trăm hai mươi, và được trọng dụng năm 1627.",
+      "narration_tts": "Năm vào Nam cũng lệch giữa các nguồn. Đại Nam thực lục tiền biên ghi mùa đông năm một nghìn sáu trăm hai mươi lăm. Một số bài phổ thông ghi một nghìn sáu trăm hai mươi bảy, dễ lẫn với năm ông được phong chức. Cách kể an toàn là: ông vào Đàng Trong giữa thập niên một nghìn sáu trăm hai mươi, và được trọng dụng năm một nghìn sáu trăm hai mươi bảy.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 6: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Dòng thời gian hai mốc 1625 và 1627 hiện song song, mốc phong chức được tô đậm hơn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 6: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Dòng thời gian hai mốc 1625 và 1627 hiện song song, mốc phong chức được tô đậm hơn.",
+      "start_sec": 120.8,
+      "t_start": 120.8,
+      "end_sec": 153.1,
+      "t_end": 153.1,
+      "duration_sec": 32.3
+    },
+    {
+      "beat": 7,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Theo sử nhà Nguyễn, ông ở Hoài Nhân thuộc Bình Định ngày nay, chăn trâu cho phú hộ ở Tùng Châu, rồi dạy học cho nhà Khám lý Trần Đức Hòa. Từ một người chăn trâu thuê, ông bước vào vòng tiến cử của Đàng Trong.",
+      "narration_tts": "Theo sử nhà Nguyễn, ông ở Hoài Nhân thuộc Bình Định ngày nay, chăn trâu cho phú hộ ở Tùng Châu, rồi dạy học cho nhà Khám lý Trần Đức Hòa. Từ một người chăn trâu thuê, ông bước vào vòng tiến cử của Đàng Trong.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 7: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Đồng cỏ ven sông, đàn trâu xa, người dạy học ngồi dưới mái nhà tranh với vài học trò.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 7: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Đồng cỏ ven sông, đàn trâu xa, người dạy học ngồi dưới mái nhà tranh với vài học trò.",
+      "start_sec": 153.1,
+      "t_start": 153.1,
+      "end_sec": 172.7,
+      "t_end": 172.7,
+      "duration_sec": 19.6
+    },
+    {
+      "beat": 8,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Giai thoại kể rằng khi chăn trâu, ông từng ứng đối sắc sảo trước đám quan Nho, phân biệt Nho quân tử và Nho tiểu nhân. Đây là giai thoại, không phải biên bản đương thời, nên tập này kể nó như truyền thống tiểu sử, không dựng thành đối thoại nguyên văn.",
+      "narration_tts": "Giai thoại kể rằng khi chăn trâu, ông từng ứng đối sắc sảo trước đám quan Nho, phân biệt Nho quân tử và Nho tiểu nhân. Đây là giai thoại, không phải biên bản đương thời, nên tập này kể nó như truyền thống tiểu sử, không dựng thành đối thoại nguyên văn.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 8: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh chăn trâu vẽ như tranh giai thoại, khung hình có viền giấy cũ ghi nhãn GIAI THOẠI.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 8: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cảnh chăn trâu vẽ như tranh giai thoại, khung hình có viền giấy cũ ghi nhãn GIAI THOẠI.",
+      "start_sec": 172.7,
+      "t_start": 172.7,
+      "end_sec": 195.3,
+      "t_end": 195.3,
+      "duration_sec": 22.6
+    },
+    {
+      "beat": 9,
+      "section": "Chương một: xuất thân",
+      "narration_display": "Bước ngoặt đến qua bài Ngọa Long cương ngâm, còn gọi Ngọa Long cương vãn, trong đó ông ví mình với Gia Cát Lượng chờ minh chúa. Trần Đức Hòa gả con gái cho ông và tiến cử ông lên chúa Sãi Nguyễn Phúc Nguyên.",
+      "narration_tts": "Bước ngoặt đến qua bài Ngọa Long cương ngâm, còn gọi Ngọa Long cương vãn, trong đó ông ví mình với Gia Cát Lượng chờ minh chúa. Trần Đức Hòa gả con gái cho ông và tiến cử ông lên chúa Sãi Nguyễn Phúc Nguyên.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 9: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cuộn thơ mở trên bàn, hình bóng Ngọa Long mờ trong mây, người tiến cử trao cuộn thơ lên phủ chúa.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 9: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cuộn thơ mở trên bàn, hình bóng Ngọa Long mờ trong mây, người tiến cử trao cuộn thơ lên phủ chúa.",
+      "start_sec": 195.3,
+      "t_start": 195.3,
+      "end_sec": 214.4,
+      "t_end": 214.4,
+      "duration_sec": 19.1
+    },
+    {
+      "beat": 10,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Năm 1627, chúa phong ông làm Nha úy Nội tán, tước Lộc Khê hầu, trông coi quân cơ trong ngoài và tham lý quốc chính. Có nguồn chép tước là Lộc Khuê hầu; tập này dùng một cách viết là Lộc Khê và không khẳng định cách viết còn lại sai.",
+      "narration_tts": "Năm một nghìn sáu trăm hai mươi bảy, chúa phong ông làm Nha úy Nội tán, tước Lộc Khê hầu, trông coi quân cơ trong ngoài và tham lý quốc chính. Có nguồn chép tước là Lộc Khuê hầu; tập này dùng một cách viết là Lộc Khê và không khẳng định cách viết còn lại sai.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 10: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Ấn phong và sắc chỉ trên bàn, bản đồ Đàng Trong mở rộng phía sau, không dựng thoại nguyên văn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 10: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Ấn phong và sắc chỉ trên bàn, bản đồ Đàng Trong mở rộng phía sau, không dựng thoại nguyên văn.",
+      "start_sec": 214.4,
+      "t_start": 214.4,
+      "end_sec": 238.7,
+      "t_end": 238.7,
+      "duration_sec": 24.3
+    },
+    {
+      "beat": 11,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Giai thoại trong tiểu sử phổ thông kể chúa mặc áo trắng đứng cửa nách để thử, ông không vào, chúa thay triều phục mở cửa lớn đón. Câu chuyện đẹp, nhưng vẫn là giai thoại, và nó cho thấy cách hậu thế nhớ về phẩm cách của ông hơn là một sự kiện đã xác thực.",
+      "narration_tts": "Giai thoại trong tiểu sử phổ thông kể chúa mặc áo trắng đứng cửa nách để thử, ông không vào, chúa thay triều phục mở cửa lớn đón. Câu chuyện đẹp, nhưng vẫn là giai thoại, và nó cho thấy cách hậu thế nhớ về phẩm cách của ông hơn là một sự kiện đã xác thực.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 11: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cửa nách khép, rồi cửa lớn mở với triều phục, khung hình gắn nhãn GIAI THOẠI rõ ràng.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 11: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cửa nách khép, rồi cửa lớn mở với triều phục, khung hình gắn nhãn GIAI THOẠI rõ ràng.",
+      "start_sec": 238.7,
+      "t_start": 238.7,
+      "end_sec": 263.0,
+      "t_end": 263.0,
+      "duration_sec": 24.3
+    },
+    {
+      "beat": 12,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Ông làm quan khoảng từ năm 1627 đến năm 1634, thường được gọi là tám năm. Ngắn so với một đời người, nhưng đủ để tên ông gắn với quân cơ, lũy phòng thủ và nhiều kế sách của chính quyền Đàng Trong.",
+      "narration_tts": "Ông làm quan khoảng từ năm một nghìn sáu trăm hai mươi bảy đến năm một nghìn sáu trăm ba mươi bốn, thường được gọi là tám năm. Ngắn so với một đời người, nhưng đủ để tên ông gắn với quân cơ, lũy phòng thủ và nhiều kế sách của chính quyền Đàng Trong.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 12: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Lịch tám năm lật nhanh, mỗi trang một dấu ấn: quân cơ, lũy đất, thơ văn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 12: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Lịch tám năm lật nhanh, mỗi trang một dấu ấn: quân cơ, lũy đất, thơ văn.",
+      "start_sec": 263.0,
+      "t_start": 263.0,
+      "end_sec": 286.4,
+      "t_end": 286.4,
+      "duration_sec": 23.4
+    },
+    {
+      "beat": 13,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Sau trận Nhật Lệ năm 1627 giữa quân Lê Trịnh và quân Nguyễn, ông hiến kế đắp lũy phòng thủ ở vùng Quảng Bình. Địa thế sông núi nơi đây biến một dải đất hẹp thành tuyến chặn tự nhiên.",
+      "narration_tts": "Sau trận Nhật Lệ năm một nghìn sáu trăm hai mươi bảy giữa quân Lê Trịnh và quân Nguyễn, ông hiến kế đắp lũy phòng thủ ở vùng Quảng Bình. Địa thế sông núi nơi đây biến một dải đất hẹp thành tuyến chặn tự nhiên.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 13: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ sông Nhật Lệ và cửa biển, hai phía quân đối diện, đường lũy dự kiến vẽ đứt nét.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 13: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ sông Nhật Lệ và cửa biển, hai phía quân đối diện, đường lũy dự kiến vẽ đứt nét.",
+      "start_sec": 286.4,
+      "t_start": 286.4,
+      "end_sec": 306.0,
+      "t_end": 306.0,
+      "duration_sec": 19.6
+    },
+    {
+      "beat": 14,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Mùa xuân năm 1630, lũy Trường Dục được đắp. Năm 1631, ông cùng Nguyễn Hữu Dật khảo sát và xây thêm lũy Đầu Mâu, Nhật Lệ, còn gọi là Trấn Ninh. Đây là công trình của nhiều người, không phải của một mình ông.",
+      "narration_tts": "Mùa xuân năm một nghìn sáu trăm ba mươi, lũy Trường Dục được đắp. Năm một nghìn sáu trăm ba mươi mốt, ông cùng Nguyễn Hữu Dật khảo sát và xây thêm lũy Đầu Mâu, Nhật Lệ, còn gọi là Trấn Ninh. Đây là công trình của nhiều người, không phải của một mình ông.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 14: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hàng nghìn bóng người đắp đất theo tuyến, hai vị quan khảo sát địa hình trên cao.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 14: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hàng nghìn bóng người đắp đất theo tuyến, hai vị quan khảo sát địa hình trên cao.",
+      "start_sec": 306.0,
+      "t_start": 306.0,
+      "end_sec": 329.4,
+      "t_end": 329.4,
+      "duration_sec": 23.4
+    },
+    {
+      "beat": 15,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Hệ thống lũy liên hoàn vùng Quảng Bình về sau được gọi chung là Lũy Thầy, hay lũy Đào Duy Từ, dài gần 34 km theo Bảo tàng Lịch sử Quốc gia. Con số ấy gồm cả lũy Trường Sa đắp năm 1634 do Nguyễn Hữu Dật tổ chức, nên không thể gán toàn bộ cho một mình Đào Duy Từ.",
+      "narration_tts": "Hệ thống lũy liên hoàn vùng Quảng Bình về sau được gọi chung là Lũy Thầy, hay lũy Đào Duy Từ, dài gần ba mươi bốn km theo Bảo tàng Lịch sử Quốc gia. Con số ấy gồm cả lũy Trường Sa đắp năm một nghìn sáu trăm ba mươi bốn do Nguyễn Hữu Dật tổ chức, nên không thể gán toàn bộ cho một mình Đào Duy Từ.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 15: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Flycam dọc tuyến lũy ven sông núi, thước đo gần 34 km hiện theo đường lũy, nhãn nguồn bảo tàng.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 15: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Flycam dọc tuyến lũy ven sông núi, thước đo gần 34 km hiện theo đường lũy, nhãn nguồn bảo tàng.",
+      "start_sec": 329.4,
+      "t_start": 329.4,
+      "end_sec": 358.8,
+      "t_end": 358.8,
+      "duration_sec": 29.4
+    },
+    {
+      "beat": 16,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Theo sử nhà Nguyễn, tháng chín năm 1630 quân Nguyễn theo đề nghị của ông đánh chiếm châu Nam Bố Chính. Năm 1631 ông tiến cử con rể Nguyễn Hữu Tiến lên chúa Nguyễn. Ông được ghi nhận có nhiều kế sách chính trị và quân sự, nhưng không phải mọi cải cách Đàng Trong đều do một mình ông.",
+      "narration_tts": "Theo sử nhà Nguyễn, tháng chín năm một nghìn sáu trăm ba mươi quân Nguyễn theo đề nghị của ông đánh chiếm châu Nam Bố Chính. Năm một nghìn sáu trăm ba mươi mốt ông tiến cử con rể Nguyễn Hữu Tiến lên chúa Nguyễn. Ông được ghi nhận có nhiều kế sách chính trị và quân sự, nhưng không phải mọi cải cách Đàng Trong đều do một mình ông.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 16: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ Nam Bố Chính đổi màu, rồi cảnh tiến cử người trẻ trước phủ chúa, không thoại nguyên văn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 16: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Bản đồ Nam Bố Chính đổi màu, rồi cảnh tiến cử người trẻ trước phủ chúa, không thoại nguyên văn.",
+      "start_sec": 358.8,
+      "t_start": 358.8,
+      "end_sec": 389.0,
+      "t_end": 389.0,
+      "duration_sec": 30.2
+    },
+    {
+      "beat": 17,
+      "section": "Chương hai: được trọng dụng",
+      "narration_display": "Truyền thống ghi chép sử Nguyễn và giai thoại chính trị còn kể chuyện mâm đồng hai đáy giấu sắc phong. Tập này chỉ nhắc nó như một câu chuyện được truyền lại kèm nhãn nguồn, không bịa đối đáp nguyên văn như ghi âm lịch sử.",
+      "narration_tts": "Truyền thống ghi chép sử Nguyễn và giai thoại chính trị còn kể chuyện mâm đồng hai đáy giấu sắc phong. Tập này chỉ nhắc nó như một câu chuyện được truyền lại kèm nhãn nguồn, không bịa đối đáp nguyên văn như ghi âm lịch sử.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 17: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Mâm đồng hai đáy mở ra trong ánh nến, khung hình gắn nhãn SỬ NHÀ NGUYỄN CHÉP.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 17: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Mâm đồng hai đáy mở ra trong ánh nến, khung hình gắn nhãn SỬ NHÀ NGUYỄN CHÉP.",
+      "start_sec": 389.0,
+      "t_start": 389.0,
+      "end_sec": 409.0,
+      "t_end": 409.0,
+      "duration_sec": 20.0
+    },
+    {
+      "beat": 18,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Đào Duy Từ còn để lại Hổ trướng khu cơ về binh pháp, Ngọa Long cương vãn và Tư Dung vãn, thơ Nôm lục bát. Một người bị chặn đường khoa cử lại viết cả binh pháp lẫn thơ, và đó là một phần khiến hậu thế nhớ ông lâu đến vậy.",
+      "narration_tts": "Đào Duy Từ còn để lại Hổ trướng khu cơ về binh pháp, Ngọa Long cương vãn và Tư Dung vãn, thơ Nôm lục bát. Một người bị chặn đường khoa cử lại viết cả binh pháp lẫn thơ, và đó là một phần khiến hậu thế nhớ ông lâu đến vậy.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 18: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Ba cuốn sách cũ đặt cạnh nhau: binh pháp, thơ ngâm, thơ Nôm, ánh sáng quét qua từng bìa.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 18: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Ba cuốn sách cũ đặt cạnh nhau: binh pháp, thơ ngâm, thơ Nôm, ánh sáng quét qua từng bìa.",
+      "start_sec": 409.0,
+      "t_start": 409.0,
+      "end_sec": 431.1,
+      "t_end": 431.1,
+      "duration_sec": 22.1
+    },
+    {
+      "beat": 19,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Ông được hậu thế tôn là một vị tổ của nghệ thuật tuồng, hát bội Đàng Trong, truyền dạy hát bội và khởi thảo vở Sơn Hậu, theo Bảo tàng Lịch sử Quốc gia. Đây là tôn xưng của truyền thống văn hóa hậu thế, kể ở mức ấy là vừa.",
+      "narration_tts": "Ông được hậu thế tôn là một vị tổ của nghệ thuật tuồng, hát bội Đàng Trong, truyền dạy hát bội và khởi thảo vở Sơn Hậu, theo Bảo tàng Lịch sử Quốc gia. Đây là tôn xưng của truyền thống văn hóa hậu thế, kể ở mức ấy là vừa.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 19: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Sân khấu hát bội với mặt nạ và trống, bóng người thầy đứng sau cánh gà, nhãn nguồn bảo tàng.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 19: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Sân khấu hát bội với mặt nạ và trống, bóng người thầy đứng sau cánh gà, nhãn nguồn bảo tàng.",
+      "start_sec": 431.1,
+      "t_start": 431.1,
+      "end_sec": 452.8,
+      "t_end": 452.8,
+      "duration_sec": 21.7
+    },
+    {
+      "beat": 20,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Cũng cần nhớ: chính sử nhà Nguyễn như Đại Nam thực lục tiền biên và Đại Nam liệt truyện tiền biên là sử triều Nguyễn biên soạn về sau, có lập trường tôn vinh họ Nguyễn, một phần tư liệu lấy từ Nam triều công nghiệp diễn chí năm 1719, một tiểu thuyết lịch sử chương hồi. Vì thế tập này luôn nói theo sử nhà Nguyễn khi dựa vào đó.",
+      "narration_tts": "Cũng cần nhớ: chính sử nhà Nguyễn như Đại Nam thực lục tiền biên và Đại Nam liệt truyện tiền biên là sử triều Nguyễn biên soạn về sau, có lập trường tôn vinh họ Nguyễn, một phần tư liệu lấy từ Nam triều công nghiệp diễn chí năm một nghìn bảy trăm mười chín, một tiểu thuyết lịch sử chương hồi. Vì thế tập này luôn nói theo sử nhà Nguyễn khi dựa vào đó.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 20: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Kệ sách sử cũ, một cuốn tiểu thuyết chương hồi đặt cạnh chính sử, ánh sáng phân biệt hai loại nguồn.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 20: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Kệ sách sử cũ, một cuốn tiểu thuyết chương hồi đặt cạnh chính sử, ánh sáng phân biệt hai loại nguồn.",
+      "start_sec": 452.8,
+      "t_start": 452.8,
+      "end_sec": 485.1,
+      "t_end": 485.1,
+      "duration_sec": 32.3
+    },
+    {
+      "beat": 21,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Họ và tên mẹ ông, nguồn ghi khác nhau, nên tập này không chốt. Chuyện Nguyễn Hoàng âm thầm giúp tiền bạc khi ông còn ở Đàng Ngoài chỉ có ở bài phổ thông thứ cấp, xếp vào giai thoại. Những khoảng trống ấy không làm nhân vật nhỏ đi; chúng chỉ nhắc ta đọc sử cho cẩn thận.",
+      "narration_tts": "Họ và tên mẹ ông, nguồn ghi khác nhau, nên tập này không chốt. Chuyện Nguyễn Hoàng âm thầm giúp tiền bạc khi ông còn ở Đàng Ngoài chỉ có ở bài phổ thông thứ cấp, xếp vào giai thoại. Những khoảng trống ấy không làm nhân vật nhỏ đi; chúng chỉ nhắc ta đọc sử cho cẩn thận.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 21: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Trang gia phả để trống một dòng, dấu hỏi nhỏ hiện lên rồi mờ đi, không điền bừa.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 21: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Trang gia phả để trống một dòng, dấu hỏi nhỏ hiện lên rồi mờ đi, không điền bừa.",
+      "start_sec": 485.1,
+      "t_start": 485.1,
+      "end_sec": 510.2,
+      "t_end": 510.2,
+      "duration_sec": 25.1
+    },
+    {
+      "beat": 22,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Ông mất năm 1634. Nhà Nguyễn về sau truy phong ông, thờ ở Thái Miếu; dân Quảng Bình lập đền thờ. Tám năm làm quan khép lại, nhưng tuyến lũy và truyền thống hát bội vẫn ở lại lâu hơn một đời người.",
+      "narration_tts": "Ông mất năm một nghìn sáu trăm ba mươi bốn. Nhà Nguyễn về sau truy phong ông, thờ ở Thái Miếu; dân Quảng Bình lập đền thờ. Tám năm làm quan khép lại, nhưng tuyến lũy và truyền thống hát bội vẫn ở lại lâu hơn một đời người.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 22: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Đền thờ ven lũy lúc chiều, khói hương mỏng, tuyến lũy xa dần trong sương.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 22: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Đền thờ ven lũy lúc chiều, khói hương mỏng, tuyến lũy xa dần trong sương.",
+      "start_sec": 510.2,
+      "t_start": 510.2,
+      "end_sec": 531.1,
+      "t_end": 531.1,
+      "duration_sec": 20.9
+    },
+    {
+      "beat": 23,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Điều chắc nhất về Đào Duy Từ không nằm ở một câu đối giai thoại. Nó nằm ở nghịch lý này: một người bị hệ thống khoa cử loại ra vì xuất thân, lại trở thành người giúp dựng hệ thống phòng thủ cho một chính quyền mới.",
+      "narration_tts": "Điều chắc nhất về Đào Duy Từ không nằm ở một câu đối giai thoại. Nó nằm ở nghịch lý này: một người bị hệ thống khoa cử loại ra vì xuất thân, lại trở thành người giúp dựng hệ thống phòng thủ cho một chính quyền mới.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 23: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cổng trường thi đóng ở đầu tập hiện lại, rồi mở sang tuyến lũy dài ven sông.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 23: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Cổng trường thi đóng ở đầu tập hiện lại, rồi mở sang tuyến lũy dài ven sông.",
+      "start_sec": 531.1,
+      "t_start": 531.1,
+      "end_sec": 551.5,
+      "t_end": 551.5,
+      "duration_sec": 20.4
+    },
+    {
+      "beat": 24,
+      "section": "Chương ba: thơ, tuồng, di sản",
+      "narration_display": "Đọc Đào Duy Từ là đọc cả hai lớp: chính sử có lập trường, và giai thoại có sức sống riêng. Phân biệt được hai lớp ấy, ta vẫn thấy một nhân vật lớn, mà không cần biến truyền thuyết thành sự thật.",
+      "narration_tts": "Đọc Đào Duy Từ là đọc cả hai lớp: chính sử có lập trường, và giai thoại có sức sống riêng. Phân biệt được hai lớp ấy, ta vẫn thấy một nhân vật lớn, mà không cần biến truyền thuyết thành sự thật.",
+      "visual": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 24: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hai lớp giấy trong suốt chồng lên chân dung, một lớp ghi CHÍNH SỬ, một lớp ghi GIAI THOẠI, rồi hòa làm một khung hình.",
+      "visual_prompt": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro) Cảnh beat 24: Cinematic Film 16:9, đổi cảnh rõ, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro. Hai lớp giấy trong suốt chồng lên chân dung, một lớp ghi CHÍNH SỬ, một lớp ghi GIAI THOẠI, rồi hòa làm một khung hình.",
+      "start_sec": 551.5,
+      "t_start": 551.5,
+      "end_sec": 569.8,
+      "t_end": 569.8,
+      "duration_sec": 18.3
+    }
+  ],
+  "full_script": "Một người bị chặn đường khoa cử vì xuất thân xướng ca, rồi chỉ làm quan 8 năm, nhưng để lại một hệ lũy gần 34 km và một dấu ấn không mờ trong lịch sử Đàng Trong. Đó là Đào Duy Từ, và câu hỏi của tập này là: điều gì thật, điều gì chỉ là giai thoại? Đào Duy Từ sinh năm 1572, quê xã Hoa Trai, huyện Ngọc Sơn, phủ Tĩnh Gia, Thanh Hóa. Cha ông, Đào Tá Hán, làm quản giáp trong đội nhạc xướng ca triều Lê. Xuất thân ấy, theo lệ đương thời, là rào cản thật trên đường thi cử của ông. Thời Lê có quy định con nhà phường chèo không được dự thi. Với một người học rộng như Đào Duy Từ, cánh cửa khoa cử đóng lại không phải vì tài năng, mà vì dòng dõi nghề nghiệp của cha. Chi tiết kỳ thi của ông còn mâu thuẫn giữa các nguồn. Nhiều nguồn kể năm 1593 ông đổi họ theo mẹ, đỗ Á nguyên rồi bị phát hiện và tước danh. Nguồn khác nói ông bị gạch tên không cho vào thi. Vì vậy tập này chỉ chốt điều chắc hơn: khoảng đầu thập niên một nghìn năm trăm chín mươi, đường khoa cử của ông bị chặn vì xuất thân xướng ca. Theo sử nhà Nguyễn, ông bất đắc chí vì bị chặn đường khoa cử, nghe chúa Nguyễn trọng hiền sĩ nên vào Đàng Trong. Tập này không kể động cơ ấy như một cuộc báo thù, vì nguồn không cho phép suy diễn xa đến thế. Năm vào Nam cũng lệch giữa các nguồn. Đại Nam thực lục tiền biên ghi mùa đông năm 1625. Một số bài phổ thông ghi 1627, dễ lẫn với năm ông được phong chức. Cách kể an toàn là: ông vào Đàng Trong giữa thập niên một nghìn sáu trăm hai mươi, và được trọng dụng năm 1627. Theo sử nhà Nguyễn, ông ở Hoài Nhân thuộc Bình Định ngày nay, chăn trâu cho phú hộ ở Tùng Châu, rồi dạy học cho nhà Khám lý Trần Đức Hòa. Từ một người chăn trâu thuê, ông bước vào vòng tiến cử của Đàng Trong. Giai thoại kể rằng khi chăn trâu, ông từng ứng đối sắc sảo trước đám quan Nho, phân biệt Nho quân tử và Nho tiểu nhân. Đây là giai thoại, không phải biên bản đương thời, nên tập này kể nó như truyền thống tiểu sử, không dựng thành đối thoại nguyên văn. Bước ngoặt đến qua bài Ngọa Long cương ngâm, còn gọi Ngọa Long cương vãn, trong đó ông ví mình với Gia Cát Lượng chờ minh chúa. Trần Đức Hòa gả con gái cho ông và tiến cử ông lên chúa Sãi Nguyễn Phúc Nguyên. Năm 1627, chúa phong ông làm Nha úy Nội tán, tước Lộc Khê hầu, trông coi quân cơ trong ngoài và tham lý quốc chính. Có nguồn chép tước là Lộc Khuê hầu; tập này dùng một cách viết là Lộc Khê và không khẳng định cách viết còn lại sai. Giai thoại trong tiểu sử phổ thông kể chúa mặc áo trắng đứng cửa nách để thử, ông không vào, chúa thay triều phục mở cửa lớn đón. Câu chuyện đẹp, nhưng vẫn là giai thoại, và nó cho thấy cách hậu thế nhớ về phẩm cách của ông hơn là một sự kiện đã xác thực. Ông làm quan khoảng từ năm 1627 đến năm 1634, thường được gọi là tám năm. Ngắn so với một đời người, nhưng đủ để tên ông gắn với quân cơ, lũy phòng thủ và nhiều kế sách của chính quyền Đàng Trong. Sau trận Nhật Lệ năm 1627 giữa quân Lê Trịnh và quân Nguyễn, ông hiến kế đắp lũy phòng thủ ở vùng Quảng Bình. Địa thế sông núi nơi đây biến một dải đất hẹp thành tuyến chặn tự nhiên. Mùa xuân năm 1630, lũy Trường Dục được đắp. Năm 1631, ông cùng Nguyễn Hữu Dật khảo sát và xây thêm lũy Đầu Mâu, Nhật Lệ, còn gọi là Trấn Ninh. Đây là công trình của nhiều người, không phải của một mình ông. Hệ thống lũy liên hoàn vùng Quảng Bình về sau được gọi chung là Lũy Thầy, hay lũy Đào Duy Từ, dài gần 34 km theo Bảo tàng Lịch sử Quốc gia. Con số ấy gồm cả lũy Trường Sa đắp năm 1634 do Nguyễn Hữu Dật tổ chức, nên không thể gán toàn bộ cho một mình Đào Duy Từ. Theo sử nhà Nguyễn, tháng chín năm 1630 quân Nguyễn theo đề nghị của ông đánh chiếm châu Nam Bố Chính. Năm 1631 ông tiến cử con rể Nguyễn Hữu Tiến lên chúa Nguyễn. Ông được ghi nhận có nhiều kế sách chính trị và quân sự, nhưng không phải mọi cải cách Đàng Trong đều do một mình ông. Truyền thống ghi chép sử Nguyễn và giai thoại chính trị còn kể chuyện mâm đồng hai đáy giấu sắc phong. Tập này chỉ nhắc nó như một câu chuyện được truyền lại kèm nhãn nguồn, không bịa đối đáp nguyên văn như ghi âm lịch sử. Đào Duy Từ còn để lại Hổ trướng khu cơ về binh pháp, Ngọa Long cương vãn và Tư Dung vãn, thơ Nôm lục bát. Một người bị chặn đường khoa cử lại viết cả binh pháp lẫn thơ, và đó là một phần khiến hậu thế nhớ ông lâu đến vậy. Ông được hậu thế tôn là một vị tổ của nghệ thuật tuồng, hát bội Đàng Trong, truyền dạy hát bội và khởi thảo vở Sơn Hậu, theo Bảo tàng Lịch sử Quốc gia. Đây là tôn xưng của truyền thống văn hóa hậu thế, kể ở mức ấy là vừa. Cũng cần nhớ: chính sử nhà Nguyễn như Đại Nam thực lục tiền biên và Đại Nam liệt truyện tiền biên là sử triều Nguyễn biên soạn về sau, có lập trường tôn vinh họ Nguyễn, một phần tư liệu lấy từ Nam triều công nghiệp diễn chí năm 1719, một tiểu thuyết lịch sử chương hồi. Vì thế tập này luôn nói theo sử nhà Nguyễn khi dựa vào đó. Họ và tên mẹ ông, nguồn ghi khác nhau, nên tập này không chốt. Chuyện Nguyễn Hoàng âm thầm giúp tiền bạc khi ông còn ở Đàng Ngoài chỉ có ở bài phổ thông thứ cấp, xếp vào giai thoại. Những khoảng trống ấy không làm nhân vật nhỏ đi; chúng chỉ nhắc ta đọc sử cho cẩn thận. Ông mất năm 1634. Nhà Nguyễn về sau truy phong ông, thờ ở Thái Miếu; dân Quảng Bình lập đền thờ. Tám năm làm quan khép lại, nhưng tuyến lũy và truyền thống hát bội vẫn ở lại lâu hơn một đời người. Điều chắc nhất về Đào Duy Từ không nằm ở một câu đối giai thoại. Nó nằm ở nghịch lý này: một người bị hệ thống khoa cử loại ra vì xuất thân, lại trở thành người giúp dựng hệ thống phòng thủ cho một chính quyền mới. Đọc Đào Duy Từ là đọc cả hai lớp: chính sử có lập trường, và giai thoại có sức sống riêng. Phân biệt được hai lớp ấy, ta vẫn thấy một nhân vật lớn, mà không cần biến truyền thuyết thành sự thật.",
+  "full_script_tts": "Một người bị chặn đường khoa cử vì xuất thân xướng ca, rồi chỉ làm quan tám năm, nhưng để lại một hệ lũy gần ba mươi bốn km và một dấu ấn không mờ trong lịch sử Đàng Trong. Đó là Đào Duy Từ, và câu hỏi của tập này là: điều gì thật, điều gì chỉ là giai thoại? Đào Duy Từ sinh năm một nghìn năm trăm bảy mươi hai, quê xã Hoa Trai, huyện Ngọc Sơn, phủ Tĩnh Gia, Thanh Hóa. Cha ông, Đào Tá Hán, làm quản giáp trong đội nhạc xướng ca triều Lê. Xuất thân ấy, theo lệ đương thời, là rào cản thật trên đường thi cử của ông. Thời Lê có quy định con nhà phường chèo không được dự thi. Với một người học rộng như Đào Duy Từ, cánh cửa khoa cử đóng lại không phải vì tài năng, mà vì dòng dõi nghề nghiệp của cha. Chi tiết kỳ thi của ông còn mâu thuẫn giữa các nguồn. Nhiều nguồn kể năm một nghìn năm trăm chín mươi ba ông đổi họ theo mẹ, đỗ Á nguyên rồi bị phát hiện và tước danh. Nguồn khác nói ông bị gạch tên không cho vào thi. Vì vậy tập này chỉ chốt điều chắc hơn: khoảng đầu thập niên một nghìn năm trăm chín mươi, đường khoa cử của ông bị chặn vì xuất thân xướng ca. Theo sử nhà Nguyễn, ông bất đắc chí vì bị chặn đường khoa cử, nghe chúa Nguyễn trọng hiền sĩ nên vào Đàng Trong. Tập này không kể động cơ ấy như một cuộc báo thù, vì nguồn không cho phép suy diễn xa đến thế. Năm vào Nam cũng lệch giữa các nguồn. Đại Nam thực lục tiền biên ghi mùa đông năm một nghìn sáu trăm hai mươi lăm. Một số bài phổ thông ghi một nghìn sáu trăm hai mươi bảy, dễ lẫn với năm ông được phong chức. Cách kể an toàn là: ông vào Đàng Trong giữa thập niên một nghìn sáu trăm hai mươi, và được trọng dụng năm một nghìn sáu trăm hai mươi bảy. Theo sử nhà Nguyễn, ông ở Hoài Nhân thuộc Bình Định ngày nay, chăn trâu cho phú hộ ở Tùng Châu, rồi dạy học cho nhà Khám lý Trần Đức Hòa. Từ một người chăn trâu thuê, ông bước vào vòng tiến cử của Đàng Trong. Giai thoại kể rằng khi chăn trâu, ông từng ứng đối sắc sảo trước đám quan Nho, phân biệt Nho quân tử và Nho tiểu nhân. Đây là giai thoại, không phải biên bản đương thời, nên tập này kể nó như truyền thống tiểu sử, không dựng thành đối thoại nguyên văn. Bước ngoặt đến qua bài Ngọa Long cương ngâm, còn gọi Ngọa Long cương vãn, trong đó ông ví mình với Gia Cát Lượng chờ minh chúa. Trần Đức Hòa gả con gái cho ông và tiến cử ông lên chúa Sãi Nguyễn Phúc Nguyên. Năm một nghìn sáu trăm hai mươi bảy, chúa phong ông làm Nha úy Nội tán, tước Lộc Khê hầu, trông coi quân cơ trong ngoài và tham lý quốc chính. Có nguồn chép tước là Lộc Khuê hầu; tập này dùng một cách viết là Lộc Khê và không khẳng định cách viết còn lại sai. Giai thoại trong tiểu sử phổ thông kể chúa mặc áo trắng đứng cửa nách để thử, ông không vào, chúa thay triều phục mở cửa lớn đón. Câu chuyện đẹp, nhưng vẫn là giai thoại, và nó cho thấy cách hậu thế nhớ về phẩm cách của ông hơn là một sự kiện đã xác thực. Ông làm quan khoảng từ năm một nghìn sáu trăm hai mươi bảy đến năm một nghìn sáu trăm ba mươi bốn, thường được gọi là tám năm. Ngắn so với một đời người, nhưng đủ để tên ông gắn với quân cơ, lũy phòng thủ và nhiều kế sách của chính quyền Đàng Trong. Sau trận Nhật Lệ năm một nghìn sáu trăm hai mươi bảy giữa quân Lê Trịnh và quân Nguyễn, ông hiến kế đắp lũy phòng thủ ở vùng Quảng Bình. Địa thế sông núi nơi đây biến một dải đất hẹp thành tuyến chặn tự nhiên. Mùa xuân năm một nghìn sáu trăm ba mươi, lũy Trường Dục được đắp. Năm một nghìn sáu trăm ba mươi mốt, ông cùng Nguyễn Hữu Dật khảo sát và xây thêm lũy Đầu Mâu, Nhật Lệ, còn gọi là Trấn Ninh. Đây là công trình của nhiều người, không phải của một mình ông. Hệ thống lũy liên hoàn vùng Quảng Bình về sau được gọi chung là Lũy Thầy, hay lũy Đào Duy Từ, dài gần ba mươi bốn km theo Bảo tàng Lịch sử Quốc gia. Con số ấy gồm cả lũy Trường Sa đắp năm một nghìn sáu trăm ba mươi bốn do Nguyễn Hữu Dật tổ chức, nên không thể gán toàn bộ cho một mình Đào Duy Từ. Theo sử nhà Nguyễn, tháng chín năm một nghìn sáu trăm ba mươi quân Nguyễn theo đề nghị của ông đánh chiếm châu Nam Bố Chính. Năm một nghìn sáu trăm ba mươi mốt ông tiến cử con rể Nguyễn Hữu Tiến lên chúa Nguyễn. Ông được ghi nhận có nhiều kế sách chính trị và quân sự, nhưng không phải mọi cải cách Đàng Trong đều do một mình ông. Truyền thống ghi chép sử Nguyễn và giai thoại chính trị còn kể chuyện mâm đồng hai đáy giấu sắc phong. Tập này chỉ nhắc nó như một câu chuyện được truyền lại kèm nhãn nguồn, không bịa đối đáp nguyên văn như ghi âm lịch sử. Đào Duy Từ còn để lại Hổ trướng khu cơ về binh pháp, Ngọa Long cương vãn và Tư Dung vãn, thơ Nôm lục bát. Một người bị chặn đường khoa cử lại viết cả binh pháp lẫn thơ, và đó là một phần khiến hậu thế nhớ ông lâu đến vậy. Ông được hậu thế tôn là một vị tổ của nghệ thuật tuồng, hát bội Đàng Trong, truyền dạy hát bội và khởi thảo vở Sơn Hậu, theo Bảo tàng Lịch sử Quốc gia. Đây là tôn xưng của truyền thống văn hóa hậu thế, kể ở mức ấy là vừa. Cũng cần nhớ: chính sử nhà Nguyễn như Đại Nam thực lục tiền biên và Đại Nam liệt truyện tiền biên là sử triều Nguyễn biên soạn về sau, có lập trường tôn vinh họ Nguyễn, một phần tư liệu lấy từ Nam triều công nghiệp diễn chí năm một nghìn bảy trăm mười chín, một tiểu thuyết lịch sử chương hồi. Vì thế tập này luôn nói theo sử nhà Nguyễn khi dựa vào đó. Họ và tên mẹ ông, nguồn ghi khác nhau, nên tập này không chốt. Chuyện Nguyễn Hoàng âm thầm giúp tiền bạc khi ông còn ở Đàng Ngoài chỉ có ở bài phổ thông thứ cấp, xếp vào giai thoại. Những khoảng trống ấy không làm nhân vật nhỏ đi; chúng chỉ nhắc ta đọc sử cho cẩn thận. Ông mất năm một nghìn sáu trăm ba mươi bốn. Nhà Nguyễn về sau truy phong ông, thờ ở Thái Miếu; dân Quảng Bình lập đền thờ. Tám năm làm quan khép lại, nhưng tuyến lũy và truyền thống hát bội vẫn ở lại lâu hơn một đời người. Điều chắc nhất về Đào Duy Từ không nằm ở một câu đối giai thoại. Nó nằm ở nghịch lý này: một người bị hệ thống khoa cử loại ra vì xuất thân, lại trở thành người giúp dựng hệ thống phòng thủ cho một chính quyền mới. Đọc Đào Duy Từ là đọc cả hai lớp: chính sử có lập trường, và giai thoại có sức sống riêng. Phân biệt được hai lớp ấy, ta vẫn thấy một nhân vật lớn, mà không cần biến truyền thuyết thành sự thật.",
+  "hook_title": "Bị chặn đường thi vì xuất thân xướng ca, 8 năm làm quan, để lại hệ lũy gần 34 km.",
+  "written_by": "writer",
+  "ref": "brief #13370",
+  "style": "Cinematic Film 16:9 (rules_movie_life M-12/M-20; đổi cảnh rõ từng beat, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro)",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13370,
+  "disclaimer": "Chính sử nhà Nguyễn biên soạn về sau có lập trường tôn vinh họ Nguyễn; giai thoại được ghi nhãn rõ trong narration. HOLD Public, Quyết duyệt từng tập.",
+  "compliance_notes": "Theo dossier phân tầng: cấm góc báo thù, cấm bịa đối thoại nguyên văn, mâu thuẫn thi Hương/năm vào Nam kể mềm, hệ lũy 34 km không gán một mình Đào Duy Từ.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  },
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+    "cta_cue_tts": "Hãy để lại cách đọc của bạn, và đăng ký kênh để theo dõi những hồ sơ còn bỏ ngỏ tiếp theo.",
+    "note": "CTA trung lập, không đọc cứng tên kênh trong narration_tts."
+  },
+  "shorts_candidates": [
+    {
+      "start_beat": 1,
+      "end_beat": 2,
+      "hook_title": "Bị chặn đường thi vì xuất thân xướng ca",
+      "cta_text": "Xem bản dài để phân biệt chính sử và giai thoại."
+    },
+    {
+      "start_beat": 14,
+      "end_beat": 15,
+      "hook_title": "Hệ lũy gần 34 km không của một người",
+      "cta_text": "Xem bản dài để biết phần của Nguyễn Hữu Dật."
+    }
+  ],
+  "style_analysis": "Cinematic Film 16:9, phân tầng chính sử/mâu thuẫn/giai thoại bằng nhãn hình và narration.",
+  "dossier_key": "dossier:dau_vet_xua_dao_duy_tu_01"
+}

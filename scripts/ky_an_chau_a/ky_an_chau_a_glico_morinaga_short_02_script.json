@@ -1,0 +1,218 @@
+{
+  "title": "Kẹo trên kệ bị đe dọa tẩm độc",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 02",
+  "ep_id": "ky_an_chau_a_glico_morinaga_short_02",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 38.3,
+  "duration_target_s": 38,
+  "target_word_count": 103,
+  "actual_word_count": 103,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung không vượt dossier tập dài đã duyệt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "National Police Agency (NPA), Nhật Bản",
+      "title": "Police White Paper 1985 (Showa 60), mục vụ chỉ định 114",
+      "url": "https://www.npa.go.jp/hakusyo/s60/s600200.html",
+      "note": "Nguồn chính thức trong dossier research: chỉ định 114 ngày 12/04/1984, phóng hỏa 10/04/1984, 18 món ở 16 địa điểm đợt từ 07/10/1984."
+    },
+    {
+      "type": "news",
+      "publisher": "Asahi Shimbun",
+      "title": "Bài 40 năm vụ Glico-Morinaga (2024)",
+      "url": "https://www.asahi.com/articles/ASS481PW4S48PTIL002M.html",
+      "note": "Báo độc lập trong dossier research; kèm bài https://www.asahi.com/sp/articles/ASS492FXDS49PTIL008M.html"
+    },
+    {
+      "type": "news",
+      "publisher": "The Japan Times",
+      "title": "NPA admits defeat in Glico-Morinaga case (10/02/2000)",
+      "url": "https://www.japantimes.co.jp/news/2000/02/10/national/npa-admits-defeat-in-glico-morinaga-case/",
+      "note": "Báo độc lập trong dossier: NPA thừa nhận thất bại, Ezaki phủ nhận che giấu/thông đồng tại họp báo Osaka 02/2000."
+    },
+    {
+      "type": "official",
+      "publisher": "Food Safety Commission, Nhật Bản (fsc.go.jp)",
+      "title": "Báo cáo an toàn thực phẩm nhắc vụ 1984",
+      "url": "https://www.fsc.go.jp/",
+      "note": "Bổ trợ chính thức trong dossier: 13 món 07-13/10/1984, 8 món sô-cô-la 12-13/02/1985, hết thời hiệu 13/02/2000. URL gốc chi tiết do research giữ trong dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; nội dung không vượt dossier tập dài đã duyệt."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Glico",
+      "original": "Glico",
+      "tts": "Gờ-li-cô"
+    },
+    {
+      "name": "Morinaga",
+      "original": "Morinaga",
+      "tts": "Mô-ri-na-ga"
+    }
+  ],
+  "narration_tts": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang. Năm một nghìn chín trăm tám mươi bốn, vụ Glico-Morinaga bắt đầu bằng một vụ bắt cóc. Sau đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn. Người viết ký tên Quái nhân hai mươi mốt khuôn mặt, thách thức cả lực lượng điều tra. May mắn không ai thiệt mạng vì kẹo bị đe dọa, nhưng cũng không ai bị bắt. Vũ khí đáng sợ nhất của hắn không nằm trong viên kẹo, mà nằm trên mọi kệ hàng.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Kẹo bị đe dọa tẩm độc",
+      "narration_display": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang.",
+      "narration_tts": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Kệ kẹo siêu thị, một hộp kẹo bị khoanh đỏ, người mua lùi lại.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Kệ kẹo siêu thị, một hộp kẹo bị khoanh đỏ, người mua lùi lại.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.6,
+      "t_end": 5.6,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 2,
+      "section": "Vụ án bắt đầu",
+      "narration_display": "Năm một nghìn chín trăm tám mươi bốn, vụ Glico-Morinaga bắt đầu bằng một vụ bắt cóc.",
+      "narration_tts": "Năm một nghìn chín trăm tám mươi bốn, vụ Glico-Morinaga bắt đầu bằng một vụ bắt cóc.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Báo giấy năm một nghìn chín trăm tám mươi bốn, nhà chủ hãng kẹo trong đêm.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Báo giấy năm một nghìn chín trăm tám mươi bốn, nhà chủ hãng kẹo trong đêm.",
+      "start_sec": 5.6,
+      "t_start": 5.6,
+      "end_sec": 11.9,
+      "t_end": 11.9,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 3,
+      "section": "Thư thách thức cảnh sát",
+      "narration_display": "Sau đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn.",
+      "narration_tts": "Sau đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Hộp thư tràn thư thách thức, cảnh sát và tòa soạn nhận thư liên tục.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Hộp thư tràn thư thách thức, cảnh sát và tòa soạn nhận thư liên tục.",
+      "start_sec": 11.9,
+      "t_start": 11.9,
+      "end_sec": 18.6,
+      "t_end": 18.6,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 4,
+      "section": "Ký tên quái nhân",
+      "narration_display": "Người viết ký tên Quái nhân hai mươi mốt khuôn mặt, thách thức cả lực lượng điều tra.",
+      "narration_tts": "Người viết ký tên Quái nhân hai mươi mốt khuôn mặt, thách thức cả lực lượng điều tra.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Chữ ký Quái nhân hai mươi mốt khuôn mặt phóng lớn trên lá thư.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Chữ ký Quái nhân hai mươi mốt khuôn mặt phóng lớn trên lá thư.",
+      "start_sec": 18.6,
+      "t_start": 18.6,
+      "end_sec": 25.3,
+      "t_end": 25.3,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 5,
+      "section": "Không ai bị bắt",
+      "narration_display": "May mắn không ai thiệt mạng vì kẹo bị đe dọa, nhưng cũng không ai bị bắt.",
+      "narration_tts": "May mắn không ai thiệt mạng vì kẹo bị đe dọa, nhưng cũng không ai bị bắt.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Kệ hàng trống dần, hồ sơ vụ án đóng lại không chân dung thủ phạm.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Kệ hàng trống dần, hồ sơ vụ án đóng lại không chân dung thủ phạm.",
+      "start_sec": 25.3,
+      "t_start": 25.3,
+      "end_sec": 31.6,
+      "t_end": 31.6,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 6,
+      "section": "Nỗi sợ nằm trên kệ",
+      "narration_display": "Vũ khí đáng sợ nhất của hắn không nằm trong viên kẹo, mà nằm trên mọi kệ hàng.",
+      "narration_tts": "Vũ khí đáng sợ nhất của hắn không nằm trong viên kẹo, mà nằm trên mọi kệ hàng.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hàng kẹo dài vô tận dưới đèn siêu thị, một hộp kẹo đơn độc ở giữa.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hàng kẹo dài vô tận dưới đèn siêu thị, một hộp kẹo đơn độc ở giữa.",
+      "start_sec": 31.6,
+      "t_start": 31.6,
+      "end_sec": 38.3,
+      "t_end": 38.3,
+      "duration_sec": 6.7
+    }
+  ],
+  "full_script": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang. Năm một nghìn chín trăm tám mươi bốn, vụ Glico-Morinaga bắt đầu bằng một vụ bắt cóc. Sau đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn. Người viết ký tên Quái nhân hai mươi mốt khuôn mặt, thách thức cả lực lượng điều tra. May mắn không ai thiệt mạng vì kẹo bị đe dọa, nhưng cũng không ai bị bắt. Vũ khí đáng sợ nhất của hắn không nằm trong viên kẹo, mà nằm trên mọi kệ hàng.",
+  "full_script_tts": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang. Năm một nghìn chín trăm tám mươi bốn, vụ Glico-Morinaga bắt đầu bằng một vụ bắt cóc. Sau đó, hơn một trăm bốn mươi lá thư thách thức gửi tới cảnh sát và tòa soạn. Người viết ký tên Quái nhân hai mươi mốt khuôn mặt, thách thức cả lực lượng điều tra. May mắn không ai thiệt mạng vì kẹo bị đe dọa, nhưng cũng không ai bị bắt. Vũ khí đáng sợ nhất của hắn không nằm trong viên kẹo, mà nằm trên mọi kệ hàng.",
+  "hook_title": "Kẹo trên kệ hàng bị đe dọa tẩm độc, và cả nước Nhật hoang mang.",
+  "written_by": "writer",
+  "ref": "Scout #12829 (19/12/2026) lấp slot 21/12 12:00; rules_movie_life v3.33/M-22",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12829",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Góc kẹo tẩm độc funnel tập dài tối 21/12, không vượt dossier research đã duyệt; không kết luận danh tính thủ phạm."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Góc kẹo tẩm độc funnel tập dài tối 21/12, không vượt dossier research đã duyệt; không kết luận danh tính thủ phạm.",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

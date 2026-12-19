@@ -1,0 +1,195 @@
+{
+  "title": "Hòn đảo giàu nhờ phân chim, rồi tự đào hết tương lai",
+  "series": "Địa Kinh Tế",
+  "episode": "Short Nauru 01",
+  "ep_id": "dia_kinh_te_nauru_short_01",
+  "format": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 38.9,
+  "duration_target_s": 40,
+  "target_word_count": 108,
+  "actual_word_count": 105,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "primary",
+      "publisher": "Asian Development Bank (ADB)",
+      "title": "ADB to Help Nauru Preserve and Grow Capital for Development through Nauru Trust Fund",
+      "url": "https://www.adb.org/news/adb-help-nauru-preserve-and-grow-capital-development-through-nauru-trust-fund",
+      "note": "News release 22/12/2008: GDP bình quân của Nauru từng thuộc hàng cao nhất thế giới; khai thác phosphate suy giảm trong thập niên 1980 cùng quản lý kém tài sản ở nước ngoài và chi tiêu công khiến vị thế kinh tế suy giảm mạnh; quỹ Nauru Phosphate Royalties Trust được gọi là quỹ thất bại; diện tích đất 21 km2. Kịch bản không chốt thứ hạng/con số thu nhập."
+    },
+    {
+      "type": "reference",
+      "publisher": "Interesting Engineering",
+      "title": "Paradise lost: How phosphate mining devastated island Nauru",
+      "url": "https://interestingengineering.com/culture/phosphate-mining-ruined-island-nauru",
+      "note": "Đối chiếu: mỏ phosphate hình thành từ phân chim tích tụ qua hàng nghìn năm, dùng làm phân bón xuất sang Úc/New Zealand; thập niên 1970-1980 Nauru thuộc nhóm giàu nhất thế giới theo thu nhập bình quân; khai thác lộ thiên để lại đá vôi lởm chởm, đất mất khả năng trồng trọt. Tỉ lệ diện tích bị khai thác lệch giữa các nguồn (khoảng bốn phần năm đất bị tàn phá/không ở được so với khoảng 90% không phù hợp trồng trọt trong bản tóm tắt CIA World Factbook), nên lời kể chỉ nói định tính 'phần lớn đất trong đảo', không chốt phần trăm; research chốt nếu muốn thêm số."
+    },
+    {
+      "type": "reference",
+      "publisher": "NSW Government Resources",
+      "title": "Phosphate rock",
+      "url": "https://www.resources.nsw.gov.au/sites/default/files/2022-11/phosphate.pdf",
+      "note": "Đối chiếu địa chất: phân chim trên các đảo đại dương nhỏ như Nauru phản ứng với đá vôi bên dưới tạo tích tụ calcium phosphate (guano/phosphate rock)."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12875 (19/12/2026) thay chip #12859/#12844",
+      "note": "ep_id dia_kinh_te_nauru_short_01 cho slot đích 12:00 21/12/2026, Short 35-42s, ZeroTTS quangminh, hook phân chim, punchline kết dứt khoát không câu hỏi cuối; dia_kinh_te_chip_short_02 rút khỏi slot vì chip_short_01 đã Public 18/12; HOLD Public, Quyết duyệt từng tập, không hứa chắc slot."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "publisher": "Asian Development Bank (ADB)",
+      "title": "ADB to Help Nauru Preserve and Grow Capital for Development through Nauru Trust Fund",
+      "url": "https://www.adb.org/news/adb-help-nauru-preserve-and-grow-capital-development-through-nauru-trust-fund",
+      "note": "News release 22/12/2008: GDP bình quân của Nauru từng thuộc hàng cao nhất thế giới; khai thác phosphate suy giảm trong thập niên 1980 cùng quản lý kém tài sản ở nước ngoài và chi tiêu công khiến vị thế kinh tế suy giảm mạnh; quỹ Nauru Phosphate Royalties Trust được gọi là quỹ thất bại; diện tích đất 21 km2. Kịch bản không chốt thứ hạng/con số thu nhập."
+    },
+    {
+      "type": "reference",
+      "publisher": "Interesting Engineering",
+      "title": "Paradise lost: How phosphate mining devastated island Nauru",
+      "url": "https://interestingengineering.com/culture/phosphate-mining-ruined-island-nauru",
+      "note": "Đối chiếu: mỏ phosphate hình thành từ phân chim tích tụ qua hàng nghìn năm, dùng làm phân bón xuất sang Úc/New Zealand; thập niên 1970-1980 Nauru thuộc nhóm giàu nhất thế giới theo thu nhập bình quân; khai thác lộ thiên để lại đá vôi lởm chởm, đất mất khả năng trồng trọt. Tỉ lệ diện tích bị khai thác lệch giữa các nguồn (khoảng bốn phần năm đất bị tàn phá/không ở được so với khoảng 90% không phù hợp trồng trọt trong bản tóm tắt CIA World Factbook), nên lời kể chỉ nói định tính 'phần lớn đất trong đảo', không chốt phần trăm; research chốt nếu muốn thêm số."
+    },
+    {
+      "type": "reference",
+      "publisher": "NSW Government Resources",
+      "title": "Phosphate rock",
+      "url": "https://www.resources.nsw.gov.au/sites/default/files/2022-11/phosphate.pdf",
+      "note": "Đối chiếu địa chất: phân chim trên các đảo đại dương nhỏ như Nauru phản ứng với đá vôi bên dưới tạo tích tụ calcium phosphate (guano/phosphate rock)."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12875 (19/12/2026) thay chip #12859/#12844",
+      "note": "ep_id dia_kinh_te_nauru_short_01 cho slot đích 12:00 21/12/2026, Short 35-42s, ZeroTTS quangminh, hook phân chim, punchline kết dứt khoát không câu hỏi cuối; dia_kinh_te_chip_short_02 rút khỏi slot vì chip_short_01 đã Public 18/12; HOLD Public, Quyết duyệt từng tập, không hứa chắc slot."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Nauru",
+      "original": "Nauru",
+      "tts": "Na-u-ru"
+    },
+    {
+      "name": "phosphate",
+      "original": "phosphate",
+      "tts": "phốt phát"
+    }
+  ],
+  "narration_tts": "Một hòn đảo từng giàu lên nhờ phân chim biển. Ở Nauru, phân chim tích tụ lâu đời tạo thành mỏ phosphate, nguyên liệu làm phân bón được xuất khẩu. Tiền phosphate từng đưa thu nhập bình quân của Nauru lên hàng cao nhất thế giới. Nhưng khi khai thác suy giảm, quỹ tiết kiệm từ phosphate cũng thất bại vì quản lý kém. Phần lớn đất trong đảo bị đào xới thành đá lởm chởm, khó ở và khó trồng trọt. Nauru không trả giá vì thiếu tài nguyên. Nó trả giá vì bán tài nguyên nhanh hơn khả năng giữ lại giá trị.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Giàu nhờ phân chim",
+      "narration_display": "Một hòn đảo từng giàu lên nhờ phân chim biển.",
+      "narration_tts": "Một hòn đảo từng giàu lên nhờ phân chim biển.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bản đồ sơ đồ Thái Bình Dương thu phóng nhanh vào đảo Nauru nhỏ giữa biển; chim biển bay vòng quanh đảo, nhãn lớn hiện rõ: GIÀU NHỜ PHÂN CHIM BIỂN. Camera đẩy vào đảo liên tục, không đứng yên.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bản đồ sơ đồ Thái Bình Dương thu phóng nhanh vào đảo Nauru nhỏ giữa biển; chim biển bay vòng quanh đảo, nhãn lớn hiện rõ: GIÀU NHỜ PHÂN CHIM BIỂN. Camera đẩy vào đảo liên tục, không đứng yên.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.7,
+      "t_end": 3.7,
+      "duration_sec": 3.7
+    },
+    {
+      "beat": 2,
+      "section": "Phân chim thành phosphate",
+      "narration_display": "Ở Nauru, phân chim tích tụ lâu đời tạo thành mỏ phosphate, nguyên liệu làm phân bón được xuất khẩu.",
+      "narration_tts": "Ở Nauru, phân chim tích tụ lâu đời tạo thành mỏ phosphate, nguyên liệu làm phân bón được xuất khẩu.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Cắt ngang đảo động: lớp phân chim tích tụ dày dần trên cao nguyên san hô, chuyển màu thành lớp phosphate phát sáng; tàu chở phosphate rời đảo, nhãn: PHÂN CHIM → PHOSPHATE → PHÂN BÓN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Cắt ngang đảo động: lớp phân chim tích tụ dày dần trên cao nguyên san hô, chuyển màu thành lớp phosphate phát sáng; tàu chở phosphate rời đảo, nhãn: PHÂN CHIM → PHOSPHATE → PHÂN BÓN.",
+      "start_sec": 3.7,
+      "t_start": 3.7,
+      "end_sec": 11.1,
+      "t_end": 11.1,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 3,
+      "section": "Thu nhập hàng cao nhất",
+      "narration_display": "Tiền phosphate từng đưa thu nhập bình quân của Nauru lên hàng cao nhất thế giới.",
+      "narration_tts": "Tiền phosphate từng đưa thu nhập bình quân của Nauru lên hàng cao nhất thế giới.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Biểu đồ cột thu nhập bình quân của Nauru vươn lên nhóm cột cao nhất, mũi tên tiền từ mỏ phosphate chảy vào biểu đồ; nhãn: THU NHẬP BÌNH QUÂN HÀNG CAO NHẤT THẾ GIỚI. Không ghi thứ hạng hay con số cụ thể.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Biểu đồ cột thu nhập bình quân của Nauru vươn lên nhóm cột cao nhất, mũi tên tiền từ mỏ phosphate chảy vào biểu đồ; nhãn: THU NHẬP BÌNH QUÂN HÀNG CAO NHẤT THẾ GIỚI. Không ghi thứ hạng hay con số cụ thể.",
+      "start_sec": 11.1,
+      "t_start": 11.1,
+      "end_sec": 17.0,
+      "t_end": 17.0,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 4,
+      "section": "Mỏ giảm quỹ thất bại",
+      "narration_display": "Nhưng khi khai thác suy giảm, quỹ tiết kiệm từ phosphate cũng thất bại vì quản lý kém.",
+      "narration_tts": "Nhưng khi khai thác suy giảm, quỹ tiết kiệm từ phosphate cũng thất bại vì quản lý kém.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Đường biểu đồ khai thác đi xuống, chiếc két quỹ tiết kiệm nứt vỡ và vơi dần theo từng nhịp; nhãn: KHAI THÁC GIẢM — QUỸ THẤT BẠI VÌ QUẢN LÝ KÉM.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Đường biểu đồ khai thác đi xuống, chiếc két quỹ tiết kiệm nứt vỡ và vơi dần theo từng nhịp; nhãn: KHAI THÁC GIẢM — QUỸ THẤT BẠI VÌ QUẢN LÝ KÉM.",
+      "start_sec": 17.0,
+      "t_start": 17.0,
+      "end_sec": 23.7,
+      "t_end": 23.7,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 5,
+      "section": "Đất trong đảo bị đào",
+      "narration_display": "Phần lớn đất trong đảo bị đào xới thành đá lởm chởm, khó ở và khó trồng trọt.",
+      "narration_tts": "Phần lớn đất trong đảo bị đào xới thành đá lởm chởm, khó ở và khó trồng trọt.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Bản đồ đảo nhìn từ trên cao: vùng trong đảo chuyển dần thành bãi đá lởm chởm xám, chỉ còn dải ven biển có nhà và cây xanh; nhãn: ĐẤT TRONG ĐẢO BỊ ĐÀO — KHÓ Ở, KHÓ TRỒNG. Không ghi tỉ lệ phần trăm.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Bản đồ đảo nhìn từ trên cao: vùng trong đảo chuyển dần thành bãi đá lởm chởm xám, chỉ còn dải ven biển có nhà và cây xanh; nhãn: ĐẤT TRONG ĐẢO BỊ ĐÀO — KHÓ Ở, KHÓ TRỒNG. Không ghi tỉ lệ phần trăm.",
+      "start_sec": 23.7,
+      "t_start": 23.7,
+      "end_sec": 30.4,
+      "t_end": 30.4,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 6,
+      "section": "Bán nhanh hơn giữ giá",
+      "narration_display": "Nauru không trả giá vì thiếu tài nguyên. Nó trả giá vì bán tài nguyên nhanh hơn khả năng giữ lại giá trị.",
+      "narration_tts": "Nauru không trả giá vì thiếu tài nguyên. Nó trả giá vì bán tài nguyên nhanh hơn khả năng giữ lại giá trị.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hai đồng hồ đối đầu: kim BÁN TÀI NGUYÊN quay nhanh, kim GIỮ LẠI GIÁ TRỊ quay chậm; nền là đảo Nauru với vùng đá lởm chởm, dòng chữ chốt hiện lớn: BÁN NHANH HƠN KHẢ NĂNG GIỮ GIÁ TRỊ. Giữ khung cuối dứt khoát, không đuôi chết.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Hai đồng hồ đối đầu: kim BÁN TÀI NGUYÊN quay nhanh, kim GIỮ LẠI GIÁ TRỊ quay chậm; nền là đảo Nauru với vùng đá lởm chởm, dòng chữ chốt hiện lớn: BÁN NHANH HƠN KHẢ NĂNG GIỮ GIÁ TRỊ. Giữ khung cuối dứt khoát, không đuôi chết.",
+      "start_sec": 30.4,
+      "t_start": 30.4,
+      "end_sec": 38.9,
+      "t_end": 38.9,
+      "duration_sec": 8.5
+    }
+  ],
+  "full_script": "Một hòn đảo từng giàu lên nhờ phân chim biển. Ở Nauru, phân chim tích tụ lâu đời tạo thành mỏ phosphate, nguyên liệu làm phân bón được xuất khẩu. Tiền phosphate từng đưa thu nhập bình quân của Nauru lên hàng cao nhất thế giới. Nhưng khi khai thác suy giảm, quỹ tiết kiệm từ phosphate cũng thất bại vì quản lý kém. Phần lớn đất trong đảo bị đào xới thành đá lởm chởm, khó ở và khó trồng trọt. Nauru không trả giá vì thiếu tài nguyên. Nó trả giá vì bán tài nguyên nhanh hơn khả năng giữ lại giá trị.",
+  "full_script_tts": "Một hòn đảo từng giàu lên nhờ phân chim biển. Ở Nauru, phân chim tích tụ lâu đời tạo thành mỏ phosphate, nguyên liệu làm phân bón được xuất khẩu. Tiền phosphate từng đưa thu nhập bình quân của Nauru lên hàng cao nhất thế giới. Nhưng khi khai thác suy giảm, quỹ tiết kiệm từ phosphate cũng thất bại vì quản lý kém. Phần lớn đất trong đảo bị đào xới thành đá lởm chởm, khó ở và khó trồng trọt. Nauru không trả giá vì thiếu tài nguyên. Nó trả giá vì bán tài nguyên nhanh hơn khả năng giữ lại giá trị.",
+  "hook_title": "Một hòn đảo từng giàu lên nhờ phân chim biển.",
+  "written_by": "writer",
+  "ref": "Scout #12875 (19/12/2026) thay chip cho slot 12:00 21/12/2026; rules_movie_life M-22",
+  "style": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, bản đồ sơ đồ không vẽ biên giới tranh chấp, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12875",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Không hứa chắc slot 21/12 nếu cổng chưa qua.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Không chốt thứ hạng 'giàu nhất' hay tỉ lệ diện tích bị khai thác vì số lệch giữa nguồn; lời kể định tính, research kiểm 1 lần và chốt nếu muốn thêm số.",
+    "Thay dia_kinh_te_chip_short_02 cho slot 21/12 theo scout #12875; chip_short_02 không render/upload cho slot này."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Không Kỳ Án/sách; từ nhạy cảm: 'phân chim' là thuật ngữ địa chất guano, giữ nguyên theo hook scout; số/thứ hạng chưa chốt ghi rõ trong sources",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

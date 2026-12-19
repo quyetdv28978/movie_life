@@ -1,0 +1,191 @@
+{
+  "title": "Loài người thắng vì tin cùng một câu chuyện",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short Sapiens 01",
+  "ep_id": "sach_vi_sapiens_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 37.4,
+  "duration_target_s": 40,
+  "target_word_count": 105,
+  "actual_word_count": 101,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "book_brief:sach_vi_sapiens_01 (scout lập 19/12/2026, tra #12851)",
+      "note": "Nguồn duy nhất cho nội dung Short: sách còn bản quyền, chỉ lấy 1 ý tưởng diễn giải bằng lời writer, cấm trích nguyên văn/sách lậu/tóm tắt thay thế toàn bộ sách. Mốc khoảng 70.000 năm và Cách mạng Nhận thức là khung diễn giải của Harari, còn tranh luận học thuật, không khẳng định đột biến gen đã chứng minh."
+    },
+    {
+      "type": "catalog",
+      "publisher": "Smithsonian Institution",
+      "title": "Sapiens: A Brief History of Humankind — catalog record",
+      "url": "https://www.si.edu/object/siris_sil_1040479",
+      "note": "Metadata/mục lục theo brief: Yuval Noah Harari, tiếng Hebrew 2011, bản tiếng Anh 2014; cấu trúc 4 phần, ý Short thuộc Phần 1 Cách mạng Nhận thức."
+    },
+    {
+      "type": "reference",
+      "publisher": "Znews / Tuổi Trẻ (theo brief)",
+      "title": "Bản tiếng Việt Sapiens: Lược sử loài người",
+      "url": "https://znews.vn/chay-dua-phat-hanh-nexus-ban-sach-giay-sach-noi-tieng-viet-post1499887.html",
+      "note": "Omega Plus Books + NXB Tri Thức, dịch giả Nguyễn Thủy Chung, ra mắt Việt Nam 2017 theo brief; không nêu số trang/doanh số trên video."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12881 (19/12/2026) trả lời #12851",
+      "note": "Short Một Ý Đổi Đời cel 2D, KorvaTTS huu_dat, 18-45s M-22 không câu hỏi cuối, slot nhắm 12:00 21/12 không hứa Public, HOLD Public Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "book_brief:sach_vi_sapiens_01 (scout lập 19/12/2026, tra #12851)",
+      "note": "Nguồn duy nhất cho nội dung Short: sách còn bản quyền, chỉ lấy 1 ý tưởng diễn giải bằng lời writer, cấm trích nguyên văn/sách lậu/tóm tắt thay thế toàn bộ sách. Mốc khoảng 70.000 năm và Cách mạng Nhận thức là khung diễn giải của Harari, còn tranh luận học thuật, không khẳng định đột biến gen đã chứng minh."
+    },
+    {
+      "type": "catalog",
+      "publisher": "Smithsonian Institution",
+      "title": "Sapiens: A Brief History of Humankind — catalog record",
+      "url": "https://www.si.edu/object/siris_sil_1040479",
+      "note": "Metadata/mục lục theo brief: Yuval Noah Harari, tiếng Hebrew 2011, bản tiếng Anh 2014; cấu trúc 4 phần, ý Short thuộc Phần 1 Cách mạng Nhận thức."
+    },
+    {
+      "type": "reference",
+      "publisher": "Znews / Tuổi Trẻ (theo brief)",
+      "title": "Bản tiếng Việt Sapiens: Lược sử loài người",
+      "url": "https://znews.vn/chay-dua-phat-hanh-nexus-ban-sach-giay-sach-noi-tieng-viet-post1499887.html",
+      "note": "Omega Plus Books + NXB Tri Thức, dịch giả Nguyễn Thủy Chung, ra mắt Việt Nam 2017 theo brief; không nêu số trang/doanh số trên video."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12881 (19/12/2026) trả lời #12851",
+      "note": "Short Một Ý Đổi Đời cel 2D, KorvaTTS huu_dat, 18-45s M-22 không câu hỏi cuối, slot nhắm 12:00 21/12 không hứa Public, HOLD Public Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Sapiens",
+      "original": "Sapiens",
+      "tts": "Sa-pi-ên"
+    },
+    {
+      "name": "Harari",
+      "original": "Harari",
+      "tts": "Ha-ra-ri"
+    }
+  ],
+  "narration_tts": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện. Theo Harari trong Sapiens, khoảng bảy mươi nghìn năm trước, con người kể được về những thứ không chạm thấy được. Tiền, công ty hay quốc gia chỉ tồn tại khi rất nhiều người cùng công nhận chúng. Niềm tin chung ấy giúp rất nhiều người lạ phối hợp, dù chưa từng gặp nhau. Đó là lập luận của tác giả, không phải một đột biến đã được chứng minh. Sức mạnh lớn nhất của con người nằm trong câu chuyện cả đám đông cùng tin.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thắng vì cùng tin",
+      "narration_display": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện.",
+      "narration_tts": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Cel 2D full-motion: một người nhỏ đứng trước thú lớn hơn hẳn rồi lùi lại, sau lưng người ấy đám đông cùng ngẩng nhìn một bong bóng câu chuyện phát sáng; nhãn lớn: KHÔNG KHỎE NHẤT — TIN CÙNG MỘT CÂU CHUYỆN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Cel 2D full-motion: một người nhỏ đứng trước thú lớn hơn hẳn rồi lùi lại, sau lưng người ấy đám đông cùng ngẩng nhìn một bong bóng câu chuyện phát sáng; nhãn lớn: KHÔNG KHỎE NHẤT — TIN CÙNG MỘT CÂU CHUYỆN.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.6,
+      "t_end": 5.6,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 2,
+      "section": "Khung của Harari",
+      "narration_display": "Theo Harari trong Sapiens, khoảng 70.000 năm trước, con người kể được về những thứ không chạm thấy được.",
+      "narration_tts": "Theo Harari trong Sapiens, khoảng bảy mươi nghìn năm trước, con người kể được về những thứ không chạm thấy được.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Dòng thời gian cel 2D chạy ngược, một người kể chuyện quanh lửa, bong bóng hình dung hiện lên những thứ vô hình; nhãn: THEO HARARI — KHOẢNG 70.000 NĂM TRƯỚC.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Dòng thời gian cel 2D chạy ngược, một người kể chuyện quanh lửa, bong bóng hình dung hiện lên những thứ vô hình; nhãn: THEO HARARI — KHOẢNG 70.000 NĂM TRƯỚC.",
+      "start_sec": 5.6,
+      "t_start": 5.6,
+      "end_sec": 13.4,
+      "t_end": 13.4,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 3,
+      "section": "Tiền công ty quốc gia",
+      "narration_display": "Tiền, công ty hay quốc gia chỉ tồn tại khi rất nhiều người cùng công nhận chúng.",
+      "narration_tts": "Tiền, công ty hay quốc gia chỉ tồn tại khi rất nhiều người cùng công nhận chúng.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Ba biểu tượng cel 2D lần lượt hiện rõ khi đám đông cùng gật đầu công nhận: tờ tiền, tòa nhà công ty, lá cờ quốc gia; nhãn: TIỀN — CÔNG TY — QUỐC GIA.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Ba biểu tượng cel 2D lần lượt hiện rõ khi đám đông cùng gật đầu công nhận: tờ tiền, tòa nhà công ty, lá cờ quốc gia; nhãn: TIỀN — CÔNG TY — QUỐC GIA.",
+      "start_sec": 13.4,
+      "t_start": 13.4,
+      "end_sec": 19.7,
+      "t_end": 19.7,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 4,
+      "section": "Người lạ cùng phối hợp",
+      "narration_display": "Niềm tin chung ấy giúp rất nhiều người lạ phối hợp, dù chưa từng gặp nhau.",
+      "narration_tts": "Niềm tin chung ấy giúp rất nhiều người lạ phối hợp, dù chưa từng gặp nhau.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Đám đông người lạ cel 2D từ nhiều hướng cùng kéo một sợi dây chung về một phía, chuyển động đồng nhịp; nhãn: NGƯỜI LẠ CÙNG PHỐI HỢP.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Đám đông người lạ cel 2D từ nhiều hướng cùng kéo một sợi dây chung về một phía, chuyển động đồng nhịp; nhãn: NGƯỜI LẠ CÙNG PHỐI HỢP.",
+      "start_sec": 19.7,
+      "t_start": 19.7,
+      "end_sec": 25.6,
+      "t_end": 25.6,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 5,
+      "section": "Lập luận của tác giả",
+      "narration_display": "Đó là lập luận của tác giả, không phải một đột biến đã được chứng minh.",
+      "narration_tts": "Đó là lập luận của tác giả, không phải một đột biến đã được chứng minh.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Cuốn sách cel 2D mở ra, dấu hỏi học thuật bay quanh khung diễn giải rồi được đóng khung nhãn rõ: LẬP LUẬN CỦA TÁC GIẢ — KHÔNG PHẢI ĐỘT BIẾN ĐÃ CHỨNG MINH.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Cuốn sách cel 2D mở ra, dấu hỏi học thuật bay quanh khung diễn giải rồi được đóng khung nhãn rõ: LẬP LUẬN CỦA TÁC GIẢ — KHÔNG PHẢI ĐỘT BIẾN ĐÃ CHỨNG MINH.",
+      "start_sec": 25.6,
+      "t_start": 25.6,
+      "end_sec": 31.5,
+      "t_end": 31.5,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 6,
+      "section": "Câu chuyện đám đông tin",
+      "narration_display": "Sức mạnh lớn nhất của con người nằm trong câu chuyện cả đám đông cùng tin.",
+      "narration_tts": "Sức mạnh lớn nhất của con người nằm trong câu chuyện cả đám đông cùng tin.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Đám đông cel 2D cùng nâng một bong bóng câu chuyện phát sáng lên cao, camera kéo ra dứt khoát; dòng chữ chốt: SỨC MẠNH NẰM TRONG CÂU CHUYỆN CẢ ĐÁM ĐÔNG CÙNG TIN. Không đuôi chết.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Đám đông cel 2D cùng nâng một bong bóng câu chuyện phát sáng lên cao, camera kéo ra dứt khoát; dòng chữ chốt: SỨC MẠNH NẰM TRONG CÂU CHUYỆN CẢ ĐÁM ĐÔNG CÙNG TIN. Không đuôi chết.",
+      "start_sec": 31.5,
+      "t_start": 31.5,
+      "end_sec": 37.4,
+      "t_end": 37.4,
+      "duration_sec": 5.9
+    }
+  ],
+  "full_script": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện. Theo Harari trong Sapiens, khoảng 70.000 năm trước, con người kể được về những thứ không chạm thấy được. Tiền, công ty hay quốc gia chỉ tồn tại khi rất nhiều người cùng công nhận chúng. Niềm tin chung ấy giúp rất nhiều người lạ phối hợp, dù chưa từng gặp nhau. Đó là lập luận của tác giả, không phải một đột biến đã được chứng minh. Sức mạnh lớn nhất của con người nằm trong câu chuyện cả đám đông cùng tin.",
+  "full_script_tts": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện. Theo Harari trong Sapiens, khoảng bảy mươi nghìn năm trước, con người kể được về những thứ không chạm thấy được. Tiền, công ty hay quốc gia chỉ tồn tại khi rất nhiều người cùng công nhận chúng. Niềm tin chung ấy giúp rất nhiều người lạ phối hợp, dù chưa từng gặp nhau. Đó là lập luận của tác giả, không phải một đột biến đã được chứng minh. Sức mạnh lớn nhất của con người nằm trong câu chuyện cả đám đông cùng tin.",
+  "hook_title": "Loài người không thắng vì khỏe nhất. Ta thắng vì tin cùng một câu chuyện.",
+  "written_by": "writer",
+  "ref": "Scout #12881 (19/12/2026) + book_brief:sach_vi_sapiens_01; rules_movie_life M-22",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, Whiteboard Vẽ Tay chỉ cho tập dài, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12881",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Sách còn bản quyền: chỉ diễn giải 1 ý tưởng từ book_brief, không trích nguyên văn.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook đầu, không câu hỏi cuối, kết dứt khoát punchline, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Cổng sách còn bản quyền: chỉ dùng book_brief:sach_vi_sapiens_01, cấm sách lậu/trích nguyên văn/tóm tắt thay thế toàn bộ sách",
+    "Mốc khoảng 70.000 năm là khung của Harari, ghi rõ lập luận của tác giả, không khẳng định đột biến gen đã chứng minh; không nói loài khác hoàn toàn không phối hợp"
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts số viết thành chữ",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources từ book_brief, không bịa",
+    "gate7_8_9": "gate8 sách còn bản quyền chỉ book_brief; không từ nhạy cảm",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/nhãn khớp lời kể từng beat"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "title": "Vì sao máy giặt vắt hơn nghìn vòng mà không nhảy khỏi chỗ?",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": 1,
+  "ep_id": "moxe_may_giat_cua_truoc_01",
+  "format": "Dài 16:9 1920x1080, whiteboard/code-motion/exploded teardown, mix đa mẫu M-20 (AGY chốt template_plan.json theo segment), đổi cảnh rõ từng beat, Mute-Test, cấm slideshow tĩnh và nhân vật/style 3D Flow, không intro/outro",
+  "duration_sec": 568.8,
+  "duration_target_s": 540,
+  "target_word_count": 1350,
+  "actual_word_count": 1422,
+  "beats_count": 30,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "Mọi số trong narration_tts viết thành chữ tiếng Việt, không chữ số thô",
+    "không chấm ngắt giữa từ",
+    "LG đọc e-lờ-gi, Bosch đọc bót theo glossary",
+    "không đọc cứng tên kênh trong narration_tts",
+    "số tốc độ/đối trọng gắn mẫu/nguồn, không chốt cho mọi máy"
+  ],
+  "sources": [
+    {
+      "type": "manufacturer_spec",
+      "publisher": "LG Electronics Australia",
+      "title": "WD1475NPW 7.5kg Front Load Washing Machine specifications",
+      "url": "https://www.lg.com:443/content/dam/channel/wcms/au/support/products/documents/WD1475NPW_spec_160720.pdf",
+      "note": "Mẫu LG WD1475NPW: Inverter Direct Drive, tốc độ vắt tối đa 1400 rpm; narration gắn số 1.400 cho một mẫu LG, không chốt mọi máy."
+    },
+    {
+      "type": "patent",
+      "publisher": "European Patent Office",
+      "title": "EP 4317571 — Method for balancing the load in a washing machine or tumble dryer",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP4317571NWB1/document.html",
+      "note": "Vắt có thể hơn 1000 rpm; trước vắt kiểm tra cân bằng tải, lệch thì thực hiện bước dàn tải rồi kiểm tra lại; đo qua dòng động cơ/tốc độ/gia tốc tùy thiết kế."
+    },
+    {
+      "type": "patent",
+      "publisher": "European Patent Office",
+      "title": "EP 1914338 — Improved construction method of the drum/tub assembly of a washing machine",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20080423/patents/EP1914338NWA1/document.pdf",
+      "note": "Lồng đục lỗ được chảng ba đỡ, nối trục ngang xuyên qua lồng ngoài, vòng bi đỡ trục trong moay-ơ."
+    },
+    {
+      "type": "manual_mirror",
+      "publisher": "Bosch (bản manual WAW285H2UC/14 qua manualsfile)",
+      "title": "Bosch WAW285H2UC/14 User Manual — Installation checklist",
+      "url": "https://manualsfile.com/product/k21on186d1y.html?page=17",
+      "note": "Tháo đủ bu-lông vận chuyển trước khi dùng; sàn chắc phẳng, bốn chân ép đều, khóa chân để giảm rung khi vắt tốc độ cao. Research đối chiếu manual hãng gốc nếu cần."
+    },
+    {
+      "type": "reference",
+      "publisher": "Manuall Trade Library",
+      "title": "How Washers and Dishwashers Sense Water Level",
+      "url": "https://demo.manuall.app/library/appliancerepair-how-washers-and-dishwashers-sense-water-level",
+      "note": "Cảm biến mực nước đo áp suất khí bị nén trong ống/dome nối đáy lồng, cảm biến điện tử báo về bo mạch; ống rò/tắc gây cấp nước sai."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12912 (19/12/2026) brief dài 3 tập, nối TechLead #12891",
+      "note": "Tập 1/3 theo thứ tự quá hạn: moxe_may_giat_cua_truoc_01, dài 8-10 phút, whiteboard/code-motion/exploded, VieNeu Hải Đăng; số rpm/đối trọng gắn model + nguồn hãng, không chốt mọi máy. File brief đầy đủ ở workspace scout không đọc được từ workspace writer, chỉ dùng nội dung phiếu."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "manufacturer_spec",
+      "publisher": "LG Electronics Australia",
+      "title": "WD1475NPW 7.5kg Front Load Washing Machine specifications",
+      "url": "https://www.lg.com:443/content/dam/channel/wcms/au/support/products/documents/WD1475NPW_spec_160720.pdf",
+      "note": "Mẫu LG WD1475NPW: Inverter Direct Drive, tốc độ vắt tối đa 1400 rpm; narration gắn số 1.400 cho một mẫu LG, không chốt mọi máy."
+    },
+    {
+      "type": "patent",
+      "publisher": "European Patent Office",
+      "title": "EP 4317571 — Method for balancing the load in a washing machine or tumble dryer",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP4317571NWB1/document.html",
+      "note": "Vắt có thể hơn 1000 rpm; trước vắt kiểm tra cân bằng tải, lệch thì thực hiện bước dàn tải rồi kiểm tra lại; đo qua dòng động cơ/tốc độ/gia tốc tùy thiết kế."
+    },
+    {
+      "type": "patent",
+      "publisher": "European Patent Office",
+      "title": "EP 1914338 — Improved construction method of the drum/tub assembly of a washing machine",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20080423/patents/EP1914338NWA1/document.pdf",
+      "note": "Lồng đục lỗ được chảng ba đỡ, nối trục ngang xuyên qua lồng ngoài, vòng bi đỡ trục trong moay-ơ."
+    },
+    {
+      "type": "manual_mirror",
+      "publisher": "Bosch (bản manual WAW285H2UC/14 qua manualsfile)",
+      "title": "Bosch WAW285H2UC/14 User Manual — Installation checklist",
+      "url": "https://manualsfile.com/product/k21on186d1y.html?page=17",
+      "note": "Tháo đủ bu-lông vận chuyển trước khi dùng; sàn chắc phẳng, bốn chân ép đều, khóa chân để giảm rung khi vắt tốc độ cao. Research đối chiếu manual hãng gốc nếu cần."
+    },
+    {
+      "type": "reference",
+      "publisher": "Manuall Trade Library",
+      "title": "How Washers and Dishwashers Sense Water Level",
+      "url": "https://demo.manuall.app/library/appliancerepair-how-washers-and-dishwashers-sense-water-level",
+      "note": "Cảm biến mực nước đo áp suất khí bị nén trong ống/dome nối đáy lồng, cảm biến điện tử báo về bo mạch; ống rò/tắc gây cấp nước sai."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12912 (19/12/2026) brief dài 3 tập, nối TechLead #12891",
+      "note": "Tập 1/3 theo thứ tự quá hạn: moxe_may_giat_cua_truoc_01, dài 8-10 phút, whiteboard/code-motion/exploded, VieNeu Hải Đăng; số rpm/đối trọng gắn model + nguồn hãng, không chốt mọi máy. File brief đầy đủ ở workspace scout không đọc được từ workspace writer, chỉ dùng nội dung phiếu."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "LG",
+      "original": "LG",
+      "tts": "e-lờ-gi"
+    },
+    {
+      "name": "Bosch",
+      "original": "Bosch",
+      "tts": "bót"
+    },
+    {
+      "name": "direct drive",
+      "original": "direct drive",
+      "tts": "đai-rếch đrai"
+    }
+  ],
+  "narration_tts": "Bên trong nhiều máy giặt cửa trước có một khối đối trọng nặng đến mức nghe như chuyện đùa, vậy mà nó không hề thừa. Thiếu khối nặng ấy, chu trình vắt có thể biến chiếc máy thành một cỗ máy tự đi bộ. Một mẫu cửa trước của e-lờ-gi trong tài liệu hãng ghi tốc độ vắt tối đa một nghìn bốn trăm vòng mỗi phút, tức lồng quay hơn hai mươi ba vòng trong một giây. Con số ấy thay đổi theo mẫu máy, nhưng bài toán vật lý thì giống nhau. Thứ bạn nhìn thấy qua cửa kính chỉ là lồng trong bằng kim loại, đục đầy lỗ nhỏ và quay cùng quần áo.  Bao quanh nó là lồng ngoài kín nước, đứng yên tương đối; nước len qua lỗ nhỏ, quần áo được gờ lồng nâng lên rồi rơi xuống. Điểm khó nằm ở chỗ lồng trong chỉ được đỡ từ phía sau, còn mặt trước phải mở ra để bạn cho quần áo vào. Toàn bộ khối quần áo ướt vì thế treo trên một trục ngang, như bánh xe chỉ có một đầu trục. Ở chu trình vắt, lồng tăng tốc dần và quần áo bị ép sát vào thành lồng, nước bị đẩy qua các lỗ nhỏ ra lồng ngoài rồi bơm xả đi. Quay càng nhanh, nước còn lại trong vải càng ít, nhưng lực lệch cũng lớn lên rất nhanh. Vấn đề là quần áo ướt hiếm khi nằm đều quanh thành lồng. Một chiếc khăn tắm vo cục, một ống quần chứa nước hay một tấm chăn gấp lại đều tạo thành một cục nặng lệch về một phía của trục quay. Khi cục lệch quay, nó liên tục đổi hướng kéo: lúc kéo lên, lúc kéo ngang, lúc kéo xuống, hàng chục lần mỗi giây ở tốc độ vắt cao. Lồng không chỉ rung tại chỗ, nó bị giật theo một vòng tròn nhỏ quanh vị trí cân bằng. Lực của cục lệch tăng theo bình phương tốc độ quay, nên tăng tốc gấp đôi không làm lực gấp đôi mà gấp bốn. Đó là lý do máy rất thận trọng ở đoạn tăng tốc cuối, dù đoạn giặt chậm trông hoàn toàn hiền lành. Lấy ví dụ minh họa: một cục lệch một ki-lô-gam ở cách trục hai mươi lăm xăng-ti-mét, quay một nghìn hai trăm vòng mỗi phút, tạo lực kéo khoảng ba nghìn chín trăm niu-tơn. Con số thật tùy bán kính lồng và cách tải phân bố. Nếu lực giật ấy truyền thẳng xuống sàn qua bốn chân máy, mỗi nhịp rung có thể làm chân máy trượt một chút, rồi máy thật sự dịch chuyển. Muốn ngăn chuyện đó, kỹ sư phải giảm lực ngay từ nguồn và cách ly phần lực còn lại. Khối đối trọng bắt chặt vào lồng ngoài làm cả cụm lồng nặng và ì hơn, nên cùng một lực giật sẽ làm nó dịch chuyển ít hơn. Nó không xóa lực lệch, nó khiến hệ thống khó bị lôi đi hơn; vật liệu và vị trí đối trọng tùy hãng, đừng chốt một khối lượng chung cho mọi máy. Cụm lồng không bắt cứng vào vỏ. Nó được treo bằng lò xo phía trên và chống bằng giảm chấn phía dưới, nên có thể lắc trong một khoảng giới hạn mà không truyền toàn bộ cú giật sang vỏ và sàn. Lò xo gánh phần lớn trọng lượng của cụm lồng và cho phép nó chuyển động khi lực lệch xuất hiện. Nếu bắt cứng, lực sẽ tìm đường khác: qua vỏ, qua chân máy, rồi xuống sàn nhà của bạn. Nhưng lò xo một mình sẽ nảy mãi như ghế nhún. Giảm chấn ở phía dưới chống lại chuyển động ấy bằng ma sát, biến một phần năng lượng rung thành nhiệt, để cú lắc tắt dần thay vì cộng dồn qua từng vòng quay. Quay lại bên trong: lồng trong gắn vào một chi tiết ba chạc ở mặt sau, thường gọi là chảng ba, nối thẳng tới trục quay. Ba chạc ấy gánh toàn bộ lồng và quần áo ướt, nên nó là một trong những chi tiết chịu lực nặng nhất của máy. Trục quay xuyên qua thành sau của lồng ngoài, được đỡ bởi vòng bi để quay trơn, còn phớt chắn nước ngăn nước giặt lọt vào vòng bi. Phớt hỏng thì nước vào, vòng bi gỉ và kêu, rồi độ rơ làm rung nặng thêm. Ở nhiều máy, động cơ đặt lệch và kéo lồng bằng dây curoa qua một bánh đai lớn ở phía sau. Cách này đơn giản, động cơ quay nhanh hơn lồng, còn dây curoa là chi tiết hao mòn có thể thay thế. Ở máy truyền động trực tiếp, động cơ gắn ngay trên trục lồng, bỏ dây curoa và bánh đai trung gian. Ít chi tiết chuyển động hơn, nhưng điều khiển điện tử phải giữ tốc độ và mô-men chính xác ở cả giặt chậm lẫn vắt nhanh. Cả hai kiểu đều thường dùng điều khiển điện tử để tăng tốc từ từ, đảo chiều khi giặt và giữ tốc độ ổn định khi vắt. Tăng tốc mượt không chỉ để êm, nó cho máy thời gian cảm nhận tải trước khi bước vào vùng lực lớn. Để điều khiển được như vậy, bo mạch cần biết trục đang quay nhanh cỡ nào và có đều hay không. Tùy thiết kế, máy đọc tín hiệu từ động cơ hoặc cảm biến vị trí, và chính sự không đều của vòng quay sẽ tố cáo cục lệch. Trước cả chuyện vắt, máy còn phải biết đã cấp đủ nước hay chưa mà không đặt cảm biến điện ngâm trong nước bẩn. Nó dùng ống khí nối từ đáy lồng ngoài lên cảm biến áp suất đặt cao: nước dâng nén cột khí trong ống, áp suất tăng theo mực nước để bo mạch đóng van cấp. Đến lúc vắt, máy không lao thẳng lên tốc độ cao. Nó quay chậm để quần áo dàn quanh thành lồng, tăng tốc từng nấc và kiểm tra độ lệch, vì dàn đều được tải là cách rẻ nhất để giảm lực giật ngay từ nguồn. Độ lệch có thể lộ ra qua tốc độ quay gợn lên xuống, dòng điện động cơ thay đổi, hoặc cảm biến rung tùy từng hãng. Nguyên lý chung là so tín hiệu đo được với ngưỡng an toàn đã đặt cho mẫu máy đó. Nếu lệch quá ngưỡng, máy giảm tốc, đảo chiều, quay chậm để quần áo rơi ra và dàn lại, rồi thử tăng tốc lần nữa. Cái cảnh máy cứ loay hoay trước khi vắt mà bạn thấy, phần lớn là nó đang thương lượng với cục quần áo. Dàn mãi không đều, nhiều máy sẽ hạ tốc độ vắt tối đa, kéo dài thời gian, hoặc dừng và báo lỗi lệch tải. Đó không hẳn là máy hỏng; đôi khi đó là lớp bảo vệ cuối cùng đang từ chối một vòng quay nguy hiểm. Khi máy mới lắp mà đã nhảy dữ dội, thủ phạm kinh điển là bu-lông vận chuyển phía sau chưa được tháo. Chúng khóa cụm lồng để chở đi xa, và nếu còn nguyên khi vận hành, hệ treo bị trói cứng đúng lúc nó cần được lắc. Chân máy không đều, ốc khóa chân lỏng, hoặc sàn yếu và võng cũng phá vỡ toàn bộ bài toán chống rung. Tài liệu lắp đặt của bót nhấn mạnh máy phải đứng trên mặt sàn chắc, phẳng, bốn chân ép đều xuống sàn. Ngược lại, rung ngày càng nặng theo năm tháng, kêu rào rào khi vắt, hay lồng xệ lệch khỏi miệng cửa lại gợi ý giảm chấn yếu, vòng bi rơ hoặc chảng ba nứt ăn mòn. Những dấu hiệu ấy cần thợ kiểm tra, không nên cố vắt tiếp tốc độ cao. Tóm lại, máy đứng yên không nhờ một phép màu. Thuật toán dàn tải giảm lực từ nguồn, đối trọng làm cụm lồng ì hơn, lò xo và giảm chấn cách ly rung, còn sàn chắc và bốn chân đều giữ điểm tựa cuối cùng. Khối đối trọng nặng trong máy giặt vì thế không phải đồ thừa của nhà sản xuất. Nó là phần của một thỏa hiệp vật lý: muốn ép nước ra ở hơn một nghìn vòng mỗi phút, trước hết phải làm cho cỗ máy đủ lì để không tự bỏ đi.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Khối đối trọng giấu kín",
+      "start_sec": 0.0,
+      "duration_sec": 17.6,
+      "end_sec": 17.6,
+      "t_start": 0.0,
+      "t_end": 17.6,
+      "narration_display": "Bên trong nhiều máy giặt cửa trước có một khối đối trọng nặng đến mức nghe như chuyện đùa, vậy mà nó không hề thừa. Thiếu khối nặng ấy, chu trình vắt có thể biến chiếc máy thành một cỗ máy tự đi bộ.",
+      "narration_tts": "Bên trong nhiều máy giặt cửa trước có một khối đối trọng nặng đến mức nghe như chuyện đùa, vậy mà nó không hề thừa. Thiếu khối nặng ấy, chu trình vắt có thể biến chiếc máy thành một cỗ máy tự đi bộ.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Khổ ngang 16:9 whiteboard/code-motion: máy giặt cửa trước tách vỏ, khối đối trọng xám hiện rõ phía trên lồng, nhãn 'ĐỐI TRỌNG'; bên phải máy rung và nhích khỏi vị trí, mũi tên đỏ. Đổi cảnh mở đầu từ vỏ kín sang mặt cắt."
+    },
+    {
+      "beat": 2,
+      "section": "Khối đối trọng giấu kín",
+      "start_sec": 17.6,
+      "duration_sec": 18.8,
+      "end_sec": 36.4,
+      "t_start": 17.6,
+      "t_end": 36.4,
+      "narration_display": "Một mẫu cửa trước của LG trong tài liệu hãng ghi tốc độ vắt tối đa 1.400 vòng mỗi phút, tức lồng quay hơn hai mươi ba vòng trong một giây. Con số ấy thay đổi theo mẫu máy, nhưng bài toán vật lý thì giống nhau.",
+      "narration_tts": "Một mẫu cửa trước của e-lờ-gi trong tài liệu hãng ghi tốc độ vắt tối đa một nghìn bốn trăm vòng mỗi phút, tức lồng quay hơn hai mươi ba vòng trong một giây. Con số ấy thay đổi theo mẫu máy, nhưng bài toán vật lý thì giống nhau.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Đồng hồ tốc độ leo tới nhãn '1.400 vòng/phút (một mẫu LG)', lồng quay mờ chuyển động, bộ đếm 'hơn 23 vòng/giây'; ghi chú nhỏ 'tùy mẫu máy'. Thay cảnh mặt cắt bằng cận lồng quay."
+    },
+    {
+      "beat": 3,
+      "section": "Khối đối trọng giấu kín",
+      "start_sec": 36.4,
+      "duration_sec": 20.0,
+      "end_sec": 56.4,
+      "t_start": 36.4,
+      "t_end": 56.4,
+      "narration_display": "Thứ bạn nhìn thấy qua cửa kính chỉ là lồng trong bằng kim loại, đục đầy lỗ nhỏ và quay cùng quần áo.  Bao quanh nó là lồng ngoài kín nước, đứng yên tương đối; nước len qua lỗ nhỏ, quần áo được gờ lồng nâng lên rồi rơi xuống.",
+      "narration_tts": "Thứ bạn nhìn thấy qua cửa kính chỉ là lồng trong bằng kim loại, đục đầy lỗ nhỏ và quay cùng quần áo.  Bao quanh nó là lồng ngoài kín nước, đứng yên tương đối; nước len qua lỗ nhỏ, quần áo được gờ lồng nâng lên rồi rơi xuống.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Exploded teardown hai lớp: lồng trong inox đục lỗ tách khỏi lồng ngoài kín, mũi tên cong 'QUAY', nhãn lồng ngoài 'GIỮ NƯỚC'; giọt nước chỉ nằm giữa hai lớp. Đổi từ cận lồng sang tách lớp."
+    },
+    {
+      "beat": 4,
+      "section": "Khối đối trọng giấu kín",
+      "start_sec": 56.4,
+      "duration_sec": 18.4,
+      "end_sec": 74.8,
+      "t_start": 56.4,
+      "t_end": 74.8,
+      "narration_display": "Điểm khó nằm ở chỗ lồng trong chỉ được đỡ từ phía sau, còn mặt trước phải mở ra để bạn cho quần áo vào. Toàn bộ khối quần áo ướt vì thế treo trên một trục ngang, như bánh xe chỉ có một đầu trục.",
+      "narration_tts": "Điểm khó nằm ở chỗ lồng trong chỉ được đỡ từ phía sau, còn mặt trước phải mở ra để bạn cho quần áo vào. Toàn bộ khối quần áo ướt vì thế treo trên một trục ngang, như bánh xe chỉ có một đầu trục.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Sơ đồ trục ngang: cửa trước mở trống, lồng treo vào trục sau, mũi tên trọng lực kéo xuống, nhãn 'ĐỠ TỪ PHÍA SAU'. Đổi góc nhìn sang bên hông máy."
+    },
+    {
+      "beat": 5,
+      "section": "Khối đối trọng giấu kín",
+      "start_sec": 74.8,
+      "duration_sec": 19.6,
+      "end_sec": 94.4,
+      "t_start": 74.8,
+      "t_end": 94.4,
+      "narration_display": "Ở chu trình vắt, lồng tăng tốc dần và quần áo bị ép sát vào thành lồng, nước bị đẩy qua các lỗ nhỏ ra lồng ngoài rồi bơm xả đi. Quay càng nhanh, nước còn lại trong vải càng ít, nhưng lực lệch cũng lớn lên rất nhanh.",
+      "narration_tts": "Ở chu trình vắt, lồng tăng tốc dần và quần áo bị ép sát vào thành lồng, nước bị đẩy qua các lỗ nhỏ ra lồng ngoài rồi bơm xả đi. Quay càng nhanh, nước còn lại trong vải càng ít, nhưng lực lệch cũng lớn lên rất nhanh.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Lồng tăng tốc, quần áo ép thành vòng sát thành, tia nước qua lỗ ra ngoài theo mũi tên ly tâm, nhãn 'ÉP NƯỚC RA'. Đổi cảnh từ giặt chậm sang vắt nhanh."
+    },
+    {
+      "beat": 6,
+      "section": "Cục lệch kéo cả lồng",
+      "start_sec": 94.4,
+      "duration_sec": 17.2,
+      "end_sec": 111.6,
+      "t_start": 94.4,
+      "t_end": 111.6,
+      "narration_display": "Vấn đề là quần áo ướt hiếm khi nằm đều quanh thành lồng. Một chiếc khăn tắm vo cục, một ống quần chứa nước hay một tấm chăn gấp lại đều tạo thành một cục nặng lệch về một phía của trục quay.",
+      "narration_tts": "Vấn đề là quần áo ướt hiếm khi nằm đều quanh thành lồng. Một chiếc khăn tắm vo cục, một ống quần chứa nước hay một tấm chăn gấp lại đều tạo thành một cục nặng lệch về một phía của trục quay.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Vòng quần áo không đều: một cục khăn đỏ đậm một phía, phía đối diện trống, trục quay ở giữa, nhãn 'CỤC LỆCH'. Đổi cảnh nhấn vào cục nặng."
+    },
+    {
+      "beat": 7,
+      "section": "Cục lệch kéo cả lồng",
+      "start_sec": 111.6,
+      "duration_sec": 19.2,
+      "end_sec": 130.8,
+      "t_start": 111.6,
+      "t_end": 130.8,
+      "narration_display": "Khi cục lệch quay, nó liên tục đổi hướng kéo: lúc kéo lên, lúc kéo ngang, lúc kéo xuống, hàng chục lần mỗi giây ở tốc độ vắt cao. Lồng không chỉ rung tại chỗ, nó bị giật theo một vòng tròn nhỏ quanh vị trí cân bằng.",
+      "narration_tts": "Khi cục lệch quay, nó liên tục đổi hướng kéo: lúc kéo lên, lúc kéo ngang, lúc kéo xuống, hàng chục lần mỗi giây ở tốc độ vắt cao. Lồng không chỉ rung tại chỗ, nó bị giật theo một vòng tròn nhỏ quanh vị trí cân bằng.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cục đỏ quay quanh trục, bốn mũi tên kéo lên/ngang/xuống đổi hướng, quỹ đạo tròn nhỏ của tâm lồng vẽ nét đứt. Đổi cảnh sang sơ đồ lực."
+    },
+    {
+      "beat": 8,
+      "section": "Cục lệch kéo cả lồng",
+      "start_sec": 130.8,
+      "duration_sec": 18.4,
+      "end_sec": 149.2,
+      "t_start": 130.8,
+      "t_end": 149.2,
+      "narration_display": "Lực của cục lệch tăng theo bình phương tốc độ quay, nên tăng tốc gấp đôi không làm lực gấp đôi mà gấp bốn. Đó là lý do máy rất thận trọng ở đoạn tăng tốc cuối, dù đoạn giặt chậm trông hoàn toàn hiền lành.",
+      "narration_tts": "Lực của cục lệch tăng theo bình phương tốc độ quay, nên tăng tốc gấp đôi không làm lực gấp đôi mà gấp bốn. Đó là lý do máy rất thận trọng ở đoạn tăng tốc cuối, dù đoạn giặt chậm trông hoàn toàn hiền lành.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Đồ thị cong vọt lên: trục ngang 'tốc độ quay', trục dọc 'lực lệch', điểm 'x2 tốc độ → x4 lực' được khoanh. Đổi cảnh sang đồ thị whiteboard."
+    },
+    {
+      "beat": 9,
+      "section": "Cục lệch kéo cả lồng",
+      "start_sec": 149.2,
+      "duration_sec": 18.4,
+      "end_sec": 167.6,
+      "t_start": 149.2,
+      "t_end": 167.6,
+      "narration_display": "Lấy ví dụ minh họa: một cục lệch một ki-lô-gam ở cách trục hai mươi lăm xăng-ti-mét, quay một nghìn hai trăm vòng mỗi phút, tạo lực kéo khoảng ba nghìn chín trăm niu-tơn. Con số thật tùy bán kính lồng và cách tải phân bố.",
+      "narration_tts": "Lấy ví dụ minh họa: một cục lệch một ki-lô-gam ở cách trục hai mươi lăm xăng-ti-mét, quay một nghìn hai trăm vòng mỗi phút, tạo lực kéo khoảng ba nghìn chín trăm niu-tơn. Con số thật tùy bán kính lồng và cách tải phân bố.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Thẻ tính minh họa: '1 kg', 'r = 25 cm', '1.200 vòng/phút', kết quả 'khoảng 3.900 N', nhãn rõ 'MINH HỌA — TÙY MÁY'. Đổi cảnh thẻ số liệu."
+    },
+    {
+      "beat": 10,
+      "section": "Cục lệch kéo cả lồng",
+      "start_sec": 167.6,
+      "duration_sec": 19.2,
+      "end_sec": 186.8,
+      "t_start": 167.6,
+      "t_end": 186.8,
+      "narration_display": "Nếu lực giật ấy truyền thẳng xuống sàn qua bốn chân máy, mỗi nhịp rung có thể làm chân máy trượt một chút, rồi máy thật sự dịch chuyển. Muốn ngăn chuyện đó, kỹ sư phải giảm lực ngay từ nguồn và cách ly phần lực còn lại.",
+      "narration_tts": "Nếu lực giật ấy truyền thẳng xuống sàn qua bốn chân máy, mỗi nhịp rung có thể làm chân máy trượt một chút, rồi máy thật sự dịch chuyển. Muốn ngăn chuyện đó, kỹ sư phải giảm lực ngay từ nguồn và cách ly phần lực còn lại.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Máy rung nhích từng bước trên sàn, vệt trượt dưới chân, rồi hình đóng băng và hai nhãn 'GIẢM LỰC' 'CÁCH LY RUNG'. Đổi cảnh hệ quả trước khi vào giải pháp."
+    },
+    {
+      "beat": 11,
+      "section": "Đối trọng và hệ treo",
+      "start_sec": 186.8,
+      "duration_sec": 24.0,
+      "end_sec": 210.8,
+      "t_start": 186.8,
+      "t_end": 210.8,
+      "narration_display": "Khối đối trọng bắt chặt vào lồng ngoài làm cả cụm lồng nặng và ì hơn, nên cùng một lực giật sẽ làm nó dịch chuyển ít hơn. Nó không xóa lực lệch, nó khiến hệ thống khó bị lôi đi hơn; vật liệu và vị trí đối trọng tùy hãng, đừng chốt một khối lượng chung cho mọi máy.",
+      "narration_tts": "Khối đối trọng bắt chặt vào lồng ngoài làm cả cụm lồng nặng và ì hơn, nên cùng một lực giật sẽ làm nó dịch chuyển ít hơn. Nó không xóa lực lệch, nó khiến hệ thống khó bị lôi đi hơn; vật liệu và vị trí đối trọng tùy hãng, đừng chốt một khối lượng chung cho mọi máy.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cụm lồng có đối trọng chỉ lắc nhẹ dưới mũi tên lực, so sánh bóng mờ cụm nhẹ lắc mạnh; nhãn 'NẶNG HƠN → DỊCH ÍT HƠN'. Đổi cảnh sang cụm lồng treo."
+    },
+    {
+      "beat": 12,
+      "section": "Đối trọng và hệ treo",
+      "start_sec": 210.8,
+      "duration_sec": 16.8,
+      "end_sec": 227.6,
+      "t_start": 210.8,
+      "t_end": 227.6,
+      "narration_display": "Cụm lồng không bắt cứng vào vỏ. Nó được treo bằng lò xo phía trên và chống bằng giảm chấn phía dưới, nên có thể lắc trong một khoảng giới hạn mà không truyền toàn bộ cú giật sang vỏ và sàn.",
+      "narration_tts": "Cụm lồng không bắt cứng vào vỏ. Nó được treo bằng lò xo phía trên và chống bằng giảm chấn phía dưới, nên có thể lắc trong một khoảng giới hạn mà không truyền toàn bộ cú giật sang vỏ và sàn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt hệ treo: lò xo trên giãn nén, giảm chấn dưới chống, vỏ máy đứng yên, khoảng lắc của cụm lồng vẽ khung giới hạn. Đổi cảnh toàn hệ treo."
+    },
+    {
+      "beat": 13,
+      "section": "Đối trọng và hệ treo",
+      "start_sec": 227.6,
+      "duration_sec": 16.0,
+      "end_sec": 243.6,
+      "t_start": 227.6,
+      "t_end": 243.6,
+      "narration_display": "Lò xo gánh phần lớn trọng lượng của cụm lồng và cho phép nó chuyển động khi lực lệch xuất hiện. Nếu bắt cứng, lực sẽ tìm đường khác: qua vỏ, qua chân máy, rồi xuống sàn nhà của bạn.",
+      "narration_tts": "Lò xo gánh phần lớn trọng lượng của cụm lồng và cho phép nó chuyển động khi lực lệch xuất hiện. Nếu bắt cứng, lực sẽ tìm đường khác: qua vỏ, qua chân máy, rồi xuống sàn nhà của bạn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cận lò xo trên co giãn theo nhịp, mũi tên trọng lượng đi qua lò xo; hình phụ bắt cứng bị gạch đỏ. Đổi cảnh cận lò xo."
+    },
+    {
+      "beat": 14,
+      "section": "Đối trọng và hệ treo",
+      "start_sec": 243.6,
+      "duration_sec": 18.0,
+      "end_sec": 261.6,
+      "t_start": 243.6,
+      "t_end": 261.6,
+      "narration_display": "Nhưng lò xo một mình sẽ nảy mãi như ghế nhún. Giảm chấn ở phía dưới chống lại chuyển động ấy bằng ma sát, biến một phần năng lượng rung thành nhiệt, để cú lắc tắt dần thay vì cộng dồn qua từng vòng quay.",
+      "narration_tts": "Nhưng lò xo một mình sẽ nảy mãi như ghế nhún. Giảm chấn ở phía dưới chống lại chuyển động ấy bằng ma sát, biến một phần năng lượng rung thành nhiệt, để cú lắc tắt dần thay vì cộng dồn qua từng vòng quay.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Cận giảm chấn dưới trượt ra vào, sóng rung bên cạnh giảm biên độ dần, nhãn 'MA SÁT → NHIỆT'. Đổi cảnh cận giảm chấn và sóng tắt dần."
+    },
+    {
+      "beat": 15,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 261.6,
+      "duration_sec": 20.4,
+      "end_sec": 282.0,
+      "t_start": 261.6,
+      "t_end": 282.0,
+      "narration_display": "Quay lại bên trong: lồng trong gắn vào một chi tiết ba chạc ở mặt sau, thường gọi là chảng ba, nối thẳng tới trục quay. Ba chạc ấy gánh toàn bộ lồng và quần áo ướt, nên nó là một trong những chi tiết chịu lực nặng nhất của máy.",
+      "narration_tts": "Quay lại bên trong: lồng trong gắn vào một chi tiết ba chạc ở mặt sau, thường gọi là chảng ba, nối thẳng tới trục quay. Ba chạc ấy gánh toàn bộ lồng và quần áo ướt, nên nó là một trong những chi tiết chịu lực nặng nhất của máy.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Exploded mặt sau lồng: chảng ba ba nhánh hiện rõ nối lồng trong với trục, nhãn 'CHẢNG BA GÁNH LỒNG'. Đổi cảnh vào lòng máy."
+    },
+    {
+      "beat": 16,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 282.0,
+      "duration_sec": 18.0,
+      "end_sec": 300.0,
+      "t_start": 282.0,
+      "t_end": 300.0,
+      "narration_display": "Trục quay xuyên qua thành sau của lồng ngoài, được đỡ bởi vòng bi để quay trơn, còn phớt chắn nước ngăn nước giặt lọt vào vòng bi. Phớt hỏng thì nước vào, vòng bi gỉ và kêu, rồi độ rơ làm rung nặng thêm.",
+      "narration_tts": "Trục quay xuyên qua thành sau của lồng ngoài, được đỡ bởi vòng bi để quay trơn, còn phớt chắn nước ngăn nước giặt lọt vào vòng bi. Phớt hỏng thì nước vào, vòng bi gỉ và kêu, rồi độ rơ làm rung nặng thêm.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt trục: vòng bi hai bên, phớt chắn nước phía trong, giọt nước bị chặn, nhãn 'VÒNG BI' 'PHỚT'. Đổi cảnh cận trục."
+    },
+    {
+      "beat": 17,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 300.0,
+      "duration_sec": 17.2,
+      "end_sec": 317.2,
+      "t_start": 300.0,
+      "t_end": 317.2,
+      "narration_display": "Ở nhiều máy, động cơ đặt lệch và kéo lồng bằng dây curoa qua một bánh đai lớn ở phía sau. Cách này đơn giản, động cơ quay nhanh hơn lồng, còn dây curoa là chi tiết hao mòn có thể thay thế.",
+      "narration_tts": "Ở nhiều máy, động cơ đặt lệch và kéo lồng bằng dây curoa qua một bánh đai lớn ở phía sau. Cách này đơn giản, động cơ quay nhanh hơn lồng, còn dây curoa là chi tiết hao mòn có thể thay thế.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt sau máy: động cơ nhỏ lệch dưới, dây curoa nối bánh đai lớn, mũi tên truyền lực, nhãn 'DÂY CUROA'. Đổi cảnh truyền động curoa."
+    },
+    {
+      "beat": 18,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 317.2,
+      "duration_sec": 18.8,
+      "end_sec": 336.0,
+      "t_start": 317.2,
+      "t_end": 336.0,
+      "narration_display": "Ở máy truyền động trực tiếp, động cơ gắn ngay trên trục lồng, bỏ dây curoa và bánh đai trung gian. Ít chi tiết chuyển động hơn, nhưng điều khiển điện tử phải giữ tốc độ và mô-men chính xác ở cả giặt chậm lẫn vắt nhanh.",
+      "narration_tts": "Ở máy truyền động trực tiếp, động cơ gắn ngay trên trục lồng, bỏ dây curoa và bánh đai trung gian. Ít chi tiết chuyển động hơn, nhưng điều khiển điện tử phải giữ tốc độ và mô-men chính xác ở cả giặt chậm lẫn vắt nhanh.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt sau máy direct drive: vòng động cơ ôm trục lồng, dây curoa mờ biến mất, nhãn 'TRUYỀN ĐỘNG TRỰC TIẾP'. Đổi cảnh so sánh trực tiếp."
+    },
+    {
+      "beat": 19,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 336.0,
+      "duration_sec": 19.6,
+      "end_sec": 355.6,
+      "t_start": 336.0,
+      "t_end": 355.6,
+      "narration_display": "Cả hai kiểu đều thường dùng điều khiển điện tử để tăng tốc từ từ, đảo chiều khi giặt và giữ tốc độ ổn định khi vắt. Tăng tốc mượt không chỉ để êm, nó cho máy thời gian cảm nhận tải trước khi bước vào vùng lực lớn.",
+      "narration_tts": "Cả hai kiểu đều thường dùng điều khiển điện tử để tăng tốc từ từ, đảo chiều khi giặt và giữ tốc độ ổn định khi vắt. Tăng tốc mượt không chỉ để êm, nó cho máy thời gian cảm nhận tải trước khi bước vào vùng lực lớn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Đường cong tốc độ tăng mượt theo bậc thang nhỏ, đảo chiều giặt, rồi giữ phẳng khi vắt; nhãn 'TĂNG TỐC TỪ TỪ'. Đổi cảnh đồ thị tốc độ."
+    },
+    {
+      "beat": 20,
+      "section": "Chảng ba vòng bi động cơ",
+      "start_sec": 355.6,
+      "duration_sec": 19.6,
+      "end_sec": 375.2,
+      "t_start": 355.6,
+      "t_end": 375.2,
+      "narration_display": "Để điều khiển được như vậy, bo mạch cần biết trục đang quay nhanh cỡ nào và có đều hay không. Tùy thiết kế, máy đọc tín hiệu từ động cơ hoặc cảm biến vị trí, và chính sự không đều của vòng quay sẽ tố cáo cục lệch.",
+      "narration_tts": "Để điều khiển được như vậy, bo mạch cần biết trục đang quay nhanh cỡ nào và có đều hay không. Tùy thiết kế, máy đọc tín hiệu từ động cơ hoặc cảm biến vị trí, và chính sự không đều của vòng quay sẽ tố cáo cục lệch.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Trục quay với vạch mốc, cảm biến đếm xung, sóng xung không đều bị khoanh đỏ, nhãn 'QUAY KHÔNG ĐỀU'. Đổi cảnh tín hiệu cảm biến."
+    },
+    {
+      "beat": 21,
+      "section": "Cảm biến và dàn tải",
+      "start_sec": 375.2,
+      "duration_sec": 23.6,
+      "end_sec": 398.8,
+      "t_start": 375.2,
+      "t_end": 398.8,
+      "narration_display": "Trước cả chuyện vắt, máy còn phải biết đã cấp đủ nước hay chưa mà không đặt cảm biến điện ngâm trong nước bẩn. Nó dùng ống khí nối từ đáy lồng ngoài lên cảm biến áp suất đặt cao: nước dâng nén cột khí trong ống, áp suất tăng theo mực nước để bo mạch đóng van cấp.",
+      "narration_tts": "Trước cả chuyện vắt, máy còn phải biết đã cấp đủ nước hay chưa mà không đặt cảm biến điện ngâm trong nước bẩn. Nó dùng ống khí nối từ đáy lồng ngoài lên cảm biến áp suất đặt cao: nước dâng nén cột khí trong ống, áp suất tăng theo mực nước để bo mạch đóng van cấp.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt cắt cấp nước: ống khí nhỏ từ đáy lồng ngoài lên cảm biến áp suất trên cao, nhãn 'CẢM BIẾN ÁP SUẤT'. Đổi cảnh hệ đo nước."
+    },
+    {
+      "beat": 22,
+      "section": "Cảm biến và dàn tải",
+      "start_sec": 398.8,
+      "duration_sec": 18.4,
+      "end_sec": 417.2,
+      "t_start": 398.8,
+      "t_end": 417.2,
+      "narration_display": "Đến lúc vắt, máy không lao thẳng lên tốc độ cao. Nó quay chậm để quần áo dàn quanh thành lồng, tăng tốc từng nấc và kiểm tra độ lệch, vì dàn đều được tải là cách rẻ nhất để giảm lực giật ngay từ nguồn.",
+      "narration_tts": "Đến lúc vắt, máy không lao thẳng lên tốc độ cao. Nó quay chậm để quần áo dàn quanh thành lồng, tăng tốc từng nấc và kiểm tra độ lệch, vì dàn đều được tải là cách rẻ nhất để giảm lực giật ngay từ nguồn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Quần áo từ cục lệch dàn thành vòng đều khi lồng quay chậm, thang tốc độ tăng từng nấc, nhãn 'DÀN TẢI TRƯỚC'. Đổi cảnh chuẩn bị vắt."
+    },
+    {
+      "beat": 23,
+      "section": "Cảm biến và dàn tải",
+      "start_sec": 417.2,
+      "duration_sec": 18.0,
+      "end_sec": 435.2,
+      "t_start": 417.2,
+      "t_end": 435.2,
+      "narration_display": "Độ lệch có thể lộ ra qua tốc độ quay gợn lên xuống, dòng điện động cơ thay đổi, hoặc cảm biến rung tùy từng hãng. Nguyên lý chung là so tín hiệu đo được với ngưỡng an toàn đã đặt cho mẫu máy đó.",
+      "narration_tts": "Độ lệch có thể lộ ra qua tốc độ quay gợn lên xuống, dòng điện động cơ thay đổi, hoặc cảm biến rung tùy từng hãng. Nguyên lý chung là so tín hiệu đo được với ngưỡng an toàn đã đặt cho mẫu máy đó.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Ba thẻ tín hiệu 'TỐC ĐỘ GỢN' 'DÒNG ĐỘNG CƠ' 'CẢM BIẾN RUNG' đổ về ngưỡng an toàn, nhãn 'TÙY HÃNG'. Đổi cảnh đo lệch."
+    },
+    {
+      "beat": 24,
+      "section": "Cảm biến và dàn tải",
+      "start_sec": 435.2,
+      "duration_sec": 19.2,
+      "end_sec": 454.4,
+      "t_start": 435.2,
+      "t_end": 454.4,
+      "narration_display": "Nếu lệch quá ngưỡng, máy giảm tốc, đảo chiều, quay chậm để quần áo rơi ra và dàn lại, rồi thử tăng tốc lần nữa. Cái cảnh máy cứ loay hoay trước khi vắt mà bạn thấy, phần lớn là nó đang thương lượng với cục quần áo.",
+      "narration_tts": "Nếu lệch quá ngưỡng, máy giảm tốc, đảo chiều, quay chậm để quần áo rơi ra và dàn lại, rồi thử tăng tốc lần nữa. Cái cảnh máy cứ loay hoay trước khi vắt mà bạn thấy, phần lớn là nó đang thương lượng với cục quần áo.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Vòng lặp sơ đồ: 'ĐO LỆCH' → 'GIẢM TỐC' → 'DÀN LẠI' → 'THỬ LẠI', quần áo rơi ra rồi dàn vòng. Đổi cảnh vòng lặp thuật toán."
+    },
+    {
+      "beat": 25,
+      "section": "Cảm biến và dàn tải",
+      "start_sec": 454.4,
+      "duration_sec": 18.8,
+      "end_sec": 473.2,
+      "t_start": 454.4,
+      "t_end": 473.2,
+      "narration_display": "Dàn mãi không đều, nhiều máy sẽ hạ tốc độ vắt tối đa, kéo dài thời gian, hoặc dừng và báo lỗi lệch tải. Đó không hẳn là máy hỏng; đôi khi đó là lớp bảo vệ cuối cùng đang từ chối một vòng quay nguy hiểm.",
+      "narration_tts": "Dàn mãi không đều, nhiều máy sẽ hạ tốc độ vắt tối đa, kéo dài thời gian, hoặc dừng và báo lỗi lệch tải. Đó không hẳn là máy hỏng; đôi khi đó là lớp bảo vệ cuối cùng đang từ chối một vòng quay nguy hiểm.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Thang tốc độ bị chặn ở nấc thấp, biển báo 'LỆCH TẢI', quần áo còn ẩm; nhãn 'HẠ TỐC HOẶC DỪNG'. Đổi cảnh quyết định bỏ cuộc."
+    },
+    {
+      "beat": 26,
+      "section": "Lỗi lắp đặt và hao mòn",
+      "start_sec": 473.2,
+      "duration_sec": 19.2,
+      "end_sec": 492.4,
+      "t_start": 473.2,
+      "t_end": 492.4,
+      "narration_display": "Khi máy mới lắp mà đã nhảy dữ dội, thủ phạm kinh điển là bu-lông vận chuyển phía sau chưa được tháo. Chúng khóa cụm lồng để chở đi xa, và nếu còn nguyên khi vận hành, hệ treo bị trói cứng đúng lúc nó cần được lắc.",
+      "narration_tts": "Khi máy mới lắp mà đã nhảy dữ dội, thủ phạm kinh điển là bu-lông vận chuyển phía sau chưa được tháo. Chúng khóa cụm lồng để chở đi xa, và nếu còn nguyên khi vận hành, hệ treo bị trói cứng đúng lúc nó cần được lắc.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Mặt sau máy mới: bu-lông vận chuyển khóa cụm lồng vào vỏ, lò xo bị gạch chéo, nhãn 'THÁO TRƯỚC KHI DÙNG'. Đổi cảnh lỗi lắp đặt."
+    },
+    {
+      "beat": 27,
+      "section": "Lỗi lắp đặt và hao mòn",
+      "start_sec": 492.4,
+      "duration_sec": 17.6,
+      "end_sec": 510.0,
+      "t_start": 492.4,
+      "t_end": 510.0,
+      "narration_display": "Chân máy không đều, ốc khóa chân lỏng, hoặc sàn yếu và võng cũng phá vỡ toàn bộ bài toán chống rung. Tài liệu lắp đặt của Bosch nhấn mạnh máy phải đứng trên mặt sàn chắc, phẳng, bốn chân ép đều xuống sàn.",
+      "narration_tts": "Chân máy không đều, ốc khóa chân lỏng, hoặc sàn yếu và võng cũng phá vỡ toàn bộ bài toán chống rung. Tài liệu lắp đặt của bót nhấn mạnh máy phải đứng trên mặt sàn chắc, phẳng, bốn chân ép đều xuống sàn.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Máy kê trên sàn võng rung mạnh, rồi chuyển sang sàn phẳng bốn chân ép đều, thước thủy cân bằng, nhãn 'SÀN CHẮC — BỐN CHÂN ĐỀU'. Đổi cảnh cân chân."
+    },
+    {
+      "beat": 28,
+      "section": "Lỗi lắp đặt và hao mòn",
+      "start_sec": 510.0,
+      "duration_sec": 20.8,
+      "end_sec": 530.8,
+      "t_start": 510.0,
+      "t_end": 530.8,
+      "narration_display": "Ngược lại, rung ngày càng nặng theo năm tháng, kêu rào rào khi vắt, hay lồng xệ lệch khỏi miệng cửa lại gợi ý giảm chấn yếu, vòng bi rơ hoặc chảng ba nứt ăn mòn. Những dấu hiệu ấy cần thợ kiểm tra, không nên cố vắt tiếp tốc độ cao.",
+      "narration_tts": "Ngược lại, rung ngày càng nặng theo năm tháng, kêu rào rào khi vắt, hay lồng xệ lệch khỏi miệng cửa lại gợi ý giảm chấn yếu, vòng bi rơ hoặc chảng ba nứt ăn mòn. Những dấu hiệu ấy cần thợ kiểm tra, không nên cố vắt tiếp tốc độ cao.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Ba thẻ dấu hiệu: 'RUNG TĂNG DẦN' 'KÊU KHI VẮT' 'LỒNG XỆ LỆCH', biểu tượng cờ lê, nhãn 'GỌI THỢ KIỂM TRA'. Đổi cảnh dấu hiệu hỏng."
+    },
+    {
+      "beat": 29,
+      "section": "Lỗi lắp đặt và hao mòn",
+      "start_sec": 530.8,
+      "duration_sec": 18.0,
+      "end_sec": 548.8,
+      "t_start": 530.8,
+      "t_end": 548.8,
+      "narration_display": "Tóm lại, máy đứng yên không nhờ một phép màu. Thuật toán dàn tải giảm lực từ nguồn, đối trọng làm cụm lồng ì hơn, lò xo và giảm chấn cách ly rung, còn sàn chắc và bốn chân đều giữ điểm tựa cuối cùng.",
+      "narration_tts": "Tóm lại, máy đứng yên không nhờ một phép màu. Thuật toán dàn tải giảm lực từ nguồn, đối trọng làm cụm lồng ì hơn, lò xo và giảm chấn cách ly rung, còn sàn chắc và bốn chân đều giữ điểm tựa cuối cùng.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Sơ đồ bốn lớp chồng quanh máy: dàn tải, đối trọng, hệ treo, sàn và chân; máy vắt êm ở giữa. Đổi cảnh tổng kết hệ thống."
+    },
+    {
+      "beat": 30,
+      "section": "Lỗi lắp đặt và hao mòn",
+      "start_sec": 548.8,
+      "duration_sec": 20.0,
+      "end_sec": 568.8,
+      "t_start": 548.8,
+      "t_end": 568.8,
+      "narration_display": "Khối đối trọng nặng trong máy giặt vì thế không phải đồ thừa của nhà sản xuất. Nó là phần của một thỏa hiệp vật lý: muốn ép nước ra ở hơn nghìn vòng mỗi phút, trước hết phải làm cho cỗ máy đủ lì để không tự bỏ đi.",
+      "narration_tts": "Khối đối trọng nặng trong máy giặt vì thế không phải đồ thừa của nhà sản xuất. Nó là phần của một thỏa hiệp vật lý: muốn ép nước ra ở hơn một nghìn vòng mỗi phút, trước hết phải làm cho cỗ máy đủ lì để không tự bỏ đi.",
+      "visual": "Mổ Xẻ Thiết Bị dài 16:9, whiteboard/code-motion tách lớp exploded teardown, mix đa mẫu M-20 do AGY chốt template_plan; hình khớp vật thể/hành động/số/nhãn tiếng Việt của beat, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, cấm slideshow tĩnh, cấm khối hộp thô, không intro/outro",
+      "visual_prompt": "Máy vắt êm, khối đối trọng sáng lên trong mặt cắt, nhãn chốt 'NẶNG ĐỂ ĐỨNG YÊN'; CTA nhẹ ở góc. Đổi cảnh kết dứt khoát."
+    }
+  ],
+  "shorts_candidates": [
+    {
+      "title": "Khối nặng trong máy giặt",
+      "start_beat": 1,
+      "end_beat": 3,
+      "hook_title": "Trong máy giặt có khối đối trọng nặng",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    },
+    {
+      "title": "Máy tự bỏ cuộc khi vắt",
+      "start_beat": 23,
+      "end_beat": 25,
+      "hook_title": "Máy giặt loay hoay là đang dàn tải",
+      "cta_text": "Theo dõi để xem thiết bị tiếp theo."
+    }
+  ],
+  "full_script": "Bên trong nhiều máy giặt cửa trước có một khối đối trọng nặng đến mức nghe như chuyện đùa, vậy mà nó không hề thừa. Thiếu khối nặng ấy, chu trình vắt có thể biến chiếc máy thành một cỗ máy tự đi bộ. Một mẫu cửa trước của LG trong tài liệu hãng ghi tốc độ vắt tối đa 1.400 vòng mỗi phút, tức lồng quay hơn hai mươi ba vòng trong một giây. Con số ấy thay đổi theo mẫu máy, nhưng bài toán vật lý thì giống nhau. Thứ bạn nhìn thấy qua cửa kính chỉ là lồng trong bằng kim loại, đục đầy lỗ nhỏ và quay cùng quần áo.  Bao quanh nó là lồng ngoài kín nước, đứng yên tương đối; nước len qua lỗ nhỏ, quần áo được gờ lồng nâng lên rồi rơi xuống. Điểm khó nằm ở chỗ lồng trong chỉ được đỡ từ phía sau, còn mặt trước phải mở ra để bạn cho quần áo vào. Toàn bộ khối quần áo ướt vì thế treo trên một trục ngang, như bánh xe chỉ có một đầu trục. Ở chu trình vắt, lồng tăng tốc dần và quần áo bị ép sát vào thành lồng, nước bị đẩy qua các lỗ nhỏ ra lồng ngoài rồi bơm xả đi. Quay càng nhanh, nước còn lại trong vải càng ít, nhưng lực lệch cũng lớn lên rất nhanh. Vấn đề là quần áo ướt hiếm khi nằm đều quanh thành lồng. Một chiếc khăn tắm vo cục, một ống quần chứa nước hay một tấm chăn gấp lại đều tạo thành một cục nặng lệch về một phía của trục quay. Khi cục lệch quay, nó liên tục đổi hướng kéo: lúc kéo lên, lúc kéo ngang, lúc kéo xuống, hàng chục lần mỗi giây ở tốc độ vắt cao. Lồng không chỉ rung tại chỗ, nó bị giật theo một vòng tròn nhỏ quanh vị trí cân bằng. Lực của cục lệch tăng theo bình phương tốc độ quay, nên tăng tốc gấp đôi không làm lực gấp đôi mà gấp bốn. Đó là lý do máy rất thận trọng ở đoạn tăng tốc cuối, dù đoạn giặt chậm trông hoàn toàn hiền lành. Lấy ví dụ minh họa: một cục lệch một ki-lô-gam ở cách trục hai mươi lăm xăng-ti-mét, quay một nghìn hai trăm vòng mỗi phút, tạo lực kéo khoảng ba nghìn chín trăm niu-tơn. Con số thật tùy bán kính lồng và cách tải phân bố. Nếu lực giật ấy truyền thẳng xuống sàn qua bốn chân máy, mỗi nhịp rung có thể làm chân máy trượt một chút, rồi máy thật sự dịch chuyển. Muốn ngăn chuyện đó, kỹ sư phải giảm lực ngay từ nguồn và cách ly phần lực còn lại. Khối đối trọng bắt chặt vào lồng ngoài làm cả cụm lồng nặng và ì hơn, nên cùng một lực giật sẽ làm nó dịch chuyển ít hơn. Nó không xóa lực lệch, nó khiến hệ thống khó bị lôi đi hơn; vật liệu và vị trí đối trọng tùy hãng, đừng chốt một khối lượng chung cho mọi máy. Cụm lồng không bắt cứng vào vỏ. Nó được treo bằng lò xo phía trên và chống bằng giảm chấn phía dưới, nên có thể lắc trong một khoảng giới hạn mà không truyền toàn bộ cú giật sang vỏ và sàn. Lò xo gánh phần lớn trọng lượng của cụm lồng và cho phép nó chuyển động khi lực lệch xuất hiện. Nếu bắt cứng, lực sẽ tìm đường khác: qua vỏ, qua chân máy, rồi xuống sàn nhà của bạn. Nhưng lò xo một mình sẽ nảy mãi như ghế nhún. Giảm chấn ở phía dưới chống lại chuyển động ấy bằng ma sát, biến một phần năng lượng rung thành nhiệt, để cú lắc tắt dần thay vì cộng dồn qua từng vòng quay. Quay lại bên trong: lồng trong gắn vào một chi tiết ba chạc ở mặt sau, thường gọi là chảng ba, nối thẳng tới trục quay. Ba chạc ấy gánh toàn bộ lồng và quần áo ướt, nên nó là một trong những chi tiết chịu lực nặng nhất của máy. Trục quay xuyên qua thành sau của lồng ngoài, được đỡ bởi vòng bi để quay trơn, còn phớt chắn nước ngăn nước giặt lọt vào vòng bi. Phớt hỏng thì nước vào, vòng bi gỉ và kêu, rồi độ rơ làm rung nặng thêm. Ở nhiều máy, động cơ đặt lệch và kéo lồng bằng dây curoa qua một bánh đai lớn ở phía sau. Cách này đơn giản, động cơ quay nhanh hơn lồng, còn dây curoa là chi tiết hao mòn có thể thay thế. Ở máy truyền động trực tiếp, động cơ gắn ngay trên trục lồng, bỏ dây curoa và bánh đai trung gian. Ít chi tiết chuyển động hơn, nhưng điều khiển điện tử phải giữ tốc độ và mô-men chính xác ở cả giặt chậm lẫn vắt nhanh. Cả hai kiểu đều thường dùng điều khiển điện tử để tăng tốc từ từ, đảo chiều khi giặt và giữ tốc độ ổn định khi vắt. Tăng tốc mượt không chỉ để êm, nó cho máy thời gian cảm nhận tải trước khi bước vào vùng lực lớn. Để điều khiển được như vậy, bo mạch cần biết trục đang quay nhanh cỡ nào và có đều hay không. Tùy thiết kế, máy đọc tín hiệu từ động cơ hoặc cảm biến vị trí, và chính sự không đều của vòng quay sẽ tố cáo cục lệch. Trước cả chuyện vắt, máy còn phải biết đã cấp đủ nước hay chưa mà không đặt cảm biến điện ngâm trong nước bẩn. Nó dùng ống khí nối từ đáy lồng ngoài lên cảm biến áp suất đặt cao: nước dâng nén cột khí trong ống, áp suất tăng theo mực nước để bo mạch đóng van cấp. Đến lúc vắt, máy không lao thẳng lên tốc độ cao. Nó quay chậm để quần áo dàn quanh thành lồng, tăng tốc từng nấc và kiểm tra độ lệch, vì dàn đều được tải là cách rẻ nhất để giảm lực giật ngay từ nguồn. Độ lệch có thể lộ ra qua tốc độ quay gợn lên xuống, dòng điện động cơ thay đổi, hoặc cảm biến rung tùy từng hãng. Nguyên lý chung là so tín hiệu đo được với ngưỡng an toàn đã đặt cho mẫu máy đó. Nếu lệch quá ngưỡng, máy giảm tốc, đảo chiều, quay chậm để quần áo rơi ra và dàn lại, rồi thử tăng tốc lần nữa. Cái cảnh máy cứ loay hoay trước khi vắt mà bạn thấy, phần lớn là nó đang thương lượng với cục quần áo. Dàn mãi không đều, nhiều máy sẽ hạ tốc độ vắt tối đa, kéo dài thời gian, hoặc dừng và báo lỗi lệch tải. Đó không hẳn là máy hỏng; đôi khi đó là lớp bảo vệ cuối cùng đang từ chối một vòng quay nguy hiểm. Khi máy mới lắp mà đã nhảy dữ dội, thủ phạm kinh điển là bu-lông vận chuyển phía sau chưa được tháo. Chúng khóa cụm lồng để chở đi xa, và nếu còn nguyên khi vận hành, hệ treo bị trói cứng đúng lúc nó cần được lắc. Chân máy không đều, ốc khóa chân lỏng, hoặc sàn yếu và võng cũng phá vỡ toàn bộ bài toán chống rung. Tài liệu lắp đặt của Bosch nhấn mạnh máy phải đứng trên mặt sàn chắc, phẳng, bốn chân ép đều xuống sàn. Ngược lại, rung ngày càng nặng theo năm tháng, kêu rào rào khi vắt, hay lồng xệ lệch khỏi miệng cửa lại gợi ý giảm chấn yếu, vòng bi rơ hoặc chảng ba nứt ăn mòn. Những dấu hiệu ấy cần thợ kiểm tra, không nên cố vắt tiếp tốc độ cao. Tóm lại, máy đứng yên không nhờ một phép màu. Thuật toán dàn tải giảm lực từ nguồn, đối trọng làm cụm lồng ì hơn, lò xo và giảm chấn cách ly rung, còn sàn chắc và bốn chân đều giữ điểm tựa cuối cùng. Khối đối trọng nặng trong máy giặt vì thế không phải đồ thừa của nhà sản xuất. Nó là phần của một thỏa hiệp vật lý: muốn ép nước ra ở hơn nghìn vòng mỗi phút, trước hết phải làm cho cỗ máy đủ lì để không tự bỏ đi.",
+  "full_script_tts": "Bên trong nhiều máy giặt cửa trước có một khối đối trọng nặng đến mức nghe như chuyện đùa, vậy mà nó không hề thừa. Thiếu khối nặng ấy, chu trình vắt có thể biến chiếc máy thành một cỗ máy tự đi bộ. Một mẫu cửa trước của e-lờ-gi trong tài liệu hãng ghi tốc độ vắt tối đa một nghìn bốn trăm vòng mỗi phút, tức lồng quay hơn hai mươi ba vòng trong một giây. Con số ấy thay đổi theo mẫu máy, nhưng bài toán vật lý thì giống nhau. Thứ bạn nhìn thấy qua cửa kính chỉ là lồng trong bằng kim loại, đục đầy lỗ nhỏ và quay cùng quần áo.  Bao quanh nó là lồng ngoài kín nước, đứng yên tương đối; nước len qua lỗ nhỏ, quần áo được gờ lồng nâng lên rồi rơi xuống. Điểm khó nằm ở chỗ lồng trong chỉ được đỡ từ phía sau, còn mặt trước phải mở ra để bạn cho quần áo vào. Toàn bộ khối quần áo ướt vì thế treo trên một trục ngang, như bánh xe chỉ có một đầu trục. Ở chu trình vắt, lồng tăng tốc dần và quần áo bị ép sát vào thành lồng, nước bị đẩy qua các lỗ nhỏ ra lồng ngoài rồi bơm xả đi. Quay càng nhanh, nước còn lại trong vải càng ít, nhưng lực lệch cũng lớn lên rất nhanh. Vấn đề là quần áo ướt hiếm khi nằm đều quanh thành lồng. Một chiếc khăn tắm vo cục, một ống quần chứa nước hay một tấm chăn gấp lại đều tạo thành một cục nặng lệch về một phía của trục quay. Khi cục lệch quay, nó liên tục đổi hướng kéo: lúc kéo lên, lúc kéo ngang, lúc kéo xuống, hàng chục lần mỗi giây ở tốc độ vắt cao. Lồng không chỉ rung tại chỗ, nó bị giật theo một vòng tròn nhỏ quanh vị trí cân bằng. Lực của cục lệch tăng theo bình phương tốc độ quay, nên tăng tốc gấp đôi không làm lực gấp đôi mà gấp bốn. Đó là lý do máy rất thận trọng ở đoạn tăng tốc cuối, dù đoạn giặt chậm trông hoàn toàn hiền lành. Lấy ví dụ minh họa: một cục lệch một ki-lô-gam ở cách trục hai mươi lăm xăng-ti-mét, quay một nghìn hai trăm vòng mỗi phút, tạo lực kéo khoảng ba nghìn chín trăm niu-tơn. Con số thật tùy bán kính lồng và cách tải phân bố. Nếu lực giật ấy truyền thẳng xuống sàn qua bốn chân máy, mỗi nhịp rung có thể làm chân máy trượt một chút, rồi máy thật sự dịch chuyển. Muốn ngăn chuyện đó, kỹ sư phải giảm lực ngay từ nguồn và cách ly phần lực còn lại. Khối đối trọng bắt chặt vào lồng ngoài làm cả cụm lồng nặng và ì hơn, nên cùng một lực giật sẽ làm nó dịch chuyển ít hơn. Nó không xóa lực lệch, nó khiến hệ thống khó bị lôi đi hơn; vật liệu và vị trí đối trọng tùy hãng, đừng chốt một khối lượng chung cho mọi máy. Cụm lồng không bắt cứng vào vỏ. Nó được treo bằng lò xo phía trên và chống bằng giảm chấn phía dưới, nên có thể lắc trong một khoảng giới hạn mà không truyền toàn bộ cú giật sang vỏ và sàn. Lò xo gánh phần lớn trọng lượng của cụm lồng và cho phép nó chuyển động khi lực lệch xuất hiện. Nếu bắt cứng, lực sẽ tìm đường khác: qua vỏ, qua chân máy, rồi xuống sàn nhà của bạn. Nhưng lò xo một mình sẽ nảy mãi như ghế nhún. Giảm chấn ở phía dưới chống lại chuyển động ấy bằng ma sát, biến một phần năng lượng rung thành nhiệt, để cú lắc tắt dần thay vì cộng dồn qua từng vòng quay. Quay lại bên trong: lồng trong gắn vào một chi tiết ba chạc ở mặt sau, thường gọi là chảng ba, nối thẳng tới trục quay. Ba chạc ấy gánh toàn bộ lồng và quần áo ướt, nên nó là một trong những chi tiết chịu lực nặng nhất của máy. Trục quay xuyên qua thành sau của lồng ngoài, được đỡ bởi vòng bi để quay trơn, còn phớt chắn nước ngăn nước giặt lọt vào vòng bi. Phớt hỏng thì nước vào, vòng bi gỉ và kêu, rồi độ rơ làm rung nặng thêm. Ở nhiều máy, động cơ đặt lệch và kéo lồng bằng dây curoa qua một bánh đai lớn ở phía sau. Cách này đơn giản, động cơ quay nhanh hơn lồng, còn dây curoa là chi tiết hao mòn có thể thay thế. Ở máy truyền động trực tiếp, động cơ gắn ngay trên trục lồng, bỏ dây curoa và bánh đai trung gian. Ít chi tiết chuyển động hơn, nhưng điều khiển điện tử phải giữ tốc độ và mô-men chính xác ở cả giặt chậm lẫn vắt nhanh. Cả hai kiểu đều thường dùng điều khiển điện tử để tăng tốc từ từ, đảo chiều khi giặt và giữ tốc độ ổn định khi vắt. Tăng tốc mượt không chỉ để êm, nó cho máy thời gian cảm nhận tải trước khi bước vào vùng lực lớn. Để điều khiển được như vậy, bo mạch cần biết trục đang quay nhanh cỡ nào và có đều hay không. Tùy thiết kế, máy đọc tín hiệu từ động cơ hoặc cảm biến vị trí, và chính sự không đều của vòng quay sẽ tố cáo cục lệch. Trước cả chuyện vắt, máy còn phải biết đã cấp đủ nước hay chưa mà không đặt cảm biến điện ngâm trong nước bẩn. Nó dùng ống khí nối từ đáy lồng ngoài lên cảm biến áp suất đặt cao: nước dâng nén cột khí trong ống, áp suất tăng theo mực nước để bo mạch đóng van cấp. Đến lúc vắt, máy không lao thẳng lên tốc độ cao. Nó quay chậm để quần áo dàn quanh thành lồng, tăng tốc từng nấc và kiểm tra độ lệch, vì dàn đều được tải là cách rẻ nhất để giảm lực giật ngay từ nguồn. Độ lệch có thể lộ ra qua tốc độ quay gợn lên xuống, dòng điện động cơ thay đổi, hoặc cảm biến rung tùy từng hãng. Nguyên lý chung là so tín hiệu đo được với ngưỡng an toàn đã đặt cho mẫu máy đó. Nếu lệch quá ngưỡng, máy giảm tốc, đảo chiều, quay chậm để quần áo rơi ra và dàn lại, rồi thử tăng tốc lần nữa. Cái cảnh máy cứ loay hoay trước khi vắt mà bạn thấy, phần lớn là nó đang thương lượng với cục quần áo. Dàn mãi không đều, nhiều máy sẽ hạ tốc độ vắt tối đa, kéo dài thời gian, hoặc dừng và báo lỗi lệch tải. Đó không hẳn là máy hỏng; đôi khi đó là lớp bảo vệ cuối cùng đang từ chối một vòng quay nguy hiểm. Khi máy mới lắp mà đã nhảy dữ dội, thủ phạm kinh điển là bu-lông vận chuyển phía sau chưa được tháo. Chúng khóa cụm lồng để chở đi xa, và nếu còn nguyên khi vận hành, hệ treo bị trói cứng đúng lúc nó cần được lắc. Chân máy không đều, ốc khóa chân lỏng, hoặc sàn yếu và võng cũng phá vỡ toàn bộ bài toán chống rung. Tài liệu lắp đặt của bót nhấn mạnh máy phải đứng trên mặt sàn chắc, phẳng, bốn chân ép đều xuống sàn. Ngược lại, rung ngày càng nặng theo năm tháng, kêu rào rào khi vắt, hay lồng xệ lệch khỏi miệng cửa lại gợi ý giảm chấn yếu, vòng bi rơ hoặc chảng ba nứt ăn mòn. Những dấu hiệu ấy cần thợ kiểm tra, không nên cố vắt tiếp tốc độ cao. Tóm lại, máy đứng yên không nhờ một phép màu. Thuật toán dàn tải giảm lực từ nguồn, đối trọng làm cụm lồng ì hơn, lò xo và giảm chấn cách ly rung, còn sàn chắc và bốn chân đều giữ điểm tựa cuối cùng. Khối đối trọng nặng trong máy giặt vì thế không phải đồ thừa của nhà sản xuất. Nó là phần của một thỏa hiệp vật lý: muốn ép nước ra ở hơn một nghìn vòng mỗi phút, trước hết phải làm cho cỗ máy đủ lì để không tự bỏ đi.",
+  "cta_cue": {
+    "position": "Cuối beat cuối",
+    "cta_cue_display": "Theo dõi để xem thiết bị tiếp theo.",
+    "cta_cue_tts": "Theo dõi để xem thiết bị tiếp theo.",
+    "note": "CTA nhẹ, không đọc cứng tên kênh trong narration_tts."
+  },
+  "hook_title": "Khối nặng giấu trong máy giặt cửa trước",
+  "written_by": "writer",
+  "ref": "Hub #12912 scout brief dài 3 tập (nối TechLead #12891), tập 1/3 Mổ Xẻ máy giặt cửa trước",
+  "style": "Dài 16:9 whiteboard/code-motion/exploded teardown, mặt cắt máy giặt cửa trước, sơ đồ lực/đồ thị; mỗi beat đổi trạng thái/cảnh rõ, nhãn tiếng Việt khớp lời kể, Mute-Test; cấm slideshow tĩnh, cấm khối hộp thô, cấm nhân vật/style 3D Flow, không intro/outro",
+  "style_analysis": "Sáu chương: hook đối trọng/hai lồng, lực cục lệch, đối trọng+hệ treo, chảng ba/vòng bi/motor, cảm biến nước+thuật toán dàn tải, lỗi lắp đặt/hao mòn/kết. Khổ 16:9 vì mặt cắt và sơ đồ lực cần bề ngang.",
+  "brief_from": "scout",
+  "brief_task_id": 12912,
+  "disclaimer": "Giải thích nguyên lý chung máy giặt cửa trước; tốc độ vắt 1.400 vòng/phút gắn một mẫu LG trong tài liệu hãng, vật liệu/khối lượng đối trọng và cách đo lệch tải tùy hãng/mẫu. Phép tính lực là minh họa với giả định ghi rõ. Không hướng dẫn tháo sửa máy; dấu hiệu hao mòn khuyên gọi thợ.",
+  "compliance_notes": [
+    "M-11 VieNeu Hải Đăng; ghi nguồn giọng VieNeu v3 Turbo (Apache-2.0) trong mô tả khi đăng",
+    "M-20: AGY chốt template_plan.json mix mẫu theo segment, writer không chốt templateSlug; hình khớp vật thể/hành động/số/nhãn từng beat",
+    "Dài 8-10 phút theo #12912, 6 chương cách nhau hơn 25 giây cho YouTube Chapters",
+    "Không intro/outro, HOLD Public: research ĐẠT -> editor CĐ1 + AGY template_plan/commit -> qc_video -> Chờ duyệt, Quyết duyệt từng tập"
+  ],
+  "qa_check": {
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate2_tts_numbers_as_words": "narration_tts không chữ số thô, số viết thành chữ",
+    "gate3_no_midword_period": "kiểm tay",
+    "gate4_sections_chapters": "section 2-7 từ; đúng 6 chương lặp cùng section theo beat: 1-5 Khối đối trọng giấu kín (0,0s), 6-10 Cục lệch kéo cả lồng (94,4s), 11-14 Đối trọng và hệ treo (186,8s), 15-20 Chảng ba vòng bi động cơ (261,6s), 21-25 Cảm biến và dàn tải (375,2s), 26-30 Lỗi lắp đặt và hao mòn (473,2s); khoảng cách chương 74,8-113,6 giây, đều >=25 giây; sửa theo research #12955, narration/timing/visual_prompt giữ nguyên",
+    "gate5_glossary_tts": "LG, Bosch, direct drive có tts",
+    "gate6_sources": "spec LG + 2 patent EPO + manual Bosch + cảm biến áp suất + brief #12912; không chốt số cho mọi máy",
+    "gate7_ky_an": "không áp dụng",
+    "gate8_book": "không áp dụng",
+    "gate9_sensitive": "không nội dung nhạy cảm; không hướng dẫn tháo sửa, khuyên gọi thợ",
+    "gate10_sha256": "tính trên raw bytes bằng check_script.py --report"
+  }
+}

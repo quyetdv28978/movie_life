@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 import textwrap
@@ -336,7 +337,7 @@ def _stage_batch_dir(
         dst.write_bytes(data)
 
     core_dir = stage_dir / "explainer_core"
-    prepare_render_core_fn(EXPLAINER_DIR, core_dir)
+    prepare_render_core_fn(EXPLAINER_DIR / "core", core_dir / "core")
     for rel, data in explainer_extra_files.items():
         dst = core_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

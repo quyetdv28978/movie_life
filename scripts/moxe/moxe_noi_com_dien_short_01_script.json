@@ -1,0 +1,246 @@
+{
+  "title": "Nam châm tự buông khi cơm chín",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 01",
+  "ep_id": "moxe_noi_com_dien_short_01",
+  "format": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 32.9,
+  "duration_target_s": 33,
+  "target_word_count": 89,
+  "actual_word_count": 89,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "IEEE Spectrum",
+      "title": "The First Automatic Rice Cooker's Unlikely Inventor",
+      "url": "https://spectrum.ieee.org/toshiba-rice-cooker",
+      "note": "Nồi tự động Toshiba bán 10/12/1955; nồi hai lớp, nước ngoài sôi giữ 100°C, bốc hơi hết thì nhiệt vọt lên, công tắc lưỡng kim cong ngắt mạch; khoảng 20 phút cho một cốc nước ngoài. ER-4 là lưỡng kim, không phải ferit Curie."
+    },
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Curie point",
+      "url": "https://www.britannica.com/science/Curie-point",
+      "note": "Điểm Curie: dưới ngưỡng mô men từ sắp xếp tự phát, trên ngưỡng trật tự bị phá, chỉ còn thuận từ yếu; sắt nguyên chất khoảng 770°C."
+    },
+    {
+      "type": "reference",
+      "publisher": "Courage Magnet (NST)",
+      "title": "Magnetic Material in Rice Cookers - Thermally Sensitive Ferrite",
+      "url": "https://www.couragemagnet.com/magnet-blog/3316.html",
+      "note": "Ferit cảm nhiệt mất từ tính quanh 103°C (điểm Curie); ấn cần nam châm hút vào ferit đóng mạch; còn nước nhiệt dưới điểm sôi, hết nước vượt 100°C, lò xo kéo cần bật ngắt gia nhiệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "SLM Magnet",
+      "title": "How a Rice Cooker Switches to Keep Warm: The Curie Effect",
+      "url": "https://www.slmmagnet.com/news/Blog/rice-cooker-curie-temperature.html",
+      "note": "Bộ giới hạn nhiệt từ dưới lòng nồi: nam châm vĩnh cửu + phần tử từ mềm nhạy nhiệt; còn nước quanh 100°C, ngắt khoảng 103°C là ví dụ, giá trị thật tùy thiết kế; lò xo tách tiếp điểm chuyển giữ ấm."
+    },
+    {
+      "type": "reference",
+      "publisher": "Fermi News",
+      "title": "How a rice cooker knows the rice is done: latent heat and Curie point",
+      "url": "https://news.fermi.ai/academic-success/rice-cooker-curie-point-switch",
+      "note": "Đối chiếu: nước lỏng giữ cao nguyên nhiệt quanh điểm sôi nhờ nhiệt ẩn; ferit chọn điểm Curie ngay trên 100°C; nhiệt độ ngắt chính xác thay đổi theo thiết kế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tiger Corporation",
+      "title": "What is the temperature of a rice cooker's keep warm setting?",
+      "url": "https://www.tiger-corporation.com/en/tha/magazine/weekly-tips/takitate50-12/",
+      "note": "Giữ ấm thường khoảng 60-75°C, thay đổi theo hãng/mẫu nồi; dưới 60°C nguy cơ vi khuẩn, quá cao cơm vàng khô."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "IEEE Spectrum",
+      "title": "The First Automatic Rice Cooker's Unlikely Inventor",
+      "url": "https://spectrum.ieee.org/toshiba-rice-cooker",
+      "note": "Nồi tự động Toshiba bán 10/12/1955; nồi hai lớp, nước ngoài sôi giữ 100°C, bốc hơi hết thì nhiệt vọt lên, công tắc lưỡng kim cong ngắt mạch; khoảng 20 phút cho một cốc nước ngoài. ER-4 là lưỡng kim, không phải ferit Curie."
+    },
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Curie point",
+      "url": "https://www.britannica.com/science/Curie-point",
+      "note": "Điểm Curie: dưới ngưỡng mô men từ sắp xếp tự phát, trên ngưỡng trật tự bị phá, chỉ còn thuận từ yếu; sắt nguyên chất khoảng 770°C."
+    },
+    {
+      "type": "reference",
+      "publisher": "Courage Magnet (NST)",
+      "title": "Magnetic Material in Rice Cookers - Thermally Sensitive Ferrite",
+      "url": "https://www.couragemagnet.com/magnet-blog/3316.html",
+      "note": "Ferit cảm nhiệt mất từ tính quanh 103°C (điểm Curie); ấn cần nam châm hút vào ferit đóng mạch; còn nước nhiệt dưới điểm sôi, hết nước vượt 100°C, lò xo kéo cần bật ngắt gia nhiệt."
+    },
+    {
+      "type": "reference",
+      "publisher": "SLM Magnet",
+      "title": "How a Rice Cooker Switches to Keep Warm: The Curie Effect",
+      "url": "https://www.slmmagnet.com/news/Blog/rice-cooker-curie-temperature.html",
+      "note": "Bộ giới hạn nhiệt từ dưới lòng nồi: nam châm vĩnh cửu + phần tử từ mềm nhạy nhiệt; còn nước quanh 100°C, ngắt khoảng 103°C là ví dụ, giá trị thật tùy thiết kế; lò xo tách tiếp điểm chuyển giữ ấm."
+    },
+    {
+      "type": "reference",
+      "publisher": "Fermi News",
+      "title": "How a rice cooker knows the rice is done: latent heat and Curie point",
+      "url": "https://news.fermi.ai/academic-success/rice-cooker-curie-point-switch",
+      "note": "Đối chiếu: nước lỏng giữ cao nguyên nhiệt quanh điểm sôi nhờ nhiệt ẩn; ferit chọn điểm Curie ngay trên 100°C; nhiệt độ ngắt chính xác thay đổi theo thiết kế."
+    },
+    {
+      "type": "reference",
+      "publisher": "Tiger Corporation",
+      "title": "What is the temperature of a rice cooker's keep warm setting?",
+      "url": "https://www.tiger-corporation.com/en/tha/magazine/weekly-tips/takitate50-12/",
+      "note": "Giữ ấm thường khoảng 60-75°C, thay đổi theo hãng/mẫu nồi; dưới 60°C nguy cơ vi khuẩn, quá cao cơm vàng khô."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Curie",
+      "original": "Curie",
+      "tts": "quy-ri"
+    },
+    {
+      "name": "ferit",
+      "original": "ferrite",
+      "tts": "phê-rít"
+    },
+    {
+      "name": "Toshiba",
+      "original": "Toshiba",
+      "tts": "tô-si-ba"
+    },
+    {
+      "name": "ER-4",
+      "original": "ER-4",
+      "tts": "e rờ bốn"
+    }
+  ],
+  "narration_tts": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm. Khi còn nước, nhiệt trong nồi bị giữ quanh điểm sôi của nước. Nước cạn dần, đáy nồi nóng vọt lên trên ngưỡng quen thuộc. Miếng ferit cảm nhiệt dưới lòng nồi chạm điểm Curie và mất sức hút nam châm. Lò xo lập tức kéo cần nấu bật lên, ngắt gia nhiệt và chuyển sang giữ ấm. Bí mật của nồi cơm là một nam châm biết buông tay đúng lúc.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Nồi cơm tự nhảy nút",
+      "narration_display": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm.",
+      "narration_tts": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nồi cơm điện cơ, cần nấu bật lên tiếng tách, hơi nước bốc khỏi nắp.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nồi cơm điện cơ, cần nấu bật lên tiếng tách, hơi nước bốc khỏi nắp.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 6.3,
+      "t_end": 6.3,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 2,
+      "section": "Còn nước còn mát",
+      "narration_display": "Khi còn nước, nhiệt trong nồi bị giữ quanh điểm sôi của nước.",
+      "narration_tts": "Khi còn nước, nhiệt trong nồi bị giữ quanh điểm sôi của nước.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Mặt cắt lòng nồi còn nước sôi, nhiệt kế giữ quanh điểm sôi.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Mặt cắt lòng nồi còn nước sôi, nhiệt kế giữ quanh điểm sôi.",
+      "start_sec": 6.3,
+      "t_start": 6.3,
+      "end_sec": 11.1,
+      "t_end": 11.1,
+      "duration_sec": 4.8
+    },
+    {
+      "beat": 3,
+      "section": "Hết nước nhiệt vọt",
+      "narration_display": "Nước cạn dần, đáy nồi nóng vọt lên trên ngưỡng quen thuộc.",
+      "narration_tts": "Nước cạn dần, đáy nồi nóng vọt lên trên ngưỡng quen thuộc.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Mực nước cạn, đáy nồi đỏ dần, nhiệt kế vọt lên.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Mực nước cạn, đáy nồi đỏ dần, nhiệt kế vọt lên.",
+      "start_sec": 11.1,
+      "t_start": 11.1,
+      "end_sec": 15.5,
+      "t_end": 15.5,
+      "duration_sec": 4.4
+    },
+    {
+      "beat": 4,
+      "section": "Ferit mất từ tính",
+      "narration_display": "Miếng ferit cảm nhiệt dưới lòng nồi chạm điểm Curie và mất sức hút nam châm.",
+      "narration_tts": "Miếng ferit cảm nhiệt dưới lòng nồi chạm điểm Curie và mất sức hút nam châm.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Miếng ferit dưới đáy nồi mất vệt từ trường, nam châm tách ra.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Miếng ferit dưới đáy nồi mất vệt từ trường, nam châm tách ra.",
+      "start_sec": 15.5,
+      "t_start": 15.5,
+      "end_sec": 21.4,
+      "t_end": 21.4,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 5,
+      "section": "Lò xo kéo cần bật",
+      "narration_display": "Lò xo lập tức kéo cần nấu bật lên, ngắt gia nhiệt và chuyển sang giữ ấm.",
+      "narration_tts": "Lò xo lập tức kéo cần nấu bật lên, ngắt gia nhiệt và chuyển sang giữ ấm.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Lò xo kéo cần nấu bật lên, đèn nấu tắt, đèn giữ ấm sáng.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Lò xo kéo cần nấu bật lên, đèn nấu tắt, đèn giữ ấm sáng.",
+      "start_sec": 21.4,
+      "t_start": 21.4,
+      "end_sec": 27.7,
+      "t_end": 27.7,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 6,
+      "section": "Nam châm biết buông tay",
+      "narration_display": "Bí mật của nồi cơm là một nam châm biết buông tay đúng lúc.",
+      "narration_tts": "Bí mật của nồi cơm là một nam châm biết buông tay đúng lúc.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Nam châm buông tay khỏi ferit, nồi cơm yên ổn ở chế độ giữ ấm.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Nam châm buông tay khỏi ferit, nồi cơm yên ổn ở chế độ giữ ấm.",
+      "start_sec": 27.7,
+      "t_start": 27.7,
+      "end_sec": 32.9,
+      "t_end": 32.9,
+      "duration_sec": 5.2
+    }
+  ],
+  "full_script": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm. Khi còn nước, nhiệt trong nồi bị giữ quanh điểm sôi của nước. Nước cạn dần, đáy nồi nóng vọt lên trên ngưỡng quen thuộc. Miếng ferit cảm nhiệt dưới lòng nồi chạm điểm Curie và mất sức hút nam châm. Lò xo lập tức kéo cần nấu bật lên, ngắt gia nhiệt và chuyển sang giữ ấm. Bí mật của nồi cơm là một nam châm biết buông tay đúng lúc.",
+  "full_script_tts": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm. Khi còn nước, nhiệt trong nồi bị giữ quanh điểm sôi của nước. Nước cạn dần, đáy nồi nóng vọt lên trên ngưỡng quen thuộc. Miếng ferit cảm nhiệt dưới lòng nồi chạm điểm Curie và mất sức hút nam châm. Lò xo lập tức kéo cần nấu bật lên, ngắt gia nhiệt và chuyển sang giữ ấm. Bí mật của nồi cơm là một nam châm biết buông tay đúng lúc.",
+  "hook_title": "Nồi cơm tự nhảy nút đúng lúc cơm chín, dù nó không hề nếm thử hạt cơm.",
+  "written_by": "writer",
+  "ref": "Scout #12829 (19/12/2026) lấp slot 21/12 12:00; rules_movie_life v3.33/M-22",
+  "style": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu cơ chế, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12829",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Funnel tập dài Curie; ngưỡng khoảng một trăm linh ba độ tùy thiết kế không chốt cứng trong lời kể, research kiểm."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Funnel tập dài Curie; ngưỡng khoảng một trăm linh ba độ tùy thiết kế không chốt cứng trong lời kể, research kiểm.",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

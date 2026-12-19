@@ -1,0 +1,296 @@
+{
+  "title": "Một tiếng rung kéo chú ý đi xa",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short 01",
+  "ep_id": "sach_vi_deep_work_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 36.0,
+  "duration_target_s": 36,
+  "target_word_count": 97,
+  "actual_word_count": 97,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_deep_work_01",
+      "url": "",
+      "note": "Brief qua phiếu #8291; sách còn bản quyền, chỉ diễn đạt lại luận điểm, trích ngắn kèm nguồn, không dùng bản lậu, không chép nguyên văn dài."
+    },
+    {
+      "type": "reference",
+      "publisher": "Cal Newport (trang chính thức)",
+      "title": "Deep Work — giới thiệu sách và mục lục có chú giải",
+      "url": "https://calnewport.com/the-book-facebook-doesnt-want-you-to-read/",
+      "note": "Luận điểm trung tâm, mục lục, any-benefit/craftsman theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "NYPL",
+      "title": "Deep Work (catalog, ISBN 9781455586691)",
+      "url": "https://www.nypl.org/research/research-catalog/bib/cb12354360",
+      "note": "Metadata ấn bản Grand Central 2016 theo brief; không khẳng định số trang trên video."
+    },
+    {
+      "type": "reference",
+      "publisher": "UBC Library",
+      "title": "Deep Work (catalog)",
+      "url": "http://webcat1.library.ubc.ca/vwebv/holdingsInfo?bibId=8578100",
+      "note": "Đối chiếu metadata/mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "OpenLibrary",
+      "title": "Deep Work OL17713267W",
+      "url": "https://openlibrary.org/works/OL17713267W",
+      "note": "verified_catalog_metadata theo brief."
+    },
+    {
+      "type": "study",
+      "publisher": "Organizational Behavior and Human Decision Processes",
+      "title": "Leroy (2009) Why Is It So Hard to Do My Work? Attention residue",
+      "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+      "note": "Bằng chứng phòng thí nghiệm về dư âm chú ý; không phải bằng chứng toàn bộ chương trình Newport."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Deep Work framework evidence audit",
+      "url": "https://deskhours.malate.org/articles/deep-work-framework-evidence/",
+      "note": "Giới hạn bằng chứng, trần khoảng 4 giờ sâu, Macnamara 2014 — research kiểm lại con số cụ thể trước khi lên video; kịch bản không khẳng định phần trăm cụ thể."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Book audit: Deep Work — Cal Newport",
+      "url": "https://cvnepal.com/upskilling/book-audits/deep-work-cal-newport",
+      "note": "Đối chứng giới hạn bằng chứng theo brief."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "book_brief",
+      "publisher": "scout (Hub)",
+      "title": "book_brief:sach_vi_deep_work_01",
+      "url": "",
+      "note": "Brief qua phiếu #8291; sách còn bản quyền, chỉ diễn đạt lại luận điểm, trích ngắn kèm nguồn, không dùng bản lậu, không chép nguyên văn dài."
+    },
+    {
+      "type": "reference",
+      "publisher": "Cal Newport (trang chính thức)",
+      "title": "Deep Work — giới thiệu sách và mục lục có chú giải",
+      "url": "https://calnewport.com/the-book-facebook-doesnt-want-you-to-read/",
+      "note": "Luận điểm trung tâm, mục lục, any-benefit/craftsman theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "NYPL",
+      "title": "Deep Work (catalog, ISBN 9781455586691)",
+      "url": "https://www.nypl.org/research/research-catalog/bib/cb12354360",
+      "note": "Metadata ấn bản Grand Central 2016 theo brief; không khẳng định số trang trên video."
+    },
+    {
+      "type": "reference",
+      "publisher": "UBC Library",
+      "title": "Deep Work (catalog)",
+      "url": "http://webcat1.library.ubc.ca/vwebv/holdingsInfo?bibId=8578100",
+      "note": "Đối chiếu metadata/mục lục theo brief."
+    },
+    {
+      "type": "reference",
+      "publisher": "OpenLibrary",
+      "title": "Deep Work OL17713267W",
+      "url": "https://openlibrary.org/works/OL17713267W",
+      "note": "verified_catalog_metadata theo brief."
+    },
+    {
+      "type": "study",
+      "publisher": "Organizational Behavior and Human Decision Processes",
+      "title": "Leroy (2009) Why Is It So Hard to Do My Work? Attention residue",
+      "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+      "note": "Bằng chứng phòng thí nghiệm về dư âm chú ý; không phải bằng chứng toàn bộ chương trình Newport."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Deep Work framework evidence audit",
+      "url": "https://deskhours.malate.org/articles/deep-work-framework-evidence/",
+      "note": "Giới hạn bằng chứng, trần khoảng 4 giờ sâu, Macnamara 2014 — research kiểm lại con số cụ thể trước khi lên video; kịch bản không khẳng định phần trăm cụ thể."
+    },
+    {
+      "type": "reference",
+      "publisher": "Audit độc lập (brief ghi research kiểm lại)",
+      "title": "Book audit: Deep Work — Cal Newport",
+      "url": "https://cvnepal.com/upskilling/book-audits/deep-work-cal-newport",
+      "note": "Đối chứng giới hạn bằng chứng theo brief."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Deep Work",
+      "original": "Deep Work",
+      "tts": "Đíp Uớc"
+    },
+    {
+      "name": "Cal Newport",
+      "original": "Cal Newport",
+      "tts": "Kao Niu-pọt"
+    },
+    {
+      "name": "Sophie Leroy",
+      "original": "Sophie Leroy",
+      "tts": "Sô-phi Lơ-roa"
+    },
+    {
+      "name": "Teddy Roosevelt",
+      "original": "Teddy Roosevelt",
+      "tts": "Te-đi Rô-dơ-ven"
+    },
+    {
+      "name": "Carl Jung",
+      "original": "Carl Jung",
+      "tts": "Kác-lờ Yung"
+    },
+    {
+      "name": "Bill Gates",
+      "original": "Bill Gates",
+      "tts": "Bin Ghết-xờ"
+    },
+    {
+      "name": "Georgetown",
+      "original": "Georgetown",
+      "tts": "Gióc-tao",
+      "note": "có trong brief, không đọc trong narration bản này"
+    },
+    {
+      "name": "MIT",
+      "original": "MIT",
+      "tts": "em ai ti",
+      "note": "có trong brief, không đọc trong narration bản này"
+    }
+  ],
+  "narration_tts": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm. Tâm trí vẫn mắc lại ở tin nhắn vừa xem, dù tay đã quay về bàn phím. Việc khó cần một khối tập trung liền mạch, không phải những mảnh chú ý vụn. Cal Newport khuyên đừng dựa vào ý chí, hãy dựng lịch và nghi thức bảo vệ khối sâu. Tắt rung, để điện thoại ngoài tầm tay, rồi mới bắt đầu phiên làm việc sâu. Một tiếng rung nghe rất nhỏ, nhưng nó cắt đứt cả một mạch suy nghĩ.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Điện thoại rung một cái",
+      "narration_display": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm.",
+      "narration_tts": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nhân vật cel 2D đang viết, điện thoại rung, bong bóng tin nhắn kéo đầu quay đi.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Nhân vật cel 2D đang viết, điện thoại rung, bong bóng tin nhắn kéo đầu quay đi.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.6,
+      "t_end": 5.6,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 2,
+      "section": "Dư âm chú ý",
+      "narration_display": "Tâm trí vẫn mắc lại ở tin nhắn vừa xem, dù tay đã quay về bàn phím.",
+      "narration_tts": "Tâm trí vẫn mắc lại ở tin nhắn vừa xem, dù tay đã quay về bàn phím.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Sợi chỉ chú ý mắc vào điện thoại trong khi tay gõ phím, chữ trên màn hình mờ dần.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Sợi chỉ chú ý mắc vào điện thoại trong khi tay gõ phím, chữ trên màn hình mờ dần.",
+      "start_sec": 5.6,
+      "t_start": 5.6,
+      "end_sec": 11.9,
+      "t_end": 11.9,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 3,
+      "section": "Việc sâu cần liền mạch",
+      "narration_display": "Việc khó cần một khối tập trung liền mạch, không phải những mảnh chú ý vụn.",
+      "narration_tts": "Việc khó cần một khối tập trung liền mạch, không phải những mảnh chú ý vụn.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Khối tập trung như tảng băng liền mạch bị nứt thành mảnh vụn.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Khối tập trung như tảng băng liền mạch bị nứt thành mảnh vụn.",
+      "start_sec": 11.9,
+      "t_start": 11.9,
+      "end_sec": 17.8,
+      "t_end": 17.8,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 4,
+      "section": "Đừng dựa vào ý chí",
+      "narration_display": "Cal Newport khuyên đừng dựa vào ý chí, hãy dựng lịch và nghi thức bảo vệ khối sâu.",
+      "narration_tts": "Cal Newport khuyên đừng dựa vào ý chí, hãy dựng lịch và nghi thức bảo vệ khối sâu.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Lịch ngày hiện khối sâu tô đậm, cửa phòng đóng, đồng hồ bắt đầu chạy.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Lịch ngày hiện khối sâu tô đậm, cửa phòng đóng, đồng hồ bắt đầu chạy.",
+      "start_sec": 17.8,
+      "t_start": 17.8,
+      "end_sec": 24.5,
+      "t_end": 24.5,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 5,
+      "section": "Tắt rung, để xa",
+      "narration_display": "Tắt rung, để điện thoại ngoài tầm tay, rồi mới bắt đầu phiên làm việc sâu.",
+      "narration_tts": "Tắt rung, để điện thoại ngoài tầm tay, rồi mới bắt đầu phiên làm việc sâu.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Điện thoại tắt rung đặt trong ngăn kéo xa bàn, nhân vật thở ra tập trung.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Điện thoại tắt rung đặt trong ngăn kéo xa bàn, nhân vật thở ra tập trung.",
+      "start_sec": 24.5,
+      "t_start": 24.5,
+      "end_sec": 30.4,
+      "t_end": 30.4,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 6,
+      "section": "Một tiếng rung rất đắt",
+      "narration_display": "Một tiếng rung nghe rất nhỏ, nhưng nó cắt đứt cả một mạch suy nghĩ.",
+      "narration_tts": "Một tiếng rung nghe rất nhỏ, nhưng nó cắt đứt cả một mạch suy nghĩ.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Mạch suy nghĩ như sợi dây bị cắt bởi sóng rung, màn hình việc sâu tối lại.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Mạch suy nghĩ như sợi dây bị cắt bởi sóng rung, màn hình việc sâu tối lại.",
+      "start_sec": 30.4,
+      "t_start": 30.4,
+      "end_sec": 36.0,
+      "t_end": 36.0,
+      "duration_sec": 5.6
+    }
+  ],
+  "full_script": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm. Tâm trí vẫn mắc lại ở tin nhắn vừa xem, dù tay đã quay về bàn phím. Việc khó cần một khối tập trung liền mạch, không phải những mảnh chú ý vụn. Cal Newport khuyên đừng dựa vào ý chí, hãy dựng lịch và nghi thức bảo vệ khối sâu. Tắt rung, để điện thoại ngoài tầm tay, rồi mới bắt đầu phiên làm việc sâu. Một tiếng rung nghe rất nhỏ, nhưng nó cắt đứt cả một mạch suy nghĩ.",
+  "full_script_tts": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm. Tâm trí vẫn mắc lại ở tin nhắn vừa xem, dù tay đã quay về bàn phím. Việc khó cần một khối tập trung liền mạch, không phải những mảnh chú ý vụn. Cal Newport khuyên đừng dựa vào ý chí, hãy dựng lịch và nghi thức bảo vệ khối sâu. Tắt rung, để điện thoại ngoài tầm tay, rồi mới bắt đầu phiên làm việc sâu. Một tiếng rung nghe rất nhỏ, nhưng nó cắt đứt cả một mạch suy nghĩ.",
+  "hook_title": "Điện thoại chỉ rung một cái, mà đầu bạn đã rời khỏi việc đang làm.",
+  "written_by": "writer",
+  "ref": "Scout #12829 (19/12/2026) lấp slot 21/12 19:30; rules_movie_life v3.33/M-22",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion (rules_movie_life v3.33 M-12 mục 6; Whiteboard chỉ cho tập dài), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12829",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Chỉ dùng book_brief:sach_vi_deep_work_01; không chốt số phút dư âm chú ý khi research chưa kiểm; sách còn bản quyền, diễn đạt lại luận điểm."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Chỉ dùng book_brief:sach_vi_deep_work_01; không chốt số phút dư âm chú ý khi research chưa kiểm; sách còn bản quyền, diễn đạt lại luận điểm.",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

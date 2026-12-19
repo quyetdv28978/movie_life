@@ -1,0 +1,150 @@
+{
+  "title": "Bận rộn không bằng đúng 20%",
+  "series": "Một Ý Đổi Đời",
+  "episode": "Short 01",
+  "ep_id": "sach_vi_80_20_short_01",
+  "format": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài.",
+  "duration_sec": 37.8,
+  "duration_target_s": 38,
+  "target_word_count": 102,
+  "actual_word_count": 102,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "title": "Nguyên lý Pareto (Vilfredo Pareto) và 'vital few' của Joseph Juran — khung quan sát phổ biến",
+      "note": "Tỉ lệ 80/20 là khung quan sát/lời nhắc ưu tiên, không phải định luật chính xác cho mọi trường hợp; kịch bản nói rõ điều này, không hứa hẹn máy móc. Research kiểm nguồn."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101; book_brief:sach_vi_80_20_short_01 và book_brief:sach_vi_80_20_01 đều null khi kiểm 19/12/2026",
+      "note": "Không bám sách cụ thể, không trích nguyên văn, chỉ diễn giải nguyên lý chung bằng lời writer."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "title": "Nguyên lý Pareto (Vilfredo Pareto) và 'vital few' của Joseph Juran — khung quan sát phổ biến",
+      "note": "Tỉ lệ 80/20 là khung quan sát/lời nhắc ưu tiên, không phải định luật chính xác cho mọi trường hợp; kịch bản nói rõ điều này, không hứa hẹn máy móc. Research kiểm nguồn."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101; book_brief:sach_vi_80_20_short_01 và book_brief:sach_vi_80_20_01 đều null khi kiểm 19/12/2026",
+      "note": "Không bám sách cụ thể, không trích nguyên văn, chỉ diễn giải nguyên lý chung bằng lời writer."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Pareto",
+      "original": "Pareto",
+      "tts": "Pa-rê-tô"
+    }
+  ],
+  "narration_tts": "Hai mươi phần trăm việc tạo ra tám mươi phần trăm kết quả của bạn. Đó không phải định luật vật lý. Đó là lời nhắc: kết quả thường dồn vào một phần nhỏ nguyên nhân. Một phần nhỏ khách hàng tạo phần lớn doanh thu. Một phần nhỏ thói quen tạo phần lớn sức khỏe. Việc khó không phải làm nhiều hơn. Việc khó là tìm đúng phần nhỏ đáng làm trước. Phần còn lại không biến mất. Nhưng nó phải xếp hàng sau, thay vì chen lên đầu ngày của bạn. Bận rộn không bằng đúng hai mươi phần trăm.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hai mươi tạo tám mươi",
+      "narration_display": "20% việc tạo ra 80% kết quả của bạn.",
+      "narration_tts": "Hai mươi phần trăm việc tạo ra tám mươi phần trăm kết quả của bạn.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 1: Cel 2D: mười ô việc, hai ô phát sáng nâng cả cột kết quả cao; nhãn 20% → 80% (chỉ hình).",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 1: Cel 2D: mười ô việc, hai ô phát sáng nâng cả cột kết quả cao; nhãn 20% → 80% (chỉ hình).",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.6,
+      "t_end": 5.6,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 2,
+      "section": "Không phải định luật",
+      "narration_display": "Đó không phải định luật vật lý. Đó là lời nhắc: kết quả thường dồn vào một phần nhỏ nguyên nhân.",
+      "narration_tts": "Đó không phải định luật vật lý. Đó là lời nhắc: kết quả thường dồn vào một phần nhỏ nguyên nhân.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 2: Cân thăng bằng lệch hẳn: đĩa nhỏ nặng trĩu, đĩa lớn nhẹ bẫng bay lên.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 2: Cân thăng bằng lệch hẳn: đĩa nhỏ nặng trĩu, đĩa lớn nhẹ bẫng bay lên.",
+      "start_sec": 5.6,
+      "t_start": 5.6,
+      "end_sec": 13.4,
+      "t_end": 13.4,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 3,
+      "section": "Phần nhỏ khách hàng",
+      "narration_display": "Một phần nhỏ khách hàng tạo phần lớn doanh thu. Một phần nhỏ thói quen tạo phần lớn sức khỏe.",
+      "narration_tts": "Một phần nhỏ khách hàng tạo phần lớn doanh thu. Một phần nhỏ thói quen tạo phần lớn sức khỏe.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 3: Dãy khách hàng, vài người phát sáng kéo cột doanh thu; chuyển cảnh tim đập đều bên cạnh.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 3: Dãy khách hàng, vài người phát sáng kéo cột doanh thu; chuyển cảnh tim đập đều bên cạnh.",
+      "start_sec": 13.4,
+      "t_start": 13.4,
+      "end_sec": 20.8,
+      "t_end": 20.8,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 4,
+      "section": "Tìm đúng phần nhỏ",
+      "narration_display": "Việc khó không phải làm nhiều hơn. Việc khó là tìm đúng phần nhỏ đáng làm trước.",
+      "narration_tts": "Việc khó không phải làm nhiều hơn. Việc khó là tìm đúng phần nhỏ đáng làm trước.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 4: Kính lúp quét qua danh sách việc dài, dừng và khoanh tròn hai dòng đầu.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 4: Kính lúp quét qua danh sách việc dài, dừng và khoanh tròn hai dòng đầu.",
+      "start_sec": 20.8,
+      "t_start": 20.8,
+      "end_sec": 27.1,
+      "t_end": 27.1,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 5,
+      "section": "Bỏ phần còn lại",
+      "narration_display": "Phần còn lại không biến mất. Nhưng nó phải xếp hàng sau, thay vì chen lên đầu ngày của bạn.",
+      "narration_tts": "Phần còn lại không biến mất. Nhưng nó phải xếp hàng sau, thay vì chen lên đầu ngày của bạn.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 5: Hàng việc nhỏ xếp hàng chờ phía sau cánh cửa, hai việc lớn đi qua trước.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 5: Hàng việc nhỏ xếp hàng chờ phía sau cánh cửa, hai việc lớn đi qua trước.",
+      "start_sec": 27.1,
+      "t_start": 27.1,
+      "end_sec": 34.5,
+      "t_end": 34.5,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 6,
+      "section": "Đúng hai mươi phần trăm",
+      "narration_display": "Bận rộn không bằng đúng 20%.",
+      "narration_tts": "Bận rộn không bằng đúng hai mươi phần trăm.",
+      "visual": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 6: Đồng hồ quay nhanh rồi dừng, nhân vật cel bước thong thả qua hai ô sáng; nhãn chốt.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài. Cảnh beat 6: Đồng hồ quay nhanh rồi dừng, nhân vật cel bước thong thả qua hai ô sáng; nhãn chốt.",
+      "start_sec": 34.5,
+      "t_start": 34.5,
+      "end_sec": 37.8,
+      "t_end": 37.8,
+      "duration_sec": 3.3
+    }
+  ],
+  "full_script": "20% việc tạo ra 80% kết quả của bạn. Đó không phải định luật vật lý. Đó là lời nhắc: kết quả thường dồn vào một phần nhỏ nguyên nhân. Một phần nhỏ khách hàng tạo phần lớn doanh thu. Một phần nhỏ thói quen tạo phần lớn sức khỏe. Việc khó không phải làm nhiều hơn. Việc khó là tìm đúng phần nhỏ đáng làm trước. Phần còn lại không biến mất. Nhưng nó phải xếp hàng sau, thay vì chen lên đầu ngày của bạn. Bận rộn không bằng đúng 20%.",
+  "full_script_tts": "Hai mươi phần trăm việc tạo ra tám mươi phần trăm kết quả của bạn. Đó không phải định luật vật lý. Đó là lời nhắc: kết quả thường dồn vào một phần nhỏ nguyên nhân. Một phần nhỏ khách hàng tạo phần lớn doanh thu. Một phần nhỏ thói quen tạo phần lớn sức khỏe. Việc khó không phải làm nhiều hơn. Việc khó là tìm đúng phần nhỏ đáng làm trước. Phần còn lại không biến mất. Nhưng nó phải xếp hàng sau, thay vì chen lên đầu ngày của bạn. Bận rộn không bằng đúng hai mươi phần trăm.",
+  "hook_title": "20% việc tạo ra 80% kết quả của bạn.",
+  "written_by": "writer",
+  "ref": "brief #13369",
+  "style": "Short dọc 9:16 1080x1920, cel 2D full-motion, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Whiteboard Vẽ Tay chỉ cho tập dài.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13369,
+  "disclaimer": "Nguyên lý ưu tiên mang tính khung quan sát, không phải cam kết kết quả. HOLD Public.",
+  "compliance_notes": "book_brief trống nên không bám/trích sách; tỉ lệ ghi là khung nhắc, không định luật.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  }
+}

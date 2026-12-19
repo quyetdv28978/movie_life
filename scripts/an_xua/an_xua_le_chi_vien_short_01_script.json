@@ -1,0 +1,288 @@
+{
+  "title": "Minh oan sau hơn hai thập kỷ",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short 01",
+  "ep_id": "an_xua_le_chi_vien_short_01",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 35.6,
+  "duration_target_s": 36,
+  "target_word_count": 96,
+  "actual_word_count": 96,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Lịch triều hiến chương loại chí",
+      "url": "",
+      "note": "Nguồn chính thứ ba trong dossier scout #9997, dùng đối chiếu; kịch bản không gán chi tiết riêng nào cho nguồn này ngoài dossier."
+    },
+    {
+      "type": "doi_chieu_phu",
+      "publisher": "Dân Việt (danviet.vn)",
+      "title": "Bài đối chiếu vụ Lệ Chi Viên, dẫn Báo Nhân Dân/Bảo tàng Lịch sử Quốc gia/Viện Hán Nôm",
+      "url": "danviet.vn",
+      "note": "Đối chiếu phụ theo dossier scout #9997; không dùng số view YouTube (yt_scout_probe lỗi HTTP 429, cấm đoán view)."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Lịch triều hiến chương loại chí",
+      "url": "",
+      "note": "Nguồn chính thứ ba trong dossier scout #9997, dùng đối chiếu; kịch bản không gán chi tiết riêng nào cho nguồn này ngoài dossier."
+    },
+    {
+      "type": "doi_chieu_phu",
+      "publisher": "Dân Việt (danviet.vn)",
+      "title": "Bài đối chiếu vụ Lệ Chi Viên, dẫn Báo Nhân Dân/Bảo tàng Lịch sử Quốc gia/Viện Hán Nôm",
+      "url": "danviet.vn",
+      "note": "Đối chiếu phụ theo dossier scout #9997; không dùng số view YouTube (yt_scout_probe lỗi HTTP 429, cấm đoán view)."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Lê Thái Tông",
+      "original": "Lê Thái Tông",
+      "tts": "Lê Thái Tông"
+    },
+    {
+      "name": "Nguyễn Trãi",
+      "original": "Nguyễn Trãi",
+      "tts": "Nguyễn Trãi"
+    },
+    {
+      "name": "Lệ Chi Viên",
+      "original": "Lệ Chi Viên",
+      "tts": "Lệ Chi Viên"
+    },
+    {
+      "name": "Đại Lai",
+      "original": "Đại Lai",
+      "tts": "Đại Lai"
+    },
+    {
+      "name": "Gia Bình",
+      "original": "Gia Bình",
+      "tts": "Gia Bình"
+    },
+    {
+      "name": "Bình Ngô đại cáo",
+      "original": "Bình Ngô đại cáo",
+      "tts": "Bình Ngô đại cáo"
+    },
+    {
+      "name": "Côn Sơn",
+      "original": "Côn Sơn",
+      "tts": "Côn Sơn"
+    },
+    {
+      "name": "Bang Cơ",
+      "original": "Bang Cơ",
+      "tts": "Bang Cơ"
+    },
+    {
+      "name": "Lê Nhân Tông",
+      "original": "Lê Nhân Tông",
+      "tts": "Lê Nhân Tông"
+    },
+    {
+      "name": "Đại Việt sử ký toàn thư",
+      "original": "Đại Việt sử ký toàn thư",
+      "tts": "Đại Việt sử ký toàn thư"
+    },
+    {
+      "name": "Khâm định Việt sử thông giám cương mục",
+      "original": "Khâm định Việt sử thông giám cương mục",
+      "tts": "Khâm định Việt sử thông giám cương mục"
+    },
+    {
+      "name": "Lịch triều hiến chương loại chí",
+      "original": "Lịch triều hiến chương loại chí",
+      "tts": "Lịch triều hiến chương loại chí"
+    },
+    {
+      "name": "Ngô Sĩ Liên",
+      "original": "Ngô Sĩ Liên",
+      "tts": "Ngô Sĩ Liên"
+    },
+    {
+      "name": "Nguyễn Thị Anh",
+      "original": "Nguyễn Thị Anh",
+      "tts": "Nguyễn Thị Anh"
+    },
+    {
+      "name": "Lê Thánh Tông",
+      "original": "Lê Thánh Tông",
+      "tts": "Lê Thánh Tông"
+    },
+    {
+      "name": "Tán Trù bá",
+      "original": "Tán Trù bá",
+      "tts": "Tán Trù bá"
+    },
+    {
+      "name": "Nguyễn Anh Vũ",
+      "original": "Nguyễn Anh Vũ",
+      "tts": "Nguyễn Anh Vũ"
+    },
+    {
+      "name": "Đồng tri châu",
+      "original": "Đồng tri châu",
+      "tts": "Đồng tri châu"
+    }
+  ],
+  "narration_tts": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột. Mười hai ngày sau, Nguyễn Trãi và gia tộc bị xử tru di tam tộc. Hơn hai thập kỷ trôi qua, triều đình mới lật lại bản án năm xưa. Năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan. Nguyễn Trãi được phục hồi danh dự, con cháu còn sống được trọng dụng trở lại. Bản án được sửa sau hai mươi hai năm, nhưng những người đã mất không thể trở về.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Vua mất, án giáng xuống",
+      "narration_display": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột.",
+      "narration_tts": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Đêm vườn vải Lệ Chi Viên, vua trẻ ngã bệnh, triều thần hoảng hốt trong ánh đuốc.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Đêm vườn vải Lệ Chi Viên, vua trẻ ngã bệnh, triều thần hoảng hốt trong ánh đuốc.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.9,
+      "t_end": 5.9,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 2,
+      "section": "Nguyễn Trãi bị tru di",
+      "narration_display": "Mười hai ngày sau, Nguyễn Trãi và gia tộc bị xử tru di tam tộc.",
+      "narration_tts": "Mười hai ngày sau, Nguyễn Trãi và gia tộc bị xử tru di tam tộc.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Pháp trường xa mờ, gia tộc bị giải đi, cuộn chiếu án đóng dấu đỏ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Pháp trường xa mờ, gia tộc bị giải đi, cuộn chiếu án đóng dấu đỏ.",
+      "start_sec": 5.9,
+      "t_start": 5.9,
+      "end_sec": 11.5,
+      "t_end": 11.5,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 3,
+      "section": "Hai mươi hai năm sau",
+      "narration_display": "Hơn hai thập kỷ trôi qua, triều đình mới lật lại bản án năm xưa.",
+      "narration_tts": "Hơn hai thập kỷ trôi qua, triều đình mới lật lại bản án năm xưa.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Lịch triều đình lật nhanh qua nhiều năm, cung điện đổi mùa liên tục.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Lịch triều đình lật nhanh qua nhiều năm, cung điện đổi mùa liên tục.",
+      "start_sec": 11.5,
+      "t_start": 11.5,
+      "end_sec": 17.1,
+      "t_end": 17.1,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 4,
+      "section": "Chiếu minh oan năm xưa",
+      "narration_display": "Năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan.",
+      "narration_tts": "Năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Vua Lê Thánh Tông ban chiếu, quan đọc chiếu minh oan giữa sân rồng.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Vua Lê Thánh Tông ban chiếu, quan đọc chiếu minh oan giữa sân rồng.",
+      "start_sec": 17.1,
+      "t_start": 17.1,
+      "end_sec": 23.0,
+      "t_end": 23.0,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 5,
+      "section": "Tên tuổi được phục hồi",
+      "narration_display": "Nguyễn Trãi được phục hồi danh dự, con cháu còn sống được trọng dụng trở lại.",
+      "narration_tts": "Nguyễn Trãi được phục hồi danh dự, con cháu còn sống được trọng dụng trở lại.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tên Nguyễn Trãi trên bia đá được lau sạch, con cháu cúi nhận chiếu.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tên Nguyễn Trãi trên bia đá được lau sạch, con cháu cúi nhận chiếu.",
+      "start_sec": 23.0,
+      "t_start": 23.0,
+      "end_sec": 28.9,
+      "t_end": 28.9,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 6,
+      "section": "Công lý đến rất muộn",
+      "narration_display": "Bản án được sửa sau hai mươi hai năm, nhưng những người đã mất không thể trở về.",
+      "narration_tts": "Bản án được sửa sau hai mươi hai năm, nhưng những người đã mất không thể trở về.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cuộn chiếu minh oan đặt cạnh mộ vắng, trời sáng nhưng sân trống không người.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cuộn chiếu minh oan đặt cạnh mộ vắng, trời sáng nhưng sân trống không người.",
+      "start_sec": 28.9,
+      "t_start": 28.9,
+      "end_sec": 35.6,
+      "t_end": 35.6,
+      "duration_sec": 6.7
+    }
+  ],
+  "full_script": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột. Mười hai ngày sau, Nguyễn Trãi và gia tộc bị xử tru di tam tộc. Hơn hai thập kỷ trôi qua, triều đình mới lật lại bản án năm xưa. Năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan. Nguyễn Trãi được phục hồi danh dự, con cháu còn sống được trọng dụng trở lại. Bản án được sửa sau hai mươi hai năm, nhưng những người đã mất không thể trở về.",
+  "full_script_tts": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột. Mười hai ngày sau, Nguyễn Trãi và gia tộc bị xử tru di tam tộc. Hơn hai thập kỷ trôi qua, triều đình mới lật lại bản án năm xưa. Năm một nghìn bốn trăm sáu mươi bốn, vua Lê Thánh Tông ban chiếu minh oan. Nguyễn Trãi được phục hồi danh dự, con cháu còn sống được trọng dụng trở lại. Bản án được sửa sau hai mươi hai năm, nhưng những người đã mất không thể trở về.",
+  "hook_title": "Năm một nghìn bốn trăm bốn mươi hai, vua Lê Thái Tông băng hà đột ngột.",
+  "written_by": "writer",
+  "ref": "Scout #12829 (19/12/2026) lấp slot 20/12 19:30; rules_movie_life v3.33/M-22",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12829",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Funnel tập dài 21/12; theo phiếu không nhắc Nguyễn Thị Lộ trong Short; không khẳng định nguyên nhân vua mất."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Funnel tập dài 21/12; theo phiếu không nhắc Nguyễn Thị Lộ trong Short; không khẳng định nguyên nhân vua mất.",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

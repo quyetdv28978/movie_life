@@ -1,0 +1,274 @@
+{
+  "title": "Hiện vật biến mất ngay trong bảo tàng",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 02",
+  "ep_id": "ky_an_chau_a_sonobudoyo_short_02",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 37.4,
+  "duration_target_s": 37,
+  "target_word_count": 101,
+  "actual_word_count": 101,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "news",
+      "publisher": "History News Network",
+      "title": "Tin 2010 về vụ mất hiện vật Sonobudoyo, phát biểu cảnh sát/Martono/Djoko Dwiyanto",
+      "url": "https://www.hnn.us/article/precious-historic-collections-have-vanished-from-s",
+      "note": "Nguồn trong dossier research: phát hiện mất mát, 87 hiện vật/3 tủ kính, hỏi 4 cán bộ, bản gốc, CCTV cũ."
+    },
+    {
+      "type": "news_analysis",
+      "publisher": "Jurno.id",
+      "title": "Artefak museum terus dicuri, apa solusinya? (27/07/2023)",
+      "url": "https://jurno.id/artefak-museum-terus-dicuri-apa-solusinya",
+      "note": "Tổng hợp 87/75/54 và tình trạng chưa rõ; nghi vấn 15 nhân viên chỉ nhắc kèm caveat chưa có hồ sơ công bố đối chiếu."
+    },
+    {
+      "type": "blog_analysis",
+      "publisher": "ARCAblog",
+      "title": "Nhìn lại vụ Sonobudoyo, mốc điều tra và chưa thu hồi",
+      "url": "https://art-crime.blogspot.com/search/label/Indonesia",
+      "note": "Nguồn tổng hợp trong dossier về điều tra/chưa thu hồi."
+    },
+    {
+      "type": "thesis_appendix_interview",
+      "publisher": "Universitas Islam Indonesia (UII)",
+      "title": "Phụ lục luận văn: phỏng vấn trưởng bảo tàng Riharyani 07/01/2016",
+      "url": "https://dspace.uii.ac.id/bitstream/handle/123456789/534/07.4%20lampiran%204.pdf?sequence=17&isAllowed=y",
+      "note": "75 hiện vật, khoảng 3 kg, nghi vấn sau ghi hình TVRI 05/08/2010, tiến triển dậm chân tại chỗ."
+    },
+    {
+      "type": "thesis",
+      "publisher": "Universitas Atma Jaya Yogyakarta (UAJY)",
+      "title": "Luận văn 2018 về daluwarsa/register Sonobudoyo",
+      "url": "https://repository.uajy.ac.id/cgi/export/eprint/17702/Refer/uajy-eprint-17702.refer",
+      "note": "Cơ sở con số 54 và phân tích đăng ký di sản."
+    },
+    {
+      "type": "official_museum",
+      "publisher": "Museum Sonobudoyo",
+      "title": "Trang chính thức: lịch sử và địa chỉ bảo tàng",
+      "url": "https://sonobudoyo.jogjaprov.go.id/en/museum/sekilas-dan-sejarah",
+      "note": "Khánh thành 06/11/1935, địa chỉ Jalan Trikora/Pangurakan No. 6, Yogyakarta theo dossier."
+    },
+    {
+      "type": "law",
+      "publisher": "DPR RI",
+      "title": "UU No. 11/2010 Pasal 50-51, bản hợp nhất",
+      "url": "https://berkas.dpr.go.id/puspanlakuu/kompilasi/kompilasi-public-371.pdf",
+      "note": "Xóa đăng ký sau 6 năm không tự động; cần quyết định bộ trưởng theo khuyến nghị hội đồng chuyên gia, dữ liệu đăng ký không bị xóa."
+    },
+    {
+      "type": "reference_index",
+      "publisher": "id.wikipedia",
+      "title": "Pencurian koleksi Museum Sonobudoyo (chỉ tra danh sách kiểm kê/thư mục nguồn gốc)",
+      "url": "https://id.wikipedia.org/wiki/Pencurian_koleksi_Museum_Sonobudoyo",
+      "note": "Không dùng làm nguồn duy nhất; chỉ tra danh sách kiểm kê và thư mục Kompas/Antara/Tempo/Tribun/Detik theo dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; số hiện vật lệch nguồn 87/75/54 nêu rõ, không kết luận người trong cuộc."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "news",
+      "publisher": "History News Network",
+      "title": "Tin 2010 về vụ mất hiện vật Sonobudoyo, phát biểu cảnh sát/Martono/Djoko Dwiyanto",
+      "url": "https://www.hnn.us/article/precious-historic-collections-have-vanished-from-s",
+      "note": "Nguồn trong dossier research: phát hiện mất mát, 87 hiện vật/3 tủ kính, hỏi 4 cán bộ, bản gốc, CCTV cũ."
+    },
+    {
+      "type": "news_analysis",
+      "publisher": "Jurno.id",
+      "title": "Artefak museum terus dicuri, apa solusinya? (27/07/2023)",
+      "url": "https://jurno.id/artefak-museum-terus-dicuri-apa-solusinya",
+      "note": "Tổng hợp 87/75/54 và tình trạng chưa rõ; nghi vấn 15 nhân viên chỉ nhắc kèm caveat chưa có hồ sơ công bố đối chiếu."
+    },
+    {
+      "type": "blog_analysis",
+      "publisher": "ARCAblog",
+      "title": "Nhìn lại vụ Sonobudoyo, mốc điều tra và chưa thu hồi",
+      "url": "https://art-crime.blogspot.com/search/label/Indonesia",
+      "note": "Nguồn tổng hợp trong dossier về điều tra/chưa thu hồi."
+    },
+    {
+      "type": "thesis_appendix_interview",
+      "publisher": "Universitas Islam Indonesia (UII)",
+      "title": "Phụ lục luận văn: phỏng vấn trưởng bảo tàng Riharyani 07/01/2016",
+      "url": "https://dspace.uii.ac.id/bitstream/handle/123456789/534/07.4%20lampiran%204.pdf?sequence=17&isAllowed=y",
+      "note": "75 hiện vật, khoảng 3 kg, nghi vấn sau ghi hình TVRI 05/08/2010, tiến triển dậm chân tại chỗ."
+    },
+    {
+      "type": "thesis",
+      "publisher": "Universitas Atma Jaya Yogyakarta (UAJY)",
+      "title": "Luận văn 2018 về daluwarsa/register Sonobudoyo",
+      "url": "https://repository.uajy.ac.id/cgi/export/eprint/17702/Refer/uajy-eprint-17702.refer",
+      "note": "Cơ sở con số 54 và phân tích đăng ký di sản."
+    },
+    {
+      "type": "official_museum",
+      "publisher": "Museum Sonobudoyo",
+      "title": "Trang chính thức: lịch sử và địa chỉ bảo tàng",
+      "url": "https://sonobudoyo.jogjaprov.go.id/en/museum/sekilas-dan-sejarah",
+      "note": "Khánh thành 06/11/1935, địa chỉ Jalan Trikora/Pangurakan No. 6, Yogyakarta theo dossier."
+    },
+    {
+      "type": "law",
+      "publisher": "DPR RI",
+      "title": "UU No. 11/2010 Pasal 50-51, bản hợp nhất",
+      "url": "https://berkas.dpr.go.id/puspanlakuu/kompilasi/kompilasi-public-371.pdf",
+      "note": "Xóa đăng ký sau 6 năm không tự động; cần quyết định bộ trưởng theo khuyến nghị hội đồng chuyên gia, dữ liệu đăng ký không bị xóa."
+    },
+    {
+      "type": "reference_index",
+      "publisher": "id.wikipedia",
+      "title": "Pencurian koleksi Museum Sonobudoyo (chỉ tra danh sách kiểm kê/thư mục nguồn gốc)",
+      "url": "https://id.wikipedia.org/wiki/Pencurian_koleksi_Museum_Sonobudoyo",
+      "note": "Không dùng làm nguồn duy nhất; chỉ tra danh sách kiểm kê và thư mục Kompas/Antara/Tempo/Tribun/Detik theo dossier."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #10502 (17/12/2026)",
+      "note": "Giữ hook/góc/kết hai lựa chọn; số hiện vật lệch nguồn 87/75/54 nêu rõ, không kết luận người trong cuộc."
+    },
+    {
+      "type": "brief",
+      "title": "Scout #12829 (19/12/2026) lấp slot 20-21/12",
+      "note": "Short M-22 18-45s, hook 2-3s đầu, kết dứt khoát punchline, bỏ câu hỏi hai lựa chọn cuối; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Sonobudoyo",
+      "original": "Sonobudoyo",
+      "tts": "Sô-nô-bu-đô-yô"
+    },
+    {
+      "name": "Yogyakarta",
+      "original": "Yogyakarta",
+      "tts": "Giô-gia-kar-ta"
+    }
+  ],
+  "narration_tts": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta. Tháng tám năm hai nghìn mười, phòng sưu tập vàng bị phát hiện mất hàng chục hiện vật. Trong số đó có mặt nạ vàng nguyên vẹn, cùng trang sức và tượng vàng nghìn năm tuổi. Lạ hơn, số mất mát cứ thay đổi: ban đầu tám mươi bảy, sau bảy mươi lăm, rồi năm mươi bốn. Hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, thời điểm trộm vẫn chưa chắc chắn. Nơi giữ báu vật lại không giữ nổi chính báu vật của mình.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Vàng mất trong bảo tàng",
+      "narration_display": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta.",
+      "narration_tts": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bảo tàng Sonobudoyo ban đêm, tủ kính vàng trống một khoảng, đèn pin quét qua.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Bảo tàng Sonobudoyo ban đêm, tủ kính vàng trống một khoảng, đèn pin quét qua.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 4.4,
+      "t_end": 4.4,
+      "duration_sec": 4.4
+    },
+    {
+      "beat": 2,
+      "section": "Tháng tám năm ấy",
+      "narration_display": "Tháng tám năm hai nghìn mười, phòng sưu tập vàng bị phát hiện mất hàng chục hiện vật.",
+      "narration_tts": "Tháng tám năm hai nghìn mười, phòng sưu tập vàng bị phát hiện mất hàng chục hiện vật.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Lịch tháng tám năm hai nghìn mười, cán bộ mở phòng sưu tập và sững người.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Lịch tháng tám năm hai nghìn mười, cán bộ mở phòng sưu tập và sững người.",
+      "start_sec": 4.4,
+      "t_start": 4.4,
+      "end_sec": 11.1,
+      "t_end": 11.1,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 3,
+      "section": "Mặt nạ nghìn năm",
+      "narration_display": "Trong số đó có mặt nạ vàng nguyên vẹn, cùng trang sức và tượng vàng nghìn năm tuổi.",
+      "narration_tts": "Trong số đó có mặt nạ vàng nguyên vẹn, cùng trang sức và tượng vàng nghìn năm tuổi.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Mặt nạ vàng, trang sức, tượng vàng hiện dần rồi tan thành bóng mờ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Mặt nạ vàng, trang sức, tượng vàng hiện dần rồi tan thành bóng mờ.",
+      "start_sec": 11.1,
+      "t_start": 11.1,
+      "end_sec": 17.8,
+      "t_end": 17.8,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 4,
+      "section": "Con số cứ thay đổi",
+      "narration_display": "Lạ hơn, số mất mát cứ thay đổi: ban đầu tám mươi bảy, sau bảy mươi lăm, rồi năm mươi bốn.",
+      "narration_tts": "Lạ hơn, số mất mát cứ thay đổi: ban đầu tám mươi bảy, sau bảy mươi lăm, rồi năm mươi bốn.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Ba con số tám mươi bảy, bảy mươi lăm, năm mươi bốn thay nhau trên sổ kiểm kê.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Ba con số tám mươi bảy, bảy mươi lăm, năm mươi bốn thay nhau trên sổ kiểm kê.",
+      "start_sec": 17.8,
+      "t_start": 17.8,
+      "end_sec": 25.6,
+      "t_end": 25.6,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 5,
+      "section": "Chưa thu hồi được",
+      "narration_display": "Hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, thời điểm trộm vẫn chưa chắc chắn.",
+      "narration_tts": "Hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, thời điểm trộm vẫn chưa chắc chắn.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tủ kính trống, hồ sơ điều tra mở, dấu hỏi trên camera cũ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Tủ kính trống, hồ sơ điều tra mở, dấu hỏi trên camera cũ.",
+      "start_sec": 25.6,
+      "t_start": 25.6,
+      "end_sec": 32.6,
+      "t_end": 32.6,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 6,
+      "section": "Két sắt mất chìa",
+      "narration_display": "Nơi giữ báu vật lại không giữ nổi chính báu vật của mình.",
+      "narration_tts": "Nơi giữ báu vật lại không giữ nổi chính báu vật của mình.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cửa bảo tàng đóng kín, bên trong tủ vàng trống trơn dưới đèn.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 6: Cửa bảo tàng đóng kín, bên trong tủ vàng trống trơn dưới đèn.",
+      "start_sec": 32.6,
+      "t_start": 32.6,
+      "end_sec": 37.4,
+      "t_end": 37.4,
+      "duration_sec": 4.8
+    }
+  ],
+  "full_script": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta. Tháng tám năm hai nghìn mười, phòng sưu tập vàng bị phát hiện mất hàng chục hiện vật. Trong số đó có mặt nạ vàng nguyên vẹn, cùng trang sức và tượng vàng nghìn năm tuổi. Lạ hơn, số mất mát cứ thay đổi: ban đầu tám mươi bảy, sau bảy mươi lăm, rồi năm mươi bốn. Hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, thời điểm trộm vẫn chưa chắc chắn. Nơi giữ báu vật lại không giữ nổi chính báu vật của mình.",
+  "full_script_tts": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta. Tháng tám năm hai nghìn mười, phòng sưu tập vàng bị phát hiện mất hàng chục hiện vật. Trong số đó có mặt nạ vàng nguyên vẹn, cùng trang sức và tượng vàng nghìn năm tuổi. Lạ hơn, số mất mát cứ thay đổi: ban đầu tám mươi bảy, sau bảy mươi lăm, rồi năm mươi bốn. Hiện vật chưa được thu hồi, thủ phạm chưa bị xác định, thời điểm trộm vẫn chưa chắc chắn. Nơi giữ báu vật lại không giữ nổi chính báu vật của mình.",
+  "hook_title": "Hiện vật vàng biến mất ngay trong bảo tàng Sonobudoyo ở Yogyakarta.",
+  "written_by": "writer",
+  "ref": "Scout #12829 (19/12/2026) lấp slot 20/12 19:30; rules_movie_life v3.33/M-22",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "scout",
+  "brief_task_id": "12829",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook 2-3s đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Bản _02 bỏ câu hỏi hai lựa chọn cuối của _01 theo M-22/scout #12829; số hiện vật lệch nguồn nêu rõ, không kết luận người trong cuộc. Dossier tập dài đã duyệt."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources, không bịa",
+    "gate7_8_9": "Bản _02 bỏ câu hỏi hai lựa chọn cuối của _01 theo M-22/scout #12829; số hiện vật lệch nguồn nêu rõ, không kết luận người trong cuộc. Dossier tập dài đã duyệt.",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

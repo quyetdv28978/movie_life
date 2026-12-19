@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -54,6 +55,7 @@ _NON_FALLBACK_DEFECT_PATTERNS = (
     "m-20 hard gate",
     "fail-loud",
     "swiftshader",
+    "llvmpipe",
     "locked cđ3 ass",
     "syntaxerror",
     "referenceerror",
@@ -150,7 +152,245 @@ def _ensure_explainer_runtime(runtime_dir: Path, explainer_core_src: Path, mode:
             _run(["npx", "playwright", "install-deps", "chromium"], cwd=str(runtime_dir), check=False)
 
 
-def _probe_gpu_webgl(runtime_dir: Path) -> tuple[dict, dict, str | None]:
+DEFAULT_EGL_ICD_DIRS = (
+    Path("/usr/share/glvnd/egl_vendor.d"),
+    Path("/etc/glvnd/egl_vendor.d"),
+)
+DEFAULT_VK_ICD_DIRS = (
+    Path("/usr/share/vulkan/icd.d"),
+    Path("/etc/vulkan/icd.d"),
+)
+DEFAULT_NVIDIA_LIB_DIRS = (
+    Path("/usr/local/nvidia/lib64"),
+    Path("/usr/lib/x86_64-linux-gnu"),
+    Path("/usr/lib64"),
+    Path("/lib/x86_64-linux-gnu"),
+)
+_SOFTWARE_RENDERER_TOKENS = ("swiftshader", "llvmpipe", "softpipe", "lavapipe")
+
+
+def _dedupe_ld_library_path(prepend_dir: str, current: str) -> str:
+    parts = []
+    for raw in [prepend_dir, *(current.split(":") if current else [])]:
+        p = raw.strip()
+        if p and p not in parts:
+            parts.append(p)
+    return ":".join(parts)
+
+
+def _validate_icd_json(icd_path: Path, expected_lib: Path | None = None) -> tuple[bool, str]:
+    if not icd_path.is_file():
+        return False, f"ICD file missing: {icd_path}"
+    try:
+        data = json.loads(icd_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return False, f"Invalid JSON in {icd_path}: {type(exc).__name__}: {exc}"
+    if not isinstance(data, dict):
+        return False, f"ICD root must be a JSON object: {icd_path}"
+    ffv = data.get("file_format_version")
+    icd = data.get("ICD")
+    if not isinstance(ffv, str) or not ffv.strip():
+        return False, f"ICD missing file_format_version string: {icd_path}"
+    if not isinstance(icd, dict):
+        return False, f"ICD missing ICD object: {icd_path}"
+    lib_path = icd.get("library_path")
+    if not isinstance(lib_path, str) or not lib_path.strip():
+        return False, f"ICD missing library_path string: {icd_path}"
+    lp = Path(lib_path)
+    if lp.is_absolute():
+        if not lp.is_file() or lp.stat().st_size <= 0:
+            return False, f"ICD library_path missing or empty: {lp}"
+        if expected_lib is not None:
+            if str(lp) != str(expected_lib) and lp.resolve() != expected_lib.resolve():
+                return False, f"ICD library_path {lp} does not match expected {expected_lib}"
+    elif expected_lib is not None:
+        return False, f"Expected absolute ICD library_path {expected_lib}, got {lib_path}"
+    return True, "ok"
+
+
+def _find_valid_system_nvidia_icd(search_dirs: list[Path]) -> Path | None:
+    for d in search_dirs:
+        if not d.is_dir():
+            continue
+        for p in sorted(d.iterdir()):
+            if p.is_file() and p.suffix == ".json" and "nvidia" in p.name.lower():
+                ok, _ = _validate_icd_json(p)
+                if ok:
+                    return p
+    return None
+
+
+def _find_nvidia_library(lib_name: str, search_dirs: list[Path]) -> Path | None:
+    for d in search_dirs:
+        cand = d / lib_name
+        try:
+            if cand.is_file() and cand.stat().st_size > 0:
+                return cand
+        except OSError:
+            continue
+    return None
+
+
+def _prepare_kaggle_nvidia_icd_env(
+    runtime_dir: Path,
+    mode: str,
+    *,
+    base_env: dict[str, str] | None = None,
+    egl_icd_dirs: list[Path] | None = None,
+    vk_icd_dirs: list[Path] | None = None,
+    lib_dirs: list[Path] | None = None,
+    run_cmd=_run,
+    verify_ldd: bool = True,
+) -> tuple[dict[str, str], dict, str | None]:
+    """Detect real NVIDIA GPU on Kaggle and synthesize EGL/Vulkan ICD JSONs when system dirs omit them.
+
+    Never weakens software-renderer gates: aborts loudly if GPU, libEGL_nvidia.so.0, ldd deps, or ICD JSON are invalid.
+    """
+    if mode != "kaggle":
+        return {}, {"active": False, "reason": f"mode={mode}"}, None
+
+    env_src = dict(os.environ if base_env is None else base_env)
+    info: dict = {
+        "active": False,
+        "mode": mode,
+        "gpu": None,
+        "source": None,
+        "egl_icd_json": None,
+        "egl_lib": None,
+        "vk_source": None,
+        "vk_icd_json": None,
+        "glx_lib": None,
+        "ld_library_path": None,
+        "env_keys": [],
+    }
+
+    try:
+        smi = run_cmd(
+            ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"],
+            check=False,
+        )
+    except Exception as exc:
+        return {}, info, f"Kaggle mode requires real NVIDIA GPU, but nvidia-smi failed ({type(exc).__name__}: {exc})"
+
+    gpu_lines = [ln.strip() for ln in (smi.stdout or "").splitlines() if ln.strip()]
+    if smi.returncode != 0 or not gpu_lines:
+        detail = (smi.stderr or smi.stdout or "").strip()[:300]
+        return {}, info, f"Kaggle mode requires real NVIDIA GPU, but nvidia-smi failed/returned no GPU (rc={smi.returncode}): {detail}"
+
+    gpu_summary = "; ".join(gpu_lines)
+    info["gpu"] = gpu_summary
+    print(f"[gpu_fallback:kaggle] NVIDIA GPU detected: {gpu_summary}", flush=True)
+
+    cand_dirs: list[Path] = []
+    seen_dirs: set[str] = set()
+    initial_dirs = list(lib_dirs) if lib_dirs is not None else list(DEFAULT_NVIDIA_LIB_DIRS)
+    env_ld_dirs = [Path(p.strip()) for p in env_src.get("LD_LIBRARY_PATH", "").split(":") if p.strip()]
+    for d in [*initial_dirs, *env_ld_dirs]:
+        key = str(d)
+        if key not in seen_dirs:
+            seen_dirs.add(key)
+            cand_dirs.append(d)
+
+    egl_dirs = list(DEFAULT_EGL_ICD_DIRS) if egl_icd_dirs is None else list(egl_icd_dirs)
+    vk_dirs = list(DEFAULT_VK_ICD_DIRS) if vk_icd_dirs is None else list(vk_icd_dirs)
+    egl_so = _find_nvidia_library("libEGL_nvidia.so.0", cand_dirs)
+    glx_so = _find_nvidia_library("libGLX_nvidia.so.0", cand_dirs)
+    info["egl_lib"] = str(egl_so) if egl_so else None
+    info["glx_lib"] = str(glx_so) if glx_so else None
+
+    env_overlay: dict[str, str] = {}
+    icd_dir = runtime_dir / "nvidia_icd"
+
+    sys_egl = _find_valid_system_nvidia_icd(egl_dirs)
+    if sys_egl is not None:
+        info["source"] = "system"
+        info["egl_icd_json"] = str(sys_egl)
+        if egl_so is not None:
+            nv_ld = _dedupe_ld_library_path(str(egl_so.parent), env_src.get("LD_LIBRARY_PATH", ""))
+            env_overlay["LD_LIBRARY_PATH"] = nv_ld
+            info["ld_library_path"] = nv_ld
+    else:
+        if egl_so is None:
+            searched = [str(d) for d in cand_dirs]
+            return (
+                {},
+                info,
+                f"Kaggle NVIDIA GPU detected ({gpu_summary}) but libEGL_nvidia.so.0 not found in {searched}; aborting without weakening software-renderer gate",
+            )
+        nv_ld = _dedupe_ld_library_path(str(egl_so.parent), env_src.get("LD_LIBRARY_PATH", ""))
+        info["ld_library_path"] = nv_ld
+        if verify_ldd and shutil.which("ldd"):
+            try:
+                ldd_proc = run_cmd(["ldd", str(egl_so)], env={**env_src, "LD_LIBRARY_PATH": nv_ld}, check=False)
+            except Exception as exc:
+                return {}, info, f"ldd verification failed for {egl_so} ({type(exc).__name__}: {exc}); aborting"
+            ldd_out = (ldd_proc.stdout or "")
+            if ldd_proc.returncode != 0 or "not found" in ldd_out.lower():
+                missing = [ln.strip() for ln in ldd_out.splitlines() if "not found" in ln.lower()]
+                detail = "; ".join(missing) or (ldd_proc.stderr or ldd_out).strip()[:300]
+                return {}, info, f"ldd check failed for {egl_so} (rc={ldd_proc.returncode}): {detail}; aborting"
+
+        icd_dir.mkdir(parents=True, exist_ok=True)
+        synth_egl = icd_dir / "10_nvidia.json"
+        synth_egl.write_text(
+            json.dumps(
+                {
+                    "file_format_version": "1.0.0",
+                    "ICD": {"library_path": str(egl_so)},
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        ok, reason = _validate_icd_json(synth_egl, expected_lib=egl_so)
+        if not ok:
+            return {}, info, f"Generated synthetic NVIDIA EGL ICD invalid: {reason}"
+        info["source"] = "synthetic"
+        info["egl_icd_json"] = str(synth_egl)
+        env_overlay["__EGL_VENDOR_LIBRARY_FILENAMES"] = str(synth_egl)
+        env_overlay["LD_LIBRARY_PATH"] = nv_ld
+
+    sys_vk = _find_valid_system_nvidia_icd(vk_dirs)
+    if sys_vk is not None:
+        info["vk_source"] = "system"
+        info["vk_icd_json"] = str(sys_vk)
+    elif glx_so is not None:
+        icd_dir.mkdir(parents=True, exist_ok=True)
+        synth_vk = icd_dir / "nvidia_icd.json"
+        synth_vk.write_text(
+            json.dumps(
+                {
+                    "file_format_version": "1.0.0",
+                    "ICD": {"library_path": str(glx_so), "api_version": "1.3.289"},
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        ok, reason = _validate_icd_json(synth_vk, expected_lib=glx_so)
+        if not ok:
+            return {}, info, f"Generated synthetic NVIDIA Vulkan ICD invalid: {reason}"
+        info["vk_source"] = "synthetic"
+        info["vk_icd_json"] = str(synth_vk)
+        env_overlay["VK_ICD_FILENAMES"] = str(synth_vk)
+        if "LD_LIBRARY_PATH" not in env_overlay:
+            nv_ld = _dedupe_ld_library_path(str(glx_so.parent), env_src.get("LD_LIBRARY_PATH", ""))
+            env_overlay["LD_LIBRARY_PATH"] = nv_ld
+            info["ld_library_path"] = nv_ld
+
+    info["active"] = True
+    info["env_keys"] = sorted(env_overlay.keys())
+    print(
+        f"[gpu_fallback:kaggle] NVIDIA ICD env applied (source={info['source']}, vk_source={info['vk_source']}): "
+        f"__EGL_VENDOR_LIBRARY_FILENAMES={env_overlay.get('__EGL_VENDOR_LIBRARY_FILENAMES', info.get('egl_icd_json'))} "
+        f"VK_ICD_FILENAMES={env_overlay.get('VK_ICD_FILENAMES', info.get('vk_icd_json'))} "
+        f"LD_LIBRARY_PATH={env_overlay.get('LD_LIBRARY_PATH', '')}",
+        flush=True,
+    )
+    return env_overlay, info, None
+
+
+def _probe_gpu_webgl(runtime_dir: Path, extra_env: dict[str, str] | None = None, mode: str = "lightning") -> tuple[dict, dict, str | None]:
     probe_js = r"""
 import { launchHeadlessBrowser } from './core/render/browser.mjs';
 const browser = await launchHeadlessBrowser();
@@ -171,7 +411,7 @@ try {
   await browser.close();
 }
 """
-    env = {**os.environ, "EXPLAINER_GPU": "1"}
+    env = {**os.environ, **(extra_env or {}), "EXPLAINER_GPU": "1"}
     proc = _run(["node", "--input-type=module", "-e", probe_js], cwd=str(runtime_dir), env=env, check=False)
     webgl = {"renderer": "UNKNOWN", "vendor": ""}
     if proc.returncode == 0:
@@ -183,9 +423,15 @@ try {
                 except Exception:
                     pass
     renderer = str(webgl.get("renderer") or "")
+    renderer_low = renderer.lower()
     allow_sw = os.environ.get("ALLOW_SWIFTSHADER_FALLBACK", "0") == "1"
     err = None
-    if not allow_sw and ("swiftshader" in renderer.lower() or "llvmpipe" in renderer.lower() or renderer in ("", "UNKNOWN", "NO_WEBGL")):
+    is_sw = (
+        any(tok in renderer_low for tok in _SOFTWARE_RENDERER_TOKENS)
+        or renderer in ("", "UNKNOWN", "NO_WEBGL")
+        or (mode == "kaggle" and "mesa" in renderer_low)
+    )
+    if not allow_sw and is_sw:
         err = f"Non-NVIDIA/software WebGL renderer blocked on fallback GPU: {webgl} (stderr={proc.stderr[-400:]})"
     versions = {
         "node": _run(["node", "-v"], check=False).stdout.strip(),
@@ -232,11 +478,24 @@ def run_batch(work_dir: Path, out_dir: Path, runtime_dir: Path, mode: str) -> in
     _ensure_node_and_ffmpeg()
     _ensure_explainer_runtime(runtime_dir, work_dir / "explainer_core", mode)
 
-    webgl, versions, probe_err = _probe_gpu_webgl(runtime_dir)
+    icd_env, icd_info, icd_err = _prepare_kaggle_nvidia_icd_env(runtime_dir, mode)
+    if icd_err:
+        (out_dir / "batch_result.json").write_text(
+            json.dumps({"ok": False, "mode": mode, "error": icd_err, "nvidia_icd": icd_info}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(icd_err, file=sys.stderr)
+        return 2
+
+    webgl, versions, probe_err = _probe_gpu_webgl(runtime_dir, extra_env=icd_env, mode=mode)
     print(f"[gpu_fallback:{mode}] WebGL probe: {webgl}", flush=True)
     if probe_err:
         (out_dir / "batch_result.json").write_text(
-            json.dumps({"ok": False, "mode": mode, "error": probe_err, "webgl": webgl, "versions": versions}, indent=2),
+            json.dumps(
+                {"ok": False, "mode": mode, "error": probe_err, "webgl": webgl, "versions": versions, "nvidia_icd": icd_info},
+                ensure_ascii=False,
+                indent=2,
+            ),
             encoding="utf-8",
         )
         print(probe_err, file=sys.stderr)
@@ -244,7 +503,7 @@ def run_batch(work_dir: Path, out_dir: Path, runtime_dir: Path, mode: str) -> in
 
     manifest = json.loads((work_dir / "job_manifest.json").read_text(encoding="utf-8"))
     project_root = work_dir / "project"
-    env = {**os.environ, "EXPLAINER_GPU": "1"}
+    env = {**os.environ, **icd_env, "EXPLAINER_GPU": "1", "PYTHON_BIN": os.environ.get("PYTHON_BIN") or sys.executable}
     results = []
     any_err = False
 
@@ -273,6 +532,7 @@ def run_batch(work_dir: Path, out_dir: Path, runtime_dir: Path, mode: str) -> in
                 "seg_index": idx,
                 "seg_id": seg_id,
                 "error": f"Segment {seg_id} failed ({proc.returncode}):\\nSTDOUT:\\n{proc.stdout[-1500:]}\\nSTDERR:\\n{proc.stderr[-1500:]}",
+                "nvidia_icd": icd_info,
                 "elapsed": elapsed,
             })
         else:
@@ -289,6 +549,7 @@ def run_batch(work_dir: Path, out_dir: Path, runtime_dir: Path, mode: str) -> in
                 "renderer": webgl.get("renderer"),
                 "webgl": webgl,
                 "versions": versions,
+                "nvidia_icd": icd_info,
                 "log": proc.stdout[-2000:],
                 "elapsed": elapsed,
             })
@@ -299,6 +560,7 @@ def run_batch(work_dir: Path, out_dir: Path, runtime_dir: Path, mode: str) -> in
         "elapsed": round(time.monotonic() - t_all, 3),
         "webgl": webgl,
         "versions": versions,
+        "nvidia_icd": icd_info,
         "segments": results,
     }
     (out_dir / "batch_result.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -311,7 +573,12 @@ def main() -> int:
     ap.add_argument("--work-dir", type=Path, default=Path("."))
     ap.add_argument("--out-dir", type=Path, default=Path("./out"))
     ap.add_argument("--runtime-dir", type=Path, default=Path.home() / "explainer-runtime")
+    ap.add_argument("--dry-run-icd", action="store_true", help="Only detect GPU and synthesize/validate NVIDIA ICD env")
     args = ap.parse_args()
+    if args.dry_run_icd:
+        env_overlay, icd_info, icd_err = _prepare_kaggle_nvidia_icd_env(args.runtime_dir.resolve(), args.mode)
+        print(json.dumps({"ok": icd_err is None, "error": icd_err, "env": env_overlay, "nvidia_icd": icd_info}, ensure_ascii=False, indent=2))
+        return 0 if icd_err is None else 2
     return run_batch(args.work_dir.resolve(), args.out_dir.resolve(), args.runtime_dir.resolve(), args.mode)
 
 
@@ -407,6 +674,7 @@ def _parse_batch_outputs(out_dir: Path, to_launch: list[dict], provider: str) ->
             "renderer": row.get("renderer") or f"{provider}-gpu",
             "webgl": row.get("webgl") or data.get("webgl") or {},
             "versions": row.get("versions") or data.get("versions") or {},
+            "nvidia_icd": row.get("nvidia_icd") or data.get("nvidia_icd") or {},
             "log": row.get("log", ""),
             "elapsed": float(row.get("elapsed") or 0.0),
         }
@@ -495,6 +763,18 @@ sys.exit(rc)
     )
 
 
+def _copy_kaggle_artifacts(out_dir: Path, slug: str) -> None:
+    art_raw = os.environ.get("M20_KAGGLE_ARTIFACT_DIR", "").strip()
+    if not art_raw:
+        return
+    art_dir = Path(art_raw)
+    art_dir.mkdir(parents=True, exist_ok=True)
+    for p in sorted(out_dir.iterdir()) if out_dir.is_dir() else []:
+        if p.is_file() and (p.name == "batch_result.json" or p.suffix in (".log", ".mp4")):
+            shutil.copy2(p, art_dir / p.name)
+    (art_dir / "kaggle_slug.txt").write_text(f"{slug}\n", encoding="utf-8")
+
+
 def render_segments_on_kaggle(
     ep_id: str,
     to_launch: list[dict],
@@ -535,9 +815,17 @@ def render_segments_on_kaggle(
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.stdout.strip():
             print(proc.stdout[-2000:], flush=True)
+        _copy_kaggle_artifacts(out_dir, slug)
         if proc.returncode != 0:
-            raise RuntimeError(f"Kaggle T4 render failed (rc={proc.returncode}): {proc.stderr[-1500:] or proc.stdout[-1000:]}")
-        return _parse_batch_outputs(out_dir, to_launch, "kaggle")
+            raise RuntimeError(f"Kaggle T4 render failed (rc={proc.returncode}, slug={slug}): {proc.stderr[-1500:] or proc.stdout[-1000:]}")
+        outcomes = _parse_batch_outputs(out_dir, to_launch, "kaggle")
+        if outcomes and outcomes[0].get("sr"):
+            sr0 = outcomes[0]["sr"]
+            print(
+                f"[M-18 KAGGLE T4] slug={slug} webgl={sr0.get('webgl')} nvidia_icd={sr0.get('nvidia_icd')}",
+                flush=True,
+            )
+        return outcomes
 
 
 def render_segments_with_fallback(

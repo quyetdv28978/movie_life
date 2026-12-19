@@ -1,0 +1,150 @@
+{
+  "title": "Thang máy dừng ở tầng không tồn tại",
+  "series": "Hồ Sơ Dị Vật",
+  "episode": "Short 01",
+  "ep_id": "ho_so_di_vat_thang_may_tang_4_short_01",
+  "format": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone.",
+  "duration_sec": 42.5,
+  "duration_target_s": 42,
+  "target_word_count": 115,
+  "actual_word_count": 115,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101 + chuẩn v3.33 Hồ Sơ Dị Vật",
+      "note": "Lore hư cấu tự dựng 100%, không SCP/Warhammer/All Tomorrows, đóng khung hồ sơ số ngay beat đầu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026",
+      "note": "Một kênh một giọng; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101 + chuẩn v3.33 Hồ Sơ Dị Vật",
+      "note": "Lore hư cấu tự dựng 100%, không SCP/Warhammer/All Tomorrows, đóng khung hồ sơ số ngay beat đầu, không trình bày như sự thật."
+    },
+    {
+      "type": "brief",
+      "title": "Quyết chốt giọng ZeroTTS Gia Huy (giahuy) 15:26 18/12/2026",
+      "note": "Một kênh một giọng; HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "số bốn",
+      "original": "#04",
+      "tts": "số bốn"
+    }
+  ],
+  "narration_tts": "Hồ sơ dị vật số bốn: tòa nhà này không có tầng bốn. Thang máy vẫn dừng ở đó. Trong hồ sơ tòa nhà, các tầng đi từ ba lên thẳng năm. Không bản vẽ nào nhắc tới tầng bốn. Đêm trực, tôi đi thang một mình. Bảng số nhảy qua bốn, thang khựng lại, cửa mở ra một hành lang có đèn. Hành lang im phăng phắc. Chỉ một cánh cửa có bảng tên, và bảng tên đó ghi đúng tên tôi. Tôi bấm đóng cửa liên tục. Thang đi tiếp như chưa từng dừng, còn hành lang vẫn sáng sau lưng. Hồ sơ ghi: đừng bước ra khi bảng tên ghi tên mình.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hồ sơ số bốn",
+      "narration_display": "Hồ sơ dị vật số bốn: tòa nhà này không có tầng bốn. Thang máy vẫn dừng ở đó.",
+      "narration_tts": "Hồ sơ dị vật số bốn: tòa nhà này không có tầng bốn. Thang máy vẫn dừng ở đó.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 1: Phòng hồ sơ u tối, thẻ chứng cứ lớn HỒ SƠ DỊ VẬT #04 dựng cạnh mô hình tòa nhà; đèn thang máy sáng ở số 4.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 1: Phòng hồ sơ u tối, thẻ chứng cứ lớn HỒ SƠ DỊ VẬT #04 dựng cạnh mô hình tòa nhà; đèn thang máy sáng ở số 4.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 7.0,
+      "t_end": 7.0,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 2,
+      "section": "Tầng bị bỏ khỏi hồ sơ",
+      "narration_display": "Trong hồ sơ tòa nhà, các tầng đi từ ba lên thẳng năm. Không bản vẽ nào nhắc tới tầng bốn.",
+      "narration_tts": "Trong hồ sơ tòa nhà, các tầng đi từ ba lên thẳng năm. Không bản vẽ nào nhắc tới tầng bốn.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 2: Trang hồ sơ lật nhanh: sơ đồ tầng 3 rồi tầng 5, khoảng trống giữa hai trang tối đen.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 2: Trang hồ sơ lật nhanh: sơ đồ tầng 3 rồi tầng 5, khoảng trống giữa hai trang tối đen.",
+      "start_sec": 7.0,
+      "t_start": 7.0,
+      "end_sec": 14.8,
+      "t_end": 14.8,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 3,
+      "section": "Thang vẫn dừng",
+      "narration_display": "Đêm trực, tôi đi thang một mình. Bảng số nhảy qua bốn, thang khựng lại, cửa mở ra một hành lang có đèn.",
+      "narration_tts": "Đêm trực, tôi đi thang một mình. Bảng số nhảy qua bốn, thang khựng lại, cửa mở ra một hành lang có đèn.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 3: Trong thang máy cũ, bảng số dừng ở 4, cửa mở chậm vào hành lang dài đèn vàng nhấp nháy.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 3: Trong thang máy cũ, bảng số dừng ở 4, cửa mở chậm vào hành lang dài đèn vàng nhấp nháy.",
+      "start_sec": 14.8,
+      "t_start": 14.8,
+      "end_sec": 23.3,
+      "t_end": 23.3,
+      "duration_sec": 8.5
+    },
+    {
+      "beat": 4,
+      "section": "Bảng tên ghi tên tôi",
+      "narration_display": "Hành lang im phăng phắc. Chỉ một cánh cửa có bảng tên, và bảng tên đó ghi đúng tên tôi.",
+      "narration_tts": "Hành lang im phăng phắc. Chỉ một cánh cửa có bảng tên, và bảng tên đó ghi đúng tên tôi.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 4: Camera tiến dọc hành lang tới cánh cửa duy nhất; bảng tên trống rồi chữ hiện dần, không đọc rõ tên cụ thể.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 4: Camera tiến dọc hành lang tới cánh cửa duy nhất; bảng tên trống rồi chữ hiện dần, không đọc rõ tên cụ thể.",
+      "start_sec": 23.3,
+      "t_start": 23.3,
+      "end_sec": 30.7,
+      "t_end": 30.7,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 5,
+      "section": "Tôi không bước ra",
+      "narration_display": "Tôi bấm đóng cửa liên tục. Thang đi tiếp như chưa từng dừng, còn hành lang vẫn sáng sau lưng.",
+      "narration_tts": "Tôi bấm đóng cửa liên tục. Thang đi tiếp như chưa từng dừng, còn hành lang vẫn sáng sau lưng.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 5: Ngón tay bấm nút đóng cửa dồn dập, cửa khép, ánh đèn hành lang bị cắt dần qua khe cửa.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 5: Ngón tay bấm nút đóng cửa dồn dập, cửa khép, ánh đèn hành lang bị cắt dần qua khe cửa.",
+      "start_sec": 30.7,
+      "t_start": 30.7,
+      "end_sec": 38.1,
+      "t_end": 38.1,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 6,
+      "section": "Đừng bước ra",
+      "narration_display": "Hồ sơ ghi: đừng bước ra khi bảng tên ghi tên mình.",
+      "narration_tts": "Hồ sơ ghi: đừng bước ra khi bảng tên ghi tên mình.",
+      "visual": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 6: Thẻ chứng cứ đóng dấu đỏ ĐỪNG BƯỚC RA, đèn thang máy tắt; nhãn chốt giữ nguyên câu punchline.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone. Cảnh beat 6: Thẻ chứng cứ đóng dấu đỏ ĐỪNG BƯỚC RA, đèn thang máy tắt; nhãn chốt giữ nguyên câu punchline.",
+      "start_sec": 38.1,
+      "t_start": 38.1,
+      "end_sec": 42.5,
+      "t_end": 42.5,
+      "duration_sec": 4.4
+    }
+  ],
+  "full_script": "Hồ sơ dị vật số bốn: tòa nhà này không có tầng bốn. Thang máy vẫn dừng ở đó. Trong hồ sơ tòa nhà, các tầng đi từ ba lên thẳng năm. Không bản vẽ nào nhắc tới tầng bốn. Đêm trực, tôi đi thang một mình. Bảng số nhảy qua bốn, thang khựng lại, cửa mở ra một hành lang có đèn. Hành lang im phăng phắc. Chỉ một cánh cửa có bảng tên, và bảng tên đó ghi đúng tên tôi. Tôi bấm đóng cửa liên tục. Thang đi tiếp như chưa từng dừng, còn hành lang vẫn sáng sau lưng. Hồ sơ ghi: đừng bước ra khi bảng tên ghi tên mình.",
+  "full_script_tts": "Hồ sơ dị vật số bốn: tòa nhà này không có tầng bốn. Thang máy vẫn dừng ở đó. Trong hồ sơ tòa nhà, các tầng đi từ ba lên thẳng năm. Không bản vẽ nào nhắc tới tầng bốn. Đêm trực, tôi đi thang một mình. Bảng số nhảy qua bốn, thang khựng lại, cửa mở ra một hành lang có đèn. Hành lang im phăng phắc. Chỉ một cánh cửa có bảng tên, và bảng tên đó ghi đúng tên tôi. Tôi bấm đóng cửa liên tục. Thang đi tiếp như chưa từng dừng, còn hành lang vẫn sáng sau lưng. Hồ sơ ghi: đừng bước ra khi bảng tên ghi tên mình.",
+  "hook_title": "Hồ sơ dị vật số bốn: tòa nhà không có tầng bốn, thang máy vẫn dừng ở đó.",
+  "written_by": "writer",
+  "ref": "brief #13369",
+  "style": "Short dọc 9:16 1080x1920, macmave-3d-mystery / fern-3d-crime-room + tranh minh họa 2.5D điện ảnh u tối không chữ dính nền, thẻ chứng cứ và đạo cụ thật diễn đúng hành động, phụ đề viral 2-3 chữ/nhịp, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cấm khối hộp 3D cơ bản Box/Cylinder/Cone.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13369,
+  "disclaimer": "Lore hư cấu tự dựng, không phải sự kiện thật. HOLD Public.",
+  "compliance_notes": "Đóng khung số hồ sơ ở beat đầu, 4 nhịp rõ, macmave/fern + 2.5D, Mute-Test, không IP bên ngoài.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "title": "Thanh kim loại chết thay bình",
+  "series": "Mổ Xẻ Thiết Bị",
+  "episode": "Short 01",
+  "ep_id": "moxe_thanh_magie_short_01",
+  "format": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "duration_sec": 36.6,
+  "duration_target_s": 37,
+  "target_word_count": 99,
+  "actual_word_count": 99,
+  "beats_count": 6,
+  "tts_voice": "VieNeu Hải Đăng",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "title": "Anode rod (thanh anode magie) trong bình nước nóng — nguyên lý bảo vệ cathode hy sinh",
+      "note": "Thanh anode magie ăn mòn ưu tiên để bảo vệ lòng bình thép; cần kiểm tra/thay định kỳ bởi thợ. Kịch bản chỉ giải thích nguyên lý, không hướng dẫn tự tháo sửa điện/nước. Research kiểm nguồn hãng/tiêu chuẩn."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101 (19/12/2026)",
+      "note": "Không hướng dẫn tự tháo sửa nguy hiểm; HOLD Public."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "title": "Anode rod (thanh anode magie) trong bình nước nóng — nguyên lý bảo vệ cathode hy sinh",
+      "note": "Thanh anode magie ăn mòn ưu tiên để bảo vệ lòng bình thép; cần kiểm tra/thay định kỳ bởi thợ. Kịch bản chỉ giải thích nguyên lý, không hướng dẫn tự tháo sửa điện/nước. Research kiểm nguồn hãng/tiêu chuẩn."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13369 phát lại #13101 (19/12/2026)",
+      "note": "Không hướng dẫn tự tháo sửa nguy hiểm; HOLD Public."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "anode",
+      "original": "anode",
+      "tts": "a-nốt"
+    },
+    {
+      "name": "magie",
+      "original": "magnesium",
+      "tts": "ma-giê"
+    }
+  ],
+  "narration_tts": "Trong bình nóng lạnh có một thanh kim loại chết thay bình. Đó là thanh anode, thường làm bằng magie, treo ngập trong nước bên trong lòng bình thép. Magie hoạt động hóa học mạnh hơn thép, nên khi ăn mòn xảy ra, nó ăn mòn trước, thay cho thành bình. Năm này qua năm khác, thanh magie mỏng dần, rỗ dần, đúng như một vệ sĩ nhận đòn thay chủ. Khi thanh mòn hết mà không ai thay, kẻ tiếp theo bị ăn mòn chính là lòng bình. Nó mòn đi để bình của bạn sống lâu hơn.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Thanh chết thay bình",
+      "narration_display": "Trong bình nóng lạnh có một thanh kim loại chết thay bình.",
+      "narration_tts": "Trong bình nóng lạnh có một thanh kim loại chết thay bình.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Exploded teardown bình nóng lạnh tách lớp, thanh dài bên trong phát sáng; nhãn: THANH CHẾT THAY BÌNH.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Exploded teardown bình nóng lạnh tách lớp, thanh dài bên trong phát sáng; nhãn: THANH CHẾT THAY BÌNH.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 4.4,
+      "t_end": 4.4,
+      "duration_sec": 4.4
+    },
+    {
+      "beat": 2,
+      "section": "Anode hy sinh",
+      "narration_display": "Đó là thanh anode, thường làm bằng magie, treo ngập trong nước bên trong lòng bình thép.",
+      "narration_tts": "Đó là thanh anode, thường làm bằng magie, treo ngập trong nước bên trong lòng bình thép.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Mặt cắt bình: lòng thép, nước xanh, thanh magie treo từ đỉnh xuống, nhãn ANODE MAGIE.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Mặt cắt bình: lòng thép, nước xanh, thanh magie treo từ đỉnh xuống, nhãn ANODE MAGIE.",
+      "start_sec": 4.4,
+      "t_start": 4.4,
+      "end_sec": 10.7,
+      "t_end": 10.7,
+      "duration_sec": 6.3
+    },
+    {
+      "beat": 3,
+      "section": "Ăn mòn có chủ đích",
+      "narration_display": "Magie hoạt động hóa học mạnh hơn thép, nên khi ăn mòn xảy ra, nó ăn mòn trước, thay cho thành bình.",
+      "narration_tts": "Magie hoạt động hóa học mạnh hơn thép, nên khi ăn mòn xảy ra, nó ăn mòn trước, thay cho thành bình.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Sơ đồ điện hóa đơn giản: mũi tên ăn mòn dồn vào thanh magie, thành thép đứng ngoài vùng đỏ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Sơ đồ điện hóa đơn giản: mũi tên ăn mòn dồn vào thanh magie, thành thép đứng ngoài vùng đỏ.",
+      "start_sec": 10.7,
+      "t_start": 10.7,
+      "end_sec": 18.8,
+      "t_end": 18.8,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 4,
+      "section": "Mòn dần theo năm",
+      "narration_display": "Năm này qua năm khác, thanh magie mỏng dần, rỗ dần, đúng như một vệ sĩ nhận đòn thay chủ.",
+      "narration_tts": "Năm này qua năm khác, thanh magie mỏng dần, rỗ dần, đúng như một vệ sĩ nhận đòn thay chủ.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Tua nhanh thời gian: thanh magie từ dày nguyên thành mỏng rỗ, lòng bình vẫn nguyên vẹn.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Tua nhanh thời gian: thanh magie từ dày nguyên thành mỏng rỗ, lòng bình vẫn nguyên vẹn.",
+      "start_sec": 18.8,
+      "t_start": 18.8,
+      "end_sec": 26.2,
+      "t_end": 26.2,
+      "duration_sec": 7.4
+    },
+    {
+      "beat": 5,
+      "section": "Hết thanh thì tới bình",
+      "narration_display": "Khi thanh mòn hết mà không ai thay, kẻ tiếp theo bị ăn mòn chính là lòng bình.",
+      "narration_tts": "Khi thanh mòn hết mà không ai thay, kẻ tiếp theo bị ăn mòn chính là lòng bình.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Thanh magie biến mất, vết rỉ lan trên thành thép, giọt nước rò đầu tiên xuất hiện.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Thanh magie biến mất, vết rỉ lan trên thành thép, giọt nước rò đầu tiên xuất hiện.",
+      "start_sec": 26.2,
+      "t_start": 26.2,
+      "end_sec": 32.9,
+      "t_end": 32.9,
+      "duration_sec": 6.7
+    },
+    {
+      "beat": 6,
+      "section": "Mòn để bình sống",
+      "narration_display": "Nó mòn đi để bình của bạn sống lâu hơn.",
+      "narration_tts": "Nó mòn đi để bình của bạn sống lâu hơn.",
+      "visual": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Thanh magie mới sáng lên trong bình nguyên vẹn; nhãn chốt giữ nguyên punchline.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Thanh magie mới sáng lên trong bình nguyên vẹn; nhãn chốt giữ nguyên punchline.",
+      "start_sec": 32.9,
+      "t_start": 32.9,
+      "end_sec": 36.6,
+      "t_end": 36.6,
+      "duration_sec": 3.7
+    }
+  ],
+  "full_script": "Trong bình nóng lạnh có một thanh kim loại chết thay bình. Đó là thanh anode, thường làm bằng magie, treo ngập trong nước bên trong lòng bình thép. Magie hoạt động hóa học mạnh hơn thép, nên khi ăn mòn xảy ra, nó ăn mòn trước, thay cho thành bình. Năm này qua năm khác, thanh magie mỏng dần, rỗ dần, đúng như một vệ sĩ nhận đòn thay chủ. Khi thanh mòn hết mà không ai thay, kẻ tiếp theo bị ăn mòn chính là lòng bình. Nó mòn đi để bình của bạn sống lâu hơn.",
+  "full_script_tts": "Trong bình nóng lạnh có một thanh kim loại chết thay bình. Đó là thanh anode, thường làm bằng magie, treo ngập trong nước bên trong lòng bình thép. Magie hoạt động hóa học mạnh hơn thép, nên khi ăn mòn xảy ra, nó ăn mòn trước, thay cho thành bình. Năm này qua năm khác, thanh magie mỏng dần, rỗ dần, đúng như một vệ sĩ nhận đòn thay chủ. Khi thanh mòn hết mà không ai thay, kẻ tiếp theo bị ăn mòn chính là lòng bình. Nó mòn đi để bình của bạn sống lâu hơn.",
+  "hook_title": "Trong bình nóng lạnh có một thanh kim loại chết thay bình.",
+  "written_by": "writer",
+  "ref": "brief #13369",
+  "style": "Short dọc 9:16 1080x1920, whiteboard/code-motion tách lớp exploded teardown, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13369,
+  "disclaimer": "Chỉ giải thích nguyên lý, không hướng dẫn tự tháo sửa điện/nước; việc thay thanh anode cần thợ có chuyên môn. HOLD Public.",
+  "compliance_notes": "Không DIY điện/nước; khẳng định cơ chế anode hy sinh ở mức nguyên lý chung, research kiểm.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  }
+}

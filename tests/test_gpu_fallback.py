@@ -189,6 +189,211 @@ class TestGpuFallback(unittest.TestCase):
         self.assertEqual(gf.parse_fallback_order("invalid,lightning,lightning"), ["lightning"])
         self.assertEqual(gf.parse_fallback_order(""), ["lightning", "kaggle"])
 
+    def _load_worker_module(self):
+        import types
+        src = gf._build_remote_worker_source()
+        mod = types.ModuleType("run_batch_segments_test")
+        exec(compile(src, "run_batch_segments.py", "exec"), mod.__dict__)
+        return mod
+
+    def test_llvmpipe_defect_not_fallback_trigger(self):
+        self.assertFalse(
+            gf.is_modal_fallback_trigger(
+                RuntimeError("Non-NVIDIA/software WebGL renderer blocked: ANGLE (Mesa, llvmpipe)"),
+                BudgetError,
+            )
+        )
+
+    def test_kaggle_synthetic_icd_dry_run_success(self):
+        wm = self._load_worker_module()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            runtime_dir = root / "runtime"
+            lib_dir = root / "nvidia_lib64"
+            egl_dir = root / "egl_vendor.d"
+            vk_dir = root / "vk_icd.d"
+            for d in (lib_dir, egl_dir, vk_dir):
+                d.mkdir(parents=True, exist_ok=True)
+            (egl_dir / "50_mesa.json").write_text('{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_mesa.so.0"}}', encoding="utf-8")
+            egl_so = lib_dir / "libEGL_nvidia.so.0"
+            glx_so = lib_dir / "libGLX_nvidia.so.0"
+            egl_so.write_bytes(b"\x7fELF-egl")
+            glx_so.write_bytes(b"\x7fELF-glx")
+
+            calls = []
+
+            def fake_run(cmd, cwd=None, env=None, check=True):
+                calls.append((cmd, env))
+                if cmd[0] == "nvidia-smi":
+                    return subprocess.CompletedProcess(cmd, 0, stdout="Tesla T4, 580.178.04, 15360 MiB\n", stderr="")
+                if cmd[0] == "ldd":
+                    return subprocess.CompletedProcess(cmd, 0, stdout="\tlibnvidia-glsi.so.580 => /usr/local/nvidia/lib64/libnvidia-glsi.so.580\n", stderr="")
+                raise AssertionError(f"Unexpected cmd: {cmd}")
+
+            with mock.patch.object(wm.shutil, "which", return_value="/usr/bin/ldd"):
+                env_overlay, info, err = wm._prepare_kaggle_nvidia_icd_env(
+                    runtime_dir,
+                    "kaggle",
+                    base_env={"LD_LIBRARY_PATH": f"{lib_dir}:/usr/local/cuda/lib64:{lib_dir}"},
+                    egl_icd_dirs=[egl_dir],
+                    vk_icd_dirs=[vk_dir],
+                    lib_dirs=[lib_dir],
+                    run_cmd=fake_run,
+                    verify_ldd=True,
+                )
+
+            self.assertIsNone(err)
+            self.assertTrue(info["active"])
+            self.assertEqual(info["source"], "synthetic")
+            self.assertEqual(info["vk_source"], "synthetic")
+            synth_egl = runtime_dir / "nvidia_icd" / "10_nvidia.json"
+            synth_vk = runtime_dir / "nvidia_icd" / "nvidia_icd.json"
+            self.assertEqual(env_overlay["__EGL_VENDOR_LIBRARY_FILENAMES"], str(synth_egl))
+            self.assertEqual(env_overlay["VK_ICD_FILENAMES"], str(synth_vk))
+            self.assertEqual(env_overlay["LD_LIBRARY_PATH"], f"{lib_dir}:/usr/local/cuda/lib64")
+            egl_json = json.loads(synth_egl.read_text(encoding="utf-8"))
+            vk_json = json.loads(synth_vk.read_text(encoding="utf-8"))
+            self.assertEqual(egl_json["ICD"]["library_path"], str(egl_so))
+            self.assertEqual(vk_json["ICD"]["library_path"], str(glx_so))
+            self.assertEqual([c[0][0] for c in calls], ["nvidia-smi", "ldd"])
+
+    def test_kaggle_synthetic_icd_aborts_when_gpu_or_lib_missing_or_ldd_broken(self):
+        wm = self._load_worker_module()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            empty_egl = root / "empty_egl"
+            empty_vk = root / "empty_vk"
+            empty_lib = root / "empty_lib"
+            nv_lib = root / "nv_lib"
+            for d in (empty_egl, empty_vk, empty_lib, nv_lib):
+                d.mkdir(parents=True, exist_ok=True)
+            (nv_lib / "libEGL_nvidia.so.0").write_bytes(b"\x7fELF-egl")
+
+            # A: nvidia-smi fails
+            env_a, info_a, err_a = wm._prepare_kaggle_nvidia_icd_env(
+                root / "rt_a",
+                "kaggle",
+                base_env={},
+                egl_icd_dirs=[empty_egl],
+                vk_icd_dirs=[empty_vk],
+                lib_dirs=[nv_lib],
+                run_cmd=lambda cmd, **_kw: subprocess.CompletedProcess(cmd, 1, stdout="", stderr="NVIDIA-SMI has failed"),
+            )
+            self.assertEqual(env_a, {})
+            self.assertFalse(info_a["active"])
+            self.assertIn("nvidia-smi failed", err_a)
+            self.assertFalse((root / "rt_a" / "nvidia_icd" / "10_nvidia.json").exists())
+
+            # B: GPU present, libEGL_nvidia.so.0 missing
+            env_b, info_b, err_b = wm._prepare_kaggle_nvidia_icd_env(
+                root / "rt_b",
+                "kaggle",
+                base_env={},
+                egl_icd_dirs=[empty_egl],
+                vk_icd_dirs=[empty_vk],
+                lib_dirs=[empty_lib],
+                run_cmd=lambda cmd, **_kw: subprocess.CompletedProcess(cmd, 0, stdout="Tesla T4, 580.178.04, 15360 MiB\n", stderr=""),
+            )
+            self.assertEqual(env_b, {})
+            self.assertFalse(info_b["active"])
+            self.assertIn("libEGL_nvidia.so.0 not found", err_b)
+            self.assertFalse((root / "rt_b" / "nvidia_icd" / "10_nvidia.json").exists())
+
+            # C: ldd reports missing dependency
+            def fake_ldd_fail(cmd, **_kw):
+                if cmd[0] == "nvidia-smi":
+                    return subprocess.CompletedProcess(cmd, 0, stdout="Tesla T4, 580.178.04, 15360 MiB\n", stderr="")
+                return subprocess.CompletedProcess(cmd, 0, stdout="\tlibnvidia-glsi.so => not found\n", stderr="")
+
+            with mock.patch.object(wm.shutil, "which", return_value="/usr/bin/ldd"):
+                env_c, info_c, err_c = wm._prepare_kaggle_nvidia_icd_env(
+                    root / "rt_c",
+                    "kaggle",
+                    base_env={},
+                    egl_icd_dirs=[empty_egl],
+                    vk_icd_dirs=[empty_vk],
+                    lib_dirs=[nv_lib],
+                    run_cmd=fake_ldd_fail,
+                    verify_ldd=True,
+                )
+            self.assertEqual(env_c, {})
+            self.assertFalse(info_c["active"])
+            self.assertIn("ldd check failed", err_c)
+            self.assertIn("not found", err_c)
+
+    def test_kaggle_icd_inactive_on_lightning_mode(self):
+        wm = self._load_worker_module()
+        with tempfile.TemporaryDirectory() as td:
+            env_overlay, info, err = wm._prepare_kaggle_nvidia_icd_env(
+                Path(td),
+                "lightning",
+                run_cmd=lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError("nvidia-smi must not run on lightning")),
+            )
+            self.assertEqual(env_overlay, {})
+            self.assertEqual(info, {"active": False, "reason": "mode=lightning"})
+            self.assertIsNone(err)
+
+    def test_software_renderer_gate_blocks_mesa_llvmpipe_and_swiftshader_before_manifest(self):
+        wm = self._load_worker_module()
+        with tempfile.TemporaryDirectory() as td:
+            rt = Path(td) / "rt"
+            work = Path(td) / "work"
+            out = Path(td) / "out"
+            rt.mkdir()
+            work.mkdir()
+
+            def _mock_probe(renderer_str, vendor_str):
+                def _fake_run(cmd, **_kw):
+                    if cmd[0] == "node" and "-e" in cmd:
+                        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({"renderer": renderer_str, "vendor": vendor_str}) + "\n", stderr="")
+                    if cmd[0] == "node" and "-v" in cmd:
+                        return subprocess.CompletedProcess(cmd, 0, stdout="v20.0.0\n", stderr="")
+                    if cmd[0] == "ffmpeg":
+                        return subprocess.CompletedProcess(cmd, 0, stdout="ffmpeg version 6.1\n", stderr="")
+                    raise AssertionError(f"Unexpected cmd: {cmd}")
+                return _fake_run
+
+            with mock.patch.dict(os.environ, {"ALLOW_SWIFTSHADER_FALLBACK": "0"}):
+                for bad_renderer, bad_vendor in (
+                    ("ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)", "Google Inc. (Mesa)"),
+                    ("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)", "Google Inc. (Google)"),
+                ):
+                    with mock.patch.object(wm, "_run", side_effect=_mock_probe(bad_renderer, bad_vendor)):
+                        _webgl, _ver, err = wm._probe_gpu_webgl(rt, extra_env={"__EGL_VENDOR_LIBRARY_FILENAMES": "/tmp/10_nvidia.json"}, mode="kaggle")
+                    self.assertIsNotNone(err)
+                    self.assertIn("Non-NVIDIA/software WebGL renderer blocked", err)
+
+                with mock.patch.object(wm, "_run", side_effect=_mock_probe("ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)", "Google Inc. (NVIDIA Corporation)")):
+                    webgl_ok, _ver_ok, err_ok = wm._probe_gpu_webgl(rt, extra_env={"__EGL_VENDOR_LIBRARY_FILENAMES": "/tmp/10_nvidia.json"}, mode="kaggle")
+                self.assertIsNone(err_ok)
+                self.assertIn("Tesla T4", webgl_ok["renderer"])
+
+            # End-to-end run_batch without job_manifest.json must fail at WebGL gate with rc=2
+            with mock.patch.object(wm, "_ensure_node_and_ffmpeg"), \
+                    mock.patch.object(wm, "_ensure_explainer_runtime"), \
+                    mock.patch.object(wm, "_prepare_kaggle_nvidia_icd_env", return_value=({"__EGL_VENDOR_LIBRARY_FILENAMES": "/tmp/10_nvidia.json"}, {"active": True, "source": "synthetic"}, None)), \
+                    mock.patch.object(wm, "_probe_gpu_webgl", return_value=({"renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)", "vendor": "Google Inc. (Mesa)"}, {"node": "v20", "ffmpeg": "ff"}, "Non-NVIDIA/software WebGL renderer blocked on fallback GPU: Mesa llvmpipe")):
+                rc = wm.run_batch(work, out, rt, "kaggle")
+
+            self.assertEqual(rc, 2)
+            res = json.loads((out / "batch_result.json").read_text(encoding="utf-8"))
+            self.assertFalse(res["ok"])
+            self.assertIn("Non-NVIDIA/software WebGL renderer blocked", res["error"])
+            self.assertEqual(res["nvidia_icd"]["source"], "synthetic")
+
+    def test_embedded_js_syntax_via_node_check(self):
+        import re as _re
+        wm = self._load_worker_module()
+        src = gf._build_remote_worker_source()
+        m = _re.search(r'probe_js = r"""\n(.*?)\n"""', src, _re.S)
+        self.assertIsNotNone(m, "Could not extract probe_js from generated worker source")
+        with tempfile.TemporaryDirectory() as td:
+            for name, code in (("probe.mjs", m.group(1)), ("seg_runner.mjs", wm.SEG_RUNNER_JS)):
+                p = Path(td) / name
+                p.write_text(code, encoding="utf-8")
+                chk = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True, check=False)
+                self.assertEqual(chk.returncode, 0, f"node --check failed on {name}: {chk.stderr}")
+
 
 if __name__ == "__main__":
     unittest.main()

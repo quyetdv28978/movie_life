@@ -21,12 +21,18 @@ import tempfile
 import textwrap
 import time
 from typing import Callable
+import urllib.request
 
 MOVIE_LIFE_ROOT = Path("/opt/data/workspace/movie_life")
 EXPLAINER_DIR = Path("/opt/data/workspace/explainer-video")
 LIGHTNING_SCRIPT = MOVIE_LIFE_ROOT / "infra/lightning/run_lightning_render.sh"
-KAGGLE_SCRIPT = MOVIE_LIFE_ROOT / "infra/kaggle/run_kaggle_job.py"
-MAX_KAGGLE_PAYLOAD_BYTES = 25 * 1024 * 1024  # 25 MB safety limit for inline tar.gz in script
+_REL_KAGGLE_SCRIPT = Path(__file__).resolve().parents[1] / "kaggle" / "run_kaggle_job.py"
+KAGGLE_SCRIPT = _REL_KAGGLE_SCRIPT if _REL_KAGGLE_SCRIPT.is_file() else (MOVIE_LIFE_ROOT / "infra/kaggle/run_kaggle_job.py")
+MAX_KAGGLE_PAYLOAD_BYTES = 25 * 1024 * 1024  # 25 MB safety limit for staged tar.gz bundle
+INLINE_KAGGLE_PAYLOAD_BYTES = 512 * 1024  # 512 KB raw tar.gz (~683 KB b64) safe for Kaggle SaveKernel source
+PUBLISH_PREVIEW_BIN = Path(os.environ.get("MUSE_PUBLISH_PREVIEW_BIN", "/opt/data/.local/bin/publish-preview"))
+PREVIEWS_ROOT = Path(os.environ.get("MUSE_PREVIEWS_DIR", "/opt/data/previews"))
+KAGGLE_FETCH_USER_AGENT = "movie-life-kaggle-fetcher/1.0"
 
 _INFRA_EXHAUSTION_PATTERNS = (
     "budgeterror",
@@ -723,8 +729,8 @@ def render_segments_on_lightning(
         return _parse_batch_outputs(out_dir, to_launch, "lightning")
 
 
-def build_kaggle_bundle_script(stage_dir: Path) -> str:
-    """Pack staged project + core + worker into a single self-contained Kaggle GPU script."""
+def _pack_stage_tar_gz(stage_dir: Path) -> bytes:
+    """Compress staged project + core + worker into a tar.gz payload and enforce safety cap."""
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=6) as tf:
         for p in sorted(stage_dir.rglob("*")):
@@ -733,7 +739,155 @@ def build_kaggle_bundle_script(stage_dir: Path) -> str:
     raw_tar = buf.getvalue()
     if len(raw_tar) > MAX_KAGGLE_PAYLOAD_BYTES:
         raise RuntimeError(
-            f"Kaggle bundle payload {len(raw_tar) / (1024 * 1024):.1f} MB exceeds {MAX_KAGGLE_PAYLOAD_BYTES // (1024 * 1024)} MB inline limit"
+            f"Kaggle bundle payload {len(raw_tar) / (1024 * 1024):.1f} MB exceeds {MAX_KAGGLE_PAYLOAD_BYTES // (1024 * 1024)} MB limit"
+        )
+    return raw_tar
+
+
+def _publish_kaggle_bundle(raw_tar: bytes, td: Path, *, ttl_hours: int = 6) -> tuple[str, str, str]:
+    """Host tar.gz via publish-preview and verify HTTP 200 reachability before pushing to Kaggle."""
+    if not PUBLISH_PREVIEW_BIN.is_file():
+        raise RuntimeError(f"publish-preview binary missing: {PUBLISH_PREVIEW_BIN}")
+    bundle_path = td / "m20_bundle.tar.gz"
+    bundle_path.write_bytes(raw_tar)
+    expected_sha = hashlib.sha256(raw_tar).hexdigest()
+
+    proc = subprocess.run(
+        [str(PUBLISH_PREVIEW_BIN), "--json", "--ttl-hours", str(ttl_hours), str(bundle_path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"publish-preview failed (rc={proc.returncode}): {proc.stderr.strip() or proc.stdout.strip()}")
+    payload = json.loads(proc.stdout)
+    files = payload.get("files") or []
+    if not files or files[0].get("sha256") != expected_sha:
+        raise RuntimeError(f"publish-preview SHA mismatch: {files[:1]} vs {expected_sha}")
+    url = str(files[0]["url"])
+    token = str(payload.get("token") or "")
+
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": KAGGLE_FETCH_USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            status = getattr(resp, "status", resp.getcode())
+            if status != 200:
+                raise RuntimeError(f"Pre-flight HEAD returned HTTP {status} for {url}")
+    except Exception as exc:
+        _cleanup_published_bundle(token)
+        raise RuntimeError(f"Pre-flight HEAD failed for Kaggle bundle {url}: {type(exc).__name__}: {exc}") from exc
+
+    return url, expected_sha, token
+
+
+def _cleanup_published_bundle(token: str | None) -> None:
+    """Remove temporary preview directory after Kaggle finishes (guarded by strict hex token check)."""
+    if not token or not re.fullmatch(r"[0-9a-f]{16,64}", token):
+        return
+    target = PREVIEWS_ROOT / token
+    if target.is_dir():
+        shutil.rmtree(target, ignore_errors=True)
+
+
+def build_kaggle_url_bootstrap_script(bundle_url: str, bundle_sha256: str, bundle_size: int) -> str:
+    """Emit a tiny (~2.5 KB) Kaggle script that fetches, verifies SHA-256 fail-closed, and runs the bundle."""
+    return textwrap.dedent(
+        f"""#!/usr/bin/env python3
+# Auto-generated M-20 Kaggle T4 GPU bootstrap renderer (external bundle, SHA-256 fail-closed).
+import hashlib, json, shutil, subprocess, sys, tarfile, time, urllib.request
+from pathlib import Path, PurePosixPath
+
+BUNDLE_URL = {bundle_url!r}
+EXPECTED_SHA256 = {bundle_sha256!r}
+EXPECTED_SIZE = {int(bundle_size)!r}
+USER_AGENT = {KAGGLE_FETCH_USER_AGENT!r}
+
+WORK = Path("/tmp/m20_kaggle_work")
+WORK.mkdir(parents=True, exist_ok=True)
+OUT = Path("/kaggle/working")
+OUT.mkdir(parents=True, exist_ok=True)
+BUNDLE_FILE = Path("/tmp/m20_bundle.tar.gz")
+
+
+def _fail(msg: str, rc: int = 3) -> None:
+    (OUT / "batch_result.json").write_text(
+        json.dumps({{"ok": False, "mode": "kaggle", "error": msg}}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(msg, file=sys.stderr, flush=True)
+    sys.exit(rc)
+
+
+def _download_bundle() -> bytes:
+    last_err = ""
+    backoffs = (0, 3, 6, 12)
+    for attempt, delay in enumerate(backoffs, start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            req = urllib.request.Request(
+                BUNDLE_URL,
+                headers={{"User-Agent": USER_AGENT, "Accept": "*/*"}},
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_err = f"urllib attempt {{attempt}}/{{len(backoffs)}}: {{type(exc).__name__}}: {{exc}}"
+        if shutil.which("curl"):
+            proc = subprocess.run(
+                ["curl", "-fsSL", "--retry", "2", "--max-time", "60", "-A", USER_AGENT, "-o", str(BUNDLE_FILE), BUNDLE_URL],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if proc.returncode == 0 and BUNDLE_FILE.is_file():
+                return BUNDLE_FILE.read_bytes()
+            last_err += f" | curl rc={{proc.returncode}}: {{proc.stderr.strip()[:200]}}"
+    _fail(f"Failed to download Kaggle bundle from {{BUNDLE_URL}}: {{last_err}}")
+
+
+raw = _download_bundle()
+actual_size = len(raw)
+actual_sha = hashlib.sha256(raw).hexdigest()
+if actual_size != EXPECTED_SIZE:
+    _fail(f"Bundle size mismatch (fail-closed): actual={{actual_size}} expected={{EXPECTED_SIZE}}")
+if actual_sha != EXPECTED_SHA256:
+    _fail(f"Bundle SHA-256 mismatch (fail-closed): actual={{actual_sha}} expected={{EXPECTED_SHA256}}")
+
+BUNDLE_FILE.write_bytes(raw)
+with tarfile.open(BUNDLE_FILE, mode="r:gz") as tf:
+    members = tf.getmembers()
+    for m in members:
+        p = PurePosixPath(m.name)
+        if p.is_absolute() or ".." in p.parts or m.issym() or m.islnk():
+            _fail(f"Unsafe tar entry rejected (fail-closed): {{m.name!r}}")
+    tf.extractall(WORK, members=members)
+
+rc = subprocess.call([
+    sys.executable, str(WORK / "run_batch_segments.py"),
+    "--mode", "kaggle",
+    "--work-dir", str(WORK),
+    "--out-dir", str(OUT),
+    "--runtime-dir", "/tmp/explainer-runtime",
+])
+sys.exit(rc)
+"""
+    )
+
+
+def build_kaggle_bundle_script(
+    stage_dir: Path,
+    *,
+    external_bundle: tuple[str, str, int] | None = None,
+) -> str:
+    """Pack staged project + core + worker into a Kaggle GPU script (inline if <=512KB, else URL bootstrap)."""
+    if external_bundle is not None:
+        return build_kaggle_url_bootstrap_script(*external_bundle)
+    raw_tar = _pack_stage_tar_gz(stage_dir)
+    if len(raw_tar) > INLINE_KAGGLE_PAYLOAD_BYTES:
+        raise RuntimeError(
+            f"Kaggle bundle payload {len(raw_tar)} bytes exceeds {INLINE_KAGGLE_PAYLOAD_BYTES} bytes inline "
+            f"SaveKernel script limit; use external_bundle transport (publish-preview URL + SHA-256)."
         )
     b64 = base64.b64encode(raw_tar).decode("ascii")
     return textwrap.dedent(
@@ -798,8 +952,20 @@ def render_segments_on_kaggle(
         stage_dir.mkdir(parents=True, exist_ok=True)
         _stage_batch_dir(stage_dir, to_launch, project_files, explainer_extra_files, prepare_render_core_fn)
 
+        raw_tar = _pack_stage_tar_gz(stage_dir)
         kaggle_main = Path(td) / "kaggle_m20_main.py"
-        kaggle_main.write_text(build_kaggle_bundle_script(stage_dir), encoding="utf-8")
+        preview_token: str | None = None
+        if len(raw_tar) > INLINE_KAGGLE_PAYLOAD_BYTES:
+            bundle_url, bundle_sha, preview_token = _publish_kaggle_bundle(raw_tar, Path(td))
+            script_src = build_kaggle_url_bootstrap_script(bundle_url, bundle_sha, len(raw_tar))
+            print(
+                f"[M-18 FALLBACK -> KAGGLE T4] Offloaded bundle tar.gz ({len(raw_tar)}B, sha256={bundle_sha[:12]}...) "
+                f"via publish-preview; bootstrap script={len(script_src)}B",
+                flush=True,
+            )
+        else:
+            script_src = build_kaggle_bundle_script(stage_dir)
+        kaggle_main.write_text(script_src, encoding="utf-8")
 
         cmd = [
             sys.executable,
@@ -812,10 +978,13 @@ def render_segments_on_kaggle(
             "--out-dir", str(out_dir),
         ]
         print(f"[M-18 FALLBACK -> KAGGLE T4 (GOOGLE)] Pushing kernel {slug} ({len(to_launch)} segment(s))...", flush=True)
-        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if proc.stdout.strip():
-            print(proc.stdout[-2000:], flush=True)
-        _copy_kaggle_artifacts(out_dir, slug)
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if proc.stdout.strip():
+                print(proc.stdout[-2000:], flush=True)
+            _copy_kaggle_artifacts(out_dir, slug)
+        finally:
+            _cleanup_published_bundle(preview_token)
         if proc.returncode != 0:
             raise RuntimeError(f"Kaggle T4 render failed (rc={proc.returncode}, slug={slug}): {proc.stderr[-1500:] or proc.stdout[-1000:]}")
         outcomes = _parse_batch_outputs(out_dir, to_launch, "kaggle")

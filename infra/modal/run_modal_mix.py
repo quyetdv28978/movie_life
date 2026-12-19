@@ -34,6 +34,7 @@ import json
 import math
 import os
 import platform
+import posixpath
 import re
 import shutil
 import subprocess
@@ -1203,6 +1204,96 @@ class M20BudgetCoordinator:
             }
 
 
+_REF_TEXT_EXTS = frozenset({".html", ".htm", ".js", ".mjs", ".cjs", ".css", ".json", ".svg"})
+_LOCAL_REF_RE = re.compile(
+    r"""(?:["'`]([^"'`\n\r<>${}]+?)["'`]|url\(\s*([^)"'\s]+)\s*\))"""
+)
+
+
+def _norm_rel_posix(path_str: str) -> str:
+    norm = posixpath.normpath(Path(path_str).as_posix())
+    return "" if norm == "." else norm
+
+
+def _ancestor_dirs(rel_posix: str) -> set[str]:
+    out: set[str] = set()
+    cur = posixpath.dirname(rel_posix)
+    while cur and cur != ".":
+        out.add(cur)
+        nxt = posixpath.dirname(cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    return out
+
+
+def _extract_raw_refs(rel_posix: str, data: bytes, cache: dict[str, list[str]]) -> list[str]:
+    if rel_posix in cache:
+        return cache[rel_posix]
+    ext = posixpath.splitext(rel_posix)[1].lower()
+    if ext not in _REF_TEXT_EXTS:
+        cache[rel_posix] = []
+        return []
+    txt = data.decode("utf-8", errors="ignore")
+    refs: list[str] = []
+    for m in _LOCAL_REF_RE.finditer(txt):
+        raw = (m.group(1) or m.group(2) or "").strip()
+        if not raw or len(raw) > 512:
+            continue
+        lower = raw.lower()
+        if lower.startswith(("http://", "https://", "data:", "blob:", "mailto:", "javascript:", "#")):
+            continue
+        cleaned = raw.split("?", 1)[0].split("#", 1)[0].strip()
+        if cleaned:
+            refs.append(cleaned)
+    cache[rel_posix] = refs
+    return refs
+
+
+def _collect_segment_local_refs(
+    seg_html_rel: str,
+    project_files: dict[str, bytes],
+    skip_rels: set[str],
+    raw_ref_cache: dict[str, list[str]],
+) -> set[str]:
+    """Transitively collect project_files paths referenced by a segment HTML and its local JS/CSS/JSON modules."""
+    if seg_html_rel not in project_files:
+        return set()
+    html_dir = posixpath.dirname(seg_html_rel)
+    visited: set[str] = {seg_html_rel}
+    queue: list[str] = [seg_html_rel]
+    while queue:
+        cur = queue.pop()
+        cur_bytes = project_files.get(cur)
+        if cur_bytes is None:
+            continue
+        cur_dir = posixpath.dirname(cur)
+        for raw in _extract_raw_refs(cur, cur_bytes, raw_ref_cache):
+            candidates: list[str] = []
+            if raw.startswith("/"):
+                candidates.append(_norm_rel_posix(raw.lstrip("/")))
+            else:
+                if cur_dir:
+                    candidates.append(_norm_rel_posix(posixpath.join(cur_dir, raw)))
+                if html_dir and html_dir != cur_dir:
+                    candidates.append(_norm_rel_posix(posixpath.join(html_dir, raw)))
+                candidates.append(_norm_rel_posix(raw))
+            for cand in candidates:
+                if (
+                    not cand
+                    or cand.startswith("..")
+                    or cand in visited
+                    or cand in skip_rels
+                    or cand not in project_files
+                ):
+                    continue
+                visited.add(cand)
+                if posixpath.splitext(cand)[1].lower() in _REF_TEXT_EXTS:
+                    queue.append(cand)
+                break
+    return visited
+
+
 def compute_segment_input_sha256(
     seg_index: int,
     seg: dict,
@@ -1216,19 +1307,50 @@ def compute_segment_input_sha256(
 ) -> str:
     """Compute a segment-scoped input digest so fixing 1 segment HTML/cues reuses all unaffected checkpoints."""
     seg_id = str(seg.get("id") or f"seg{seg_index + 1:02d}")
-    seg_html_rel = Path(seg["html"]).as_posix()
-    seg_html_txt = project_files.get(seg_html_rel, b"").decode("utf-8", errors="ignore")
+    seg_html_rel = _norm_rel_posix(seg["html"])
+    seg_dir = posixpath.dirname(seg_html_rel)
+    seg_ancestors = _ancestor_dirs(seg_html_rel)
 
     other_seg_dirs: set[str] = set()
     other_seg_htmls: set[str] = set()
+    all_seg_htmls: set[str] = {seg_html_rel}
+    seg_dir_is_shared = False
     for j, other in enumerate(all_segments):
         if j == seg_index or not other.get("html"):
             continue
-        oh = Path(other["html"]).as_posix()
-        other_seg_htmls.add(oh)
-        od = Path(oh).parent.as_posix()
-        if od not in ("", ".", "scenes") and od not in seg_html_txt:
+        oh = _norm_rel_posix(other["html"])
+        all_seg_htmls.add(oh)
+        if oh != seg_html_rel:
+            other_seg_htmls.add(oh)
+        od = posixpath.dirname(oh)
+        if od == seg_dir:
+            seg_dir_is_shared = True
+        if od not in ("", ".", "scenes") and od not in seg_ancestors:
             other_seg_dirs.add(od)
+
+    raw_ref_cache: dict[str, list[str]] = {}
+    my_refs = _collect_segment_local_refs(
+        seg_html_rel,
+        project_files,
+        skip_rels={plan_name} | other_seg_htmls,
+        raw_ref_cache=raw_ref_cache,
+    )
+    other_refs: set[str] = set()
+    for j, other in enumerate(all_segments):
+        if j == seg_index or not other.get("html"):
+            continue
+        oh = _norm_rel_posix(other["html"])
+        if oh == seg_html_rel:
+            continue
+        other_refs.update(
+            _collect_segment_local_refs(
+                oh,
+                project_files,
+                skip_rels={plan_name} | (all_seg_htmls - {oh}),
+                raw_ref_cache=raw_ref_cache,
+            )
+        )
+    other_only_refs = other_refs - my_refs
 
     h = hashlib.sha256()
     spec_meta = {
@@ -1246,10 +1368,19 @@ def compute_segment_input_sha256(
     for rel in sorted(project_files):
         if rel == plan_name or rel in other_seg_htmls:
             continue
-        if any(rel.startswith(od + "/") for od in other_seg_dirs):
-            continue
         if rel.startswith("audio/") and rel.endswith((".ass", ".srt", "_report.json", "_chapters.txt")):
             continue
+        if rel != seg_html_rel and not rel.startswith("audio/"):
+            in_exclusive_own_dir = (
+                bool(seg_dir)
+                and seg_dir not in (".", "scenes")
+                and not seg_dir_is_shared
+                and rel.startswith(seg_dir + "/")
+            )
+            if rel in other_only_refs and not in_exclusive_own_dir:
+                continue
+            if rel not in my_refs and any(rel.startswith(od + "/") for od in other_seg_dirs):
+                continue
         data = project_files[rel]
         if rel.endswith("captions.json"):
             try:

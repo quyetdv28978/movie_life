@@ -3,21 +3,28 @@
   "series": "Que Văn Phòng",
   "episode": "Short 01",
   "ep_id": "que_van_phong_luong_ve_short_01",
-  "format": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-  "duration_sec": 38.2,
-  "duration_target_s": 38,
-  "target_word_count": 103,
-  "actual_word_count": 103,
+  "format": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "duration_sec": 34.4,
+  "duration_target_s": 34,
+  "target_word_count": 93,
+  "actual_word_count": 93,
   "beats_count": 6,
   "tts_voice": "ZeroTTS tiendat",
   "language": "vi",
   "tts_rules": [
-    "số/năm viết thành chữ trong narration_tts",
+    "số viết thành chữ trong narration_tts",
     "không chấm ngắt giữa từ",
-    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
-    "không đọc cứng tên kênh"
+    "phụ đề viral 2-3 chữ/nhịp, tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+    "cấm tuyệt đối chữ Nhân vật/Người này trong narration_tts, kể ngôi Tôi"
   ],
   "sources": [
+    {
+      "type": "brief",
+      "title": "Phiếu #12749 (19/12/2026) + rules_movie_life v3.33/M-22",
+      "note": "Hài công sở hư cấu ngôi Tôi, không số liệu thống kê, cấm chữ Nhân vật/Người này trong narration_tts."
+    },
     {
       "type": "brief",
       "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
@@ -27,124 +34,134 @@
   "fact_check_sources": [
     {
       "type": "brief",
+      "title": "Phiếu #12749 (19/12/2026) + rules_movie_life v3.33/M-22",
+      "note": "Hài công sở hư cấu ngôi Tôi, không số liệu thống kê, cấm chữ Nhân vật/Người này trong narration_tts."
+    },
+    {
+      "type": "brief",
       "title": "Scout #10504 (17/12/2026) Brief Shorts Que Văn Phòng; đính chính #10511; rules_movie_life v3.21 M-21/M-22",
       "note": "Giọng ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân trong brief gốc. Nội dung hài công sở hư cấu, không số liệu thống kê."
     }
   ],
   "proper_names_for_pronunciation_glossary": [
     {
-      "name": "Que Văn Phòng",
-      "original": "Que Văn Phòng",
-      "tts": "Que Văn Phòng"
+      "name": "Zalo",
+      "original": "Zalo",
+      "tts": "da lô"
+    },
+    {
+      "name": "sale",
+      "original": "sale",
+      "tts": "sêu"
     }
   ],
-  "narration_tts": "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng. Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. Ví xẹp dần sau từng món. Buổi chiều, hóa đơn tiền nhà, tiền điện, tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả. Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về. Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, rồi mới mở ví tiêu. Cất trước một phần, ví mới sống nổi tới cuối tháng.",
+  "narration_tts": "Tôi nhận lương lúc chín giờ sáng, điện thoại ting một cái, tôi tưởng mình giàu. Mười phút sau đồng nghiệp nhắn: Trà sữa không, hôm nay mày bao nhé. Tôi gật như đại gia. Trưa ăn ngon, chiều mua giày ngắm cả tháng, tối chốt đơn vì đang sale. Sáng sau tiền nhà, tiền điện, tiền mạng xếp hàng gõ cửa cùng lúc. Tôi mở tài khoản, số dư nhìn tôi, tôi nhìn lại, cả hai im lặng. Lương không ít, chỉ là tôi tiêu như tháng này có hai ngày lương.",
   "beats": [
     {
       "beat": 1,
-      "section": "Lương về buổi sáng",
-      "narration_display": "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng.",
-      "narration_tts": "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 1: nhân vật chính cà vạt đỏ cầm điện thoại hiện thông báo lương về và dãy số dư tăng lên, tay kia giơ chiếc ví phồng căng tiền, mặt cười toe, chữ hook lớn vùng trên: LƯƠNG VỀ BUỔI SÁNG, VÍ RỖNG BUỔI CHIỀU.",
+      "section": "Lương về chín giờ",
+      "narration_display": "Tôi nhận lương lúc chín giờ sáng, điện thoại ting một cái, tôi tưởng mình giàu.",
+      "narration_tts": "Tôi nhận lương lúc chín giờ sáng, điện thoại ting một cái, tôi tưởng mình giàu.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Văn phòng Làn B v331_glb, nhân vật Đầu Tròn cà vạt đỏ bật dậy khỏi ghế, điện thoại phóng lớn hiện thông báo lương về và ví phồng căng, mắt sáng rực.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Văn phòng Làn B v331_glb, nhân vật Đầu Tròn cà vạt đỏ bật dậy khỏi ghế, điện thoại phóng lớn hiện thông báo lương về và ví phồng căng, mắt sáng rực.",
       "start_sec": 0.0,
       "t_start": 0.0,
-      "end_sec": 5.2,
-      "t_end": 5.2,
-      "duration_sec": 5.2
+      "end_sec": 5.9,
+      "t_end": 5.9,
+      "duration_sec": 5.9
     },
     {
       "beat": 2,
-      "section": "Tiêu buổi trưa",
-      "narration_display": "Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. Ví xẹp dần sau từng món.",
-      "narration_tts": "Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. Ví xẹp dần sau từng món.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 2: nhân vật chính cà vạt đỏ lần lượt cầm cốc trà sữa, hộp đồ ăn, hộp giày mới; sau mỗi món chiếc ví trên bàn lại xẹp đi một nấc rõ rệt, tiền giấy bay ra khỏi ví.",
-      "start_sec": 5.2,
-      "t_start": 5.2,
-      "end_sec": 12.6,
-      "t_end": 12.6,
-      "duration_sec": 7.4
-    },
-    {
-      "beat": 3,
-      "section": "Hóa đơn gõ cửa",
-      "narration_display": "Buổi chiều, hóa đơn tiền nhà, tiền điện, tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả.",
-      "narration_tts": "Buổi chiều, hóa đơn tiền nhà, tiền điện, tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 3: cửa phòng mở, ba tờ hóa đơn khổng lồ có nhãn rõ TIỀN NHÀ, TIỀN ĐIỆN, TIỀN MẠNG xếp hàng bước vào giơ xấp giấy, nhân vật chính cà vạt đỏ lùi dần, chiếc ví rỗng rơi xuống sàn.",
-      "start_sec": 12.6,
-      "t_start": 12.6,
-      "end_sec": 19.6,
-      "t_end": 19.6,
+      "section": "Đồng nghiệp rủ trà sữa",
+      "narration_display": "Mười phút sau đồng nghiệp nhắn: Trà sữa không, hôm nay mày bao nhé. Tôi gật như đại gia.",
+      "narration_tts": "Mười phút sau đồng nghiệp nhắn: Trà sữa không, hôm nay mày bao nhé. Tôi gật như đại gia.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Bong bóng tin nhắn lớn hiện cạnh bàn, đồng nghiệp cùng tạo hình Đầu Tròn giơ ly trà sữa, nhân vật chính gật đầu oai vệ, ví bắt đầu xẹp một nấc.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Bong bóng tin nhắn lớn hiện cạnh bàn, đồng nghiệp cùng tạo hình Đầu Tròn giơ ly trà sữa, nhân vật chính gật đầu oai vệ, ví bắt đầu xẹp một nấc.",
+      "start_sec": 5.9,
+      "t_start": 5.9,
+      "end_sec": 12.9,
+      "t_end": 12.9,
       "duration_sec": 7.0
     },
     {
+      "beat": 3,
+      "section": "Tiêu một mạch",
+      "narration_display": "Trưa ăn ngon, chiều mua giày ngắm cả tháng, tối chốt đơn vì đang sale.",
+      "narration_tts": "Trưa ăn ngon, chiều mua giày ngắm cả tháng, tối chốt đơn vì đang sale.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Ba cảnh nối nhanh trong một mạch camera: bàn ăn trưa, hộp giày mới, điện thoại chốt đơn sale, ví xẹp dần rõ rệt sau từng cảnh.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Ba cảnh nối nhanh trong một mạch camera: bàn ăn trưa, hộp giày mới, điện thoại chốt đơn sale, ví xẹp dần rõ rệt sau từng cảnh.",
+      "start_sec": 12.9,
+      "t_start": 12.9,
+      "end_sec": 18.4,
+      "t_end": 18.4,
+      "duration_sec": 5.5
+    },
+    {
       "beat": 4,
-      "section": "Ví không tự rỗng",
-      "narration_display": "Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về.",
-      "narration_tts": "Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 4: nhân vật chính cà vạt đỏ ngồi nhìn ví rỗng, phía sau là tờ lịch tháng đầy dấu tích ở các ô tiền nhà, tiền điện, tiền mạng; ba tờ hóa đơn đã đóng dấu ĐÃ TRẢ nằm gọn trong khay.",
-      "start_sec": 19.6,
-      "t_start": 19.6,
-      "end_sec": 26.3,
-      "t_end": 26.3,
-      "duration_sec": 6.7
+      "section": "Hóa đơn xếp hàng",
+      "narration_display": "Sáng sau tiền nhà, tiền điện, tiền mạng xếp hàng gõ cửa cùng lúc.",
+      "narration_tts": "Sáng sau tiền nhà, tiền điện, tiền mạng xếp hàng gõ cửa cùng lúc.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Cửa phòng mở, ba phong bì hóa đơn có nhãn TIỀN NHÀ, TIỀN ĐIỆN, TIỀN MẠNG xếp hàng gõ cửa, nhân vật chính ôm ví lùi lại.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Cửa phòng mở, ba phong bì hóa đơn có nhãn TIỀN NHÀ, TIỀN ĐIỆN, TIỀN MẠNG xếp hàng gõ cửa, nhân vật chính ôm ví lùi lại.",
+      "start_sec": 18.4,
+      "t_start": 18.4,
+      "end_sec": 23.6,
+      "t_end": 23.6,
+      "duration_sec": 5.2
     },
     {
       "beat": 5,
-      "section": "Cất trước một phần",
-      "narration_display": "Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, rồi mới mở ví tiêu.",
-      "narration_tts": "Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, rồi mới mở ví tiêu.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 5: điện thoại báo lương về, nhân vật chính cà vạt đỏ bỏ tiền vào phong bì ghi ĐỂ DÀNH và cất vào ngăn kéo trước, sau đó mới mở chiếc ví còn lại trên bàn.",
-      "start_sec": 26.3,
-      "t_start": 26.3,
-      "end_sec": 34.1,
-      "t_end": 34.1,
-      "duration_sec": 7.8
+      "section": "Số dư im lặng",
+      "narration_display": "Tôi mở tài khoản, số dư nhìn tôi, tôi nhìn lại, cả hai im lặng.",
+      "narration_tts": "Tôi mở tài khoản, số dư nhìn tôi, tôi nhìn lại, cả hai im lặng.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Cận cảnh điện thoại hiện số dư nhỏ, nhân vật chính và chiếc ví rỗng nhìn nhau bất động, không gian văn phòng chùng xuống hài hước.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Cận cảnh điện thoại hiện số dư nhỏ, nhân vật chính và chiếc ví rỗng nhìn nhau bất động, không gian văn phòng chùng xuống hài hước.",
+      "start_sec": 23.6,
+      "t_start": 23.6,
+      "end_sec": 29.1,
+      "t_end": 29.1,
+      "duration_sec": 5.5
     },
     {
       "beat": 6,
-      "section": "Ví sống tới cuối tháng",
-      "narration_display": "Cất trước một phần, ví mới sống nổi tới cuối tháng.",
-      "narration_tts": "Cất trước một phần, ví mới sống nổi tới cuối tháng.",
-      "visual": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-      "visual_prompt": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Nhân vật: cùng một nhân vật người que duy nhất suốt tập (đầu tròn, một sợi tóc cong trên đỉnh đầu, cà vạt đỏ nhỏ; nhân vật phụ nếu có dùng đúng cùng tạo hình người que nét đơn, không cà vạt). Cảnh beat 6: tờ lịch lật tới ô cuối tháng, nhân vật chính cà vạt đỏ mở ngăn kéo lấy phong bì ĐỂ DÀNH còn nguyên, chiếc ví bên cạnh vẫn còn tiền, nhân vật gật đầu chắc chắn.",
-      "start_sec": 34.1,
-      "t_start": 34.1,
-      "end_sec": 38.2,
-      "t_end": 38.2,
-      "duration_sec": 4.1
+      "section": "Hai ngày lương",
+      "narration_display": "Lương không ít, chỉ là tôi tiêu như tháng này có hai ngày lương.",
+      "narration_tts": "Lương không ít, chỉ là tôi tiêu như tháng này có hai ngày lương.",
+      "visual": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Lịch tháng phóng lớn chỉ có một ngày khoanh đỏ LƯƠNG VỀ, nhân vật chính cầm ví rỗng cười méo, ly trà sữa và hộp giày nằm cạnh như bằng chứng.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Lịch tháng phóng lớn chỉ có một ngày khoanh đỏ LƯƠNG VỀ, nhân vật chính cầm ví rỗng cười méo, ly trà sữa và hộp giày nằm cạnh như bằng chứng.",
+      "start_sec": 29.1,
+      "t_start": 29.1,
+      "end_sec": 34.4,
+      "t_end": 34.4,
+      "duration_sec": 5.3
     }
   ],
-  "full_script": "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng. Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. Ví xẹp dần sau từng món. Buổi chiều, hóa đơn tiền nhà, tiền điện, tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả. Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về. Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, rồi mới mở ví tiêu. Cất trước một phần, ví mới sống nổi tới cuối tháng.",
-  "full_script_tts": "Sáng nay lương về. Nhân vật nhìn số dư, cười toe, ví phồng căng. Buổi trưa là trà sữa, món ngon, rồi đôi giày đã ngắm cả tháng. Ví xẹp dần sau từng món. Buổi chiều, hóa đơn tiền nhà, tiền điện, tiền mạng lần lượt gõ cửa, giơ xấp giấy chờ trả. Lương không tự biến mất. Nó chỉ trả cho những khoản đã hứa từ trước ngày lương về. Tháng sau, lương vừa về, nhân vật cất ngay một phần vào phong bì để dành, rồi mới mở ví tiêu. Cất trước một phần, ví mới sống nổi tới cuối tháng.",
-  "hook_title": "Lương về buổi sáng, ví rỗng buổi chiều.",
+  "full_script": "Tôi nhận lương lúc chín giờ sáng, điện thoại ting một cái, tôi tưởng mình giàu. Mười phút sau đồng nghiệp nhắn: Trà sữa không, hôm nay mày bao nhé. Tôi gật như đại gia. Trưa ăn ngon, chiều mua giày ngắm cả tháng, tối chốt đơn vì đang sale. Sáng sau tiền nhà, tiền điện, tiền mạng xếp hàng gõ cửa cùng lúc. Tôi mở tài khoản, số dư nhìn tôi, tôi nhìn lại, cả hai im lặng. Lương không ít, chỉ là tôi tiêu như tháng này có hai ngày lương.",
+  "full_script_tts": "Tôi nhận lương lúc chín giờ sáng, điện thoại ting một cái, tôi tưởng mình giàu. Mười phút sau đồng nghiệp nhắn: Trà sữa không, hôm nay mày bao nhé. Tôi gật như đại gia. Trưa ăn ngon, chiều mua giày ngắm cả tháng, tối chốt đơn vì đang sale. Sáng sau tiền nhà, tiền điện, tiền mạng xếp hàng gõ cửa cùng lúc. Tôi mở tài khoản, số dư nhìn tôi, tôi nhìn lại, cả hai im lặng. Lương không ít, chỉ là tôi tiêu như tháng này có hai ngày lương.",
+  "hook_title": "Tôi tưởng mình giàu đúng mười phút.",
   "written_by": "writer",
-  "ref": "Scout #10504 (17/12/2026), đính chính giọng #10511; remake #11628 v3.26",
-  "style": "Người que hài công sở dọc 9:16 1080x1920, một tạo hình nhân vật người que đồng nhất suốt tập (nhân vật chính: đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test: tắt tiếng vẫn hiểu câu chuyện, phụ đề dọc tối đa 28 ký tự mỗi dòng vùng an toàn tránh đáy, không slideshow ảnh tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
-  "brief_from": "scout",
-  "brief_task_id": "10504",
-  "disclaimer": "Tình huống hài công sở hư cấu, không phải tư vấn tài chính cá nhân và không có số liệu thống kê.",
+  "ref": "Phiếu #12749 (19/12/2026) viết lại theo rules_movie_life v3.33 + M-22; bản cũ SHA-256 537049f38e916d31e7e25e290741703384583c889fe4cecedc7fe60cd356407f đang HOLD, bản này thay thế lời thoại/beat",
+  "style": "Short dọc 9:16 1080x1920, Làn B v331_glb: phố/văn phòng 3D .glb CC0 Kenney + OutlineEffect + camera một mạch + nhân vật 2D Đầu Tròn đồng nhất suốt tập (đầu tròn, một sợi tóc cong, cà vạt đỏ nhỏ), phụ đề viral 2-3 chữ/nhịp, Mute-Test tắt tiếng vẫn hiểu, đổi cảnh rõ từng beat, không slideshow tĩnh, không khối hộp thô, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối",
+  "brief_from": "boss",
+  "brief_task_id": "12749",
+  "disclaimer": "Tình huống hài công sở hư cấu kể ngôi Tôi, không phải tư vấn tài chính/kỹ năng và không có số liệu thống kê.",
   "compliance_notes": [
-    "M-21/M-22 rules_movie_life v3.21: ZeroTTS tiendat theo đính chính #10511, không dùng Minh Quân",
-    "Không slideshow tĩnh, không 3D Flow, không intro/outro",
-    "HOLD Public, Quyết duyệt từng tập; không tự đăng",
-    "Remake #11628 theo rules_movie_life v3.26 M-22: không câu hỏi phía sau/cuối Short, kết dứt khoát ở ý chốt, bỏ cta_cue/shorts_candidates khỏi script Short, Mute-Test, không đuôi chết quá 0,5 giây sau từ cuối"
+    "rules_movie_life v3.33: cấm tuyệt đối chữ Nhân vật/Người này trong narration_tts, kể ngôi Tôi hài đời thật, có thoại ngắn và cú chốt bẻ lái, không giảng đạo lý",
+    "Làn B v331_glb: .glb CC0 Kenney + OutlineEffect + nhân vật 2D Đầu Tròn đồng nhất, phụ đề 2-3 chữ/nhịp",
+    "M-22: Short 20-35 giây, không câu hỏi cuối, kết dứt khoát, Mute-Test, không đuôi chết quá 0,5 giây, bỏ cta_cue/shorts_candidates",
+    "Giọng ZeroTTS tiendat cố định; không intro/outro; HOLD Public, Quyết duyệt từng tập"
   ],
   "qa_check": {
-    "gate1_json_required_fields": "tự kiểm bằng check_script.py",
+    "gate1_json_required_fields": "tự kiểm bằng check_script.py, beat đủ start/end/t_start/t_end/visual_prompt",
     "gate2_tts_numbers_as_words": "narration_tts không chứa chữ số thô",
     "gate3_no_midword_period": "kiểm tay + heuristic checker",
     "gate4_sections_chapters": "section 2-7 từ; Short dưới 60s không cần chapters",
-    "gate5_glossary_tts": "tên riêng có phiên âm tts",
-    "gate6_sources": "sources + fact_check_sources, không bịa số liệu/URL",
+    "gate5_glossary_tts": "thuật ngữ/tên riêng có phiên âm tts",
+    "gate6_sources": "sources + fact_check_sources, hư cấu ghi rõ, không bịa số liệu/URL",
     "gate7_ky_an": "không áp dụng",
     "gate8_book": "không áp dụng",
-    "gate9_sensitive": "hài công sở nhẹ, không graphic/nhạy cảm",
+    "gate9_sensitive": "không graphic/nhạy cảm, diễn đạt mạch lạc",
     "gate10_sha256": "SHA-256 raw bytes qua check_script.py --report",
-    "mute_test_v326": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; beat cuối không câu hỏi; không cta_cue/shorts_candidates"
+    "mute_test_v333": "visual_prompt mô tả hành động/đạo cụ/nhãn khớp lời kể từng beat; không câu hỏi cuối; không cta_cue/shorts_candidates"
   }
 }

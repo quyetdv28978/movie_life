@@ -1,0 +1,258 @@
+{
+  "title": "12 năm sau, lại xuống đáy biển tìm MH370",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 01",
+  "ep_id": "ky_an_chau_a_mh370_short_01",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "duration_sec": 45.2,
+  "duration_target_s": 45,
+  "target_word_count": 122,
+  "actual_word_count": 122,
+  "beats_count": 5,
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "tts_rules": [
+    "số/năm viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không đọc cứng tên kênh",
+    "không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "ATSB (Úc)",
+      "title": "MH370 search and debris update (8/2017): flaperon Réunion xác nhận thuộc 9M-MRO",
+      "url": "https://www.atsb.gov.au/sites/default/files/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf",
+      "note": "Nguồn chính thức trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Malay Mail",
+      "title": "Investigators conclude MH370 disappearance still a mystery (30/7/2018)",
+      "url": "https://www.malaymail.com/amp/news/malaysia/2018/07/30/investigators-conclude-mh370-disappearance-still-a-mystery/1657429",
+      "note": "Tường thuật báo cáo điều tra ICAO Malaysia 2018 không xác định nguyên nhân."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "France says wing part found at Reunion is from MH370 (4/9/2015)",
+      "url": "https://www.aljazeera.com/news/2015/9/4/france-says-wing-part-found-at-reunion-is-from-mh370",
+      "note": "Công tố Paris xác nhận flaperon Réunion là của MH370."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "MH370 probe fails to find disappearance cause (30/7/2018)",
+      "url": "https://www.aljazeera.com/news/2018/7/30/mh370-probe-fails-to-find-disappearance-cause-foul-play-likely",
+      "note": "Báo cáo 2018 không kết luận nguyên nhân; 27 mảnh vỡ, 3 mảnh xác nhận."
+    },
+    {
+      "type": "news",
+      "publisher": "CNN",
+      "title": "Search for flight MH370 resumes (7/12/2026)",
+      "url": "https://www.cnn.com/2026/12/07/asia/search-for-flight-mh370-resumes-intl-hnk?cid=external-feeds_iluminar_meta",
+      "note": "Tìm kiếm nối lại 6/12/2026, Armada 86-05, tổng 60 ngày ngắt quãng."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "Search for missing Malaysia Airlines flight MH370 resumes (7/12/2026)",
+      "url": "https://www.aljazeera.com/news/2026/12/7/search-for-missing-malaysia-airlines-flight-mh370-resumes",
+      "note": "Tin mới độc lập thứ hai về tìm kiếm nối lại 6/12/2026."
+    },
+    {
+      "type": "dossier",
+      "title": "Dossier research dossier:ky_an_chau_a_mh370_short_01 (19/12/2026, trả lời #13149)",
+      "note": "Chỉ dùng mốc đã xác minh trong dossier; kiểm trùng 30 ngày Tra Án Special/Vụ Án Có Thật/Lật Án không thấy bài MH370 theo tra cứu của research."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "ATSB (Úc)",
+      "title": "MH370 search and debris update (8/2017): flaperon Réunion xác nhận thuộc 9M-MRO",
+      "url": "https://www.atsb.gov.au/sites/default/files/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf",
+      "note": "Nguồn chính thức trong dossier research."
+    },
+    {
+      "type": "news",
+      "publisher": "Malay Mail",
+      "title": "Investigators conclude MH370 disappearance still a mystery (30/7/2018)",
+      "url": "https://www.malaymail.com/amp/news/malaysia/2018/07/30/investigators-conclude-mh370-disappearance-still-a-mystery/1657429",
+      "note": "Tường thuật báo cáo điều tra ICAO Malaysia 2018 không xác định nguyên nhân."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "France says wing part found at Reunion is from MH370 (4/9/2015)",
+      "url": "https://www.aljazeera.com/news/2015/9/4/france-says-wing-part-found-at-reunion-is-from-mh370",
+      "note": "Công tố Paris xác nhận flaperon Réunion là của MH370."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "MH370 probe fails to find disappearance cause (30/7/2018)",
+      "url": "https://www.aljazeera.com/news/2018/7/30/mh370-probe-fails-to-find-disappearance-cause-foul-play-likely",
+      "note": "Báo cáo 2018 không kết luận nguyên nhân; 27 mảnh vỡ, 3 mảnh xác nhận."
+    },
+    {
+      "type": "news",
+      "publisher": "CNN",
+      "title": "Search for flight MH370 resumes (7/12/2026)",
+      "url": "https://www.cnn.com/2026/12/07/asia/search-for-flight-mh370-resumes-intl-hnk?cid=external-feeds_iluminar_meta",
+      "note": "Tìm kiếm nối lại 6/12/2026, Armada 86-05, tổng 60 ngày ngắt quãng."
+    },
+    {
+      "type": "news",
+      "publisher": "Al Jazeera",
+      "title": "Search for missing Malaysia Airlines flight MH370 resumes (7/12/2026)",
+      "url": "https://www.aljazeera.com/news/2026/12/7/search-for-missing-malaysia-airlines-flight-mh370-resumes",
+      "note": "Tin mới độc lập thứ hai về tìm kiếm nối lại 6/12/2026."
+    },
+    {
+      "type": "dossier",
+      "title": "Dossier research dossier:ky_an_chau_a_mh370_short_01 (19/12/2026, trả lời #13149)",
+      "note": "Chỉ dùng mốc đã xác minh trong dossier; kiểm trùng 30 ngày Tra Án Special/Vụ Án Có Thật/Lật Án không thấy bài MH370 theo tra cứu của research."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "MH370",
+      "original": "MH370",
+      "tts": "em-ách ba bảy mươi"
+    },
+    {
+      "name": "Kuala Lumpur",
+      "original": "Kuala Lumpur",
+      "tts": "Qua-la Lum-pơ"
+    },
+    {
+      "name": "Réunion",
+      "original": "Réunion",
+      "tts": "Rê-u-ni-ông"
+    },
+    {
+      "name": "flaperon",
+      "original": "flaperon",
+      "tts": "fla-pơ-rông"
+    },
+    {
+      "name": "Inmarsat",
+      "original": "Inmarsat",
+      "tts": "In-mác-sát"
+    },
+    {
+      "name": "Ocean Infinity",
+      "original": "Ocean Infinity",
+      "tts": "Ô-sần In-phi-ni-ti"
+    },
+    {
+      "name": "Armada 86-05",
+      "original": "Armada 86-05",
+      "tts": "A-ma-đa tám mươi sáu không năm"
+    },
+    {
+      "name": "Malaysia",
+      "original": "Malaysia",
+      "tts": "Ma-lay-xi-a"
+    },
+    {
+      "name": "Malay",
+      "original": "Malay",
+      "tts": "Ma-lay"
+    }
+  ],
+  "narration_tts": "Mười hai năm sau, tìm kiếm đáy biển em-ách ba bảy mươi nối lại ngày sáu tháng mười hai, ngắt quãng sáu mươi ngày. Ngày tám tháng ba năm hai nghìn mười bốn, máy bay chở hai trăm ba mươi chín người mất liên lạc khoảng ba mươi tám phút sau cất cánh. Ra-đa quân sự thấy máy bay lệch tây qua bán đảo Ma-lay; vệ tinh cho thấy nó còn bay nhiều giờ. Năm hai nghìn mười lăm, mảnh fla-pơ-rông ở Rê-u-ni-ông được xác nhận; xác máy bay và hộp đen chưa tìm thấy. Báo cáo năm hai nghìn mười tám không xác định nguyên nhân; tới mười chín tháng mười hai chưa thấy xác, đáp án vẫn dưới đáy biển.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Tìm kiếm nối lại",
+      "narration_display": "12 năm sau, tìm kiếm đáy biển MH370 nối lại ngày 6/12/2026, ngắt quãng 60 ngày.",
+      "narration_tts": "Mười hai năm sau, tìm kiếm đáy biển em-ách ba bảy mươi nối lại ngày sáu tháng mười hai, ngắt quãng sáu mươi ngày.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Tàu Armada 86-05 trên biển đêm nam Ấn Độ Dương, thiết bị quét đáy biển hạ xuống, bản đồ vùng tìm kiếm phát sáng, nhãn: 12 năm sau, 60 ngày.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 1: Tàu Armada 86-05 trên biển đêm nam Ấn Độ Dương, thiết bị quét đáy biển hạ xuống, bản đồ vùng tìm kiếm phát sáng, nhãn: 12 năm sau, 60 ngày.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 8.9,
+      "t_end": 8.9,
+      "duration_sec": 8.9
+    },
+    {
+      "beat": 2,
+      "section": "Mất liên lạc năm 2014",
+      "narration_display": "Ngày 8/3/2014, máy bay chở 239 người mất liên lạc khoảng 38 phút sau cất cánh.",
+      "narration_tts": "Ngày tám tháng ba năm hai nghìn mười bốn, máy bay chở hai trăm ba mươi chín người mất liên lạc khoảng ba mươi tám phút sau cất cánh.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Máy bay 2D cất cánh ban đêm từ Kuala Lumpur hướng Bắc Kinh, sóng liên lạc đứt giữa chừng, nhãn: 239 người. Không hình nạn nhân.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 2: Máy bay 2D cất cánh ban đêm từ Kuala Lumpur hướng Bắc Kinh, sóng liên lạc đứt giữa chừng, nhãn: 239 người. Không hình nạn nhân.",
+      "start_sec": 8.9,
+      "t_start": 8.9,
+      "end_sec": 19.6,
+      "t_end": 19.6,
+      "duration_sec": 10.7
+    },
+    {
+      "beat": 3,
+      "section": "Lệch hướng về tây",
+      "narration_display": "Radar quân sự thấy máy bay lệch tây qua bán đảo Malay; vệ tinh cho thấy nó bay nhiều giờ.",
+      "narration_tts": "Ra-đa quân sự thấy máy bay lệch tây qua bán đảo Ma-lay; vệ tinh cho thấy nó còn bay nhiều giờ.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Bản đồ bán đảo Malay, vệt bay đổi hướng rõ sang phía tây, vòng sóng vệ tinh lan xuống nam Ấn Độ Dương.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 3: Bản đồ bán đảo Malay, vệt bay đổi hướng rõ sang phía tây, vòng sóng vệ tinh lan xuống nam Ấn Độ Dương.",
+      "start_sec": 19.6,
+      "t_start": 19.6,
+      "end_sec": 27.4,
+      "t_end": 27.4,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 4,
+      "section": "Mảnh vỡ ở Réunion",
+      "narration_display": "Năm 2015, mảnh flaperon ở Réunion được xác nhận; xác và hộp đen chưa tìm thấy.",
+      "narration_tts": "Năm hai nghìn mười lăm, mảnh fla-pơ-rông ở Rê-u-ni-ông được xác nhận; xác máy bay và hộp đen chưa tìm thấy.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Mảnh cánh máy bay minh họa trên bãi biển Réunion, hồ sơ xác nhận đóng dấu, ô hộp đen để trống.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 4: Mảnh cánh máy bay minh họa trên bãi biển Réunion, hồ sơ xác nhận đóng dấu, ô hộp đen để trống.",
+      "start_sec": 27.4,
+      "t_start": 27.4,
+      "end_sec": 35.2,
+      "t_end": 35.2,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 5,
+      "section": "Nguyên nhân chưa xác định",
+      "narration_display": "Báo cáo năm 2018 không xác định nguyên nhân; tới 19/12/2026 chưa thấy xác, đáp án dưới biển.",
+      "narration_tts": "Báo cáo năm hai nghìn mười tám không xác định nguyên nhân; tới mười chín tháng mười hai chưa thấy xác, đáp án vẫn dưới đáy biển.",
+      "visual": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Trang báo cáo điều tra Malaysia với dòng nguyên nhân để trống, cảnh chuyển xuống đáy biển tối, tia quét sonar lướt qua rồi tắt dứt khoát.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây. Cảnh beat 5: Trang báo cáo điều tra Malaysia với dòng nguyên nhân để trống, cảnh chuyển xuống đáy biển tối, tia quét sonar lướt qua rồi tắt dứt khoát.",
+      "start_sec": 35.2,
+      "t_start": 35.2,
+      "end_sec": 45.2,
+      "t_end": 45.2,
+      "duration_sec": 10.0
+    }
+  ],
+  "full_script": "12 năm sau, tìm kiếm đáy biển MH370 nối lại ngày 6/12/2026, ngắt quãng 60 ngày. Ngày 8/3/2014, máy bay chở 239 người mất liên lạc khoảng 38 phút sau cất cánh. Radar quân sự thấy máy bay lệch tây qua bán đảo Malay; vệ tinh cho thấy nó bay nhiều giờ. Năm 2015, mảnh flaperon ở Réunion được xác nhận; xác và hộp đen chưa tìm thấy. Báo cáo năm 2018 không xác định nguyên nhân; tới 19/12/2026 chưa thấy xác, đáp án dưới biển.",
+  "full_script_tts": "Mười hai năm sau, tìm kiếm đáy biển em-ách ba bảy mươi nối lại ngày sáu tháng mười hai, ngắt quãng sáu mươi ngày. Ngày tám tháng ba năm hai nghìn mười bốn, máy bay chở hai trăm ba mươi chín người mất liên lạc khoảng ba mươi tám phút sau cất cánh. Ra-đa quân sự thấy máy bay lệch tây qua bán đảo Ma-lay; vệ tinh cho thấy nó còn bay nhiều giờ. Năm hai nghìn mười lăm, mảnh fla-pơ-rông ở Rê-u-ni-ông được xác nhận; xác máy bay và hộp đen chưa tìm thấy. Báo cáo năm hai nghìn mười tám không xác định nguyên nhân; tới mười chín tháng mười hai chưa thấy xác, đáp án vẫn dưới đáy biển.",
+  "hook_title": "12 năm sau, người ta lại xuống đáy biển tìm MH370.",
+  "written_by": "writer",
+  "ref": "Research #13167 (19/12/2026), dossier:ky_an_chau_a_mh370_short_01; rules_movie_life v3.34/M-22",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.34 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "brief_from": "research",
+  "brief_task_id": "13167",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập trước khi đăng. Tính tới 19/12/2026 chưa có thông báo tìm thấy xác máy bay.",
+  "compliance_notes": [
+    "M-22: Short 18-45s, hook đầu, không câu hỏi cuối, kết dứt khoát, Mute-Test, bỏ cta_cue/shorts_candidates",
+    "Kỳ Án: dossier research duyệt ĐẠT trước khi viết; không thuyết âm mưu, không buộc tội cá nhân, tôn trọng 239 người, không hình nạn nhân/gia đình đau buồn, không khẳng định vị trí rơi chính xác, không nhắc tên kênh khác."
+  ],
+  "qa_check": {
+    "gate1": "check_script.py",
+    "gate2": "narration_tts không chữ số thô",
+    "gate3": "kiểm tay",
+    "gate4": "section 2-7 từ, Short không chapters",
+    "gate5": "glossary có tts",
+    "gate6": "sources+fact_check_sources đủ 2 báo độc lập + nguồn chính thức ATSB/báo cáo Malaysia 2018, chỉ mốc dossier",
+    "gate7_8_9": "dossier ĐẠT, kiểm trùng 30 ngày theo research, không thuyết âm mưu/buộc tội",
+    "gate10": "SHA-256 raw bytes qua check_script.py --report",
+    "mute_test": "visual_prompt hành động/đạo cụ/nhãn khớp lời kể từng beat"
+  }
+}

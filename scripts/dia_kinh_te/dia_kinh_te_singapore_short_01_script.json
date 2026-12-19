@@ -1,0 +1,173 @@
+{
+  "title": "Singapore giàu không tài nguyên",
+  "series": "Địa Kinh Tế",
+  "episode": "Short 01",
+  "ep_id": "dia_kinh_te_singapore_short_01",
+  "format": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp.",
+  "duration_sec": 43.6,
+  "duration_target_s": 44,
+  "target_word_count": 118,
+  "actual_word_count": 118,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS quangminh",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Singapore — Economy",
+      "url": "https://www.britannica.com/place/Singapore/Economy",
+      "note": "Kinh tế Singapore dựa vào cảng, thương mại, tài chính, sản xuất và dịch vụ; vị trí ở eo biển Malacca. Kịch bản giữ định tính, không chốt số liệu GDP/thứ hạng, research kiểm."
+    },
+    {
+      "type": "reference",
+      "publisher": "World Bank",
+      "title": "Singapore Overview",
+      "url": "https://www.worldbank.org/en/country/singapore/overview",
+      "note": "Bối cảnh đảo quốc thu nhập cao, trung tâm thương mại/tài chính. Không dùng số cụ thể trong narration."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098 (19/12/2026)",
+      "note": "Slot mục tiêu 21/12 17:30, HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Singapore — Economy",
+      "url": "https://www.britannica.com/place/Singapore/Economy",
+      "note": "Kinh tế Singapore dựa vào cảng, thương mại, tài chính, sản xuất và dịch vụ; vị trí ở eo biển Malacca. Kịch bản giữ định tính, không chốt số liệu GDP/thứ hạng, research kiểm."
+    },
+    {
+      "type": "reference",
+      "publisher": "World Bank",
+      "title": "Singapore Overview",
+      "url": "https://www.worldbank.org/en/country/singapore/overview",
+      "note": "Bối cảnh đảo quốc thu nhập cao, trung tâm thương mại/tài chính. Không dùng số cụ thể trong narration."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098 (19/12/2026)",
+      "note": "Slot mục tiêu 21/12 17:30, HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Singapore",
+      "original": "Singapore",
+      "tts": "Sin-ga-po"
+    },
+    {
+      "name": "Malacca",
+      "original": "Malacca",
+      "tts": "Ma-lắc-ca"
+    }
+  ],
+  "narration_tts": "Không dầu mỏ, không đất rộng, sao Singapore giàu? Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương. Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó. Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại. Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên. Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Không dầu không đất",
+      "narration_display": "Không dầu mỏ, không đất rộng, sao Singapore giàu?",
+      "narration_tts": "Không dầu mỏ, không đất rộng, sao Singapore giàu?",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 1: Bản đồ sơ đồ Đông Nam Á thu phóng vào đảo Singapore nhỏ ở đầu bán đảo Mã Lai; nhãn lớn: KHÔNG DẦU, KHÔNG ĐẤT RỘNG.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 1: Bản đồ địa chính trị vector Đông Nam Á, camera đẩy nhanh vào đảo Singapore ở đầu bán đảo Mã Lai, chuyển mượt sang tranh 2.5D điện ảnh đảo/cảng Singapore thật parallax; nhãn overlay tách nền: KHÔNG DẦU, KHÔNG ĐẤT RỘNG.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 3.3,
+      "t_end": 3.3,
+      "duration_sec": 3.3
+    },
+    {
+      "beat": 2,
+      "section": "Cửa ngõ eo biển",
+      "narration_display": "Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương.",
+      "narration_tts": "Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 2: Sơ đồ hai đại dương, dòng tàu hàng chạy qua eo biển Malacca và dừng tại chấm Singapore phát sáng.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 2: Bản đồ địa chính trị vector hai đại dương, tuyến hàng hải Malacca vẽ nét chạy qua eo biển, điểm Singapore phát sáng; lồng tranh 2.5D điện ảnh tàu hàng thật trên biển parallax, không dựng tàu bằng khối hộp.",
+      "start_sec": 3.3,
+      "t_start": 3.3,
+      "end_sec": 11.4,
+      "t_end": 11.4,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 3,
+      "section": "Cảng biến vị trí",
+      "narration_display": "Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó.",
+      "narration_tts": "Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 3: Cần cẩu cảng nâng container, các biểu tượng kho, ngân hàng, đồng hồ lần lượt bật sáng quanh đảo.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 3: Tranh 2.5D điện ảnh cảng container Singapore thật, cần cẩu và tàu hàng có chiều sâu ánh sáng, camera trượt parallax; overlay vector lần lượt: CẢNG, KHO BÃI, TÀI CHÍNH, ĐÚNG GIỜ.",
+      "start_sec": 11.4,
+      "t_start": 11.4,
+      "end_sec": 19.2,
+      "t_end": 19.2,
+      "duration_sec": 7.8
+    },
+    {
+      "beat": 4,
+      "section": "Thể chế giữ niềm tin",
+      "narration_display": "Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại.",
+      "narration_tts": "Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 4: Sơ đồ ba cột LUẬT RÕ, BỘ MÁY GỌN, NGƯỜI GIỎI dựng lên như trụ đỡ dưới tòa nhà tài chính.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 4: Tranh 2.5D điện ảnh skyline tài chính Singapore lúc chạng vạng parallax, tiền cảnh dòng người/văn phòng mờ sâu; overlay vector ba nhãn LUẬT RÕ, BỘ MÁY GỌN, NGƯỜI GIỎI, không dựng trụ/tòa nhà bằng khối hộp.",
+      "start_sec": 19.2,
+      "t_start": 19.2,
+      "end_sec": 28.8,
+      "t_end": 28.8,
+      "duration_sec": 9.6
+    },
+    {
+      "beat": 5,
+      "section": "Thiếu thốn thành kỷ luật",
+      "narration_display": "Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên.",
+      "narration_tts": "Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 5: Đảo nhỏ được chia ô quy hoạch, vòng tuần hoàn nước khép kín, biểu tượng bộ não phát sáng trên cao.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 5: Tranh 2.5D điện ảnh quy hoạch đô thị và hồ chứa nước Singapore nhìn từ trên cao parallax, lớp bản đồ vector quy hoạch phủ mờ dần; overlay: TỪNG MÉT VUÔNG, CHẤT XÁM.",
+      "start_sec": 28.8,
+      "t_start": 28.8,
+      "end_sec": 36.9,
+      "t_end": 36.9,
+      "duration_sec": 8.1
+    },
+    {
+      "beat": 6,
+      "section": "Tài nguyên là vị trí",
+      "narration_display": "Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin.",
+      "narration_tts": "Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin.",
+      "visual": "Short dọc 9:16 1080x1920, bản đồ/sơ đồ địa kinh tế động, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ sơ đồ không vẽ biên giới tranh chấp. Cảnh beat 6: Camera kéo xa: đảo nhỏ phát sáng giữa dòng tàu đông đúc hai đại dương; nhãn chốt: TÀI NGUYÊN LÀ VỊ TRÍ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp. Cảnh beat 6: Camera kéo xa trên bản đồ địa chính trị vector: Singapore phát sáng giữa tuyến Malacca đông tàu, tranh 2.5D cảng biển điện ảnh ở tiền cảnh; nhãn overlay chốt: TÀI NGUYÊN LÀ VỊ TRÍ.",
+      "start_sec": 36.9,
+      "t_start": 36.9,
+      "end_sec": 43.6,
+      "t_end": 43.6,
+      "duration_sec": 6.7
+    }
+  ],
+  "full_script": "Không dầu mỏ, không đất rộng, sao Singapore giàu? Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương. Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó. Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại. Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên. Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin.",
+  "full_script_tts": "Không dầu mỏ, không đất rộng, sao Singapore giàu? Vì đảo quốc này nằm ngay cửa ngõ eo biển Malacca, tuyến hàng hải nối Ấn Độ Dương với Thái Bình Dương. Tàu qua đây cần cảng, kho bãi, tài chính và giấy tờ đúng giờ. Singapore bán tất cả những thứ đó. Vị trí chỉ là vé vào cửa. Luật lệ dự đoán được, bộ máy gọn và lao động được đào tạo mới giữ tiền ở lại. Thiếu đất, thiếu nước ngọt buộc họ quy hoạch từng mét vuông và đầu tư chất xám thay vì đào tài nguyên. Tài nguyên của Singapore là vị trí của nó, và cách họ biến vị trí thành niềm tin.",
+  "hook_title": "Không dầu mỏ, không đất rộng, sao Singapore giàu?",
+  "written_by": "writer",
+  "ref": "brief #13368",
+  "style": "Short dọc 9:16 1080x1920, Làn A2 v335_geo_doc Địa Kinh Tế (rules_movie_life v3.35, kế thừa v3.36): Bản đồ Địa Chính Trị + Tranh 2.5D điện ảnh Johnny Harris/Vox — bản đồ địa chính trị/tuyến hàng hải vector 2D sắc nét (geopolitics-chokepoint/geohistory-map-chronicle/dayone-docu-essay) kết hợp tranh/ảnh minh họa 2.5D điện ảnh chi tiết không chữ dính nền, chiều sâu ánh sáng + parallax camera, phụ đề 2–3 chữ, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, không slideshow tĩnh, rút khỏi Làn A khối hộp: cấm Box/Cylinder/Cone/Sphere dựng đảo/tàu/nhà, cấm vẽ tranh nền PIL/Canvas, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Bản đồ không vẽ biên giới tranh chấp.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13368,
+  "disclaimer": "Bản đồ sơ đồ minh họa, không vẽ biên giới tranh chấp. HOLD Public.",
+  "compliance_notes": "Không chốt số liệu kinh tế cụ thể; khẳng định định tính về vị trí cảng và thể chế. Sửa #13459: format/style/visual theo Làn A2 v335_geo_doc rules_movie_life v3.35/v3.36, narration/timing giữ nguyên bản research đã đạt lời/fact.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true
+  }
+}

@@ -6,6 +6,7 @@ import argparse
 import difflib
 import json
 import math
+from fractions import Fraction
 import os
 import re
 import subprocess
@@ -2816,6 +2817,16 @@ def assess_waveform_silence(
     }
 
 
+def _within_video_frame(duration: object, expected: float, rate: object) -> bool:
+    """A continuous audio plan can end between two decoded video frames."""
+    try:
+        fps = Fraction(str(rate))
+        delta = abs(Fraction(str(duration)) - Fraction(str(expected)))
+    except (ValueError, ZeroDivisionError):
+        return False
+    return fps > 0 and delta * fps <= 1
+
+
 def self_review_render(
     mp4_path: Path,
     expected_resolution: str,
@@ -2868,27 +2879,16 @@ def self_review_render(
                 errors.append(f"Video track frame count: got {v.get('nb_frames')}, expected {expected_video_frames}")
             if expected_duration_sec is not None:
                 track_duration = v.get("duration")
-                if track_duration in (None, "N/A"):
+                rate = v.get("r_frame_rate") or v.get("fps")
+                if not _within_video_frame(track_duration, expected_duration_sec, rate):
                     errors.append(f"Video track duration: got {track_duration}s, expected {expected_duration_sec}s")
-                else:
-                    td = float(track_duration)
-                    if abs(td - expected_duration_sec) > 0.001:
-                        v_fps = v.get("fps")
-                        if (
-                            str(v.get("nb_frames")) == str(expected_video_frames)
-                            and v_fps
-                            and float(v_fps) > 0
-                            and abs(td - expected_video_frames / float(v_fps)) <= 0.001
-                            and abs(td - expected_duration_sec) < 1.0 / float(v_fps)
-                        ):
-                            warnings.append(
-                                f"Video track duration quantization (<1 frame): got {track_duration}s "
-                                f"({expected_video_frames} frames @ {v_fps}fps), expected {expected_duration_sec}s"
-                            )
-                        else:
-                            errors.append(
-                                f"Video track duration: got {track_duration}s, expected {expected_duration_sec}s"
-                            )
+                elif float(track_duration) != expected_duration_sec:
+                    delta = abs(Fraction(str(track_duration)) - Fraction(str(expected_duration_sec)))
+                    offset = "=1" if delta * Fraction(str(rate)) == 1 else "<1"
+                    warnings.append(
+                        f"Video track duration quantization ({offset} frame): got {track_duration}s "
+                        f"at {rate} fps, expected {expected_duration_sec}s"
+                    )
 
     if not a:
         errors.append("Missing audio stream")

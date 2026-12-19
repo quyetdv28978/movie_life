@@ -1,0 +1,164 @@
+{
+  "title": "Ngôi sao lớn nhất nuốt tới đâu",
+  "series": "Quy Mô Vũ Trụ",
+  "episode": "Short 01",
+  "ep_id": "quy_mo_vu_tru_sao_lon_nhat_short_01",
+  "format": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "duration_sec": 44.7,
+  "duration_target_s": 44.7,
+  "target_word_count": 111,
+  "actual_word_count": 111,
+  "beats_count": 6,
+  "tts_voice": "ZeroTTS giahuy",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát"
+  ],
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "The Astrophysical Journal",
+      "title": "Fok et al. 2012, ApJ 760, 65 — ước tính bán kính Stephenson 2-18 khoảng 2.150 R☉",
+      "note": "Ước tính cũ, suy từ độ sáng/nhiệt độ ở khoảng cách giả định; research chốt ở phiếu #13459. Kịch bản chỉ dùng có điều kiện 'theo ước tính lớn nhất thường được trích dẫn'."
+    },
+    {
+      "type": "reference",
+      "title": "Siebert et al. 2026 — ước tính bán kính Stephenson 2-18 khoảng 1.840 R☉ (research chốt, phiếu #13459)",
+      "note": "Khoảng dao động rộng khoảng 1.480–2.150 R☉; ở 1.840 R☉ (khoảng 8,6 AU) bề mặt chưa qua quỹ đạo Sao Thổ (khoảng 9,5 AU); tư cách thành viên cụm Stephenson 2 còn tranh luận. Không khẳng định kỷ lục tuyệt đối."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098; research trả sửa #13459 (19/12/2026)",
+      "note": "HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "The Astrophysical Journal",
+      "title": "Fok et al. 2012, ApJ 760, 65 — ước tính bán kính Stephenson 2-18 khoảng 2.150 R☉",
+      "note": "Ước tính cũ, suy từ độ sáng/nhiệt độ ở khoảng cách giả định; research chốt ở phiếu #13459. Kịch bản chỉ dùng có điều kiện 'theo ước tính lớn nhất thường được trích dẫn'."
+    },
+    {
+      "type": "reference",
+      "title": "Siebert et al. 2026 — ước tính bán kính Stephenson 2-18 khoảng 1.840 R☉ (research chốt, phiếu #13459)",
+      "note": "Khoảng dao động rộng khoảng 1.480–2.150 R☉; ở 1.840 R☉ (khoảng 8,6 AU) bề mặt chưa qua quỹ đạo Sao Thổ (khoảng 9,5 AU); tư cách thành viên cụm Stephenson 2 còn tranh luận. Không khẳng định kỷ lục tuyệt đối."
+    },
+    {
+      "type": "brief",
+      "title": "Phiếu #13368 phát lại #13098; research trả sửa #13459 (19/12/2026)",
+      "note": "HOLD Public, Quyết duyệt từng tập."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Stephenson",
+      "original": "Stephenson 2-18",
+      "tts": "Xti-ven-sơn hai mười tám"
+    }
+  ],
+  "narration_tts": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ. Ứng viên là Stephenson hai mười tám, một sao siêu khổng lồ đỏ rất xa. Ước tính cũ: bán kính gấp khoảng hai nghìn một trăm năm mươi lần Mặt Trời. Ước tính mới: khoảng một nghìn tám trăm bốn mươi lần. Ở ước tính lớn nhất, bề mặt vươn qua quỹ đạo Sao Thổ; ở ước tính mới, nó chưa tới vòng quỹ đạo ấy. Khoảng dao động rất rộng: khoảng cách, bụi che và tư cách thành viên cụm sao đều còn tranh luận. Dù lấy ước tính nào, Mặt Trời của ta cũng chỉ là một chấm trong bức tranh này.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Theo ước tính lớn nhất",
+      "narration_display": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ.",
+      "narration_tts": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Hệ Mặt Trời sơ đồ: quả cầu sao đỏ khổng lồ phình ra từ tâm, vòng bề mặt mờ điều kiện vươn qua quỹ đạo Sao Thổ; nhãn overlay: THEO ƯỚC TÍNH LỚN NHẤT — NUỐT QUA SAO THỔ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Hệ Mặt Trời sơ đồ: quả cầu sao đỏ khổng lồ phình ra từ tâm, vòng bề mặt mờ điều kiện vươn qua quỹ đạo Sao Thổ; nhãn overlay: THEO ƯỚC TÍNH LỚN NHẤT — NUỐT QUA SAO THỔ.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 6.9,
+      "t_end": 6.9,
+      "duration_sec": 6.9
+    },
+    {
+      "beat": 2,
+      "section": "Ứng viên kỷ lục",
+      "narration_display": "Ứng viên là Stephenson 2-18, một sao siêu khổng lồ đỏ rất xa.",
+      "narration_tts": "Ứng viên là Stephenson hai mười tám, một sao siêu khổng lồ đỏ rất xa.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Sao đỏ khổng lồ giữa trường sao, thẻ tên STEPHENSON 2-18 hiện cạnh, dấu hỏi nhỏ bên cạnh thẻ.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Sao đỏ khổng lồ giữa trường sao, thẻ tên STEPHENSON 2-18 hiện cạnh, dấu hỏi nhỏ bên cạnh thẻ.",
+      "start_sec": 6.9,
+      "t_start": 6.9,
+      "end_sec": 12.4,
+      "t_end": 12.4,
+      "duration_sec": 5.5
+    },
+    {
+      "beat": 3,
+      "section": "Bán kính khó tin",
+      "narration_display": "Ước tính cũ: bán kính gấp khoảng 2.150 lần Mặt Trời. Ước tính mới: khoảng 1.840 lần.",
+      "narration_tts": "Ước tính cũ: bán kính gấp khoảng hai nghìn một trăm năm mươi lần Mặt Trời. Ước tính mới: khoảng một nghìn tám trăm bốn mươi lần.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Thanh so sánh hai mức: chấm Mặt Trời nhỏ xíu, thanh dài nhãn khoảng 2.150 lần (ước tính cũ) và thanh ngắn hơn nhãn khoảng 1.840 lần (ước tính mới hơn), chỉ hình không đọc số thô.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Thanh so sánh hai mức: chấm Mặt Trời nhỏ xíu, thanh dài nhãn khoảng 2.150 lần (ước tính cũ) và thanh ngắn hơn nhãn khoảng 1.840 lần (ước tính mới hơn), chỉ hình không đọc số thô.",
+      "start_sec": 12.4,
+      "t_start": 12.4,
+      "end_sec": 22.2,
+      "t_end": 22.2,
+      "duration_sec": 9.8
+    },
+    {
+      "beat": 4,
+      "section": "Đổi sang quỹ đạo",
+      "narration_display": "Ở ước tính lớn nhất, bề mặt vươn qua quỹ đạo Sao Thổ; ở ước tính mới, nó chưa tới vòng quỹ đạo ấy.",
+      "narration_tts": "Ở ước tính lớn nhất, bề mặt vươn qua quỹ đạo Sao Thổ; ở ước tính mới, nó chưa tới vòng quỹ đạo ấy.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Vòng quỹ đạo Sao Thổ quanh tâm, hai vòng bề mặt sao: vòng lớn nhất tràn qua quỹ đạo Sao Thổ, vòng mới hơn dừng trước vòng quỹ đạo ấy; nhãn: LỚN NHẤT / MỚI HƠN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Vòng quỹ đạo Sao Thổ quanh tâm, hai vòng bề mặt sao: vòng lớn nhất tràn qua quỹ đạo Sao Thổ, vòng mới hơn dừng trước vòng quỹ đạo ấy; nhãn: LỚN NHẤT / MỚI HƠN.",
+      "start_sec": 22.2,
+      "t_start": 22.2,
+      "end_sec": 30.9,
+      "t_end": 30.9,
+      "duration_sec": 8.7
+    },
+    {
+      "beat": 5,
+      "section": "Số đo còn tranh luận",
+      "narration_display": "Khoảng dao động rất rộng: khoảng cách, bụi che và tư cách thành viên cụm sao đều còn tranh luận.",
+      "narration_tts": "Khoảng dao động rất rộng: khoảng cách, bụi che và tư cách thành viên cụm sao đều còn tranh luận.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Lớp bụi mờ che trước sao, thước đo dao động rộng, cụm sao nền nhấp nháy dấu hỏi; nhãn: KHOẢNG DAO ĐỘNG RỘNG — CÒN TRANH LUẬN.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 5: Lớp bụi mờ che trước sao, thước đo dao động rộng, cụm sao nền nhấp nháy dấu hỏi; nhãn: KHOẢNG DAO ĐỘNG RỘNG — CÒN TRANH LUẬN.",
+      "start_sec": 30.9,
+      "t_start": 30.9,
+      "end_sec": 38.2,
+      "t_end": 38.2,
+      "duration_sec": 7.3
+    },
+    {
+      "beat": 6,
+      "section": "Mặt Trời thành chấm",
+      "narration_display": "Dù lấy ước tính nào, Mặt Trời của ta cũng chỉ là một chấm trong bức tranh này.",
+      "narration_tts": "Dù lấy ước tính nào, Mặt Trời của ta cũng chỉ là một chấm trong bức tranh này.",
+      "visual": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Zoom ra cực xa: sao đỏ chiếm trọn khung, chấm Mặt Trời bé xíu nhấp nháy ở góc; nhãn chốt.",
+      "visual_prompt": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 6: Zoom ra cực xa: sao đỏ chiếm trọn khung, chấm Mặt Trời bé xíu nhấp nháy ở góc; nhãn chốt.",
+      "start_sec": 38.2,
+      "t_start": 38.2,
+      "end_sec": 44.7,
+      "t_end": 44.7,
+      "duration_sec": 6.5
+    }
+  ],
+  "full_script": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ. Ứng viên là Stephenson 2-18, một sao siêu khổng lồ đỏ rất xa. Ước tính cũ: bán kính gấp khoảng 2.150 lần Mặt Trời. Ước tính mới: khoảng 1.840 lần. Ở ước tính lớn nhất, bề mặt vươn qua quỹ đạo Sao Thổ; ở ước tính mới, nó chưa tới vòng quỹ đạo ấy. Khoảng dao động rất rộng: khoảng cách, bụi che và tư cách thành viên cụm sao đều còn tranh luận. Dù lấy ước tính nào, Mặt Trời của ta cũng chỉ là một chấm trong bức tranh này.",
+  "full_script_tts": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ. Ứng viên là Stephenson hai mười tám, một sao siêu khổng lồ đỏ rất xa. Ước tính cũ: bán kính gấp khoảng hai nghìn một trăm năm mươi lần Mặt Trời. Ước tính mới: khoảng một nghìn tám trăm bốn mươi lần. Ở ước tính lớn nhất, bề mặt vươn qua quỹ đạo Sao Thổ; ở ước tính mới, nó chưa tới vòng quỹ đạo ấy. Khoảng dao động rất rộng: khoảng cách, bụi che và tư cách thành viên cụm sao đều còn tranh luận. Dù lấy ước tính nào, Mặt Trời của ta cũng chỉ là một chấm trong bức tranh này.",
+  "hook_title": "Theo ước tính lớn nhất, đặt ngôi sao này vào hệ Mặt Trời, nó nuốt qua cả Sao Thổ.",
+  "written_by": "writer",
+  "ref": "brief #13368",
+  "style": "Short dọc 9:16 1080x1920, so sánh quy mô vũ trụ động motion 2D chuyển động liên tục, đổi cảnh rõ từng beat, Mute-Test tắt tiếng vẫn hiểu, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "brief_from": "agy (phát lại brief scout)",
+  "brief_task_id": 13368,
+  "disclaimer": "So sánh quy mô minh họa; số đo sao là ước tính còn tranh luận. HOLD Public.",
+  "compliance_notes": "Sửa #13459: hook/beat 4 điều kiện hóa theo ước tính lớn nhất (Fok et al. 2012, khoảng 2.150 R☉); ước tính mới hơn Siebert et al. 2026 khoảng 1.840 R☉ chưa qua quỹ đạo Sao Thổ; khoảng dao động và tranh luận khoảng cách/bụi/thành viên cụm ghi trong narration; không khẳng định kỷ lục tuyệt đối. Sửa #13505: đồng bộ beats[].visual khớp visual_prompt (điều kiện hóa hai mức ước tính) và timing từng beat nhất quán start/end/duration, nhịp đọc đều khoảng 2,75 từ TTS/giây, tổng 44,7 giây; narration/fact/nguồn/giọng giữ nguyên.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true,
+    "timing_consistent": true,
+    "visual_synced_with_visual_prompt": true
+  }
+}

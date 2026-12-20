@@ -149,6 +149,38 @@ def original_prop(kind,label,t,u,cfg):
         dot(x-64,y-35,5,ink)
         arc(x-126,y-42,46,114,-25,160,'#b2b3ca',18)
         arc(x-111,y-13,53,41,18,175,cream,8)
+    elif kind=='phone':
+        rect(x-63,y-118,126,234,ink,18)
+        rect(x-56,y-110,112,215,blue,14)
+        rect(x-20,y-105,40,7,dark,3)
+        text(x,y-65,'23:48',24,cream)
+        for j in range(3):
+            h=y-26+j*39+4*sin(4*t+j)
+            rect(x-47,h,94,31,cream,7)
+            dot(x-32,h+15,8,[red,gold,mint][j])
+            for k in range(2):
+                rect(x-17,h+10+k*7,53-12*k,3,blue)
+    elif kind in ('pillow','reading','bookmark'):
+        if kind=='pillow':
+            rect(x-103,y-81,206,167,mint,32)
+            rect(x-96,y-74,192,153,'#cce7d3',29)
+            y-=30*(1-ease(u*2))
+        if kind=='reading':
+            y+=48*(1-ease(u*2))
+        rect(x-84,y-52,168,119,red,6)
+        for side in (-1,1):
+            def page(a,b):
+                return x+side*a,y+b
+            poly([page(0,-47),page(38,-60),page(78,-60),
+                  page(78,52),page(38,52),page(0,62)],cream if side==1 else amber)
+            for j in range(6):
+                h=-32+j*13
+                stroke([page(12,h+4),page(39,h),page(66,h)],'#ab7756',2)
+        stroke([(x,y-46),(x,y+60)],'#b88156',2)
+        if kind=='bookmark':
+            h=y-60+44*ease(u*2)
+            poly([(x+44,y-65),(x+60,y-65),(x+60,h+51),
+                  (x+52,h+43),(x+44,h+51)],red)
     elif kind=='book':
         rect(296,y-117,178,242,'#e9bf79',6)
         rect(287,y-124,178,242,cream,5)

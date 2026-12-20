@@ -286,7 +286,7 @@ else:
             "-vf",
             "ass=sub.ass",
             "-af",
-            "volume=1.05dB,alimiter=limit=0.82:level=false:latency=true",
+            "volume=2.54dB,alimiter=limit=0.79:level=false:latency=true",
             "-c:v",
             "libx264",
             "-preset",

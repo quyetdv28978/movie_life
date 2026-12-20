@@ -56,5 +56,22 @@
       "bookmark",
       "Trang tiếp theo"
     ]
-  ]
+  ],
+  "short_captions": {
+    "5": [
+      "Đổi thứ bạn thấy đầu tiên."
+    ],
+    "10": [
+      "bạn phải cầm sách lên."
+    ],
+    "11": [
+      "Đọc một trang,"
+    ],
+    "12": [
+      "đánh dấu chỗ dừng"
+    ],
+    "14": [
+      "đã trong tầm tay."
+    ]
+  }
 }

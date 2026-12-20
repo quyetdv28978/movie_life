@@ -67,3 +67,24 @@ class EpisodeTest(unittest.TestCase):
         for change in [dict(moves=[[540,541]]), dict(wrap={'0':['Khác']})]:
             with self.assertRaises(ValueError):
                 self.load(**change)
+
+    def test_atomic_reading_time(self):
+        cfg = dict(self.cfg, ep_id='atomic_habits')
+        source = dict(self.source, cue_frames=[0, 66, 540],
+                      captions=[['1234567890'], ['B'], ['C']])
+        with self.assertRaisesRegex(ValueError, 'Unreadable'):
+            timing.prepare(source, cfg)
+        source['cue_frames'][1] = 67
+        timing.prepare(source, cfg)
+        source['captions'][1] = ['x'*28]
+        with self.assertRaisesRegex(ValueError, 'Unreadable'):
+            timing.prepare(source, cfg)
+
+    def test_atomic_omissions_only(self):
+        cfg = dict(self.cfg, ep_id='atomic_habits')
+        source = dict(self.source, captions=[['Hãy đổi thứ bạn thấy.'], ['B']])
+        for text in ['Đổi thấy bạn.', 'Đổi điều bạn thấy.']:
+            with self.assertRaisesRegex(ValueError, 'Changed words'):
+                timing.prepare(source, dict(cfg, short_captions={'0': [text]}))
+        plan = timing.prepare(source, dict(cfg, short_captions={'0': ['Đổi thứ bạn thấy.']}))
+        self.assertEqual(plan['captions'][0], ['Đổi thứ bạn thấy.'])

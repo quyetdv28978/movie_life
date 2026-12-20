@@ -70,14 +70,31 @@ def prepare(source, cfg):
         lines[int(index)] = cue
     if len(times) != len(lines) or not set(plan['cuts'][:-1]).issubset(times):
         raise ValueError("Cue count or scene alignment mismatch")
+    short = cfg.get('short_captions', {})
+    for index, cue in short.items():
+        if (cfg['ep_id'] != 'atomic_habits' or index not in {str(i) for i in range(len(lines))}
+                or index in cfg.get('wrap', {})):
+            raise ValueError('Invalid short caption index')
+        lines[int(index)] = cue
     rates = []
     for i, (a,b) in enumerate(zip(times,times[1:]+[plan['cuts'][-1]])):
         cue = lines[i]
         if not isinstance(cue, list) or not cue or any(not v.strip() or len(v.splitlines()) != 1 for v in cue):
             raise ValueError('Invalid caption')
         text = ' '.join(cue)
-        if text != ' '.join(source['captions'][i]):
+        original = ' '.join(source['captions'][i])
+        if str(i) in short:
+            # Only omit words. Keep the narration and its anchors intact.
+            words = iter(re.findall(r'\w+', original.casefold()))
+            shown = re.findall(r'\w+', text.casefold())
+            if not shown or any(word not in words for word in shown):
+                raise ValueError(f"Changed words in cue {i}")
+        elif text != original:
             raise ValueError(f"Changed words in cue {i}")
+        if cfg['ep_id'] == 'atomic_habits':
+            required_frames = 4 * len(''.join(text.split())) + 27  # 60 fps, 15 chars/s + 450 ms
+            if b-a < required_frames or max(map(len, cue)) > 27:
+                raise ValueError(f"Unreadable cue {i} at frame {a}")
         if b<=a or len(cue)>2 or max(map(len,cue))>28 or len(text)*FPS>21*(b-a):
             raise ValueError(f"Unreadable cue {i} at frame {a}")
         rates.append(round(len(text)*FPS/(b-a), 3))

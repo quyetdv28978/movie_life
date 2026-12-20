@@ -1,0 +1,1 @@
+docker run -i --rm --network none --memory 1g --cpus 1 --read-only --cap-drop ALL --user "$(id -u):$(id -g)" -v "$PWD/sc:/sc:ro" -v "$PWD/mesh:/out" -v "${NODE_BINARY:?Set NODE_BINARY to the Docker host node path}":/node:ro vps-py312-job /node /sc/bin/sculta.mjs "$@"

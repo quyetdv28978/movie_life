@@ -123,6 +123,8 @@ def host(t,level):
     oval(cx,cy,20,10,peach)
     stroke([(cx-7,cy-1),(cx-13,cy-12)],peach,8)
     dot(cx-13,cy-12,4,peach)
+    return layer
+
 def pages(t):
     poly([(50,541),(172,548),(288,542),(311,608),(164,616),(33,603)],'#452028')
     for side in [-1,1]:
@@ -238,6 +240,103 @@ def prop(i,t,u,cfg):
     text(390,485,label,17,cream,False,196)
 
 
+def bedroom(i,t,u,cfg,head):
+    # Keep the narrator visible above a close view of the bed.
+    portrait=head.resize((218,202),Image.Resampling.LANCZOS)
+    rect(0,115,540,520,'#173842')
+    rect(33,133,113,110,'#132736',8)
+    dot(81,180,27,amber)
+    dot(93,173,25,'#132736')
+    for a,b in [(51,157),(123,198),(112,148)]:dot(a,b,2,cream)
+    rect(34,289,405,303,'#713a2d',27)
+    rect(44,299,385,210,'#a45735',21)
+    rect(25,352,423,252,'#f2cd94',32)
+    rect(49,330,375,196,'#609689',36)
+    rect(54,323,365,194,'#c7e8d9',36)
+    for x,s in [(68,1),(404,-1)]:
+        for y,k in [(341,1),(497,-1)]:
+            stroke([(x,y),(x+22*s,y+17*k)],mint,4)
+    rect(24,509,425,115,blue,18)
+    rect(24,505,425,29,mint,10)
+    for x in range(45,440,36):stroke([(x,550),(x,607)],'#306d73',3)
+    lift=ease((t-20.87)/1.42)
+    rest=ease((t-21.47)/.95)
+    cx=228-55*rest
+    cy=188+226*rest
+    if i>=6:
+        cx,cy=228,188
+    rect(cx-57,cy+31,114,71,'#c75732',31)
+    arc(cx-22,cy+24,44,38,0,180,'#e78248',4)
+    im.paste(portrait,(round(2*cx-104),round(2*cy-112)),portrait)
+    if i==3:
+        clean_bed=im.crop((552,444,1014,1050))
+        prop(i,t,u,cfg)
+        panel=im.crop((552,444,1014,1050)).resize((254,332))
+        # Restore the bed beneath the charging diagram.
+        im.paste(clean_bed,(552,444))
+        im.paste(panel,(598,270))
+    if i in (0,2,3):
+        q=ease((t-.26)/.94) if i==0 else ease((t-10.66)/1.18)
+        if i==0 and t>3:q=1-ease((t-3.4)/.85)
+        x=232-315*q
+        rect(x-43,340,86,159,ink,13)
+        rect(x-37,347,74,144,blue,10)
+        text(x,373,'23:48',18,cream)
+        for j,c in enumerate([red,gold,mint]):
+            rect(x-30,397+27*j,60,21,cream,5)
+            dot(x-19,407+27*j,6,c)
+            rect(x-8,404+27*j,31,4,ink)
+        if i==3 or (i==0 and t>4.35):return
+    if i==0:
+        enter=ease((t-.98)/1.05)-ease((t-3)/.75)
+    elif i==2:enter=ease((t-11.34)/.94)
+    else:enter=ease((t-15.28)/1.32)
+    x=234+370*(1-enter)+43*lift
+    y=419-192*lift
+    if i>=6:
+        x,y=234,416
+        rect(30,299,410,274,blue,26)
+    w=112 if i<6 else 175
+    h=73 if i<6 else 110
+    opening=ease((t-16.98)/1.12) if i==4 else 1
+    left=w*opening
+    rect(x-left-6,y-h-4,left+w+12,h*2+13,red,7)
+    for side,width in [(-1,left),(1,w)]:
+        if width<1:continue
+        edge=x+side*width
+        poly([(x,y-h+11),(edge,y-h),(edge,y+h-10),(x,y+h)],cream if side==1 else amber)
+        for j in range(7):
+            a=y-h+29+j*(2*h-45)/7
+            stroke([(x+side*width*.13,a),(x+side*width*.86,a-8)],'#aa7d55',3)
+    if opening<1:
+        rect(x,y-h,w*(1-opening),2*h,red,3)
+    if i==5:
+        grip=ease((t-19.75)/1.14)
+        for s in (-1,1):
+            a=x+s*(w+14+160*(1-grip))
+            b=y+36
+            stroke([(a+s*35,534),(a+s*19,b+34)],'#c75732',40)
+            oval(a,b,21,30,peach)
+            stroke([(a,b),(a-s*32,b-16)],peach,19)
+            dot(a-s*32,b-16,9,peach)
+    if i>=6:
+        turn=ease((t-22.91)/1.13)
+        edge=x+w*cos(pi*turn)
+        rise=45*sin(pi*turn)
+        if 0<turn<1:
+            poly([(x,y-h+11),(edge,y-h-rise),(edge,y+h-10-rise),(x,y+h)],'#fff9e8')
+            for j in range(7):
+                a=y-h+29+j*25
+                stroke([(x,a),(edge,a-rise-8)],'#bd946c',2)
+        mark=ease((t-24.24)/1.05)
+        if mark:
+            b=y-h+mark*153
+            poly([(x+90,y-h),(x+114,y-h),(x+114,b),(x+102,b-14),(x+90,b)],red)
+        text(233,591,'1 TRANG' if i==6 else 'TRANG TIẾP THEO',21,cream)
+        if i==7:
+            stroke([(267,490),(267+62*ease(u*2),490)],red,4)
+
+
 def render(ref, output, plan, artwork, cfg):
     global d, im, drawings
     drawings = artwork
@@ -263,19 +362,29 @@ def render(ref, output, plan, artwork, cfg):
                 im=bg.copy()
                 d=ImageDraw.Draw(im)
                 level=sum(levels[min(len(levels)-1,max(0,f+j))]*(6-abs(j)) for j in range(-5,6))/36
-                host(f/FPS,level)
-                prop(i,f/FPS,(f-start)/(end-start),cfg)
-                if previous is not None and f-start<13:
-                    im.paste(Image.blend(previous,im.crop(area),ease((f-start+1)/14)),area)
-                if f==end-1:
-                    previous=im.crop(area)
-                pages(f/FPS)
+                head=host(f/FPS,level)
+                atomic=cfg['ep_id']=='atomic_habits'
+                if atomic and i!=1:
+                    bedroom(i,f/FPS,(f-start)/(end-start),cfg,head)
+                else:
+                    if atomic:
+                        background=im.crop((550,420,1000,1060))
+                    prop(i,f/FPS,(f-start)/(end-start),cfg)
+                    if atomic:
+                        cover=im.crop((570,466,960,1020)).resize((316,449))
+                        im.paste(background,(550,420))
+                        im.paste(cover,(558,510))
+                    if previous is not None and f-start<13:
+                        im.paste(Image.blend(previous,im.crop(area),ease((f-start+1)/14)),area)
+                    if f==end-1:
+                        previous=im.crop(area)
+                    pages(f/FPS)
                 caption=plan['captions'][bisect.bisect_right(starts,f)-1]
                 for j,v in enumerate(caption):
-                    text(263,700+36*(j-(len(caption)-1)*.5),v,26,cream,False,445)
-                rect(55,781,430,3,'#724536')
-                rect(55,781,430*f/(cuts[-1]-1),3,amber)
-                text(270,826,cfg['footer'],13,amber)
+                    text(236 if atomic else 263,(679 if atomic else 700)+36*(j-(len(caption)-1)*.5),v,26,cream,False,400 if atomic else 445)
+                rect(35 if atomic else 55,738 if atomic else 781,(399 if atomic else 430),3,'#724536')
+                rect(35 if atomic else 55,738 if atomic else 781,(399 if atomic else 430)*f/(cuts[-1]-1),3,amber)
+                text(236 if atomic else 270,762 if atomic else 826,cfg['footer'],13,amber)
                 encoder.stdin.write(im.tobytes())
             print('Beat',i+1,'complete',flush=True)
     if encoder.returncode:

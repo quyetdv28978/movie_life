@@ -291,7 +291,7 @@ def bedroom(i,t,u,cfg,head):
         enter=ease((t-.98)/1.05)-ease((t-3)/.75)
     elif i==2:enter=ease((t-11.34)/.94)
     else:enter=ease((t-15.28)/1.32)
-    x=234+370*(1-enter)+43*lift
+    x=234+442*(1-enter)+43*lift
     y=419-192*lift
     if i>=6:
         x,y=234,416
@@ -313,9 +313,9 @@ def bedroom(i,t,u,cfg,head):
     if i==5:
         grip=ease((t-19.75)/1.14)
         for s in (-1,1):
-            a=x+s*(w+14+160*(1-grip))
+            a=x+s*(w+14+220*(1-grip))
             b=y+36
-            stroke([(a+s*35,534),(a+s*19,b+34)],'#c75732',40)
+            stroke([(a+s*35,534),(a+s*9,b+14)],'#c75732',40)
             oval(a,b,21,30,peach)
             stroke([(a,b),(a-s*32,b-16)],peach,19)
             dot(a-s*32,b-16,9,peach)

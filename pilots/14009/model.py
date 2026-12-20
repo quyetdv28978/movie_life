@@ -1,12 +1,13 @@
 import subprocess
 from math import cos, sin, tau
+from pathlib import Path
 
 
 def export(name, code):
-    open(name + ".pipe", "w").write(name + " = " + code + "\n")
+    Path(name + ".pipe").write_text(name + " = " + code + "\n")
     subprocess.run(
         ["sh", "cli", "eval", "--strict", "--out", "/out/" + name + ".glb"],
-        stdin=open(name + ".pipe"),
+        input=Path(name + ".pipe").read_bytes(),
         check=True,
     )
 

@@ -5,6 +5,7 @@ import subprocess as sp
 import sys
 from functools import lru_cache
 from math import cos, degrees, pi, sin, tau
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -56,7 +57,7 @@ def smooth(t, a, b):
 
 
 def mesh(n):
-    raw = open("mesh/" + n + ".glb", "rb").read()
+    raw = (Path("mesh") / (n + ".glb")).read_bytes()
     k = struct.unpack_from("<I", raw, 12)[0]
     j = json.loads(raw[20 : 20 + k])
 
@@ -93,7 +94,7 @@ parts = {n: mesh(n) for n in ["housing", "ratchet", "spool", "pawl"]}
 
 
 def part(n, x, y, a=0):
-    im, box = parts[n]
+    im, _box = parts[n]
     if a:
         im = im.rotate(-degrees(a), Image.Resampling.BILINEAR, expand=True)
     x, y = round(x - im.width / 2), round(y - im.height / 2)
@@ -126,7 +127,7 @@ def frame(t):
         a = 0.76 * (min(t, 26.3) - 26.3)
     else:
         a = 0.78 * (min(t, 39.55) - 39.55) + 3.5 * (smooth(t, 39.55, 42.5) - 1)
-    phase, title = next(
+    _phase, title = next(
         (i, s)
         for i, s in reversed(
             list(

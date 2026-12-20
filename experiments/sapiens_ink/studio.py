@@ -314,7 +314,7 @@ def bedroom(i,t,u,cfg,head):
             elbow=((sx+a)/2+side*dy*k,(sy+b)/2-side*dx*k)
             stroke([(sx,sy),elbow,(a,b)],'#c75732',30)
             for point in ((sx,sy),elbow):dot(*point,15,'#c75732')
-            hands.append((side,a,b))
+            hands.append((side,elbow,a,b))
     left=w*opening
     rect(x-left-6,y-h-4,left+w+12,h*2+13,red,7)
     for side,width in [(-1,left),(1,w)]:
@@ -326,7 +326,8 @@ def bedroom(i,t,u,cfg,head):
             stroke([(x+side*width*.13,a),(x+side*width*.86,a-8)],'#aa7d55',3)
     if opening<1:
         rect(x,y-h,w*(1-opening),2*h,red,3)
-    for side,a,b in hands:
+    for side,elbow,a,b in hands:
+        stroke([elbow,(a,b)],'#c75732',30)
         oval(a,b,15,20,peach)
         stroke([(a,b),(a-side*22,b-9)],peach,13)
         dot(a-side*22,b-9,6,peach)

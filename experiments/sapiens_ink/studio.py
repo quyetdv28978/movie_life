@@ -259,22 +259,23 @@ def bedroom(i,t,u,cfg,head):
     rect(24,509,425,115,blue,18)
     rect(24,505,425,29,mint,10)
     for x in range(45,440,36):stroke([(x,550),(x,607)],'#306d73',3)
-    lift=ease((t-20.87)/1.42)
-    rest=ease((t-21.47)/.95)
-    cx=228-55*rest
-    cy=188+226*rest
-    if i>=6:
-        cx,cy=228,188
-    rect(cx-57,cy+31,114,71,'#c75732',31)
+    # Lean forward, raise the book clear of the pillow, then recline.
+    lean=ease((t-18.95)/1.43) if i==5 else 0
+    lift=ease((t-20.89)/.74) if i==5 else 0
+    rest=ease((t-21.62)/.98) if i==5 else 0
+    cx=234
+    cy=188+81*lean+84*rest
+    rect(cx-57,cy+31,114,105,'#c75732',31)
     arc(cx-22,cy+24,44,38,0,180,'#e78248',4)
     im.paste(portrait,(round(2*cx-104),round(2*cy-112)),portrait)
     if i==3:
-        clean_bed=im.crop((552,444,1014,1050))
-        prop(i,t,u,cfg)
-        panel=im.crop((552,444,1014,1050)).resize((254,332))
-        # Restore the bed beneath the charging diagram.
-        im.paste(clean_bed,(552,444))
-        im.paste(panel,(598,270))
+        rect(302,141,128,132,blue,15)
+        rect(339,152,54,86,ink,8)
+        rect(344,157,44,74,mint,5)
+        poly([(372,163),(350,198),(364,198),(358,222),(382,186),(368,186)],ink)
+        stroke([(366,236),(366,255),(411,255),(411,229)],cream,5)
+        rect(401,218,20,15,cream,3)
+        for x in (406,416):stroke([(x,211),(x,220)],cream,3)
     if i in (0,2,3):
         q=ease((t-.26)/.94) if i==0 else ease((t-10.66)/1.18)
         if i==0 and t>3:q=1-ease((t-3.4)/.85)
@@ -290,41 +291,51 @@ def bedroom(i,t,u,cfg,head):
     if i==0:
         enter=ease((t-.98)/1.05)-ease((t-3)/.75)
     elif i==2:enter=ease((t-11.34)/.94)
-    else:enter=ease((t-15.28)/1.32)
-    x=234+442*(1-enter)+43*lift
-    y=419-192*lift
+    else:enter=1
+    x=234+442*(1-enter)
+    y=419-62*lift+119*rest
+    if i==4:y-=48*(1-ease((t-15.28)/.48))
     if i>=6:
         x,y=234,416
         rect(30,299,410,274,blue,26)
     w=112 if i<6 else 175
-    h=73 if i<6 else 110
-    opening=ease((t-16.98)/1.12) if i==4 else 1
+    h=73-32*lift if i<6 else 110
+    opening=ease((t-15.34)/.74) if i==4 else 1
+    hands=[]
+    if i==5:
+        grip=ease((t-19.85)/1.04)
+        for side in (-1,1):
+            # Equal-length links. The elbow lies on the perpendicular bisector.
+            sx,sy=cx+side*46,cy+56
+            a=cx+side*(82+39*grip)
+            b=(sy+79)*(1-grip)+(y+4)*grip
+            dx,dy=a-sx,b-sy
+            k=(76**2/(dx*dx+dy*dy)-.25)**.5
+            elbow=((sx+a)/2+side*dy*k,(sy+b)/2-side*dx*k)
+            stroke([(sx,sy),elbow,(a,b)],'#c75732',30)
+            for point in ((sx,sy),elbow):dot(*point,15,'#c75732')
+            hands.append((side,a,b))
     left=w*opening
     rect(x-left-6,y-h-4,left+w+12,h*2+13,red,7)
     for side,width in [(-1,left),(1,w)]:
         if width<1:continue
         edge=x+side*width
-        poly([(x,y-h+11),(edge,y-h),(edge,y+h-10),(x,y+h)],cream if side==1 else amber)
+        poly([(x,y-h+11),(edge,y-h),(edge,y+h-10),(x,y+h)],cream)
         for j in range(7):
             a=y-h+29+j*(2*h-45)/7
             stroke([(x+side*width*.13,a),(x+side*width*.86,a-8)],'#aa7d55',3)
     if opening<1:
         rect(x,y-h,w*(1-opening),2*h,red,3)
-    if i==5:
-        grip=ease((t-19.75)/1.14)
-        for s in (-1,1):
-            a=x+s*(w+14+220*(1-grip))
-            b=y+36
-            stroke([(a+s*35,534),(a+s*9,b+14)],'#c75732',40)
-            oval(a,b,21,30,peach)
-            stroke([(a,b),(a-s*32,b-16)],peach,19)
-            dot(a-s*32,b-16,9,peach)
+    for side,a,b in hands:
+        oval(a,b,15,20,peach)
+        stroke([(a,b),(a-side*22,b-9)],peach,13)
+        dot(a-side*22,b-9,6,peach)
     if i>=6:
         turn=ease((t-22.91)/1.13)
         edge=x+w*cos(pi*turn)
         rise=45*sin(pi*turn)
         if 0<turn<1:
-            poly([(x,y-h+11),(edge,y-h-rise),(edge,y+h-10-rise),(x,y+h)],'#fff9e8')
+            poly([(x,y-h+11),(edge,y-h-rise),(edge,y+h-10-rise),(x,y+h)],cream)
             for j in range(7):
                 a=y-h+29+j*25
                 stroke([(x,a),(edge,a-rise-8)],'#bd946c',2)

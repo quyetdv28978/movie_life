@@ -1,0 +1,32 @@
+{
+  "ep_id": "sapiens",
+  "series": "sach_vi",
+  "format": "short",
+  "engine": "KorvaTTS",
+  "voice": "huu_dat",
+  "master": "Sapiens-60fps.mp4",
+  "master_sha256": "1e11ac2dd5af8f490ff06fd16926958363e81d2ba0646d7d63eee25ef6d85b47",
+  "aac_sha256": "784c539c60054e888adbc3abf5f0ea0c3f9adc5d5d6f79b80b9af006e6195f5f",
+  "wav_sha256": "22779bbc0a3438abe8cac44b0d79346aed1140383514385c0e5e8406cfc4caec",
+  "sync_sha256": "5eaf08e113a5c47c329b4b3e56323ea16292e1b0f74a07146db124a3906eecf3",
+  "cuts": [0,396,699,944,1339,1551,1784,2149,2433],
+  "moves": [[599,585],[1438,1464],[1900,1888]],
+  "wrap": {
+    "5": ["con người có một","khả năng rất đặc biệt."],
+    "8": ["Chẳng hạn,","một tờ tiền có giá trị"],
+    "16": ["chính những","câu chuyện chung ấy"]
+  },
+  "title": "Sapiens",
+  "author": "Yuval Noah Harari",
+  "footer": "YUVAL NOAH HARARI   /   NIỀM TIN CHUNG",
+  "beats": [
+    ["elephant","Sức mạnh"],
+    ["book","Một ý từ sách"],
+    ["question","Điều vô hình"],
+    ["money","Giá trị của tiền"],
+    ["company","Công ty"],
+    ["network","Tổ chức"],
+    ["bridge","Hợp tác"],
+    ["answer","Niềm tin chung"]
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "ep_id": "atomic_habits",
+  "series": "sach_vi",
+  "format": "short",
+  "engine": "KorvaTTS",
+  "voice": "huu_dat",
+  "master": "Atomic-Habits-60fps.mp4",
+  "master_sha256": "64627e24d8b37e659610c051a975db88dfa30ff32774a3539c0331770fa78221",
+  "aac_sha256": "d36aa62a0ec5ffc7d8cb38d27b25fae53f5c0568c18d336fd5b28275187bbf31",
+  "wav_sha256": "b6774464d91a97bc4d63a6b2a7177e1ef19abff3ecbe0a88b16486bdb33010f8",
+  "sync_sha256": "3bf286d9d0f8c20c89f44c8969033e7a308862e1cb291953f9a6b44dc8cacf43",
+  "cuts": [
+    0,
+    353,
+    633,
+    746,
+    917,
+    1137,
+    1366,
+    1537,
+    1753
+  ],
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "footer": "JAMES CLEAR   /   ĐỌC MỘT TRANG",
+  "beats": [
+    [
+      "phone",
+      "Lại lướt điện thoại"
+    ],
+    [
+      "book",
+      "Một ý từ sách"
+    ],
+    [
+      "pillow",
+      "Đổi thứ thấy đầu tiên"
+    ],
+    [
+      "charge",
+      "Sạc ở phòng khác"
+    ],
+    [
+      "pillow",
+      "Sách trên gối"
+    ],
+    [
+      "reading",
+      "Cầm sách lên"
+    ],
+    [
+      "progress",
+      "Mỗi tối một trang"
+    ],
+    [
+      "bookmark",
+      "Trang tiếp theo"
+    ]
+  ]
+}

@@ -7,8 +7,8 @@ import re
 import subprocess
 
 FPS = 60
-BOARD = {'money', 'network', 'bridge'}
-PROPS = {'book', 'elephant', 'company', 'question', 'answer'}
+BOARD = {'money', 'network', 'bridge', 'charge', 'progress'}
+PROPS = {'book', 'elephant', 'company', 'question', 'answer', 'phone', 'pillow', 'reading', 'bookmark'}
 EPISODES = Path(__file__).resolve().parent / 'episodes'
 
 

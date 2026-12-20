@@ -5,8 +5,8 @@
   "engine": "KorvaTTS",
   "voice": "huu_dat",
   "master": "Atomic-Habits-60fps.mp4",
-  "master_sha256": "64627e24d8b37e659610c051a975db88dfa30ff32774a3539c0331770fa78221",
-  "aac_sha256": "d36aa62a0ec5ffc7d8cb38d27b25fae53f5c0568c18d336fd5b28275187bbf31",
+  "master_sha256": "d6725dac1dfc00f656da6ff8b3de0b84daa1a28cd53f08ed54bd2796924d7402",
+  "aac_sha256": "393970edde4fc3f97c1a92bac9d552aa4f8cbe30b77b02e88a6ef53267f6fe20",
   "wav_sha256": "b6774464d91a97bc4d63a6b2a7177e1ef19abff3ecbe0a88b16486bdb33010f8",
   "sync_sha256": "3bf286d9d0f8c20c89f44c8969033e7a308862e1cb291953f9a6b44dc8cacf43",
   "cuts": [

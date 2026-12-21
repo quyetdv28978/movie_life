@@ -1,0 +1,144 @@
+{
+  "title": "Ngôi mộ bị xiềng theo lệnh vua Minh Mạng",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short 01",
+  "ep_id": "dau_vet_le_van_duyet_mo_bi_xu_toi_01",
+  "format": "Short Cinematic Film 9:16 1080x1920",
+  "duration_sec": 27,
+  "duration_target_s": 27,
+  "actual_word_count": 81,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "sources": [
+    {
+      "type": "primary",
+      "title": "Đại Nam thực lục chính biên đệ nhị kỷ, quyển 162 (năm Minh Mạng 16, 1835)",
+      "note": "Nguồn nghị án Lê Văn Duyệt theo tập dài an_xua_tap6_le_van_duyet đã qua research."
+    },
+    {
+      "type": "reference",
+      "publisher": "Bảo tàng Lịch sử",
+      "title": "Những ngôi mộ cổ dòng họ Lê Văn Duyệt - Kỳ 1: Bi kịch Lê Văn Duyệt",
+      "url": "https://baotanglichsu.vn/vi/Articles/3091/9092/nhung-ngoi-mo-co-dong-ho-le-van-duyet-ky-1-bi-kich-le-van-duyet.html",
+      "note": "San bằng mộ, xiềng mộ, bia kết tội năm 1835; Thiệu Trị 1841 và Tự Đức 1848 giải oan, phục hồi."
+    },
+    {
+      "type": "reference",
+      "title": "Ngôi mộ bị xiềng theo lệnh vua Minh Mạng",
+      "url": "https://quangngai.nssc.gov.vn/le-van-duyet/",
+      "note": "Kiểm Đại Nam thực lục 1835 và dụ Tự Đức 1848. Phân biệt sửa mộ với truy phục chức hàm, bỏ mốc 30 năm."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "title": "Đại Nam thực lục chính biên đệ nhị kỷ, quyển 162 (năm Minh Mạng 16, 1835)",
+      "note": "Nguồn nghị án Lê Văn Duyệt theo tập dài an_xua_tap6_le_van_duyet đã qua research."
+    },
+    {
+      "type": "reference",
+      "publisher": "Bảo tàng Lịch sử",
+      "title": "Những ngôi mộ cổ dòng họ Lê Văn Duyệt - Kỳ 1: Bi kịch Lê Văn Duyệt",
+      "url": "https://baotanglichsu.vn/vi/Articles/3091/9092/nhung-ngoi-mo-co-dong-ho-le-van-duyet-ky-1-bi-kich-le-van-duyet.html",
+      "note": "San bằng mộ, xiềng mộ, bia kết tội năm 1835; Thiệu Trị 1841 và Tự Đức 1848 giải oan, phục hồi."
+    },
+    {
+      "type": "reference",
+      "title": "Ngôi mộ bị xiềng theo lệnh vua Minh Mạng",
+      "url": "https://quangngai.nssc.gov.vn/le-van-duyet/",
+      "note": "Kiểm Đại Nam thực lục 1835 và dụ Tự Đức 1848. Phân biệt sửa mộ với truy phục chức hàm, bỏ mốc 30 năm."
+    }
+  ],
+  "narration_tts": "Nhà vua ra lệnh xiềng một ngôi mộ. Khi lệnh truyền đến Gia Định, người nằm dưới mộ đã mất ba năm. Đó là Lê Văn Duyệt, từng hai lần làm Tổng trấn Gia Định. Sau khi dẹp cuộc nổi dậy của Lê Văn Khôi, triều Minh Mạng truy tội cả cha nuôi ông. Mộ bị san phẳng. Trên nền đất, người ta dựng bia kết tội. Mười ba năm sau, vua Tự Đức cho đắp lại chính ngôi mộ ấy.",
+  "full_script": "Nhà vua ra lệnh xiềng một ngôi mộ. Khi lệnh truyền đến Gia Định, người nằm dưới mộ đã mất ba năm. Đó là Lê Văn Duyệt, từng hai lần làm Tổng trấn Gia Định. Sau khi dẹp cuộc nổi dậy của Lê Văn Khôi, triều Minh Mạng truy tội cả cha nuôi ông. Mộ bị san phẳng. Trên nền đất, người ta dựng bia kết tội. Mười ba năm sau, vua Tự Đức cho đắp lại chính ngôi mộ ấy.",
+  "full_script_tts": "Nhà vua ra lệnh xiềng một ngôi mộ. Khi lệnh truyền đến Gia Định, người nằm dưới mộ đã mất ba năm. Đó là Lê Văn Duyệt, từng hai lần làm Tổng trấn Gia Định. Sau khi dẹp cuộc nổi dậy của Lê Văn Khôi, triều Minh Mạng truy tội cả cha nuôi ông. Mộ bị san phẳng. Trên nền đất, người ta dựng bia kết tội. Mười ba năm sau, vua Tự Đức cho đắp lại chính ngôi mộ ấy.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 3,
+      "t_start": 0,
+      "t_end": 3,
+      "duration_sec": 3,
+      "narration_display": "Nhà vua ra lệnh xiềng một ngôi mộ.",
+      "narration_tts": "Nhà vua ra lệnh xiềng một ngôi mộ.",
+      "visual": "Cuộn chỉ dụ mở, xích sắt siết trên nền mộ.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Cuộn chỉ dụ mở, xích sắt siết trên nền mộ."
+    },
+    {
+      "beat": 2,
+      "section": "Diễn biến",
+      "start_sec": 3,
+      "end_sec": 8,
+      "t_start": 3,
+      "t_end": 8,
+      "duration_sec": 5,
+      "narration_display": "Khi lệnh truyền đến Gia Định, người nằm dưới mộ đã mất ba năm.",
+      "narration_tts": "Khi lệnh truyền đến Gia Định, người nằm dưới mộ đã mất ba năm.",
+      "visual": "Lùi máy từ mắt xích ra toàn cảnh gò mộ, mốc 1832 đến 1835.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Lùi máy từ mắt xích ra toàn cảnh gò mộ, mốc 1832 đến 1835."
+    },
+    {
+      "beat": 3,
+      "section": "Diễn biến",
+      "start_sec": 8,
+      "end_sec": 12,
+      "t_start": 8,
+      "t_end": 12,
+      "duration_sec": 4,
+      "narration_display": "Đó là Lê Văn Duyệt, từng hai lần làm Tổng trấn Gia Định.",
+      "narration_tts": "Đó là Lê Văn Duyệt, từng hai lần làm Tổng trấn Gia Định.",
+      "visual": "Hồi tưởng vị tổng trấn mở bản đồ thành Gia Định.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Hồi tưởng vị tổng trấn mở bản đồ thành Gia Định."
+    },
+    {
+      "beat": 4,
+      "section": "Diễn biến",
+      "start_sec": 12,
+      "end_sec": 18,
+      "t_start": 12,
+      "t_end": 18,
+      "duration_sec": 6,
+      "narration_display": "Sau khi dẹp cuộc nổi dậy của Lê Văn Khôi, triều Minh Mạng truy tội cả cha nuôi ông.",
+      "narration_tts": "Sau khi dẹp cuộc nổi dậy của Lê Văn Khôi, triều Minh Mạng truy tội cả cha nuôi ông.",
+      "visual": "Cờ trên thành Phiên An hạ xuống, nối hai chân dung cha nuôi và con nuôi.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Cờ trên thành Phiên An hạ xuống, nối hai chân dung cha nuôi và con nuôi."
+    },
+    {
+      "beat": 5,
+      "section": "Diễn biến",
+      "start_sec": 18,
+      "end_sec": 22,
+      "t_start": 18,
+      "t_end": 22,
+      "duration_sec": 4,
+      "narration_display": "Mộ bị san phẳng. Trên nền đất, người ta dựng bia kết tội.",
+      "narration_tts": "Mộ bị san phẳng. Trên nền đất, người ta dựng bia kết tội.",
+      "visual": "Đất đổ xuống, bia đá dựng lên giữa nền trống.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Đất đổ xuống, bia đá dựng lên giữa nền trống."
+    },
+    {
+      "beat": 6,
+      "section": "Kết",
+      "start_sec": 22,
+      "end_sec": 27,
+      "t_start": 22,
+      "t_end": 27,
+      "duration_sec": 5,
+      "narration_display": "Mười ba năm sau, vua Tự Đức cho đắp lại chính ngôi mộ ấy.",
+      "narration_tts": "Mười ba năm sau, vua Tự Đức cho đắp lại chính ngôi mộ ấy.",
+      "visual": "Mốc 1848, tay người vun đất, chuyển sang khói hương Lăng Ông.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Mốc 1848, tay người vun đất, chuyển sang khói hương Lăng Ông."
+    }
+  ],
+  "description": "Ngôi mộ bị xiềng theo lệnh vua Minh Mạng. Xem tập dài Dấu Vết Xưa: https://www.youtube.com/watch?v=PZ3BlToDhns",
+  "related_video_url": "https://www.youtube.com/watch?v=PZ3BlToDhns",
+  "related_video_id": "PZ3BlToDhns",
+  "written_by": "middle2 #14408",
+  "brief_task_id": 14225,
+  "scout_title_for_review": "Ngôi mộ bị vua xử tội, 30 năm sau mới được rửa án",
+  "research_check": "Kiểm Đại Nam thực lục 1835 và dụ Tự Đức 1848. Phân biệt sửa mộ với truy phục chức hàm, bỏ mốc 30 năm.",
+  "production_notes": "HOLD Public. Sau mẻ Một Ý, không tranh lịch 21–22/12. Không đăng lại. Đổi cảnh từng nhịp, không intro/outro. ASS 2–3 chữ/nhịp, ≤28 ký tự/dòng, ≤2 dòng. Cắt trong 0,5 giây sau tiếng cuối."
+}

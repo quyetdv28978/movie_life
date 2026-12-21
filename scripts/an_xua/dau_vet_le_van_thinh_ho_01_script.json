@@ -1,0 +1,140 @@
+{
+  "title": "Lê Văn Thịnh bị đày, hai bộ sử kể khác nhau về con hổ",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short 01",
+  "ep_id": "dau_vet_le_van_thinh_ho_01",
+  "format": "Short Cinematic Film 9:16 1080x1920",
+  "duration_sec": 28,
+  "duration_target_s": 28,
+  "actual_word_count": 82,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "sources": [
+    {
+      "type": "primary",
+      "title": "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)",
+      "note": "Chép vụ hồ Dâm Đàm tháng 3 năm 1096: mây mù, hổ trong thuyền, Mục Thận quăng lưới hóa ra Lê Văn Thịnh, vua tha chết đày Thao Giang."
+    },
+    {
+      "type": "primary",
+      "title": "Đại Việt sử lược (thời Trần)",
+      "note": "Bản sớm hơn chép tháng 11 năm 1095, không có chi tiết hóa hổ hay Mục Thận; chỉ khói sương và thuyền mang hung khí. Kịch bản nêu rõ dị bản này."
+    },
+    {
+      "type": "reference",
+      "title": "Lê Văn Thịnh bị đày, hai bộ sử kể khác nhau về con hổ",
+      "url": "https://baotanglichsu.vn/VI/Articles/3091/6445/an-xua-vu-an-thai-su-hoa-ho-giet-vua.html",
+      "note": "Kiểm khoa thi Nho học 1075, đỗ đầu và dị bản 1095–1096. Không coi hóa hổ là thật."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "primary",
+      "title": "Đại Việt sử ký toàn thư (Ngô Sĩ Liên)",
+      "note": "Chép vụ hồ Dâm Đàm tháng 3 năm 1096: mây mù, hổ trong thuyền, Mục Thận quăng lưới hóa ra Lê Văn Thịnh, vua tha chết đày Thao Giang."
+    },
+    {
+      "type": "primary",
+      "title": "Đại Việt sử lược (thời Trần)",
+      "note": "Bản sớm hơn chép tháng 11 năm 1095, không có chi tiết hóa hổ hay Mục Thận; chỉ khói sương và thuyền mang hung khí. Kịch bản nêu rõ dị bản này."
+    },
+    {
+      "type": "reference",
+      "title": "Lê Văn Thịnh bị đày, hai bộ sử kể khác nhau về con hổ",
+      "url": "https://baotanglichsu.vn/VI/Articles/3091/6445/an-xua-vu-an-thai-su-hoa-ho-giet-vua.html",
+      "note": "Kiểm khoa thi Nho học 1075, đỗ đầu và dị bản 1095–1096. Không coi hóa hổ là thật."
+    }
+  ],
+  "narration_tts": "Vị Thái sư bị đày đi Thao Giang. Người đi đày ấy từng đỗ đầu khoa thi Nho học đầu tiên của nước ta. Ông là Lê Văn Thịnh. Đại Việt sử ký toàn thư kể rằng trên hồ Dâm Đàm, Mục Thận quăng lưới trùm lên một con hổ. Dưới tấm lưới, theo lời kể ấy, lại là vị Thái sư. Nhưng Đại Việt sử lược, bộ sử ra đời trước, kể chuyện hôm ấy mà chẳng có con hổ nào.",
+  "full_script": "Vị Thái sư bị đày đi Thao Giang. Người đi đày ấy từng đỗ đầu khoa thi Nho học đầu tiên của nước ta. Ông là Lê Văn Thịnh. Đại Việt sử ký toàn thư kể rằng trên hồ Dâm Đàm, Mục Thận quăng lưới trùm lên một con hổ. Dưới tấm lưới, theo lời kể ấy, lại là vị Thái sư. Nhưng Đại Việt sử lược, bộ sử ra đời trước, kể chuyện hôm ấy mà chẳng có con hổ nào.",
+  "full_script_tts": "Vị Thái sư bị đày đi Thao Giang. Người đi đày ấy từng đỗ đầu khoa thi Nho học đầu tiên của nước ta. Ông là Lê Văn Thịnh. Đại Việt sử ký toàn thư kể rằng trên hồ Dâm Đàm, Mục Thận quăng lưới trùm lên một con hổ. Dưới tấm lưới, theo lời kể ấy, lại là vị Thái sư. Nhưng Đại Việt sử lược, bộ sử ra đời trước, kể chuyện hôm ấy mà chẳng có con hổ nào.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 3,
+      "t_start": 0,
+      "t_end": 3,
+      "duration_sec": 3,
+      "narration_display": "Vị Thái sư bị đày đi Thao Giang.",
+      "narration_tts": "Vị Thái sư bị đày đi Thao Giang.",
+      "visual": "Vị quan rời kinh, thuyền tách bến trong sương.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Vị quan rời kinh, thuyền tách bến trong sương."
+    },
+    {
+      "beat": 2,
+      "section": "Diễn biến",
+      "start_sec": 3,
+      "end_sec": 8,
+      "t_start": 3,
+      "t_end": 8,
+      "duration_sec": 5,
+      "narration_display": "Người đi đày ấy từng đỗ đầu khoa thi Nho học đầu tiên của nước ta.",
+      "narration_tts": "Người đi đày ấy từng đỗ đầu khoa thi Nho học đầu tiên của nước ta.",
+      "visual": "Hồi tưởng trường thi năm 1075, quyển thi được đặt lên đầu chồng.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Hồi tưởng trường thi năm 1075, quyển thi được đặt lên đầu chồng."
+    },
+    {
+      "beat": 3,
+      "section": "Diễn biến",
+      "start_sec": 8,
+      "end_sec": 11,
+      "t_start": 8,
+      "t_end": 11,
+      "duration_sec": 3,
+      "narration_display": "Ông là Lê Văn Thịnh.",
+      "narration_tts": "Ông là Lê Văn Thịnh.",
+      "visual": "Cận người dự thi, chuyển sang cùng gương mặt tuổi trung niên.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Cận người dự thi, chuyển sang cùng gương mặt tuổi trung niên."
+    },
+    {
+      "beat": 4,
+      "section": "Diễn biến",
+      "start_sec": 11,
+      "end_sec": 18,
+      "t_start": 11,
+      "t_end": 18,
+      "duration_sec": 7,
+      "narration_display": "Đại Việt sử ký toàn thư kể rằng trên hồ Dâm Đàm, Mục Thận quăng lưới trùm lên một con hổ.",
+      "narration_tts": "Đại Việt sử ký toàn thư kể rằng trên hồ Dâm Đàm, Mục Thận quăng lưới trùm lên một con hổ.",
+      "visual": "Trang sử mở ra cảnh minh họa, bóng hổ trên thuyền chìm dưới lưới.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Trang sử mở ra cảnh minh họa, bóng hổ trên thuyền chìm dưới lưới."
+    },
+    {
+      "beat": 5,
+      "section": "Diễn biến",
+      "start_sec": 18,
+      "end_sec": 22,
+      "t_start": 18,
+      "t_end": 22,
+      "duration_sec": 4,
+      "narration_display": "Dưới tấm lưới, theo lời kể ấy, lại là vị Thái sư.",
+      "narration_tts": "Dưới tấm lưới, theo lời kể ấy, lại là vị Thái sư.",
+      "visual": "Dây lưới đan bóng trên mặt quan, không dựng biến hình.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Dây lưới đan bóng trên mặt quan, không dựng biến hình."
+    },
+    {
+      "beat": 6,
+      "section": "Kết",
+      "start_sec": 22,
+      "end_sec": 28,
+      "t_start": 22,
+      "t_end": 28,
+      "duration_sec": 6,
+      "narration_display": "Nhưng Đại Việt sử lược, bộ sử ra đời trước, kể chuyện hôm ấy mà chẳng có con hổ nào.",
+      "narration_tts": "Nhưng Đại Việt sử lược, bộ sử ra đời trước, kể chuyện hôm ấy mà chẳng có con hổ nào.",
+      "visual": "Hai trang sử cạnh nhau, một bên bóng hổ, bên kia chỉ thuyền xuyên sương.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Hai trang sử cạnh nhau, một bên bóng hổ, bên kia chỉ thuyền xuyên sương."
+    }
+  ],
+  "description": "Lê Văn Thịnh bị đày, hai bộ sử kể khác nhau về con hổ. Xem tập dài Dấu Vết Xưa: https://www.youtube.com/watch?v=pZZio06xA5g",
+  "related_video_url": "https://www.youtube.com/watch?v=pZZio06xA5g",
+  "related_video_id": "pZZio06xA5g",
+  "written_by": "middle2 #14408",
+  "brief_task_id": 14225,
+  "scout_title_for_review": "Đỗ đầu khoa thi đầu tiên của nước Việt, rồi bị đày vì một con hổ không ai chứng minh được",
+  "research_check": "Kiểm khoa thi Nho học 1075, đỗ đầu và dị bản 1095–1096. Không coi hóa hổ là thật.",
+  "production_notes": "HOLD Public. Sau mẻ Một Ý, không tranh lịch 21–22/12. Không đăng lại. Đổi cảnh từng nhịp, không intro/outro. ASS 2–3 chữ/nhịp, ≤28 ký tự/dòng, ≤2 dòng. Cắt trong 0,5 giây sau tiếng cuối."
+}

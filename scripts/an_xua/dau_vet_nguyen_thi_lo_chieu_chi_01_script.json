@@ -1,0 +1,148 @@
+{
+  "title": "Sau chiếu minh oan cho Nguyễn Trãi, còn Nguyễn Thị Lộ thì sao",
+  "series": "Dấu Vết Xưa",
+  "episode": "Short 01",
+  "ep_id": "dau_vet_nguyen_thi_lo_chieu_chi_01",
+  "format": "Short Cinematic Film 9:16 1080x1920",
+  "duration_sec": 26,
+  "duration_target_s": 26,
+  "actual_word_count": 83,
+  "beats_count": 6,
+  "tts_voice": "KorvaTTS huu_dat",
+  "language": "vi",
+  "sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "reference",
+      "title": "Sau chiếu minh oan cho Nguyễn Trãi, còn Nguyễn Thị Lộ thì sao",
+      "url": "https://vnexpress.net/vua-nao-nha-hau-le-tri-vi-lau-nhat-3577429-p15.html",
+      "note": "Kiểm sử năm 1442 và căn cứ minh oan 1464. Chưa có toàn văn chiếu, không suy đoán tên bị bỏ hay có chiếu riêng."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Đại Việt sử ký toàn thư",
+      "url": "",
+      "note": "Nguồn chính trong dossier:dau_vet_xua_le_chi_vien_1442_01 (scout #9997): vua bạo bệnh/mất đột ngột, Nguyễn Thị Lộ bị buộc tội giết vua sau khi thi hài về kinh; nhận định sử thần Ngô Sĩ Liên về rượu/nữ sắc là nhận định, không phải chẩn đoán y học."
+    },
+    {
+      "type": "chinh_su",
+      "publisher": "Chính sử Việt Nam",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "url": "",
+      "note": "Nguồn chính trong dossier scout #9997: thống nhất bạo bệnh/mất đột ngột, ghi cụ thể sốt rét; cáo buộc Nguyễn Thị Lộ giết vua."
+    },
+    {
+      "type": "reference",
+      "title": "Sau chiếu minh oan cho Nguyễn Trãi, còn Nguyễn Thị Lộ thì sao",
+      "url": "https://vnexpress.net/vua-nao-nha-hau-le-tri-vi-lau-nhat-3577429-p15.html",
+      "note": "Kiểm sử năm 1442 và căn cứ minh oan 1464. Chưa có toàn văn chiếu, không suy đoán tên bị bỏ hay có chiếu riêng."
+    }
+  ],
+  "narration_tts": "Hai mươi hai năm mới được minh oan. Người được vua Lê Thánh Tông minh oan là Nguyễn Trãi. Nhưng trong vụ án ấy, người bị buộc tội giết vua lại là vợ ông. Bà tên là Nguyễn Thị Lộ. Đại Việt sử ký toàn thư chép, sau khi vua Lê Thái Tông mất ở Lệ Chi Viên, người ta quy tội cho bà. Sử chép lời buộc tội Nguyễn Thị Lộ. Lời buộc tội ấy đâu phải bằng chứng bà giết vua.",
+  "full_script": "Hai mươi hai năm mới được minh oan. Người được vua Lê Thánh Tông minh oan là Nguyễn Trãi. Nhưng trong vụ án ấy, người bị buộc tội giết vua lại là vợ ông. Bà tên là Nguyễn Thị Lộ. Đại Việt sử ký toàn thư chép, sau khi vua Lê Thái Tông mất ở Lệ Chi Viên, người ta quy tội cho bà. Sử chép lời buộc tội Nguyễn Thị Lộ. Lời buộc tội ấy đâu phải bằng chứng bà giết vua.",
+  "full_script_tts": "Hai mươi hai năm mới được minh oan. Người được vua Lê Thánh Tông minh oan là Nguyễn Trãi. Nhưng trong vụ án ấy, người bị buộc tội giết vua lại là vợ ông. Bà tên là Nguyễn Thị Lộ. Đại Việt sử ký toàn thư chép, sau khi vua Lê Thái Tông mất ở Lệ Chi Viên, người ta quy tội cho bà. Sử chép lời buộc tội Nguyễn Thị Lộ. Lời buộc tội ấy đâu phải bằng chứng bà giết vua.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hook",
+      "start_sec": 0,
+      "end_sec": 3,
+      "t_start": 0,
+      "t_end": 3,
+      "duration_sec": 3,
+      "narration_display": "Hai mươi hai năm mới được minh oan.",
+      "narration_tts": "Hai mươi hai năm mới được minh oan.",
+      "visual": "Cuộn chiếu mở, hai mốc 1442 và 1464 tách xa nhau.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Cuộn chiếu mở, hai mốc 1442 và 1464 tách xa nhau."
+    },
+    {
+      "beat": 2,
+      "section": "Diễn biến",
+      "start_sec": 3,
+      "end_sec": 7,
+      "t_start": 3,
+      "t_end": 7,
+      "duration_sec": 4,
+      "narration_display": "Người được vua Lê Thánh Tông minh oan là Nguyễn Trãi.",
+      "narration_tts": "Người được vua Lê Thánh Tông minh oan là Nguyễn Trãi.",
+      "visual": "Máy tiến tới chân dung minh họa Nguyễn Trãi cạnh án thư.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Máy tiến tới chân dung minh họa Nguyễn Trãi cạnh án thư."
+    },
+    {
+      "beat": 3,
+      "section": "Diễn biến",
+      "start_sec": 7,
+      "end_sec": 11,
+      "t_start": 7,
+      "t_end": 11,
+      "duration_sec": 4,
+      "narration_display": "Nhưng trong vụ án ấy, người bị buộc tội giết vua lại là vợ ông.",
+      "narration_tts": "Nhưng trong vụ án ấy, người bị buộc tội giết vua lại là vợ ông.",
+      "visual": "Chuyển nét sang người phụ nữ bên bàn sách.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Chuyển nét sang người phụ nữ bên bàn sách."
+    },
+    {
+      "beat": 4,
+      "section": "Diễn biến",
+      "start_sec": 11,
+      "end_sec": 14,
+      "t_start": 11,
+      "t_end": 14,
+      "duration_sec": 3,
+      "narration_display": "Bà tên là Nguyễn Thị Lộ.",
+      "narration_tts": "Bà tên là Nguyễn Thị Lộ.",
+      "visual": "Cận nữ học sĩ khép sách, tên bà hiện rõ.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Cận nữ học sĩ khép sách, tên bà hiện rõ."
+    },
+    {
+      "beat": 5,
+      "section": "Diễn biến",
+      "start_sec": 14,
+      "end_sec": 20,
+      "t_start": 14,
+      "t_end": 20,
+      "duration_sec": 6,
+      "narration_display": "Đại Việt sử ký toàn thư chép, sau khi vua Lê Thái Tông mất ở Lệ Chi Viên, người ta quy tội cho bà.",
+      "narration_tts": "Đại Việt sử ký toàn thư chép, sau khi vua Lê Thái Tông mất ở Lệ Chi Viên, người ta quy tội cho bà.",
+      "visual": "Lùi về vườn vải, đèn tắt, bóng đoàn người đưa linh cữu về kinh.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Lùi về vườn vải, đèn tắt, bóng đoàn người đưa linh cữu về kinh."
+    },
+    {
+      "beat": 6,
+      "section": "Kết",
+      "start_sec": 20,
+      "end_sec": 26,
+      "t_start": 20,
+      "t_end": 26,
+      "duration_sec": 6,
+      "narration_display": "Sử chép lời buộc tội Nguyễn Thị Lộ. Lời buộc tội ấy đâu phải bằng chứng bà giết vua.",
+      "narration_tts": "Sử chép lời buộc tội Nguyễn Thị Lộ. Lời buộc tội ấy đâu phải bằng chứng bà giết vua.",
+      "visual": "Bóng đám đông mờ dần, chân dung bà ở lại cạnh trang sử.",
+      "visual_prompt": "Cinematic Film dọc 9:16, minh họa lịch sử, ánh sáng tự nhiên, không giả văn bản gốc. Bóng đám đông mờ dần, chân dung bà ở lại cạnh trang sử."
+    }
+  ],
+  "description": "Sau chiếu minh oan cho Nguyễn Trãi, còn Nguyễn Thị Lộ thì sao. Xem tập dài Dấu Vết Xưa: https://www.youtube.com/watch?v=MLh_7Xcg7fU",
+  "related_video_url": "https://www.youtube.com/watch?v=MLh_7Xcg7fU",
+  "related_video_id": "MLh_7Xcg7fU",
+  "written_by": "middle2 #14408",
+  "brief_task_id": 14225,
+  "scout_title_for_review": "Chiếu chỉ kết tội công thần không nhắc một dòng về người phụ nữ bị vu oan",
+  "research_check": "Kiểm sử năm 1442 và căn cứ minh oan 1464. Chưa có toàn văn chiếu, không suy đoán tên bị bỏ hay có chiếu riêng.",
+  "production_notes": "HOLD Public. Sau mẻ Một Ý, không tranh lịch 21–22/12. Không đăng lại. Đổi cảnh từng nhịp, không intro/outro. ASS 2–3 chữ/nhịp, ≤28 ký tự/dòng, ≤2 dòng. Cắt trong 0,5 giây sau tiếng cuối."
+}

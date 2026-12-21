@@ -1,0 +1,241 @@
+{
+  "ep_id": "ky_an_chau_a_jim_thompson_1967_01",
+  "title": "Vua lụa Thái mất tích sau một cuộc đi dạo",
+  "series": "Kỳ Án Châu Á",
+  "episode": "Short 01",
+  "format": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "style": "Short dọc 9:16 1080x1920, Cinematic Film (rules_movie_life v3.33 M-12, Làn C 2.5D tranh nền cel-shaded + nhân vật 2D đồng nhất), đổi cảnh rõ từng beat, Mute-Test, phụ đề dọc tối đa 28 ký tự mỗi dòng, không slideshow tĩnh, không nhân vật/style 3D Flow, không intro/outro, không câu hỏi cuối, kết dứt khoát, không đuôi chết quá 0,5 giây",
+  "tts_voice": "VieNeu Thanh Bình",
+  "language": "vi",
+  "duration_sec": 38,
+  "duration_target_s": 38,
+  "actual_word_count": 104,
+  "target_word_count": 104,
+  "beats_count": 6,
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Mất tích",
+      "narration_display": "Vua lụa Thái đi dạo rồi biến mất.",
+      "narration_tts": "Vua lụa Thái đi dạo rồi biến mất.",
+      "visual": "Cuộn lụa bung ra, lộ chân dung minh họa Jim Thompson với nhãn MẤT TÍCH.",
+      "visual_prompt": "Cuộn lụa bung ra, lộ chân dung minh họa Jim Thompson với nhãn MẤT TÍCH.",
+      "start_sec": 0,
+      "t_start": 0,
+      "end_sec": 3,
+      "t_end": 3,
+      "duration_sec": 3
+    },
+    {
+      "beat": 2,
+      "section": "Người đưa lụa Thái ra thế giới",
+      "narration_display": "Năm 1948, Jim Thompson lập công ty Thai Silk, đưa lụa Thái ra thế giới.",
+      "narration_tts": "Năm một nghìn chín trăm bốn mươi tám, Gim Tôm Sơn lập công ty Thai Sin, đưa lụa Thái ra thế giới.",
+      "visual": "Thoi dệt chạy ngang khung, tấm lụa trải thành bản đồ từ Thái Lan ra thế giới. Nhãn 1948.",
+      "visual_prompt": "Thoi dệt chạy ngang khung, tấm lụa trải thành bản đồ từ Thái Lan ra thế giới. Nhãn 1948.",
+      "start_sec": 3,
+      "t_start": 3,
+      "end_sec": 10,
+      "t_end": 10,
+      "duration_sec": 7
+    },
+    {
+      "beat": 3,
+      "section": "Chuyến đi Malaysia",
+      "narration_display": "Chiều 26 tháng 3 năm 1967, ông rời nhà nghỉ ở cao nguyên Cameron, Malaysia, để đi dạo.",
+      "narration_tts": "Chiều hai mươi sáu tháng ba năm một nghìn chín trăm sáu mươi bảy, ông rời nhà nghỉ ở cao nguyên Ca mơ rơn, Ma lai xi a, để đi dạo.",
+      "visual": "Lịch lật đến 26/3/1967. Bản đồ định vị nhà nghỉ trên cao nguyên Cameron, không vẽ lộ trình suy đoán.",
+      "visual_prompt": "Lịch lật đến 26/3/1967. Bản đồ định vị nhà nghỉ trên cao nguyên Cameron, không vẽ lộ trình suy đoán.",
+      "start_sec": 10,
+      "t_start": 10,
+      "end_sec": 20,
+      "t_end": 20,
+      "duration_sec": 10
+    },
+    {
+      "beat": 4,
+      "section": "Vắng mặt",
+      "narration_display": "Đến tối, ông vẫn chưa về.",
+      "narration_tts": "Đến tối, ông vẫn chưa về.",
+      "visual": "Ánh chiều chuyển tối trên hiên nhà nghỉ trống.",
+      "visual_prompt": "Ánh chiều chuyển tối trên hiên nhà nghỉ trống.",
+      "start_sec": 20,
+      "t_start": 20,
+      "end_sec": 23,
+      "t_end": 23,
+      "duration_sec": 3
+    },
+    {
+      "beat": 5,
+      "section": "Cuộc tìm kiếm",
+      "narration_display": "Theo các tường thuật, hơn 500 người tham gia tìm kiếm suốt 11 ngày mà không tìm thấy ông.",
+      "narration_tts": "Theo các tường thuật, hơn năm trăm người tham gia tìm kiếm suốt mười một ngày mà không tìm thấy ông.",
+      "visual": "Các nhóm tìm kiếm minh họa tỏa ra trên địa hình. Bộ đếm hơn 500 người cạnh lịch lật đủ 11 ngày.",
+      "visual_prompt": "Các nhóm tìm kiếm minh họa tỏa ra trên địa hình. Bộ đếm hơn 500 người cạnh lịch lật đủ 11 ngày.",
+      "start_sec": 23,
+      "t_start": 23,
+      "end_sec": 31,
+      "t_end": 31,
+      "duration_sec": 8
+    },
+    {
+      "beat": 6,
+      "section": "Không dấu vết",
+      "narration_display": "Lụa Thái đã đi khắp thế giới. Còn Jim Thompson thì bặt vô âm tín.",
+      "narration_tts": "Lụa Thái đã đi khắp thế giới. Còn Gim Tôm Sơn thì bặt vô âm tín.",
+      "visual": "Dải lụa mở sang chân dung ban đầu. Nhãn CHƯA CÓ LỜI GIẢI hiện cùng câu chốt, cắt ngay sau lời.",
+      "visual_prompt": "Dải lụa mở sang chân dung ban đầu. Nhãn CHƯA CÓ LỜI GIẢI hiện cùng câu chốt, cắt ngay sau lời.",
+      "start_sec": 31,
+      "t_start": 31,
+      "end_sec": 38,
+      "t_end": 38,
+      "duration_sec": 7
+    }
+  ],
+  "full_script": "Vua lụa Thái đi dạo rồi biến mất. Năm 1948, Jim Thompson lập công ty Thai Silk, đưa lụa Thái ra thế giới. Chiều 26 tháng 3 năm 1967, ông rời nhà nghỉ ở cao nguyên Cameron, Malaysia, để đi dạo. Đến tối, ông vẫn chưa về. Theo các tường thuật, hơn 500 người tham gia tìm kiếm suốt 11 ngày mà không tìm thấy ông. Lụa Thái đã đi khắp thế giới. Còn Jim Thompson thì bặt vô âm tín.",
+  "full_script_tts": "Vua lụa Thái đi dạo rồi biến mất. Năm một nghìn chín trăm bốn mươi tám, Gim Tôm Sơn lập công ty Thai Sin, đưa lụa Thái ra thế giới. Chiều hai mươi sáu tháng ba năm một nghìn chín trăm sáu mươi bảy, ông rời nhà nghỉ ở cao nguyên Ca mơ rơn, Ma lai xi a, để đi dạo. Đến tối, ông vẫn chưa về. Theo các tường thuật, hơn năm trăm người tham gia tìm kiếm suốt mười một ngày mà không tìm thấy ông. Lụa Thái đã đi khắp thế giới. Còn Gim Tôm Sơn thì bặt vô âm tín.",
+  "narration_tts": "Vua lụa Thái đi dạo rồi biến mất. Năm một nghìn chín trăm bốn mươi tám, Gim Tôm Sơn lập công ty Thai Sin, đưa lụa Thái ra thế giới. Chiều hai mươi sáu tháng ba năm một nghìn chín trăm sáu mươi bảy, ông rời nhà nghỉ ở cao nguyên Ca mơ rơn, Ma lai xi a, để đi dạo. Đến tối, ông vẫn chưa về. Theo các tường thuật, hơn năm trăm người tham gia tìm kiếm suốt mười một ngày mà không tìm thấy ông. Lụa Thái đã đi khắp thế giới. Còn Gim Tôm Sơn thì bặt vô âm tín.",
+  "hook_title": "Vua lụa Thái đi dạo rồi biến mất.",
+  "sources": [
+    {
+      "type": "reference",
+      "publisher": "Britannica",
+      "title": "Jim Thompson",
+      "url": "https://www.britannica.com/print/article/592986"
+    },
+    {
+      "type": "news",
+      "publisher": "Bangkok Post/AP",
+      "title": "Jim Thompson mystery solved?",
+      "url": "https://www.bangkokpost.com/thailand/general/1346691/jim-thompson-mystery-solved-"
+    },
+    {
+      "type": "news",
+      "publisher": "Malay Mail",
+      "title": "Cameron Highlands, 26 March 1967",
+      "url": "https://www.malaymail.com/news/malaysia/2017/12/10/cpm-responsible-for-jim-thompsons-disappearance-in-cameron-highlands-claims/1529525"
+    },
+    {
+      "type": "official",
+      "publisher": "National Archives",
+      "title": "The CIA and Jim Thompson (ý kiến tác giả)",
+      "url": "https://www.archives.gov/files/declassification/iscap/pdf/2018-051-release-doc.pdf"
+    },
+    {
+      "type": "official",
+      "publisher": "ISOO",
+      "title": "ISCAP Appeal 2018-051",
+      "url": "https://isoo-overview.blogs.archives.gov/2026/05/12/iscap-appeal-2018-051/"
+    },
+    {
+      "type": "secondary",
+      "publisher": "Wikipedia",
+      "title": "Disappearance of Jim Thompson",
+      "url": "https://en.wikipedia.org/wiki/Disappearance_of_Jim_Thompson"
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "reference",
+      "publisher": "Britannica",
+      "title": "Jim Thompson",
+      "url": "https://www.britannica.com/print/article/592986"
+    },
+    {
+      "type": "news",
+      "publisher": "Bangkok Post/AP",
+      "title": "Jim Thompson mystery solved?",
+      "url": "https://www.bangkokpost.com/thailand/general/1346691/jim-thompson-mystery-solved-"
+    },
+    {
+      "type": "news",
+      "publisher": "Malay Mail",
+      "title": "Cameron Highlands, 26 March 1967",
+      "url": "https://www.malaymail.com/news/malaysia/2017/12/10/cpm-responsible-for-jim-thompsons-disappearance-in-cameron-highlands-claims/1529525"
+    },
+    {
+      "type": "official",
+      "publisher": "National Archives",
+      "title": "The CIA and Jim Thompson (ý kiến tác giả)",
+      "url": "https://www.archives.gov/files/declassification/iscap/pdf/2018-051-release-doc.pdf"
+    },
+    {
+      "type": "official",
+      "publisher": "ISOO",
+      "title": "ISCAP Appeal 2018-051",
+      "url": "https://isoo-overview.blogs.archives.gov/2026/05/12/iscap-appeal-2018-051/"
+    },
+    {
+      "type": "secondary",
+      "publisher": "Wikipedia",
+      "title": "Disappearance of Jim Thompson",
+      "url": "https://en.wikipedia.org/wiki/Disappearance_of_Jim_Thompson"
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "Jim Thompson",
+      "original": "Jim Thompson",
+      "tts": "Gim Tôm Sơn"
+    },
+    {
+      "name": "Cameron Highlands",
+      "original": "Cameron Highlands",
+      "tts": "Ca mơ rơn Hai lần"
+    },
+    {
+      "name": "Thai Silk Company",
+      "original": "Thai Silk Company",
+      "tts": "Thai Sin Căm pa ni"
+    },
+    {
+      "name": "Moonlight",
+      "original": "Moonlight",
+      "tts": "Mun lai"
+    },
+    {
+      "name": "Orang Asli",
+      "original": "Orang Asli",
+      "tts": "Ô rang Át li"
+    },
+    {
+      "name": "Gurkha",
+      "original": "Gurkha",
+      "tts": "Gua kha"
+    },
+    {
+      "name": "OSS",
+      "original": "OSS",
+      "tts": "Ô ét ét"
+    },
+    {
+      "name": "CIA",
+      "original": "CIA",
+      "tts": "Xi ai ây"
+    },
+    {
+      "name": "Malaysia",
+      "original": "Malaysia",
+      "tts": "Ma lai xi a"
+    },
+    {
+      "name": "Cameron",
+      "original": "Cameron",
+      "tts": "Ca mơ rơn"
+    },
+    {
+      "name": "Thai Silk",
+      "original": "Thai Silk",
+      "tts": "Thai Sin"
+    }
+  ],
+  "written_by": "middle4",
+  "brief_from": "scout",
+  "brief_task_id": 14223,
+  "ref": "Dossier #14255, chuyển #14407",
+  "disclaimer": "HOLD Public, Quyết duyệt từng tập.",
+  "compliance_notes": [
+    "Beat 2 Britannica, beat 3 Malay Mail, beat 4–5 Wikipedia (nguồn phụ cho hơn 500 người và 11 ngày), beat 6 Britannica và ISOO. Không suy diễn nguyên nhân.",
+    "Nền không chữ, nhãn dựng riêng. Phụ đề 2–3 chữ/nhịp, ≤28 ký tự/dòng, ≤2 dòng/cue."
+  ]
+}

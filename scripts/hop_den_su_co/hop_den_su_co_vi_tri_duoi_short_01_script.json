@@ -1,0 +1,119 @@
+{
+  "title": "Vì sao máy ghi thường gần đuôi",
+  "series": "Hộp Đen Sự Cố",
+  "episode": "Short pilot 01",
+  "ep_id": "hop_den_su_co_vi_tri_duoi_short_01",
+  "format": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "duration_sec": 22.2,
+  "duration_target_s": 22.2,
+  "target_word_count": 60,
+  "actual_word_count": 60,
+  "beats_count": 4,
+  "tts_voice": "VOICE_TBD (ZeroTTS chưa khóa trong rules v3.41 — TechLead/AGY chốt preset riêng trước TTS/render, writer không tự gán giọng kênh khác)",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "National Transportation Safety Board",
+      "title": "Cockpit Voice Recorders (CVR) and Flight Data Recorders (FDR)",
+      "url": "https://www.ntsb.gov/news/Pages/cvr_fdr.aspx",
+      "note": "Nguồn scout #14363 cấp cho cả 3 tập: CVR ghi âm thanh buồng lái, FDR ghi thông số chuyến bay, thiết bị phát tín hiệu dưới nước, vị trí lắp thường gần đuôi; research kiểm chi tiết kỹ thuật trước render."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "National Transportation Safety Board",
+      "title": "Cockpit Voice Recorders (CVR) and Flight Data Recorders (FDR)",
+      "url": "https://www.ntsb.gov/news/Pages/cvr_fdr.aspx",
+      "note": "Nguồn scout #14363 cấp cho cả 3 tập: CVR ghi âm thanh buồng lái, FDR ghi thông số chuyến bay, thiết bị phát tín hiệu dưới nước, vị trí lắp thường gần đuôi; research kiểm chi tiết kỹ thuật trước render."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "máy ghi",
+      "original": "flight recorder",
+      "tts": "máy ghi"
+    }
+  ],
+  "narration_tts": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên. Khu vực đuôi thường có cơ hội chịu va chạm tốt hơn phần đầu máy bay. Nhưng đó là lựa chọn tăng cơ hội, không phải bảo đảm trong mọi sự cố. Đặt gần đuôi là đặt bằng chứng ở nơi có cơ hội sống sót cao hơn.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Máy ghi gần đuôi",
+      "narration_display": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên.",
+      "narration_tts": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Thân máy bay bán trong suốt full-bleed, hai thiết bị ghi sáng lên ở khu vực đuôi.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Thân máy bay bán trong suốt full-bleed, hai thiết bị ghi sáng lên ở khu vực đuôi.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 4.4,
+      "t_end": 4.4,
+      "duration_sec": 4.4
+    },
+    {
+      "beat": 2,
+      "section": "Cơ hội sống sót cao hơn",
+      "narration_display": "Khu vực đuôi thường có cơ hội chịu va chạm tốt hơn phần đầu máy bay.",
+      "narration_tts": "Khu vực đuôi thường có cơ hội chịu va chạm tốt hơn phần đầu máy bay.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Lớp sóng va chạm lan từ mũi máy bay yếu dần về đuôi, vùng đuôi giữ màu an toàn hơn.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Lớp sóng va chạm lan từ mũi máy bay yếu dần về đuôi, vùng đuôi giữ màu an toàn hơn.",
+      "start_sec": 4.4,
+      "t_start": 4.4,
+      "end_sec": 10.3,
+      "t_end": 10.3,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 3,
+      "section": "Không phải quy tắc tuyệt đối",
+      "narration_display": "Nhưng đó là lựa chọn tăng cơ hội, không phải bảo đảm trong mọi sự cố.",
+      "narration_tts": "Nhưng đó là lựa chọn tăng cơ hội, không phải bảo đảm trong mọi sự cố.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Nhãn KHÔNG TUYỆT ĐỐI hiện cạnh vị trí máy ghi, thân máy bay vẫn bán trong suốt.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Nhãn KHÔNG TUYỆT ĐỐI hiện cạnh vị trí máy ghi, thân máy bay vẫn bán trong suốt.",
+      "start_sec": 10.3,
+      "t_start": 10.3,
+      "end_sec": 16.2,
+      "t_end": 16.2,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 4,
+      "section": "Chốt vị trí đuôi",
+      "narration_display": "Đặt gần đuôi là đặt bằng chứng ở nơi có cơ hội sống sót cao hơn.",
+      "narration_tts": "Đặt gần đuôi là đặt bằng chứng ở nơi có cơ hội sống sót cao hơn.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Camera khép vào hai thiết bị ghi ở đuôi sáng rõ; punchline giữ nguyên rồi cắt.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Camera khép vào hai thiết bị ghi ở đuôi sáng rõ; punchline giữ nguyên rồi cắt.",
+      "start_sec": 16.2,
+      "t_start": 16.2,
+      "end_sec": 22.2,
+      "t_end": 22.2,
+      "duration_sec": 6.0
+    }
+  ],
+  "full_script": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên. Khu vực đuôi thường có cơ hội chịu va chạm tốt hơn phần đầu máy bay. Nhưng đó là lựa chọn tăng cơ hội, không phải bảo đảm trong mọi sự cố. Đặt gần đuôi là đặt bằng chứng ở nơi có cơ hội sống sót cao hơn.",
+  "full_script_tts": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên. Khu vực đuôi thường có cơ hội chịu va chạm tốt hơn phần đầu máy bay. Nhưng đó là lựa chọn tăng cơ hội, không phải bảo đảm trong mọi sự cố. Đặt gần đuôi là đặt bằng chứng ở nơi có cơ hội sống sót cao hơn.",
+  "hook_title": "Nhiều máy bay đặt máy ghi gần đuôi, không phải ngẫu nhiên.",
+  "written_by": "writer",
+  "ref": "scout #14363 (21/12/2026); brief Hub memory movie_life_6pilots_20261221; rules_movie_life v3.41/M-22",
+  "style": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "brief_from": "scout",
+  "brief_task_id": 14363,
+  "disclaimer": "Nội dung kỹ thuật giáo dục theo NTSB, không khẳng định quy tắc tuyệt đối. HOLD Public tuyệt đối, Quyết duyệt riêng từng tập trước khi đăng. GPU HOLD #14340: CĐ0/CĐ1 làm trước, render xếp hàng.",
+  "compliance_notes": "Giữ đúng giới hạn phiếu: thường/cơ hội cao hơn, cấm khẳng định tuyệt đối; VOICE_TBD giữ nguyên.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true,
+    "voice_tbd_no_self_assign": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Dưới biển tìm hộp đen thế nào",
+  "series": "Hộp Đen Sự Cố",
+  "episode": "Short pilot 01",
+  "ep_id": "hop_den_su_co_tim_duoi_bien_short_01",
+  "format": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "duration_sec": 23.7,
+  "duration_target_s": 23.7,
+  "target_word_count": 64,
+  "actual_word_count": 64,
+  "beats_count": 4,
+  "tts_voice": "VOICE_TBD (ZeroTTS chưa khóa trong rules v3.41 — TechLead/AGY chốt preset riêng trước TTS/render, writer không tự gán giọng kênh khác)",
+  "language": "vi",
+  "tts_rules": [
+    "số viết thành chữ trong narration_tts",
+    "không chấm ngắt giữa từ",
+    "phụ đề dọc tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue",
+    "không intro/outro",
+    "không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây"
+  ],
+  "sources": [
+    {
+      "type": "official",
+      "publisher": "National Transportation Safety Board",
+      "title": "Cockpit Voice Recorders (CVR) and Flight Data Recorders (FDR)",
+      "url": "https://www.ntsb.gov/news/Pages/cvr_fdr.aspx",
+      "note": "Nguồn scout #14363 cấp cho cả 3 tập: CVR ghi âm thanh buồng lái, FDR ghi thông số chuyến bay, thiết bị phát tín hiệu dưới nước, vị trí lắp thường gần đuôi; research kiểm chi tiết kỹ thuật trước render."
+    }
+  ],
+  "fact_check_sources": [
+    {
+      "type": "official",
+      "publisher": "National Transportation Safety Board",
+      "title": "Cockpit Voice Recorders (CVR) and Flight Data Recorders (FDR)",
+      "url": "https://www.ntsb.gov/news/Pages/cvr_fdr.aspx",
+      "note": "Nguồn scout #14363 cấp cho cả 3 tập: CVR ghi âm thanh buồng lái, FDR ghi thông số chuyến bay, thiết bị phát tín hiệu dưới nước, vị trí lắp thường gần đuôi; research kiểm chi tiết kỹ thuật trước render."
+    }
+  ],
+  "proper_names_for_pronunciation_glossary": [
+    {
+      "name": "ping",
+      "original": "ping",
+      "tts": "ping"
+    }
+  ],
+  "narration_tts": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ. Khi chìm xuống nước, thiết bị phát tín hiệu âm thanh đều đặn để đội tìm kiếm lần theo. Máy thu dưới nước lắng nghe tín hiệu ấy và thu hẹp dần vùng tìm kiếm. Dưới biển sâu, chính tiếng ping ấy là sợi dây dẫn tới hộp đen.",
+  "beats": [
+    {
+      "beat": 1,
+      "section": "Hộp đen không màu đen",
+      "narration_display": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ.",
+      "narration_tts": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Thiết bị ghi màu cam nổi bật full-bleed giữa nền biển tối, dải phản quang bắt sáng.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 1: Thiết bị ghi màu cam nổi bật full-bleed giữa nền biển tối, dải phản quang bắt sáng.",
+      "start_sec": 0.0,
+      "t_start": 0.0,
+      "end_sec": 5.6,
+      "t_end": 5.6,
+      "duration_sec": 5.6
+    },
+    {
+      "beat": 2,
+      "section": "Gặp nước thì phát tín hiệu",
+      "narration_display": "Khi chìm xuống nước, thiết bị phát tín hiệu âm thanh đều đặn để đội tìm kiếm lần theo.",
+      "narration_tts": "Khi chìm xuống nước, thiết bị phát tín hiệu âm thanh đều đặn để đội tìm kiếm lần theo.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Mặt cắt thiết bị: nước chạm cảm biến, vòng sóng âm ping lan đều ra xung quanh.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 2: Mặt cắt thiết bị: nước chạm cảm biến, vòng sóng âm ping lan đều ra xung quanh.",
+      "start_sec": 5.6,
+      "t_start": 5.6,
+      "end_sec": 12.6,
+      "t_end": 12.6,
+      "duration_sec": 7.0
+    },
+    {
+      "beat": 3,
+      "section": "Máy thu nghe dưới nước",
+      "narration_display": "Máy thu dưới nước lắng nghe tín hiệu ấy và thu hẹp dần vùng tìm kiếm.",
+      "narration_tts": "Máy thu dưới nước lắng nghe tín hiệu ấy và thu hẹp dần vùng tìm kiếm.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Thiết bị thu kéo sau tàu, vòng sóng giao nhau thu hẹp thành một vùng sáng nhỏ trên bản đồ biển.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 3: Thiết bị thu kéo sau tàu, vòng sóng giao nhau thu hẹp thành một vùng sáng nhỏ trên bản đồ biển.",
+      "start_sec": 12.6,
+      "t_start": 12.6,
+      "end_sec": 18.5,
+      "t_end": 18.5,
+      "duration_sec": 5.9
+    },
+    {
+      "beat": 4,
+      "section": "Chốt tín hiệu dẫn đường",
+      "narration_display": "Dưới biển sâu, chính tiếng ping ấy là sợi dây dẫn tới hộp đen.",
+      "narration_tts": "Dưới biển sâu, chính tiếng ping ấy là sợi dây dẫn tới hộp đen.",
+      "visual": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Đường ping nối thẳng từ máy thu tới thiết bị cam; punchline giữ nguyên rồi cắt.",
+      "visual_prompt": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối. Cảnh beat 4: Đường ping nối thẳng từ máy thu tới thiết bị cam; punchline giữ nguyên rồi cắt.",
+      "start_sec": 18.5,
+      "t_start": 18.5,
+      "end_sec": 23.7,
+      "t_end": 23.7,
+      "duration_sec": 5.2
+    }
+  ],
+  "full_script": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ. Khi chìm xuống nước, thiết bị phát tín hiệu âm thanh đều đặn để đội tìm kiếm lần theo. Máy thu dưới nước lắng nghe tín hiệu ấy và thu hẹp dần vùng tìm kiếm. Dưới biển sâu, chính tiếng ping ấy là sợi dây dẫn tới hộp đen.",
+  "full_script_tts": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ. Khi chìm xuống nước, thiết bị phát tín hiệu âm thanh đều đặn để đội tìm kiếm lần theo. Máy thu dưới nước lắng nghe tín hiệu ấy và thu hẹp dần vùng tìm kiếm. Dưới biển sâu, chính tiếng ping ấy là sợi dây dẫn tới hộp đen.",
+  "hook_title": "Hộp đen thường sơn màu cam sáng, để dễ nhìn thấy giữa đống mảnh vỡ.",
+  "written_by": "writer",
+  "ref": "scout #14363 (21/12/2026); brief Hub memory movie_life_6pilots_20261221; rules_movie_life v3.41/M-22",
+  "style": "Hộp Đen Sự Cố: minh họa kỹ thuật mặt cắt chi tiết cao full-bleed 9:16, lớp chuyển động đồng bộ lời kể (sóng âm, đồ thị, vòng ping), tách vùng chữ bằng scrim tối, Short dọc 9:16 1080x1920, vào tình huống trong 2 giây đầu, một ý rõ ngay 3 giây đầu, đổi cảnh rõ từng beat, chuyển động liên tục đúng lời kể, Mute-Test tắt tiếng vẫn hiểu, phụ đề tối đa 28 ký tự mỗi dòng, tối đa 2 dòng mỗi cue ở vùng 68-78% chiều cao trên scrim tối, một phong cách thống nhất cả kênh, không slideshow tĩnh, không khối hộp 3D thô, không thẻ HTML nhốt ảnh, không intro/outro, không câu hỏi cuối, kết dứt khoát tại punchline, không đuôi chết quá 0,5 giây sau từ cuối.",
+  "brief_from": "scout",
+  "brief_task_id": 14363,
+  "disclaimer": "Nội dung kỹ thuật giáo dục theo NTSB; research kiểm chi tiết thiết bị phát tín hiệu trước render. HOLD Public tuyệt đối, Quyết duyệt riêng từng tập trước khi đăng. GPU HOLD #14340: CĐ0/CĐ1 làm trước, render xếp hàng.",
+  "compliance_notes": "Không nêu thời lượng phát tín hiệu khi chưa khóa trong nguồn cấp; VOICE_TBD giữ nguyên.",
+  "qa_check": {
+    "mute_test": true,
+    "no_final_question": true,
+    "hold_public": true,
+    "numbers_spelled_in_tts": true,
+    "research_check_once": true,
+    "voice_tbd_no_self_assign": true
+  }
+}

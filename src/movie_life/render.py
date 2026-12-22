@@ -689,14 +689,40 @@ def _build_tts_chunk_windows(
         if len(cand_chunks) == len(raw_chunks):
             reconstructed = cand_chunks
 
+    def _opt_float(chunk: dict[str, Any], *keys: str) -> float | None:
+        for key in keys:
+            value = chunk.get(key)
+            if value is None:
+                continue
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                continue
+        return None
+
     windows: list[dict[str, Any]] = []
     cursor = 0.0
     for idx, ch in enumerate(raw_chunks):
-        if idx > 0:
-            cursor += pause_sec
-        dur = max(0.01, float(ch.get("audio_sec", 0.0)))
-        start_s = cursor
-        end_s = cursor + dur
+        # #15803: some tts_report.json chunks carry absolute start_s/end_s
+        # (or duration_sec) instead of audio_sec. Use the absolute window
+        # directly — accumulating pause_ms on top of it (or clamping a
+        # missing audio_sec to 0.01s) fabricates ~tens of seconds of drift
+        # in validate_ass_audio_sync.
+        abs_start = _opt_float(ch, "start_s", "start_sec")
+        abs_end = _opt_float(ch, "end_s", "end_sec")
+        if abs_start is not None and abs_end is not None and abs_end > abs_start:
+            start_s = abs_start
+            end_s = abs_end
+            dur = max(0.01, end_s - start_s)
+        else:
+            if idx > 0:
+                cursor += pause_sec
+            dur_value = _opt_float(ch, "audio_sec", "duration_sec")
+            if dur_value is None or dur_value <= 0:
+                dur_value = _opt_float(ch, "duration_sec")
+            dur = max(0.01, dur_value or 0.0)
+            start_s = cursor
+            end_s = cursor + dur
         cursor = end_s
         ch_text = str(ch["text"]) if ch.get("text") else (reconstructed[idx] if idx < len(reconstructed) else "")
         windows.append(

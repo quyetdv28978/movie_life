@@ -5,7 +5,7 @@ set -euo pipefail
 # The CĐ2/CĐ3 dispatcher selects a job only after acquiring the shared heavy lock.
 if [[ "${1:-}" == "--dispatch-cd23" ]]; then
   shift
-  exec 9>>"${MOVIE_LIFE_LOCK:-/tmp/movie_life_job.lock}"
+  exec 9>>"${MOVIE_LIFE_LOCK:-/opt/data/workspace/movie_life/work/.movie_life_job.lock}"
   flock -n -E 75 9 || exit "$?"
   exec python3 "$(dirname "${BASH_SOURCE[0]}")/cd23-queue.py" "$@" dispatch
 fi
@@ -31,7 +31,7 @@ if [[ ! "$EPISODE_ID" =~ ^[a-zA-Z0-9._-]+$ ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LOCK_FILE="${MOVIE_LIFE_LOCK:-/tmp/movie_life_job.lock}"
+LOCK_FILE="${MOVIE_LIFE_LOCK:-/opt/data/workspace/movie_life/work/.movie_life_job.lock}"
 MIN_FREE_GB="${MIN_FREE_GB:-14}"
 
 # 1. Enforce concurrency = 1
